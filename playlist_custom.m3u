@@ -52,10 +52,9 @@ https://tvsen6.aynaott.com/pF66Tkz0qFwP2aMMqHyt/index.m3u8
 #EXTINF:-1 tvg-id="deepto-tv" tvg-name="Deepto TV" tvg-logo="" group-title="Bangladesh",Deepto TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://iptv-proxy.ahmed-bd-org.workers.dev/deepto-tv/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-maasranga-tv" tvg-name="Maasranga TV" tvg-logo="" group-title="Bangladesh",Maasranga TV
+#EXTINF:-1 tvg-id="maasranga-tv" tvg-name="Maasranga TV" tvg-logo="" group-title="Bangladesh",Maasranga TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://web.aynaott.com/
-https://tvsen6.aynaott.com/maasrangatv/index.m3u8
+https://iptv-proxy.ahmed-bd-org.workers.dev/maasranga-tv/index.m3u8
 #EXTINF:-1 tvg-id="aynaott-bangla-vision" tvg-name="Bangla Vision" tvg-logo="" group-title="Bangladesh",Bangla Vision
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
@@ -141,9 +140,10 @@ https://greengold.cdn.runn.tv/greengold/stream/grngld/manifest/1.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Sangeet Bangla" tvg-logo="" group-title="Bangla Music",Sangeet Bangla
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/sangeet_bangla_66bdf2f6.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="T Sports" tvg-logo="" group-title="Sports",T Sports
+#EXTINF:-1 tvg-id="aynaott-t-sports-hd" tvg-name="T Sports HD" tvg-logo="" group-title="Sports",T Sports HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://iptvcable.netlify.app/Altogether-007/Tsports.m3u8
+#EXTVLCOPT:http-referrer=https://web.aynaott.com/
+https://tvsen5.aynaott.com/TnMn5kZz8/index.m3u8
 #EXTINF:-1 tvg-id="sony.max" tvg-name="Sony Max" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Sony Max
 #EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
 http://cdn.pishow.tv/live/291/master.m3u8
