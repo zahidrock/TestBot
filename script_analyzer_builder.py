@@ -138,7 +138,7 @@ def collect_scripts_from_github():
         except Exception:
             continue
 
-        for repo in data.get("items", [])[:5]:
+        for repo in data.get("items", [])[:6]:
             full_name = repo.get("full_name", "")
             branch = repo.get("default_branch", "main")
             if not full_name or full_name in seen_repos:
@@ -158,7 +158,7 @@ def collect_scripts_from_github():
                         "code": code_txt,
                     })
                     break
-        time.sleep(3.2)
+        time.sleep(4.0)
 
     return scripts
 
@@ -292,7 +292,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         lines.append(f"    {json.dumps(ep)},")
     lines.append("]")
     lines.append("")
-    lines.append("STREAM_URL_RE = re.compile(r\x27https?://[^\s\x27\"<>`\\)]+?\.m3u8(?:\?[^\s\x27\"<>`\\)]*)?\x27, re.I)")
+    lines.append(r'STREAM_URL_RE = re.compile(r"https?://[^\s\'\"<>`\\)]+?\.m3u8(?:\?[^\s\'\"<>`\\)]*)?", re.I)')
     lines.append("")
     lines.append("def log(msg):")
     lines.append("    print(msg, flush=True)")
@@ -313,7 +313,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     lines.append("            low = part.lower()")
     lines.append("            if low in (\"index.m3u8\", \"playlist.m3u8\", \"master.m3u8\", \"live.m3u8\", \"hls\", \"live\", \"stream\"):")
     lines.append("                continue")
-    lines.append("            cleaned = re.sub(r\x27\.m3u8?$\x27, \"\", part, flags=re.I)")
+    lines.append(r'            cleaned = re.sub(r"\.m3u8?$", "", part, flags=re.I)')
     lines.append("            cleaned = re.sub(r\x27[-_]+\x27, \" \", cleaned).strip()")
     lines.append("            if len(cleaned) >= 2:")
     lines.append("                return cleaned.title()")
@@ -339,7 +339,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     lines.append("        except Exception:")
     lines.append("            pass")
     lines.append("")
-    lines.append("    for idx, (ext_line, s_url) in enumerate(re.findall(r\x27(#EXTINF[^\n]+)\n(https?://[^\s\n]+)\x27, body, re.I), 1):")
+    lines.append(r'    for idx, (ext_line, s_url) in enumerate(re.findall(r"(#EXTINF[^\n]+)\n(https?://[^\s\n]+)", body, re.I), 1):')
     lines.append("        ch_title = ext_line.rsplit(\",\", 1)[-1].strip() if \",\" in ext_line else infer_channel_name(s_url, idx)")
     lines.append("        results.append({\"name\": ch_title or infer_channel_name(s_url, idx), \"url\": s_url.strip(), \"source_endpoint\": ep_url})")
     lines.append("")
