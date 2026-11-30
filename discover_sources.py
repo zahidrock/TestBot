@@ -17,6 +17,7 @@ OUT_REPORT = Path("bot_report.txt")
 HEALTH_JSON = Path("source_health.json")
 SLEEPING_JSON = Path("sleeping_sources.json")
 ETAG_CACHE_JSON = Path("etag_cache.json")
+SLOT_STATE_JSON = Path("search_slot_state.json")
 
 CANARY_BATCH_SIZE = 1200
 
@@ -484,25 +485,56 @@ def fetch_bd_priority_and_network(gh):
     return found
 
 
-def get_time_slot_slice(items, slots=6, min_keep=12):
-    if not items or len(items) <= min_keep:
+TOTAL_SEARCH_SLOTS = 6
+
+
+def load_slot_state():
+    state = load_json_safe(SLOT_STATE_JSON, {})
+    slot_idx = int(state.get("next_slot", 0)) % TOTAL_SEARCH_SLOTS
+    last_ts = float(state.get("last_run_at", 0.0) or 0.0)
+    completed_cycles = int(state.get("completed_cycles", 0) or 0)
+    return slot_idx, last_ts, completed_cycles
+
+
+def save_slot_state(ran_slot_idx, completed_cycles):
+    next_slot = (ran_slot_idx + 1) % TOTAL_SEARCH_SLOTS
+    if next_slot == 0:
+        completed_cycles += 1
+    payload = {
+        "last_ran_slot": ran_slot_idx,
+        "next_slot": next_slot,
+        "completed_cycles": completed_cycles,
+        "last_run_at": time.time(),
+        "last_run_utc": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+    }
+    tmp_p = SLOT_STATE_JSON.with_suffix(".tmp")
+    tmp_p.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    tmp_p.replace(SLOT_STATE_JSON)
+    return next_slot, completed_cycles
+
+
+def get_sequential_slot_slice(items, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=5):
+    if not items:
+        return []
+    total = len(items)
+    if total <= min_keep:
         return list(items)
-    utc_hour = time.gmtime().tm_hour
-    slot_idx = (utc_hour // max(1, 24 // slots)) % slots
-    chunk_size = max(min_keep, (len(items) + slots - 1) // slots)
-    start = (slot_idx * chunk_size) % len(items)
-    sliced = []
-    for i in range(min(chunk_size, len(items))):
-        sliced.append(items[(start + i) % len(items)])
+    # Partition items evenly across slots so 100% of keywords are covered in 1 full cycle with zero gaps
+    base_size, extra = divmod(total, slots)
+    start = slot_idx * base_size + min(slot_idx, extra)
+    end = start + base_size + (1 if slot_idx < extra else 0)
+    sliced = items[start:end]
+    if len(sliced) < min_keep:
+        for i in range(min_keep - len(sliced)):
+            sliced.append(items[(end + i) % total])
     return sliced
 
 
-def search_github(gh):
+def search_github(gh, slot_idx):
     found = fetch_bd_priority_and_network(gh)
 
-    slot_num = (time.gmtime().tm_hour // 4) % 6
-    active_repo_queries = get_time_slot_slice(BOT_SEARCH_QUERIES, slots=6, min_keep=12)
-    log(f"[Time-Slice Slot {slot_num + 1}/6] {len(active_repo_queries)} ti repo query (pages 1-2) check hocche...")
+    active_repo_queries = get_sequential_slot_slice(BOT_SEARCH_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=8)
+    log(f"[Sequential-Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS}] {len(active_repo_queries)}/{len(BOT_SEARCH_QUERIES)} ti repo query (pages 1-2) check hocche...")
 
     for q in active_repo_queries:
         for page in (1, 2):
@@ -517,8 +549,8 @@ def search_github(gh):
                 break
 
     if GITHUB_TOKEN:
-        active_code_queries = get_time_slot_slice(CODE_SIGNATURE_QUERIES, slots=6, min_keep=5)
-        log(f"[Time-Slice Code Slot {slot_num + 1}/6] {len(active_code_queries)} ti code signature query check hocche...")
+        active_code_queries = get_sequential_slot_slice(CODE_SIGNATURE_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=3)
+        log(f"[Sequential-Code-Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS}] {len(active_code_queries)}/{len(CODE_SIGNATURE_QUERIES)} ti code signature query check hocche...")
         for cq in active_code_queries:
             c_url = f"https://api.github.com/search/code?q={urllib.parse.quote(cq)}&per_page=100&page=1"
             c_data = gh.get(c_url, min_delay=7.8, retries=2, category="code_search")
@@ -546,11 +578,11 @@ def search_github(gh):
     return found
 
 
-def search_gitlab_and_codeberg():
+def search_gitlab_and_codeberg(slot_idx):
     extra_playlists = set()
     extra_repos = {}
 
-    for kw in get_time_slot_slice(ALT_GIT_KEYWORDS, slots=6, min_keep=6):
+    for kw in get_sequential_slot_slice(ALT_GIT_KEYWORDS, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=4):
         for page in (1, 2, 3):
             gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=100&page={page}"
             projects = fetch_json_external(gl_url, retries=0)
@@ -582,7 +614,7 @@ def search_gitlab_and_codeberg():
         "User-Agent": "IPTV-Playlist-Aggregator/1.0 (+https://github.com)",
         "Accept": "application/json"
     }
-    for kw in ALT_GIT_KEYWORDS[:6]:
+    for kw in get_sequential_slot_slice(ALT_GIT_KEYWORDS, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=3):
         time.sleep(2.5)
         cb_url = f"https://codeberg.org/api/v1/repos/search?q={urllib.parse.quote(kw)}&sort=updated&limit=50"
         res = fetch_json_external(cb_url, headers=cb_headers, retries=0)
@@ -637,7 +669,7 @@ def normalize_web_discovered_url(decoded):
     return None
 
 
-def search_web_pastes_and_gists(gh):
+def search_web_pastes_and_gists(gh, slot_idx):
     discovered_urls = set()
 
     for page in range(1, 8):
@@ -653,7 +685,7 @@ def search_web_pastes_and_gists(gh):
                         if raw_u:
                             discovered_urls.add(raw_u)
 
-    for dq in get_time_slot_slice(WEB_DORK_QUERIES, slots=6, min_keep=8):
+    for dq in get_sequential_slot_slice(WEB_DORK_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=5):
         post_bytes = urllib.parse.urlencode({"q": dq}).encode("utf-8")
         html = fetch_text("https://lite.duckduckgo.com/lite/", timeout=12, post_data=post_bytes)
         if html:
@@ -680,11 +712,18 @@ def discover():
     sleeping_data = load_json_safe(SLEEPING_JSON, {})
     sleeping_set = set(sleeping_data.get("sleeping_urls", []))
 
+    slot_idx, last_run_ts, completed_cycles = load_slot_state()
+    if last_run_ts > 0:
+        mins_since = int((time.time() - last_run_ts) / 60)
+        log(f"[Slot-Tracker] Purbo run hoyechilo {mins_since} min age | Ekhon Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS} cholbe (Completed full cycles: {completed_cycles}).")
+    else:
+        log(f"[Slot-Tracker] Prothom sequential run -> Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS} shuru hocche.")
+
     merged_bots, merged_upstream, merged_playlists = load_existing_data()
 
-    gh_found = search_github(gh)
-    alt_repos, alt_playlists = search_gitlab_and_codeberg()
-    web_paste_urls = search_web_pastes_and_gists(gh)
+    gh_found = search_github(gh, slot_idx)
+    alt_repos, alt_playlists = search_gitlab_and_codeberg(slot_idx)
+    web_paste_urls = search_web_pastes_and_gists(gh, slot_idx)
 
     repo_updated_revivals = 0
     for repo_key, new_info in {**gh_found, **alt_repos}.items():
@@ -864,7 +903,8 @@ def discover():
                 report_lines.append(f"    > {pl}")
 
     OUT_REPORT.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
-    log(f"Done! Active: {len(all_upstream_urls)} upstream + {len(all_bot_playlists)} M3U feeds | Sleeping: {len(sleeping_set)} sources.")
+    next_slot, total_cycles = save_slot_state(slot_idx, completed_cycles)
+    log(f"Done! Active: {len(all_upstream_urls)} upstream + {len(all_bot_playlists)} M3U feeds | Sleeping: {len(sleeping_set)} sources | Next Slot: {next_slot + 1}/{TOTAL_SEARCH_SLOTS} (Cycles: {total_cycles}).")
 
 
 if __name__ == "__main__":
