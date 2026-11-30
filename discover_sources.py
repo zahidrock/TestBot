@@ -97,6 +97,19 @@ BOT_SEARCH_QUERIES = [
     "news18 bangla m3u8",
     "sony sab m3u8",
     "star plus m3u8",
+    "star sports m3u8",
+    "sony ten m3u8",
+    "sony sports m3u8",
+    "willow tv m3u8",
+    "hbo m3u8",
+    "discovery m3u8",
+    "natgeo m3u8",
+    "cartoon network m3u8",
+    "disney channel m3u8",
+    "colors tv m3u8",
+    "zee tv m3u8",
+    "jalsha movies m3u8",
+    "zee bangla cinema m3u8",
 ]
 
 CODE_SIGNATURE_QUERIES = [
@@ -122,7 +135,8 @@ CODE_SIGNATURE_QUERIES = [
 ALT_GIT_KEYWORDS = [
     "iptv", "m3u8", "m3u", "bdix", "bangla-tv", "bangladesh-tv", "live-tv",
     "star-jalsha", "somoy-tv", "indian-tv", "hindi-tv", "sports-tv", "fast-tv",
-    "cartoon", "kids-tv", "anime", "documentary", "playlist", "bdix-m3u", "bdix-iptv"
+    "cartoon", "kids-tv", "anime", "documentary", "playlist", "bdix-m3u", "bdix-iptv",
+    "star-sports", "sony-sports", "zee-bangla", "colors-bangla", "bengali-iptv", "india-iptv"
 ]
 
 WEB_DORK_QUERIES = [
@@ -153,6 +167,10 @@ WEB_DORK_QUERIES = [
     'site:pastebin.com "#EXTINF" "BDIX"',
     'site:rentry.co "#EXTINF" "Bangla"',
     'site:gist.github.com "#EXTINF" "Jalsha"',
+    'site:pastebin.com "#EXTINF" "Star Sports"',
+    'site:pastebin.com "#EXTINF" "Sony"',
+    'site:rentry.co "#EXTINF" "Jalsha"',
+    'site:rentry.co "#EXTINF" "Sports"',
 ]
 
 BUILTIN_DIRECT_FEEDS = [
