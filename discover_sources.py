@@ -78,6 +78,24 @@ BOT_SEARCH_QUERIES = [
     "sony aath m3u8",
     "bdix playlist m3u",
     "bangladesh live tv m3u8",
+    "ekattor tv m3u8",
+    "somoy tv m3u8",
+    "jamuna tv m3u8",
+    "deepto tv m3u8",
+    "duronto tv m3u8",
+    "b4u movies m3u8",
+    "star gold m3u8",
+    "iptv bangladesh",
+    "mrgify bdix",
+    "rokon iptv",
+    "jagobd m3u8",
+    "aynaott m3u8",
+    "gpcdn m3u8",
+    "bengali tv m3u8",
+    "zee 24 ghanta m3u8",
+    "news18 bangla m3u8",
+    "sony sab m3u8",
+    "star plus m3u8",
 ]
 
 CODE_SIGNATURE_QUERIES = [
@@ -443,7 +461,7 @@ def crawl_forks_and_owners(gh, found, seed_repos):
                     add_repo_item(found, fk, is_auto_bot=True)
                     owners_seen.add(fk["full_name"].split("/")[0])
 
-    for owner in list(owners_seen)[:140]:
+    for owner in list(owners_seen)[:180]:
         if owner.lower() in ("iptv-org", "free-tv"):
             continue
         urepos = gh.get(f"https://api.github.com/users/{owner}/repos?sort=pushed&per_page=100", min_delay=0.7, retries=1, category="core")
@@ -466,13 +484,30 @@ def fetch_bd_priority_and_network(gh):
     return found
 
 
+def get_time_slot_slice(items, slots=6, min_keep=12):
+    if not items or len(items) <= min_keep:
+        return list(items)
+    utc_hour = time.gmtime().tm_hour
+    slot_idx = (utc_hour // max(1, 24 // slots)) % slots
+    chunk_size = max(min_keep, (len(items) + slots - 1) // slots)
+    start = (slot_idx * chunk_size) % len(items)
+    sliced = []
+    for i in range(min(chunk_size, len(items))):
+        sliced.append(items[(start + i) % len(items)])
+    return sliced
+
+
 def search_github(gh):
     found = fetch_bd_priority_and_network(gh)
 
-    for q in BOT_SEARCH_QUERIES:
+    slot_num = (time.gmtime().tm_hour // 4) % 6
+    active_repo_queries = get_time_slot_slice(BOT_SEARCH_QUERIES, slots=6, min_keep=12)
+    log(f"[Time-Slice Slot {slot_num + 1}/6] {len(active_repo_queries)} ti repo query (pages 1-2) check hocche...")
+
+    for q in active_repo_queries:
         for page in (1, 2):
             url = f"https://api.github.com/search/repositories?q={urllib.parse.quote(q)}&sort=updated&per_page=100&page={page}"
-            data = gh.get(url, min_delay=3.2, retries=2, category="search")
+            data = gh.get(url, min_delay=3.6, retries=2, category="search")
             items = data.get("items", []) if isinstance(data, dict) else []
             if not items:
                 break
@@ -482,10 +517,13 @@ def search_github(gh):
                 break
 
     if GITHUB_TOKEN:
-        for cq in CODE_SIGNATURE_QUERIES:
+        active_code_queries = get_time_slot_slice(CODE_SIGNATURE_QUERIES, slots=6, min_keep=5)
+        log(f"[Time-Slice Code Slot {slot_num + 1}/6] {len(active_code_queries)} ti code signature query check hocche...")
+        for cq in active_code_queries:
             c_url = f"https://api.github.com/search/code?q={urllib.parse.quote(cq)}&per_page=100&page=1"
-            c_data = gh.get(c_url, min_delay=7.2, retries=2, category="code_search")
-            for item in (c_data.get("items", []) if isinstance(c_data, dict) else []):
+            c_data = gh.get(c_url, min_delay=7.8, retries=2, category="code_search")
+            c_items = c_data.get("items", []) if isinstance(c_data, dict) else []
+            for item in c_items:
                 repo_obj = item.get("repository", {})
                 fn = repo_obj.get("full_name")
                 if fn and fn not in found:
@@ -502,7 +540,7 @@ def search_github(gh):
 
     bd_in_seeds = [
         fn for fn in found
-        if any(k in fn.lower() for k in ("bd", "bangla", "bdix", "india", "hindi", "kolkata", "jalsha", "zee", "sports"))
+        if any(k in fn.lower() for k in ("bd", "bangla", "bdix", "india", "hindi", "kolkata", "jalsha", "zee", "sports", "ott"))
     ][:60]
     crawl_forks_and_owners(gh, found, bd_in_seeds)
     return found
@@ -512,7 +550,7 @@ def search_gitlab_and_codeberg():
     extra_playlists = set()
     extra_repos = {}
 
-    for kw in ALT_GIT_KEYWORDS:
+    for kw in get_time_slot_slice(ALT_GIT_KEYWORDS, slots=6, min_keep=6):
         for page in (1, 2, 3):
             gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=100&page={page}"
             projects = fetch_json_external(gl_url, retries=0)
@@ -615,7 +653,7 @@ def search_web_pastes_and_gists(gh):
                         if raw_u:
                             discovered_urls.add(raw_u)
 
-    for dq in WEB_DORK_QUERIES:
+    for dq in get_time_slot_slice(WEB_DORK_QUERIES, slots=6, min_keep=8):
         post_bytes = urllib.parse.urlencode({"q": dq}).encode("utf-8")
         html = fetch_text("https://lite.duckduckgo.com/lite/", timeout=12, post_data=post_bytes)
         if html:
@@ -697,8 +735,8 @@ def discover():
 
         is_priority = repo.lower() in {r.lower() for r in BD_PRIORITY_REPOS}
         script_paths = []
-        max_pl = 250 if is_priority else 90
-        max_scripts = 120 if is_priority else 55
+        max_pl = 350 if is_priority else 120
+        max_scripts = 160 if is_priority else 75
 
         for f in tree:
             if f.get("type") != "blob":
