@@ -21,6 +21,7 @@ socket.setdefaulttimeout(5)
 
 # ------------------------------------------------------------------ settings
 OUTPUT = Path("playlist.m3u")
+DEAD_LINKS_BACKUP = Path("dead_links_backup.m3u")
 SOURCE_REPORT = Path("source_report.txt")
 DISCOVERED_FILE = Path("discovered_sources.json")
 HEALTH_FILE = Path("source_health.json")
@@ -1240,7 +1241,7 @@ NOISE = {
 SOURCE_RANK = {
     "AynaOTT": 0, "JagoBD": 1, "FAST-TV": 2, "IPTV-org": 3,
     "GitHub": 4, "GitLab": 5, "Codeberg": 6, "Bitbucket": 7, "HuggingFace": 8,
-    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11, "ExistingPlaylist": 12
+    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11, "ExistingPlaylist": 12, "DeadBackupRetry": 13
 }
 
 CANONICAL_ALIASES = {
@@ -1857,10 +1858,30 @@ def is_priority_missing_channel(ch):
     return bool(nk and nk in m_keys)
 
 
-def load_existing_playlist_candidates():
-    if not OUTPUT.exists():
+MAX_DEAD_RETRY_RUNS = 3
+DEAD_RETRY_STATE = Path("dead_retry_state.json")
+
+
+def load_dead_retry_state():
+    if not DEAD_RETRY_STATE.exists():
+        return {}
+    try:
+        data = json.loads(DEAD_RETRY_STATE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_dead_retry_state(state_map):
+    tmp_p = DEAD_RETRY_STATE.with_suffix(".tmp")
+    tmp_p.write_text(json.dumps(state_map, indent=2), encoding="utf-8")
+    tmp_p.replace(DEAD_RETRY_STATE)
+
+
+def load_m3u_candidates_from_path(path, source_tag="ExistingPlaylist"):
+    if not path.exists():
         return []
-    text = OUTPUT.read_text(encoding="utf-8", errors="ignore")
+    text = path.read_text(encoding="utf-8", errors="ignore")
     out = []
     meta = None
     vlc_ua, vlc_ref = "", ""
@@ -1878,7 +1899,7 @@ def load_existing_playlist_candidates():
                 "tvg_id": clean_tvg_id(attr("tvg-id")),
                 "group": attr("group-title") or "Others",
                 "lang": normalize_lang_code(attr("tvg-language") or attr("language")),
-                "source": "ExistingPlaylist",
+                "source": source_tag,
                 "from_existing_playlist": True,
             }
             vlc_ua, vlc_ref = "", ""
@@ -1903,6 +1924,15 @@ def load_existing_playlist_candidates():
             meta = None
             vlc_ua, vlc_ref = "", ""
     return out
+
+
+
+def load_existing_playlist_candidates():
+    return load_m3u_candidates_from_path(OUTPUT, source_tag="ExistingPlaylist")
+
+
+def load_dead_backup_candidates():
+    return load_m3u_candidates_from_path(DEAD_LINKS_BACKUP, source_tag="DeadBackupRetry")
 
 
 def main():
@@ -1936,6 +1966,11 @@ def main():
         if existing_links:
             log(f"[Preserve-Existing] Ager playlist.m3u theke {len(existing_links)} ti link check-pool e jukto kora holo; live test e dead holei shudhu bad jabe.")
             pool.extend(existing_links)
+
+        dead_retry_links = load_dead_backup_candidates()
+        if dead_retry_links:
+            log(f"[Dead-Retry] Ager {DEAD_LINKS_BACKUP} theke {len(dead_retry_links)} ti dead link punoray check-pool e jukto kora holo.")
+            pool.extend(dead_retry_links)
 
         priority_keys = load_missing_priority_keys()
         if priority_keys:
@@ -2030,6 +2065,74 @@ def main():
 
     cnt = Counter(c["group"] for c in alive)
     log("Language & Category wise high-speed channel: " + ", ".join(f"{g}: {n}" for g, n in cnt.most_common()))
+
+    # Separate dead/slow links from this check cycle and track retry attempts.
+    # If a dead link still fails after MAX_DEAD_RETRY_RUNS search cycles, remove it permanently.
+    retry_state = load_dead_retry_state()
+    alive_clean_urls = {clean_stream_url(c["url"].split("|")[0].strip()) for c in alive}
+    for au in alive_clean_urls:
+        retry_state.pop(au, None)
+
+    dead_entries = []
+    seen_dead = set()
+    permanently_dropped_count = 0
+
+    for c in items:
+        if not c.get("checked") or c.get("alive"):
+            continue
+        clean_u = clean_stream_url(c["url"].split("|")[0].strip())
+        if not clean_u or clean_u in alive_clean_urls or clean_u in seen_dead:
+            continue
+        grp = classify_by_language_and_name(c)
+        if grp not in ALLOWED_GROUPS:
+            if c.get("priority_missing"):
+                grp = "Bangladesh"
+            else:
+                continue
+        seen_dead.add(clean_u)
+
+        prev_fails = int(retry_state.get(clean_u, {}).get("fail_runs", 0) or 0)
+        new_fails = prev_fails + 1
+        if new_fails > MAX_DEAD_RETRY_RUNS:
+            retry_state.pop(clean_u, None)
+            permanently_dropped_count += 1
+            continue
+
+        retry_state[clean_u] = {
+            "fail_runs": new_fails,
+            "last_reason": c.get("reason", "dead"),
+            "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+        }
+
+        c_copy = dict(c)
+        c_copy["group"] = grp
+        tid = clean_tvg_id(c_copy.get("tvg_id", "")).lower()
+        tid_base = tid.split("@")[0]
+        if tid in id_to_name:
+            c_copy["name"] = id_to_name[tid]
+        elif tid_base in id_to_name:
+            c_copy["name"] = id_to_name[tid_base]
+        else:
+            c_copy["name"] = clean_display_name(c_copy["name"])
+        if not is_garbage_channel_name(c_copy["name"]):
+            dead_entries.append(c_copy)
+
+    # Prune stale entries from retry_state that are no longer in dead_entries
+    valid_dead_urls = {clean_stream_url(d["url"].split("|")[0].strip()) for d in dead_entries}
+    for k in list(retry_state.keys()):
+        if k not in valid_dead_urls:
+            retry_state.pop(k, None)
+
+    save_dead_retry_state(retry_state)
+    if permanently_dropped_count:
+        log(f"[Dead-Expired] {MAX_DEAD_RETRY_RUNS} ti poroborti search e active na paoay {permanently_dropped_count} ti dead link permanently remove kora holo.")
+
+    if dead_entries:
+        dead_entries.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else 99, c["name"].lower()))
+        write_playlist(dead_entries, DEAD_LINKS_BACKUP)
+        log(f"[Dead-Separated] {len(dead_entries)} ti dead/slow link {DEAD_LINKS_BACKUP} e alada kora holo (poroborti search e abar check hobe).")
+    else:
+        DEAD_LINKS_BACKUP.unlink(missing_ok=True)
 
     write_playlist(alive, OUTPUT)
     write_source_report(alive)
