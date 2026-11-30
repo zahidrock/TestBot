@@ -17,6 +17,8 @@ from collections import Counter
 from pathlib import Path
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
+ENABLE_GITHUB_API = os.getenv("ENABLE_GITHUB_API", "1").strip().lower() in ("1", "true", "yes")
+
 OUT_REPORT_JSON = Path("analyzed_scripts_report.json")
 OUT_SCRAPER_PY = Path("synthesized_channel_scraper.py")
 
@@ -117,6 +119,9 @@ def is_script_source_endpoint(url):
 
 
 def collect_scripts_from_github():
+    if not ENABLE_GITHUB_API:
+        log("[Zero-GH-API] GitHub API skipped in script_analyzer_builder to avoid GitHub API limits.")
+        return []
     scripts = []
     seen_repos = set()
 
@@ -133,7 +138,7 @@ def collect_scripts_from_github():
         except Exception:
             continue
 
-        for repo in data.get("items", [])[:8]:
+        for repo in data.get("items", [])[:5]:
             full_name = repo.get("full_name", "")
             branch = repo.get("default_branch", "main")
             if not full_name or full_name in seen_repos:
@@ -153,7 +158,7 @@ def collect_scripts_from_github():
                         "code": code_txt,
                     })
                     break
-        time.sleep(2.0)
+        time.sleep(3.2)
 
     return scripts
 
