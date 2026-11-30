@@ -25,11 +25,13 @@ jobs:
       - name: Discover IPTV Sources
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_GITHUB_API: "1"
         run: python discover_sources.py
 
       - name: Analyze External Scraper Scripts & Build Collector
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_GITHUB_API: "1"
         run: |
           python script_analyzer_builder.py
           if [ -f synthesized_channel_scraper.py ]; then
