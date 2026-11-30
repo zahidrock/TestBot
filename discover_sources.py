@@ -349,7 +349,7 @@ class GitHubAPIClient:
                     else:
                         wait_sec = min(18 * (2 ** attempt) + random.uniform(1, 4), 60)
                     if attempt < retries:
-                        log(f"[Queue Backoff {e.code}] {category} limit -> {int(wait_sec)}s wait...")
+                        log(f"[Pacing {e.code}] {category} pacing -> {int(wait_sec)}s wait...")
                         time.sleep(wait_sec)
                         continue
                     return {}
@@ -482,7 +482,7 @@ def crawl_forks_and_owners(gh, found, seed_repos):
                     add_repo_item(found, fk, is_auto_bot=True)
                     owners_seen.add(fk["full_name"].split("/")[0])
 
-    for owner in list(owners_seen)[:45]:
+    for owner in list(owners_seen)[:60]:
         if owner.lower() in ("iptv-org", "free-tv"):
             continue
         urepos = gh.get(f"https://api.github.com/users/{owner}/repos?sort=pushed&per_page=100", min_delay=1.1, retries=1, category="core")
@@ -562,7 +562,7 @@ def search_github(gh, slot_idx):
     for q in active_repo_queries:
         for page in (1, 2):
             url = f"https://api.github.com/search/repositories?q={urllib.parse.quote(q)}&sort=updated&per_page=100&page={page}"
-            data = gh.get(url, min_delay=4.6, retries=2, category="search")
+            data = gh.get(url, min_delay=5.0, retries=1, category="search")
             items = data.get("items", []) if isinstance(data, dict) else []
             if not items:
                 break
@@ -572,11 +572,11 @@ def search_github(gh, slot_idx):
                 break
 
     if GITHUB_TOKEN:
-        active_code_queries = get_sequential_slot_slice(CODE_SIGNATURE_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=2)
+        active_code_queries = get_sequential_slot_slice(CODE_SIGNATURE_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=1)
         log(f"[Sequential-Code-Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS}] {len(active_code_queries)}/{len(CODE_SIGNATURE_QUERIES)} ti code signature query check hocche...")
         for cq in active_code_queries:
             c_url = f"https://api.github.com/search/code?q={urllib.parse.quote(cq)}&per_page=100&page=1"
-            c_data = gh.get(c_url, min_delay=8.8, retries=2, category="code_search")
+            c_data = gh.get(c_url, min_delay=12.5, retries=1, category="code_search")
             c_items = c_data.get("items", []) if isinstance(c_data, dict) else []
             for item in c_items:
                 repo_obj = item.get("repository", {})
@@ -596,7 +596,7 @@ def search_github(gh, slot_idx):
     bd_in_seeds = [
         fn for fn in found
         if any(k in fn.lower() for k in ("bd", "bangla", "bdix", "india", "hindi", "kolkata", "jalsha", "zee", "sports", "ott"))
-    ][:20]
+    ][:25]
     crawl_forks_and_owners(gh, found, bd_in_seeds)
     return found
 
@@ -785,7 +785,7 @@ def discover():
         if isinstance(tree_data, dict) and tree_data.get("tree"):
             repo_trees[repo] = tree_data["tree"]
         scanned_trees += 1
-        if scanned_trees >= 120:
+        if scanned_trees >= 160:
             log(f"[TreeScan] Rate-limit safe cap ({scanned_trees} trees) reached for this slot.")
             break
         if scanned_trees % 40 == 0:
