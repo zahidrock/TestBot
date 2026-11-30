@@ -28,6 +28,7 @@ HEALTH_FILE = Path("source_health.json")
 SLEEPING_FILE = Path("sleeping_sources.json")
 CHECKPOINT_FILE = Path("check_checkpoint.json")
 MISSING_CUSTOM_FILE = Path("missing_custom.txt")
+SYNTH_PLAYLIST_FILE = Path("synthesized_channels.m3u")
 
 WORKERS = 220
 CHECK_TIMEOUT = 3.0
@@ -1274,7 +1275,7 @@ NOISE = {
 SOURCE_RANK = {
     "AynaOTT": 0, "JagoBD": 1, "FAST-TV": 2, "IPTV-org": 3,
     "GitHub": 4, "GitLab": 5, "Codeberg": 6, "Bitbucket": 7, "HuggingFace": 8,
-    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11, "ExistingPlaylist": 12, "DeadBackupRetry": 13
+    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11, "ExistingPlaylist": 12, "DeadBackupRetry": 13, "SynthesizedScraper": 14
 }
 
 CANONICAL_ALIASES = {
@@ -2004,6 +2005,12 @@ def main():
         if dead_retry_links:
             log(f"[Dead-Retry] Ager {DEAD_LINKS_BACKUP} theke {len(dead_retry_links)} ti dead link punoray check-pool e jukto kora holo.")
             pool.extend(dead_retry_links)
+
+        if SYNTH_PLAYLIST_FILE.exists():
+            synth_links = load_m3u_candidates_from_path(SYNTH_PLAYLIST_FILE, source_tag="SynthesizedScraper")
+            if synth_links:
+                log(f"[Synth-Pool] {SYNTH_PLAYLIST_FILE} theke {len(synth_links)} ti link check-pool e neya holo.")
+                pool.extend(synth_links)
 
         priority_keys = load_missing_priority_keys()
         if priority_keys:
