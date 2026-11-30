@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="aynaott-deepto-tv" tvg-name="Deepto TV" tvg-logo="" group-title="Bangladesh",Deepto TV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=https://web.aynaott.com/
+https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8
