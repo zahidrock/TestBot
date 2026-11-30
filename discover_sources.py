@@ -812,6 +812,7 @@ def discover():
                 script_paths.append(path)
 
         upstream = set()
+        extra_found_playlists = set()
         self_repo_prefix = f"raw.githubusercontent.com/{repo.lower()}/"
         for sp in script_paths[:max_scripts]:
             raw_code_url = f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(sp)}"
@@ -821,6 +822,10 @@ def discover():
                     clean_u = found_url.rstrip(".,;\'\")}]").split("?")[0]
                     if is_syntactically_valid_url(clean_u, self_repo_prefix):
                         upstream.add(clean_u)
+                        if clean_u.lower().endswith((".m3u", ".m3u8")) and len(extra_found_playlists) < 60:
+                            extra_found_playlists.add(clean_u)
+        if extra_found_playlists:
+            repo_info["playlists"] = sorted(set(repo_info["playlists"]) | extra_found_playlists)[:max_pl]
         repo_info["upstream_sources"] = sorted(upstream)
         return repo_info
 
