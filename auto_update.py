@@ -630,7 +630,7 @@ def extract_jagobd_streams_from_text(text_blob):
     for _fn, arr in re.findall(
             r"function\s+\w+\s*\([^)]*\)\s*\{[^\}]*?return\s*\(?\s*\[([^\]]+)\]\s*\.join\(\s*[\x27\"\`][^\x27\"\`]*[\x27\"\`]\s*\)\s*\)?",
             unescaped, re.S | re.I):
-        val = "".join(x.strip().strip("\x27\"\`") for x in arr.split(",")).strip()
+        val = "".join(x.strip().strip('\'"`') for x in arr.split(",")).strip()
         if ".m3u8" in val or ".stream" in val:
             found.append(val)
 
@@ -667,10 +667,10 @@ def scrape_jagobd():
             "/disclaimer", "dmca", "terms", "advertise", "copyright", "author", "search"
         ]
         seen = set()
-        for url, content in re.findall(
+        for url, attrs, inner_html in re.findall(
                 r"<a\s+[^>]*href=[\x27\"](https?://(?:www\.)?jagobd\.com/[^\x27\"#?]+)[\x27\"]([^>]*)>(.*?)</a>",
                 html, re.S | re.I):
-            _attrs, content = content, content
+            content = f"{attrs} {inner_html}"
             url = url.rstrip("/")
             low_u = url.lower()
             if url in seen or any(x in low_u for x in skip):
