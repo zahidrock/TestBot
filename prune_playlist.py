@@ -339,6 +339,30 @@ def pick_best_per_key(candidates):
     return candidates[0]
 
 
+DEAD_BACKUP_FILE = Path("dead_channels_backup.m3u")
+
+
+def load_dead_backup_entries():
+    return parse_existing_m3u(DEAD_BACKUP_FILE)
+
+
+def save_dead_backup_entries(entries):
+    if not entries:
+        DEAD_BACKUP_FILE.unlink(missing_ok=True)
+        return
+    write_entries(entries, DEAD_BACKUP_FILE)
+
+
+def upsert_dead_backup(dead_map, entry, reason=""):
+    # Store entry keyed by normalized channel name (keep latest/manual or first dead entry cleanly)
+    nk = norm_key(entry["name"])
+    if not nk:
+        return
+    cloned = clone_entry(entry)
+    cloned["dead_reason"] = reason
+    dead_map[nk] = cloned
+
+
 def main():
     t_start = time.time()
     main_entries = parse_existing_m3u(PLAYLIST_FILE)
@@ -365,10 +389,18 @@ def main():
         cand_list.sort(key=lambda x: x.get("priority", 4))
         first_check_list.append((nk, cand_list[0]))
 
+    existing_dead_backup = load_dead_backup_entries()
+    dead_backup_map = {}
+    for de in existing_dead_backup:
+        dnk = norm_key(de["name"])
+        if dnk and dnk not in dead_backup_map:
+            dead_backup_map[dnk] = clone_entry(de)
+
     alive_by_key = {}
     dead_or_missing_keys = set()
     dead_urls = set()
     had_dead_custom_link = False
+    restored_from_backup_keys = set()
 
     if first_check_list:
         log(f"[Custom-First] {len(first_check_list)} ti custom channel link age check hocche...")
@@ -381,11 +413,31 @@ def main():
                     e["latency"] = lat
                     e["kbps"] = kbps
                     alive_by_key[nk] = e
+                    dead_backup_map.pop(nk, None)
                 else:
                     had_dead_custom_link = True
                     dead_urls.add(e["url"])
                     dead_or_missing_keys.add(nk)
-                    log(f"[Custom-Dead] {e['name']} -> dead/slow ({reason}), priority order-e replacement khoja hobe.")
+                    upsert_dead_backup(dead_backup_map, e, reason)
+                    log(f"[Custom-Dead] {e['name']} -> dead/slow ({reason}), {DEAD_BACKUP_FILE} e save o replacement khoja hobe.")
+
+    # Check dead_channels_backup.m3u: if a link was manually replaced or revived & is now alive, restore it!
+    if dead_backup_map:
+        log(f"[Dead-Backup-Check] {DEAD_BACKUP_FILE} theke {len(dead_backup_map)} ti channel link check hocche...")
+        with ThreadPoolExecutor(max_workers=min(WORKERS, len(dead_backup_map))) as ex:
+            b_fut_map = {ex.submit(verify_entry, be): (bnk, be) for bnk, be in dead_backup_map.items()}
+            for f in as_completed(b_fut_map):
+                bnk, be = b_fut_map[f]
+                ok, lat, kbps, _reason = f.result()
+                if ok:
+                    be["latency"] = lat
+                    be["kbps"] = kbps
+                    be["priority"] = detect_entry_priority(be)
+                    alive_by_key[bnk] = be
+                    dead_or_missing_keys.discard(bnk)
+                    restored_from_backup_keys.add(bnk)
+                    dead_backup_map.pop(bnk, None)
+                    log(f"[Restored-From-Backup] {be['name']} -> {DEAD_BACKUP_FILE} theke active link restore kora holo!")
 
     # Any wanted channel from custom_channels.txt not yet alive -> needs lookup in priority order
     for nk, _raw_nm in wanted_channels:
@@ -452,6 +504,16 @@ def main():
     write_entries(single_custom, CUSTOM_PLAYLIST_FILE)
     found_keys = {norm_key(e["name"]) for e in single_custom}
     still_missing = [raw_nm for nk, raw_nm in wanted_channels if nk not in found_keys]
+
+    # Persist dead_channels_backup.m3u (only keep entries not restored into playlist_custom.m3u)
+    remaining_backup = [
+        dead_backup_map[k]
+        for k in dead_backup_map
+        if k not in found_keys and k not in restored_from_backup_keys
+    ]
+    save_dead_backup_entries(remaining_backup)
+    if remaining_backup:
+        log(f"[Dead-Backup] {len(remaining_backup)} ti dead/pending channel link {DEAD_BACKUP_FILE} e rakha hoyeche.")
     missing_list_file = Path("missing_custom.txt")
     Path("missing_custom.flag").unlink(missing_ok=True)
     Path("missing_custom.txt").unlink(missing_ok=True)
