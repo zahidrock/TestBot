@@ -1240,7 +1240,7 @@ NOISE = {
 SOURCE_RANK = {
     "AynaOTT": 0, "JagoBD": 1, "FAST-TV": 2, "IPTV-org": 3,
     "GitHub": 4, "GitLab": 5, "Codeberg": 6, "Bitbucket": 7, "HuggingFace": 8,
-    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11
+    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11, "ExistingPlaylist": 12
 }
 
 CANONICAL_ALIASES = {
@@ -1857,6 +1857,54 @@ def is_priority_missing_channel(ch):
     return bool(nk and nk in m_keys)
 
 
+def load_existing_playlist_candidates():
+    if not OUTPUT.exists():
+        return []
+    text = OUTPUT.read_text(encoding="utf-8", errors="ignore")
+    out = []
+    meta = None
+    vlc_ua, vlc_ref = "", ""
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line == "#EXTM3U":
+            continue
+        if line.startswith("#EXTINF"):
+            def attr(k):
+                m = re.search(rf'{k}="([^"]*)"', line, re.I)
+                return m.group(1).strip() if m else ""
+            name = line.rsplit(",", 1)[-1].strip() if "," in line else "Unknown"
+            meta = {
+                "name": name,
+                "tvg_id": clean_tvg_id(attr("tvg-id")),
+                "group": attr("group-title") or "Others",
+                "lang": normalize_lang_code(attr("tvg-language") or attr("language")),
+                "source": "ExistingPlaylist",
+                "from_existing_playlist": True,
+            }
+            vlc_ua, vlc_ref = "", ""
+        elif line.startswith("#EXTVLCOPT:"):
+            opt = line.split(":", 1)[1].strip()
+            if opt.lower().startswith("http-user-agent="):
+                vlc_ua = opt.split("=", 1)[1].strip()
+            elif opt.lower().startswith("http-referrer="):
+                vlc_ref = opt.split("=", 1)[1].strip()
+        elif meta and not line.startswith("#"):
+            if re.match(r"^https?://", line):
+                full_u = clean_stream_url(line)
+                if "|" not in full_u and (vlc_ua or vlc_ref):
+                    parts = []
+                    if vlc_ua:
+                        parts.append(f"User-Agent={vlc_ua}")
+                    if vlc_ref:
+                        parts.append(f"Referer={vlc_ref}")
+                    full_u = f"{full_u}|{'&'.join(parts)}"
+                meta["url"] = full_u
+                out.append(meta)
+            meta = None
+            vlc_ua, vlc_ref = "", ""
+    return out
+
+
 def main():
     start_time = time.time()
     id_to_name = fetch_official_channel_names()
@@ -1884,6 +1932,11 @@ def main():
             except Exception as e:
                 log(f"[{name}] error: {e}")
 
+        existing_links = load_existing_playlist_candidates()
+        if existing_links:
+            log(f"[Preserve-Existing] Ager playlist.m3u theke {len(existing_links)} ti link check-pool e jukto kora holo; live test e dead holei shudhu bad jabe.")
+            pool.extend(existing_links)
+
         priority_keys = load_missing_priority_keys()
         if priority_keys:
             log(f"[Priority-Missing] missing_custom.txt theke {len(priority_keys)} ti missing channel high priority te khoja hocche.")
@@ -1892,7 +1945,9 @@ def main():
         for c in pool:
             raw = clean_stream_url(c["url"].split("|")[0].strip())
             is_prio = bool(priority_keys and norm(c.get("name", "")) in priority_keys)
-            if not raw or raw in seen:
+            if not raw:
+                continue
+            if raw in seen:
                 continue
             if not is_prio and is_blocked_or_non_tv(c):
                 continue
