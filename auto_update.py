@@ -31,8 +31,8 @@ MISSING_CUSTOM_FILE = Path("missing_custom.txt")
 
 WORKERS = 220
 CHECK_TIMEOUT = 3.0
-MAX_MANIFEST_LATENCY = 2.2
-MIN_CHUNK_KBPS = 25.0
+MAX_MANIFEST_LATENCY = 2.8
+MIN_CHUNK_KBPS = 20.0
 MAX_LINKS_PER_CHANNEL = None
 MIN_KEEP_RATIO = 0.1
 
@@ -221,6 +221,34 @@ DROP_SUBSTRING_KEYWORDS = (
     "naturaleza salvaje", "méxico travel", "thai pbs", "poland", "iran independent",
     "omroep zeeland"
 )
+
+HOST_TEMP_COOLDOWN = {}
+HOST_ISSUE_COUNTS = Counter()
+HOST_COOLDOWN_LOCK = threading.Lock()
+HOST_COOLDOWN_SECONDS = 900  # 15 mins temporary cool-down on repeated 403/429/timeout
+
+
+def is_host_in_cooldown(host):
+    if not host:
+        return False
+    if host in DEAD_HOSTS:
+        return True
+    until = HOST_TEMP_COOLDOWN.get(host, 0.0)
+    if until and time.time() < until:
+        return True
+    return False
+
+
+def record_host_issue(host, reason_str=""):
+    if not host:
+        return
+    low_r = (reason_str or "").lower()
+    if any(k in low_r for k in ("403", "429", "timeout", "timed out")):
+        with HOST_COOLDOWN_LOCK:
+            HOST_ISSUE_COUNTS[host] += 1
+            if HOST_ISSUE_COUNTS[host] >= 4:
+                HOST_TEMP_COOLDOWN[host] = time.time() + HOST_COOLDOWN_SECONDS
+
 
 DEAD_HOSTS = set()
 DEAD_HOST_LOCK = threading.Lock()
@@ -1053,8 +1081,8 @@ def check_stream(raw_url, timeout=CHECK_TIMEOUT):
         url = clean_stream_url(raw_url)
 
     host = urllib.parse.urlparse(url).netloc.lower()
-    if host in DEAD_HOSTS:
-        return False, 0, "dead host (cached)", UA, "", 0.0
+    if is_host_in_cooldown(host):
+        return False, 0, "host cooling/dead (cached)", UA, "", 0.0
 
     exp_m = re.search(r"(?:exp|expires)=(\d{10})", url, re.I)
     if exp_m and int(exp_m.group(1)) < int(time.time()) + 7200:
@@ -1132,11 +1160,15 @@ def check_stream(raw_url, timeout=CHECK_TIMEOUT):
                 reason = "not an m3u8 live stream"
         except urllib.error.HTTPError as e:
             reason = f"HTTP {e.code}"
+            record_host_issue(host, reason)
             if e.code in (404, 410, 451):
                 return False, 0, reason, ua, "", 0.0
+            if e.code in (401, 403, 429) and idx + 1 < len(uas):
+                continue
         except urllib.error.URLError as e:
             msg = str(e.reason)
             reason = "timeout" if "timed out" in msg.lower() else f"connect: {msg[:35]}"
+            record_host_issue(host, reason)
             if "name or service not known" in msg.lower() or "errno -2" in msg.lower() or "errno 111" in msg.lower():
                 with DEAD_HOST_LOCK:
                     HOST_FAIL_COUNTS[host] += 1
@@ -1147,6 +1179,7 @@ def check_stream(raw_url, timeout=CHECK_TIMEOUT):
                 break
         except TimeoutError:
             reason = "timeout"
+            record_host_issue(host, reason)
         except Exception as e:
             reason = f"error: {type(e).__name__}"
             break
