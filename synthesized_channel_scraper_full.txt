@@ -19,10 +19,45 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+DEFAULT_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.75 Safari/537.36"
 
 # Learned scraping endpoints (API / web pages / directories) from analyzed scripts
 LEARNED_SCRAPE_ENDPOINTS = [
+    "https://thetvapp.to",
+    "http://drewlive24.duckdns.org",
+    "https://webtv.nettv.com.np/",
+    "https://webtv.nettv.com.np",
+    "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
+    "https://ott-livetv-resources.geniustv.geniussystems.com.np/subscriber/livetv/v1/namespaces/",
+    "https://v2.redeitv.com.br/channels?sort=recent",
+    "https://v2.redeitv.com.br/",
+    "https://livetvmax.com/channels/videoland-sports/",
+    "https://livetvmax.com/channels/elta-sports1/",
+    "https://livetvmax.com/channels/elta-sports2/",
+    "https://livetvmax.com/channels/dazn1/",
+    "https://livetvmax.com/channels/dazn2/",
+    "http://tv.arrownetsylhet.com/",
+    "http://176.119.29.52/live/$",
+    "http://freeiptv25.netlify.app/live/$",
+    "https://api.ipify.org",
+    "https://gitee.com/xxy002/zhiboyuan/raw/master/zby.txt",
+    "https://gitcode.net/MZ011/BHJK/-/raw/master/BHZB1.txt",
+    "http://47.99.102.252/live.txt",
+    "http://ttkx.live",
+    "http://117.72.68.25",
+    "https://live.fanmingming.com/e.xml,https://epg.112114.xyz/pp.xml.gz,https://assets.livednow.com/epg.xml",
+    "http://tonkiang.us",
+    "https://tinyurl.com",
+    "https://www.vavoo.tv/api/app/ping",
+    "https://vavoo.to/mediahubmx-resolve.json",
+    "https://daddylive.sx/",
+    "https://mfp.com",
+    "https://tvproxy.com",
+    "https://vavoo.to/vavoo-iptv/play/277580225585f503fbfc87",
+    "http://rihou.cc",
+    "http://ox.my.to/8/3199728.txt",
+    "https://qu.ax/MWZsS.txt",
+    "http://gg.7749.org/z/i/gdss.txt",
 ]
 
 STREAM_URL_RE = re.compile(r"https?://[^\s\'\"<>`\\)]+?\.m3u8(?:\?[^\s\'\"<>`\\)]*)?", re.I)

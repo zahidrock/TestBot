@@ -1,1 +1,2729 @@
 #EXTM3U
+#EXTINF:-1 tvg-name="65D32Fee" group-title="Synthesized",65D32Fee
+https://video01.brascast.com/65d32fee/65d32fee/playlist.m3u8
+#EXTINF:-1 tvg-name="Agroplus" group-title="Synthesized",Agroplus
+https://origin2.epgbr.com.br/live/agroplus/index.m3u8
+#EXTINF:-1 tvg-name="Stefany3846" group-title="Synthesized",Stefany3846
+https://Stmv1.samcast.com.br/stefany3846/stefany3846/playlist.m3u8
+#EXTINF:-1 tvg-name="Junior5083" group-title="Synthesized",Junior5083
+https://Stmv1.samcast.com.br/junior5083/junior5083/playlist.m3u8
+#EXTINF:-1 tvg-name="Gafeab" group-title="Synthesized",Gafeab
+https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8
+#EXTINF:-1 tvg-name="Giatv 211141" group-title="Synthesized",Giatv 211141
+https://183.giatvcdn.com/giatvplayout7/giatv-211141/playlist.m3u8
+#EXTINF:-1 tvg-name="Coletivatv" group-title="Synthesized",Coletivatv
+https://video02.logicahost.com.br/coletivatv/coletivatv/playlist.m3u8
+#EXTINF:-1 tvg-name="Crntv" group-title="Synthesized",Crntv
+https://stmv7.voxtvhd.com.br/crntv/crntv/playlist.m3u8
+#EXTINF:-1 tvg-name="Rbsattv" group-title="Synthesized",Rbsattv
+https://stmv.jnbhost.com.br/rbsattv/rbsattv/playlist.m3u8
+#EXTINF:-1 tvg-name="Alvaro9088" group-title="Synthesized",Alvaro9088
+https://stmv8.samcast.com.br/alvaro9088/alvaro9088/playlist.m3u8
+#EXTINF:-1 tvg-name="Xtremetv" group-title="Synthesized",Xtremetv
+https://video11.logicahost.com.br/xtremetv/xtremetv/playlist.m3u8
+#EXTINF:-1 tvg-name="Fundacao 2110" group-title="Synthesized",Fundacao 2110
+https://cdn-fundacao-2110.ciclano.io:1443/fundacao-2110/fundacao-2110/playlist.m3u8
+#EXTINF:-1 tvg-name="Flavio8394" group-title="Synthesized",Flavio8394
+https://srv1.zcast.com.br/flavio8394/flavio8394/playlist.m3u8
+#EXTINF:-1 tvg-name="Vicaprotv" group-title="Synthesized",Vicaprotv
+https://stmv2.srvif.com/vicaprotv/vicaprotv/playlist.m3u8
+#EXTINF:-1 tvg-name="Rede1250" group-title="Synthesized",Rede1250
+https://video01.brascast.com/rede1250/rede1250/playlist.m3u8
+#EXTINF:-1 tvg-name="Scctv" group-title="Synthesized",Scctv
+https://srv1.zcast.com.br/scctv/scctv/playlist.m3u8
+#EXTINF:-1 tvg-name="1990" group-title="Synthesized",1990
+https://stmv4.voxtvhd.com.br/1990/1990/playlist.m3u8
+#EXTINF:-1 tvg-name="Leandroantonio7386" group-title="Synthesized",Leandroantonio7386
+https://Stmv1.samcast.com.br/leandroantonio7386/leandroantonio7386/playlist.m3u8
+#EXTINF:-1 tvg-name="Clictribuna" group-title="Synthesized",Clictribuna
+https://srv3.zcast.com.br/clictribuna/clictribuna/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvnovaweb" group-title="Synthesized",Tvnovaweb
+https://video04.logicahost.com.br/tvnovaweb/tvnovaweb/playlist.m3u8
+#EXTINF:-1 tvg-name="Agitomax" group-title="Synthesized",Agitomax
+https://stmv2.samcast.com.br/agitomax/agitomax/playlist.m3u8
+#EXTINF:-1 tvg-name="Canaanews" group-title="Synthesized",Canaanews
+https://video10.logicahost.com.br/canaanews/canaanews/playlist.m3u8
+#EXTINF:-1 tvg-name="Play" group-title="Synthesized",Play
+https://aovivo.ribeiraowebnews.com.br/hls/play.m3u8
+#EXTINF:-1 tvg-name="Tvgalinhachoca" group-title="Synthesized",Tvgalinhachoca
+https://stmv4.voxtvhd.com.br/tvgalinhachoca/tvgalinhachoca/playlist.m3u8
+#EXTINF:-1 tvg-name="Rbti4" group-title="Synthesized",Rbti4
+https://tv.rbti.tv.br/rbti4/index.m3u8
+#EXTINF:-1 tvg-name="Rbti2" group-title="Synthesized",Rbti2
+https://tv.rbti.tv.br/rbti2/index.m3u8
+#EXTINF:-1 tvg-name="Rbti1" group-title="Synthesized",Rbti1
+https://tv.rbti.tv.br/rbti1/index.m3u8
+#EXTINF:-1 tvg-name="Comunidadefm" group-title="Synthesized",Comunidadefm
+https://video11.logicahost.com.br/comunidadefm/comunidadefm/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvmetropolefortaleza" group-title="Synthesized",Tvmetropolefortaleza
+https://stmv.webtvninjas.com.br/tvmetropolefortaleza/tvmetropolefortaleza/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvbrasilsinop" group-title="Synthesized",Tvbrasilsinop
+https://stmv7.voxtvhd.com.br/tvbrasilsinop/tvbrasilsinop/playlist.m3u8
+#EXTINF:-1 tvg-name="Metropolitana" group-title="Synthesized",Metropolitana
+https://stream.ecast.com.br/metropolitana/index.m3u8
+#EXTINF:-1 tvg-name="Nova Tv" group-title="Synthesized",Nova Tv
+https://stream.ecast.com.br/nova-tv/index.m3u8
+#EXTINF:-1 tvg-name="Chunklist" group-title="Synthesized",Chunklist
+https://cdn.live.br1.jmvstream.com/w/LVW-8855/LVW8855_u7a7C4Oa4F/chunklist.m3u8
+#EXTINF:-1 tvg-name="8186" group-title="Synthesized",8186
+https://5c483b9d1019c.streamlock.net/8186/8186/playlist.m3u8
+#EXTINF:-1 tvg-name="Channel 35" group-title="Synthesized",Channel 35
+https://sbtnews.maissbt.com/3.m3u8
+#EXTINF:-1 tvg-name="Detetives" group-title="Synthesized",Detetives
+https://video11.logicahost.com.br/detetives/detetives/playlist.m3u8
+#EXTINF:-1 tvg-name="Comedyclub" group-title="Synthesized",Comedyclub
+https://video11.logicahost.com.br/comedyclub/comedyclub/playlist.m3u8
+#EXTINF:-1 tvg-name="Val4355" group-title="Synthesized",Val4355
+https://stmv5.samcast.com.br/val4355/val4355/playlist.m3u8
+#EXTINF:-1 tvg-name="Vidacaxias" group-title="Synthesized",Vidacaxias
+https://srv3.zcast.com.br/vidacaxias/vidacaxias/playlist.m3u8
+#EXTINF:-1 tvg-name="Eroaldo15634" group-title="Synthesized",Eroaldo15634
+https://Stmv1.samcast.com.br/eroaldo15634/eroaldo15634/playlist.m3u8
+#EXTINF:-1 tvg-name="8016" group-title="Synthesized",8016
+https://5cf4a2c2512a2.streamlock.net/8016/8016/playlist.m3u8
+#EXTINF:-1 tvg-name="Play" group-title="Synthesized",Play
+https://sistemavrt2023.vrtchannel.tv.br:3626/hybrid/play.m3u8
+#EXTINF:-1 tvg-name="Play" group-title="Synthesized",Play
+https://stream.ichibansys.com:3230/hybrid/play.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://x1colegal.com/hls/0/stream.m3u8
+#EXTINF:-1 tvg-name="Tvcar" group-title="Synthesized",Tvcar
+https://video11.logicahost.com.br/tvcar/tvcar/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvmetropolecariri" group-title="Synthesized",Tvmetropolecariri
+https://stmv.jnbhost.com.br/tvmetropolecariri/tvmetropolecariri/playlist.m3u8
+#EXTINF:-1 tvg-name="David7639" group-title="Synthesized",David7639
+https://video01.brascast.com/david7639/david7639/playlist.m3u8
+#EXTINF:-1 tvg-name="J1Casa" group-title="Synthesized",J1Casa
+https://stmv6.voxtvhd.com.br/j1casa/j1casa/playlist.m3u8
+#EXTINF:-1 tvg-name="Liberdadebetel" group-title="Synthesized",Liberdadebetel
+https://stmv7.voxtvhd.com.br/liberdadebetel/liberdadebetel/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvpontodeencontro" group-title="Synthesized",Tvpontodeencontro
+https://stmv4.voxtvhd.com.br/tvpontodeencontro/tvpontodeencontro/playlist.m3u8
+#EXTINF:-1 tvg-name="Lvw20715 50E3X2Mcm2" group-title="Synthesized",Lvw20715 50E3X2Mcm2
+https://cdn.live.br1.jmvstream.com/w/LVW-20715/LVW20715_50E3x2MCm2/playlist.m3u8
+#EXTINF:-1 tvg-name="Abc" group-title="Synthesized",Abc
+https://br5093.streamingdevideo.com.br/abc/abc/playlist.m3u8
+#EXTINF:-1 tvg-name="Channel 53" group-title="Synthesized",Channel 53
+https://www.latinasat.com.br/hls/live/stream/index.m3u8
+#EXTINF:-1 tvg-name="Nicktoons" group-title="Synthesized",Nicktoons
+https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8
+#EXTINF:-1 tvg-name="Bnxkids" group-title="Synthesized",Bnxkids
+https://stmv4.voxtvhd.com.br/bnxkids/bnxkids/playlist.m3u8
+#EXTINF:-1 tvg-name="Nbxpipoca" group-title="Synthesized",Nbxpipoca
+https://stmv4.voxtvhd.com.br/nbxpipoca/nbxpipoca/playlist.m3u8
+#EXTINF:-1 tvg-name="Avemaria" group-title="Synthesized",Avemaria
+https://stmv1.srvif.com/avemaria/avemaria/playlist.m3u8
+#EXTINF:-1 tvg-name="Brglobalstation" group-title="Synthesized",Brglobalstation
+https://brglobalstation.duckdns.org:3334/hls/brglobalstation.m3u8
+#EXTINF:-1 tvg-name="Interiorpaulista" group-title="Synthesized",Interiorpaulista
+https://video10.logicahost.com.br/interiorpaulista/interiorpaulista/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvkidmais" group-title="Synthesized",Tvkidmais
+https://stmv1.transmissaodigital.com/tvkidmais/tvkidmais/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvatitudenew" group-title="Synthesized",Tvatitudenew
+https://stmv1.transmissaodigital.com/tvatitudenew/tvatitudenew/playlist.m3u8
+#EXTINF:-1 tvg-name="Qtalchannel" group-title="Synthesized",Qtalchannel
+https://stmv1.transmissaodigital.com/qtalchannel/qtalchannel/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvjudaica" group-title="Synthesized",Tvjudaica
+https://br5093.streamingdevideo.com.br:443/tvjudaica/tvjudaica/playlist.m3u8
+#EXTINF:-1 tvg-name="Lvw10889 2Weznqgi20" group-title="Synthesized",Lvw10889 2Weznqgi20
+https://cdn.live.br1.jmvstream.com/w/LVW-10889/LVW10889_2WEZNQGi20/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvitape" group-title="Synthesized",Tvitape
+https://stream01.msolutionbrasil.com.br/hls/tvitape/live.m3u8
+#EXTINF:-1 tvg-name="Tvriopreto" group-title="Synthesized",Tvriopreto
+https://video02.logicahost.com.br/tvriopreto/tvriopreto/playlist.m3u8
+#EXTINF:-1 tvg-name="Chunklist W1064940839" group-title="Synthesized",Chunklist W1064940839
+https://video09.logicahost.com.br/redebrasiloficial/redebrasiloficial/chunklist_w1064940839.m3u8
+#EXTINF:-1 tvg-name="Tvmontana" group-title="Synthesized",Tvmontana
+https://stmv1.srvif.com/tvmontana/tvmontana/playlist.m3u8
+#EXTINF:-1 tvg-name="Miamivice" group-title="Synthesized",Miamivice
+https://video05.logicahost.com.br/miamivice/miamivice/playlist.m3u8
+#EXTINF:-1 tvg-name="Cinecatastrofe" group-title="Synthesized",Cinecatastrofe
+https://video05.logicahost.com.br/cinecatastrofe/cinecatastrofe/playlist.m3u8
+#EXTINF:-1 tvg-name="Nbxtv" group-title="Synthesized",Nbxtv
+https://stmv7.voxtvhd.com.br/nbxtv/nbxtv/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvalagoinha" group-title="Synthesized",Tvalagoinha
+https://stmv.jnbhost.com.br/tvalagoinha/tvalagoinha/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvbrasilnews" group-title="Synthesized",Tvbrasilnews
+https://stmv.jnbhost.com.br/tvbrasilnews/tvbrasilnews/playlist.m3u8
+#EXTINF:-1 tvg-name="Chunklist W1792520049" group-title="Synthesized",Chunklist W1792520049
+https://v01.taaqui.org/radioforromix/radioforromix/chunklist_w1792520049.m3u8
+#EXTINF:-1 tvg-name="Tvcanalricos" group-title="Synthesized",Tvcanalricos
+https://a.cdni.live/tvcanalricos/tvcanalricos/playlist.m3u8
+#EXTINF:-1 tvg-name="Carla7379" group-title="Synthesized",Carla7379
+https://stmv2.samcast.com.br/carla7379/carla7379/playlist.m3u8
+#EXTINF:-1 tvg-name="Voxtv" group-title="Synthesized",Voxtv
+https://stmv1.samcast.com.br/voxtv/voxtv/playlist.m3u8
+#EXTINF:-1 tvg-name="Lidertvssp" group-title="Synthesized",Lidertvssp
+https://video08.logicahost.com.br/lidertvssp/lidertvssp/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvreconcavo" group-title="Synthesized",Tvreconcavo
+https://video04.logicahost.com.br/tvreconcavo/tvreconcavo/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvtudo" group-title="Synthesized",Tvtudo
+https://tv02.zas.media:1936/tvtudo/tvtudo/playlist.m3u8
+#EXTINF:-1 tvg-name="Lvw8410 Uizovm6Vz1" group-title="Synthesized",Lvw8410 Uizovm6Vz1
+https://cdn.live.br1.jmvstream.com/w/LVW-8410/LVW8410_uiZOVm6vz1/playlist.m3u8
+#EXTINF:-1 tvg-name="Smil:Tvmana Brasil.Smil" group-title="Synthesized",Smil:Tvmana Brasil.Smil
+https://w1.manasat.com:443/tvmana-brasil/smil:tvmana-brasil.smil/playlist.m3u8
+#EXTINF:-1 tvg-name="Redevivaxtv" group-title="Synthesized",Redevivaxtv
+https://video11.logicahost.com.br/redevivaxtv/redevivaxtv/playlist.m3u8
+#EXTINF:-1 tvg-name="Smil:Ktv.Smil" group-title="Synthesized",Smil:Ktv.Smil
+https://w1.manasat.com:443/ktv/smil:ktv.smil/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvpetropolis" group-title="Synthesized",Tvpetropolis
+https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8
+#EXTINF:-1 tvg-name="4430" group-title="Synthesized",4430
+https://stmv1.voxtvhd.com.br/4430/4430/playlist.m3u8
+#EXTINF:-1 tvg-name="Oscarwagnerdesouza1083" group-title="Synthesized",Oscarwagnerdesouza1083
+https://stmv5.samcast.com.br/oscarwagnerdesouza1083/oscarwagnerdesouza1083/playlist.m3u8
+#EXTINF:-1 tvg-name="8054" group-title="Synthesized",8054
+https://5c483b9d1019c.streamlock.net:443/8054/8054/playlist.m3u8
+#EXTINF:-1 tvg-name="Utvitv.Stream" group-title="Synthesized",Utvitv.Stream
+https://utvitv.acessaradios.com.br/utvitv/utvitv.stream/playlist.m3u8
+#EXTINF:-1 tvg-name="Extremotv" group-title="Synthesized",Extremotv
+https://video05.logicahost.com.br/extremotv/extremotv/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvfeliz" group-title="Synthesized",Tvfeliz
+https://video01.logicahost.com.br/tvfeliz/tvfeliz/playlist.m3u8
+#EXTINF:-1 tvg-name="Junior4319" group-title="Synthesized",Junior4319
+https://Stmv1.samcast.com.br/junior4319/junior4319/playlist.m3u8
+#EXTINF:-1 tvg-name="Play" group-title="Synthesized",Play
+https://stream.ichibansys.com:3764/hybrid/play.m3u8
+#EXTINF:-1 tvg-name="Televisaocidadeverde" group-title="Synthesized",Televisaocidadeverde
+https://televisaocidadeverde.brasilstream.com.br/hls/televisaocidadeverde/index.m3u8
+#EXTINF:-1 tvg-name="Keynni6990" group-title="Synthesized",Keynni6990
+https://stmv2.voxtvhd.com.br/keynni6990/keynni6990/playlist.m3u8
+#EXTINF:-1 tvg-name="Novariotv" group-title="Synthesized",Novariotv
+https://video04.logicahost.com.br/novariotv/novariotv/playlist.m3u8
+#EXTINF:-1 tvg-name="Ngrp:Arapuan All" group-title="Synthesized",Ngrp:Arapuan All
+https://5b7f3c45ab7c2.streamlock.net/arapuan/ngrp:arapuan_all/playlist.m3u8
+#EXTINF:-1 tvg-name="Chunklist A28199D1 7C29 459D A498 993Be08420Ef" group-title="Synthesized",Chunklist A28199D1 7C29 459D A498 993Be08420Ef
+https://644398c.ha.azioncdn.net/primary/tvuniversal_480p.sdp/chunklist_a28199d1-7c29-459d-a498-993be08420ef.m3u8
+#EXTINF:-1 tvg-name="Chunklist W545902318" group-title="Synthesized",Chunklist W545902318
+https://cdn-fundacao-2110.ciclano.io:1443/fundacao-2110/fundacao-2110/chunklist_w545902318.m3u8
+#EXTINF:-1 tvg-name="Topmixtv" group-title="Synthesized",Topmixtv
+https://video03.logicahost.com.br/topmixtv/topmixtv/playlist.m3u8
+#EXTINF:-1 tvg-name="Redeqdm" group-title="Synthesized",Redeqdm
+https://stmv1.transmissaodigital.com/redeqdm/redeqdm/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvapostolos" group-title="Synthesized",Tvapostolos
+https://video04.logicahost.com.br/tvapostolos/tvapostolos/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvafolha" group-title="Synthesized",Tvafolha
+https://video01.logicahost.com.br/tvafolha/tvafolha/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvsanta" group-title="Synthesized",Tvsanta
+https://video04.logicahost.com.br/tvsanta/tvsanta/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvencanto" group-title="Synthesized",Tvencanto
+https://stmv.jnbhost.com.br/tvencanto/tvencanto/playlist.m3u8
+#EXTINF:-1 tvg-name="Folha Do Campo" group-title="Synthesized",Folha Do Campo
+https://stmv1.transmissaodigital.com/folha-do-campo/folha-do-campo/playlist.m3u8
+#EXTINF:-1 tvg-name="Adao6116" group-title="Synthesized",Adao6116
+https://stmv2.samcast.com.br/adao6116/adao6116/playlist.m3u8
+#EXTINF:-1 tvg-name="Websptv" group-title="Synthesized",Websptv
+https://video01.logicahost.com.br/websptv/websptv/playlist.m3u8
+#EXTINF:-1 tvg-name="Wtjtvminas" group-title="Synthesized",Wtjtvminas
+https://video02.logicahost.com.br/wtjtvminas/wtjtvminas/playlist.m3u8
+#EXTINF:-1 tvg-name="Brasilhits" group-title="Synthesized",Brasilhits
+https://video01.logicahost.com.br/brasilhits/brasilhits/playlist.m3u8
+#EXTINF:-1 tvg-name="Sitetv" group-title="Synthesized",Sitetv
+https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8
+#EXTINF:-1 tvg-name="Rodrigotvbrusque.Com.Br" group-title="Synthesized",Rodrigotvbrusque.Com.Br
+https://5ad482a77183d.streamlock.net/rodrigotvbrusque.com.br/rodrigotvbrusque.com.br/playlist.m3u8
+#EXTINF:-1 tvg-name="Oriunditv" group-title="Synthesized",Oriunditv
+https://stmv5.samcast.com.br/oriunditv/oriunditv/playlist.m3u8
+#EXTINF:-1 tvg-name="Parecisfmlive" group-title="Synthesized",Parecisfmlive
+https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8?token=10625035048351615000
+#EXTINF:-1 tvg-name="Tvriomadeira" group-title="Synthesized",Tvriomadeira
+https://stmv1.srvif.com/tvriomadeira/tvriomadeira/playlist.m3u8
+#EXTINF:-1 tvg-name="Lvw8538 Kbtz9Umizn" group-title="Synthesized",Lvw8538 Kbtz9Umizn
+https://cdn.jmvstream.com/w/LVW-8538/LVW8538_KBtZ9UMIZn/playlist.m3u8
+#EXTINF:-1 tvg-name="Livestream" group-title="Synthesized",Livestream
+https://56b50ada2d659.streamlock.net/RadioBirikinaTV/livestream/playlist.m3u8?fluxustv.m3u8
+#EXTINF:-1 tvg-name="Pdsertaotv" group-title="Synthesized",Pdsertaotv
+https://5ffab78b24f94.streamlock.net/pdsertaotv/pdsertaotv/playlist.m3u8
+#EXTINF:-1 tvg-name="Migueljunior2043" group-title="Synthesized",Migueljunior2043
+https://Stmv1.samcast.com.br/migueljunior2043/migueljunior2043/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvmarajoara" group-title="Synthesized",Tvmarajoara
+https://tv02.zas.media:1936/tvmarajoara/tvmarajoara/playlist.m3u8
+#EXTINF:-1 tvg-name="Ngrp:Lvw8067 Zffqjxn7Uc All" group-title="Synthesized",Ngrp:Lvw8067 Zffqjxn7Uc All
+https://cdn.jmvstream.com/w/LVW-8067/ngrp:LVW8067_ZffQjxn7UC_all/playlist.m3u8
+#EXTINF:-1 tvg-name="Operacaotbomt.Com" group-title="Synthesized",Operacaotbomt.Com
+https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8
+#EXTINF:-1 tvg-name="Cleuzaviamorena.Com" group-title="Synthesized",Cleuzaviamorena.Com
+https://5ad482a77183d.streamlock.net/cleuzaviamorena.com/cleuzaviamorena.com/playlist.m3u8
+#EXTINF:-1 tvg-name="Fontetv" group-title="Synthesized",Fontetv
+https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvaracati" group-title="Synthesized",Tvaracati
+https://video04.logicahost.com.br/tvaracati/tvaracati/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvpadrecicero" group-title="Synthesized",Tvpadrecicero
+https://video01.logicahost.com.br/tvpadrecicero/tvpadrecicero/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvcidadebrasil" group-title="Synthesized",Tvcidadebrasil
+https://stmv2.samcast.com.br/tvcidadebrasil/tvcidadebrasil/playlist.m3u8
+#EXTINF:-1 tvg-name="Chunklist W174675839" group-title="Synthesized",Chunklist W174675839
+https://56b50ada2d659.streamlock.net/RadioBirikinaTV/livestream/chunklist_w174675839.m3u8?fluxustv.m3u8
+#EXTINF:-1 tvg-name="Tvadoradorgospel" group-title="Synthesized",Tvadoradorgospel
+https://stmv1.voxtvhd.com.br/tvadoradorgospel/tvadoradorgospel/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvjsid" group-title="Synthesized",Tvjsid
+https://video05.logicahost.com.br/tvjsid/tvjsid/playlist.m3u8
+#EXTINF:-1 tvg-name="Paulo4100" group-title="Synthesized",Paulo4100
+https://srv5.zcast.com.br/paulo4100/paulo4100/playlist.m3u8
+#EXTINF:-1 tvg-name="Valmirtv" group-title="Synthesized",Valmirtv
+https://stmv1.srvif.com/valmirtv/valmirtv/playlist.m3u8
+#EXTINF:-1 tvg-name="Chunklist" group-title="Synthesized",Chunklist
+https://cdn.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/chunklist.m3u8
+#EXTINF:-1 tvg-name="Demaistv6503" group-title="Synthesized",Demaistv6503
+https://stmv1.samcast.com.br/demaistv6503/demaistv6503/playlist.m3u8
+#EXTINF:-1 tvg-name="Lvw9716 Hbtqtezcaw" group-title="Synthesized",Lvw9716 Hbtqtezcaw
+https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8
+#EXTINF:-1 tvg-name="Jetsontv" group-title="Synthesized",Jetsontv
+https://stmv1.srvif.com/jetsontv/jetsontv/playlist.m3u8
+#EXTINF:-1 tvg-name="Livestream" group-title="Synthesized",Livestream
+https://5b33b873179a2.streamlock.net:1443/live/livestream/playlist.m3u8
+#EXTINF:-1 tvg-name="Grezzana1839" group-title="Synthesized",Grezzana1839
+https://video01.brascast.com/grezzana1839/grezzana1839/playlist.m3u8
+#EXTINF:-1 tvg-name="Canalaugetv" group-title="Synthesized",Canalaugetv
+https://video01.logicahost.com.br/canalaugetv/canalaugetv/playlist.m3u8
+#EXTINF:-1 tvg-name="Tve" group-title="Synthesized",Tve
+http://200.189.113.201/hls/tve.m3u8
+#EXTINF:-1 tvg-name="Mono" group-title="Synthesized",Mono
+https://isaocorp.cloudecast.com/playtv/mono.m3u8
+#EXTINF:-1 tvg-name="Amazonsat" group-title="Synthesized",Amazonsat
+https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8
+#EXTINF:-1 tvg-name="Petloverstv" group-title="Synthesized",Petloverstv
+https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8
+#EXTINF:-1 tvg-name="Video83070" group-title="Synthesized",Video83070
+https://s1.tvr.ovh/video83070/video83070/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvalpha" group-title="Synthesized",Tvalpha
+https://video05.logicahost.com.br/tvalpha/tvalpha/playlist.m3u8
+#EXTINF:-1 tvg-name="Canalsummittv" group-title="Synthesized",Canalsummittv
+https://stmv2.samcast.com.br/canalsummittv/canalsummittv/playlist.m3u8
+#EXTINF:-1 tvg-name="Agronosso" group-title="Synthesized",Agronosso
+https://video01.logicahost.com.br/agronosso/agronosso/playlist.m3u8
+#EXTINF:-1 tvg-name="Jorgerobertorodriguescardoso1832" group-title="Synthesized",Jorgerobertorodriguescardoso1832
+https://stmv5.samcast.com.br/jorgerobertorodriguescardoso1832/jorgerobertorodriguescardoso1832/playlist.m3u8
+#EXTINF:-1 tvg-name="Novatvi2098" group-title="Synthesized",Novatvi2098
+https://stmv8.samcast.com.br/novatvi2098/novatvi2098/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvavivandonacoes" group-title="Synthesized",Tvavivandonacoes
+https://video04.logicahost.com.br/tvavivandonacoes/tvavivandonacoes/playlist.m3u8
+#EXTINF:-1 tvg-name="Isonata" group-title="Synthesized",Isonata
+https://video04.logicahost.com.br/isonata/isonata/playlist.m3u8
+#EXTINF:-1 tvg-name="Ritlive" group-title="Synthesized",Ritlive
+https://acesso.ecast.site:3648/live/ritlive.m3u8
+#EXTINF:-1 tvg-name="Tvdocarro" group-title="Synthesized",Tvdocarro
+https://tv03.zas.media:1936/tvdocarro/tvdocarro/playlist.m3u8
+#EXTINF:-1 tvg-name="Seventv" group-title="Synthesized",Seventv
+https://stmv1.srvif.com/seventv/seventv/playlist.m3u8
+#EXTINF:-1 tvg-name="Canal09" group-title="Synthesized",Canal09
+https://video01.logicahost.com.br/canal09/canal09/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvmais" group-title="Synthesized",Tvmais
+https://video01.logicahost.com.br/tvmais/tvmais/playlist.m3u8
+#EXTINF:-1 tvg-name="Claudio8701" group-title="Synthesized",Claudio8701
+https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8
+#EXTINF:-1 tvg-name="Beatpapo" group-title="Synthesized",Beatpapo
+https://Stmv1.samcast.com.br/beatpapo/beatpapo/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvportalweb" group-title="Synthesized",Tvportalweb
+https://stmv.webtvninjas.com.br/tvportalweb/tvportalweb/playlist.m3u8
+#EXTINF:-1 tvg-name="Anime" group-title="Synthesized",Anime
+https://stmv1.srvif.com/anime/anime/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvadorando" group-title="Synthesized",Tvadorando
+https://stmv1.srvif.com/tvadorando/tvadorando/playlist.m3u8
+#EXTINF:-1 tvg-name="Jovemtotaltv" group-title="Synthesized",Jovemtotaltv
+https://stmv1.liveplushd.com.br/jovemtotaltv/jovemtotaltv/playlist.m3u8
+#EXTINF:-1 tvg-name="Reisenclubetv" group-title="Synthesized",Reisenclubetv
+https://pop.uniquetv.com.br/hls/reisenclubetv.m3u8
+#EXTINF:-1 tvg-name="Topmixtvfilmes" group-title="Synthesized",Topmixtvfilmes
+https://video01.logicahost.com.br/topmixtvfilmes/topmixtvfilmes/playlist.m3u8
+#EXTINF:-1 tvg-name="6154Fa08 B4C2 4E8F Aba8 1C5A38399D47" group-title="Synthesized",6154Fa08 B4C2 4E8F Aba8 1C5A38399D47
+https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47.m3u8
+#EXTINF:-1 tvg-name="Bemmelhor" group-title="Synthesized",Bemmelhor
+https://video01.logicahost.com.br/bemmelhor/bemmelhor/playlist.m3u8
+#EXTINF:-1 tvg-name="Camaralins" group-title="Synthesized",Camaralins
+https://video04.logicahost.com.br/camaralins/camaralins/playlist.m3u8
+#EXTINF:-1 tvg-name="Topmixtvsertanejooficial" group-title="Synthesized",Topmixtvsertanejooficial
+https://video01.logicahost.com.br/topmixtvsertanejooficial/topmixtvsertanejooficial/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvnoticiasagricolas" group-title="Synthesized",Tvnoticiasagricolas
+https://video09.logicahost.com.br/tvnoticiasagricolas/tvnoticiasagricolas/playlist.m3u8
+#EXTINF:-1 tvg-name="Topmixtvgospelcanal03" group-title="Synthesized",Topmixtvgospelcanal03
+https://video01.logicahost.com.br/topmixtvgospelcanal03/topmixtvgospelcanal03/playlist.m3u8
+#EXTINF:-1 tvg-name="Sbtmutum" group-title="Synthesized",Sbtmutum
+https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8
+#EXTINF:-1 tvg-name="Stve" group-title="Synthesized",Stve
+https://streaming.procergs.com.br:8443/tve/stve/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvgazin" group-title="Synthesized",Tvgazin
+https://video09.logicahost.com.br/tvgazin/tvgazin/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvguaiuba" group-title="Synthesized",Tvguaiuba
+https://stmv3.webtvninjas.com.br/tvguaiuba/tvguaiuba/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvcomsantos" group-title="Synthesized",Tvcomsantos
+https://video01.logicahost.com.br/tvcomsantos/tvcomsantos/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvomindare" group-title="Synthesized",Tvomindare
+https://stmv2.srvif.com/tvomindare/tvomindare/playlist.m3u8
+#EXTINF:-1 tvg-name="Playtvhorse" group-title="Synthesized",Playtvhorse
+https://video04.logicahost.com.br/playtvhorse/playtvhorse/playlist.m3u8
+#EXTINF:-1 tvg-name="Chunklist W112988970" group-title="Synthesized",Chunklist W112988970
+https://5c65286fc6ace.streamlock.net/cancaonova/CancaoNova.stream_720p/chunklist_w112988970.m3u8
+#EXTINF:-1 tvg-name="Bemmaistv01" group-title="Synthesized",Bemmaistv01
+https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
+#EXTINF:-1 tvg-name="Llhls" group-title="Synthesized",Llhls
+https://canalteste.duckdns.org:443/app/tvgrandenatalhdtv/llhls.m3u8
+#EXTINF:-1 tvg-name="Topmixtvgospel01" group-title="Synthesized",Topmixtvgospel01
+https://video01.logicahost.com.br/topmixtvgospel01/topmixtvgospel01/playlist.m3u8
+#EXTINF:-1 tvg-name="Topmixtvpopantigo5" group-title="Synthesized",Topmixtvpopantigo5
+https://video01.logicahost.com.br/topmixtvpopantigo5/topmixtvpopantigo5/playlist.m3u8
+#EXTINF:-1 tvg-name="Marcos3057" group-title="Synthesized",Marcos3057
+https://stmv5.samcast.com.br/marcos3057/marcos3057/playlist.m3u8
+#EXTINF:-1 tvg-name="Webtvni1" group-title="Synthesized",Webtvni1
+https://stmv.webtvninjas.com.br/webtvni1/webtvni1/playlist.m3u8
+#EXTINF:-1 tvg-name="Rodrigo2364" group-title="Synthesized",Rodrigo2364
+https://a.cdni.live/rodrigo2364/rodrigo2364/playlist.m3u8
+#EXTINF:-1 tvg-name="Wordingtv" group-title="Synthesized",Wordingtv
+https://tv02.zas.media:1936/wordingtv/wordingtv/playlist.m3u8
+#EXTINF:-1 tvg-name="Gbsstudio" group-title="Synthesized",Gbsstudio
+https://video05.logicahost.com.br/gbsstudio/gbsstudio/playlist.m3u8
+#EXTINF:-1 tvg-name="Mailson6054" group-title="Synthesized",Mailson6054
+https://stmv.webtvninjas.com.br/mailson6054/mailson6054/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvlifeamerica" group-title="Synthesized",Tvlifeamerica
+https://streaming.cloudecast.com/hls/tvlifeamerica/index.m3u8
+#EXTINF:-1 tvg-name="Cariritv" group-title="Synthesized",Cariritv
+https://video05.logicahost.com.br/cariritv/cariritv/playlist.m3u8
+#EXTINF:-1 tvg-name="Redeblitz" group-title="Synthesized",Redeblitz
+https://video01.logicahost.com.br/redeblitz/redeblitz/playlist.m3u8
+#EXTINF:-1 tvg-name="Internacional Avc1 1800000=10000" group-title="Synthesized",Internacional Avc1 1800000=10000
+https://tvbrasilinternacional-stream.ebc.com.br/INTERNACIONAL-avc1_1800000=10000.m3u8
+#EXTINF:-1 tvg-name="Chunklist W1189538587" group-title="Synthesized",Chunklist W1189538587
+https://tv03.zas.media:1936/tvcristalto/tvcristalto/chunklist_w1189538587.m3u8
+#EXTINF:-1 tvg-name="8008" group-title="Synthesized",8008
+https://5b7f3c45ab7c2.streamlock.net/8008/8008/playlist.m3u8
+#EXTINF:-1 tvg-name="Creativetvbrasil" group-title="Synthesized",Creativetvbrasil
+https://v01.taaqui.org/creativetvbrasil/creativetvbrasil/playlist.m3u8
+#EXTINF:-1 tvg-name="Video28392" group-title="Synthesized",Video28392
+https://tvchannel.tvr.ovh/video28392/video28392/playlist.m3u8
+#EXTINF:-1 tvg-name="Rsplay" group-title="Synthesized",Rsplay
+https://tv03.zas.media:1936/rsplay/rsplay/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvplanaltonorte" group-title="Synthesized",Tvplanaltonorte
+https://pop.uniquetv.com.br/hls/tvplanaltonorte.m3u8
+#EXTINF:-1 tvg-name="Bdctv" group-title="Synthesized",Bdctv
+https://video01.brascast.com/bdctv/bdctv/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvserrana" group-title="Synthesized",Tvserrana
+https://video10.logicahost.com.br/tvserrana/tvserrana/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvhistoria" group-title="Synthesized",Tvhistoria
+https://video10.logicahost.com.br/tvhistoria/tvhistoria/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvmon" group-title="Synthesized",Tvmon
+https://video10.logicahost.com.br/tvmon/tvmon/playlist.m3u8
+#EXTINF:-1 tvg-name="Serieclassic" group-title="Synthesized",Serieclassic
+https://video10.logicahost.com.br/serieclassic/serieclassic/playlist.m3u8
+#EXTINF:-1 tvg-name="Caipira" group-title="Synthesized",Caipira
+https://video10.logicahost.com.br/caipira/caipira/playlist.m3u8
+#EXTINF:-1 tvg-name="Kanucatv" group-title="Synthesized",Kanucatv
+https://video08.logicahost.com.br/kanucatv/kanucatv/playlist.m3u8
+#EXTINF:-1 tvg-name="Lucastv" group-title="Synthesized",Lucastv
+https://stmv1.srvif.com/lucastv/lucastv/playlist.m3u8
+#EXTINF:-1 tvg-name="Vivavida" group-title="Synthesized",Vivavida
+https://stmv1.srvif.com/vivavida/vivavida/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvcidade10" group-title="Synthesized",Tvcidade10
+https://video10.logicahost.com.br/tvcidade10/tvcidade10/playlist.m3u8
+#EXTINF:-1 tvg-name="Neryfm" group-title="Synthesized",Neryfm
+https://stmv8.samcast.com.br/neryfm/neryfm/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvbrasilangola" group-title="Synthesized",Tvbrasilangola
+https://video10.logicahost.com.br/tvbrasilangola/tvbrasilangola/playlist.m3u8
+#EXTINF:-1 tvg-name="Yeeaah" group-title="Synthesized",Yeeaah
+https://srv5.zcast.com.br/yeeaah/yeeaah/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvmaisbrasil" group-title="Synthesized",Tvmaisbrasil
+https://stmv8.samcast.com.br/tvmaisbrasil/tvmaisbrasil/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvmetropolesobral" group-title="Synthesized",Tvmetropolesobral
+https://stmv4.voxtvhd.com.br/tvmetropolesobral/tvmetropolesobral/playlist.m3u8
+#EXTINF:-1 tvg-name="Flavio2481" group-title="Synthesized",Flavio2481
+https://srv4.zcast.com.br/flavio2481/flavio2481/playlist.m3u8
+#EXTINF:-1 tvg-name="Flavio8792" group-title="Synthesized",Flavio8792
+https://srv4.zcast.com.br/flavio8792/flavio8792/playlist.m3u8
+#EXTINF:-1 tvg-name="Edson6164" group-title="Synthesized",Edson6164
+https://srv3.zcast.com.br/edson6164/edson6164/playlist.m3u8
+#EXTINF:-1 tvg-name="Conexaotv" group-title="Synthesized",Conexaotv
+https://pop.uniquetv.com.br/hls/conexaotv.m3u8
+#EXTINF:-1 tvg-name="Tvbanqueta" group-title="Synthesized",Tvbanqueta
+https://video10.logicahost.com.br/tvbanqueta/tvbanqueta/playlist.m3u8
+#EXTINF:-1 tvg-name="Abc" group-title="Synthesized",Abc
+https://br5093.streamingdevideo.com.br:443/abc/abc/playlist.m3u8
+#EXTINF:-1 tvg-name="Channel 220" group-title="Synthesized",Channel 220
+https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8
+#EXTINF:-1 tvg-name="Clagpl2" group-title="Synthesized",Clagpl2
+https://stmv1.paineldevideo.com.br/clagpl2/clagpl2/playlist.m3u8
+#EXTINF:-1 tvg-name="Emlsilva" group-title="Synthesized",Emlsilva
+https://stmv2.srvif.com/emlsilva/emlsilva/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvpontadoseixas" group-title="Synthesized",Tvpontadoseixas
+https://video05.logicahost.com.br/tvpontadoseixas/tvpontadoseixas/playlist.m3u8
+#EXTINF:-1 tvg-name="Sandro9822" group-title="Synthesized",Sandro9822
+https://stmv2.samcast.com.br/sandro9822/sandro9822/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvconquistalrv" group-title="Synthesized",Tvconquistalrv
+https://tvconquistalrv.duckdns.org:3334/hls/tvconquistalrv.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://live.tvinterior.com.br/hls/stream.m3u8
+#EXTINF:-1 tvg-name="Tvexplosaofm" group-title="Synthesized",Tvexplosaofm
+https://stmv1.liveplushd.com.br/tvexplosaofm/tvexplosaofm/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvcariris" group-title="Synthesized",Tvcariris
+https://video08.logicahost.com.br/tvcariris/tvcariris/playlist.m3u8
+#EXTINF:-1 tvg-name="Playlist" group-title="Synthesized",Playlist
+https://cdn.live.br1.jmvstream.com/webtv/ifulrbjz/playlist/playlist.m3u8
+#EXTINF:-1 tvg-name="Wbgpymgwys" group-title="Synthesized",Wbgpymgwys
+https://br5093.streamingdevideo.com.br/wbgpymgwys/wbgpymgwys/playlist.m3u8
+#EXTINF:-1 tvg-name="Redacaotrinoo" group-title="Synthesized",Redacaotrinoo
+https://stmv2.srvif.com/redacaotrinoo/redacaotrinoo/playlist.m3u8
+#EXTINF:-1 tvg-name="Chunklist W1170674421" group-title="Synthesized",Chunklist W1170674421
+https://video09.logicahost.com.br/paieterno/paieterno/chunklist_w1170674421.m3u8
+#EXTINF:-1 tvg-name="Schamlztv" group-title="Synthesized",Schamlztv
+https://video04.logicahost.com.br/schamlztv/schamlztv/playlist.m3u8
+#EXTINF:-1 tvg-name="Redeistv" group-title="Synthesized",Redeistv
+https://video10.logicahost.com.br/redeistv/redeistv/playlist.m3u8
+#EXTINF:-1 tvg-name="Ferrera" group-title="Synthesized",Ferrera
+https://stmv1.srvif.com/ferrera/ferrera/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvditv.Stream" group-title="Synthesized",Tvditv.Stream
+https://tvditv.acessaradios.com.br/tvditv/tvditv.stream/playlist.m3u8
+#EXTINF:-1 tvg-name="Recon" group-title="Synthesized",Recon
+https://isaocorp.cloudecast.com/recon/index.m3u8
+#EXTINF:-1 tvg-name="Cloudingtv" group-title="Synthesized",Cloudingtv
+https://video04.logicahost.com.br/cloudingtv/cloudingtv/playlist.m3u8
+#EXTINF:-1 tvg-name="Chunklist W1770665011" group-title="Synthesized",Chunklist W1770665011
+https://video09.logicahost.com.br/tvmpara/tvmpara/chunklist_w1770665011.m3u8
+#EXTINF:-1 tvg-name="Jcbrasil7363" group-title="Synthesized",Jcbrasil7363
+https://stmv8.samcast.com.br/jcbrasil7363/jcbrasil7363/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvdapesca" group-title="Synthesized",Tvdapesca
+https://isaocorp.cloudecast.com/tvdapesca/index.m3u8
+#EXTINF:-1 tvg-name="Tvc21" group-title="Synthesized",Tvc21
+https://video08.logicahost.com.br/tvc21/tvc21/playlist.m3u8
+#EXTINF:-1 tvg-name="Alphachannel" group-title="Synthesized",Alphachannel
+https://isaocorp.cloudecast.com/alphachannel/index.m3u8
+#EXTINF:-1 tvg-name="Tvmarzonasul" group-title="Synthesized",Tvmarzonasul
+https://video04.logicahost.com.br/tvmarzonasul/tvmarzonasul/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvpraia" group-title="Synthesized",Tvpraia
+https://video08.logicahost.com.br/tvpraia/tvpraia/playlist.m3u8
+#EXTINF:-1 tvg-name="Playlist" group-title="Synthesized",Playlist
+https://cdn.live.br1.jmvstream.com/webtv/AVJ-12928/playlist/playlist.m3u8
+#EXTINF:-1 tvg-name="Canalstart" group-title="Synthesized",Canalstart
+https://srv5.zcast.com.br/canalstart/canalstart/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvolhodagua" group-title="Synthesized",Tvolhodagua
+https://video08.logicahost.com.br/tvolhodagua/tvolhodagua/playlist.m3u8
+#EXTINF:-1 tvg-name="Bahtv" group-title="Synthesized",Bahtv
+https://tv01.zas.media:1936/bahtv/bahtv/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvcilive" group-title="Synthesized",Tvcilive
+https://cpbr.appflux.com.br:2000/hls/tvcilive/tvcilive.m3u8
+#EXTINF:-1 tvg-name="Tvgamela" group-title="Synthesized",Tvgamela
+https://stmv3.voxtvhd.com.br/tvgamela/tvgamela/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvimjc" group-title="Synthesized",Tvimjc
+https://stmv7.voxtvhd.com.br/tvimjc/tvimjc/playlist.m3u8
+#EXTINF:-1 tvg-name="Tv3Fronteiras" group-title="Synthesized",Tv3Fronteiras
+https://isaocorp.cloudecast.com/tv3fronteiras/index.m3u8
+#EXTINF:-1 tvg-name="Tvlivrebrasil" group-title="Synthesized",Tvlivrebrasil
+https://video03.logicahost.com.br/tvlivrebrasil/tvlivrebrasil/playlist.m3u8
+#EXTINF:-1 tvg-name="Tvnovajuarez" group-title="Synthesized",Tvnovajuarez
+https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8
+#EXTINF:-1 tvg-name="Mono" group-title="Synthesized",Mono
+https://maystreaming.cloudecast.com/vgstv/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-name="Lvw9715 12B26T62Tm" group-title="Synthesized",Lvw9715 12B26T62Tm
+https://cdn.live.br1.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8
+#EXTINF:-1 tvg-name="Alianca" group-title="Synthesized",Alianca
+https://video08.logicahost.com.br/alianca/alianca/playlist.m3u8
+#EXTINF:-1 tvg-name="Astraltv" group-title="Synthesized",Astraltv
+https://isaocorp.cloudecast.com/astraltv/index.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://unotvstreaming.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://braziliantimes.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://igrejamundial.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://umatv.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-name="Metropolitanatv" group-title="Synthesized",Metropolitanatv
+https://srv1.zcast.com.br/metropolitanatv/metropolitanatv/playlist.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://awtv.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-name="Playlist" group-title="Synthesized",Playlist
+https://cdn.live.br1.jmvstream.com/webtv/AVJ-15538/playlist/playlist.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://40gtv-aovivo.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-name="Channel 268" group-title="Synthesized",Channel 268
+https://player.twitch.tv/?channel=prismaTVofc&parent=playlist.m3u8
+#EXTINF:-1 tvg-name="Megaonetv" group-title="Synthesized",Megaonetv
+https://stmv6.voxtvhd.com.br/megaonetv/megaonetv/playlist.m3u8
+#EXTINF:-1 tvg-name="Pralan" group-title="Synthesized",Pralan
+https://stmv7.voxtvhd.com.br/pralan/pralan/playlist.m3u8
+#EXTINF:-1 tvg-name="Neimenggu" group-title="Synthesized",Neimenggu
+http://vip.lqcc.xyz:35455/nptv/neimenggu.m3u8
+#EXTINF:-1 tvg-name="67" group-title="Synthesized",67
+http://58.58.111.222:808/hls/67/index.m3u8?0
+#EXTINF:-1 tvg-name="Sstv20230221" group-title="Synthesized",Sstv20230221
+http://pullsstv90080111.ssws.tv/live/SSTV20230221.m3u8?tv
+#EXTINF:-1 tvg-name="Yil08G" group-title="Synthesized",Yil08G
+http://liveout.btzx.com.cn/62ds9e/yil08g.m3u8?8key=txiptv
+#EXTINF:-1 tvg-name="Ningxia" group-title="Synthesized",Ningxia
+http://vip.lqcc.xyz:35455/nptv/ningxia.m3u8
+#EXTINF:-1 tvg-name="608917627" group-title="Synthesized",608917627
+http://vip.lqcc.xyz:35455/mgtv/608917627.m3u8
+#EXTINF:-1 tvg-name="Lotustv" group-title="Synthesized",Lotustv
+http://8.138.7.223/tv/lotustv.m3u8?live/111.m3u8?y=txiptv
+#EXTINF:-1 tvg-name="608807420" group-title="Synthesized",608807420
+http://vip.lqcc.xyz:35455/mgtv/608807420.m3u8
+#EXTINF:-1 tvg-name="631780532" group-title="Synthesized",631780532
+http://vip.lqcc.xyz:35455/mgtv/631780532.m3u8
+#EXTINF:-1 tvg-name="624878271" group-title="Synthesized",624878271
+http://vip.lqcc.xyz:35455/mgtv/624878271.m3u8
+#EXTINF:-1 tvg-name="631780421" group-title="Synthesized",631780421
+http://vip.lqcc.xyz:35455/mgtv/631780421.m3u8
+#EXTINF:-1 tvg-name="641886683" group-title="Synthesized",641886683
+http://vip.lqcc.xyz:35455/mgtv/641886683.m3u8
+#EXTINF:-1 tvg-name="641886773" group-title="Synthesized",641886773
+http://vip.lqcc.xyz:35455/mgtv/641886773.m3u8
+#EXTINF:-1 tvg-name="624878396" group-title="Synthesized",624878396
+http://vip.lqcc.xyz:35455/mgtv/624878396.m3u8
+#EXTINF:-1 tvg-name="673168121" group-title="Synthesized",673168121
+http://vip.lqcc.xyz:35455/mgtv/673168121.m3u8
+#EXTINF:-1 tvg-name="624878356" group-title="Synthesized",624878356
+http://vip.lqcc.xyz:35455/mgtv/624878356.m3u8
+#EXTINF:-1 tvg-name="673168140" group-title="Synthesized",673168140
+http://vip.lqcc.xyz:35455/mgtv/673168140.m3u8
+#EXTINF:-1 tvg-name="624878405" group-title="Synthesized",624878405
+http://vip.lqcc.xyz:35455/mgtv/624878405.m3u8
+#EXTINF:-1 tvg-name="667987558" group-title="Synthesized",667987558
+http://vip.lqcc.xyz:35455/mgtv/667987558.m3u8
+#EXTINF:-1 tvg-name="673168185" group-title="Synthesized",673168185
+http://vip.lqcc.xyz:35455/mgtv/673168185.m3u8
+#EXTINF:-1 tvg-name="608807423" group-title="Synthesized",608807423
+http://vip.lqcc.xyz:35455/mgtv/608807423.m3u8
+#EXTINF:-1 tvg-name="624878440" group-title="Synthesized",624878440
+http://vip.lqcc.xyz:35455/mgtv/624878440.m3u8
+#EXTINF:-1 tvg-name="673168223" group-title="Synthesized",673168223
+http://vip.lqcc.xyz:35455/mgtv/673168223.m3u8
+#EXTINF:-1 tvg-name="Cctv16" group-title="Synthesized",Cctv16
+http://vip.lqcc.xyz:35455/nptv/cctv16.m3u8
+#EXTINF:-1 tvg-name="673168256" group-title="Synthesized",673168256
+http://vip.lqcc.xyz:35455/mgtv/673168256.m3u8
+#EXTINF:-1 tvg-name="923287154" group-title="Synthesized",923287154
+http://vip.lqcc.xyz:35455/mgtv/923287154.m3u8
+#EXTINF:-1 tvg-name="923287211" group-title="Synthesized",923287211
+http://vip.lqcc.xyz:35455/mgtv/923287211.m3u8
+#EXTINF:-1 tvg-name="923287339" group-title="Synthesized",923287339
+http://vip.lqcc.xyz:35455/mgtv/923287339.m3u8
+#EXTINF:-1 tvg-name="651632648" group-title="Synthesized",651632648
+http://vip.lqcc.xyz:35455/mgtv/651632648.m3u8
+#EXTINF:-1 tvg-name="623899368" group-title="Synthesized",623899368
+http://vip.lqcc.xyz:35455/mgtv/623899368.m3u8
+#EXTINF:-1 tvg-name="783847495" group-title="Synthesized",783847495
+http://vip.lqcc.xyz:35455/mgtv/783847495.m3u8
+#EXTINF:-1 tvg-name="790187291" group-title="Synthesized",790187291
+http://vip.lqcc.xyz:35455/mgtv/790187291.m3u8
+#EXTINF:-1 tvg-name="738910838" group-title="Synthesized",738910838
+http://vip.lqcc.xyz:35455/mgtv/738910838.m3u8
+#EXTINF:-1 tvg-name="947472496" group-title="Synthesized",947472496
+http://vip.lqcc.xyz:35455/mgtv/947472496.m3u8
+#EXTINF:-1 tvg-name="947472500" group-title="Synthesized",947472500
+http://vip.lqcc.xyz:35455/mgtv/947472500.m3u8
+#EXTINF:-1 tvg-name="947472506" group-title="Synthesized",947472506
+http://vip.lqcc.xyz:35455/mgtv/947472506.m3u8
+#EXTINF:-1 tvg-name="947472502" group-title="Synthesized",947472502
+http://vip.lqcc.xyz:35455/mgtv/947472502.m3u8
+#EXTINF:-1 tvg-name="Beijing" group-title="Synthesized",Beijing
+http://vip.lqcc.xyz:35455/nptv/beijing.m3u8
+#EXTINF:-1 tvg-name="Hunan" group-title="Synthesized",Hunan
+http://vip.lqcc.xyz:35455/nptv/hunan.m3u8
+#EXTINF:-1 tvg-name="Zhejiang" group-title="Synthesized",Zhejiang
+http://vip.lqcc.xyz:35455/nptv/zhejiang.m3u8
+#EXTINF:-1 tvg-name="Hubei" group-title="Synthesized",Hubei
+http://vip.lqcc.xyz:35455/nptv/hubei.m3u8
+#EXTINF:-1 tvg-name="Tianjing" group-title="Synthesized",Tianjing
+http://vip.lqcc.xyz:35455/nptv/tianjing.m3u8
+#EXTINF:-1 tvg-name="Shandong" group-title="Synthesized",Shandong
+http://vip.lqcc.xyz:35455/nptv/shandong.m3u8
+#EXTINF:-1 tvg-name="Liaoning" group-title="Synthesized",Liaoning
+http://vip.lqcc.xyz:35455/nptv/liaoning.m3u8
+#EXTINF:-1 tvg-name="Anhui" group-title="Synthesized",Anhui
+http://vip.lqcc.xyz:35455/nptv/anhui.m3u8
+#EXTINF:-1 tvg-name="Heilongjiang" group-title="Synthesized",Heilongjiang
+http://vip.lqcc.xyz:35455/nptv/heilongjiang.m3u8
+#EXTINF:-1 tvg-name="Guizhou" group-title="Synthesized",Guizhou
+http://vip.lqcc.xyz:35455/nptv/guizhou.m3u8
+#EXTINF:-1 tvg-name="Dongnan" group-title="Synthesized",Dongnan
+http://vip.lqcc.xyz:35455/nptv/dongnan.m3u8
+#EXTINF:-1 tvg-name="Chongqing" group-title="Synthesized",Chongqing
+http://vip.lqcc.xyz:35455/nptv/chongqing.m3u8
+#EXTINF:-1 tvg-name="Hebei" group-title="Synthesized",Hebei
+http://vip.lqcc.xyz:35455/nptv/hebei.m3u8
+#EXTINF:-1 tvg-name="Shenzheng" group-title="Synthesized",Shenzheng
+http://vip.lqcc.xyz:35455/nptv/shenzheng.m3u8
+#EXTINF:-1 tvg-name="Sichuan" group-title="Synthesized",Sichuan
+http://vip.lqcc.xyz:35455/nptv/sichuan.m3u8
+#EXTINF:-1 tvg-name="Guangxi" group-title="Synthesized",Guangxi
+http://vip.lqcc.xyz:35455/nptv/guangxi.m3u8
+#EXTINF:-1 tvg-name="Shanxi" group-title="Synthesized",Shanxi
+http://vip.lqcc.xyz:35455/nptv/shanxi.m3u8
+#EXTINF:-1 tvg-name="Qinghai" group-title="Synthesized",Qinghai
+http://vip.lqcc.xyz:35455/nptv/qinghai.m3u8
+#EXTINF:-1 tvg-name="Xizang" group-title="Synthesized",Xizang
+http://vip.lqcc.xyz:35455/nptv/xizang.m3u8
+#EXTINF:-1 tvg-name="Xinjiang" group-title="Synthesized",Xinjiang
+http://vip.lqcc.xyz:35455/nptv/xinjiang.m3u8
+#EXTINF:-1 tvg-name="Gansu" group-title="Synthesized",Gansu
+http://vip.lqcc.xyz:35455/nptv/gansu.m3u8
+#EXTINF:-1 tvg-name="Yunnan" group-title="Synthesized",Yunnan
+http://vip.lqcc.xyz:35455/nptv/yunnan.m3u8
+#EXTINF:-1 tvg-name="Yil08G" group-title="Synthesized",Yil08G
+https://liveout.btzx.com.cn/62ds9e/yil08g.m3u8
+#EXTINF:-1 tvg-name="884121956" group-title="Synthesized",884121956
+http://vip.lqcc.xyz:35455/mgtv/884121956.m3u8
+#EXTINF:-1 tvg-name="624878970" group-title="Synthesized",624878970
+http://vip.lqcc.xyz:35455/mgtv/624878970.m3u8
+#EXTINF:-1 tvg-name="708869532" group-title="Synthesized",708869532
+http://vip.lqcc.xyz:35455/mgtv/708869532.m3u8
+#EXTINF:-1 tvg-name="609017205" group-title="Synthesized",609017205
+http://vip.lqcc.xyz:35455/mgtv/609017205.m3u8
+#EXTINF:-1 tvg-name="609006487" group-title="Synthesized",609006487
+http://vip.lqcc.xyz:35455/mgtv/609006487.m3u8
+#EXTINF:-1 tvg-name="609154345" group-title="Synthesized",609154345
+http://vip.lqcc.xyz:35455/mgtv/609154345.m3u8
+#EXTINF:-1 tvg-name="609006450" group-title="Synthesized",609006450
+http://vip.lqcc.xyz:35455/mgtv/609006450.m3u8
+#EXTINF:-1 tvg-name="609006476" group-title="Synthesized",609006476
+http://vip.lqcc.xyz:35455/mgtv/609006476.m3u8
+#EXTINF:-1 tvg-name="609006446" group-title="Synthesized",609006446
+http://vip.lqcc.xyz:35455/mgtv/609006446.m3u8
+#EXTINF:-1 tvg-name="Cgtnar" group-title="Synthesized",Cgtnar
+http://vip.lqcc.xyz:35455/nptv/cgtnar.m3u8
+#EXTINF:-1 tvg-name="Cgtndoc" group-title="Synthesized",Cgtndoc
+http://vip.lqcc.xyz:35455/nptv/cgtndoc.m3u8
+#EXTINF:-1 tvg-name="0006 1" group-title="Synthesized",0006 1
+http://182.32.159.109:85/tsfile/live/0006_1.m3u8?key=txiptv
+#EXTINF:-1 tvg-name="952383261" group-title="Synthesized",952383261
+http://vip.lqcc.xyz:35455/mgtv/952383261.m3u8
+#EXTINF:-1 tvg-name="644368714" group-title="Synthesized",644368714
+http://vip.lqcc.xyz:35455/mgtv/644368714.m3u8
+#EXTINF:-1 tvg-name="644368373" group-title="Synthesized",644368373
+http://vip.lqcc.xyz:35455/mgtv/644368373.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+http://cdn3.163189.xyz/live/cwjd/stream.m3u8
+#EXTINF:-1 tvg-name="614961829" group-title="Synthesized",614961829
+http://vip.lqcc.xyz:35455/mgtv/614961829.m3u8
+#EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
+https://cdn8.163189.xyz/live/lhdy/stream.m3u8
+#EXTINF:-1 tvg-name="625703337" group-title="Synthesized",625703337
+http://vip.lqcc.xyz:35455/mgtv/625703337.m3u8
+#EXTINF:-1 tvg-name="629943678" group-title="Synthesized",629943678
+http://vip.lqcc.xyz:35455/mgtv/629943678.m3u8
+#EXTINF:-1 tvg-name="713600957" group-title="Synthesized",713600957
+http://vip.lqcc.xyz:35455/mgtv/713600957.m3u8
+#EXTINF:-1 tvg-name="619495952" group-title="Synthesized",619495952
+http://vip.lqcc.xyz:35455/mgtv/619495952.m3u8
+#EXTINF:-1 tvg-name="626064703" group-title="Synthesized",626064703
+http://vip.lqcc.xyz:35455/mgtv/626064703.m3u8
+#EXTINF:-1 tvg-name="713591450" group-title="Synthesized",713591450
+http://vip.lqcc.xyz:35455/mgtv/713591450.m3u8
+#EXTINF:-1 tvg-name="617432318" group-title="Synthesized",617432318
+http://vip.lqcc.xyz:35455/mgtv/617432318.m3u8
+#EXTINF:-1 tvg-name="651632657" group-title="Synthesized",651632657
+http://vip.lqcc.xyz:35455/mgtv/651632657.m3u8
+#EXTINF:-1 tvg-name="617290047" group-title="Synthesized",617290047
+http://vip.lqcc.xyz:35455/mgtv/617290047.m3u8
+#EXTINF:-1 tvg-name="608780988" group-title="Synthesized",608780988
+http://vip.lqcc.xyz:35455/mgtv/608780988.m3u8
+#EXTINF:-1 tvg-name="838109047" group-title="Synthesized",838109047
+http://vip.lqcc.xyz:35455/mgtv/838109047.m3u8
+#EXTINF:-1 tvg-name="838153729" group-title="Synthesized",838153729
+http://vip.lqcc.xyz:35455/mgtv/838153729.m3u8
+#EXTINF:-1 tvg-name="838151753" group-title="Synthesized",838151753
+http://vip.lqcc.xyz:35455/mgtv/838151753.m3u8
+#EXTINF:-1 tvg-name="626064707" group-title="Synthesized",626064707
+http://vip.lqcc.xyz:35455/mgtv/626064707.m3u8
+#EXTINF:-1 tvg-name="626064714" group-title="Synthesized",626064714
+http://vip.lqcc.xyz:35455/mgtv/626064714.m3u8
+#EXTINF:-1 tvg-name="626064674" group-title="Synthesized",626064674
+http://vip.lqcc.xyz:35455/mgtv/626064674.m3u8
+#EXTINF:-1 tvg-name="628008321" group-title="Synthesized",628008321
+http://vip.lqcc.xyz:35455/mgtv/628008321.m3u8
+#EXTINF:-1 tvg-name="626064697" group-title="Synthesized",626064697
+http://vip.lqcc.xyz:35455/mgtv/626064697.m3u8
+#EXTINF:-1 tvg-name="626065193" group-title="Synthesized",626065193
+http://vip.lqcc.xyz:35455/mgtv/626065193.m3u8
+#EXTINF:-1 tvg-name="626064693" group-title="Synthesized",626064693
+http://vip.lqcc.xyz:35455/mgtv/626064693.m3u8
+#EXTINF:-1 tvg-name="639731826" group-title="Synthesized",639731826
+http://vip.lqcc.xyz:35455/mgtv/639731826.m3u8
+#EXTINF:-1 tvg-name="639731818" group-title="Synthesized",639731818
+http://vip.lqcc.xyz:35455/mgtv/639731818.m3u8
+#EXTINF:-1 tvg-name="639731715" group-title="Synthesized",639731715
+http://vip.lqcc.xyz:35455/mgtv/639731715.m3u8
+#EXTINF:-1 tvg-name="639731832" group-title="Synthesized",639731832
+http://vip.lqcc.xyz:35455/mgtv/639731832.m3u8
+#EXTINF:-1 tvg-name="639731747" group-title="Synthesized",639731747
+http://vip.lqcc.xyz:35455/mgtv/639731747.m3u8
+#EXTINF:-1 tvg-name="707671890" group-title="Synthesized",707671890
+http://vip.lqcc.xyz:35455/mgtv/707671890.m3u8
+#EXTINF:-1 tvg-name="625133682" group-title="Synthesized",625133682
+http://vip.lqcc.xyz:35455/mgtv/625133682.m3u8
+#EXTINF:-1 tvg-name="629942228" group-title="Synthesized",629942228
+http://vip.lqcc.xyz:35455/mgtv/629942228.m3u8
+#EXTINF:-1 tvg-name="614952364" group-title="Synthesized",614952364
+http://vip.lqcc.xyz:35455/mgtv/614952364.m3u8
+#EXTINF:-1 tvg-name="629942219" group-title="Synthesized",629942219
+http://vip.lqcc.xyz:35455/mgtv/629942219.m3u8
+#EXTINF:-1 tvg-name="713589837" group-title="Synthesized",713589837
+http://vip.lqcc.xyz:35455/mgtv/713589837.m3u8
+#EXTINF:-1 tvg-name="681448619" group-title="Synthesized",681448619
+http://vip.lqcc.xyz:35455/mgtv/681448619.m3u8
+#EXTINF:-1 tvg-name="647370520" group-title="Synthesized",647370520
+http://vip.lqcc.xyz:35455/mgtv/647370520.m3u8
+#EXTINF:-1 tvg-name="646596895" group-title="Synthesized",646596895
+http://vip.lqcc.xyz:35455/mgtv/646596895.m3u8
+#EXTINF:-1 tvg-name="631354620" group-title="Synthesized",631354620
+http://vip.lqcc.xyz:35455/mgtv/631354620.m3u8
+#EXTINF:-1 tvg-name="629943305" group-title="Synthesized",629943305
+http://vip.lqcc.xyz:35455/mgtv/629943305.m3u8
+#EXTINF:-1 tvg-name="654102378" group-title="Synthesized",654102378
+http://vip.lqcc.xyz:35455/mgtv/654102378.m3u8
+#EXTINF:-1 tvg-name="Brtv8K" group-title="Synthesized",Brtv8K
+https://gdcucc.v1.mk/gdcucc/brtv8k.m3u8
+#EXTINF:-1 tvg-name="Playlist2160P" group-title="Synthesized",Playlist2160P
+https://d18dyiwu97wm6q.cloudfront.net/playlist2160p.m3u8
+#EXTINF:-1 tvg-name="Playlist 3840X2160" group-title="Synthesized",Playlist 3840X2160
+https://d2dw21aq0j0l5c.cloudfront.net/playlist_3840x2160.m3u8
+#EXTINF:-1 tvg-name="Ftv Ftv 4K Hevc 73D 42080 Default 466 Hls.Smil" group-title="Synthesized",Ftv Ftv 4K Hevc 73D 42080 Default 466 Hls.Smil
+https://fash2043.cloudycdn.services/slive/ftv_ftv_4k_hevc_73d_42080_default_466_hls.smil/playlist.m3u8
+#EXTINF:-1 tvg-name="3000000010000005180" group-title="Synthesized",3000000010000005180
+http://vip.lqcc.xyz:35455/itv/3000000010000005180.m3u8?cdn=FifastbLive
+#EXTINF:-1 tvg-name="3000000010000015686" group-title="Synthesized",3000000010000015686
+http://vip.lqcc.xyz:35455/itv/3000000010000015686.m3u8?cdn=FifastbLive
+#EXTINF:-1 tvg-name="3000000001000005308" group-title="Synthesized",3000000001000005308
+http://vip.lqcc.xyz:35455/itv/3000000001000005308.m3u8?cdn=FifastbLive
+#EXTINF:-1 tvg-name="Sdr4Kvideo" group-title="Synthesized",Sdr4Kvideo
+https://cdn.jsdelivr.net/gh/feiyangdigital/testvideo/sdr4kvideo/index.m3u8
+#EXTINF:-1 tvg-name="Hlg4Kvideo" group-title="Synthesized",Hlg4Kvideo
+https://cdn.jsdelivr.net/gh/feiyangdigital/testvideo/hlg4kvideo/index.m3u8
+#EXTINF:-1 tvg-name="6225" group-title="Synthesized",6225
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6225/index.m3u8
+#EXTINF:-1 tvg-name="6168" group-title="Synthesized",6168
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6168/index.m3u8
+#EXTINF:-1 tvg-name="6237" group-title="Synthesized",6237
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6237/index.m3u8
+#EXTINF:-1 tvg-name="6258" group-title="Synthesized",6258
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6258/index.m3u8
+#EXTINF:-1 tvg-name="12107" group-title="Synthesized",12107
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/12107/index.m3u8
+#EXTINF:-1 tvg-name="12143" group-title="Synthesized",12143
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/12143/index.m3u8
+#EXTINF:-1 tvg-name="6192" group-title="Synthesized",6192
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6192/index.m3u8
+#EXTINF:-1 tvg-name="6190" group-title="Synthesized",6190
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6190/index.m3u8
+#EXTINF:-1 tvg-name="6255" group-title="Synthesized",6255
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6255/index.m3u8
+#EXTINF:-1 tvg-name="6222" group-title="Synthesized",6222
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6222/index.m3u8
+#EXTINF:-1 tvg-name="12168" group-title="Synthesized",12168
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/12168/index.m3u8
+#EXTINF:-1 tvg-name="6173" group-title="Synthesized",6173
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6173/index.m3u8
+#EXTINF:-1 tvg-name="6174" group-title="Synthesized",6174
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6174/index.m3u8
+#EXTINF:-1 tvg-name="6178" group-title="Synthesized",6178
+http://d3opspehgd3862dmfdp3sdf.siauliairsavlt.org/iptv/T7DRNUUUKCQLH6/6178/index.m3u8
+#EXTINF:-1 tvg-name="70Df79C5" group-title="Synthesized",70Df79C5
+https://t25.cdn2020.com/video/m3u8/2024/09/26/70df79c5/index.m3u8
+#EXTINF:-1 tvg-name="C4E86B65" group-title="Synthesized",C4E86B65
+https://t25.cdn2020.com/video/m3u8/2024/09/26/c4e86b65/index.m3u8
+#EXTINF:-1 tvg-name="3C3C20D9" group-title="Synthesized",3C3C20D9
+https://t25.cdn2020.com/video/m3u8/2024/09/26/3c3c20d9/index.m3u8
+#EXTINF:-1 tvg-name="A1336Cc7" group-title="Synthesized",A1336Cc7
+https://t25.cdn2020.com/video/m3u8/2024/09/26/a1336cc7/index.m3u8
+#EXTINF:-1 tvg-name="5707977F" group-title="Synthesized",5707977F
+https://t25.cdn2020.com/video/m3u8/2024/09/26/5707977f/index.m3u8
+#EXTINF:-1 tvg-name="E3715146" group-title="Synthesized",E3715146
+https://t25.cdn2020.com/video/m3u8/2024/09/26/e3715146/index.m3u8
+#EXTINF:-1 tvg-name="E6Dffa1E" group-title="Synthesized",E6Dffa1E
+https://t25.cdn2020.com/video/m3u8/2024/09/26/e6dffa1e/index.m3u8
+#EXTINF:-1 tvg-name="18830977" group-title="Synthesized",18830977
+https://t25.cdn2020.com/video/m3u8/2024/09/25/18830977/index.m3u8
+#EXTINF:-1 tvg-name="B37Fdc3F" group-title="Synthesized",B37Fdc3F
+https://t25.cdn2020.com/video/m3u8/2024/09/25/b37fdc3f/index.m3u8
+#EXTINF:-1 tvg-name="388B4A88" group-title="Synthesized",388B4A88
+https://t25.cdn2020.com/video/m3u8/2024/09/25/388b4a88/index.m3u8
+#EXTINF:-1 tvg-name="8515Bc47" group-title="Synthesized",8515Bc47
+https://t25.cdn2020.com/video/m3u8/2024/09/25/8515bc47/index.m3u8
+#EXTINF:-1 tvg-name="05B48C6F" group-title="Synthesized",05B48C6F
+https://t25.cdn2020.com/video/m3u8/2024/09/25/05b48c6f/index.m3u8
+#EXTINF:-1 tvg-name="673F3E9C" group-title="Synthesized",673F3E9C
+https://t25.cdn2020.com/video/m3u8/2024/09/24/673f3e9c/index.m3u8
+#EXTINF:-1 tvg-name="D347469C" group-title="Synthesized",D347469C
+https://t25.cdn2020.com/video/m3u8/2024/09/24/d347469c/index.m3u8
+#EXTINF:-1 tvg-name="Fe1F5488" group-title="Synthesized",Fe1F5488
+https://t25.cdn2020.com/video/m3u8/2024/09/24/fe1f5488/index.m3u8
+#EXTINF:-1 tvg-name="50E4B8B6" group-title="Synthesized",50E4B8B6
+https://t25.cdn2020.com/video/m3u8/2024/09/24/50e4b8b6/index.m3u8
+#EXTINF:-1 tvg-name="3E02694F" group-title="Synthesized",3E02694F
+https://t25.cdn2020.com/video/m3u8/2024/09/24/3e02694f/index.m3u8
+#EXTINF:-1 tvg-name="3D5Bc14C" group-title="Synthesized",3D5Bc14C
+https://t25.cdn2020.com/video/m3u8/2024/09/24/3d5bc14c/index.m3u8
+#EXTINF:-1 tvg-name="Be0A8Dfa" group-title="Synthesized",Be0A8Dfa
+https://t25.cdn2020.com/video/m3u8/2024/09/24/be0a8dfa/index.m3u8
+#EXTINF:-1 tvg-name="251E0989" group-title="Synthesized",251E0989
+https://t25.cdn2020.com/video/m3u8/2024/09/23/251e0989/index.m3u8
+#EXTINF:-1 tvg-name="48928Dd6" group-title="Synthesized",48928Dd6
+https://t25.cdn2020.com/video/m3u8/2024/09/23/48928dd6/index.m3u8
+#EXTINF:-1 tvg-name="57860A43" group-title="Synthesized",57860A43
+https://t25.cdn2020.com/video/m3u8/2024/09/23/57860a43/index.m3u8
+#EXTINF:-1 tvg-name="B985Aaf4" group-title="Synthesized",B985Aaf4
+https://t25.cdn2020.com/video/m3u8/2024/09/23/b985aaf4/index.m3u8
+#EXTINF:-1 tvg-name="84B10694" group-title="Synthesized",84B10694
+https://t25.cdn2020.com/video/m3u8/2024/09/23/84b10694/index.m3u8
+#EXTINF:-1 tvg-name="1Ca97126" group-title="Synthesized",1Ca97126
+https://t25.cdn2020.com/video/m3u8/2024/09/23/1ca97126/index.m3u8
+#EXTINF:-1 tvg-name="65E3039C" group-title="Synthesized",65E3039C
+https://t25.cdn2020.com/video/m3u8/2024/09/22/65e3039c/index.m3u8
+#EXTINF:-1 tvg-name="293244F2" group-title="Synthesized",293244F2
+https://t25.cdn2020.com/video/m3u8/2024/09/22/293244f2/index.m3u8
+#EXTINF:-1 tvg-name="5Cd813D7" group-title="Synthesized",5Cd813D7
+https://t25.cdn2020.com/video/m3u8/2024/09/22/5cd813d7/index.m3u8
+#EXTINF:-1 tvg-name="77893838" group-title="Synthesized",77893838
+https://t25.cdn2020.com/video/m3u8/2024/09/22/77893838/index.m3u8
+#EXTINF:-1 tvg-name="6652457A" group-title="Synthesized",6652457A
+https://t25.cdn2020.com/video/m3u8/2024/09/22/6652457a/index.m3u8
+#EXTINF:-1 tvg-name="0B686581" group-title="Synthesized",0B686581
+https://t25.cdn2020.com/video/m3u8/2024/09/21/0b686581/index.m3u8
+#EXTINF:-1 tvg-name="Aa5Df704" group-title="Synthesized",Aa5Df704
+https://t25.cdn2020.com/video/m3u8/2024/09/21/aa5df704/index.m3u8
+#EXTINF:-1 tvg-name="78F01A93" group-title="Synthesized",78F01A93
+https://t25.cdn2020.com/video/m3u8/2024/09/21/78f01a93/index.m3u8
+#EXTINF:-1 tvg-name="B6749519" group-title="Synthesized",B6749519
+https://t25.cdn2020.com/video/m3u8/2024/09/21/b6749519/index.m3u8
+#EXTINF:-1 tvg-name="Ed9213C5" group-title="Synthesized",Ed9213C5
+https://t25.cdn2020.com/video/m3u8/2024/09/21/ed9213c5/index.m3u8
+#EXTINF:-1 tvg-name="12B24A9D" group-title="Synthesized",12B24A9D
+https://t25.cdn2020.com/video/m3u8/2024/09/18/12b24a9d/index.m3u8
+#EXTINF:-1 tvg-name="0E3D2497" group-title="Synthesized",0E3D2497
+https://t25.cdn2020.com/video/m3u8/2024/09/18/0e3d2497/index.m3u8
+#EXTINF:-1 tvg-name="674D2A8E" group-title="Synthesized",674D2A8E
+https://t25.cdn2020.com/video/m3u8/2024/09/18/674d2a8e/index.m3u8
+#EXTINF:-1 tvg-name="Bc71Ab4A" group-title="Synthesized",Bc71Ab4A
+https://t25.cdn2020.com/video/m3u8/2024/09/18/bc71ab4a/index.m3u8
+#EXTINF:-1 tvg-name="C1F775Cc" group-title="Synthesized",C1F775Cc
+https://t25.cdn2020.com/video/m3u8/2024/09/18/c1f775cc/index.m3u8
+#EXTINF:-1 tvg-name="252F6E36" group-title="Synthesized",252F6E36
+https://t25.cdn2020.com/video/m3u8/2024/09/18/252f6e36/index.m3u8
+#EXTINF:-1 tvg-name="862Cc5E1" group-title="Synthesized",862Cc5E1
+https://t25.cdn2020.com/video/m3u8/2024/09/18/862cc5e1/index.m3u8
+#EXTINF:-1 tvg-name="53C051Ae" group-title="Synthesized",53C051Ae
+https://t25.cdn2020.com/video/m3u8/2024/09/18/53c051ae/index.m3u8
+#EXTINF:-1 tvg-name="2C46B4B6" group-title="Synthesized",2C46B4B6
+https://t25.cdn2020.com/video/m3u8/2024/09/17/2c46b4b6/index.m3u8
+#EXTINF:-1 tvg-name="813A2862" group-title="Synthesized",813A2862
+https://t25.cdn2020.com/video/m3u8/2024/09/17/813a2862/index.m3u8
+#EXTINF:-1 tvg-name="Bee37300" group-title="Synthesized",Bee37300
+https://t25.cdn2020.com/video/m3u8/2024/09/17/bee37300/index.m3u8
+#EXTINF:-1 tvg-name="4D8647D7" group-title="Synthesized",4D8647D7
+https://t25.cdn2020.com/video/m3u8/2024/09/17/4d8647d7/index.m3u8
+#EXTINF:-1 tvg-name="44Bf8199" group-title="Synthesized",44Bf8199
+https://t25.cdn2020.com/video/m3u8/2024/09/17/44bf8199/index.m3u8
+#EXTINF:-1 tvg-name="65213D59" group-title="Synthesized",65213D59
+https://t25.cdn2020.com/video/m3u8/2024/09/17/65213d59/index.m3u8
+#EXTINF:-1 tvg-name="A7633960" group-title="Synthesized",A7633960
+https://t25.cdn2020.com/video/m3u8/2024/09/16/a7633960/index.m3u8
+#EXTINF:-1 tvg-name="B258Db46" group-title="Synthesized",B258Db46
+https://t25.cdn2020.com/video/m3u8/2024/09/16/b258db46/index.m3u8
+#EXTINF:-1 tvg-name="9306285B" group-title="Synthesized",9306285B
+https://t25.cdn2020.com/video/m3u8/2024/09/16/9306285b/index.m3u8
+#EXTINF:-1 tvg-name="E954Fb62" group-title="Synthesized",E954Fb62
+https://t25.cdn2020.com/video/m3u8/2024/09/16/e954fb62/index.m3u8
+#EXTINF:-1 tvg-name="28F2Dbc0" group-title="Synthesized",28F2Dbc0
+https://t25.cdn2020.com/video/m3u8/2024/09/16/28f2dbc0/index.m3u8
+#EXTINF:-1 tvg-name="148D9090" group-title="Synthesized",148D9090
+https://t25.cdn2020.com/video/m3u8/2024/09/16/148d9090/index.m3u8
+#EXTINF:-1 tvg-name="8323F191" group-title="Synthesized",8323F191
+https://t25.cdn2020.com/video/m3u8/2024/09/16/8323f191/index.m3u8
+#EXTINF:-1 tvg-name="6A19F1A6" group-title="Synthesized",6A19F1A6
+https://t25.cdn2020.com/video/m3u8/2024/09/16/6a19f1a6/index.m3u8
+#EXTINF:-1 tvg-name="1Adcf087" group-title="Synthesized",1Adcf087
+https://t25.cdn2020.com/video/m3u8/2024/09/16/1adcf087/index.m3u8
+#EXTINF:-1 tvg-name="80C394F7" group-title="Synthesized",80C394F7
+https://t25.cdn2020.com/video/m3u8/2024/09/16/80c394f7/index.m3u8
+#EXTINF:-1 tvg-name="25A926A2" group-title="Synthesized",25A926A2
+https://t25.cdn2020.com/video/m3u8/2024/09/16/25a926a2/index.m3u8
+#EXTINF:-1 tvg-name="0Fbb94C2" group-title="Synthesized",0Fbb94C2
+https://t25.cdn2020.com/video/m3u8/2024/09/16/0fbb94c2/index.m3u8
+#EXTINF:-1 tvg-name="3C7F5D88" group-title="Synthesized",3C7F5D88
+https://t25.cdn2020.com/video/m3u8/2024/09/15/3c7f5d88/index.m3u8
+#EXTINF:-1 tvg-name="69D34Ef7" group-title="Synthesized",69D34Ef7
+https://t25.cdn2020.com/video/m3u8/2024/09/15/69d34ef7/index.m3u8
+#EXTINF:-1 tvg-name="6370D3B7" group-title="Synthesized",6370D3B7
+https://t25.cdn2020.com/video/m3u8/2024/09/15/6370d3b7/index.m3u8
+#EXTINF:-1 tvg-name="8D678Ce9" group-title="Synthesized",8D678Ce9
+https://t25.cdn2020.com/video/m3u8/2024/09/15/8d678ce9/index.m3u8
+#EXTINF:-1 tvg-name="771588D2" group-title="Synthesized",771588D2
+https://t25.cdn2020.com/video/m3u8/2024/09/15/771588d2/index.m3u8
+#EXTINF:-1 tvg-name="8879F0C1" group-title="Synthesized",8879F0C1
+https://t25.cdn2020.com/video/m3u8/2024/09/15/8879f0c1/index.m3u8
+#EXTINF:-1 tvg-name="1Fc5B189" group-title="Synthesized",1Fc5B189
+https://t25.cdn2020.com/video/m3u8/2024/09/15/1fc5b189/index.m3u8
+#EXTINF:-1 tvg-name="19D8E112" group-title="Synthesized",19D8E112
+https://t25.cdn2020.com/video/m3u8/2024/09/15/19d8e112/index.m3u8
+#EXTINF:-1 tvg-name="5F63A239" group-title="Synthesized",5F63A239
+https://t25.cdn2020.com/video/m3u8/2024/09/15/5f63a239/index.m3u8
+#EXTINF:-1 tvg-name="Bacc01A1" group-title="Synthesized",Bacc01A1
+https://t25.cdn2020.com/video/m3u8/2024/09/15/bacc01a1/index.m3u8
+#EXTINF:-1 tvg-name="E30379B6" group-title="Synthesized",E30379B6
+https://t25.cdn2020.com/video/m3u8/2024/09/15/e30379b6/index.m3u8
+#EXTINF:-1 tvg-name="8E940Dd6" group-title="Synthesized",8E940Dd6
+https://t25.cdn2020.com/video/m3u8/2024/09/13/8e940dd6/index.m3u8
+#EXTINF:-1 tvg-name="21De9B07" group-title="Synthesized",21De9B07
+https://t25.cdn2020.com/video/m3u8/2024/09/13/21de9b07/index.m3u8
+#EXTINF:-1 tvg-name="Efed57Ca" group-title="Synthesized",Efed57Ca
+https://t25.cdn2020.com/video/m3u8/2024/09/13/efed57ca/index.m3u8
+#EXTINF:-1 tvg-name="633Aece5" group-title="Synthesized",633Aece5
+https://t25.cdn2020.com/video/m3u8/2024/09/13/633aece5/index.m3u8
+#EXTINF:-1 tvg-name="Ff25C4Bb" group-title="Synthesized",Ff25C4Bb
+https://t25.cdn2020.com/video/m3u8/2024/09/13/ff25c4bb/index.m3u8
+#EXTINF:-1 tvg-name="5682Ea7C" group-title="Synthesized",5682Ea7C
+https://t25.cdn2020.com/video/m3u8/2024/09/13/5682ea7c/index.m3u8
+#EXTINF:-1 tvg-name="84Dc82Cb" group-title="Synthesized",84Dc82Cb
+https://t25.cdn2020.com/video/m3u8/2024/09/12/84dc82cb/index.m3u8
+#EXTINF:-1 tvg-name="1959A0D4" group-title="Synthesized",1959A0D4
+https://t25.cdn2020.com/video/m3u8/2024/09/12/1959a0d4/index.m3u8
+#EXTINF:-1 tvg-name="B83Bebd3" group-title="Synthesized",B83Bebd3
+https://t25.cdn2020.com/video/m3u8/2024/09/12/b83bebd3/index.m3u8
+#EXTINF:-1 tvg-name="Ada6156C" group-title="Synthesized",Ada6156C
+https://t25.cdn2020.com/video/m3u8/2024/09/09/ada6156c/index.m3u8
+#EXTINF:-1 tvg-name="Eb40D083" group-title="Synthesized",Eb40D083
+https://t25.cdn2020.com/video/m3u8/2024/09/09/eb40d083/index.m3u8
+#EXTINF:-1 tvg-name="6D0C6D6A" group-title="Synthesized",6D0C6D6A
+https://t25.cdn2020.com/video/m3u8/2024/09/09/6d0c6d6a/index.m3u8
+#EXTINF:-1 tvg-name="Bcacba20" group-title="Synthesized",Bcacba20
+https://t25.cdn2020.com/video/m3u8/2024/09/09/bcacba20/index.m3u8
+#EXTINF:-1 tvg-name="31Dbe027" group-title="Synthesized",31Dbe027
+https://t25.cdn2020.com/video/m3u8/2024/09/09/31dbe027/index.m3u8
+#EXTINF:-1 tvg-name="02C92760" group-title="Synthesized",02C92760
+https://t25.cdn2020.com/video/m3u8/2024/09/09/02c92760/index.m3u8
+#EXTINF:-1 tvg-name="Cb37Db21" group-title="Synthesized",Cb37Db21
+https://t25.cdn2020.com/video/m3u8/2024/09/07/cb37db21/index.m3u8
+#EXTINF:-1 tvg-name="92B29A74" group-title="Synthesized",92B29A74
+https://t25.cdn2020.com/video/m3u8/2024/09/07/92b29a74/index.m3u8
+#EXTINF:-1 tvg-name="52Fa7F3B" group-title="Synthesized",52Fa7F3B
+https://t25.cdn2020.com/video/m3u8/2024/09/07/52fa7f3b/index.m3u8
+#EXTINF:-1 tvg-name="Cb0B665F" group-title="Synthesized",Cb0B665F
+https://t25.cdn2020.com/video/m3u8/2024/09/06/cb0b665f/index.m3u8
+#EXTINF:-1 tvg-name="3Ffcecde" group-title="Synthesized",3Ffcecde
+https://t25.cdn2020.com/video/m3u8/2024/09/06/3ffcecde/index.m3u8
+#EXTINF:-1 tvg-name="Ee06Ec58" group-title="Synthesized",Ee06Ec58
+https://t25.cdn2020.com/video/m3u8/2024/09/06/ee06ec58/index.m3u8
+#EXTINF:-1 tvg-name="D892C3E6" group-title="Synthesized",D892C3E6
+https://t25.cdn2020.com/video/m3u8/2024/09/06/d892c3e6/index.m3u8
+#EXTINF:-1 tvg-name="992956Fc" group-title="Synthesized",992956Fc
+https://t25.cdn2020.com/video/m3u8/2024/09/06/992956fc/index.m3u8
+#EXTINF:-1 tvg-name="6115Fe8A" group-title="Synthesized",6115Fe8A
+https://t25.cdn2020.com/video/m3u8/2024/09/06/6115fe8a/index.m3u8
+#EXTINF:-1 tvg-name="851Cd07C" group-title="Synthesized",851Cd07C
+https://t25.cdn2020.com/video/m3u8/2024/09/05/851cd07c/index.m3u8
+#EXTINF:-1 tvg-name="D5D4Ecdc" group-title="Synthesized",D5D4Ecdc
+https://t25.cdn2020.com/video/m3u8/2024/09/05/d5d4ecdc/index.m3u8
+#EXTINF:-1 tvg-name="11B65478" group-title="Synthesized",11B65478
+https://t25.cdn2020.com/video/m3u8/2024/09/05/11b65478/index.m3u8
+#EXTINF:-1 tvg-name="5Aed9Cc6" group-title="Synthesized",5Aed9Cc6
+https://t25.cdn2020.com/video/m3u8/2024/09/05/5aed9cc6/index.m3u8
+#EXTINF:-1 tvg-name="Da83A8C8" group-title="Synthesized",Da83A8C8
+https://t25.cdn2020.com/video/m3u8/2024/09/05/da83a8c8/index.m3u8
+#EXTINF:-1 tvg-name="6351C833" group-title="Synthesized",6351C833
+https://t25.cdn2020.com/video/m3u8/2024/09/05/6351c833/index.m3u8
+#EXTINF:-1 tvg-name="50E3Bd46" group-title="Synthesized",50E3Bd46
+https://t25.cdn2020.com/video/m3u8/2024/09/04/50e3bd46/index.m3u8
+#EXTINF:-1 tvg-name="5994C812" group-title="Synthesized",5994C812
+https://t25.cdn2020.com/video/m3u8/2024/09/04/5994c812/index.m3u8
+#EXTINF:-1 tvg-name="0D508473" group-title="Synthesized",0D508473
+https://t25.cdn2020.com/video/m3u8/2024/09/04/0d508473/index.m3u8
+#EXTINF:-1 tvg-name="B2Db87F0" group-title="Synthesized",B2Db87F0
+https://t25.cdn2020.com/video/m3u8/2024/09/04/b2db87f0/index.m3u8
+#EXTINF:-1 tvg-name="93434B0A" group-title="Synthesized",93434B0A
+https://t25.cdn2020.com/video/m3u8/2024/09/04/93434b0a/index.m3u8
+#EXTINF:-1 tvg-name="C96D095F" group-title="Synthesized",C96D095F
+https://t25.cdn2020.com/video/m3u8/2024/09/04/c96d095f/index.m3u8
+#EXTINF:-1 tvg-name="1C346Bac" group-title="Synthesized",1C346Bac
+https://t25.cdn2020.com/video/m3u8/2024/09/04/1c346bac/index.m3u8
+#EXTINF:-1 tvg-name="7Fe6C96A" group-title="Synthesized",7Fe6C96A
+https://t25.cdn2020.com/video/m3u8/2024/09/04/7fe6c96a/index.m3u8
+#EXTINF:-1 tvg-name="14608Aef" group-title="Synthesized",14608Aef
+https://t25.cdn2020.com/video/m3u8/2024/09/04/14608aef/index.m3u8
+#EXTINF:-1 tvg-name="F5D51E76" group-title="Synthesized",F5D51E76
+https://t25.cdn2020.com/video/m3u8/2024/09/03/f5d51e76/index.m3u8
+#EXTINF:-1 tvg-name="Be8805D4" group-title="Synthesized",Be8805D4
+https://t25.cdn2020.com/video/m3u8/2024/09/03/be8805d4/index.m3u8
+#EXTINF:-1 tvg-name="2176Ad29" group-title="Synthesized",2176Ad29
+https://t25.cdn2020.com/video/m3u8/2024/09/03/2176ad29/index.m3u8
+#EXTINF:-1 tvg-name="7F3D25E6" group-title="Synthesized",7F3D25E6
+https://t25.cdn2020.com/video/m3u8/2024/09/03/7f3d25e6/index.m3u8
+#EXTINF:-1 tvg-name="01Ebaac1" group-title="Synthesized",01Ebaac1
+https://t25.cdn2020.com/video/m3u8/2024/09/03/01ebaac1/index.m3u8
+#EXTINF:-1 tvg-name="Bc415E54" group-title="Synthesized",Bc415E54
+https://t25.cdn2020.com/video/m3u8/2024/09/01/bc415e54/index.m3u8
+#EXTINF:-1 tvg-name="9Ac43B6D" group-title="Synthesized",9Ac43B6D
+https://t25.cdn2020.com/video/m3u8/2024/09/01/9ac43b6d/index.m3u8
+#EXTINF:-1 tvg-name="E7F587E3" group-title="Synthesized",E7F587E3
+https://t25.cdn2020.com/video/m3u8/2024/09/01/e7f587e3/index.m3u8
+#EXTINF:-1 tvg-name="A07Da20D" group-title="Synthesized",A07Da20D
+https://t25.cdn2020.com/video/m3u8/2024/08/31/a07da20d/index.m3u8
+#EXTINF:-1 tvg-name="42389F3A" group-title="Synthesized",42389F3A
+https://t25.cdn2020.com/video/m3u8/2024/08/31/42389f3a/index.m3u8
+#EXTINF:-1 tvg-name="D54B7D7E" group-title="Synthesized",D54B7D7E
+https://t25.cdn2020.com/video/m3u8/2024/08/31/d54b7d7e/index.m3u8
+#EXTINF:-1 tvg-name="A3Cc4091" group-title="Synthesized",A3Cc4091
+https://t25.cdn2020.com/video/m3u8/2024/08/31/a3cc4091/index.m3u8
+#EXTINF:-1 tvg-name="188Ed903" group-title="Synthesized",188Ed903
+https://t25.cdn2020.com/video/m3u8/2024/08/31/188ed903/index.m3u8
+#EXTINF:-1 tvg-name="5E5D58A9" group-title="Synthesized",5E5D58A9
+https://t25.cdn2020.com/video/m3u8/2024/08/31/5e5d58a9/index.m3u8
+#EXTINF:-1 tvg-name="0045826E" group-title="Synthesized",0045826E
+https://t25.cdn2020.com/video/m3u8/2024/08/31/0045826e/index.m3u8
+#EXTINF:-1 tvg-name="Bb4B0874" group-title="Synthesized",Bb4B0874
+https://t25.cdn2020.com/video/m3u8/2024/08/30/bb4b0874/index.m3u8
+#EXTINF:-1 tvg-name="22D0645F" group-title="Synthesized",22D0645F
+https://t25.cdn2020.com/video/m3u8/2024/08/30/22d0645f/index.m3u8
+#EXTINF:-1 tvg-name="3156D1Ec" group-title="Synthesized",3156D1Ec
+https://t25.cdn2020.com/video/m3u8/2024/08/30/3156d1ec/index.m3u8
+#EXTINF:-1 tvg-name="A52F36B1" group-title="Synthesized",A52F36B1
+https://t25.cdn2020.com/video/m3u8/2024/08/30/a52f36b1/index.m3u8
+#EXTINF:-1 tvg-name="8B95009B" group-title="Synthesized",8B95009B
+https://t25.cdn2020.com/video/m3u8/2024/08/30/8b95009b/index.m3u8
+#EXTINF:-1 tvg-name="E1De52Dc" group-title="Synthesized",E1De52Dc
+https://t25.cdn2020.com/video/m3u8/2024/08/30/e1de52dc/index.m3u8
+#EXTINF:-1 tvg-name="F2Bac841" group-title="Synthesized",F2Bac841
+https://t25.cdn2020.com/video/m3u8/2024/08/30/f2bac841/index.m3u8
+#EXTINF:-1 tvg-name="Bc25Ae18" group-title="Synthesized",Bc25Ae18
+https://t25.cdn2020.com/video/m3u8/2024/08/30/bc25ae18/index.m3u8
+#EXTINF:-1 tvg-name="68929Ce1" group-title="Synthesized",68929Ce1
+https://t25.cdn2020.com/video/m3u8/2024/08/30/68929ce1/index.m3u8
+#EXTINF:-1 tvg-name="2F376B8A" group-title="Synthesized",2F376B8A
+https://t25.cdn2020.com/video/m3u8/2024/08/28/2f376b8a/index.m3u8
+#EXTINF:-1 tvg-name="2683693B" group-title="Synthesized",2683693B
+https://t25.cdn2020.com/video/m3u8/2024/08/28/2683693b/index.m3u8
+#EXTINF:-1 tvg-name="E2B12Ca4" group-title="Synthesized",E2B12Ca4
+https://t25.cdn2020.com/video/m3u8/2024/08/28/e2b12ca4/index.m3u8
+#EXTINF:-1 tvg-name="6Fb7Fbdc" group-title="Synthesized",6Fb7Fbdc
+https://t25.cdn2020.com/video/m3u8/2024/08/28/6fb7fbdc/index.m3u8
+#EXTINF:-1 tvg-name="58651636" group-title="Synthesized",58651636
+https://t25.cdn2020.com/video/m3u8/2024/08/28/58651636/index.m3u8
+#EXTINF:-1 tvg-name="7527576D" group-title="Synthesized",7527576D
+https://t25.cdn2020.com/video/m3u8/2024/08/28/7527576d/index.m3u8
+#EXTINF:-1 tvg-name="Dc9739B4" group-title="Synthesized",Dc9739B4
+https://t25.cdn2020.com/video/m3u8/2024/08/28/dc9739b4/index.m3u8
+#EXTINF:-1 tvg-name="39139D87" group-title="Synthesized",39139D87
+https://t25.cdn2020.com/video/m3u8/2024/08/28/39139d87/index.m3u8
+#EXTINF:-1 tvg-name="4A0Cc440" group-title="Synthesized",4A0Cc440
+https://t25.cdn2020.com/video/m3u8/2024/08/28/4a0cc440/index.m3u8
+#EXTINF:-1 tvg-name="B37A2Bbf" group-title="Synthesized",B37A2Bbf
+https://t25.cdn2020.com/video/m3u8/2024/08/27/b37a2bbf/index.m3u8
+#EXTINF:-1 tvg-name="D0401F0F" group-title="Synthesized",D0401F0F
+https://t25.cdn2020.com/video/m3u8/2024/08/27/d0401f0f/index.m3u8
+#EXTINF:-1 tvg-name="A8D637F8" group-title="Synthesized",A8D637F8
+https://t25.cdn2020.com/video/m3u8/2024/08/27/a8d637f8/index.m3u8
+#EXTINF:-1 tvg-name="D0Ca8Afb" group-title="Synthesized",D0Ca8Afb
+https://t25.cdn2020.com/video/m3u8/2024/08/27/d0ca8afb/index.m3u8
+#EXTINF:-1 tvg-name="733A4C88" group-title="Synthesized",733A4C88
+https://t25.cdn2020.com/video/m3u8/2024/08/27/733a4c88/index.m3u8
+#EXTINF:-1 tvg-name="1443544D" group-title="Synthesized",1443544D
+https://t25.cdn2020.com/video/m3u8/2024/08/27/1443544d/index.m3u8
+#EXTINF:-1 tvg-name="6030D712" group-title="Synthesized",6030D712
+https://t25.cdn2020.com/video/m3u8/2024/08/27/6030d712/index.m3u8
+#EXTINF:-1 tvg-name="B979Ed7B" group-title="Synthesized",B979Ed7B
+https://t25.cdn2020.com/video/m3u8/2024/08/25/b979ed7b/index.m3u8
+#EXTINF:-1 tvg-name="0F53D83F" group-title="Synthesized",0F53D83F
+https://t25.cdn2020.com/video/m3u8/2024/08/25/0f53d83f/index.m3u8
+#EXTINF:-1 tvg-name="F1A1Ea6A" group-title="Synthesized",F1A1Ea6A
+https://t25.cdn2020.com/video/m3u8/2024/08/25/f1a1ea6a/index.m3u8
+#EXTINF:-1 tvg-name="040Bae55" group-title="Synthesized",040Bae55
+https://t25.cdn2020.com/video/m3u8/2024/08/25/040bae55/index.m3u8
+#EXTINF:-1 tvg-name="4444C75E" group-title="Synthesized",4444C75E
+https://t25.cdn2020.com/video/m3u8/2024/08/25/4444c75e/index.m3u8
+#EXTINF:-1 tvg-name="C6Dbf491" group-title="Synthesized",C6Dbf491
+https://t25.cdn2020.com/video/m3u8/2024/08/25/c6dbf491/index.m3u8
+#EXTINF:-1 tvg-name="29C4Bbfe" group-title="Synthesized",29C4Bbfe
+https://t25.cdn2020.com/video/m3u8/2024/08/25/29c4bbfe/index.m3u8
+#EXTINF:-1 tvg-name="Cf8Dfb68" group-title="Synthesized",Cf8Dfb68
+https://t25.cdn2020.com/video/m3u8/2024/08/25/cf8dfb68/index.m3u8
+#EXTINF:-1 tvg-name="348010F9" group-title="Synthesized",348010F9
+https://t25.cdn2020.com/video/m3u8/2024/08/23/348010f9/index.m3u8
+#EXTINF:-1 tvg-name="27Cbc209" group-title="Synthesized",27Cbc209
+https://t25.cdn2020.com/video/m3u8/2024/08/23/27cbc209/index.m3u8
+#EXTINF:-1 tvg-name="B31B3A8D" group-title="Synthesized",B31B3A8D
+https://t25.cdn2020.com/video/m3u8/2024/08/23/b31b3a8d/index.m3u8
+#EXTINF:-1 tvg-name="B8E52879" group-title="Synthesized",B8E52879
+https://t25.cdn2020.com/video/m3u8/2024/08/23/b8e52879/index.m3u8
+#EXTINF:-1 tvg-name="289F32B1" group-title="Synthesized",289F32B1
+https://t25.cdn2020.com/video/m3u8/2024/08/23/289f32b1/index.m3u8
+#EXTINF:-1 tvg-name="5A385C7A" group-title="Synthesized",5A385C7A
+https://t25.cdn2020.com/video/m3u8/2024/08/22/5a385c7a/index.m3u8
+#EXTINF:-1 tvg-name="5B735897" group-title="Synthesized",5B735897
+https://t25.cdn2020.com/video/m3u8/2024/08/22/5b735897/index.m3u8
+#EXTINF:-1 tvg-name="Da231A4C" group-title="Synthesized",Da231A4C
+https://t25.cdn2020.com/video/m3u8/2024/08/22/da231a4c/index.m3u8
+#EXTINF:-1 tvg-name="4F289D88" group-title="Synthesized",4F289D88
+https://t25.cdn2020.com/video/m3u8/2024/08/22/4f289d88/index.m3u8
+#EXTINF:-1 tvg-name="079Edb65" group-title="Synthesized",079Edb65
+https://t25.cdn2020.com/video/m3u8/2024/08/22/079edb65/index.m3u8
+#EXTINF:-1 tvg-name="2860875A" group-title="Synthesized",2860875A
+https://t25.cdn2020.com/video/m3u8/2024/08/22/2860875a/index.m3u8
+#EXTINF:-1 tvg-name="5A5Bf5B9" group-title="Synthesized",5A5Bf5B9
+https://t25.cdn2020.com/video/m3u8/2024/08/22/5a5bf5b9/index.m3u8
+#EXTINF:-1 tvg-name="6A3Ff9C1" group-title="Synthesized",6A3Ff9C1
+https://t25.cdn2020.com/video/m3u8/2024/08/20/6a3ff9c1/index.m3u8
+#EXTINF:-1 tvg-name="72133E3E" group-title="Synthesized",72133E3E
+https://t25.cdn2020.com/video/m3u8/2024/08/20/72133e3e/index.m3u8
+#EXTINF:-1 tvg-name="77D894Ae" group-title="Synthesized",77D894Ae
+https://t25.cdn2020.com/video/m3u8/2024/08/20/77d894ae/index.m3u8
+#EXTINF:-1 tvg-name="F08Cf66D" group-title="Synthesized",F08Cf66D
+https://t25.cdn2020.com/video/m3u8/2024/08/20/f08cf66d/index.m3u8
+#EXTINF:-1 tvg-name="83Af3E5F" group-title="Synthesized",83Af3E5F
+https://t25.cdn2020.com/video/m3u8/2024/08/20/83af3e5f/index.m3u8
+#EXTINF:-1 tvg-name="04Fe0C7B" group-title="Synthesized",04Fe0C7B
+https://t25.cdn2020.com/video/m3u8/2024/08/20/04fe0c7b/index.m3u8
+#EXTINF:-1 tvg-name="D78E3190" group-title="Synthesized",D78E3190
+https://t25.cdn2020.com/video/m3u8/2024/08/20/d78e3190/index.m3u8
+#EXTINF:-1 tvg-name="786F4Ad2" group-title="Synthesized",786F4Ad2
+https://t25.cdn2020.com/video/m3u8/2024/08/19/786f4ad2/index.m3u8
+#EXTINF:-1 tvg-name="015E0864" group-title="Synthesized",015E0864
+https://t25.cdn2020.com/video/m3u8/2024/08/19/015e0864/index.m3u8
+#EXTINF:-1 tvg-name="Ec1Ebe04" group-title="Synthesized",Ec1Ebe04
+https://t25.cdn2020.com/video/m3u8/2024/08/19/ec1ebe04/index.m3u8
+#EXTINF:-1 tvg-name="9Ac695A6" group-title="Synthesized",9Ac695A6
+https://t25.cdn2020.com/video/m3u8/2024/08/19/9ac695a6/index.m3u8
+#EXTINF:-1 tvg-name="Afbf9B6E" group-title="Synthesized",Afbf9B6E
+https://t25.cdn2020.com/video/m3u8/2024/08/19/afbf9b6e/index.m3u8
+#EXTINF:-1 tvg-name="44684C26" group-title="Synthesized",44684C26
+https://t25.cdn2020.com/video/m3u8/2024/08/19/44684c26/index.m3u8
+#EXTINF:-1 tvg-name="F19Fa66A" group-title="Synthesized",F19Fa66A
+https://t25.cdn2020.com/video/m3u8/2024/08/19/f19fa66a/index.m3u8
+#EXTINF:-1 tvg-name="2E578266" group-title="Synthesized",2E578266
+https://t25.cdn2020.com/video/m3u8/2024/08/19/2e578266/index.m3u8
+#EXTINF:-1 tvg-name="1D88D9D0" group-title="Synthesized",1D88D9D0
+https://t25.cdn2020.com/video/m3u8/2024/08/16/1d88d9d0/index.m3u8
+#EXTINF:-1 tvg-name="388Caf51" group-title="Synthesized",388Caf51
+https://t25.cdn2020.com/video/m3u8/2024/08/16/388caf51/index.m3u8
+#EXTINF:-1 tvg-name="32D238D1" group-title="Synthesized",32D238D1
+https://t25.cdn2020.com/video/m3u8/2024/08/16/32d238d1/index.m3u8
+#EXTINF:-1 tvg-name="C7Cbd5F1" group-title="Synthesized",C7Cbd5F1
+https://t25.cdn2020.com/video/m3u8/2024/08/16/c7cbd5f1/index.m3u8
+#EXTINF:-1 tvg-name="86Ef152B" group-title="Synthesized",86Ef152B
+https://t25.cdn2020.com/video/m3u8/2024/08/16/86ef152b/index.m3u8
+#EXTINF:-1 tvg-name="B24Bbe0C" group-title="Synthesized",B24Bbe0C
+https://t25.cdn2020.com/video/m3u8/2024/08/16/b24bbe0c/index.m3u8
+#EXTINF:-1 tvg-name="Af8E6Cc5" group-title="Synthesized",Af8E6Cc5
+https://t25.cdn2020.com/video/m3u8/2024/08/16/af8e6cc5/index.m3u8
+#EXTINF:-1 tvg-name="B3Ebded0" group-title="Synthesized",B3Ebded0
+https://t25.cdn2020.com/video/m3u8/2024/08/16/b3ebded0/index.m3u8
+#EXTINF:-1 tvg-name="23C34926" group-title="Synthesized",23C34926
+https://t25.cdn2020.com/video/m3u8/2024/08/15/23c34926/index.m3u8
+#EXTINF:-1 tvg-name="9999D0Ac" group-title="Synthesized",9999D0Ac
+https://t25.cdn2020.com/video/m3u8/2024/08/15/9999d0ac/index.m3u8
+#EXTINF:-1 tvg-name="88871706" group-title="Synthesized",88871706
+https://t25.cdn2020.com/video/m3u8/2024/08/15/88871706/index.m3u8
+#EXTINF:-1 tvg-name="0B8192D7" group-title="Synthesized",0B8192D7
+https://t25.cdn2020.com/video/m3u8/2024/08/15/0b8192d7/index.m3u8
+#EXTINF:-1 tvg-name="991022Ad" group-title="Synthesized",991022Ad
+https://t25.cdn2020.com/video/m3u8/2024/08/15/991022ad/index.m3u8
+#EXTINF:-1 tvg-name="E3C29Af6" group-title="Synthesized",E3C29Af6
+https://t25.cdn2020.com/video/m3u8/2024/08/15/e3c29af6/index.m3u8
+#EXTINF:-1 tvg-name="Vhmvzjr5" group-title="Synthesized",Vhmvzjr5
+https://lbbf9.com/20200225/VhmvzJR5/index.m3u8
+#EXTINF:-1 tvg-name="Tlg20H4V" group-title="Synthesized",Tlg20H4V
+https://lbbf9.com/20200225/TlG20h4V/index.m3u8
+#EXTINF:-1 tvg-name="B54Ptxtf" group-title="Synthesized",B54Ptxtf
+https://lbbf9.com/20200225/B54PTXtF/index.m3u8
+#EXTINF:-1 tvg-name="Cl9Ik7Lz" group-title="Synthesized",Cl9Ik7Lz
+https://lbbf9.com/20200225/Cl9ik7Lz/index.m3u8
+#EXTINF:-1 tvg-name="43Qgv2We" group-title="Synthesized",43Qgv2We
+https://lbbf9.com/20200225/43qGv2we/index.m3u8
+#EXTINF:-1 tvg-name="Gmbowipb" group-title="Synthesized",Gmbowipb
+https://lbbf9.com/20200225/GmbOWiPB/index.m3u8
+#EXTINF:-1 tvg-name="Ifowbv5A" group-title="Synthesized",Ifowbv5A
+https://lbbf9.com/20200225/IfoWBV5a/index.m3u8
+#EXTINF:-1 tvg-name="8Toz9W12" group-title="Synthesized",8Toz9W12
+https://lbbf9.com/20191102/8tOZ9w12/index.m3u8
+#EXTINF:-1 tvg-name="Hwjpxfvh" group-title="Synthesized",Hwjpxfvh
+https://lbbf9.com/20191030/hwjpxFVH/index.m3u8
+#EXTINF:-1 tvg-name="8Zgys1To" group-title="Synthesized",8Zgys1To
+https://lbbf9.com/20191030/8Zgys1TO/index.m3u8
+#EXTINF:-1 tvg-name="Htowswii" group-title="Synthesized",Htowswii
+https://lajiao-bo.com/20190501/HtOWsWii/index.m3u8
+#EXTINF:-1 tvg-name="Ms9Rth4M" group-title="Synthesized",Ms9Rth4M
+https://lbbf9.com/20191031/MS9Rth4m/index.m3u8
+#EXTINF:-1 tvg-name="Nh4Ivugd" group-title="Synthesized",Nh4Ivugd
+https://lbbf9.com/20191029/Nh4ivuGD/index.m3u8
+#EXTINF:-1 tvg-name="Mhgshylg" group-title="Synthesized",Mhgshylg
+https://lbbf9.com/20191112/mHGSHyLg/index.m3u8
+#EXTINF:-1 tvg-name="Hritz6S1" group-title="Synthesized",Hritz6S1
+https://lbbf9.com/20191112/hritZ6s1/index.m3u8
+#EXTINF:-1 tvg-name="Z5Tt1Llv" group-title="Synthesized",Z5Tt1Llv
+https://lbbf9.com/20191113/Z5tt1lLV/index.m3u8
+#EXTINF:-1 tvg-name="Te2K6Ssy" group-title="Synthesized",Te2K6Ssy
+https://lbbf9.com/20191113/te2K6ssy/index.m3u8
+#EXTINF:-1 tvg-name="Blhh8Gfa" group-title="Synthesized",Blhh8Gfa
+https://lbbf9.com/20191113/blhH8Gfa/index.m3u8
+#EXTINF:-1 tvg-name="70Ownmvt" group-title="Synthesized",70Ownmvt
+https://lbbf9.com/20191113/70oWnMVT/index.m3u8
+#EXTINF:-1 tvg-name="1Zdq30Pq" group-title="Synthesized",1Zdq30Pq
+https://lbbf9.com/20191113/1Zdq30pq/index.m3u8
+#EXTINF:-1 tvg-name="Nviqtrx2" group-title="Synthesized",Nviqtrx2
+https://lbbf9.com/20191030/NViQtRx2/index.m3u8
+#EXTINF:-1 tvg-name="Qzexafvb" group-title="Synthesized",Qzexafvb
+https://lbbf9.com/20200521/qzExaFVB/index.m3u8
+#EXTINF:-1 tvg-name="Fob4Dtfu" group-title="Synthesized",Fob4Dtfu
+https://lbbf9.com/20200414/foB4dTFu/index.m3u8
+#EXTINF:-1 tvg-name="Dluoztrc" group-title="Synthesized",Dluoztrc
+https://lbbf9.com/20200414/dLUOZtRC/index.m3u8
+#EXTINF:-1 tvg-name="Xqz2Rxnm" group-title="Synthesized",Xqz2Rxnm
+https://lbbf9.com/20200521/Xqz2rxnM/index.m3u8
+#EXTINF:-1 tvg-name="Imsamz5X" group-title="Synthesized",Imsamz5X
+https://lbbf9.com/20200521/IMsAMz5x/index.m3u8
+#EXTINF:-1 tvg-name="Oka5If6U" group-title="Synthesized",Oka5If6U
+https://vip2.fhbf9.com/20210804/oKa5if6u/index.m3u8
+#EXTINF:-1 tvg-name="3Hudjht8" group-title="Synthesized",3Hudjht8
+https://vod1.ttbfp2.com/20210929/3huDJht8/index.m3u8
+#EXTINF:-1 tvg-name="Ycoau8Lj" group-title="Synthesized",Ycoau8Lj
+https://vod1.ttbfp2.com/20210928/ycOAu8lj/index.m3u8
+#EXTINF:-1 tvg-name="Qelttooe" group-title="Synthesized",Qelttooe
+https://vod1.ttbfp2.com/20220316/QeLttooE/index.m3u8
+#EXTINF:-1 tvg-name="G11Ws1Et" group-title="Synthesized",G11Ws1Et
+https://vod1.ttbfp2.com/20220507/G11WS1ET/index.m3u8
+#EXTINF:-1 tvg-name="P1Jqpbms" group-title="Synthesized",P1Jqpbms
+https://vod1.ttbfp2.com/20210929/p1JQPbms/index.m3u8
+#EXTINF:-1 tvg-name="S29Whihj" group-title="Synthesized",S29Whihj
+https://vod1.ttbfp2.com/20220430/S29WHIHj/index.m3u8
+#EXTINF:-1 tvg-name="C3F7C13B" group-title="Synthesized",C3F7C13B
+https://t25.cdn2020.com/video/m3u8/2024/10/12/c3f7c13b/index.m3u8
+#EXTINF:-1 tvg-name="266B326E" group-title="Synthesized",266B326E
+https://t25.cdn2020.com/video/m3u8/2024/10/12/266b326e/index.m3u8
+#EXTINF:-1 tvg-name="B2Eb0Aad" group-title="Synthesized",B2Eb0Aad
+https://t25.cdn2020.com/video/m3u8/2024/10/12/b2eb0aad/index.m3u8
+#EXTINF:-1 tvg-name="38D1E232" group-title="Synthesized",38D1E232
+https://t25.cdn2020.com/video/m3u8/2024/10/12/38d1e232/index.m3u8
+#EXTINF:-1 tvg-name="B15Ec656" group-title="Synthesized",B15Ec656
+https://t25.cdn2020.com/video/m3u8/2024/10/12/b15ec656/index.m3u8
+#EXTINF:-1 tvg-name="C54F6Aa2" group-title="Synthesized",C54F6Aa2
+https://t25.cdn2020.com/video/m3u8/2024/10/12/c54f6aa2/index.m3u8
+#EXTINF:-1 tvg-name="9Ec99Fc6" group-title="Synthesized",9Ec99Fc6
+https://t25.cdn2020.com/video/m3u8/2024/10/11/9ec99fc6/index.m3u8
+#EXTINF:-1 tvg-name="2C5C0Cd7" group-title="Synthesized",2C5C0Cd7
+https://t25.cdn2020.com/video/m3u8/2024/10/11/2c5c0cd7/index.m3u8
+#EXTINF:-1 tvg-name="6A3Ec19F" group-title="Synthesized",6A3Ec19F
+https://t25.cdn2020.com/video/m3u8/2024/10/11/6a3ec19f/index.m3u8
+#EXTINF:-1 tvg-name="C2Faae65" group-title="Synthesized",C2Faae65
+https://t25.cdn2020.com/video/m3u8/2024/10/10/c2faae65/index.m3u8
+#EXTINF:-1 tvg-name="A59C45D9" group-title="Synthesized",A59C45D9
+https://t25.cdn2020.com/video/m3u8/2024/10/10/a59c45d9/index.m3u8
+#EXTINF:-1 tvg-name="74E38786" group-title="Synthesized",74E38786
+https://t25.cdn2020.com/video/m3u8/2024/10/10/74e38786/index.m3u8
+#EXTINF:-1 tvg-name="124Eb5C0" group-title="Synthesized",124Eb5C0
+https://t25.cdn2020.com/video/m3u8/2024/10/10/124eb5c0/index.m3u8
+#EXTINF:-1 tvg-name="C7A625A4" group-title="Synthesized",C7A625A4
+https://t25.cdn2020.com/video/m3u8/2024/10/10/c7a625a4/index.m3u8
+#EXTINF:-1 tvg-name="89D5662E" group-title="Synthesized",89D5662E
+https://t25.cdn2020.com/video/m3u8/2024/10/10/89d5662e/index.m3u8
+#EXTINF:-1 tvg-name="4Eb6356A" group-title="Synthesized",4Eb6356A
+https://t25.cdn2020.com/video/m3u8/2024/10/10/4eb6356a/index.m3u8
+#EXTINF:-1 tvg-name="698C671D" group-title="Synthesized",698C671D
+https://t25.cdn2020.com/video/m3u8/2024/10/09/698c671d/index.m3u8
+#EXTINF:-1 tvg-name="B36F7B4D" group-title="Synthesized",B36F7B4D
+https://t25.cdn2020.com/video/m3u8/2024/10/09/b36f7b4d/index.m3u8
+#EXTINF:-1 tvg-name="B43824B1" group-title="Synthesized",B43824B1
+https://t25.cdn2020.com/video/m3u8/2024/10/09/b43824b1/index.m3u8
+#EXTINF:-1 tvg-name="8Cf95Fd7" group-title="Synthesized",8Cf95Fd7
+https://t25.cdn2020.com/video/m3u8/2024/10/09/8cf95fd7/index.m3u8
+#EXTINF:-1 tvg-name="E54A81Bb" group-title="Synthesized",E54A81Bb
+https://t25.cdn2020.com/video/m3u8/2024/10/08/e54a81bb/index.m3u8
+#EXTINF:-1 tvg-name="5F06784F" group-title="Synthesized",5F06784F
+https://t25.cdn2020.com/video/m3u8/2024/10/08/5f06784f/index.m3u8
+#EXTINF:-1 tvg-name="3D9319A4" group-title="Synthesized",3D9319A4
+https://t25.cdn2020.com/video/m3u8/2024/10/08/3d9319a4/index.m3u8
+#EXTINF:-1 tvg-name="Cf9A6C90" group-title="Synthesized",Cf9A6C90
+https://t25.cdn2020.com/video/m3u8/2024/10/08/cf9a6c90/index.m3u8
+#EXTINF:-1 tvg-name="0Eed463D" group-title="Synthesized",0Eed463D
+https://t25.cdn2020.com/video/m3u8/2024/10/07/0eed463d/index.m3u8
+#EXTINF:-1 tvg-name="58A5E3Ca" group-title="Synthesized",58A5E3Ca
+https://t25.cdn2020.com/video/m3u8/2024/10/07/58a5e3ca/index.m3u8
+#EXTINF:-1 tvg-name="A2E20D1C" group-title="Synthesized",A2E20D1C
+https://t25.cdn2020.com/video/m3u8/2024/10/07/a2e20d1c/index.m3u8
+#EXTINF:-1 tvg-name="A4A9A65B" group-title="Synthesized",A4A9A65B
+https://t25.cdn2020.com/video/m3u8/2024/10/06/a4a9a65b/index.m3u8
+#EXTINF:-1 tvg-name="E2Ef3462" group-title="Synthesized",E2Ef3462
+https://t25.cdn2020.com/video/m3u8/2024/10/06/e2ef3462/index.m3u8
+#EXTINF:-1 tvg-name="E5060C19" group-title="Synthesized",E5060C19
+https://t25.cdn2020.com/video/m3u8/2024/10/06/e5060c19/index.m3u8
+#EXTINF:-1 tvg-name="B6508Cc0" group-title="Synthesized",B6508Cc0
+https://t25.cdn2020.com/video/m3u8/2024/10/06/b6508cc0/index.m3u8
+#EXTINF:-1 tvg-name="9B9Be78D" group-title="Synthesized",9B9Be78D
+https://t25.cdn2020.com/video/m3u8/2024/10/05/9b9be78d/index.m3u8
+#EXTINF:-1 tvg-name="Ca53E3Be" group-title="Synthesized",Ca53E3Be
+https://t25.cdn2020.com/video/m3u8/2024/10/05/ca53e3be/index.m3u8
+#EXTINF:-1 tvg-name="D0Fa37D3" group-title="Synthesized",D0Fa37D3
+https://t25.cdn2020.com/video/m3u8/2024/10/05/d0fa37d3/index.m3u8
+#EXTINF:-1 tvg-name="Fc4B9C78" group-title="Synthesized",Fc4B9C78
+https://t25.cdn2020.com/video/m3u8/2024/10/05/fc4b9c78/index.m3u8
+#EXTINF:-1 tvg-name="750Bdbae" group-title="Synthesized",750Bdbae
+https://t25.cdn2020.com/video/m3u8/2024/10/06/750bdbae/index.m3u8
+#EXTINF:-1 tvg-name="9B55C07B" group-title="Synthesized",9B55C07B
+https://t25.cdn2020.com/video/m3u8/2024/10/06/9b55c07b/index.m3u8
+#EXTINF:-1 tvg-name="5A2D4695" group-title="Synthesized",5A2D4695
+https://t25.cdn2020.com/video/m3u8/2024/10/06/5a2d4695/index.m3u8
+#EXTINF:-1 tvg-name="69B431E5" group-title="Synthesized",69B431E5
+https://t25.cdn2020.com/video/m3u8/2024/10/06/69b431e5/index.m3u8
+#EXTINF:-1 tvg-name="F366495F" group-title="Synthesized",F366495F
+https://t25.cdn2020.com/video/m3u8/2024/10/04/f366495f/index.m3u8
+#EXTINF:-1 tvg-name="5352A35B" group-title="Synthesized",5352A35B
+https://t25.cdn2020.com/video/m3u8/2024/10/04/5352a35b/index.m3u8
+#EXTINF:-1 tvg-name="Bcb3A3E0" group-title="Synthesized",Bcb3A3E0
+https://t25.cdn2020.com/video/m3u8/2024/10/04/bcb3a3e0/index.m3u8
+#EXTINF:-1 tvg-name="6669928C" group-title="Synthesized",6669928C
+https://t25.cdn2020.com/video/m3u8/2024/10/04/6669928c/index.m3u8
+#EXTINF:-1 tvg-name="97B79389" group-title="Synthesized",97B79389
+https://t25.cdn2020.com/video/m3u8/2024/10/03/97b79389/index.m3u8
+#EXTINF:-1 tvg-name="2F30D44E" group-title="Synthesized",2F30D44E
+https://t25.cdn2020.com/video/m3u8/2024/10/03/2f30d44e/index.m3u8
+#EXTINF:-1 tvg-name="80Da88Ba" group-title="Synthesized",80Da88Ba
+https://t25.cdn2020.com/video/m3u8/2024/10/03/80da88ba/index.m3u8
+#EXTINF:-1 tvg-name="48252Aec" group-title="Synthesized",48252Aec
+https://t25.cdn2020.com/video/m3u8/2024/10/03/48252aec/index.m3u8
+#EXTINF:-1 tvg-name="6A48E857" group-title="Synthesized",6A48E857
+https://t25.cdn2020.com/video/m3u8/2024/10/03/6a48e857/index.m3u8
+#EXTINF:-1 tvg-name="922Abb2B" group-title="Synthesized",922Abb2B
+https://t25.cdn2020.com/video/m3u8/2024/10/03/922abb2b/index.m3u8
+#EXTINF:-1 tvg-name="Df42756A" group-title="Synthesized",Df42756A
+https://t25.cdn2020.com/video/m3u8/2024/10/03/df42756a/index.m3u8
+#EXTINF:-1 tvg-name="060Ccd38" group-title="Synthesized",060Ccd38
+https://t25.cdn2020.com/video/m3u8/2024/10/03/060ccd38/index.m3u8
+#EXTINF:-1 tvg-name="574Bc6D9" group-title="Synthesized",574Bc6D9
+https://t25.cdn2020.com/video/m3u8/2024/10/01/574bc6d9/index.m3u8
+#EXTINF:-1 tvg-name="Cb9A8A95" group-title="Synthesized",Cb9A8A95
+https://t25.cdn2020.com/video/m3u8/2024/10/01/cb9a8a95/index.m3u8
+#EXTINF:-1 tvg-name="C7919C2D" group-title="Synthesized",C7919C2D
+https://t25.cdn2020.com/video/m3u8/2024/10/01/c7919c2d/index.m3u8
+#EXTINF:-1 tvg-name="Dfadb92D" group-title="Synthesized",Dfadb92D
+https://t25.cdn2020.com/video/m3u8/2024/10/01/dfadb92d/index.m3u8
+#EXTINF:-1 tvg-name="98D74C79" group-title="Synthesized",98D74C79
+https://t25.cdn2020.com/video/m3u8/2024/10/01/98d74c79/index.m3u8
+#EXTINF:-1 tvg-name="717Fb261" group-title="Synthesized",717Fb261
+https://t25.cdn2020.com/video/m3u8/2024/10/01/717fb261/index.m3u8
+#EXTINF:-1 tvg-name="996D436E" group-title="Synthesized",996D436E
+https://t25.cdn2020.com/video/m3u8/2024/10/01/996d436e/index.m3u8
+#EXTINF:-1 tvg-name="Cd1C83F2" group-title="Synthesized",Cd1C83F2
+https://t25.cdn2020.com/video/m3u8/2024/09/30/cd1c83f2/index.m3u8
+#EXTINF:-1 tvg-name="Fc53B93B" group-title="Synthesized",Fc53B93B
+https://t25.cdn2020.com/video/m3u8/2024/09/30/fc53b93b/index.m3u8
+#EXTINF:-1 tvg-name="E01Cc09E" group-title="Synthesized",E01Cc09E
+https://t25.cdn2020.com/video/m3u8/2024/09/30/e01cc09e/index.m3u8
+#EXTINF:-1 tvg-name="3239A783" group-title="Synthesized",3239A783
+https://t25.cdn2020.com/video/m3u8/2024/09/30/3239a783/index.m3u8
+#EXTINF:-1 tvg-name="8641F958" group-title="Synthesized",8641F958
+https://t25.cdn2020.com/video/m3u8/2024/09/28/8641f958/index.m3u8
+#EXTINF:-1 tvg-name="C65741C9" group-title="Synthesized",C65741C9
+https://t25.cdn2020.com/video/m3u8/2024/09/27/c65741c9/index.m3u8
+#EXTINF:-1 tvg-name="7F40A2D0" group-title="Synthesized",7F40A2D0
+https://t25.cdn2020.com/video/m3u8/2024/09/27/7f40a2d0/index.m3u8
+#EXTINF:-1 tvg-name="823B9A97" group-title="Synthesized",823B9A97
+https://t25.cdn2020.com/video/m3u8/2024/09/27/823b9a97/index.m3u8
+#EXTINF:-1 tvg-name="10B4Ce90" group-title="Synthesized",10B4Ce90
+https://t25.cdn2020.com/video/m3u8/2024/09/27/10b4ce90/index.m3u8
+#EXTINF:-1 tvg-name="Eed8C0C1" group-title="Synthesized",Eed8C0C1
+https://t25.cdn2020.com/video/m3u8/2024/08/15/eed8c0c1/index.m3u8
+#EXTINF:-1 tvg-name="6150D604" group-title="Synthesized",6150D604
+https://t25.cdn2020.com/video/m3u8/2024/08/14/6150d604/index.m3u8
+#EXTINF:-1 tvg-name="5F5D289D" group-title="Synthesized",5F5D289D
+https://t25.cdn2020.com/video/m3u8/2024/08/14/5f5d289d/index.m3u8
+#EXTINF:-1 tvg-name="04F01Ba0" group-title="Synthesized",04F01Ba0
+https://t25.cdn2020.com/video/m3u8/2024/08/14/04f01ba0/index.m3u8
+#EXTINF:-1 tvg-name="465D6Cd2" group-title="Synthesized",465D6Cd2
+https://t25.cdn2020.com/video/m3u8/2024/08/14/465d6cd2/index.m3u8
+#EXTINF:-1 tvg-name="43218519" group-title="Synthesized",43218519
+https://t25.cdn2020.com/video/m3u8/2024/08/14/43218519/index.m3u8
+#EXTINF:-1 tvg-name="05265895" group-title="Synthesized",05265895
+https://t25.cdn2020.com/video/m3u8/2024/08/14/05265895/index.m3u8
+#EXTINF:-1 tvg-name="8Af4D727" group-title="Synthesized",8Af4D727
+https://t25.cdn2020.com/video/m3u8/2024/08/12/8af4d727/index.m3u8
+#EXTINF:-1 tvg-name="230Acfc4" group-title="Synthesized",230Acfc4
+https://t25.cdn2020.com/video/m3u8/2024/08/12/230acfc4/index.m3u8
+#EXTINF:-1 tvg-name="158191C5" group-title="Synthesized",158191C5
+https://t25.cdn2020.com/video/m3u8/2024/08/12/158191c5/index.m3u8
+#EXTINF:-1 tvg-name="Df8B0Fd5" group-title="Synthesized",Df8B0Fd5
+https://t25.cdn2020.com/video/m3u8/2024/08/12/df8b0fd5/index.m3u8
+#EXTINF:-1 tvg-name="C4950293" group-title="Synthesized",C4950293
+https://t25.cdn2020.com/video/m3u8/2024/08/12/c4950293/index.m3u8
+#EXTINF:-1 tvg-name="Cc9D4C81" group-title="Synthesized",Cc9D4C81
+https://t25.cdn2020.com/video/m3u8/2024/08/10/cc9d4c81/index.m3u8
+#EXTINF:-1 tvg-name="B796027D" group-title="Synthesized",B796027D
+https://t25.cdn2020.com/video/m3u8/2024/08/10/b796027d/index.m3u8
+#EXTINF:-1 tvg-name="B39E85Bf" group-title="Synthesized",B39E85Bf
+https://t25.cdn2020.com/video/m3u8/2024/08/10/b39e85bf/index.m3u8
+#EXTINF:-1 tvg-name="Cf0E29Cf" group-title="Synthesized",Cf0E29Cf
+https://t25.cdn2020.com/video/m3u8/2024/08/10/cf0e29cf/index.m3u8
+#EXTINF:-1 tvg-name="A8Ef85E1" group-title="Synthesized",A8Ef85E1
+https://t25.cdn2020.com/video/m3u8/2024/08/10/a8ef85e1/index.m3u8
+#EXTINF:-1 tvg-name="7323C545" group-title="Synthesized",7323C545
+https://t25.cdn2020.com/video/m3u8/2024/08/10/7323c545/index.m3u8
+#EXTINF:-1 tvg-name="67725091" group-title="Synthesized",67725091
+https://t25.cdn2020.com/video/m3u8/2024/08/10/67725091/index.m3u8
+#EXTINF:-1 tvg-name="Cc8F98C4" group-title="Synthesized",Cc8F98C4
+https://t25.cdn2020.com/video/m3u8/2024/08/10/cc8f98c4/index.m3u8
+#EXTINF:-1 tvg-name="19F2Cced" group-title="Synthesized",19F2Cced
+https://t25.cdn2020.com/video/m3u8/2024/08/10/19f2cced/index.m3u8
+#EXTINF:-1 tvg-name="03E7Cf82" group-title="Synthesized",03E7Cf82
+https://t25.cdn2020.com/video/m3u8/2024/08/09/03e7cf82/index.m3u8
+#EXTINF:-1 tvg-name="B9Ff40C8" group-title="Synthesized",B9Ff40C8
+https://t25.cdn2020.com/video/m3u8/2024/08/09/b9ff40c8/index.m3u8
+#EXTINF:-1 tvg-name="68013231" group-title="Synthesized",68013231
+https://t25.cdn2020.com/video/m3u8/2024/08/09/68013231/index.m3u8
+#EXTINF:-1 tvg-name="978A72Ba" group-title="Synthesized",978A72Ba
+https://t25.cdn2020.com/video/m3u8/2024/08/09/978a72ba/index.m3u8
+#EXTINF:-1 tvg-name="741C4692" group-title="Synthesized",741C4692
+https://t25.cdn2020.com/video/m3u8/2024/08/09/741c4692/index.m3u8
+#EXTINF:-1 tvg-name="74Bb5A36" group-title="Synthesized",74Bb5A36
+https://t25.cdn2020.com/video/m3u8/2024/08/09/74bb5a36/index.m3u8
+#EXTINF:-1 tvg-name="4A45D5A7" group-title="Synthesized",4A45D5A7
+https://t25.cdn2020.com/video/m3u8/2024/08/09/4a45d5a7/index.m3u8
+#EXTINF:-1 tvg-name="5E7090D3" group-title="Synthesized",5E7090D3
+https://t25.cdn2020.com/video/m3u8/2024/08/09/5e7090d3/index.m3u8
+#EXTINF:-1 tvg-name="5Bf077E7" group-title="Synthesized",5Bf077E7
+https://t25.cdn2020.com/video/m3u8/2024/08/09/5bf077e7/index.m3u8
+#EXTINF:-1 tvg-name="84Abb586" group-title="Synthesized",84Abb586
+https://t25.cdn2020.com/video/m3u8/2024/08/09/84abb586/index.m3u8
+#EXTINF:-1 tvg-name="48Bf65Dd" group-title="Synthesized",48Bf65Dd
+https://t25.cdn2020.com/video/m3u8/2024/08/09/48bf65dd/index.m3u8
+#EXTINF:-1 tvg-name="B881Ea41" group-title="Synthesized",B881Ea41
+https://t25.cdn2020.com/video/m3u8/2024/08/09/b881ea41/index.m3u8
+#EXTINF:-1 tvg-name="406D07Cd" group-title="Synthesized",406D07Cd
+https://t25.cdn2020.com/video/m3u8/2024/08/08/406d07cd/index.m3u8
+#EXTINF:-1 tvg-name="8Cfed648" group-title="Synthesized",8Cfed648
+https://t25.cdn2020.com/video/m3u8/2024/08/08/8cfed648/index.m3u8
+#EXTINF:-1 tvg-name="3Ad0D2A2" group-title="Synthesized",3Ad0D2A2
+https://t25.cdn2020.com/video/m3u8/2024/08/08/3ad0d2a2/index.m3u8
+#EXTINF:-1 tvg-name="C9071Ee7" group-title="Synthesized",C9071Ee7
+https://t25.cdn2020.com/video/m3u8/2024/08/08/c9071ee7/index.m3u8
+#EXTINF:-1 tvg-name="B332Bb7F" group-title="Synthesized",B332Bb7F
+https://t25.cdn2020.com/video/m3u8/2024/08/08/b332bb7f/index.m3u8
+#EXTINF:-1 tvg-name="86A589B8" group-title="Synthesized",86A589B8
+https://t25.cdn2020.com/video/m3u8/2024/08/08/86a589b8/index.m3u8
+#EXTINF:-1 tvg-name="A6902Dc6" group-title="Synthesized",A6902Dc6
+https://t25.cdn2020.com/video/m3u8/2024/08/08/a6902dc6/index.m3u8
+#EXTINF:-1 tvg-name="4E40E676" group-title="Synthesized",4E40E676
+https://t25.cdn2020.com/video/m3u8/2024/08/08/4e40e676/index.m3u8
+#EXTINF:-1 tvg-name="448Fb641" group-title="Synthesized",448Fb641
+https://t25.cdn2020.com/video/m3u8/2024/08/08/448fb641/index.m3u8
+#EXTINF:-1 tvg-name="77F9951C" group-title="Synthesized",77F9951C
+https://t25.cdn2020.com/video/m3u8/2024/08/08/77f9951c/index.m3u8
+#EXTINF:-1 tvg-name="Fe5D2F7E" group-title="Synthesized",Fe5D2F7E
+https://t25.cdn2020.com/video/m3u8/2024/08/08/fe5d2f7e/index.m3u8
+#EXTINF:-1 tvg-name="632A55D5" group-title="Synthesized",632A55D5
+https://t25.cdn2020.com/video/m3u8/2024/08/08/632a55d5/index.m3u8
+#EXTINF:-1 tvg-name="1257B49C" group-title="Synthesized",1257B49C
+https://t25.cdn2020.com/video/m3u8/2024/08/08/1257b49c/index.m3u8
+#EXTINF:-1 tvg-name="3A62C522" group-title="Synthesized",3A62C522
+https://t25.cdn2020.com/video/m3u8/2024/08/08/3a62c522/index.m3u8
+#EXTINF:-1 tvg-name="E5F0E65A" group-title="Synthesized",E5F0E65A
+https://t25.cdn2020.com/video/m3u8/2024/08/06/e5f0e65a/index.m3u8
+#EXTINF:-1 tvg-name="C0413Ffa" group-title="Synthesized",C0413Ffa
+https://t25.cdn2020.com/video/m3u8/2024/08/06/c0413ffa/index.m3u8
+#EXTINF:-1 tvg-name="78F60Bcb" group-title="Synthesized",78F60Bcb
+https://t25.cdn2020.com/video/m3u8/2024/08/06/78f60bcb/index.m3u8
+#EXTINF:-1 tvg-name="9941Ee15" group-title="Synthesized",9941Ee15
+https://t25.cdn2020.com/video/m3u8/2024/08/06/9941ee15/index.m3u8
+#EXTINF:-1 tvg-name="5Fb7B4B1" group-title="Synthesized",5Fb7B4B1
+https://t25.cdn2020.com/video/m3u8/2024/08/06/5fb7b4b1/index.m3u8
+#EXTINF:-1 tvg-name="35B5Eb49" group-title="Synthesized",35B5Eb49
+https://t25.cdn2020.com/video/m3u8/2024/08/06/35b5eb49/index.m3u8
+#EXTINF:-1 tvg-name="73F874E1" group-title="Synthesized",73F874E1
+https://t25.cdn2020.com/video/m3u8/2024/08/06/73f874e1/index.m3u8
+#EXTINF:-1 tvg-name="67A96277" group-title="Synthesized",67A96277
+https://t25.cdn2020.com/video/m3u8/2024/08/06/67a96277/index.m3u8
+#EXTINF:-1 tvg-name="2Ed708D4" group-title="Synthesized",2Ed708D4
+https://t25.cdn2020.com/video/m3u8/2024/08/06/2ed708d4/index.m3u8
+#EXTINF:-1 tvg-name="A0863Cd9" group-title="Synthesized",A0863Cd9
+https://t25.cdn2020.com/video/m3u8/2024/08/05/a0863cd9/index.m3u8
+#EXTINF:-1 tvg-name="0Ca39581" group-title="Synthesized",0Ca39581
+https://t25.cdn2020.com/video/m3u8/2024/08/05/0ca39581/index.m3u8
+#EXTINF:-1 tvg-name="64F3F718" group-title="Synthesized",64F3F718
+https://t25.cdn2020.com/video/m3u8/2024/08/05/64f3f718/index.m3u8
+#EXTINF:-1 tvg-name="C38Aba51" group-title="Synthesized",C38Aba51
+https://t25.cdn2020.com/video/m3u8/2024/08/05/c38aba51/index.m3u8
+#EXTINF:-1 tvg-name="5A8Dffb6" group-title="Synthesized",5A8Dffb6
+https://t25.cdn2020.com/video/m3u8/2024/08/05/5a8dffb6/index.m3u8
+#EXTINF:-1 tvg-name="51B80228" group-title="Synthesized",51B80228
+https://t25.cdn2020.com/video/m3u8/2024/08/05/51b80228/index.m3u8
+#EXTINF:-1 tvg-name="93396E89" group-title="Synthesized",93396E89
+https://t25.cdn2020.com/video/m3u8/2024/08/05/93396e89/index.m3u8
+#EXTINF:-1 tvg-name="64006472" group-title="Synthesized",64006472
+https://t25.cdn2020.com/video/m3u8/2024/08/05/64006472/index.m3u8
+#EXTINF:-1 tvg-name="4C85B1B3" group-title="Synthesized",4C85B1B3
+https://t25.cdn2020.com/video/m3u8/2024/08/01/4c85b1b3/index.m3u8
+#EXTINF:-1 tvg-name="0Fcba0F1" group-title="Synthesized",0Fcba0F1
+https://t25.cdn2020.com/video/m3u8/2024/08/01/0fcba0f1/index.m3u8
+#EXTINF:-1 tvg-name="Faace806" group-title="Synthesized",Faace806
+https://t25.cdn2020.com/video/m3u8/2024/08/01/faace806/index.m3u8
+#EXTINF:-1 tvg-name="274Bfe69" group-title="Synthesized",274Bfe69
+https://t25.cdn2020.com/video/m3u8/2024/08/01/274bfe69/index.m3u8
+#EXTINF:-1 tvg-name="9E831E43" group-title="Synthesized",9E831E43
+https://t25.cdn2020.com/video/m3u8/2024/08/01/9e831e43/index.m3u8
+#EXTINF:-1 tvg-name="628973Fa" group-title="Synthesized",628973Fa
+https://t25.cdn2020.com/video/m3u8/2024/08/01/628973fa/index.m3u8
+#EXTINF:-1 tvg-name="6F789Ce4" group-title="Synthesized",6F789Ce4
+https://t25.cdn2020.com/video/m3u8/2024/08/01/6f789ce4/index.m3u8
+#EXTINF:-1 tvg-name="52Cf728E" group-title="Synthesized",52Cf728E
+https://t25.cdn2020.com/video/m3u8/2024/08/01/52cf728e/index.m3u8
+#EXTINF:-1 tvg-name="9A0Dc5Aa" group-title="Synthesized",9A0Dc5Aa
+https://t25.cdn2020.com/video/m3u8/2024/08/01/9a0dc5aa/index.m3u8
+#EXTINF:-1 tvg-name="A64Da7A4" group-title="Synthesized",A64Da7A4
+https://t25.cdn2020.com/video/m3u8/2024/08/01/a64da7a4/index.m3u8
+#EXTINF:-1 tvg-name="561F466E" group-title="Synthesized",561F466E
+https://t25.cdn2020.com/video/m3u8/2024/08/01/561f466e/index.m3u8
+#EXTINF:-1 tvg-name="334B5808" group-title="Synthesized",334B5808
+https://t25.cdn2020.com/video/m3u8/2024/08/01/334b5808/index.m3u8
+#EXTINF:-1 tvg-name="E58B014E" group-title="Synthesized",E58B014E
+https://t25.cdn2020.com/video/m3u8/2024/08/01/e58b014e/index.m3u8
+#EXTINF:-1 tvg-name="B292608F" group-title="Synthesized",B292608F
+https://t25.cdn2020.com/video/m3u8/2024/08/01/b292608f/index.m3u8
+#EXTINF:-1 tvg-name="F23B86D6" group-title="Synthesized",F23B86D6
+https://t25.cdn2020.com/video/m3u8/2024/08/01/f23b86d6/index.m3u8
+#EXTINF:-1 tvg-name="E033Fa74" group-title="Synthesized",E033Fa74
+https://t25.cdn2020.com/video/m3u8/2024/08/01/e033fa74/index.m3u8
+#EXTINF:-1 tvg-name="D5F3B18F" group-title="Synthesized",D5F3B18F
+https://t25.cdn2020.com/video/m3u8/2024/07/27/d5f3b18f/index.m3u8
+#EXTINF:-1 tvg-name="21Ad1F38" group-title="Synthesized",21Ad1F38
+https://t25.cdn2020.com/video/m3u8/2024/07/27/21ad1f38/index.m3u8
+#EXTINF:-1 tvg-name="89D10Ed9" group-title="Synthesized",89D10Ed9
+https://t25.cdn2020.com/video/m3u8/2024/07/27/89d10ed9/index.m3u8
+#EXTINF:-1 tvg-name="07Dc2836" group-title="Synthesized",07Dc2836
+https://t25.cdn2020.com/video/m3u8/2024/07/27/07dc2836/index.m3u8
+#EXTINF:-1 tvg-name="1E9F9214" group-title="Synthesized",1E9F9214
+https://t25.cdn2020.com/video/m3u8/2024/07/27/1e9f9214/index.m3u8
+#EXTINF:-1 tvg-name="73B3885A" group-title="Synthesized",73B3885A
+https://t25.cdn2020.com/video/m3u8/2024/07/27/73b3885a/index.m3u8
+#EXTINF:-1 tvg-name="Da847Aac" group-title="Synthesized",Da847Aac
+https://t25.cdn2020.com/video/m3u8/2024/07/27/da847aac/index.m3u8
+#EXTINF:-1 tvg-name="8Eaa6056" group-title="Synthesized",8Eaa6056
+https://t25.cdn2020.com/video/m3u8/2024/07/27/8eaa6056/index.m3u8
+#EXTINF:-1 tvg-name="1Bbf27C8" group-title="Synthesized",1Bbf27C8
+https://t25.cdn2020.com/video/m3u8/2024/07/26/1bbf27c8/index.m3u8
+#EXTINF:-1 tvg-name="6B7389Ba" group-title="Synthesized",6B7389Ba
+https://t25.cdn2020.com/video/m3u8/2024/07/26/6b7389ba/index.m3u8
+#EXTINF:-1 tvg-name="9C3Ed653" group-title="Synthesized",9C3Ed653
+https://t25.cdn2020.com/video/m3u8/2024/07/26/9c3ed653/index.m3u8
+#EXTINF:-1 tvg-name="2Ecd33B5" group-title="Synthesized",2Ecd33B5
+https://t25.cdn2020.com/video/m3u8/2024/07/26/2ecd33b5/index.m3u8
+#EXTINF:-1 tvg-name="776E90D4" group-title="Synthesized",776E90D4
+https://t25.cdn2020.com/video/m3u8/2024/07/26/776e90d4/index.m3u8
+#EXTINF:-1 tvg-name="55492Ab1" group-title="Synthesized",55492Ab1
+https://t25.cdn2020.com/video/m3u8/2024/07/26/55492ab1/index.m3u8
+#EXTINF:-1 tvg-name="D3Fa0A44" group-title="Synthesized",D3Fa0A44
+https://t25.cdn2020.com/video/m3u8/2024/07/26/d3fa0a44/index.m3u8
+#EXTINF:-1 tvg-name="4B237751" group-title="Synthesized",4B237751
+https://t25.cdn2020.com/video/m3u8/2024/07/26/4b237751/index.m3u8
+#EXTINF:-1 tvg-name="5928Bd9E" group-title="Synthesized",5928Bd9E
+https://t25.cdn2020.com/video/m3u8/2024/07/26/5928bd9e/index.m3u8
+#EXTINF:-1 tvg-name="10787835" group-title="Synthesized",10787835
+https://t25.cdn2020.com/video/m3u8/2024/07/26/10787835/index.m3u8
+#EXTINF:-1 tvg-name="B5E2Dead" group-title="Synthesized",B5E2Dead
+https://t25.cdn2020.com/video/m3u8/2024/07/26/b5e2dead/index.m3u8
+#EXTINF:-1 tvg-name="Cb7Cf833" group-title="Synthesized",Cb7Cf833
+https://t25.cdn2020.com/video/m3u8/2024/07/26/cb7cf833/index.m3u8
+#EXTINF:-1 tvg-name="4A2008D2" group-title="Synthesized",4A2008D2
+https://t25.cdn2020.com/video/m3u8/2024/07/26/4a2008d2/index.m3u8
+#EXTINF:-1 tvg-name="8580Eccc" group-title="Synthesized",8580Eccc
+https://t25.cdn2020.com/video/m3u8/2024/07/26/8580eccc/index.m3u8
+#EXTINF:-1 tvg-name="4216094C" group-title="Synthesized",4216094C
+https://t25.cdn2020.com/video/m3u8/2024/07/26/4216094c/index.m3u8
+#EXTINF:-1 tvg-name="5Bc55Bd8" group-title="Synthesized",5Bc55Bd8
+https://t25.cdn2020.com/video/m3u8/2024/07/25/5bc55bd8/index.m3u8
+#EXTINF:-1 tvg-name="14097298" group-title="Synthesized",14097298
+https://t25.cdn2020.com/video/m3u8/2024/07/25/14097298/index.m3u8
+#EXTINF:-1 tvg-name="2C98B8Ff" group-title="Synthesized",2C98B8Ff
+https://t25.cdn2020.com/video/m3u8/2024/07/25/2c98b8ff/index.m3u8
+#EXTINF:-1 tvg-name="D9Df9Be8" group-title="Synthesized",D9Df9Be8
+https://t25.cdn2020.com/video/m3u8/2024/07/25/d9df9be8/index.m3u8
+#EXTINF:-1 tvg-name="59B9C6Ee" group-title="Synthesized",59B9C6Ee
+https://t25.cdn2020.com/video/m3u8/2024/07/25/59b9c6ee/index.m3u8
+#EXTINF:-1 tvg-name="4Cf3Ec5B" group-title="Synthesized",4Cf3Ec5B
+https://t25.cdn2020.com/video/m3u8/2024/07/25/4cf3ec5b/index.m3u8
+#EXTINF:-1 tvg-name="F94Cd705" group-title="Synthesized",F94Cd705
+https://t25.cdn2020.com/video/m3u8/2024/07/25/f94cd705/index.m3u8
+#EXTINF:-1 tvg-name="Fbaf177C" group-title="Synthesized",Fbaf177C
+https://t25.cdn2020.com/video/m3u8/2024/07/25/fbaf177c/index.m3u8
+#EXTINF:-1 tvg-name="26206A9E" group-title="Synthesized",26206A9E
+https://t25.cdn2020.com/video/m3u8/2024/07/25/26206a9e/index.m3u8
+#EXTINF:-1 tvg-name="Fa1034Bd" group-title="Synthesized",Fa1034Bd
+https://t25.cdn2020.com/video/m3u8/2024/07/25/fa1034bd/index.m3u8
+#EXTINF:-1 tvg-name="F96Deb8C" group-title="Synthesized",F96Deb8C
+https://t25.cdn2020.com/video/m3u8/2024/07/25/f96deb8c/index.m3u8
+#EXTINF:-1 tvg-name="9735447E" group-title="Synthesized",9735447E
+https://t25.cdn2020.com/video/m3u8/2024/07/25/9735447e/index.m3u8
+#EXTINF:-1 tvg-name="C1361322" group-title="Synthesized",C1361322
+https://t25.cdn2020.com/video/m3u8/2024/07/25/c1361322/index.m3u8
+#EXTINF:-1 tvg-name="282A7467" group-title="Synthesized",282A7467
+https://t25.cdn2020.com/video/m3u8/2024/07/25/282a7467/index.m3u8
+#EXTINF:-1 tvg-name="827527C7" group-title="Synthesized",827527C7
+https://t25.cdn2020.com/video/m3u8/2024/07/25/827527c7/index.m3u8
+#EXTINF:-1 tvg-name="764B6E4C" group-title="Synthesized",764B6E4C
+https://t25.cdn2020.com/video/m3u8/2024/07/25/764b6e4c/index.m3u8
+#EXTINF:-1 tvg-name="B0Fe8E51" group-title="Synthesized",B0Fe8E51
+https://t25.cdn2020.com/video/m3u8/2024/07/25/b0fe8e51/index.m3u8
+#EXTINF:-1 tvg-name="65030B05" group-title="Synthesized",65030B05
+https://t25.cdn2020.com/video/m3u8/2024/07/25/65030b05/index.m3u8
+#EXTINF:-1 tvg-name="4B890F5D" group-title="Synthesized",4B890F5D
+https://t25.cdn2020.com/video/m3u8/2024/07/19/4b890f5d/index.m3u8
+#EXTINF:-1 tvg-name="F7A20Dec" group-title="Synthesized",F7A20Dec
+https://t25.cdn2020.com/video/m3u8/2024/07/19/f7a20dec/index.m3u8
+#EXTINF:-1 tvg-name="6Ec8B879" group-title="Synthesized",6Ec8B879
+https://t25.cdn2020.com/video/m3u8/2024/07/19/6ec8b879/index.m3u8
+#EXTINF:-1 tvg-name="1A3Efc37" group-title="Synthesized",1A3Efc37
+https://t25.cdn2020.com/video/m3u8/2024/07/19/1a3efc37/index.m3u8
+#EXTINF:-1 tvg-name="Ed0Bbaeb" group-title="Synthesized",Ed0Bbaeb
+https://t25.cdn2020.com/video/m3u8/2024/07/19/ed0bbaeb/index.m3u8
+#EXTINF:-1 tvg-name="9Bdbf2C4" group-title="Synthesized",9Bdbf2C4
+https://t25.cdn2020.com/video/m3u8/2024/07/19/9bdbf2c4/index.m3u8
+#EXTINF:-1 tvg-name="0A720E8C" group-title="Synthesized",0A720E8C
+https://t25.cdn2020.com/video/m3u8/2024/07/19/0a720e8c/index.m3u8
+#EXTINF:-1 tvg-name="82654003" group-title="Synthesized",82654003
+https://t25.cdn2020.com/video/m3u8/2024/07/19/82654003/index.m3u8
+#EXTINF:-1 tvg-name="3094591C" group-title="Synthesized",3094591C
+https://t25.cdn2020.com/video/m3u8/2024/07/19/3094591c/index.m3u8
+#EXTINF:-1 tvg-name="Eb4116Dd" group-title="Synthesized",Eb4116Dd
+https://t25.cdn2020.com/video/m3u8/2024/07/19/eb4116dd/index.m3u8
+#EXTINF:-1 tvg-name="Bce11100" group-title="Synthesized",Bce11100
+https://t25.cdn2020.com/video/m3u8/2024/07/19/bce11100/index.m3u8
+#EXTINF:-1 tvg-name="A9Be68E1" group-title="Synthesized",A9Be68E1
+https://t25.cdn2020.com/video/m3u8/2024/07/19/a9be68e1/index.m3u8
+#EXTINF:-1 tvg-name="268075F4" group-title="Synthesized",268075F4
+https://t25.cdn2020.com/video/m3u8/2024/07/19/268075f4/index.m3u8
+#EXTINF:-1 tvg-name="8B6A8264" group-title="Synthesized",8B6A8264
+https://t25.cdn2020.com/video/m3u8/2024/07/19/8b6a8264/index.m3u8
+#EXTINF:-1 tvg-name="4701170A" group-title="Synthesized",4701170A
+https://t25.cdn2020.com/video/m3u8/2024/07/19/4701170a/index.m3u8
+#EXTINF:-1 tvg-name="0Bbef422" group-title="Synthesized",0Bbef422
+https://t25.cdn2020.com/video/m3u8/2024/07/19/0bbef422/index.m3u8
+#EXTINF:-1 tvg-name="1747Fafb" group-title="Synthesized",1747Fafb
+https://t25.cdn2020.com/video/m3u8/2024/07/19/1747fafb/index.m3u8
+#EXTINF:-1 tvg-name="Af82F2E3" group-title="Synthesized",Af82F2E3
+https://t25.cdn2020.com/video/m3u8/2024/07/19/af82f2e3/index.m3u8
+#EXTINF:-1 tvg-name="F69B1D68" group-title="Synthesized",F69B1D68
+https://t25.cdn2020.com/video/m3u8/2024/07/19/f69b1d68/index.m3u8
+#EXTINF:-1 tvg-name="50Bfff78" group-title="Synthesized",50Bfff78
+https://t25.cdn2020.com/video/m3u8/2024/07/19/50bfff78/index.m3u8
+#EXTINF:-1 tvg-name="6512B4Fc" group-title="Synthesized",6512B4Fc
+https://t25.cdn2020.com/video/m3u8/2024/07/16/6512b4fc/index.m3u8
+#EXTINF:-1 tvg-name="1F049741" group-title="Synthesized",1F049741
+https://t25.cdn2020.com/video/m3u8/2024/07/16/1f049741/index.m3u8
+#EXTINF:-1 tvg-name="041Ae0Ce" group-title="Synthesized",041Ae0Ce
+https://t25.cdn2020.com/video/m3u8/2024/07/16/041ae0ce/index.m3u8
+#EXTINF:-1 tvg-name="C16229D2" group-title="Synthesized",C16229D2
+https://t25.cdn2020.com/video/m3u8/2024/07/16/c16229d2/index.m3u8
+#EXTINF:-1 tvg-name="854Ea488" group-title="Synthesized",854Ea488
+https://t25.cdn2020.com/video/m3u8/2024/07/16/854ea488/index.m3u8
+#EXTINF:-1 tvg-name="406Fd3F1" group-title="Synthesized",406Fd3F1
+https://t25.cdn2020.com/video/m3u8/2024/07/16/406fd3f1/index.m3u8
+#EXTINF:-1 tvg-name="Fb9B1949" group-title="Synthesized",Fb9B1949
+https://t25.cdn2020.com/video/m3u8/2024/07/16/fb9b1949/index.m3u8
+#EXTINF:-1 tvg-name="3B66Eb47" group-title="Synthesized",3B66Eb47
+https://t25.cdn2020.com/video/m3u8/2024/07/11/3b66eb47/index.m3u8
+#EXTINF:-1 tvg-name="6291825B" group-title="Synthesized",6291825B
+https://t25.cdn2020.com/video/m3u8/2024/07/11/6291825b/index.m3u8
+#EXTINF:-1 tvg-name="E3A5F4F6" group-title="Synthesized",E3A5F4F6
+https://t25.cdn2020.com/video/m3u8/2024/07/11/e3a5f4f6/index.m3u8
+#EXTINF:-1 tvg-name="Ab835083" group-title="Synthesized",Ab835083
+https://t25.cdn2020.com/video/m3u8/2024/07/11/ab835083/index.m3u8
+#EXTINF:-1 tvg-name="6Da0Adc7" group-title="Synthesized",6Da0Adc7
+https://t25.cdn2020.com/video/m3u8/2024/07/11/6da0adc7/index.m3u8
+#EXTINF:-1 tvg-name="Ff160128" group-title="Synthesized",Ff160128
+https://t25.cdn2020.com/video/m3u8/2024/07/11/ff160128/index.m3u8
+#EXTINF:-1 tvg-name="9136574C" group-title="Synthesized",9136574C
+https://t25.cdn2020.com/video/m3u8/2024/07/11/9136574c/index.m3u8
+#EXTINF:-1 tvg-name="C834904A" group-title="Synthesized",C834904A
+https://t25.cdn2020.com/video/m3u8/2024/07/04/c834904a/index.m3u8
+#EXTINF:-1 tvg-name="59Ca85A8" group-title="Synthesized",59Ca85A8
+https://t25.cdn2020.com/video/m3u8/2024/07/04/59ca85a8/index.m3u8
+#EXTINF:-1 tvg-name="Bdc91Dbc" group-title="Synthesized",Bdc91Dbc
+https://t25.cdn2020.com/video/m3u8/2024/07/04/bdc91dbc/index.m3u8
+#EXTINF:-1 tvg-name="D9E44Cd1" group-title="Synthesized",D9E44Cd1
+https://t25.cdn2020.com/video/m3u8/2024/07/04/d9e44cd1/index.m3u8
+#EXTINF:-1 tvg-name="76483524" group-title="Synthesized",76483524
+https://t25.cdn2020.com/video/m3u8/2024/07/04/76483524/index.m3u8
+#EXTINF:-1 tvg-name="5Be2746F" group-title="Synthesized",5Be2746F
+https://t25.cdn2020.com/video/m3u8/2024/07/04/5be2746f/index.m3u8
+#EXTINF:-1 tvg-name="B49Ee398" group-title="Synthesized",B49Ee398
+https://t25.cdn2020.com/video/m3u8/2024/07/04/b49ee398/index.m3u8
+#EXTINF:-1 tvg-name="C102Dff9" group-title="Synthesized",C102Dff9
+https://t25.cdn2020.com/video/m3u8/2024/07/04/c102dff9/index.m3u8
+#EXTINF:-1 tvg-name="A78Df6Fd" group-title="Synthesized",A78Df6Fd
+https://t25.cdn2020.com/video/m3u8/2024/07/04/a78df6fd/index.m3u8
+#EXTINF:-1 tvg-name="96D0Af08" group-title="Synthesized",96D0Af08
+https://t25.cdn2020.com/video/m3u8/2024/07/04/96d0af08/index.m3u8
+#EXTINF:-1 tvg-name="Add1C25F" group-title="Synthesized",Add1C25F
+https://t25.cdn2020.com/video/m3u8/2024/07/04/add1c25f/index.m3u8
+#EXTINF:-1 tvg-name="65Dca22E" group-title="Synthesized",65Dca22E
+https://t25.cdn2020.com/video/m3u8/2024/07/04/65dca22e/index.m3u8
+#EXTINF:-1 tvg-name="34642C24" group-title="Synthesized",34642C24
+https://t25.cdn2020.com/video/m3u8/2024/07/04/34642c24/index.m3u8
+#EXTINF:-1 tvg-name="95158F72" group-title="Synthesized",95158F72
+https://t25.cdn2020.com/video/m3u8/2024/07/04/95158f72/index.m3u8
+#EXTINF:-1 tvg-name="A27Eee5A" group-title="Synthesized",A27Eee5A
+https://t25.cdn2020.com/video/m3u8/2024/07/04/a27eee5a/index.m3u8
+#EXTINF:-1 tvg-name="Cbbd8767" group-title="Synthesized",Cbbd8767
+https://t25.cdn2020.com/video/m3u8/2024/07/04/cbbd8767/index.m3u8
+#EXTINF:-1 tvg-name="32A01F7F" group-title="Synthesized",32A01F7F
+https://t25.cdn2020.com/video/m3u8/2024/07/04/32a01f7f/index.m3u8
+#EXTINF:-1 tvg-name="70B3B4A9" group-title="Synthesized",70B3B4A9
+https://t25.cdn2020.com/video/m3u8/2024/07/04/70b3b4a9/index.m3u8
+#EXTINF:-1 tvg-name="1E3Dfeba" group-title="Synthesized",1E3Dfeba
+https://t25.cdn2020.com/video/m3u8/2024/07/04/1e3dfeba/index.m3u8
+#EXTINF:-1 tvg-name="0C6Bb334" group-title="Synthesized",0C6Bb334
+https://t25.cdn2020.com/video/m3u8/2024/07/04/0c6bb334/index.m3u8
+#EXTINF:-1 tvg-name="4Be9Dc0E" group-title="Synthesized",4Be9Dc0E
+https://t25.cdn2020.com/video/m3u8/2024/07/04/4be9dc0e/index.m3u8
+#EXTINF:-1 tvg-name="4Ffd50F4" group-title="Synthesized",4Ffd50F4
+https://t25.cdn2020.com/video/m3u8/2024/06/30/4ffd50f4/index.m3u8
+#EXTINF:-1 tvg-name="4D86A95B" group-title="Synthesized",4D86A95B
+https://t25.cdn2020.com/video/m3u8/2024/06/30/4d86a95b/index.m3u8
+#EXTINF:-1 tvg-name="4569218D" group-title="Synthesized",4569218D
+https://t25.cdn2020.com/video/m3u8/2024/06/30/4569218d/index.m3u8
+#EXTINF:-1 tvg-name="94Bd4Df9" group-title="Synthesized",94Bd4Df9
+https://t25.cdn2020.com/video/m3u8/2024/06/30/94bd4df9/index.m3u8
+#EXTINF:-1 tvg-name="52Cadbd3" group-title="Synthesized",52Cadbd3
+https://t25.cdn2020.com/video/m3u8/2024/06/30/52cadbd3/index.m3u8
+#EXTINF:-1 tvg-name="F661B62F" group-title="Synthesized",F661B62F
+https://t25.cdn2020.com/video/m3u8/2024/06/30/f661b62f/index.m3u8
+#EXTINF:-1 tvg-name="119E5E70" group-title="Synthesized",119E5E70
+https://t25.cdn2020.com/video/m3u8/2024/06/30/119e5e70/index.m3u8
+#EXTINF:-1 tvg-name="731A417F" group-title="Synthesized",731A417F
+https://t25.cdn2020.com/video/m3u8/2024/06/30/731a417f/index.m3u8
+#EXTINF:-1 tvg-name="38A13Ee8" group-title="Synthesized",38A13Ee8
+https://t25.cdn2020.com/video/m3u8/2024/06/30/38a13ee8/index.m3u8
+#EXTINF:-1 tvg-name="8Cd609Db" group-title="Synthesized",8Cd609Db
+https://t25.cdn2020.com/video/m3u8/2024/06/30/8cd609db/index.m3u8
+#EXTINF:-1 tvg-name="Cdf0B050" group-title="Synthesized",Cdf0B050
+https://t25.cdn2020.com/video/m3u8/2024/06/30/cdf0b050/index.m3u8
+#EXTINF:-1 tvg-name="A0F5A3Ca" group-title="Synthesized",A0F5A3Ca
+https://t25.cdn2020.com/video/m3u8/2024/06/30/a0f5a3ca/index.m3u8
+#EXTINF:-1 tvg-name="010Ae991" group-title="Synthesized",010Ae991
+https://t25.cdn2020.com/video/m3u8/2024/06/30/010ae991/index.m3u8
+#EXTINF:-1 tvg-name="D1F37Ab7" group-title="Synthesized",D1F37Ab7
+https://t25.cdn2020.com/video/m3u8/2024/06/30/d1f37ab7/index.m3u8
+#EXTINF:-1 tvg-name="635016Fd" group-title="Synthesized",635016Fd
+https://t25.cdn2020.com/video/m3u8/2024/06/30/635016fd/index.m3u8
+#EXTINF:-1 tvg-name="3877A23A" group-title="Synthesized",3877A23A
+https://t25.cdn2020.com/video/m3u8/2024/06/30/3877a23a/index.m3u8
+#EXTINF:-1 tvg-name="D0D05291" group-title="Synthesized",D0D05291
+https://t25.cdn2020.com/video/m3u8/2024/06/29/d0d05291/index.m3u8
+#EXTINF:-1 tvg-name="1Dc12F4B" group-title="Synthesized",1Dc12F4B
+https://t25.cdn2020.com/video/m3u8/2024/06/29/1dc12f4b/index.m3u8
+#EXTINF:-1 tvg-name="F4F2F3Ab" group-title="Synthesized",F4F2F3Ab
+https://t25.cdn2020.com/video/m3u8/2024/06/29/f4f2f3ab/index.m3u8
+#EXTINF:-1 tvg-name="E8430Ebb" group-title="Synthesized",E8430Ebb
+https://t25.cdn2020.com/video/m3u8/2024/06/29/e8430ebb/index.m3u8
+#EXTINF:-1 tvg-name="A034A395" group-title="Synthesized",A034A395
+https://t25.cdn2020.com/video/m3u8/2024/06/29/a034a395/index.m3u8
+#EXTINF:-1 tvg-name="Da2E33Db" group-title="Synthesized",Da2E33Db
+https://t25.cdn2020.com/video/m3u8/2024/06/29/da2e33db/index.m3u8
+#EXTINF:-1 tvg-name="7Cc91B3C" group-title="Synthesized",7Cc91B3C
+https://t25.cdn2020.com/video/m3u8/2024/06/29/7cc91b3c/index.m3u8
+#EXTINF:-1 tvg-name="F16963Ca" group-title="Synthesized",F16963Ca
+https://t25.cdn2020.com/video/m3u8/2024/06/29/f16963ca/index.m3u8
+#EXTINF:-1 tvg-name="47Be7Cd0" group-title="Synthesized",47Be7Cd0
+https://t25.cdn2020.com/video/m3u8/2024/06/25/47be7cd0/index.m3u8
+#EXTINF:-1 tvg-name="F0B7E815" group-title="Synthesized",F0B7E815
+https://t25.cdn2020.com/video/m3u8/2024/06/25/f0b7e815/index.m3u8
+#EXTINF:-1 tvg-name="683C960B" group-title="Synthesized",683C960B
+https://t25.cdn2020.com/video/m3u8/2024/06/25/683c960b/index.m3u8
+#EXTINF:-1 tvg-name="6Fd469B9" group-title="Synthesized",6Fd469B9
+https://t25.cdn2020.com/video/m3u8/2024/06/25/6fd469b9/index.m3u8
+#EXTINF:-1 tvg-name="04690Fbe" group-title="Synthesized",04690Fbe
+https://t25.cdn2020.com/video/m3u8/2024/06/25/04690fbe/index.m3u8
+#EXTINF:-1 tvg-name="5Bfec828" group-title="Synthesized",5Bfec828
+https://t25.cdn2020.com/video/m3u8/2024/06/25/5bfec828/index.m3u8
+#EXTINF:-1 tvg-name="7Ec6B990" group-title="Synthesized",7Ec6B990
+https://t25.cdn2020.com/video/m3u8/2024/06/25/7ec6b990/index.m3u8
+#EXTINF:-1 tvg-name="E7E8648A" group-title="Synthesized",E7E8648A
+https://t25.cdn2020.com/video/m3u8/2024/06/25/e7e8648a/index.m3u8
+#EXTINF:-1 tvg-name="41F05148" group-title="Synthesized",41F05148
+https://t25.cdn2020.com/video/m3u8/2024/06/25/41f05148/index.m3u8
+#EXTINF:-1 tvg-name="9Cf46513" group-title="Synthesized",9Cf46513
+https://t25.cdn2020.com/video/m3u8/2024/06/25/9cf46513/index.m3u8
+#EXTINF:-1 tvg-name="De17E8E8" group-title="Synthesized",De17E8E8
+https://t25.cdn2020.com/video/m3u8/2024/06/25/de17e8e8/index.m3u8
+#EXTINF:-1 tvg-name="C27Ed0Ba" group-title="Synthesized",C27Ed0Ba
+https://t25.cdn2020.com/video/m3u8/2024/06/25/c27ed0ba/index.m3u8
+#EXTINF:-1 tvg-name="B616Ce65" group-title="Synthesized",B616Ce65
+https://t25.cdn2020.com/video/m3u8/2024/06/25/b616ce65/index.m3u8
+#EXTINF:-1 tvg-name="6728B7E7" group-title="Synthesized",6728B7E7
+https://t25.cdn2020.com/video/m3u8/2024/06/22/6728b7e7/index.m3u8
+#EXTINF:-1 tvg-name="6690F6D7" group-title="Synthesized",6690F6D7
+https://t25.cdn2020.com/video/m3u8/2024/06/22/6690f6d7/index.m3u8
+#EXTINF:-1 tvg-name="18048Aa7" group-title="Synthesized",18048Aa7
+https://t25.cdn2020.com/video/m3u8/2024/06/22/18048aa7/index.m3u8
+#EXTINF:-1 tvg-name="85C04B7B" group-title="Synthesized",85C04B7B
+https://t25.cdn2020.com/video/m3u8/2024/06/22/85c04b7b/index.m3u8
+#EXTINF:-1 tvg-name="13B99A0F" group-title="Synthesized",13B99A0F
+https://t25.cdn2020.com/video/m3u8/2024/06/22/13b99a0f/index.m3u8
+#EXTINF:-1 tvg-name="67269E80" group-title="Synthesized",67269E80
+https://t25.cdn2020.com/video/m3u8/2024/06/21/67269e80/index.m3u8
+#EXTINF:-1 tvg-name="19A3Fdca" group-title="Synthesized",19A3Fdca
+https://t25.cdn2020.com/video/m3u8/2024/06/21/19a3fdca/index.m3u8
+#EXTINF:-1 tvg-name="26D12F09" group-title="Synthesized",26D12F09
+https://t25.cdn2020.com/video/m3u8/2024/06/21/26d12f09/index.m3u8
+#EXTINF:-1 tvg-name="71A5818B" group-title="Synthesized",71A5818B
+https://t25.cdn2020.com/video/m3u8/2024/06/21/71a5818b/index.m3u8
+#EXTINF:-1 tvg-name="Dbb614Eb" group-title="Synthesized",Dbb614Eb
+https://t25.cdn2020.com/video/m3u8/2024/06/19/dbb614eb/index.m3u8
+#EXTINF:-1 tvg-name="0991D1F2" group-title="Synthesized",0991D1F2
+https://t25.cdn2020.com/video/m3u8/2024/06/19/0991d1f2/index.m3u8
+#EXTINF:-1 tvg-name="2Bcf50Ad" group-title="Synthesized",2Bcf50Ad
+https://t25.cdn2020.com/video/m3u8/2024/06/19/2bcf50ad/index.m3u8
+#EXTINF:-1 tvg-name="Ef6691A1" group-title="Synthesized",Ef6691A1
+https://t25.cdn2020.com/video/m3u8/2024/06/19/ef6691a1/index.m3u8
+#EXTINF:-1 tvg-name="77D4De2B" group-title="Synthesized",77D4De2B
+https://t25.cdn2020.com/video/m3u8/2024/06/19/77d4de2b/index.m3u8
+#EXTINF:-1 tvg-name="6F12E924" group-title="Synthesized",6F12E924
+https://t25.cdn2020.com/video/m3u8/2024/06/19/6f12e924/index.m3u8
+#EXTINF:-1 tvg-name="B056B4D5" group-title="Synthesized",B056B4D5
+https://t25.cdn2020.com/video/m3u8/2024/06/19/b056b4d5/index.m3u8
+#EXTINF:-1 tvg-name="761E6F71" group-title="Synthesized",761E6F71
+https://t25.cdn2020.com/video/m3u8/2024/06/18/761e6f71/index.m3u8
+#EXTINF:-1 tvg-name="3Ad911F3" group-title="Synthesized",3Ad911F3
+https://t25.cdn2020.com/video/m3u8/2024/06/18/3ad911f3/index.m3u8
+#EXTINF:-1 tvg-name="7E250C05" group-title="Synthesized",7E250C05
+https://t25.cdn2020.com/video/m3u8/2024/06/18/7e250c05/index.m3u8
+#EXTINF:-1 tvg-name="Cfc7B457" group-title="Synthesized",Cfc7B457
+https://t25.cdn2020.com/video/m3u8/2024/06/18/cfc7b457/index.m3u8
+#EXTINF:-1 tvg-name="94D83Bc7" group-title="Synthesized",94D83Bc7
+https://t25.cdn2020.com/video/m3u8/2024/06/18/94d83bc7/index.m3u8
+#EXTINF:-1 tvg-name="72Baf7A8" group-title="Synthesized",72Baf7A8
+https://t25.cdn2020.com/video/m3u8/2024/06/18/72baf7a8/index.m3u8
+#EXTINF:-1 tvg-name="B44180E4" group-title="Synthesized",B44180E4
+https://t25.cdn2020.com/video/m3u8/2024/06/18/b44180e4/index.m3u8
+#EXTINF:-1 tvg-name="2Ec0948C" group-title="Synthesized",2Ec0948C
+https://t25.cdn2020.com/video/m3u8/2024/06/18/2ec0948c/index.m3u8
+#EXTINF:-1 tvg-name="B0A91634" group-title="Synthesized",B0A91634
+https://t25.cdn2020.com/video/m3u8/2024/06/17/b0a91634/index.m3u8
+#EXTINF:-1 tvg-name="A455Bd32" group-title="Synthesized",A455Bd32
+https://t25.cdn2020.com/video/m3u8/2024/06/17/a455bd32/index.m3u8
+#EXTINF:-1 tvg-name="234E28De" group-title="Synthesized",234E28De
+https://t25.cdn2020.com/video/m3u8/2024/06/17/234e28de/index.m3u8
+#EXTINF:-1 tvg-name="4B9Efdf0" group-title="Synthesized",4B9Efdf0
+https://t25.cdn2020.com/video/m3u8/2024/06/17/4b9efdf0/index.m3u8
+#EXTINF:-1 tvg-name="A3430F8C" group-title="Synthesized",A3430F8C
+https://t25.cdn2020.com/video/m3u8/2024/06/17/a3430f8c/index.m3u8
+#EXTINF:-1 tvg-name="1C64167D" group-title="Synthesized",1C64167D
+https://t25.cdn2020.com/video/m3u8/2024/06/17/1c64167d/index.m3u8
+#EXTINF:-1 tvg-name="78E750Ed" group-title="Synthesized",78E750Ed
+https://t25.cdn2020.com/video/m3u8/2024/06/17/78e750ed/index.m3u8
+#EXTINF:-1 tvg-name="1Adc9A0B" group-title="Synthesized",1Adc9A0B
+https://t25.cdn2020.com/video/m3u8/2024/06/17/1adc9a0b/index.m3u8
+#EXTINF:-1 tvg-name="17684B6B" group-title="Synthesized",17684B6B
+https://t25.cdn2020.com/video/m3u8/2024/06/17/17684b6b/index.m3u8
+#EXTINF:-1 tvg-name="0Fce5012" group-title="Synthesized",0Fce5012
+https://t25.cdn2020.com/video/m3u8/2024/06/17/0fce5012/index.m3u8
+#EXTINF:-1 tvg-name="Cc7Ce153" group-title="Synthesized",Cc7Ce153
+https://t25.cdn2020.com/video/m3u8/2024/06/17/cc7ce153/index.m3u8
+#EXTINF:-1 tvg-name="671769E1" group-title="Synthesized",671769E1
+https://t25.cdn2020.com/video/m3u8/2024/06/17/671769e1/index.m3u8
+#EXTINF:-1 tvg-name="4Da5C3E1" group-title="Synthesized",4Da5C3E1
+https://t25.cdn2020.com/video/m3u8/2024/06/17/4da5c3e1/index.m3u8
+#EXTINF:-1 tvg-name="55Dc902C" group-title="Synthesized",55Dc902C
+https://t25.cdn2020.com/video/m3u8/2024/06/17/55dc902c/index.m3u8
+#EXTINF:-1 tvg-name="55D12Bdd" group-title="Synthesized",55D12Bdd
+https://t25.cdn2020.com/video/m3u8/2024/06/17/55d12bdd/index.m3u8
+#EXTINF:-1 tvg-name="D8A63556" group-title="Synthesized",D8A63556
+https://t25.cdn2020.com/video/m3u8/2024/06/17/d8a63556/index.m3u8
+#EXTINF:-1 tvg-name="64F6B8Fd" group-title="Synthesized",64F6B8Fd
+https://t25.cdn2020.com/video/m3u8/2024/06/17/64f6b8fd/index.m3u8
+#EXTINF:-1 tvg-name="Ad1D2Fb9" group-title="Synthesized",Ad1D2Fb9
+https://t25.cdn2020.com/video/m3u8/2024/06/14/ad1d2fb9/index.m3u8
+#EXTINF:-1 tvg-name="4Af42Db0" group-title="Synthesized",4Af42Db0
+https://t25.cdn2020.com/video/m3u8/2024/06/14/4af42db0/index.m3u8
+#EXTINF:-1 tvg-name="D2Dad6Ef" group-title="Synthesized",D2Dad6Ef
+https://t25.cdn2020.com/video/m3u8/2024/06/14/d2dad6ef/index.m3u8
+#EXTINF:-1 tvg-name="53E0367D" group-title="Synthesized",53E0367D
+https://t25.cdn2020.com/video/m3u8/2024/06/14/53e0367d/index.m3u8
+#EXTINF:-1 tvg-name="Fc591578" group-title="Synthesized",Fc591578
+https://t25.cdn2020.com/video/m3u8/2024/06/14/fc591578/index.m3u8
+#EXTINF:-1 tvg-name="A7Dd0F6D" group-title="Synthesized",A7Dd0F6D
+https://t25.cdn2020.com/video/m3u8/2024/06/14/a7dd0f6d/index.m3u8
+#EXTINF:-1 tvg-name="07C7Ea3D" group-title="Synthesized",07C7Ea3D
+https://t25.cdn2020.com/video/m3u8/2024/06/14/07c7ea3d/index.m3u8
+#EXTINF:-1 tvg-name="98Ad3395" group-title="Synthesized",98Ad3395
+https://t25.cdn2020.com/video/m3u8/2024/06/14/98ad3395/index.m3u8
+#EXTINF:-1 tvg-name="Bb1B21C1" group-title="Synthesized",Bb1B21C1
+https://t25.cdn2020.com/video/m3u8/2024/06/14/bb1b21c1/index.m3u8
+#EXTINF:-1 tvg-name="F441870D" group-title="Synthesized",F441870D
+https://t25.cdn2020.com/video/m3u8/2024/06/14/f441870d/index.m3u8
+#EXTINF:-1 tvg-name="6D33Dc33" group-title="Synthesized",6D33Dc33
+https://t25.cdn2020.com/video/m3u8/2024/06/14/6d33dc33/index.m3u8
+#EXTINF:-1 tvg-name="90C494F4" group-title="Synthesized",90C494F4
+https://t25.cdn2020.com/video/m3u8/2024/06/12/90c494f4/index.m3u8
+#EXTINF:-1 tvg-name="57833Fd4" group-title="Synthesized",57833Fd4
+https://t25.cdn2020.com/video/m3u8/2024/06/12/57833fd4/index.m3u8
+#EXTINF:-1 tvg-name="6C9502Ed" group-title="Synthesized",6C9502Ed
+https://t25.cdn2020.com/video/m3u8/2024/06/12/6c9502ed/index.m3u8
+#EXTINF:-1 tvg-name="156120Cb" group-title="Synthesized",156120Cb
+https://t25.cdn2020.com/video/m3u8/2024/06/12/156120cb/index.m3u8
+#EXTINF:-1 tvg-name="02Eabbfb" group-title="Synthesized",02Eabbfb
+https://t25.cdn2020.com/video/m3u8/2024/06/12/02eabbfb/index.m3u8
+#EXTINF:-1 tvg-name="775B231A" group-title="Synthesized",775B231A
+https://t25.cdn2020.com/video/m3u8/2024/06/12/775b231a/index.m3u8
+#EXTINF:-1 tvg-name="8Fd04F2D" group-title="Synthesized",8Fd04F2D
+https://t25.cdn2020.com/video/m3u8/2024/06/12/8fd04f2d/index.m3u8
+#EXTINF:-1 tvg-name="Ccc3096E" group-title="Synthesized",Ccc3096E
+https://t25.cdn2020.com/video/m3u8/2024/06/12/ccc3096e/index.m3u8
+#EXTINF:-1 tvg-name="492B41C7" group-title="Synthesized",492B41C7
+https://t25.cdn2020.com/video/m3u8/2024/06/12/492b41c7/index.m3u8
+#EXTINF:-1 tvg-name="C87B5516" group-title="Synthesized",C87B5516
+https://t25.cdn2020.com/video/m3u8/2024/06/11/c87b5516/index.m3u8
+#EXTINF:-1 tvg-name="63C4486C" group-title="Synthesized",63C4486C
+https://t25.cdn2020.com/video/m3u8/2024/06/11/63c4486c/index.m3u8
+#EXTINF:-1 tvg-name="8676Cd81" group-title="Synthesized",8676Cd81
+https://t25.cdn2020.com/video/m3u8/2024/06/11/8676cd81/index.m3u8
+#EXTINF:-1 tvg-name="A7B7Ae4B" group-title="Synthesized",A7B7Ae4B
+https://t25.cdn2020.com/video/m3u8/2024/06/11/a7b7ae4b/index.m3u8
+#EXTINF:-1 tvg-name="F6E089C7" group-title="Synthesized",F6E089C7
+https://t25.cdn2020.com/video/m3u8/2024/06/11/f6e089c7/index.m3u8
+#EXTINF:-1 tvg-name="2Bd9Cf8F" group-title="Synthesized",2Bd9Cf8F
+https://t25.cdn2020.com/video/m3u8/2024/06/11/2bd9cf8f/index.m3u8
+#EXTINF:-1 tvg-name="8756A004" group-title="Synthesized",8756A004
+https://t25.cdn2020.com/video/m3u8/2024/06/09/8756a004/index.m3u8
+#EXTINF:-1 tvg-name="98011885" group-title="Synthesized",98011885
+https://t25.cdn2020.com/video/m3u8/2024/06/09/98011885/index.m3u8
+#EXTINF:-1 tvg-name="Dd17E086" group-title="Synthesized",Dd17E086
+https://t25.cdn2020.com/video/m3u8/2024/06/09/dd17e086/index.m3u8
+#EXTINF:-1 tvg-name="3938D33D" group-title="Synthesized",3938D33D
+https://t25.cdn2020.com/video/m3u8/2024/06/09/3938d33d/index.m3u8
+#EXTINF:-1 tvg-name="8Fba1Bd2" group-title="Synthesized",8Fba1Bd2
+https://t25.cdn2020.com/video/m3u8/2024/06/09/8fba1bd2/index.m3u8
+#EXTINF:-1 tvg-name="1C75137A" group-title="Synthesized",1C75137A
+https://t25.cdn2020.com/video/m3u8/2024/06/09/1c75137a/index.m3u8
+#EXTINF:-1 tvg-name="136A62E3" group-title="Synthesized",136A62E3
+https://t25.cdn2020.com/video/m3u8/2024/06/09/136a62e3/index.m3u8
+#EXTINF:-1 tvg-name="6E7872Db" group-title="Synthesized",6E7872Db
+https://t25.cdn2020.com/video/m3u8/2024/06/09/6e7872db/index.m3u8
+#EXTINF:-1 tvg-name="98Af6Ce0" group-title="Synthesized",98Af6Ce0
+https://t25.cdn2020.com/video/m3u8/2024/06/09/98af6ce0/index.m3u8
+#EXTINF:-1 tvg-name="Aff730Fd" group-title="Synthesized",Aff730Fd
+https://t25.cdn2020.com/video/m3u8/2024/06/09/aff730fd/index.m3u8
+#EXTINF:-1 tvg-name="4F6F86C1" group-title="Synthesized",4F6F86C1
+https://t25.cdn2020.com/video/m3u8/2024/06/07/4f6f86c1/index.m3u8
+#EXTINF:-1 tvg-name="3103031C" group-title="Synthesized",3103031C
+https://t25.cdn2020.com/video/m3u8/2024/06/07/3103031c/index.m3u8
+#EXTINF:-1 tvg-name="E59Fa2F2" group-title="Synthesized",E59Fa2F2
+https://t25.cdn2020.com/video/m3u8/2024/06/07/e59fa2f2/index.m3u8
+#EXTINF:-1 tvg-name="31018111" group-title="Synthesized",31018111
+https://t25.cdn2020.com/video/m3u8/2024/06/07/31018111/index.m3u8
+#EXTINF:-1 tvg-name="30Eb0829" group-title="Synthesized",30Eb0829
+https://t25.cdn2020.com/video/m3u8/2024/06/07/30eb0829/index.m3u8
+#EXTINF:-1 tvg-name="B1F7F9A9" group-title="Synthesized",B1F7F9A9
+https://t25.cdn2020.com/video/m3u8/2024/06/07/b1f7f9a9/index.m3u8
+#EXTINF:-1 tvg-name="8F94739E" group-title="Synthesized",8F94739E
+https://t25.cdn2020.com/video/m3u8/2024/06/07/8f94739e/index.m3u8
+#EXTINF:-1 tvg-name="4Fa69000" group-title="Synthesized",4Fa69000
+https://t25.cdn2020.com/video/m3u8/2024/06/07/4fa69000/index.m3u8
+#EXTINF:-1 tvg-name="29187Dfe" group-title="Synthesized",29187Dfe
+https://t25.cdn2020.com/video/m3u8/2024/06/07/29187dfe/index.m3u8
+#EXTINF:-1 tvg-name="83E55Fd1" group-title="Synthesized",83E55Fd1
+https://t25.cdn2020.com/video/m3u8/2024/06/06/83e55fd1/index.m3u8
+#EXTINF:-1 tvg-name="8B0295C4" group-title="Synthesized",8B0295C4
+https://t25.cdn2020.com/video/m3u8/2024/06/06/8b0295c4/index.m3u8
+#EXTINF:-1 tvg-name="Fe501850" group-title="Synthesized",Fe501850
+https://t25.cdn2020.com/video/m3u8/2024/06/06/fe501850/index.m3u8
+#EXTINF:-1 tvg-name="844Cc95F" group-title="Synthesized",844Cc95F
+https://t25.cdn2020.com/video/m3u8/2024/06/06/844cc95f/index.m3u8
+#EXTINF:-1 tvg-name="E1Fef77F" group-title="Synthesized",E1Fef77F
+https://t25.cdn2020.com/video/m3u8/2024/06/06/e1fef77f/index.m3u8
+#EXTINF:-1 tvg-name="1F348D0A" group-title="Synthesized",1F348D0A
+https://t25.cdn2020.com/video/m3u8/2024/06/06/1f348d0a/index.m3u8
+#EXTINF:-1 tvg-name="65Eaf4C1" group-title="Synthesized",65Eaf4C1
+https://t25.cdn2020.com/video/m3u8/2024/06/06/65eaf4c1/index.m3u8
+#EXTINF:-1 tvg-name="34F9F504" group-title="Synthesized",34F9F504
+https://t25.cdn2020.com/video/m3u8/2024/06/06/34f9f504/index.m3u8
+#EXTINF:-1 tvg-name="D1A0C542" group-title="Synthesized",D1A0C542
+https://t25.cdn2020.com/video/m3u8/2024/06/06/d1a0c542/index.m3u8
+#EXTINF:-1 tvg-name="69Ff758C" group-title="Synthesized",69Ff758C
+https://t25.cdn2020.com/video/m3u8/2024/06/06/69ff758c/index.m3u8
+#EXTINF:-1 tvg-name="A1Fc48C0" group-title="Synthesized",A1Fc48C0
+https://t25.cdn2020.com/video/m3u8/2024/06/06/a1fc48c0/index.m3u8
+#EXTINF:-1 tvg-name="Def7658A" group-title="Synthesized",Def7658A
+https://t25.cdn2020.com/video/m3u8/2024/06/06/def7658a/index.m3u8
+#EXTINF:-1 tvg-name="C24896Ac" group-title="Synthesized",C24896Ac
+https://t25.cdn2020.com/video/m3u8/2024/06/04/c24896ac/index.m3u8
+#EXTINF:-1 tvg-name="Db7F7Cae" group-title="Synthesized",Db7F7Cae
+https://t25.cdn2020.com/video/m3u8/2024/06/04/db7f7cae/index.m3u8
+#EXTINF:-1 tvg-name="E555E580" group-title="Synthesized",E555E580
+https://t25.cdn2020.com/video/m3u8/2024/06/04/e555e580/index.m3u8
+#EXTINF:-1 tvg-name="6060599F" group-title="Synthesized",6060599F
+https://t25.cdn2020.com/video/m3u8/2024/06/04/6060599f/index.m3u8
+#EXTINF:-1 tvg-name="10Bb44Ed" group-title="Synthesized",10Bb44Ed
+https://t25.cdn2020.com/video/m3u8/2024/06/04/10bb44ed/index.m3u8
+#EXTINF:-1 tvg-name="7B94B0B6" group-title="Synthesized",7B94B0B6
+https://t25.cdn2020.com/video/m3u8/2024/06/04/7b94b0b6/index.m3u8
+#EXTINF:-1 tvg-name="C08A29C8" group-title="Synthesized",C08A29C8
+https://t25.cdn2020.com/video/m3u8/2024/06/04/c08a29c8/index.m3u8
+#EXTINF:-1 tvg-name="89408B13" group-title="Synthesized",89408B13
+https://t25.cdn2020.com/video/m3u8/2024/06/04/89408b13/index.m3u8
+#EXTINF:-1 tvg-name="3B05C41D" group-title="Synthesized",3B05C41D
+https://t25.cdn2020.com/video/m3u8/2024/06/04/3b05c41d/index.m3u8
+#EXTINF:-1 tvg-name="662C1C6E" group-title="Synthesized",662C1C6E
+https://t25.cdn2020.com/video/m3u8/2024/06/04/662c1c6e/index.m3u8
+#EXTINF:-1 tvg-name="Aa397B1C" group-title="Synthesized",Aa397B1C
+https://t25.cdn2020.com/video/m3u8/2024/06/04/aa397b1c/index.m3u8
+#EXTINF:-1 tvg-name="1Ab51A33" group-title="Synthesized",1Ab51A33
+https://t25.cdn2020.com/video/m3u8/2024/06/04/1ab51a33/index.m3u8
+#EXTINF:-1 tvg-name="8A025Fae" group-title="Synthesized",8A025Fae
+https://t25.cdn2020.com/video/m3u8/2024/06/04/8a025fae/index.m3u8
+#EXTINF:-1 tvg-name="09E1955B" group-title="Synthesized",09E1955B
+https://t25.cdn2020.com/video/m3u8/2024/06/04/09e1955b/index.m3u8
+#EXTINF:-1 tvg-name="B657E54B" group-title="Synthesized",B657E54B
+https://t25.cdn2020.com/video/m3u8/2024/06/04/b657e54b/index.m3u8
+#EXTINF:-1 tvg-name="8641F821" group-title="Synthesized",8641F821
+https://t25.cdn2020.com/video/m3u8/2024/06/04/8641f821/index.m3u8
+#EXTINF:-1 tvg-name="96B66Ff0" group-title="Synthesized",96B66Ff0
+https://t25.cdn2020.com/video/m3u8/2024/06/04/96b66ff0/index.m3u8
+#EXTINF:-1 tvg-name="37Aa12Ed" group-title="Synthesized",37Aa12Ed
+https://t25.cdn2020.com/video/m3u8/2024/06/04/37aa12ed/index.m3u8
+#EXTINF:-1 tvg-name="Ef3A6Cad" group-title="Synthesized",Ef3A6Cad
+https://t25.cdn2020.com/video/m3u8/2024/06/04/ef3a6cad/index.m3u8
+#EXTINF:-1 tvg-name="26C45Fd1" group-title="Synthesized",26C45Fd1
+https://t25.cdn2020.com/video/m3u8/2024/06/04/26c45fd1/index.m3u8
+#EXTINF:-1 tvg-name="B1Ee8Aed" group-title="Synthesized",B1Ee8Aed
+https://t25.cdn2020.com/video/m3u8/2024/06/04/b1ee8aed/index.m3u8
+#EXTINF:-1 tvg-name="B398C968" group-title="Synthesized",B398C968
+https://t25.cdn2020.com/video/m3u8/2024/06/04/b398c968/index.m3u8
+#EXTINF:-1 tvg-name="7032F956" group-title="Synthesized",7032F956
+https://t25.cdn2020.com/video/m3u8/2024/05/31/7032f956/index.m3u8
+#EXTINF:-1 tvg-name="75B16847" group-title="Synthesized",75B16847
+https://t25.cdn2020.com/video/m3u8/2024/05/31/75b16847/index.m3u8
+#EXTINF:-1 tvg-name="89781A1A" group-title="Synthesized",89781A1A
+https://t25.cdn2020.com/video/m3u8/2024/05/31/89781a1a/index.m3u8
+#EXTINF:-1 tvg-name="C92E488C" group-title="Synthesized",C92E488C
+https://t25.cdn2020.com/video/m3u8/2024/05/31/c92e488c/index.m3u8
+#EXTINF:-1 tvg-name="3B6608Cb" group-title="Synthesized",3B6608Cb
+https://t25.cdn2020.com/video/m3u8/2024/05/31/3b6608cb/index.m3u8
+#EXTINF:-1 tvg-name="A9074B7F" group-title="Synthesized",A9074B7F
+https://t25.cdn2020.com/video/m3u8/2024/05/30/a9074b7f/index.m3u8
+#EXTINF:-1 tvg-name="2C93922C" group-title="Synthesized",2C93922C
+https://t25.cdn2020.com/video/m3u8/2024/05/30/2c93922c/index.m3u8
+#EXTINF:-1 tvg-name="4D10F026" group-title="Synthesized",4D10F026
+https://t25.cdn2020.com/video/m3u8/2024/05/30/4d10f026/index.m3u8
+#EXTINF:-1 tvg-name="D2B93F16" group-title="Synthesized",D2B93F16
+https://t25.cdn2020.com/video/m3u8/2024/05/30/d2b93f16/index.m3u8
+#EXTINF:-1 tvg-name="53Fe6180" group-title="Synthesized",53Fe6180
+https://t25.cdn2020.com/video/m3u8/2024/05/30/53fe6180/index.m3u8
+#EXTINF:-1 tvg-name="Bfe125E5" group-title="Synthesized",Bfe125E5
+https://t25.cdn2020.com/video/m3u8/2024/05/30/bfe125e5/index.m3u8
+#EXTINF:-1 tvg-name="7C846604" group-title="Synthesized",7C846604
+https://t25.cdn2020.com/video/m3u8/2024/05/30/7c846604/index.m3u8
+#EXTINF:-1 tvg-name="F15553F4" group-title="Synthesized",F15553F4
+https://t25.cdn2020.com/video/m3u8/2024/05/30/f15553f4/index.m3u8
+#EXTINF:-1 tvg-name="425Fc883" group-title="Synthesized",425Fc883
+https://t25.cdn2020.com/video/m3u8/2024/05/30/425fc883/index.m3u8
+#EXTINF:-1 tvg-name="4F133708" group-title="Synthesized",4F133708
+https://t25.cdn2020.com/video/m3u8/2024/05/30/4f133708/index.m3u8
+#EXTINF:-1 tvg-name="Ccfee977" group-title="Synthesized",Ccfee977
+https://t25.cdn2020.com/video/m3u8/2024/05/30/ccfee977/index.m3u8
+#EXTINF:-1 tvg-name="11A967A6" group-title="Synthesized",11A967A6
+https://t25.cdn2020.com/video/m3u8/2024/05/30/11a967a6/index.m3u8
+#EXTINF:-1 tvg-name="070Cfe9A" group-title="Synthesized",070Cfe9A
+https://t25.cdn2020.com/video/m3u8/2024/05/26/070cfe9a/index.m3u8
+#EXTINF:-1 tvg-name="F31Dcbaa" group-title="Synthesized",F31Dcbaa
+https://t25.cdn2020.com/video/m3u8/2024/05/26/f31dcbaa/index.m3u8
+#EXTINF:-1 tvg-name="5B3E1C07" group-title="Synthesized",5B3E1C07
+https://t25.cdn2020.com/video/m3u8/2024/05/26/5b3e1c07/index.m3u8
+#EXTINF:-1 tvg-name="Aed0Ebde" group-title="Synthesized",Aed0Ebde
+https://t25.cdn2020.com/video/m3u8/2024/05/26/aed0ebde/index.m3u8
+#EXTINF:-1 tvg-name="8C73E482" group-title="Synthesized",8C73E482
+https://t25.cdn2020.com/video/m3u8/2024/05/26/8c73e482/index.m3u8
+#EXTINF:-1 tvg-name="C80B9A6C" group-title="Synthesized",C80B9A6C
+https://t25.cdn2020.com/video/m3u8/2024/05/26/c80b9a6c/index.m3u8
+#EXTINF:-1 tvg-name="Ba801093" group-title="Synthesized",Ba801093
+https://t25.cdn2020.com/video/m3u8/2024/05/26/ba801093/index.m3u8
+#EXTINF:-1 tvg-name="037D2838" group-title="Synthesized",037D2838
+https://t25.cdn2020.com/video/m3u8/2024/05/26/037d2838/index.m3u8
+#EXTINF:-1 tvg-name="7F37Dd3D" group-title="Synthesized",7F37Dd3D
+https://t25.cdn2020.com/video/m3u8/2024/05/26/7f37dd3d/index.m3u8
+#EXTINF:-1 tvg-name="8F298A70" group-title="Synthesized",8F298A70
+https://t25.cdn2020.com/video/m3u8/2024/05/26/8f298a70/index.m3u8
+#EXTINF:-1 tvg-name="Cefe1302" group-title="Synthesized",Cefe1302
+https://t25.cdn2020.com/video/m3u8/2024/05/26/cefe1302/index.m3u8
+#EXTINF:-1 tvg-name="Ede29076" group-title="Synthesized",Ede29076
+https://t25.cdn2020.com/video/m3u8/2024/05/26/ede29076/index.m3u8
+#EXTINF:-1 tvg-name="85Cc3B10" group-title="Synthesized",85Cc3B10
+https://t25.cdn2020.com/video/m3u8/2024/05/26/85cc3b10/index.m3u8
+#EXTINF:-1 tvg-name="41Bf5D5D" group-title="Synthesized",41Bf5D5D
+https://t25.cdn2020.com/video/m3u8/2024/05/26/41bf5d5d/index.m3u8
+#EXTINF:-1 tvg-name="98Be8839" group-title="Synthesized",98Be8839
+https://t25.cdn2020.com/video/m3u8/2024/05/26/98be8839/index.m3u8
+#EXTINF:-1 tvg-name="B42C4F4D" group-title="Synthesized",B42C4F4D
+https://t25.cdn2020.com/video/m3u8/2024/05/23/b42c4f4d/index.m3u8
+#EXTINF:-1 tvg-name="D2D07F91" group-title="Synthesized",D2D07F91
+https://t25.cdn2020.com/video/m3u8/2024/05/23/d2d07f91/index.m3u8
+#EXTINF:-1 tvg-name="882Fd6A4" group-title="Synthesized",882Fd6A4
+https://t25.cdn2020.com/video/m3u8/2024/05/23/882fd6a4/index.m3u8
+#EXTINF:-1 tvg-name="704305Ff" group-title="Synthesized",704305Ff
+https://t25.cdn2020.com/video/m3u8/2024/05/23/704305ff/index.m3u8
+#EXTINF:-1 tvg-name="53Bd2571" group-title="Synthesized",53Bd2571
+https://t25.cdn2020.com/video/m3u8/2024/05/21/53bd2571/index.m3u8
+#EXTINF:-1 tvg-name="A0684709" group-title="Synthesized",A0684709
+https://t25.cdn2020.com/video/m3u8/2024/05/21/a0684709/index.m3u8
+#EXTINF:-1 tvg-name="103Ca134" group-title="Synthesized",103Ca134
+https://t25.cdn2020.com/video/m3u8/2024/05/21/103ca134/index.m3u8
+#EXTINF:-1 tvg-name="D25B2A8A" group-title="Synthesized",D25B2A8A
+https://t25.cdn2020.com/video/m3u8/2024/05/21/d25b2a8a/index.m3u8
+#EXTINF:-1 tvg-name="A252692D" group-title="Synthesized",A252692D
+https://t25.cdn2020.com/video/m3u8/2024/05/21/a252692d/index.m3u8
+#EXTINF:-1 tvg-name="59815Ba9" group-title="Synthesized",59815Ba9
+https://t25.cdn2020.com/video/m3u8/2024/05/21/59815ba9/index.m3u8
+#EXTINF:-1 tvg-name="F709181C" group-title="Synthesized",F709181C
+https://t25.cdn2020.com/video/m3u8/2024/05/21/f709181c/index.m3u8
+#EXTINF:-1 tvg-name="5Abd794C" group-title="Synthesized",5Abd794C
+https://t25.cdn2020.com/video/m3u8/2024/05/19/5abd794c/index.m3u8
+#EXTINF:-1 tvg-name="Db3D4A33" group-title="Synthesized",Db3D4A33
+https://t25.cdn2020.com/video/m3u8/2024/05/19/db3d4a33/index.m3u8
+#EXTINF:-1 tvg-name="B5D6Ce80" group-title="Synthesized",B5D6Ce80
+https://t25.cdn2020.com/video/m3u8/2024/05/19/b5d6ce80/index.m3u8
+#EXTINF:-1 tvg-name="58C1Dab6" group-title="Synthesized",58C1Dab6
+https://t25.cdn2020.com/video/m3u8/2024/05/19/58c1dab6/index.m3u8
+#EXTINF:-1 tvg-name="B89287C6" group-title="Synthesized",B89287C6
+https://t25.cdn2020.com/video/m3u8/2024/05/19/b89287c6/index.m3u8
+#EXTINF:-1 tvg-name="209F9A78" group-title="Synthesized",209F9A78
+https://t25.cdn2020.com/video/m3u8/2024/05/19/209f9a78/index.m3u8
+#EXTINF:-1 tvg-name="058C1E00" group-title="Synthesized",058C1E00
+https://t25.cdn2020.com/video/m3u8/2024/05/19/058c1e00/index.m3u8
+#EXTINF:-1 tvg-name="990317B2" group-title="Synthesized",990317B2
+https://t25.cdn2020.com/video/m3u8/2024/05/19/990317b2/index.m3u8
+#EXTINF:-1 tvg-name="A470F524" group-title="Synthesized",A470F524
+https://t25.cdn2020.com/video/m3u8/2024/05/19/a470f524/index.m3u8
+#EXTINF:-1 tvg-name="56D20E26" group-title="Synthesized",56D20E26
+https://t25.cdn2020.com/video/m3u8/2024/05/19/56d20e26/index.m3u8
+#EXTINF:-1 tvg-name="765Eb6B5" group-title="Synthesized",765Eb6B5
+https://t25.cdn2020.com/video/m3u8/2024/05/19/765eb6b5/index.m3u8
+#EXTINF:-1 tvg-name="6A259F83" group-title="Synthesized",6A259F83
+https://t25.cdn2020.com/video/m3u8/2024/05/19/6a259f83/index.m3u8
+#EXTINF:-1 tvg-name="0Ff5D3Ce" group-title="Synthesized",0Ff5D3Ce
+https://t25.cdn2020.com/video/m3u8/2024/05/19/0ff5d3ce/index.m3u8
+#EXTINF:-1 tvg-name="D0E1419A" group-title="Synthesized",D0E1419A
+https://t25.cdn2020.com/video/m3u8/2024/05/19/d0e1419a/index.m3u8
+#EXTINF:-1 tvg-name="5Dfab9Fa" group-title="Synthesized",5Dfab9Fa
+https://t25.cdn2020.com/video/m3u8/2024/05/19/5dfab9fa/index.m3u8
+#EXTINF:-1 tvg-name="4325C11B" group-title="Synthesized",4325C11B
+https://t25.cdn2020.com/video/m3u8/2024/05/19/4325c11b/index.m3u8
+#EXTINF:-1 tvg-name="Ae03Bb07" group-title="Synthesized",Ae03Bb07
+https://t25.cdn2020.com/video/m3u8/2024/05/19/ae03bb07/index.m3u8
+#EXTINF:-1 tvg-name="286Fd0F0" group-title="Synthesized",286Fd0F0
+https://t25.cdn2020.com/video/m3u8/2024/05/19/286fd0f0/index.m3u8
+#EXTINF:-1 tvg-name="13427F13" group-title="Synthesized",13427F13
+https://t25.cdn2020.com/video/m3u8/2024/05/18/13427f13/index.m3u8
+#EXTINF:-1 tvg-name="6C38D283" group-title="Synthesized",6C38D283
+https://t25.cdn2020.com/video/m3u8/2024/05/18/6c38d283/index.m3u8
+#EXTINF:-1 tvg-name="5Bc5Bc38" group-title="Synthesized",5Bc5Bc38
+https://t25.cdn2020.com/video/m3u8/2024/05/18/5bc5bc38/index.m3u8
+#EXTINF:-1 tvg-name="Ad541Fa0" group-title="Synthesized",Ad541Fa0
+https://t25.cdn2020.com/video/m3u8/2024/05/18/ad541fa0/index.m3u8
+#EXTINF:-1 tvg-name="158Edb93" group-title="Synthesized",158Edb93
+https://t25.cdn2020.com/video/m3u8/2024/05/18/158edb93/index.m3u8
+#EXTINF:-1 tvg-name="0828E2Ef" group-title="Synthesized",0828E2Ef
+https://t25.cdn2020.com/video/m3u8/2024/05/18/0828e2ef/index.m3u8
+#EXTINF:-1 tvg-name="B3205684" group-title="Synthesized",B3205684
+https://t25.cdn2020.com/video/m3u8/2024/05/18/b3205684/index.m3u8
+#EXTINF:-1 tvg-name="6F6Bfe9C" group-title="Synthesized",6F6Bfe9C
+https://t25.cdn2020.com/video/m3u8/2024/05/18/6f6bfe9c/index.m3u8
+#EXTINF:-1 tvg-name="B1425026" group-title="Synthesized",B1425026
+https://t25.cdn2020.com/video/m3u8/2024/05/18/b1425026/index.m3u8
+#EXTINF:-1 tvg-name="42679B0F" group-title="Synthesized",42679B0F
+https://t25.cdn2020.com/video/m3u8/2024/05/18/42679b0f/index.m3u8
+#EXTINF:-1 tvg-name="2C0E854C" group-title="Synthesized",2C0E854C
+https://t25.cdn2020.com/video/m3u8/2024/05/18/2c0e854c/index.m3u8
+#EXTINF:-1 tvg-name="D7C6A4D4" group-title="Synthesized",D7C6A4D4
+https://t25.cdn2020.com/video/m3u8/2024/05/18/d7c6a4d4/index.m3u8
+#EXTINF:-1 tvg-name="02E4B279" group-title="Synthesized",02E4B279
+https://t25.cdn2020.com/video/m3u8/2024/05/18/02e4b279/index.m3u8
+#EXTINF:-1 tvg-name="Cee2Bcb7" group-title="Synthesized",Cee2Bcb7
+https://t25.cdn2020.com/video/m3u8/2024/05/18/cee2bcb7/index.m3u8
+#EXTINF:-1 tvg-name="A09000Ca" group-title="Synthesized",A09000Ca
+https://t25.cdn2020.com/video/m3u8/2024/05/18/a09000ca/index.m3u8
+#EXTINF:-1 tvg-name="4184631E" group-title="Synthesized",4184631E
+https://t25.cdn2020.com/video/m3u8/2024/05/18/4184631e/index.m3u8
+#EXTINF:-1 tvg-name="8445737E" group-title="Synthesized",8445737E
+https://t25.cdn2020.com/video/m3u8/2024/05/16/8445737e/index.m3u8
+#EXTINF:-1 tvg-name="C64C7433" group-title="Synthesized",C64C7433
+https://t25.cdn2020.com/video/m3u8/2024/05/16/c64c7433/index.m3u8
+#EXTINF:-1 tvg-name="C283Abdb" group-title="Synthesized",C283Abdb
+https://t25.cdn2020.com/video/m3u8/2024/05/16/c283abdb/index.m3u8
+#EXTINF:-1 tvg-name="Eeff4B66" group-title="Synthesized",Eeff4B66
+https://t25.cdn2020.com/video/m3u8/2024/05/13/eeff4b66/index.m3u8
+#EXTINF:-1 tvg-name="Be2960D7" group-title="Synthesized",Be2960D7
+https://t25.cdn2020.com/video/m3u8/2024/05/13/be2960d7/index.m3u8
+#EXTINF:-1 tvg-name="65E49180" group-title="Synthesized",65E49180
+https://t25.cdn2020.com/video/m3u8/2024/05/12/65e49180/index.m3u8
+#EXTINF:-1 tvg-name="97D5539D" group-title="Synthesized",97D5539D
+https://t25.cdn2020.com/video/m3u8/2024/05/12/97d5539d/index.m3u8
+#EXTINF:-1 tvg-name="47Db99D1" group-title="Synthesized",47Db99D1
+https://t25.cdn2020.com/video/m3u8/2024/05/12/47db99d1/index.m3u8
+#EXTINF:-1 tvg-name="5D63B829" group-title="Synthesized",5D63B829
+https://t25.cdn2020.com/video/m3u8/2024/05/12/5d63b829/index.m3u8
+#EXTINF:-1 tvg-name="1D9Ec33C" group-title="Synthesized",1D9Ec33C
+https://t25.cdn2020.com/video/m3u8/2024/05/12/1d9ec33c/index.m3u8
+#EXTINF:-1 tvg-name="682A9E02" group-title="Synthesized",682A9E02
+https://t25.cdn2020.com/video/m3u8/2024/05/12/682a9e02/index.m3u8
+#EXTINF:-1 tvg-name="Bf9C5Cea" group-title="Synthesized",Bf9C5Cea
+https://t25.cdn2020.com/video/m3u8/2024/05/12/bf9c5cea/index.m3u8
+#EXTINF:-1 tvg-name="28F40Fcd" group-title="Synthesized",28F40Fcd
+https://t25.cdn2020.com/video/m3u8/2024/05/11/28f40fcd/index.m3u8
+#EXTINF:-1 tvg-name="Bda6Ebc3" group-title="Synthesized",Bda6Ebc3
+https://t25.cdn2020.com/video/m3u8/2024/05/11/bda6ebc3/index.m3u8
+#EXTINF:-1 tvg-name="6931B7F6" group-title="Synthesized",6931B7F6
+https://t25.cdn2020.com/video/m3u8/2024/05/11/6931b7f6/index.m3u8
+#EXTINF:-1 tvg-name="D646C637" group-title="Synthesized",D646C637
+https://t25.cdn2020.com/video/m3u8/2024/05/11/d646c637/index.m3u8
+#EXTINF:-1 tvg-name="Dcecccfb" group-title="Synthesized",Dcecccfb
+https://t25.cdn2020.com/video/m3u8/2024/05/11/dcecccfb/index.m3u8
+#EXTINF:-1 tvg-name="087A30B8" group-title="Synthesized",087A30B8
+https://t25.cdn2020.com/video/m3u8/2024/05/11/087a30b8/index.m3u8
+#EXTINF:-1 tvg-name="Deb09016" group-title="Synthesized",Deb09016
+https://t25.cdn2020.com/video/m3u8/2024/05/10/deb09016/index.m3u8
+#EXTINF:-1 tvg-name="8A6C65Bb" group-title="Synthesized",8A6C65Bb
+https://t25.cdn2020.com/video/m3u8/2024/05/10/8a6c65bb/index.m3u8
+#EXTINF:-1 tvg-name="B065Fb72" group-title="Synthesized",B065Fb72
+https://t25.cdn2020.com/video/m3u8/2024/05/10/b065fb72/index.m3u8
+#EXTINF:-1 tvg-name="8F7D3A7E" group-title="Synthesized",8F7D3A7E
+https://t25.cdn2020.com/video/m3u8/2024/05/10/8f7d3a7e/index.m3u8
+#EXTINF:-1 tvg-name="B928533D" group-title="Synthesized",B928533D
+https://t25.cdn2020.com/video/m3u8/2024/05/10/b928533d/index.m3u8
+#EXTINF:-1 tvg-name="Ec24Bbb0" group-title="Synthesized",Ec24Bbb0
+https://t25.cdn2020.com/video/m3u8/2024/05/10/ec24bbb0/index.m3u8
+#EXTINF:-1 tvg-name="A73018D2" group-title="Synthesized",A73018D2
+https://t25.cdn2020.com/video/m3u8/2024/05/10/a73018d2/index.m3u8
+#EXTINF:-1 tvg-name="05E6252A" group-title="Synthesized",05E6252A
+https://t25.cdn2020.com/video/m3u8/2024/05/10/05e6252a/index.m3u8
+#EXTINF:-1 tvg-name="Af9F0F61" group-title="Synthesized",Af9F0F61
+https://t25.cdn2020.com/video/m3u8/2024/05/10/af9f0f61/index.m3u8
+#EXTINF:-1 tvg-name="9Dae2528" group-title="Synthesized",9Dae2528
+https://t25.cdn2020.com/video/m3u8/2024/05/10/9dae2528/index.m3u8
+#EXTINF:-1 tvg-name="Ba09104D" group-title="Synthesized",Ba09104D
+https://t25.cdn2020.com/video/m3u8/2024/05/08/ba09104d/index.m3u8
+#EXTINF:-1 tvg-name="B8E8389B" group-title="Synthesized",B8E8389B
+https://t25.cdn2020.com/video/m3u8/2024/05/08/b8e8389b/index.m3u8
+#EXTINF:-1 tvg-name="Dea53646" group-title="Synthesized",Dea53646
+https://t25.cdn2020.com/video/m3u8/2024/05/08/dea53646/index.m3u8
+#EXTINF:-1 tvg-name="F8B84Ff7" group-title="Synthesized",F8B84Ff7
+https://t25.cdn2020.com/video/m3u8/2024/05/08/f8b84ff7/index.m3u8
+#EXTINF:-1 tvg-name="0E14D85C" group-title="Synthesized",0E14D85C
+https://t25.cdn2020.com/video/m3u8/2024/05/08/0e14d85c/index.m3u8
+#EXTINF:-1 tvg-name="851B063E" group-title="Synthesized",851B063E
+https://t25.cdn2020.com/video/m3u8/2024/05/08/851b063e/index.m3u8
+#EXTINF:-1 tvg-name="834E304D" group-title="Synthesized",834E304D
+https://t25.cdn2020.com/video/m3u8/2024/05/08/834e304d/index.m3u8
+#EXTINF:-1 tvg-name="5F0Ce415" group-title="Synthesized",5F0Ce415
+https://t25.cdn2020.com/video/m3u8/2024/05/08/5f0ce415/index.m3u8
+#EXTINF:-1 tvg-name="9B3F14E0" group-title="Synthesized",9B3F14E0
+https://t25.cdn2020.com/video/m3u8/2024/05/08/9b3f14e0/index.m3u8
+#EXTINF:-1 tvg-name="24E9De4F" group-title="Synthesized",24E9De4F
+https://t25.cdn2020.com/video/m3u8/2024/05/05/24e9de4f/index.m3u8
+#EXTINF:-1 tvg-name="7Ffdd4Ac" group-title="Synthesized",7Ffdd4Ac
+https://t25.cdn2020.com/video/m3u8/2024/05/05/7ffdd4ac/index.m3u8
+#EXTINF:-1 tvg-name="10C1Ceca" group-title="Synthesized",10C1Ceca
+https://t25.cdn2020.com/video/m3u8/2024/05/05/10c1ceca/index.m3u8
+#EXTINF:-1 tvg-name="9463F549" group-title="Synthesized",9463F549
+https://t25.cdn2020.com/video/m3u8/2024/05/05/9463f549/index.m3u8
+#EXTINF:-1 tvg-name="8F7Df30F" group-title="Synthesized",8F7Df30F
+https://t25.cdn2020.com/video/m3u8/2024/05/05/8f7df30f/index.m3u8
+#EXTINF:-1 tvg-name="Be78957F" group-title="Synthesized",Be78957F
+https://t25.cdn2020.com/video/m3u8/2024/05/05/be78957f/index.m3u8
+#EXTINF:-1 tvg-name="1586Ac62" group-title="Synthesized",1586Ac62
+https://t25.cdn2020.com/video/m3u8/2024/05/05/1586ac62/index.m3u8
+#EXTINF:-1 tvg-name="Dbf705B3" group-title="Synthesized",Dbf705B3
+https://t25.cdn2020.com/video/m3u8/2024/05/03/dbf705b3/index.m3u8
+#EXTINF:-1 tvg-name="25F1F4D6" group-title="Synthesized",25F1F4D6
+https://t25.cdn2020.com/video/m3u8/2024/05/03/25f1f4d6/index.m3u8
+#EXTINF:-1 tvg-name="Cf05918F" group-title="Synthesized",Cf05918F
+https://t25.cdn2020.com/video/m3u8/2024/05/03/cf05918f/index.m3u8
+#EXTINF:-1 tvg-name="3A5E389E" group-title="Synthesized",3A5E389E
+https://t25.cdn2020.com/video/m3u8/2024/05/03/3a5e389e/index.m3u8
+#EXTINF:-1 tvg-name="6A300916" group-title="Synthesized",6A300916
+https://t25.cdn2020.com/video/m3u8/2024/05/03/6a300916/index.m3u8
+#EXTINF:-1 tvg-name="D3A50386" group-title="Synthesized",D3A50386
+https://t25.cdn2020.com/video/m3u8/2024/05/03/d3a50386/index.m3u8
+#EXTINF:-1 tvg-name="A977Cbcb" group-title="Synthesized",A977Cbcb
+https://t25.cdn2020.com/video/m3u8/2024/05/03/a977cbcb/index.m3u8
+#EXTINF:-1 tvg-name="1C40D964" group-title="Synthesized",1C40D964
+https://t25.cdn2020.com/video/m3u8/2024/05/03/1c40d964/index.m3u8
+#EXTINF:-1 tvg-name="02806F67" group-title="Synthesized",02806F67
+https://t25.cdn2020.com/video/m3u8/2024/05/03/02806f67/index.m3u8
+#EXTINF:-1 tvg-name="1D7A989E" group-title="Synthesized",1D7A989E
+https://t25.cdn2020.com/video/m3u8/2024/05/03/1d7a989e/index.m3u8
+#EXTINF:-1 tvg-name="7791E6C5" group-title="Synthesized",7791E6C5
+https://t25.cdn2020.com/video/m3u8/2024/05/03/7791e6c5/index.m3u8
+#EXTINF:-1 tvg-name="174Deb12" group-title="Synthesized",174Deb12
+https://t25.cdn2020.com/video/m3u8/2024/05/03/174deb12/index.m3u8
+#EXTINF:-1 tvg-name="56Eb251C" group-title="Synthesized",56Eb251C
+https://t25.cdn2020.com/video/m3u8/2024/05/03/56eb251c/index.m3u8
+#EXTINF:-1 tvg-name="Dc0A905E" group-title="Synthesized",Dc0A905E
+https://t25.cdn2020.com/video/m3u8/2024/05/03/dc0a905e/index.m3u8
+#EXTINF:-1 tvg-name="2537Ad9C" group-title="Synthesized",2537Ad9C
+https://t25.cdn2020.com/video/m3u8/2024/05/03/2537ad9c/index.m3u8
+#EXTINF:-1 tvg-name="99801Fa3" group-title="Synthesized",99801Fa3
+https://t25.cdn2020.com/video/m3u8/2024/05/03/99801fa3/index.m3u8
+#EXTINF:-1 tvg-name="976823C4" group-title="Synthesized",976823C4
+https://t25.cdn2020.com/video/m3u8/2024/05/01/976823c4/index.m3u8
+#EXTINF:-1 tvg-name="C4C3E8Cf" group-title="Synthesized",C4C3E8Cf
+https://t25.cdn2020.com/video/m3u8/2024/05/01/c4c3e8cf/index.m3u8
+#EXTINF:-1 tvg-name="22F15824" group-title="Synthesized",22F15824
+https://t25.cdn2020.com/video/m3u8/2024/05/01/22f15824/index.m3u8
+#EXTINF:-1 tvg-name="7C60Efdd" group-title="Synthesized",7C60Efdd
+https://t25.cdn2020.com/video/m3u8/2024/05/01/7c60efdd/index.m3u8
+#EXTINF:-1 tvg-name="58C0B660" group-title="Synthesized",58C0B660
+https://t25.cdn2020.com/video/m3u8/2024/05/01/58c0b660/index.m3u8
+#EXTINF:-1 tvg-name="84111267" group-title="Synthesized",84111267
+https://t25.cdn2020.com/video/m3u8/2024/04/30/84111267/index.m3u8
+#EXTINF:-1 tvg-name="0C4A39C9" group-title="Synthesized",0C4A39C9
+https://t25.cdn2020.com/video/m3u8/2024/04/30/0c4a39c9/index.m3u8
+#EXTINF:-1 tvg-name="547B016D" group-title="Synthesized",547B016D
+https://t25.cdn2020.com/video/m3u8/2024/04/30/547b016d/index.m3u8
+#EXTINF:-1 tvg-name="840D818F" group-title="Synthesized",840D818F
+https://t25.cdn2020.com/video/m3u8/2024/04/30/840d818f/index.m3u8
+#EXTINF:-1 tvg-name="9025B001" group-title="Synthesized",9025B001
+https://t25.cdn2020.com/video/m3u8/2024/04/30/9025b001/index.m3u8
+#EXTINF:-1 tvg-name="9808855E" group-title="Synthesized",9808855E
+https://t25.cdn2020.com/video/m3u8/2024/04/30/9808855e/index.m3u8
+#EXTINF:-1 tvg-name="Cea3F75E" group-title="Synthesized",Cea3F75E
+https://t25.cdn2020.com/video/m3u8/2024/04/30/cea3f75e/index.m3u8
+#EXTINF:-1 tvg-name="94D241Da" group-title="Synthesized",94D241Da
+https://t25.cdn2020.com/video/m3u8/2024/04/30/94d241da/index.m3u8
+#EXTINF:-1 tvg-name="1C185528" group-title="Synthesized",1C185528
+https://t25.cdn2020.com/video/m3u8/2024/04/30/1c185528/index.m3u8
+#EXTINF:-1 tvg-name="Fe54289E" group-title="Synthesized",Fe54289E
+https://t25.cdn2020.com/video/m3u8/2024/04/30/fe54289e/index.m3u8
+#EXTINF:-1 tvg-name="59D8Ad64" group-title="Synthesized",59D8Ad64
+https://t25.cdn2020.com/video/m3u8/2024/04/30/59d8ad64/index.m3u8
+#EXTINF:-1 tvg-name="C963C997" group-title="Synthesized",C963C997
+https://t25.cdn2020.com/video/m3u8/2024/04/30/c963c997/index.m3u8
+#EXTINF:-1 tvg-name="07153C14" group-title="Synthesized",07153C14
+https://t25.cdn2020.com/video/m3u8/2024/04/27/07153c14/index.m3u8
+#EXTINF:-1 tvg-name="9F89Cbfa" group-title="Synthesized",9F89Cbfa
+https://t25.cdn2020.com/video/m3u8/2024/04/27/9f89cbfa/index.m3u8
+#EXTINF:-1 tvg-name="760Aef57" group-title="Synthesized",760Aef57
+https://t25.cdn2020.com/video/m3u8/2024/04/27/760aef57/index.m3u8
+#EXTINF:-1 tvg-name="63061F9E" group-title="Synthesized",63061F9E
+https://t25.cdn2020.com/video/m3u8/2024/04/27/63061f9e/index.m3u8
+#EXTINF:-1 tvg-name="8750F93C" group-title="Synthesized",8750F93C
+https://t25.cdn2020.com/video/m3u8/2024/04/27/8750f93c/index.m3u8
+#EXTINF:-1 tvg-name="73B9E724" group-title="Synthesized",73B9E724
+https://t25.cdn2020.com/video/m3u8/2024/04/27/73b9e724/index.m3u8
+#EXTINF:-1 tvg-name="317804A9" group-title="Synthesized",317804A9
+https://t25.cdn2020.com/video/m3u8/2024/04/27/317804a9/index.m3u8
+#EXTINF:-1 tvg-name="E70Fb971" group-title="Synthesized",E70Fb971
+https://t25.cdn2020.com/video/m3u8/2024/04/27/e70fb971/index.m3u8
+#EXTINF:-1 tvg-name="6A4Fdb0C" group-title="Synthesized",6A4Fdb0C
+https://t25.cdn2020.com/video/m3u8/2024/04/27/6a4fdb0c/index.m3u8
+#EXTINF:-1 tvg-name="550A8Ac1" group-title="Synthesized",550A8Ac1
+https://t25.cdn2020.com/video/m3u8/2024/04/27/550a8ac1/index.m3u8
+#EXTINF:-1 tvg-name="19A106C9" group-title="Synthesized",19A106C9
+https://t25.cdn2020.com/video/m3u8/2024/04/27/19a106c9/index.m3u8
+#EXTINF:-1 tvg-name="012Cdf5E" group-title="Synthesized",012Cdf5E
+https://t25.cdn2020.com/video/m3u8/2024/04/27/012cdf5e/index.m3u8
+#EXTINF:-1 tvg-name="Df7A8785" group-title="Synthesized",Df7A8785
+https://t25.cdn2020.com/video/m3u8/2024/04/27/df7a8785/index.m3u8
+#EXTINF:-1 tvg-name="7356D40C" group-title="Synthesized",7356D40C
+https://t25.cdn2020.com/video/m3u8/2024/04/27/7356d40c/index.m3u8
+#EXTINF:-1 tvg-name="Ffb30167" group-title="Synthesized",Ffb30167
+https://t25.cdn2020.com/video/m3u8/2024/04/27/ffb30167/index.m3u8
+#EXTINF:-1 tvg-name="F062F8B6" group-title="Synthesized",F062F8B6
+https://t25.cdn2020.com/video/m3u8/2024/04/27/f062f8b6/index.m3u8
+#EXTINF:-1 tvg-name="7A9002A4" group-title="Synthesized",7A9002A4
+https://t25.cdn2020.com/video/m3u8/2024/04/27/7a9002a4/index.m3u8
+#EXTINF:-1 tvg-name="A5E57E80" group-title="Synthesized",A5E57E80
+https://t25.cdn2020.com/video/m3u8/2024/04/27/a5e57e80/index.m3u8
+#EXTINF:-1 tvg-name="12Ccb4D2" group-title="Synthesized",12Ccb4D2
+https://t25.cdn2020.com/video/m3u8/2024/04/27/12ccb4d2/index.m3u8
+#EXTINF:-1 tvg-name="67249225" group-title="Synthesized",67249225
+https://t25.cdn2020.com/video/m3u8/2024/04/23/67249225/index.m3u8
+#EXTINF:-1 tvg-name="68F9Adc1" group-title="Synthesized",68F9Adc1
+https://t25.cdn2020.com/video/m3u8/2024/04/23/68f9adc1/index.m3u8
+#EXTINF:-1 tvg-name="C98A7Bbd" group-title="Synthesized",C98A7Bbd
+https://t25.cdn2020.com/video/m3u8/2024/04/23/c98a7bbd/index.m3u8
+#EXTINF:-1 tvg-name="4D369A80" group-title="Synthesized",4D369A80
+https://t25.cdn2020.com/video/m3u8/2024/04/20/4d369a80/index.m3u8
+#EXTINF:-1 tvg-name="93B11115" group-title="Synthesized",93B11115
+https://t25.cdn2020.com/video/m3u8/2024/04/20/93b11115/index.m3u8
+#EXTINF:-1 tvg-name="A455389C" group-title="Synthesized",A455389C
+https://t25.cdn2020.com/video/m3u8/2024/04/20/a455389c/index.m3u8
+#EXTINF:-1 tvg-name="5Ba4886C" group-title="Synthesized",5Ba4886C
+https://t25.cdn2020.com/video/m3u8/2024/04/20/5ba4886c/index.m3u8
+#EXTINF:-1 tvg-name="Ff32855A" group-title="Synthesized",Ff32855A
+https://t25.cdn2020.com/video/m3u8/2024/04/19/ff32855a/index.m3u8
+#EXTINF:-1 tvg-name="E2Aef683" group-title="Synthesized",E2Aef683
+https://t25.cdn2020.com/video/m3u8/2024/04/19/e2aef683/index.m3u8
+#EXTINF:-1 tvg-name="F8E5E238" group-title="Synthesized",F8E5E238
+https://t25.cdn2020.com/video/m3u8/2024/04/19/f8e5e238/index.m3u8
+#EXTINF:-1 tvg-name="1824De3E" group-title="Synthesized",1824De3E
+https://t25.cdn2020.com/video/m3u8/2024/04/19/1824de3e/index.m3u8
+#EXTINF:-1 tvg-name="B9E4B4E5" group-title="Synthesized",B9E4B4E5
+https://t25.cdn2020.com/video/m3u8/2024/04/19/b9e4b4e5/index.m3u8
+#EXTINF:-1 tvg-name="Dffb8307" group-title="Synthesized",Dffb8307
+https://t25.cdn2020.com/video/m3u8/2024/04/19/dffb8307/index.m3u8
+#EXTINF:-1 tvg-name="Dff1157E" group-title="Synthesized",Dff1157E
+https://t25.cdn2020.com/video/m3u8/2024/04/19/dff1157e/index.m3u8
+#EXTINF:-1 tvg-name="7Fdd8F3F" group-title="Synthesized",7Fdd8F3F
+https://t25.cdn2020.com/video/m3u8/2024/04/19/7fdd8f3f/index.m3u8
+#EXTINF:-1 tvg-name="Cfbd5F27" group-title="Synthesized",Cfbd5F27
+https://t25.cdn2020.com/video/m3u8/2024/04/19/cfbd5f27/index.m3u8
+#EXTINF:-1 tvg-name="10835B8A" group-title="Synthesized",10835B8A
+https://t25.cdn2020.com/video/m3u8/2024/04/19/10835b8a/index.m3u8
+#EXTINF:-1 tvg-name="Ba6440F2" group-title="Synthesized",Ba6440F2
+https://t25.cdn2020.com/video/m3u8/2024/04/19/ba6440f2/index.m3u8
+#EXTINF:-1 tvg-name="8Ba5C2A9" group-title="Synthesized",8Ba5C2A9
+https://t25.cdn2020.com/video/m3u8/2024/04/19/8ba5c2a9/index.m3u8
+#EXTINF:-1 tvg-name="Ce97Ffa2" group-title="Synthesized",Ce97Ffa2
+https://t25.cdn2020.com/video/m3u8/2024/04/19/ce97ffa2/index.m3u8
+#EXTINF:-1 tvg-name="88D3E4Be" group-title="Synthesized",88D3E4Be
+https://t25.cdn2020.com/video/m3u8/2024/04/19/88d3e4be/index.m3u8
+#EXTINF:-1 tvg-name="F7D52023" group-title="Synthesized",F7D52023
+https://t25.cdn2020.com/video/m3u8/2024/04/17/f7d52023/index.m3u8
+#EXTINF:-1 tvg-name="6Ecca681" group-title="Synthesized",6Ecca681
+https://t25.cdn2020.com/video/m3u8/2024/04/17/6ecca681/index.m3u8
+#EXTINF:-1 tvg-name="Fc470Bdb" group-title="Synthesized",Fc470Bdb
+https://t25.cdn2020.com/video/m3u8/2024/04/17/fc470bdb/index.m3u8
+#EXTINF:-1 tvg-name="B08Cca40" group-title="Synthesized",B08Cca40
+https://t25.cdn2020.com/video/m3u8/2024/04/17/b08cca40/index.m3u8
+#EXTINF:-1 tvg-name="3F63Dc12" group-title="Synthesized",3F63Dc12
+https://t25.cdn2020.com/video/m3u8/2024/04/17/3f63dc12/index.m3u8
+#EXTINF:-1 tvg-name="277Ddabe" group-title="Synthesized",277Ddabe
+https://t25.cdn2020.com/video/m3u8/2024/04/17/277ddabe/index.m3u8
+#EXTINF:-1 tvg-name="734Beeef" group-title="Synthesized",734Beeef
+https://t25.cdn2020.com/video/m3u8/2024/04/17/734beeef/index.m3u8
+#EXTINF:-1 tvg-name="79804040" group-title="Synthesized",79804040
+https://t25.cdn2020.com/video/m3u8/2024/04/17/79804040/index.m3u8
+#EXTINF:-1 tvg-name="4274E01F" group-title="Synthesized",4274E01F
+https://t25.cdn2020.com/video/m3u8/2024/04/17/4274e01f/index.m3u8
+#EXTINF:-1 tvg-name="B5B26667" group-title="Synthesized",B5B26667
+https://t25.cdn2020.com/video/m3u8/2024/04/16/b5b26667/index.m3u8
+#EXTINF:-1 tvg-name="F9F997Df" group-title="Synthesized",F9F997Df
+https://t25.cdn2020.com/video/m3u8/2024/04/16/f9f997df/index.m3u8
+#EXTINF:-1 tvg-name="1E6A1B1C" group-title="Synthesized",1E6A1B1C
+https://t25.cdn2020.com/video/m3u8/2024/04/16/1e6a1b1c/index.m3u8
+#EXTINF:-1 tvg-name="C8427376" group-title="Synthesized",C8427376
+https://t25.cdn2020.com/video/m3u8/2024/04/14/c8427376/index.m3u8
+#EXTINF:-1 tvg-name="2870C105" group-title="Synthesized",2870C105
+https://t25.cdn2020.com/video/m3u8/2024/04/14/2870c105/index.m3u8
+#EXTINF:-1 tvg-name="2E48825D" group-title="Synthesized",2E48825D
+https://t25.cdn2020.com/video/m3u8/2024/04/14/2e48825d/index.m3u8
+#EXTINF:-1 tvg-name="881C7655" group-title="Synthesized",881C7655
+https://t25.cdn2020.com/video/m3u8/2024/04/14/881c7655/index.m3u8
+#EXTINF:-1 tvg-name="24E3001E" group-title="Synthesized",24E3001E
+https://t25.cdn2020.com/video/m3u8/2024/04/14/24e3001e/index.m3u8
+#EXTINF:-1 tvg-name="D55Fb290" group-title="Synthesized",D55Fb290
+https://t25.cdn2020.com/video/m3u8/2024/04/14/d55fb290/index.m3u8
+#EXTINF:-1 tvg-name="A0F27Efe" group-title="Synthesized",A0F27Efe
+https://t25.cdn2020.com/video/m3u8/2024/04/14/a0f27efe/index.m3u8
+#EXTINF:-1 tvg-name="734Ca7Bf" group-title="Synthesized",734Ca7Bf
+https://t25.cdn2020.com/video/m3u8/2024/04/14/734ca7bf/index.m3u8
+#EXTINF:-1 tvg-name="F82B5B53" group-title="Synthesized",F82B5B53
+https://t25.cdn2020.com/video/m3u8/2024/04/14/f82b5b53/index.m3u8
+#EXTINF:-1 tvg-name="5F5C3A43" group-title="Synthesized",5F5C3A43
+https://t25.cdn2020.com/video/m3u8/2024/04/14/5f5c3a43/index.m3u8
+#EXTINF:-1 tvg-name="5738216A" group-title="Synthesized",5738216A
+https://t25.cdn2020.com/video/m3u8/2024/04/14/5738216a/index.m3u8
+#EXTINF:-1 tvg-name="03525A6C" group-title="Synthesized",03525A6C
+https://t25.cdn2020.com/video/m3u8/2024/04/14/03525a6c/index.m3u8
+#EXTINF:-1 tvg-name="9528C61B" group-title="Synthesized",9528C61B
+https://t25.cdn2020.com/video/m3u8/2024/04/14/9528c61b/index.m3u8
+#EXTINF:-1 tvg-name="Dc15859D" group-title="Synthesized",Dc15859D
+https://t25.cdn2020.com/video/m3u8/2024/04/14/dc15859d/index.m3u8
+#EXTINF:-1 tvg-name="4A62F785" group-title="Synthesized",4A62F785
+https://t25.cdn2020.com/video/m3u8/2024/04/12/4a62f785/index.m3u8
+#EXTINF:-1 tvg-name="7384Abde" group-title="Synthesized",7384Abde
+https://t25.cdn2020.com/video/m3u8/2024/04/12/7384abde/index.m3u8
+#EXTINF:-1 tvg-name="52B9685B" group-title="Synthesized",52B9685B
+https://t25.cdn2020.com/video/m3u8/2024/04/12/52b9685b/index.m3u8
+#EXTINF:-1 tvg-name="85E14F40" group-title="Synthesized",85E14F40
+https://t25.cdn2020.com/video/m3u8/2024/04/12/85e14f40/index.m3u8
+#EXTINF:-1 tvg-name="Cd0Aee50" group-title="Synthesized",Cd0Aee50
+https://t25.cdn2020.com/video/m3u8/2024/04/12/cd0aee50/index.m3u8
+#EXTINF:-1 tvg-name="6B2F34A6" group-title="Synthesized",6B2F34A6
+https://t25.cdn2020.com/video/m3u8/2024/04/07/6b2f34a6/index.m3u8
+#EXTINF:-1 tvg-name="Be71538B" group-title="Synthesized",Be71538B
+https://t25.cdn2020.com/video/m3u8/2024/04/07/be71538b/index.m3u8
+#EXTINF:-1 tvg-name="73C6788E" group-title="Synthesized",73C6788E
+https://t25.cdn2020.com/video/m3u8/2024/04/07/73c6788e/index.m3u8
+#EXTINF:-1 tvg-name="6F7039E0" group-title="Synthesized",6F7039E0
+https://t25.cdn2020.com/video/m3u8/2024/04/07/6f7039e0/index.m3u8
+#EXTINF:-1 tvg-name="481567C3" group-title="Synthesized",481567C3
+https://t25.cdn2020.com/video/m3u8/2024/04/07/481567c3/index.m3u8
+#EXTINF:-1 tvg-name="5102451E" group-title="Synthesized",5102451E
+https://t25.cdn2020.com/video/m3u8/2024/04/07/5102451e/index.m3u8
+#EXTINF:-1 tvg-name="Fdc351Ea" group-title="Synthesized",Fdc351Ea
+https://t25.cdn2020.com/video/m3u8/2024/04/07/fdc351ea/index.m3u8
+#EXTINF:-1 tvg-name="1Fdb27E3" group-title="Synthesized",1Fdb27E3
+https://t25.cdn2020.com/video/m3u8/2024/04/07/1fdb27e3/index.m3u8
+#EXTINF:-1 tvg-name="F8819128" group-title="Synthesized",F8819128
+https://t25.cdn2020.com/video/m3u8/2024/04/07/f8819128/index.m3u8
+#EXTINF:-1 tvg-name="A90D2200" group-title="Synthesized",A90D2200
+https://t25.cdn2020.com/video/m3u8/2024/04/07/a90d2200/index.m3u8
+#EXTINF:-1 tvg-name="78164Eb0" group-title="Synthesized",78164Eb0
+https://t25.cdn2020.com/video/m3u8/2024/04/06/78164eb0/index.m3u8
+#EXTINF:-1 tvg-name="61495C65" group-title="Synthesized",61495C65
+https://t25.cdn2020.com/video/m3u8/2024/04/06/61495c65/index.m3u8
+#EXTINF:-1 tvg-name="0747C4F6" group-title="Synthesized",0747C4F6
+https://t25.cdn2020.com/video/m3u8/2024/04/06/0747c4f6/index.m3u8
+#EXTINF:-1 tvg-name="Cb3D4F88" group-title="Synthesized",Cb3D4F88
+https://t25.cdn2020.com/video/m3u8/2024/04/06/cb3d4f88/index.m3u8
+#EXTINF:-1 tvg-name="Df4Ba698" group-title="Synthesized",Df4Ba698
+https://t25.cdn2020.com/video/m3u8/2024/04/06/df4ba698/index.m3u8
+#EXTINF:-1 tvg-name="7A6B97A9" group-title="Synthesized",7A6B97A9
+https://t25.cdn2020.com/video/m3u8/2024/04/06/7a6b97a9/index.m3u8
+#EXTINF:-1 tvg-name="Ae7A0Bd2" group-title="Synthesized",Ae7A0Bd2
+https://t25.cdn2020.com/video/m3u8/2024/04/02/ae7a0bd2/index.m3u8
+#EXTINF:-1 tvg-name="Eed15Daa" group-title="Synthesized",Eed15Daa
+https://t25.cdn2020.com/video/m3u8/2024/04/02/eed15daa/index.m3u8
+#EXTINF:-1 tvg-name="0Cd9Afb2" group-title="Synthesized",0Cd9Afb2
+https://t25.cdn2020.com/video/m3u8/2024/04/02/0cd9afb2/index.m3u8
+#EXTINF:-1 tvg-name="D2A77F39" group-title="Synthesized",D2A77F39
+https://t25.cdn2020.com/video/m3u8/2024/04/02/d2a77f39/index.m3u8
+#EXTINF:-1 tvg-name="D1A58A17" group-title="Synthesized",D1A58A17
+https://t25.cdn2020.com/video/m3u8/2024/04/02/d1a58a17/index.m3u8
+#EXTINF:-1 tvg-name="2498B151" group-title="Synthesized",2498B151
+https://t25.cdn2020.com/video/m3u8/2024/04/02/2498b151/index.m3u8
+#EXTINF:-1 tvg-name="B3743E1B" group-title="Synthesized",B3743E1B
+https://t25.cdn2020.com/video/m3u8/2024/04/02/b3743e1b/index.m3u8
+#EXTINF:-1 tvg-name="9D999521" group-title="Synthesized",9D999521
+https://t25.cdn2020.com/video/m3u8/2024/04/02/9d999521/index.m3u8
+#EXTINF:-1 tvg-name="2B3C6266" group-title="Synthesized",2B3C6266
+https://t25.cdn2020.com/video/m3u8/2024/03/31/2b3c6266/index.m3u8
+#EXTINF:-1 tvg-name="4Fb057B2" group-title="Synthesized",4Fb057B2
+https://t25.cdn2020.com/video/m3u8/2024/03/31/4fb057b2/index.m3u8
+#EXTINF:-1 tvg-name="Ed335B19" group-title="Synthesized",Ed335B19
+https://t25.cdn2020.com/video/m3u8/2024/03/31/ed335b19/index.m3u8
+#EXTINF:-1 tvg-name="Bd3D8Cce" group-title="Synthesized",Bd3D8Cce
+https://t25.cdn2020.com/video/m3u8/2024/03/31/bd3d8cce/index.m3u8
+#EXTINF:-1 tvg-name="9Ea95262" group-title="Synthesized",9Ea95262
+https://t25.cdn2020.com/video/m3u8/2024/03/31/9ea95262/index.m3u8
+#EXTINF:-1 tvg-name="E12D1488" group-title="Synthesized",E12D1488
+https://t25.cdn2020.com/video/m3u8/2024/03/29/e12d1488/index.m3u8
+#EXTINF:-1 tvg-name="0Ac7Ef05" group-title="Synthesized",0Ac7Ef05
+https://t25.cdn2020.com/video/m3u8/2024/03/29/0ac7ef05/index.m3u8
+#EXTINF:-1 tvg-name="8C97B93E" group-title="Synthesized",8C97B93E
+https://t25.cdn2020.com/video/m3u8/2024/03/29/8c97b93e/index.m3u8
+#EXTINF:-1 tvg-name="9A56C8Ff" group-title="Synthesized",9A56C8Ff
+https://t25.cdn2020.com/video/m3u8/2024/03/29/9a56c8ff/index.m3u8
+#EXTINF:-1 tvg-name="Ed878D35" group-title="Synthesized",Ed878D35
+https://t25.cdn2020.com/video/m3u8/2024/03/28/ed878d35/index.m3u8
+#EXTINF:-1 tvg-name="E393C8Eb" group-title="Synthesized",E393C8Eb
+https://t25.cdn2020.com/video/m3u8/2024/03/28/e393c8eb/index.m3u8
+#EXTINF:-1 tvg-name="6Da2F51B" group-title="Synthesized",6Da2F51B
+https://t25.cdn2020.com/video/m3u8/2024/03/28/6da2f51b/index.m3u8
+#EXTINF:-1 tvg-name="024368C2" group-title="Synthesized",024368C2
+https://t25.cdn2020.com/video/m3u8/2024/03/28/024368c2/index.m3u8
+#EXTINF:-1 tvg-name="3611B7B8" group-title="Synthesized",3611B7B8
+https://t25.cdn2020.com/video/m3u8/2024/03/28/3611b7b8/index.m3u8
+#EXTINF:-1 tvg-name="E750Cec9" group-title="Synthesized",E750Cec9
+https://t25.cdn2020.com/video/m3u8/2024/03/28/e750cec9/index.m3u8
+#EXTINF:-1 tvg-name="Bd1143Ae" group-title="Synthesized",Bd1143Ae
+https://t25.cdn2020.com/video/m3u8/2024/03/28/bd1143ae/index.m3u8
+#EXTINF:-1 tvg-name="Bf50Ef41" group-title="Synthesized",Bf50Ef41
+https://t25.cdn2020.com/video/m3u8/2024/03/28/bf50ef41/index.m3u8
+#EXTINF:-1 tvg-name="Ec344827" group-title="Synthesized",Ec344827
+https://t25.cdn2020.com/video/m3u8/2024/03/28/ec344827/index.m3u8
+#EXTINF:-1 tvg-name="E3B42001" group-title="Synthesized",E3B42001
+https://t25.cdn2020.com/video/m3u8/2024/03/28/e3b42001/index.m3u8
+#EXTINF:-1 tvg-name="Fec25781" group-title="Synthesized",Fec25781
+https://t25.cdn2020.com/video/m3u8/2024/03/27/fec25781/index.m3u8
+#EXTINF:-1 tvg-name="Dfdb8220" group-title="Synthesized",Dfdb8220
+https://t25.cdn2020.com/video/m3u8/2024/03/27/dfdb8220/index.m3u8
+#EXTINF:-1 tvg-name="7A974F6E" group-title="Synthesized",7A974F6E
+https://t25.cdn2020.com/video/m3u8/2024/03/27/7a974f6e/index.m3u8
+#EXTINF:-1 tvg-name="C8A795B8" group-title="Synthesized",C8A795B8
+https://t25.cdn2020.com/video/m3u8/2024/03/27/c8a795b8/index.m3u8
+#EXTINF:-1 tvg-name="1E5E596A" group-title="Synthesized",1E5E596A
+https://t25.cdn2020.com/video/m3u8/2024/03/27/1e5e596a/index.m3u8
+#EXTINF:-1 tvg-name="757564A5" group-title="Synthesized",757564A5
+https://t25.cdn2020.com/video/m3u8/2024/03/27/757564a5/index.m3u8
+#EXTINF:-1 tvg-name="47Be3Aa5" group-title="Synthesized",47Be3Aa5
+https://t25.cdn2020.com/video/m3u8/2024/03/27/47be3aa5/index.m3u8
+#EXTINF:-1 tvg-name="252E7609" group-title="Synthesized",252E7609
+https://t25.cdn2020.com/video/m3u8/2024/03/26/252e7609/index.m3u8
+#EXTINF:-1 tvg-name="3C1Ac1B5" group-title="Synthesized",3C1Ac1B5
+https://t25.cdn2020.com/video/m3u8/2024/03/26/3c1ac1b5/index.m3u8
+#EXTINF:-1 tvg-name="E01C2D6E" group-title="Synthesized",E01C2D6E
+https://t25.cdn2020.com/video/m3u8/2024/03/26/e01c2d6e/index.m3u8
+#EXTINF:-1 tvg-name="Fae378C6" group-title="Synthesized",Fae378C6
+https://t25.cdn2020.com/video/m3u8/2024/03/26/fae378c6/index.m3u8
+#EXTINF:-1 tvg-name="318965Df" group-title="Synthesized",318965Df
+https://t25.cdn2020.com/video/m3u8/2024/03/26/318965df/index.m3u8
+#EXTINF:-1 tvg-name="73Ea235D" group-title="Synthesized",73Ea235D
+https://t25.cdn2020.com/video/m3u8/2024/03/26/73ea235d/index.m3u8
+#EXTINF:-1 tvg-name="C79Fd512" group-title="Synthesized",C79Fd512
+https://t25.cdn2020.com/video/m3u8/2024/03/26/c79fd512/index.m3u8
+#EXTINF:-1 tvg-name="024B8C8D" group-title="Synthesized",024B8C8D
+https://t25.cdn2020.com/video/m3u8/2024/03/26/024b8c8d/index.m3u8
+#EXTINF:-1 tvg-name="89D8039A" group-title="Synthesized",89D8039A
+https://t25.cdn2020.com/video/m3u8/2024/03/26/89d8039a/index.m3u8
+#EXTINF:-1 tvg-name="D3000797" group-title="Synthesized",D3000797
+https://t25.cdn2020.com/video/m3u8/2024/03/26/d3000797/index.m3u8
+#EXTINF:-1 tvg-name="D27Ee1Cb" group-title="Synthesized",D27Ee1Cb
+https://t25.cdn2020.com/video/m3u8/2024/03/26/d27ee1cb/index.m3u8
+#EXTINF:-1 tvg-name="B806708A" group-title="Synthesized",B806708A
+https://t25.cdn2020.com/video/m3u8/2024/03/26/b806708a/index.m3u8
+#EXTINF:-1 tvg-name="014C78B7" group-title="Synthesized",014C78B7
+https://t25.cdn2020.com/video/m3u8/2024/03/23/014c78b7/index.m3u8
+#EXTINF:-1 tvg-name="71563C60" group-title="Synthesized",71563C60
+https://t25.cdn2020.com/video/m3u8/2024/03/23/71563c60/index.m3u8
+#EXTINF:-1 tvg-name="61198584" group-title="Synthesized",61198584
+https://t25.cdn2020.com/video/m3u8/2024/03/23/61198584/index.m3u8
+#EXTINF:-1 tvg-name="29E21Af3" group-title="Synthesized",29E21Af3
+https://t25.cdn2020.com/video/m3u8/2024/03/23/29e21af3/index.m3u8
+#EXTINF:-1 tvg-name="2F77723A" group-title="Synthesized",2F77723A
+https://t25.cdn2020.com/video/m3u8/2024/03/23/2f77723a/index.m3u8
+#EXTINF:-1 tvg-name="D1B68701" group-title="Synthesized",D1B68701
+https://t25.cdn2020.com/video/m3u8/2024/03/23/d1b68701/index.m3u8
+#EXTINF:-1 tvg-name="934314E5" group-title="Synthesized",934314E5
+https://t25.cdn2020.com/video/m3u8/2024/03/23/934314e5/index.m3u8
+#EXTINF:-1 tvg-name="21D40846" group-title="Synthesized",21D40846
+https://t25.cdn2020.com/video/m3u8/2024/03/20/21d40846/index.m3u8
+#EXTINF:-1 tvg-name="9A3B0A72" group-title="Synthesized",9A3B0A72
+https://t25.cdn2020.com/video/m3u8/2024/03/20/9a3b0a72/index.m3u8
+#EXTINF:-1 tvg-name="97Fb047A" group-title="Synthesized",97Fb047A
+https://t25.cdn2020.com/video/m3u8/2024/03/20/97fb047a/index.m3u8
+#EXTINF:-1 tvg-name="D0A34047" group-title="Synthesized",D0A34047
+https://t25.cdn2020.com/video/m3u8/2024/03/20/d0a34047/index.m3u8
+#EXTINF:-1 tvg-name="B8B6D7Ca" group-title="Synthesized",B8B6D7Ca
+https://t25.cdn2020.com/video/m3u8/2024/03/20/b8b6d7ca/index.m3u8
+#EXTINF:-1 tvg-name="85D798F6" group-title="Synthesized",85D798F6
+https://t25.cdn2020.com/video/m3u8/2024/03/20/85d798f6/index.m3u8
+#EXTINF:-1 tvg-name="0Ee2D303" group-title="Synthesized",0Ee2D303
+https://t25.cdn2020.com/video/m3u8/2024/03/20/0ee2d303/index.m3u8
+#EXTINF:-1 tvg-name="B4Ccad97" group-title="Synthesized",B4Ccad97
+https://t25.cdn2020.com/video/m3u8/2024/03/20/b4ccad97/index.m3u8
+#EXTINF:-1 tvg-name="Dd26Dbfd" group-title="Synthesized",Dd26Dbfd
+https://t25.cdn2020.com/video/m3u8/2024/03/17/dd26dbfd/index.m3u8
+#EXTINF:-1 tvg-name="9B3724B4" group-title="Synthesized",9B3724B4
+https://t25.cdn2020.com/video/m3u8/2024/03/17/9b3724b4/index.m3u8
+#EXTINF:-1 tvg-name="7F40D3C1" group-title="Synthesized",7F40D3C1
+https://t25.cdn2020.com/video/m3u8/2024/03/17/7f40d3c1/index.m3u8
+#EXTINF:-1 tvg-name="438F4Bcc" group-title="Synthesized",438F4Bcc
+https://t25.cdn2020.com/video/m3u8/2024/03/17/438f4bcc/index.m3u8
+#EXTINF:-1 tvg-name="B9E8D641" group-title="Synthesized",B9E8D641
+https://t25.cdn2020.com/video/m3u8/2024/03/17/b9e8d641/index.m3u8
+#EXTINF:-1 tvg-name="2Db7E400" group-title="Synthesized",2Db7E400
+https://t25.cdn2020.com/video/m3u8/2024/03/17/2db7e400/index.m3u8
+#EXTINF:-1 tvg-name="A73A65Cf" group-title="Synthesized",A73A65Cf
+https://t25.cdn2020.com/video/m3u8/2024/03/15/a73a65cf/index.m3u8
+#EXTINF:-1 tvg-name="4D33Fa35" group-title="Synthesized",4D33Fa35
+https://t25.cdn2020.com/video/m3u8/2024/03/15/4d33fa35/index.m3u8
+#EXTINF:-1 tvg-name="Cc56591E" group-title="Synthesized",Cc56591E
+https://t25.cdn2020.com/video/m3u8/2024/03/15/cc56591e/index.m3u8
+#EXTINF:-1 tvg-name="2609F3Ae" group-title="Synthesized",2609F3Ae
+https://t25.cdn2020.com/video/m3u8/2024/03/15/2609f3ae/index.m3u8
+#EXTINF:-1 tvg-name="60Ca2B5F" group-title="Synthesized",60Ca2B5F
+https://t25.cdn2020.com/video/m3u8/2024/03/15/60ca2b5f/index.m3u8
+#EXTINF:-1 tvg-name="04Ae8Ccb" group-title="Synthesized",04Ae8Ccb
+https://t25.cdn2020.com/video/m3u8/2024/03/15/04ae8ccb/index.m3u8
+#EXTINF:-1 tvg-name="Fa92Ee9D" group-title="Synthesized",Fa92Ee9D
+https://t25.cdn2020.com/video/m3u8/2024/03/15/fa92ee9d/index.m3u8
+#EXTINF:-1 tvg-name="D7E2B3D1" group-title="Synthesized",D7E2B3D1
+https://t25.cdn2020.com/video/m3u8/2024/03/15/d7e2b3d1/index.m3u8
+#EXTINF:-1 tvg-name="6C4B7B54" group-title="Synthesized",6C4B7B54
+https://t25.cdn2020.com/video/m3u8/2024/03/12/6c4b7b54/index.m3u8
+#EXTINF:-1 tvg-name="166D420A" group-title="Synthesized",166D420A
+https://t25.cdn2020.com/video/m3u8/2024/03/12/166d420a/index.m3u8
+#EXTINF:-1 tvg-name="6Ed68E4B" group-title="Synthesized",6Ed68E4B
+https://t25.cdn2020.com/video/m3u8/2024/03/12/6ed68e4b/index.m3u8
+#EXTINF:-1 tvg-name="A5Be4776" group-title="Synthesized",A5Be4776
+https://t25.cdn2020.com/video/m3u8/2024/03/12/a5be4776/index.m3u8
+#EXTINF:-1 tvg-name="C664A477" group-title="Synthesized",C664A477
+https://t25.cdn2020.com/video/m3u8/2024/03/12/c664a477/index.m3u8
+#EXTINF:-1 tvg-name="Ef20D46A" group-title="Synthesized",Ef20D46A
+https://t25.cdn2020.com/video/m3u8/2024/03/12/ef20d46a/index.m3u8
+#EXTINF:-1 tvg-name="A8483A9A" group-title="Synthesized",A8483A9A
+https://t25.cdn2020.com/video/m3u8/2024/03/12/a8483a9a/index.m3u8

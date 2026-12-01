@@ -1,8 +1,276 @@
 {
-  "updated_at": "2026-11-30 18:15:08 UTC",
-  "total_scripts_analyzed": 0,
-  "learned_techniques": {},
-  "learned_endpoints_count": 0,
-  "learned_endpoints": [],
-  "scripts": []
+  "updated_at": "2026-11-30 23:57:58 UTC",
+  "fresh_scripts_this_run": 28,
+  "total_scripts_analyzed": 28,
+  "learned_techniques": {
+    "json_api_parsing": 7,
+    "concurrent_fetching": 5,
+    "regex_extraction": 2,
+    "html_dom_parsing": 2
+  },
+  "learned_endpoints_count": 35,
+  "learned_endpoints": [
+    "https://thetvapp.to",
+    "http://drewlive24.duckdns.org",
+    "https://webtv.nettv.com.np/",
+    "https://webtv.nettv.com.np",
+    "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
+    "https://ott-livetv-resources.geniustv.geniussystems.com.np/subscriber/livetv/v1/namespaces/",
+    "https://v2.redeitv.com.br/channels?sort=recent",
+    "https://v2.redeitv.com.br/",
+    "https://livetvmax.com/channels/videoland-sports/",
+    "https://livetvmax.com/channels/elta-sports1/",
+    "https://livetvmax.com/channels/elta-sports2/",
+    "https://livetvmax.com/channels/dazn1/",
+    "https://livetvmax.com/channels/dazn2/",
+    "http://tv.arrownetsylhet.com/",
+    "http://176.119.29.52/live/$",
+    "http://freeiptv25.netlify.app/live/$",
+    "https://api.ipify.org",
+    "https://gitee.com/xxy002/zhiboyuan/raw/master/zby.txt",
+    "https://gitcode.net/MZ011/BHJK/-/raw/master/BHZB1.txt",
+    "http://47.99.102.252/live.txt",
+    "http://ttkx.live",
+    "http://117.72.68.25",
+    "https://live.fanmingming.com/e.xml,https://epg.112114.xyz/pp.xml.gz,https://assets.livednow.com/epg.xml",
+    "http://tonkiang.us",
+    "https://tinyurl.com",
+    "https://www.vavoo.tv/api/app/ping",
+    "https://vavoo.to/mediahubmx-resolve.json",
+    "https://daddylive.sx/",
+    "https://mfp.com",
+    "https://tvproxy.com",
+    "https://vavoo.to/vavoo-iptv/play/277580225585f503fbfc87",
+    "http://rihou.cc",
+    "http://ox.my.to/8/3199728.txt",
+    "https://qu.ax/MWZsS.txt",
+    "http://gg.7749.org/z/i/gdss.txt"
+  ],
+  "scripts": [
+    {
+      "repo": "JOGINDHARR/Net-Tv-Iptv-Playlist",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/JOGINDHARR/Net-Tv-Iptv-Playlist/main/main.py",
+      "techniques": [
+        "json_api_parsing"
+      ],
+      "extracted_endpoints_count": 4
+    },
+    {
+      "repo": "tjqj/iptv_scrapers",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/tjqj/iptv_scrapers/master/main.py",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "JulioCesarXY/EPG-RedeITV",
+      "file": "scraper.py",
+      "source_url": "https://raw.githubusercontent.com/JulioCesarXY/EPG-RedeITV/main/scraper.py",
+      "techniques": [
+        "json_api_parsing"
+      ],
+      "extracted_endpoints_count": 2
+    },
+    {
+      "repo": "LeoLin-yoyo/fongmi-web",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/LeoLin-yoyo/fongmi-web/master/main.py",
+      "techniques": [
+        "concurrent_fetching"
+      ],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "addue06-design/live-tv-scraper",
+      "file": "scraper.py",
+      "source_url": "https://raw.githubusercontent.com/addue06-design/live-tv-scraper/main/scraper.py",
+      "techniques": [
+        "json_api_parsing"
+      ],
+      "extracted_endpoints_count": 5
+    },
+    {
+      "repo": "r-shafi/live-tv-links-scraper",
+      "file": "index.js",
+      "source_url": "https://raw.githubusercontent.com/r-shafi/live-tv-links-scraper/master/index.js",
+      "techniques": [],
+      "extracted_endpoints_count": 1
+    },
+    {
+      "repo": "amekusa03/GroupieMp3",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/amekusa03/GroupieMp3/main/main.py",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "parvezrepository/parxstream",
+      "file": "server.js",
+      "source_url": "https://raw.githubusercontent.com/parvezrepository/parxstream/main/server.js",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "ICEZOMBIE-m3u/xmltv-m3u-generator",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/ICEZOMBIE-m3u/xmltv-m3u-generator/master/main.py",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "MundaZaiNi/JIOTVServer",
+      "file": "index.js",
+      "source_url": "https://raw.githubusercontent.com/MundaZaiNi/JIOTVServer/main/index.js",
+      "techniques": [
+        "json_api_parsing"
+      ],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "MundaZaiNi/ytlivestream",
+      "file": "index.js",
+      "source_url": "https://raw.githubusercontent.com/MundaZaiNi/ytlivestream/main/index.js",
+      "techniques": [
+        "json_api_parsing"
+      ],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "MundaZaiNi/FilePursuit-Streaming",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/MundaZaiNi/FilePursuit-Streaming/main/main.py",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "FCNch/tv",
+      "file": "server.js",
+      "source_url": "https://raw.githubusercontent.com/FCNch/tv/main/server.js",
+      "techniques": [],
+      "extracted_endpoints_count": 2
+    },
+    {
+      "repo": "MundaZaiNi/StreamFileServer",
+      "file": "server.js",
+      "source_url": "https://raw.githubusercontent.com/MundaZaiNi/StreamFileServer/main/server.js",
+      "techniques": [],
+      "extracted_endpoints_count": 1
+    },
+    {
+      "repo": "Tribalize/iptv-cutter",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/Tribalize/iptv-cutter/master/main.py",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "kelvinzhu120/gg.ggTV-",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/kelvinzhu120/gg.ggTV-/main/main.py",
+      "techniques": [
+        "regex_extraction"
+      ],
+      "extracted_endpoints_count": 7
+    },
+    {
+      "repo": "bharing19/m3u-playlist-proxy",
+      "file": "index.js",
+      "source_url": "https://raw.githubusercontent.com/bharing19/m3u-playlist-proxy/main/index.js",
+      "techniques": [
+        "html_dom_parsing"
+      ],
+      "extracted_endpoints_count": 1
+    },
+    {
+      "repo": "mozartisme/iptv-api",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/mozartisme/iptv-api/master/main.py",
+      "techniques": [
+        "concurrent_fetching"
+      ],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "Badgers-Claw/iptv_ro",
+      "file": "index.js",
+      "source_url": "https://raw.githubusercontent.com/Badgers-Claw/iptv_ro/main/index.js",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "uticap/m3u8-proxy",
+      "file": "index.js",
+      "source_url": "https://raw.githubusercontent.com/uticap/m3u8-proxy/main/index.js",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "TonyStarkBotz/Digital-Stream-Bot",
+      "file": "app.py",
+      "source_url": "https://raw.githubusercontent.com/TonyStarkBotz/Digital-Stream-Bot/main/app.py",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "FCNch/dhara-stream",
+      "file": "app.js",
+      "source_url": "https://raw.githubusercontent.com/FCNch/dhara-stream/master/app.js",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "mikhoul/rakuten-m3u-generatorForFrenchTV",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/mikhoul/rakuten-m3u-generatorForFrenchTV/master/main.py",
+      "techniques": [],
+      "extracted_endpoints_count": 0
+    },
+    {
+      "repo": "ivanrodz81/tvproxy",
+      "file": "app.py",
+      "source_url": "https://raw.githubusercontent.com/ivanrodz81/tvproxy/main/app.py",
+      "techniques": [
+        "regex_extraction",
+        "json_api_parsing",
+        "html_dom_parsing",
+        "concurrent_fetching"
+      ],
+      "extracted_endpoints_count": 6
+    },
+    {
+      "repo": "ivanrodz81/My-Streams",
+      "file": "tv.py",
+      "source_url": "https://raw.githubusercontent.com/ivanrodz81/My-Streams/main/tv.py",
+      "techniques": [
+        "concurrent_fetching"
+      ],
+      "extracted_endpoints_count": 2
+    },
+    {
+      "repo": "yonyxxxe/My-Streams",
+      "file": "tv.py",
+      "source_url": "https://raw.githubusercontent.com/yonyxxxe/My-Streams/main/tv.py",
+      "techniques": [
+        "concurrent_fetching"
+      ],
+      "extracted_endpoints_count": 2
+    },
+    {
+      "repo": "oqs2476/iptv-auto",
+      "file": "update.py",
+      "source_url": "https://raw.githubusercontent.com/oqs2476/iptv-auto/main/update.py",
+      "techniques": [],
+      "extracted_endpoints_count": 4
+    },
+    {
+      "repo": "stoneshoron/TSports-m3u8-Grabber",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/stoneshoron/TSports-m3u8-Grabber/main/main.py",
+      "techniques": [
+        "json_api_parsing"
+      ],
+      "extracted_endpoints_count": 0
+    }
+  ]
 }
