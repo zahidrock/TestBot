@@ -28,6 +28,9 @@ HEALTH_FILE = Path("source_health.json")
 SLEEPING_FILE = Path("sleeping_sources.json")
 CHECKPOINT_FILE = Path("check_checkpoint.json")
 MISSING_CUSTOM_FILE = Path("missing_custom.txt")
+CUSTOM_CHANNELS_FILE = Path("custom_channels.txt")
+DEAD_CHANNELS_BACKUP = Path("Dead_channels_backup.m3u")
+CUSTOM_PLAYLIST_FILE = Path("custom_playlist.m3u")
 SYNTH_PLAYLIST_FILE = Path("synthesized_channels.m3u")
 
 WORKERS = 220
@@ -1966,8 +1969,140 @@ def load_existing_playlist_candidates():
 
 
 def load_dead_backup_candidates():
-    return load_m3u_candidates_from_path(DEAD_LINKS_BACKUP, source_tag="DeadBackupRetry")
+    cands = load_m3u_candidates_from_path(DEAD_LINKS_BACKUP, source_tag="DeadBackupRetry")
+    if DEAD_CHANNELS_BACKUP.exists() and DEAD_CHANNELS_BACKUP != DEAD_LINKS_BACKUP:
+        cands.extend(load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry"))
+    return cands
 
+
+def load_custom_channel_names():
+    if not CUSTOM_CHANNELS_FILE.exists():
+        return []
+    names = []
+    seen_k = set()
+    for raw_ln in CUSTOM_CHANNELS_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+        ln = raw_ln.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        k = norm(ln)
+        if k and k not in seen_k:
+            seen_k.add(k)
+            names.append(ln)
+    return names
+
+
+def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
+    custom_names = load_custom_channel_names()
+    if not custom_names:
+        return
+
+    # Collect live URLs verified in this run
+    live_url_to_item = {}
+    for c in alive_channels:
+        clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+        if clean_u:
+            live_url_to_item[clean_u] = dict(c)
+
+    for c in checked_items:
+        if c.get("checked") and c.get("alive"):
+            clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+            if clean_u and clean_u not in live_url_to_item:
+                c_copy = dict(c)
+                if not c_copy.get("group") or c_copy.get("group") == "Others":
+                    c_copy["group"] = "Bangladesh"
+                live_url_to_item[clean_u] = c_copy
+
+    # Candidate links ONLY from playlist.m3u and Dead_channels_backup.m3u
+    main_pl_cands = load_m3u_candidates_from_path(OUTPUT, source_tag="ExistingPlaylist")
+    dead_backup_cands = load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry")
+
+    main_url_set = {
+        clean_stream_url(mc.get("url", "").split("|")[0].strip())
+        for mc in main_pl_cands
+        if clean_stream_url(mc.get("url", "").split("|")[0].strip())
+    }
+
+    by_key = defaultdict(list)
+    for cand in (main_pl_cands + dead_backup_cands):
+        nk = norm(cand.get("name", ""))
+        if nk:
+            by_key[nk].append(cand)
+
+    matched_custom = []
+    seen_custom_urls = set()
+    recovered_dead_urls = set()
+    added_to_main_items = []
+    missing_names = []
+
+    dead_url_set = {
+        clean_stream_url(dc.get("url", "").split("|")[0].strip())
+        for dc in dead_backup_cands
+        if clean_stream_url(dc.get("url", "").split("|")[0].strip())
+    }
+
+    for raw_ch_name in custom_names:
+        ckey = norm(raw_ch_name)
+        found_for_ch = []
+
+        for cand in by_key.get(ckey, []):
+            clean_u = clean_stream_url(cand.get("url", "").split("|")[0].strip())
+            if not clean_u or clean_u in seen_custom_urls:
+                continue
+            # Only move into custom playlist if confirmed alive in this check cycle
+            if clean_u in live_url_to_item:
+                seen_custom_urls.add(clean_u)
+                item = dict(live_url_to_item[clean_u])
+                item["name"] = raw_ch_name
+                found_for_ch.append(item)
+                if clean_u in dead_url_set:
+                    recovered_dead_urls.add(clean_u)
+
+        if found_for_ch:
+            matched_custom.extend(found_for_ch)
+            # If the live link moved to custom playlist is not in main playlist, also add it to main playlist
+            for m_item in found_for_ch:
+                m_u = clean_stream_url(m_item.get("url", "").split("|")[0].strip())
+                if m_u and m_u not in main_url_set:
+                    main_url_set.add(m_u)
+                    m_copy = dict(m_item)
+                    if not m_copy.get("group") or m_copy.get("group") == "Others":
+                        m_copy["group"] = "Bangladesh"
+                    added_to_main_items.append(m_copy)
+        else:
+            missing_names.append(raw_ch_name)
+
+    if added_to_main_items:
+        merged_main = list(alive_channels) + added_to_main_items
+        write_playlist(merged_main, OUTPUT)
+        alive_channels.extend(added_to_main_items)
+        log(f"[MainPlaylist-Synced] {len(added_to_main_items)} ti custom live link {OUTPUT} e jukto kora holo.")
+
+    if matched_custom:
+        write_playlist(matched_custom, CUSTOM_PLAYLIST_FILE)
+        log(f"[CustomPlaylist] playlist.m3u o Dead_channels_backup.m3u theke {len(matched_custom)} ti sochol link {CUSTOM_PLAYLIST_FILE} e neya holo.")
+
+    if missing_names:
+        MISSING_CUSTOM_FILE.write_text("\n".join(missing_names) + "\n", encoding="utf-8")
+        log(f"[MissingCustom] {len(missing_names)} ti custom channel {MISSING_CUSTOM_FILE} e save hoyeche.")
+    else:
+        MISSING_CUSTOM_FILE.unlink(missing_ok=True)
+
+    # Remove from Dead_channels_backup.m3u ONLY if the live link actually moved into custom_playlist.m3u
+    moved_custom_urls = {
+        clean_stream_url(x.get("url", "").split("|")[0].strip())
+        for x in matched_custom
+        if clean_stream_url(x.get("url", "").split("|")[0].strip()) in recovered_dead_urls
+    }
+    if moved_custom_urls and DEAD_CHANNELS_BACKUP.exists():
+        remaining_dead = [
+            dc for dc in dead_backup_cands
+            if clean_stream_url(dc.get("url", "").split("|")[0].strip()) not in moved_custom_urls
+        ]
+        if remaining_dead:
+            write_playlist(remaining_dead, DEAD_CHANNELS_BACKUP)
+        else:
+            DEAD_CHANNELS_BACKUP.unlink(missing_ok=True)
+        log(f"[DeadBackup-Cleaned] {len(moved_custom_urls)} ti sochol link {DEAD_CHANNELS_BACKUP} theke custom playlist e sthanantor kora holo.")
 
 def main():
     start_time = time.time()
@@ -2012,7 +2147,7 @@ def main():
                 log(f"[Synth-Pool] {SYNTH_PLAYLIST_FILE} theke {len(synth_links)} ti link check-pool e neya holo.")
                 pool.extend(synth_links)
 
-        priority_keys = load_missing_priority_keys()
+        priority_keys = load_missing_priority_keys() | {norm(n) for n in load_custom_channel_names() if norm(n)}
         if priority_keys:
             log(f"[Priority-Missing] missing_custom.txt theke {len(priority_keys)} ti missing channel high priority te khoja hocche.")
 
@@ -2175,6 +2310,7 @@ def main():
         DEAD_LINKS_BACKUP.unlink(missing_ok=True)
 
     write_playlist(alive, OUTPUT)
+    sync_custom_playlist_and_missing(alive, items, id_to_name)
     write_source_report(alive)
 
     CHECKPOINT_FILE.unlink(missing_ok=True)
