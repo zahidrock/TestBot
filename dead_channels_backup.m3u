@@ -1,7 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="IndependentTV.bd" tvg-name="Independent TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Independent TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://drk6xq0vhn.gpcdn.net/hls/independent_tv.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Rajdhani TV" tvg-logo="" group-title="Bangladesh",Rajdhani TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/rajdhani_tv_b121cdd9.m3u8
