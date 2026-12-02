@@ -513,7 +513,7 @@ def fetch_bd_priority_and_network(gh, slot_idx):
     return found
 
 
-TOTAL_SEARCH_SLOTS = 12
+TOTAL_SEARCH_SLOTS = 6
 
 
 def load_slot_state():
