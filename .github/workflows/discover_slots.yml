@@ -1,0 +1,57 @@
+name: Discover IPTV Sources (12 Slots / 24h)
+
+on:
+  schedule:
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iptv-discover-slots
+  cancel-in-progress: false
+
+jobs:
+  discover-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover IPTV Sources (Current Slot)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_GITHUB_API: "1"
+        run: python discover_sources.py
+
+      - name: Analyze External Scraper Scripts & Build Collector
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_GITHUB_API: "1"
+        run: |
+          python script_analyzer_builder.py
+          if [ -f synthesized_channel_scraper.py ]; then
+            python synthesized_channel_scraper.py
+          fi
+
+      - name: Commit and push discovered sources
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
+          git add discovered_sources.json sleeping_sources.json source_health.json analyzed_scripts_report.json synthesized_channel_scraper.py synthesized_channel_scraper_full.txt synthesized_channels.m3u || true
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-discover IPTV slot & update synthesized scraper [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi
