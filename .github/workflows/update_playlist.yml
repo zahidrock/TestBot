@@ -1,12 +1,16 @@
-name: Auto Update IPTV Playlist
+name: Update Live IPTV Playlist
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "45 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: iptv-live-updater
+  cancel-in-progress: false
 
 jobs:
   update-playlist:
@@ -22,41 +26,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Discover IPTV Sources
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ENABLE_GITHUB_API: "1"
-        run: python discover_sources.py
-
-      - name: Analyze External Scraper Scripts & Build Collector
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ENABLE_GITHUB_API: "1"
-        run: |
-          python script_analyzer_builder.py
-          if [ -f synthesized_channel_scraper.py ]; then
-            python synthesized_channel_scraper.py
-          fi
-
-      - name: Update Main Playlist
+      - name: Update Main & Custom Playlists
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAX_RUNTIME_SECONDS: "8400"
         run: python auto_update.py
 
-      - name: Prune & Update Custom Playlist
+      - name: Prune & Update Custom Playlist (If Present)
         run: |
           if [ -f prune_playlist.py ]; then
             python prune_playlist.py
           fi
 
-      - name: Commit and push updated files
+      - name: Commit and push updated playlists
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Auto-update IPTV playlist, discovered sources, and synthesized scraper [skip ci]"
+            git commit -m "Auto-update main and custom IPTV playlists [skip ci]"
             git push
           else
             echo "No changes to commit."
