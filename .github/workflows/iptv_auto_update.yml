@@ -1,19 +1,19 @@
-name: Update Live IPTV Playlist
+name: IPTV Auto Discovery & Playlist Update
 
 on:
   schedule:
-    - cron: "45 */6 * * *"
+    - cron: "15 */4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: iptv-live-updater
+  group: iptv-single-workflow
   cancel-in-progress: false
 
 jobs:
-  update-playlist:
+  run-all:
     runs-on: ubuntu-latest
     timeout-minutes: 150
 
@@ -26,26 +26,40 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Update Main & Custom Playlists
+      - name: Step 1 - Discover IPTV Sources (Current Slot)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MAX_RUNTIME_SECONDS: "8400"
-        run: python auto_update.py
+          ENABLE_GITHUB_API: "1"
+        run: python discover_sources.py
 
-      - name: Prune & Update Custom Playlist (If Present)
+      - name: Step 2 - Analyze Scraper Scripts & Run Collector
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_GITHUB_API: "1"
         run: |
+          python script_analyzer_builder.py
+          if [ -f synthesized_channel_scraper.py ]; then
+            python synthesized_channel_scraper.py
+          fi
+
+      - name: Step 3 - Update Main & Custom Playlists
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX_RUNTIME_SECONDS: "5400"
+        run: |
+          python auto_update.py
           if [ -f prune_playlist.py ]; then
             python prune_playlist.py
           fi
 
-      - name: Commit and push updated playlists
+      - name: Step 4 - Commit and Push All Updates
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main || true
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Auto-update main and custom IPTV playlists [skip ci]"
+            git commit -m "Auto-update IPTV sources, scraper, and playlists [skip ci]"
             git push
           else
             echo "No changes to commit."
