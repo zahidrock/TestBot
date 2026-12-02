@@ -205,7 +205,7 @@ BUILTIN_DIRECT_FEEDS = [
     "https://raw.githubusercontent.com/time2shine/Rokon-IPTV/main/playlist.m3u",
 ]
 
-URL_RE = re.compile(r'https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&\'()*+,;=-]*)?')
+URL_RE = re.compile(r"https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'()*+,;=-]*)?")
 
 IGNORE_DOMAINS = (
     "github.com", "gitlab.com", "codeberg.org", "duckduckgo.com",
@@ -234,8 +234,6 @@ CAPTURE_URL_HINTS = (
     "tangotv.in", "ottlive.co.in", "livebox.co.in", "sonarbanglatv.com",
     "amagi.tv", "akamaized.net", "cloudfront.net", "wurl.com", "pluto.tv", "samsungtv.plus"
 )
-
-
 def log(msg):
     print(msg, flush=True)
 
@@ -284,7 +282,8 @@ class GitHubAPIClient:
         self.code_search_paused_until = 0.0
         self.core_paused_until = 0.0
         self.consecutive_core_403 = 0
-        self.stats = {"304_hits": 0, "200_hits": 0, "rate_waits": 0}
+        self.consecutive_429_or_403 = 0
+        self.stats = {"304_hits": 0, "200_hits": 0, "rate_waits": 0, "soft_skips": 0}
 
     def save_cache(self):
         if len(self.cache) > 5000:
@@ -294,14 +293,17 @@ class GitHubAPIClient:
         tmp_path.write_text(json.dumps(self.cache, separators=(",", ":")), encoding="utf-8")
         tmp_path.replace(self.etag_path)
 
-    def get(self, url, min_delay=0.8, retries=2, category="core"):
+    def get(self, url, min_delay=1.6, retries=1, category="core"):
         now = time.time()
         if category == "search" and now < self.search_paused_until:
-            time.sleep(self.search_paused_until - now)
+            self.stats["soft_skips"] += 1
+            return {}
         elif category == "code_search" and now < self.code_search_paused_until:
-            time.sleep(self.code_search_paused_until - now)
+            self.stats["soft_skips"] += 1
+            return {}
         elif category == "core" and now < self.core_paused_until:
-            time.sleep(min(self.core_paused_until - now, 30))
+            self.stats["soft_skips"] += 1
+            return {}
 
         req_headers = dict(self.headers)
         cached_etag = self.cache.get(url)
@@ -309,13 +311,15 @@ class GitHubAPIClient:
             req_headers["If-None-Match"] = cached_etag
 
         for attempt in range(retries + 1):
-            time.sleep(min_delay)
+            jitter = random.uniform(0.15, 0.55)
+            time.sleep(max(0.5, min_delay + jitter))
             try:
                 req = urllib.request.Request(url, headers=req_headers)
                 with urllib.request.urlopen(req, timeout=20, context=SSL_CTX) as r:
                     self._respect_rate_headers(r.headers, category)
                     if category == "core":
                         self.consecutive_core_403 = 0
+                    self.consecutive_429_or_403 = 0
                     etag = r.headers.get("ETag")
                     data = json.loads(r.read().decode("utf-8", errors="ignore"))
                     if etag:
@@ -327,27 +331,32 @@ class GitHubAPIClient:
                     self._respect_rate_headers(e.headers, category)
                     if category == "core":
                         self.consecutive_core_403 = 0
+                    self.consecutive_429_or_403 = 0
                     self.stats["304_hits"] += 1
                     return {}
                 if e.code in (403, 429):
                     self.stats["rate_waits"] += 1
-                    if category == "core":
-                        self.consecutive_core_403 += 1
-                        if self.consecutive_core_403 >= 4:
-                            self.core_paused_until = time.time() + 75
-                            self.consecutive_core_403 = 0
-                            log("[Queue Backoff 403] core secondary limit -> 75s cool-down...")
-                            time.sleep(75)
-                            return {}
+                    self.consecutive_429_or_403 += 1
                     ra = int(e.headers.get("Retry-After", 0) or 0)
                     rem = e.headers.get("X-RateLimit-Remaining")
                     rst = int(e.headers.get("X-RateLimit-Reset", 0) or 0)
+                    if self.consecutive_429_or_403 >= 2:
+                        cool = min(max(ra, 35) if ra > 0 else 45, 75)
+                        until = time.time() + cool
+                        if category == "code_search":
+                            self.code_search_paused_until = until
+                        elif category == "search":
+                            self.search_paused_until = until
+                        else:
+                            self.core_paused_until = until
+                        log(f"[Safe-Pause {e.code}] {category} repeated limit -> {cool}s cool-down (skipping burst retries).")
+                        return {}
                     if rem == "0" and rst > time.time():
-                        wait_sec = min(int(rst - time.time()) + 3, 90)
+                        wait_sec = min(int(rst - time.time()) + 2, 45)
                     elif ra > 0:
-                        wait_sec = min(ra + 2, 90)
+                        wait_sec = min(ra + 1, 35)
                     else:
-                        wait_sec = min(18 * (2 ** attempt) + random.uniform(1, 4), 60)
+                        wait_sec = min(14 * (attempt + 1) + random.uniform(1, 3), 30)
                     if attempt < retries:
                         log(f"[Pacing {e.code}] {category} pacing -> {int(wait_sec)}s wait...")
                         time.sleep(wait_sec)
@@ -356,7 +365,7 @@ class GitHubAPIClient:
                 return {}
             except Exception:
                 if attempt < retries:
-                    time.sleep(2 * (attempt + 1))
+                    time.sleep(1.5 * (attempt + 1))
                     continue
                 return {}
         return {}
@@ -365,8 +374,8 @@ class GitHubAPIClient:
         try:
             rem = int(hdrs.get("X-RateLimit-Remaining", 999))
             rst = int(hdrs.get("X-RateLimit-Reset", 0))
-            if rem <= 2 and rst > time.time():
-                pause = min(rst - time.time() + 2, 90)
+            if rem <= 1 and rst > time.time():
+                pause = min(rst - time.time() + 2, 60)
                 if category == "search":
                     self.search_paused_until = time.time() + pause
                 elif category == "code_search":
@@ -375,8 +384,6 @@ class GitHubAPIClient:
                     self.core_paused_until = time.time() + pause
         except Exception:
             pass
-
-
 def fetch_json_external(url, headers=None, retries=1):
     hdrs = headers or {"User-Agent": UA, "Accept": "application/json"}
     for attempt in range(retries + 1):
@@ -470,22 +477,22 @@ def add_repo_item(found, item, is_auto_bot=False):
 
 def crawl_forks_and_owners(gh, found, seed_repos):
     owners_seen = set()
-    for fn in seed_repos:
+    for fn in seed_repos[:8]:
         if fn.lower() in ("iptv-org/iptv", "free-tv/iptv"):
             continue
         owner = fn.split("/")[0]
         owners_seen.add(owner)
-        forks = gh.get(f"https://api.github.com/repos/{fn}/forks?sort=newest&per_page=100", min_delay=1.1, retries=1, category="core")
+        forks = gh.get(f"https://api.github.com/repos/{fn}/forks?sort=newest&per_page=50", min_delay=1.6, retries=0, category="core")
         if isinstance(forks, list):
             for fk in forks:
                 if (fk.get("pushed_at") or "") >= "2025-06-01":
                     add_repo_item(found, fk, is_auto_bot=True)
                     owners_seen.add(fk["full_name"].split("/")[0])
 
-    for owner in list(owners_seen)[:60]:
+    for owner in list(owners_seen)[:25]:
         if owner.lower() in ("iptv-org", "free-tv"):
             continue
-        urepos = gh.get(f"https://api.github.com/users/{owner}/repos?sort=pushed&per_page=100", min_delay=1.1, retries=1, category="core")
+        urepos = gh.get(f"https://api.github.com/users/{owner}/repos?sort=pushed&per_page=50", min_delay=1.6, retries=0, category="core")
         if isinstance(urepos, list):
             for r in urepos:
                 r_text = f"{r.get('name', '')} {r.get('description', '')}".lower()
@@ -493,15 +500,16 @@ def crawl_forks_and_owners(gh, found, seed_repos):
                     add_repo_item(found, r, is_auto_bot=True)
 
 
-def fetch_bd_priority_and_network(gh):
+def fetch_bd_priority_and_network(gh, slot_idx):
     found = {}
-    for fn in BD_PRIORITY_REPOS:
-        item = gh.get(f"https://api.github.com/repos/{fn}", min_delay=1.0, retries=1, category="core")
+    slot_priority = get_sequential_slot_slice(BD_PRIORITY_REPOS, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=4)
+    for fn in slot_priority:
+        item = gh.get(f"https://api.github.com/repos/{fn}", min_delay=1.5, retries=0, category="core")
         if isinstance(item, dict) and item.get("full_name"):
             add_repo_item(found, item, is_auto_bot=True)
 
     crawl_forks_and_owners(gh, found, list(found.keys()))
-    log(f"[Deep-Network] Priority repos + Forks + Maintainer repos milie {len(found)} ti repo load holo.")
+    log(f"[Deep-Network Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS}] Priority repos + Forks + Maintainer repos milie {len(found)} ti repo load holo.")
     return found
 
 
@@ -533,13 +541,12 @@ def save_slot_state(ran_slot_idx, completed_cycles):
     return next_slot, completed_cycles
 
 
-def get_sequential_slot_slice(items, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=5):
+def get_sequential_slot_slice(items, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=3):
     if not items:
         return []
     total = len(items)
     if total <= min_keep:
         return list(items)
-    # Partition items evenly across slots so 100% of keywords are covered in 1 full cycle with zero gaps
     base_size, extra = divmod(total, slots)
     start = slot_idx * base_size + min(slot_idx, extra)
     end = start + base_size + (1 if slot_idx < extra else 0)
@@ -554,29 +561,24 @@ def search_github(gh, slot_idx):
     if not ENABLE_GITHUB_API:
         log("[Zero-GH-API] GitHub API disabled (ENABLE_GITHUB_API=0) to prevent any GitHub API rate limits.")
         return {}
-    found = fetch_bd_priority_and_network(gh)
+    found = fetch_bd_priority_and_network(gh, slot_idx)
 
-    active_repo_queries = get_sequential_slot_slice(BOT_SEARCH_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=5)
-    log(f"[Sequential-Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS}] {len(active_repo_queries)}/{len(BOT_SEARCH_QUERIES)} ti repo query (pages 1-2) check hocche...")
+    active_repo_queries = get_sequential_slot_slice(BOT_SEARCH_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=4)
+    log(f"[Sequential-Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS}] {len(active_repo_queries)}/{len(BOT_SEARCH_QUERIES)} ti repo query (page 1) check hocche...")
 
     for q in active_repo_queries:
-        for page in (1, 2):
-            url = f"https://api.github.com/search/repositories?q={urllib.parse.quote(q)}&sort=updated&per_page=100&page={page}"
-            data = gh.get(url, min_delay=5.0, retries=1, category="search")
-            items = data.get("items", []) if isinstance(data, dict) else []
-            if not items:
-                break
-            for item in items:
-                add_repo_item(found, item, is_auto_bot=False)
-            if len(items) < 100:
-                break
+        url = f"https://api.github.com/search/repositories?q={urllib.parse.quote(q)}&sort=updated&per_page=100&page=1"
+        data = gh.get(url, min_delay=6.5, retries=0, category="search")
+        items = data.get("items", []) if isinstance(data, dict) else []
+        for item in items:
+            add_repo_item(found, item, is_auto_bot=False)
 
     if GITHUB_TOKEN:
-        active_code_queries = get_sequential_slot_slice(CODE_SIGNATURE_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=1)
+        active_code_queries = get_sequential_slot_slice(CODE_SIGNATURE_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=1)[:2]
         log(f"[Sequential-Code-Slot {slot_idx + 1}/{TOTAL_SEARCH_SLOTS}] {len(active_code_queries)}/{len(CODE_SIGNATURE_QUERIES)} ti code signature query check hocche...")
         for cq in active_code_queries:
-            c_url = f"https://api.github.com/search/code?q={urllib.parse.quote(cq)}&per_page=100&page=1"
-            c_data = gh.get(c_url, min_delay=12.5, retries=1, category="code_search")
+            c_url = f"https://api.github.com/search/code?q={urllib.parse.quote(cq)}&per_page=50&page=1"
+            c_data = gh.get(c_url, min_delay=14.0, retries=0, category="code_search")
             c_items = c_data.get("items", []) if isinstance(c_data, dict) else []
             for item in c_items:
                 repo_obj = item.get("repository", {})
@@ -596,7 +598,7 @@ def search_github(gh, slot_idx):
     bd_in_seeds = [
         fn for fn in found
         if any(k in fn.lower() for k in ("bd", "bangla", "bdix", "india", "hindi", "kolkata", "jalsha", "zee", "sports", "ott"))
-    ][:25]
+    ][:10]
     crawl_forks_and_owners(gh, found, bd_in_seeds)
     return found
 
@@ -606,7 +608,7 @@ def search_gitlab_and_codeberg(slot_idx):
     extra_repos = {}
 
     for kw in get_sequential_slot_slice(ALT_GIT_KEYWORDS, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=2):
-        for page in (1, 2, 3):
+        for page in (1, 2):
             gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=100&page={page}"
             projects = fetch_json_external(gl_url, retries=0)
             if isinstance(projects, list) and projects:
@@ -631,7 +633,7 @@ def search_gitlab_and_codeberg(slot_idx):
                     break
             else:
                 break
-            time.sleep(1.2)
+            time.sleep(1.5)
 
     cb_headers = {
         "User-Agent": "IPTV-Playlist-Aggregator/1.0 (+https://github.com)",
@@ -664,7 +666,7 @@ def search_gitlab_and_codeberg(slot_idx):
 
 
 def normalize_web_discovered_url(decoded):
-    decoded = decoded.strip().rstrip(".,;\'\")}]")
+    decoded = decoded.strip().rstrip(".,;')]}")
     if not decoded.startswith("http"):
         return None
     if "pastebin.com/" in decoded and "/raw/" not in decoded:
@@ -690,13 +692,11 @@ def normalize_web_discovered_url(decoded):
     elif any(h in decoded for h in ("telegra.ph/", "gist.githubusercontent.com/", ".m3u", ".m3u8")):
         return decoded
     return None
-
-
 def search_web_pastes_and_gists(gh, slot_idx):
     discovered_urls = set()
 
-    for page in (range(1, 3) if ENABLE_GITHUB_API else ()):
-        gists = gh.get(f"https://api.github.com/gists/public?per_page=100&page={page}", min_delay=0.8, retries=1, category="core")
+    if ENABLE_GITHUB_API:
+        gists = gh.get("https://api.github.com/gists/public?per_page=100&page=1", min_delay=1.5, retries=0, category="core")
         if isinstance(gists, list) and gists:
             for g in gists:
                 desc = (g.get("description") or "").lower()
@@ -708,13 +708,13 @@ def search_web_pastes_and_gists(gh, slot_idx):
                         if raw_u:
                             discovered_urls.add(raw_u)
 
-    for dq in get_sequential_slot_slice(WEB_DORK_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=3):
+    for dq in get_sequential_slot_slice(WEB_DORK_QUERIES, slot_idx, slots=TOTAL_SEARCH_SLOTS, min_keep=2):
         post_bytes = urllib.parse.urlencode({"q": dq}).encode("utf-8")
         html = fetch_text("https://lite.duckduckgo.com/lite/", timeout=12, post_data=post_bytes)
         if html:
-            raw_links = re.findall(r'uddg=([^&"\']+)', html)
+            raw_links = re.findall(r"uddg=([^&\"']+)", html)
             if not raw_links:
-                raw_links = re.findall(r'class=["\']result-link["\'][^>]*href=["\']([^"\']+)["\']', html, re.I)
+                raw_links = re.findall(r"class=[\"']result-link[\"'][^>]*href=[\"']([^\"']+)[\"']", html, re.I)
             for raw_link in raw_links:
                 decoded = urllib.parse.unquote(raw_link)
                 norm_u = normalize_web_discovered_url(decoded)
@@ -781,14 +781,14 @@ def discover():
             repo_info["is_auto_bot"] = old_b.get("is_auto_bot", repo_info["is_auto_bot"])
             continue
         tree_url = f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"
-        tree_data = gh.get(tree_url, min_delay=1.1, retries=0, category="core")
+        tree_data = gh.get(tree_url, min_delay=1.6, retries=0, category="core")
         if isinstance(tree_data, dict) and tree_data.get("tree"):
             repo_trees[repo] = tree_data["tree"]
         scanned_trees += 1
-        if scanned_trees >= 160:
+        if scanned_trees >= 60:
             log(f"[TreeScan] Rate-limit safe cap ({scanned_trees} trees) reached for this slot.")
             break
-        if scanned_trees % 40 == 0:
+        if scanned_trees % 20 == 0:
             log(f"[TreeScan] {scanned_trees} ti repo tree checked...")
 
     def harvest_raw_files(repo_info):
@@ -827,7 +827,7 @@ def discover():
             code_txt = fetch_text(raw_code_url, timeout=8)
             if code_txt:
                 for found_url in URL_RE.findall(code_txt):
-                    clean_u = found_url.rstrip(".,;\'\")}]").split("?")[0]
+                    clean_u = found_url.rstrip(".,;')]}").split("?")[0]
                     if is_syntactically_valid_url(clean_u, self_repo_prefix):
                         upstream.add(clean_u)
                         if clean_u.lower().endswith((".m3u", ".m3u8")) and len(extra_found_playlists) < 60:
@@ -849,7 +849,7 @@ def discover():
             merged_bots[repo_key] = b
 
     gh.save_cache()
-    log(f"[API Stats] 304 Cache Hits: {gh.stats['304_hits']} | 200 Fresh: {gh.stats['200_hits']} | Rate Waits: {gh.stats['rate_waits']}")
+    log(f"[API Stats] 304 Cache Hits: {gh.stats['304_hits']} | 200 Fresh: {gh.stats['200_hits']} | Rate Waits: {gh.stats['rate_waits']} | Soft Skips: {gh.stats['soft_skips']}")
 
     all_bots_list = list(merged_bots.values())
     all_bots_list.sort(key=lambda x: (not x.get("is_auto_bot", False), x.get("updated", "")), reverse=False)
