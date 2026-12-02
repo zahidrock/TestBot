@@ -24,7 +24,7 @@ ENABLE_GITHUB_API = os.getenv("ENABLE_GITHUB_API", "1").strip().lower() in ("1",
 OUT_REPORT_JSON = Path("analyzed_scripts_report.json")
 OUT_SCRAPER_PY = Path("synthesized_channel_scraper.py")
 SLOT_STATE_JSON = Path("search_slot_state.json")
-TOTAL_SLOTS = 12
+TOTAL_SLOTS = 6
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
