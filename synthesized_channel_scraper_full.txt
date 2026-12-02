@@ -19,7 +19,7 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-DEFAULT_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.75 Safari/537.36"
+DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 # Learned scraping endpoints (API / web pages / directories) from analyzed scripts
 LEARNED_SCRAPE_ENDPOINTS = [
@@ -82,7 +82,7 @@ def infer_channel_name(stream_url, fallback_idx):
             if low in ("index.m3u8", "playlist.m3u8", "master.m3u8", "live.m3u8", "hls", "live", "stream"):
                 continue
             cleaned = re.sub(r"\.m3u8?$", "", part, flags=re.I)
-            cleaned = re.sub(r'[-_]+', " ", cleaned).strip()
+            cleaned = re.sub(r"[-_]+", " ", cleaned).strip()
             if len(cleaned) >= 2:
                 return cleaned.title()
     except Exception:

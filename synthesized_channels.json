@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01 02:00:04 UTC",
-  "total": 1364,
+  "updated_at": "2026-12-02 05:26:19 UTC",
+  "total": 1362,
   "channels": [
     {
       "name": "65D32Fee",
@@ -20,6 +20,11 @@
     {
       "name": "Junior5083",
       "url": "https://Stmv1.samcast.com.br/junior5083/junior5083/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "Lvw9375 6I0Wpbchyc",
+      "url": "https://cdn.live.br1.jmvstream.com/w/LVW-9375/LVW9375_6i0wPBCHYc/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -113,6 +118,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Ararunatv",
+      "url": "https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Play",
       "url": "https://aovivo.ribeiraowebnews.com.br/hls/play.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -173,7 +183,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 35",
+      "name": "Channel 37",
       "url": "https://sbtnews.maissbt.com/3.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -263,7 +273,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 53",
+      "name": "Channel 55",
       "url": "https://www.latinasat.com.br/hls/live/stream/index.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -823,11 +833,6 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "6154Fa08 B4C2 4E8F Aba8 1C5A38399D47",
-      "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
       "name": "Bemmelhor",
       "url": "https://video01.logicahost.com.br/bemmelhor/bemmelhor/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -885,11 +890,6 @@
     {
       "name": "Playtvhorse",
       "url": "https://video04.logicahost.com.br/playtvhorse/playtvhorse/playlist.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
-      "name": "Chunklist W112988970",
-      "url": "https://5c65286fc6ace.streamlock.net/cancaonova/CancaoNova.stream_720p/chunklist_w112988970.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -1158,11 +1158,6 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Chunklist W1170674421",
-      "url": "https://video09.logicahost.com.br/paieterno/paieterno/chunklist_w1170674421.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
       "name": "Schamlztv",
       "url": "https://video04.logicahost.com.br/schamlztv/schamlztv/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -1278,11 +1273,6 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Mono",
-      "url": "https://maystreaming.cloudecast.com/vgstv/tracks-v1a1/mono.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
       "name": "Lvw9715 12B26T62Tm",
       "url": "https://cdn.live.br1.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -1338,7 +1328,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 268",
+      "name": "Channel 266",
       "url": "https://player.twitch.tv/?channel=prismaTVofc&parent=playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
