@@ -8,9 +8,11 @@ Script-Only Harvester & Autonomous Scraper Builder
 """
 import json
 import os
+import random
 import re
 import ssl
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -21,6 +23,8 @@ ENABLE_GITHUB_API = os.getenv("ENABLE_GITHUB_API", "1").strip().lower() in ("1",
 
 OUT_REPORT_JSON = Path("analyzed_scripts_report.json")
 OUT_SCRAPER_PY = Path("synthesized_channel_scraper.py")
+SLOT_STATE_JSON = Path("search_slot_state.json")
+TOTAL_SLOTS = 12
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -71,7 +75,7 @@ SCRIPT_FILENAMES = (
 )
 
 URL_RE = re.compile(
-    r"https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&\'()*+,;=-]*)?"
+    r"https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'()*+,;=-]*)?"
 )
 
 EXCLUDED_DOMAINS = (
@@ -98,16 +102,55 @@ EXCLUDED_DOMAINS = (
 
 PLAYLIST_LIKE_SUFFIXES = (".m3u", ".m3u8", ".pls", ".xspf")
 
-
 def log(msg):
     print(msg, flush=True)
 
 
-def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000):
+def get_current_slot_idx():
+    if not SLOT_STATE_JSON.exists():
+        return 0
     try:
+        st = json.loads(SLOT_STATE_JSON.read_text(encoding="utf-8"))
+        if "last_ran_slot" in st:
+            return int(st["last_ran_slot"]) % TOTAL_SLOTS
+        return int(st.get("next_slot", 0)) % TOTAL_SLOTS
+    except Exception:
+        return 0
+
+
+def slot_slice(items, slot_idx, slots=TOTAL_SLOTS, min_keep=1):
+    if not items:
+        return []
+    total = len(items)
+    if total <= min_keep:
+        return list(items)
+    base_size, extra = divmod(total, slots)
+    start = slot_idx * base_size + min(slot_idx, extra)
+    end = start + base_size + (1 if slot_idx < extra else 0)
+    sliced = items[start:end]
+    if not sliced:
+        sliced = [items[slot_idx % total]]
+    return sliced
+
+
+def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000, pause_tracker=None):
+    if pause_tracker and time.time() < pause_tracker.get("until", 0.0):
+        return ""
+    try:
+        time.sleep(random.uniform(0.4, 0.9))
         req = urllib.request.Request(url, headers=headers or {"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            if pause_tracker:
+                pause_tracker["streak"] = 0
             return resp.read(max_bytes).decode("utf-8", errors="ignore")
+    except urllib.error.HTTPError as e:
+        if pause_tracker and e.code in (403, 429):
+            pause_tracker["streak"] = pause_tracker.get("streak", 0) + 1
+            ra = int(e.headers.get("Retry-After", 0) or 0)
+            cool = min(max(ra, 30) if ra > 0 else 45, 70)
+            pause_tracker["until"] = time.time() + cool
+            log(f"[Safe-Pause {e.code}] script analyzer -> {cool}s cool-down.")
+        return ""
     except Exception:
         return ""
 
@@ -115,7 +158,7 @@ def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000):
 def is_script_source_endpoint(url):
     if not url or not url.startswith(("http://", "https://")):
         return False
-    cleaned = url.strip().rstrip(".,;\x27\")]}>")
+    cleaned = url.strip().rstrip(".,;'\")]}>")
     low = cleaned.lower()
     path_only = low.split("?")[0]
     if path_only.endswith(PLAYLIST_LIKE_SUFFIXES):
@@ -139,17 +182,19 @@ def looks_like_scraper_script(code_txt):
     return any(m in low for m in markers)
 
 
-def fetch_github_script_from_repo(full_name, default_branch="main"):
+def fetch_github_script_from_repo(full_name, default_branch="main", gh_pause=None):
+    if gh_pause and time.time() < gh_pause.get("until", 0.0):
+        return None
     branches = []
     for b in (default_branch, "main", "master"):
         if b and b not in branches:
             branches.append(b)
     for br in branches:
-        for fname in SCRIPT_FILENAMES:
+        for fname in SCRIPT_FILENAMES[:8]:
             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                 continue
             raw_url = f"https://raw.githubusercontent.com/{full_name}/{br}/{fname}"
-            code_txt = http_get_text(raw_url, headers={"User-Agent": UA}, timeout=10)
+            code_txt = http_get_text(raw_url, headers={"User-Agent": UA}, timeout=8)
             if looks_like_scraper_script(code_txt):
                 return {
                     "repo": full_name,
@@ -160,19 +205,24 @@ def fetch_github_script_from_repo(full_name, default_branch="main"):
     return None
 
 
-def collect_scripts_from_github():
+def collect_scripts_from_github(slot_idx, gh_pause):
     if not ENABLE_GITHUB_API:
         log("[Zero-GH-API] GitHub API skipped in script_analyzer_builder to avoid GitHub API limits.")
         return []
     scripts = []
     seen_repos = set()
 
-    for q in SCRIPT_QUERIES:
+    active_queries = slot_slice(SCRIPT_QUERIES, slot_idx, slots=TOTAL_SLOTS, min_keep=1)
+    log(f"[Script-Slot {slot_idx + 1}/{TOTAL_SLOTS}] GitHub script queries: {active_queries}")
+
+    for q in active_queries:
+        if time.time() < gh_pause.get("until", 0.0):
+            break
         search_url = (
             f"https://api.github.com/search/repositories"
-            f"?q={urllib.parse.quote(q)}&sort=updated&per_page=20&page=1"
+            f"?q={urllib.parse.quote(q)}&sort=updated&per_page=15&page=1"
         )
-        raw = http_get_text(search_url, headers=GH_HEADERS, timeout=15)
+        raw = http_get_text(search_url, headers=GH_HEADERS, timeout=15, pause_tracker=gh_pause)
         if not raw:
             continue
         try:
@@ -180,21 +230,21 @@ def collect_scripts_from_github():
         except Exception:
             continue
 
-        for repo in data.get("items", [])[:8]:
+        for repo in data.get("items", [])[:4]:
             full_name = repo.get("full_name", "")
             branch = repo.get("default_branch", "main")
             if not full_name or full_name in seen_repos:
                 continue
             seen_repos.add(full_name)
-            found_s = fetch_github_script_from_repo(full_name, branch)
+            found_s = fetch_github_script_from_repo(full_name, branch, gh_pause)
             if found_s:
                 scripts.append(found_s)
-        time.sleep(3.5)
+        time.sleep(5.5)
 
     return scripts
 
 
-def collect_scripts_from_discovered_repos():
+def collect_scripts_from_discovered_repos(slot_idx, gh_pause):
     disc_path = Path("discovered_sources.json")
     if not disc_path.exists():
         return []
@@ -202,37 +252,39 @@ def collect_scripts_from_discovered_repos():
     seen_repos = set()
     try:
         data = json.loads(disc_path.read_text(encoding="utf-8"))
-        for b in data.get("bots", []):
-            if len(scripts) >= 20:
+        gh_bots = [
+            b for b in data.get("bots", [])
+            if b.get("platform", "github") == "github" and (b.get("repo") or "").strip()
+        ]
+        slot_bots = slot_slice(gh_bots, slot_idx, slots=TOTAL_SLOTS, min_keep=3)[:6]
+        for b in slot_bots:
+            if time.time() < gh_pause.get("until", 0.0):
                 break
-            if b.get("platform", "github") != "github":
-                continue
             repo_name = (b.get("repo") or "").strip()
             if not repo_name or repo_name in seen_repos:
                 continue
-            low_r = repo_name.lower()
-            if any(k in low_r for k in ("iptv", "m3u", "bdix", "bangla", "tv", "scraper", "stream", "ott")):
-                seen_repos.add(repo_name)
-                found_s = fetch_github_script_from_repo(repo_name, b.get("branch") or "main")
-                if found_s:
-                    scripts.append(found_s)
+            seen_repos.add(repo_name)
+            found_s = fetch_github_script_from_repo(repo_name, b.get("branch") or "main", gh_pause)
+            if found_s:
+                scripts.append(found_s)
     except Exception:
         pass
     return scripts
 
 
-def collect_scripts_from_gitlab_and_codeberg():
+def collect_scripts_from_gitlab_and_codeberg(slot_idx):
     scripts = []
     seen_ns = set()
     keywords = ["iptv", "m3u8", "bangla tv", "bdix", "live tv"]
+    active_kw = slot_slice(keywords, slot_idx, slots=TOTAL_SLOTS, min_keep=1)
 
-    for kw in keywords:
-        gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=20&page=1"
+    for kw in active_kw:
+        gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=15&page=1"
         raw_gl = http_get_text(gl_url, timeout=12)
         if raw_gl:
             try:
                 projects = json.loads(raw_gl)
-                for p in projects[:8]:
+                for p in projects[:5]:
                     ns = p.get("path_with_namespace", "")
                     if not ns or ns in seen_ns:
                         continue
@@ -240,11 +292,11 @@ def collect_scripts_from_gitlab_and_codeberg():
                     branches = [b for b in (p.get("default_branch"), "main", "master") if b]
                     for br in dict.fromkeys(branches):
                         matched = False
-                        for fname in SCRIPT_FILENAMES:
+                        for fname in SCRIPT_FILENAMES[:8]:
                             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                                 continue
                             r_url = f"https://gitlab.com/{ns}/-/raw/{br}/{fname}"
-                            txt = http_get_text(r_url, timeout=10)
+                            txt = http_get_text(r_url, timeout=8)
                             if looks_like_scraper_script(txt):
                                 scripts.append({"repo": f"gitlab:{ns}", "file": fname, "url": r_url, "code": txt})
                                 matched = True
@@ -253,15 +305,16 @@ def collect_scripts_from_gitlab_and_codeberg():
                             break
             except Exception:
                 pass
-        time.sleep(1.5)
+        time.sleep(2.0)
 
-    for kw in ("iptv", "m3u8", "tv", "bdix"):
-        cb_url = f"https://codeberg.org/api/v1/repos/search?q={urllib.parse.quote(kw)}&sort=updated&limit=20"
+    cb_kw = slot_slice(["iptv", "m3u8", "tv", "bdix"], slot_idx, slots=TOTAL_SLOTS, min_keep=1)
+    for kw in cb_kw:
+        cb_url = f"https://codeberg.org/api/v1/repos/search?q={urllib.parse.quote(kw)}&sort=updated&limit=15"
         raw_cb = http_get_text(cb_url, timeout=12)
         if raw_cb:
             try:
                 res = json.loads(raw_cb)
-                for item in res.get("data", [])[:6]:
+                for item in res.get("data", [])[:4]:
                     fn = item.get("full_name", "")
                     key = f"codeberg:{fn}"
                     if not fn or key in seen_ns:
@@ -270,11 +323,11 @@ def collect_scripts_from_gitlab_and_codeberg():
                     branches = [b for b in (item.get("default_branch"), "main", "master") if b]
                     for br in dict.fromkeys(branches):
                         matched = False
-                        for fname in SCRIPT_FILENAMES:
+                        for fname in SCRIPT_FILENAMES[:8]:
                             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                                 continue
                             r_url = f"https://codeberg.org/{fn}/raw/branch/{br}/{fname}"
-                            txt = http_get_text(r_url, timeout=10)
+                            txt = http_get_text(r_url, timeout=8)
                             if looks_like_scraper_script(txt):
                                 scripts.append({"repo": key, "file": fname, "url": r_url, "code": txt})
                                 matched = True
@@ -283,10 +336,9 @@ def collect_scripts_from_gitlab_and_codeberg():
                             break
             except Exception:
                 pass
-        time.sleep(1.5)
+        time.sleep(2.0)
 
     return scripts
-
 
 def analyze_scripts(scripts):
     endpoint_counter = Counter()
@@ -318,7 +370,7 @@ def analyze_scripts(scripts):
 
         found_endpoints = []
         for match in URL_RE.findall(code):
-            clean_u = match.strip().rstrip(".,;\x27\")]}>")
+            clean_u = match.strip().rstrip(".,;'\")]}>")
             if is_script_source_endpoint(clean_u):
                 endpoint_counter[clean_u] += 1
                 found_endpoints.append(clean_u)
@@ -340,7 +392,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     lines = [
         '"""',
         "Autonomous Synthesized Channel Scraper",
-        "Built automatically by inspecting external IPTV scraper scripts (ignoring others\' .m3u/.m3u8 playlists)",
+        "Built automatically by inspecting external IPTV scraper scripts (ignoring others' .m3u/.m3u8 playlists)",
         "and combining discovered API/web scraping endpoints with structured stream/channel extraction.",
         '"""',
         "import json",
@@ -352,8 +404,8 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "from concurrent.futures import ThreadPoolExecutor, as_completed",
         "from pathlib import Path",
         "",
-        "OUT_SYNTH_M3U = Path(\"synthesized_channels.m3u\")",
-        "OUT_SYNTH_JSON = Path(\"synthesized_channels.json\")",
+        'OUT_SYNTH_M3U = Path("synthesized_channels.m3u")',
+        'OUT_SYNTH_JSON = Path("synthesized_channels.json")',
         "",
         "SSL_CTX = ssl.create_default_context()",
         "SSL_CTX.check_hostname = False",
@@ -375,27 +427,27 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     lines.append("")
     lines.append("def fetch_page(url, timeout=10, max_bytes=1_500_000):")
     lines.append("    try:")
-    lines.append("        headers = {\"User-Agent\": DEFAULT_UA, \"Accept\": \"*/*\"}")
+    lines.append('        headers = {"User-Agent": DEFAULT_UA, "Accept": "*/*"}')
     lines.append("        req = urllib.request.Request(url, headers=headers)")
     lines.append("        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:")
-    lines.append("            return resp.read(max_bytes).decode(\"utf-8\", errors=\"ignore\")")
+    lines.append('            return resp.read(max_bytes).decode("utf-8", errors="ignore")')
     lines.append("    except Exception:")
-    lines.append("        return \"\"")
+    lines.append('        return ""')
     lines.append("")
     lines.append("def infer_channel_name(stream_url, fallback_idx):")
     lines.append("    try:")
-    lines.append("        path_parts = [p for p in urllib.parse.urlparse(stream_url).path.split(\"/\") if p]")
+    lines.append('        path_parts = [p for p in urllib.parse.urlparse(stream_url).path.split("/") if p]')
     lines.append("        for part in reversed(path_parts):")
     lines.append("            low = part.lower()")
-    lines.append("            if low in (\"index.m3u8\", \"playlist.m3u8\", \"master.m3u8\", \"live.m3u8\", \"hls\", \"live\", \"stream\"):")
+    lines.append('            if low in ("index.m3u8", "playlist.m3u8", "master.m3u8", "live.m3u8", "hls", "live", "stream"):')
     lines.append("                continue")
     lines.append(r'            cleaned = re.sub(r"\.m3u8?$", "", part, flags=re.I)')
-    lines.append("            cleaned = re.sub(r\x27[-_]+\x27, \" \", cleaned).strip()")
+    lines.append('            cleaned = re.sub(r"[-_]+", " ", cleaned).strip()')
     lines.append("            if len(cleaned) >= 2:")
     lines.append("                return cleaned.title()")
     lines.append("    except Exception:")
     lines.append("        pass")
-    lines.append("    return f\"Channel {fallback_idx}\"")
+    lines.append('    return f"Channel {fallback_idx}"')
     lines.append("")
     lines.append("def extract_channels_from_endpoint(ep_url):")
     lines.append("    results = []")
@@ -404,32 +456,32 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     lines.append("        return results")
     lines.append("")
     lines.append("    stripped = body.strip()")
-    lines.append("    if stripped.startswith((\"{\", \"[\")):")
+    lines.append('    if stripped.startswith(("{", "[")):')
     lines.append("        try:")
     lines.append("            parsed = json.loads(stripped)")
     lines.append("            blob = json.dumps(parsed)")
     lines.append("            for idx, m_url in enumerate(dict.fromkeys(STREAM_URL_RE.findall(blob)), 1):")
-    lines.append("                results.append({\"name\": infer_channel_name(m_url, idx), \"url\": m_url.strip(), \"source_endpoint\": ep_url})")
+    lines.append('                results.append({"name": infer_channel_name(m_url, idx), "url": m_url.strip(), "source_endpoint": ep_url})')
     lines.append("            if results:")
     lines.append("                return results")
     lines.append("        except Exception:")
     lines.append("            pass")
     lines.append("")
     lines.append(r'    for idx, (ext_line, s_url) in enumerate(re.findall(r"(#EXTINF[^\n]+)\n(https?://[^\s\n]+)", body, re.I), 1):')
-    lines.append("        ch_title = ext_line.rsplit(\",\", 1)[-1].strip() if \",\" in ext_line else infer_channel_name(s_url, idx)")
-    lines.append("        results.append({\"name\": ch_title or infer_channel_name(s_url, idx), \"url\": s_url.strip(), \"source_endpoint\": ep_url})")
+    lines.append('        ch_title = ext_line.rsplit(",", 1)[-1].strip() if "," in ext_line else infer_channel_name(s_url, idx)')
+    lines.append('        results.append({"name": ch_title or infer_channel_name(s_url, idx), "url": s_url.strip(), "source_endpoint": ep_url})')
     lines.append("")
-    lines.append("    seen_urls = {r[\"url\"] for r in results}")
+    lines.append('    seen_urls = {r["url"] for r in results}')
     lines.append("    for idx, m_url in enumerate(dict.fromkeys(STREAM_URL_RE.findall(body)), len(results) + 1):")
     lines.append("        clean_u = m_url.strip()")
     lines.append("        if clean_u not in seen_urls:")
     lines.append("            seen_urls.add(clean_u)")
-    lines.append("            results.append({\"name\": infer_channel_name(clean_u, idx), \"url\": clean_u, \"source_endpoint\": ep_url})")
+    lines.append('            results.append({"name": infer_channel_name(clean_u, idx), "url": clean_u, "source_endpoint": ep_url})')
     lines.append("")
     lines.append("    return results")
     lines.append("")
     lines.append("def main():")
-    lines.append("    log(f\"[SynthScraper] {len(LEARNED_SCRAPE_ENDPOINTS)} ti learned endpoint theke channel collect hocche...\")")
+    lines.append('    log(f"[SynthScraper] {len(LEARNED_SCRAPE_ENDPOINTS)} ti learned endpoint theke channel collect hocche...")')
     lines.append("    collected = []")
     lines.append("    seen_u = set()")
     lines.append("")
@@ -437,21 +489,21 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     lines.append("        futures = {pool.submit(extract_channels_from_endpoint, ep): ep for ep in LEARNED_SCRAPE_ENDPOINTS}")
     lines.append("        for fut in as_completed(futures):")
     lines.append("            for item in fut.result():")
-    lines.append("                u = item[\"url\"]")
+    lines.append('                u = item["url"]')
     lines.append("                if u not in seen_u:")
     lines.append("                    seen_u.add(u)")
     lines.append("                    collected.append(item)")
     lines.append("")
-    lines.append("    OUT_SYNTH_JSON.write_text(json.dumps({\"updated_at\": time.strftime(\"%Y-%m-%d %H:%M:%S UTC\", time.gmtime()), \"total\": len(collected), \"channels\": collected}, indent=2), encoding=\"utf-8\")")
-    lines.append("    m3u_lines = [\"#EXTM3U\"]")
+    lines.append('    OUT_SYNTH_JSON.write_text(json.dumps({"updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), "total": len(collected), "channels": collected}, indent=2), encoding="utf-8")')
+    lines.append('    m3u_lines = ["#EXTM3U"]')
     lines.append("    for ch in collected:")
-    lines.append("        safe_name = ch[\"name\"].replace(\"\\n\", \" \").replace(\",\", \" \").strip()")
-    lines.append("        m3u_lines.append(f\x27#EXTINF:-1 tvg-name=\"{safe_name}\" group-title=\"Synthesized\",{safe_name}\x27)")
-    lines.append("        m3u_lines.append(ch[\"url\"])")
-    lines.append("    OUT_SYNTH_M3U.write_text(\"\\n\".join(m3u_lines) + \"\\n\", encoding=\"utf-8\")")
-    lines.append("    log(f\"[SynthScraper] Mot {len(collected)} ti channel {OUT_SYNTH_M3U} e save hoyeche.\")")
+    lines.append('        safe_name = ch["name"].replace("\\n", " ").replace(",", " ").strip()')
+    lines.append('        m3u_lines.append(f\'#EXTINF:-1 tvg-name="{safe_name}" group-title="Synthesized",{safe_name}\')')
+    lines.append('        m3u_lines.append(ch["url"])')
+    lines.append('    OUT_SYNTH_M3U.write_text("\\n".join(m3u_lines) + "\\n", encoding="utf-8")')
+    lines.append('    log(f"[SynthScraper] Mot {len(collected)} ti channel {OUT_SYNTH_M3U} e save hoyeche.")')
     lines.append("")
-    lines.append("if __name__ == \"__main__\":")
+    lines.append('if __name__ == "__main__":')
     lines.append("    main()")
     lines.append("")
 
@@ -477,10 +529,13 @@ def load_previous_learnings():
 
 
 def main():
-    log("[ScriptBuilder] GitHub, GitLab, Codeberg o discovered repo theke scraper script collect kora hocche (playlist files bad)...")
-    gh_scripts = collect_scripts_from_github()
-    alt_scripts = collect_scripts_from_gitlab_and_codeberg()
-    disc_scripts = collect_scripts_from_discovered_repos()
+    slot_idx = get_current_slot_idx()
+    gh_pause = {"until": 0.0, "streak": 0}
+    log(f"[ScriptBuilder Slot {slot_idx + 1}/{TOTAL_SLOTS}] GitHub, GitLab, Codeberg o discovered repo theke scraper script collect kora hocche (playlist files bad)...")
+
+    gh_scripts = collect_scripts_from_github(slot_idx, gh_pause)
+    alt_scripts = collect_scripts_from_gitlab_and_codeberg(slot_idx)
+    disc_scripts = collect_scripts_from_discovered_repos(slot_idx, gh_pause)
 
     seen_urls = set()
     all_scripts = []
@@ -501,6 +556,7 @@ def main():
 
     report = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+        "slot": f"{slot_idx + 1}/{TOTAL_SLOTS}",
         "fresh_scripts_this_run": len(all_scripts),
         "total_scripts_analyzed": len(final_scripts_meta),
         "learned_techniques": dict(merged_techniques),
