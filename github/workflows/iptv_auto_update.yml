@@ -1,0 +1,66 @@
+name: IPTV Auto Discovery & Playlist Update
+
+on:
+  schedule:
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iptv-single-workflow
+  cancel-in-progress: false
+
+jobs:
+  run-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Step 1 - Discover IPTV Sources (Current Slot)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_GITHUB_API: "1"
+        run: python discover_sources.py
+
+      - name: Step 2 - Analyze Scraper Scripts & Run Collector
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_GITHUB_API: "1"
+        run: |
+          python script_analyzer_builder.py
+          if [ -f synthesized_channel_scraper.py ]; then
+            python synthesized_channel_scraper.py
+          fi
+
+      - name: Step 3 - Update Main & Custom Playlists
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX_RUNTIME_SECONDS: "5400"
+        run: |
+          python auto_update.py
+          if [ -f prune_playlist.py ]; then
+            python prune_playlist.py
+          fi
+
+      - name: Step 4 - Commit and Push All Updates
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-update IPTV sources, scraper, and playlists [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi
