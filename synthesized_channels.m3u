@@ -245,8 +245,6 @@ https://Stmv1.samcast.com.br/migueljunior2043/migueljunior2043/playlist.m3u8
 https://tv02.zas.media:1936/tvmarajoara/tvmarajoara/playlist.m3u8
 #EXTINF:-1 tvg-name="Ngrp:Lvw8067 Zffqjxn7Uc All" group-title="Synthesized",Ngrp:Lvw8067 Zffqjxn7Uc All
 https://cdn.jmvstream.com/w/LVW-8067/ngrp:LVW8067_ZffQjxn7UC_all/playlist.m3u8
-#EXTINF:-1 tvg-name="Operacaotbomt.Com" group-title="Synthesized",Operacaotbomt.Com
-https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8
 #EXTINF:-1 tvg-name="Cleuzaviamorena.Com" group-title="Synthesized",Cleuzaviamorena.Com
 https://5ad482a77183d.streamlock.net/cleuzaviamorena.com/cleuzaviamorena.com/playlist.m3u8
 #EXTINF:-1 tvg-name="Fontetv" group-title="Synthesized",Fontetv
@@ -319,12 +317,12 @@ https://video01.logicahost.com.br/tvmais/tvmais/playlist.m3u8
 https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8
 #EXTINF:-1 tvg-name="Beatpapo" group-title="Synthesized",Beatpapo
 https://Stmv1.samcast.com.br/beatpapo/beatpapo/playlist.m3u8
-#EXTINF:-1 tvg-name="Tvportalweb" group-title="Synthesized",Tvportalweb
-https://stmv.webtvninjas.com.br/tvportalweb/tvportalweb/playlist.m3u8
 #EXTINF:-1 tvg-name="Anime" group-title="Synthesized",Anime
 https://stmv1.srvif.com/anime/anime/playlist.m3u8
 #EXTINF:-1 tvg-name="Tvadorando" group-title="Synthesized",Tvadorando
 https://stmv1.srvif.com/tvadorando/tvadorando/playlist.m3u8
+#EXTINF:-1 tvg-name="Igo8807" group-title="Synthesized",Igo8807
+https://srv1.zcast.com.br/igo8807/igo8807/playlist.m3u8
 #EXTINF:-1 tvg-name="Jovemtotaltv" group-title="Synthesized",Jovemtotaltv
 https://stmv1.liveplushd.com.br/jovemtotaltv/jovemtotaltv/playlist.m3u8
 #EXTINF:-1 tvg-name="Reisenclubetv" group-title="Synthesized",Reisenclubetv
@@ -365,8 +363,6 @@ https://video01.logicahost.com.br/topmixtvgospel01/topmixtvgospel01/playlist.m3u
 https://video01.logicahost.com.br/topmixtvpopantigo5/topmixtvpopantigo5/playlist.m3u8
 #EXTINF:-1 tvg-name="Marcos3057" group-title="Synthesized",Marcos3057
 https://stmv5.samcast.com.br/marcos3057/marcos3057/playlist.m3u8
-#EXTINF:-1 tvg-name="Webtvni1" group-title="Synthesized",Webtvni1
-https://stmv.webtvninjas.com.br/webtvni1/webtvni1/playlist.m3u8
 #EXTINF:-1 tvg-name="Rodrigo2364" group-title="Synthesized",Rodrigo2364
 https://a.cdni.live/rodrigo2364/rodrigo2364/playlist.m3u8
 #EXTINF:-1 tvg-name="Wordingtv" group-title="Synthesized",Wordingtv
@@ -437,7 +433,7 @@ https://pop.uniquetv.com.br/hls/conexaotv.m3u8
 https://video10.logicahost.com.br/tvbanqueta/tvbanqueta/playlist.m3u8
 #EXTINF:-1 tvg-name="Abc" group-title="Synthesized",Abc
 https://br5093.streamingdevideo.com.br:443/abc/abc/playlist.m3u8
-#EXTINF:-1 tvg-name="Channel 220" group-title="Synthesized",Channel 220
+#EXTINF:-1 tvg-name="Channel 218" group-title="Synthesized",Channel 218
 https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8
 #EXTINF:-1 tvg-name="Clagpl2" group-title="Synthesized",Clagpl2
 https://stmv1.paineldevideo.com.br/clagpl2/clagpl2/playlist.m3u8
@@ -507,6 +503,8 @@ https://isaocorp.cloudecast.com/tv3fronteiras/index.m3u8
 https://video03.logicahost.com.br/tvlivrebrasil/tvlivrebrasil/playlist.m3u8
 #EXTINF:-1 tvg-name="Tvnovajuarez" group-title="Synthesized",Tvnovajuarez
 https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8
+#EXTINF:-1 tvg-name="Mono" group-title="Synthesized",Mono
+https://maystreaming.cloudecast.com/vgstv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-name="Lvw9715 12B26T62Tm" group-title="Synthesized",Lvw9715 12B26T62Tm
 https://cdn.live.br1.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8
 #EXTINF:-1 tvg-name="Alianca" group-title="Synthesized",Alianca
@@ -529,7 +527,7 @@ https://awtv.nuvemplay.live/hls/stream.m3u8
 https://cdn.live.br1.jmvstream.com/webtv/AVJ-15538/playlist/playlist.m3u8
 #EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
 https://40gtv-aovivo.nuvemplay.live/hls/stream.m3u8
-#EXTINF:-1 tvg-name="Channel 266" group-title="Synthesized",Channel 266
+#EXTINF:-1 tvg-name="Channel 265" group-title="Synthesized",Channel 265
 https://player.twitch.tv/?channel=prismaTVofc&parent=playlist.m3u8
 #EXTINF:-1 tvg-name="Megaonetv" group-title="Synthesized",Megaonetv
 https://stmv6.voxtvhd.com.br/megaonetv/megaonetv/playlist.m3u8

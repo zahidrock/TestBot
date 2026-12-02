@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02 05:26:19 UTC",
-  "total": 1362,
+  "updated_at": "2026-12-02 15:36:22 UTC",
+  "total": 1361,
   "channels": [
     {
       "name": "65D32Fee",
@@ -618,11 +618,6 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Operacaotbomt.Com",
-      "url": "https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
       "name": "Cleuzaviamorena.Com",
       "url": "https://5ad482a77183d.streamlock.net/cleuzaviamorena.com/cleuzaviamorena.com/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -803,11 +798,6 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Tvportalweb",
-      "url": "https://stmv.webtvninjas.com.br/tvportalweb/tvportalweb/playlist.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
       "name": "Anime",
       "url": "https://stmv1.srvif.com/anime/anime/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -815,6 +805,11 @@
     {
       "name": "Tvadorando",
       "url": "https://stmv1.srvif.com/tvadorando/tvadorando/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "Igo8807",
+      "url": "https://srv1.zcast.com.br/igo8807/igo8807/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -915,11 +910,6 @@
     {
       "name": "Marcos3057",
       "url": "https://stmv5.samcast.com.br/marcos3057/marcos3057/playlist.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
-      "name": "Webtvni1",
-      "url": "https://stmv.webtvninjas.com.br/webtvni1/webtvni1/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -1098,7 +1088,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 220",
+      "name": "Channel 218",
       "url": "https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -1273,6 +1263,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Mono",
+      "url": "https://maystreaming.cloudecast.com/vgstv/tracks-v1a1/mono.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Lvw9715 12B26T62Tm",
       "url": "https://cdn.live.br1.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -1328,7 +1323,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 266",
+      "name": "Channel 265",
       "url": "https://player.twitch.tv/?channel=prismaTVofc&parent=playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
