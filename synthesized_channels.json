@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02 15:36:22 UTC",
-  "total": 1361,
+  "updated_at": "2026-12-03 04:51:20 UTC",
+  "total": 1366,
   "channels": [
     {
       "name": "65D32Fee",
@@ -118,6 +118,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Comunicacao7839",
+      "url": "https://srv3.zcast.com.br/comunicacao7839/comunicacao7839/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Ararunatv",
       "url": "https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -183,7 +188,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 37",
+      "name": "Channel 38",
       "url": "https://sbtnews.maissbt.com/3.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -273,7 +278,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 55",
+      "name": "Channel 56",
       "url": "https://www.latinasat.com.br/hls/live/stream/index.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -618,6 +623,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Operacaotbomt.Com",
+      "url": "https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Cleuzaviamorena.Com",
       "url": "https://5ad482a77183d.streamlock.net/cleuzaviamorena.com/cleuzaviamorena.com/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -798,6 +808,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Tvportalweb",
+      "url": "https://stmv.webtvninjas.com.br/tvportalweb/tvportalweb/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Anime",
       "url": "https://stmv1.srvif.com/anime/anime/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -825,6 +840,11 @@
     {
       "name": "Topmixtvfilmes",
       "url": "https://video01.logicahost.com.br/topmixtvfilmes/topmixtvfilmes/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "6154Fa08 B4C2 4E8F Aba8 1C5A38399D47",
+      "url": "https://videostreamingserver.septecloud.com.br/memfs/6154fa08-b4c2-4e8f-aba8-1c5a38399d47.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -910,6 +930,11 @@
     {
       "name": "Marcos3057",
       "url": "https://stmv5.samcast.com.br/marcos3057/marcos3057/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "Webtvni1",
+      "url": "https://stmv.webtvninjas.com.br/webtvni1/webtvni1/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -1088,7 +1113,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 218",
+      "name": "Channel 223",
       "url": "https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -1323,7 +1348,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 265",
+      "name": "Channel 270",
       "url": "https://player.twitch.tv/?channel=prismaTVofc&parent=playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
