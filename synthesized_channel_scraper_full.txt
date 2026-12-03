@@ -23,12 +23,12 @@ DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 
 # Learned scraping endpoints (API / web pages / directories) from analyzed scripts
 LEARNED_SCRAPE_ENDPOINTS = [
-    "https://thetvapp.to",
-    "http://drewlive24.duckdns.org",
     "https://webtv.nettv.com.np/",
     "https://webtv.nettv.com.np",
     "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
     "https://ott-livetv-resources.geniustv.geniussystems.com.np/subscriber/livetv/v1/namespaces/",
+    "https://thetvapp.to",
+    "http://drewlive24.duckdns.org",
     "https://v2.redeitv.com.br/channels?sort=recent",
     "https://v2.redeitv.com.br/",
     "https://livetvmax.com/channels/videoland-sports/",

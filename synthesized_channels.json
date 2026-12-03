@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 04:51:20 UTC",
+  "updated_at": "2026-12-03 18:25:05 UTC",
   "total": 1366,
   "channels": [
     {
@@ -913,6 +913,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Sergio7305",
+      "url": "https://video01.brascast.com/sergio7305/sergio7305/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Llhls",
       "url": "https://canalteste.duckdns.org:443/app/tvgrandenatalhdtv/llhls.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -1113,7 +1118,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 223",
+      "name": "Channel 224",
       "url": "https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -1285,11 +1290,6 @@
     {
       "name": "Tvnovajuarez",
       "url": "https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
-      "name": "Mono",
-      "url": "https://maystreaming.cloudecast.com/vgstv/tracks-v1a1/mono.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {

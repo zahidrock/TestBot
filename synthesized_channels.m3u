@@ -363,6 +363,8 @@ https://stmv2.srvif.com/tvomindare/tvomindare/playlist.m3u8
 https://video04.logicahost.com.br/playtvhorse/playtvhorse/playlist.m3u8
 #EXTINF:-1 tvg-name="Bemmaistv01" group-title="Synthesized",Bemmaistv01
 https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
+#EXTINF:-1 tvg-name="Sergio7305" group-title="Synthesized",Sergio7305
+https://video01.brascast.com/sergio7305/sergio7305/playlist.m3u8
 #EXTINF:-1 tvg-name="Llhls" group-title="Synthesized",Llhls
 https://canalteste.duckdns.org:443/app/tvgrandenatalhdtv/llhls.m3u8
 #EXTINF:-1 tvg-name="Topmixtvgospel01" group-title="Synthesized",Topmixtvgospel01
@@ -443,7 +445,7 @@ https://pop.uniquetv.com.br/hls/conexaotv.m3u8
 https://video10.logicahost.com.br/tvbanqueta/tvbanqueta/playlist.m3u8
 #EXTINF:-1 tvg-name="Abc" group-title="Synthesized",Abc
 https://br5093.streamingdevideo.com.br:443/abc/abc/playlist.m3u8
-#EXTINF:-1 tvg-name="Channel 223" group-title="Synthesized",Channel 223
+#EXTINF:-1 tvg-name="Channel 224" group-title="Synthesized",Channel 224
 https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8
 #EXTINF:-1 tvg-name="Clagpl2" group-title="Synthesized",Clagpl2
 https://stmv1.paineldevideo.com.br/clagpl2/clagpl2/playlist.m3u8
@@ -513,8 +515,6 @@ https://isaocorp.cloudecast.com/tv3fronteiras/index.m3u8
 https://video03.logicahost.com.br/tvlivrebrasil/tvlivrebrasil/playlist.m3u8
 #EXTINF:-1 tvg-name="Tvnovajuarez" group-title="Synthesized",Tvnovajuarez
 https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8
-#EXTINF:-1 tvg-name="Mono" group-title="Synthesized",Mono
-https://maystreaming.cloudecast.com/vgstv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-name="Lvw9715 12B26T62Tm" group-title="Synthesized",Lvw9715 12B26T62Tm
 https://cdn.live.br1.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8
 #EXTINF:-1 tvg-name="Alianca" group-title="Synthesized",Alianca
