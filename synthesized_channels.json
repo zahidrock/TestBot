@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04 10:27:22 UTC",
-  "total": 1355,
+  "updated_at": "2026-12-04 21:03:49 UTC",
+  "total": 1364,
   "channels": [
     {
       "name": "65D32Fee",
@@ -158,6 +158,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Alexandrodeoliveiragoncalves9861",
+      "url": "https://stmv8.samcast.com.br/alexandrodeoliveiragoncalves9861/alexandrodeoliveiragoncalves9861/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Tvbrasilsinop",
       "url": "https://stmv7.voxtvhd.com.br/tvbrasilsinop/tvbrasilsinop/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -183,7 +188,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 37",
+      "name": "Channel 38",
       "url": "https://sbtnews.maissbt.com/3.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -273,7 +278,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 55",
+      "name": "Channel 56",
       "url": "https://www.latinasat.com.br/hls/live/stream/index.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -993,6 +998,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Rsplay",
+      "url": "https://tv03.zas.media:1936/rsplay/rsplay/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Tvplanaltonorte",
       "url": "https://pop.uniquetv.com.br/hls/tvplanaltonorte.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -1103,13 +1113,8 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 221",
+      "name": "Channel 223",
       "url": "https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
-      "name": "Clagpl2",
-      "url": "https://stmv1.paineldevideo.com.br/clagpl2/clagpl2/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -1223,6 +1228,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Tvpraia",
+      "url": "https://video08.logicahost.com.br/tvpraia/tvpraia/playlist.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Canalstart",
       "url": "https://srv5.zcast.com.br/canalstart/canalstart/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -1268,6 +1278,11 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Mono",
+      "url": "https://maystreaming.cloudecast.com/vgstv/tracks-v1a1/mono.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Lvw9715 12B26T62Tm",
       "url": "https://cdn.live.br1.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
@@ -1278,8 +1293,28 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Astraltv",
+      "url": "https://isaocorp.cloudecast.com/astraltv/index.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "Stream",
+      "url": "https://unotvstreaming.nuvemplay.live/hls/stream.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "Stream",
+      "url": "https://braziliantimes.nuvemplay.live/hls/stream.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Stream",
       "url": "https://igrejamundial.nuvemplay.live/hls/stream.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "Stream",
+      "url": "https://umatv.nuvemplay.live/hls/stream.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -1288,12 +1323,22 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
+      "name": "Stream",
+      "url": "https://awtv.nuvemplay.live/hls/stream.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
       "name": "Playlist",
       "url": "https://cdn.live.br1.jmvstream.com/webtv/AVJ-15538/playlist/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 259",
+      "name": "Stream",
+      "url": "https://40gtv-aovivo.nuvemplay.live/hls/stream.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "Channel 268",
       "url": "https://player.twitch.tv/?channel=prismaTVofc&parent=playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
