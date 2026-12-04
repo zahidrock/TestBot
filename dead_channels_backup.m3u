@@ -2,3 +2,6 @@
 #EXTINF:-1 tvg-id="" tvg-name="Channel 16" tvg-logo="" group-title="Bangladesh",Channel 16
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://103.121.61.218/tmp_hls/f64eac11f2cd8f0efa196f8ad173178e/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Channel 52" tvg-logo="" group-title="Bangladesh",Channel 52
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://tvsen6.aynaott.com/channel52/index.m3u8
