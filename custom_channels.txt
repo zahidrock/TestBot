@@ -41,12 +41,10 @@ Sananda TV
 RAJDHANI TV HD
 News 21
 Deshi TV
-Channel 52
 Channel 9
 Ekushy TV
 Green TV
 Gazi TV
-Channel 16
 Sangeet Bangla
 T Sports HD
 Sony Max HD
@@ -66,3 +64,12 @@ Star Movies
 Sony Movies
 Cinemax
 Action 24
+Nickelodeon (Nick)
+Pogo
+Cartoon Network
+Hungama TV
+Disney Channel
+Sony YAY!
+Discovery Kids
+Nick Sonic
+Disney Junior
