@@ -129,8 +129,6 @@ https://stmv1.transmissaodigital.com/tvkidmais/tvkidmais/playlist.m3u8
 https://stmv1.transmissaodigital.com/tvatitudenew/tvatitudenew/playlist.m3u8
 #EXTINF:-1 tvg-name="Qtalchannel" group-title="Synthesized",Qtalchannel
 https://stmv1.transmissaodigital.com/qtalchannel/qtalchannel/playlist.m3u8
-#EXTINF:-1 tvg-name="Tvjudaica" group-title="Synthesized",Tvjudaica
-https://br5093.streamingdevideo.com.br:443/tvjudaica/tvjudaica/playlist.m3u8
 #EXTINF:-1 tvg-name="Lvw10889 2Weznqgi20" group-title="Synthesized",Lvw10889 2Weznqgi20
 https://cdn.live.br1.jmvstream.com/w/LVW-10889/LVW10889_2WEZNQGi20/playlist.m3u8
 #EXTINF:-1 tvg-name="Tvitape" group-title="Synthesized",Tvitape
@@ -443,8 +441,10 @@ https://pop.uniquetv.com.br/hls/conexaotv.m3u8
 https://video10.logicahost.com.br/tvbanqueta/tvbanqueta/playlist.m3u8
 #EXTINF:-1 tvg-name="Abc" group-title="Synthesized",Abc
 https://br5093.streamingdevideo.com.br:443/abc/abc/playlist.m3u8
-#EXTINF:-1 tvg-name="Channel 223" group-title="Synthesized",Channel 223
+#EXTINF:-1 tvg-name="Channel 222" group-title="Synthesized",Channel 222
 https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8
+#EXTINF:-1 tvg-name="Clagpl2" group-title="Synthesized",Clagpl2
+https://stmv1.paineldevideo.com.br/clagpl2/clagpl2/playlist.m3u8
 #EXTINF:-1 tvg-name="Emlsilva" group-title="Synthesized",Emlsilva
 https://stmv2.srvif.com/emlsilva/emlsilva/playlist.m3u8
 #EXTINF:-1 tvg-name="Tvpontadoseixas" group-title="Synthesized",Tvpontadoseixas

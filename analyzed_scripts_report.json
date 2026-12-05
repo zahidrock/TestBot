@@ -1,16 +1,21 @@
 {
-  "updated_at": "2026-12-04 21:03:39 UTC",
-  "slot": "3/6",
-  "fresh_scripts_this_run": 0,
-  "total_scripts_analyzed": 2,
+  "updated_at": "2026-12-05 04:52:02 UTC",
+  "slot": "4/6",
+  "fresh_scripts_this_run": 1,
+  "total_scripts_analyzed": 1,
   "learned_techniques": {
-    "json_api_parsing": 15,
+    "json_api_parsing": 16,
     "concurrent_fetching": 10,
     "regex_extraction": 4,
     "html_dom_parsing": 4
   },
   "learned_endpoints_count": 35,
   "learned_endpoints": [
+    "https://livetvmax.com/channels/videoland-sports/",
+    "https://livetvmax.com/channels/elta-sports1/",
+    "https://livetvmax.com/channels/elta-sports2/",
+    "https://livetvmax.com/channels/dazn1/",
+    "https://livetvmax.com/channels/dazn2/",
     "https://webtv.nettv.com.np/",
     "https://webtv.nettv.com.np",
     "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
@@ -19,11 +24,6 @@
     "http://drewlive24.duckdns.org",
     "https://v2.redeitv.com.br/channels?sort=recent",
     "https://v2.redeitv.com.br/",
-    "https://livetvmax.com/channels/videoland-sports/",
-    "https://livetvmax.com/channels/elta-sports1/",
-    "https://livetvmax.com/channels/elta-sports2/",
-    "https://livetvmax.com/channels/dazn1/",
-    "https://livetvmax.com/channels/dazn2/",
     "http://tv.arrownetsylhet.com/",
     "http://176.119.29.52/live/$",
     "http://freeiptv25.netlify.app/live/$",
@@ -49,20 +49,13 @@
   ],
   "scripts": [
     {
-      "repo": "JOGINDHARR/Net-Tv-Iptv-Playlist",
-      "file": "main.py",
-      "source_url": "https://raw.githubusercontent.com/JOGINDHARR/Net-Tv-Iptv-Playlist/main/main.py",
+      "repo": "addue06-design/live-tv-scraper",
+      "file": "scraper.py",
+      "source_url": "https://raw.githubusercontent.com/addue06-design/live-tv-scraper/main/scraper.py",
       "techniques": [
         "json_api_parsing"
       ],
-      "extracted_endpoints_count": 4
-    },
-    {
-      "repo": "ICEZOMBIE-m3u/xmltv-m3u-generator",
-      "file": "main.py",
-      "source_url": "https://raw.githubusercontent.com/ICEZOMBIE-m3u/xmltv-m3u-generator/master/main.py",
-      "techniques": [],
-      "extracted_endpoints_count": 0
+      "extracted_endpoints_count": 5
     }
   ]
 }

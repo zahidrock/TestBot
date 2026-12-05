@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 21:03:49 UTC",
+  "updated_at": "2026-12-05 04:52:12 UTC",
   "total": 1364,
   "channels": [
     {
@@ -325,11 +325,6 @@
     {
       "name": "Qtalchannel",
       "url": "https://stmv1.transmissaodigital.com/qtalchannel/qtalchannel/playlist.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
-      "name": "Tvjudaica",
-      "url": "https://br5093.streamingdevideo.com.br:443/tvjudaica/tvjudaica/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -1113,8 +1108,13 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 223",
+      "name": "Channel 222",
       "url": "https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8",
+      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
+    },
+    {
+      "name": "Clagpl2",
+      "url": "https://stmv1.paineldevideo.com.br/clagpl2/clagpl2/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {

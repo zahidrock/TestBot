@@ -23,6 +23,11 @@ DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 
 # Learned scraping endpoints (API / web pages / directories) from analyzed scripts
 LEARNED_SCRAPE_ENDPOINTS = [
+    "https://livetvmax.com/channels/videoland-sports/",
+    "https://livetvmax.com/channels/elta-sports1/",
+    "https://livetvmax.com/channels/elta-sports2/",
+    "https://livetvmax.com/channels/dazn1/",
+    "https://livetvmax.com/channels/dazn2/",
     "https://webtv.nettv.com.np/",
     "https://webtv.nettv.com.np",
     "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
@@ -31,11 +36,6 @@ LEARNED_SCRAPE_ENDPOINTS = [
     "http://drewlive24.duckdns.org",
     "https://v2.redeitv.com.br/channels?sort=recent",
     "https://v2.redeitv.com.br/",
-    "https://livetvmax.com/channels/videoland-sports/",
-    "https://livetvmax.com/channels/elta-sports1/",
-    "https://livetvmax.com/channels/elta-sports2/",
-    "https://livetvmax.com/channels/dazn1/",
-    "https://livetvmax.com/channels/dazn2/",
     "http://tv.arrownetsylhet.com/",
     "http://176.119.29.52/live/$",
     "http://freeiptv25.netlify.app/live/$",
