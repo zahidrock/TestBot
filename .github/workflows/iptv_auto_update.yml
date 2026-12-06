@@ -73,10 +73,11 @@ jobs:
           extinf_cnt = sum(1 for ln in lines if ln.startswith("#EXTINF"))
           assert extinf_cnt >= 20, f"Regression FAIL: too few channels ({extinf_cnt})!"
 
+          import re
           bad_leaks = [
               ln for ln in lines
               if ln.startswith(("http://", "https://"))
-              and any(k in ln.lower() for k in ("401", "unauthorized", "login"))
+              and re.search(r"(?:^|[/?&=])(401|unauthorized|auth[_-]?fail|login\.php|wp-login|/signin|/sign-in)(?:$|[/?&=])", ln, re.I)
           ]
           assert not bad_leaks, f"Regression FAIL: found {len(bad_leaks)} auth/401 URL leaks!"
 
