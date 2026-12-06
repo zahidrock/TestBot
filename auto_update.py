@@ -37,7 +37,11 @@ PLAYLIST_BACKUP_SNAPSHOT = Path(".playlist_last_good.m3u")
 HISTORY_WINDOW_SECONDS = 86400  # 24-hour rolling availability window
 MAX_BACKUPS_PER_CHANNEL = 3
 
-WORKERS = 220
+MIN_WORKERS = 60
+INITIAL_WORKERS = 100
+MAX_WORKERS = 140
+WORKERS = INITIAL_WORKERS
+PER_HOST_MAX_CONCURRENCY = 5
 CHECK_TIMEOUT = 3.0
 MAX_MANIFEST_LATENCY = 2.8
 MIN_CHUNK_KBPS = 20.0
@@ -235,6 +239,19 @@ HOST_ISSUE_COUNTS = Counter()
 HOST_COOLDOWN_LOCK = threading.Lock()
 HOST_COOLDOWN_SECONDS = 900  # 15 mins temporary cool-down on repeated 401/403/429/timeout
 
+HOST_SEMAPHORES = {}
+HOST_SEM_LOCK = threading.Lock()
+
+
+def get_host_semaphore(host):
+    h = (host or "default").lower()
+    with HOST_SEM_LOCK:
+        sem = HOST_SEMAPHORES.get(h)
+        if sem is None:
+            sem = threading.Semaphore(PER_HOST_MAX_CONCURRENCY)
+            HOST_SEMAPHORES[h] = sem
+        return sem
+
 
 def is_host_in_cooldown(host):
     if not host:
@@ -293,6 +310,7 @@ def http_get(url, headers=None, timeout=6, max_bytes=1_500_000):
 # ------------------------------------------------------------------ EPG & Channel Intelligence (Official DB)
 def fetch_official_channel_names():
     id_to_name = {}
+    name_to_id = {}
     epg_channel_ids = set()
     try:
         raw = http_get("https://iptv-org.github.io/api/channels.json", timeout=20, max_bytes=60_000_000)
@@ -304,7 +322,14 @@ def fetch_official_channel_names():
                 continue
             id_to_name[cid.lower()] = cname
             id_to_name[cid.split("@")[0].lower()] = cname
-        log(f"[ChannelIntel] iptv-org channels.json theke {len(id_to_name)} ti official channel name load hoyeche.")
+            ck = re.sub(r"[^a-z0-9\u0980-\u09ff]+", "", cname.lower())
+            if ck and ck not in name_to_id:
+                name_to_id[ck] = cid
+            for alt_n in (ch.get("alt_names") or []):
+                ak = re.sub(r"[^a-z0-9\u0980-\u09ff]+", "", str(alt_n).lower())
+                if ak and ak not in name_to_id:
+                    name_to_id[ak] = cid
+        log(f"[ChannelIntel] iptv-org channels.json theke {len(id_to_name)} ti official name o {len(name_to_id)} ti auto-match alias load hoyeche.")
     except Exception as e:
         log(f"[ChannelIntel] channels.json fetch info: {e}")
 
@@ -320,8 +345,7 @@ def fetch_official_channel_names():
     except Exception as e:
         log(f"[ChannelIntel] guides.json fetch info: {e}")
 
-    return id_to_name, epg_channel_ids
-
+    return id_to_name, name_to_id, epg_channel_ids
 
 def looks_like_random_id(token_str):
     s = re.sub(r"\s+", "", token_str or "")
@@ -639,12 +663,23 @@ def scrape_aynaott():
 def format_jagobd_url(raw):
     if not raw:
         return ""
-    raw = raw.replace("\\/", "/").split("#")[0].strip().strip("\'\"`")
+    raw = urllib.parse.unquote(str(raw)).replace("\\/", "/").split("#")[0].strip().strip("\'\"`")
     if raw.startswith("//"):
         raw = "https:" + raw
     try:
+        parsed = urllib.parse.urlparse(raw)
+        qs = urllib.parse.parse_qs(parsed.query)
+        for qk in ("url", "src", "stream", "file", "hls", "m3u8", "play"):
+            if qk in qs and qs[qk]:
+                cand_q = urllib.parse.unquote(qs[qk][0]).strip()
+                if ".m3u8" in cand_q or ".stream" in cand_q or cand_q.startswith("http"):
+                    raw = cand_q
+                    break
+    except Exception:
+        pass
+    try:
         parts = [p for p in urllib.parse.urlparse(raw).path.lstrip("/").split("/") if p]
-        if len(parts) >= 2:
+        if len(parts) >= 2 and any(x in raw.lower() for x in (".m3u8", ".stream")):
             return f"https://app24.jagobd.com.bd/{parts[0]}/{'/'.join(parts[1:])}"
     except Exception:
         pass
@@ -658,13 +693,55 @@ def format_jagobd_url(raw):
     return clean
 
 
+def _unpack_js_eval(text_blob):
+    """Unpacks Dean Edwards style `eval(function(p,a,c,k,e,d){...}('...',a,c,'...'.split('|')))` if present."""
+    unpacked_chunks = []
+    for p_str, a_str, c_str, k_str in re.findall(
+            r"eval\(function\(p,a,c,k,e,[dr]\)\{.*?\}\(\s*[\x27\"](.*?)[\x27\"]\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*[\x27\"](.*?)[\x27\"]\.split\(\s*[\x27\"]\|[\x27\"]\s*\)",
+            text_blob, re.S | re.I):
+        try:
+            words = k_str.split("|")
+            base = int(a_str)
+            count = int(c_str)
+            if base <= 1 or count > 5000:
+                continue
+
+            def _to_base(num, b):
+                chars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                if num == 0:
+                    return "0"
+                out_s = ""
+                while num > 0:
+                    out_s = chars[num % b] + out_s
+                    num //= b
+                return out_s
+
+            sym_map = {}
+            for idx in range(count - 1, -1, -1):
+                tok = _to_base(idx, base)
+                sym_map[tok] = words[idx] if idx < len(words) and words[idx] else tok
+
+            def _sub_tok(m):
+                return sym_map.get(m.group(0), m.group(0))
+
+            decoded = re.sub(r"\b[0-9a-zA-Z]+\b", _sub_tok, p_str)
+            unpacked_chunks.append(decoded)
+        except Exception:
+            pass
+    return "\n".join(unpacked_chunks)
+
+
 def extract_jagobd_streams_from_text(text_blob):
     found = []
     if not text_blob:
         return found
 
+    unpacked = _unpack_js_eval(text_blob)
+    combined = f"{text_blob}\n{unpacked}"
+
     unescaped = (
-        text_blob.replace("\\/", "/")
+        urllib.parse.unquote(combined)
+        .replace("\\/", "/")
         .replace("\\u0026", "&")
         .replace("&amp;", "&")
     )
@@ -677,12 +754,12 @@ def extract_jagobd_streams_from_text(text_blob):
             found.append(val)
 
     for _key, m_val in re.findall(
-            r"""(?:file|source|src|stream(?:_?url)?|hls|m3u8)\s*[:=]\s*[\x27\"`]((?:https?:)?//[^\x27\"`\s]+?\.(?:m3u8|stream)(?:[^\x27\"`\s]*)?)[\x27\"`]""",
+            r"""(?:file|source|src|stream(?:_?url)?|hls|m3u8|data-src|data-stream|data-url|data-hls)\s*[:=]\s*[\x27\"`]((?:https?:)?//[^\x27\"`\s]+?(?:\.m3u8|\.stream)(?:[^\x27\"`\s]*)?)[\x27\"`]""",
             unescaped, re.I):
         found.append(m_val.strip())
 
     for m_url in re.findall(
-            r"(?:https?:)?//[^\s\x27\"<>\`\\)]+?\.(?:m3u8|stream)(?:\?[^\s\x27\"<>\`\\)]*)?",
+            r"(?:https?:)?//[^\s\x27\"<>\`\\)]+?(?:\.m3u8|\.stream)(?:\?[^\s\x27\"<>\`\\)]*)?",
             unescaped, re.I):
         found.append(m_url.strip())
 
@@ -690,7 +767,7 @@ def extract_jagobd_streams_from_text(text_blob):
         try:
             import base64
             dec = base64.b64decode(b64 + "===", validate=False).decode("utf-8", errors="ignore")
-            for sub_u in re.findall(r"(?:https?:)?//[^\s\x27\"<>\`\\)]+?\.(?:m3u8|stream)(?:\?[^\s\x27\"<>\`\\)]*)?", dec, re.I):
+            for sub_u in re.findall(r"(?:https?:)?//[^\s\x27\"<>\`\\)]+?(?:\.m3u8|\.stream)(?:\?[^\s\x27\"<>\`\\)]*)?", dec, re.I):
                 found.append(sub_u.strip())
         except Exception:
             pass
@@ -756,58 +833,65 @@ def scrape_jagobd():
             page = http_get(c["url"], headers=home_headers, timeout=8, max_bytes=2_000_000)
             streams = extract_jagobd_streams_from_text(page)
 
-            if not streams:
-                iframes = re.findall(r"<iframe[^>]+src=[\x27\"]([^\x27\"]+)[\x27\"]", page, re.I)
-                for ifr in iframes:
-                    ifr_clean = ifr.replace("&amp;", "&").strip()
-                    if ifr_clean.startswith("//"):
-                        ifr_clean = "https:" + ifr_clean
-                    elif ifr_clean.startswith("/"):
-                        ifr_clean = urllib.parse.urljoin(c["url"], ifr_clean)
-                    if not ifr_clean.startswith("http"):
-                        continue
-                    try:
-                        eh = http_get(
-                            ifr_clean,
-                            headers={
-                                "User-Agent": UA,
-                                "Referer": c["url"],
-                                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                            },
-                            timeout=8,
-                            max_bytes=2_000_000,
-                        )
-                        streams.extend(extract_jagobd_streams_from_text(eh))
-                        if not streams:
-                            for sub_ifr in re.findall(r"<iframe[^>]+src=[\x27\"]([^\x27\"]+)[\x27\"]", eh, re.I)[:3]:
-                                sub_u = sub_ifr.replace("&amp;", "&").strip()
-                                if sub_u.startswith("//"):
-                                    sub_u = "https:" + sub_u
-                                elif sub_u.startswith("/"):
-                                    sub_u = urllib.parse.urljoin(ifr_clean, sub_u)
-                                if sub_u.startswith("http"):
-                                    try:
-                                        sub_eh = http_get(sub_u, headers={"User-Agent": UA, "Referer": ifr_clean}, timeout=6, max_bytes=1_000_000)
-                                        streams.extend(extract_jagobd_streams_from_text(sub_eh))
-                                    except Exception:
-                                        pass
-                        for scr in re.findall(r"<script[^>]+src=[\x27\"]([^\x27\"]+)[\x27\"]", eh, re.I)[:8]:
+            iframes = re.findall(r"<(?:iframe|embed|source)[^>]*(?:src|data-src)=[\x27\"]([^\x27\"]+)[\x27\"]", page, re.I)
+            for ifr in iframes:
+                ifr_clean = ifr.replace("&amp;", "&").strip()
+                if ifr_clean.startswith("//"):
+                    ifr_clean = "https:" + ifr_clean
+                elif ifr_clean.startswith("/"):
+                    ifr_clean = urllib.parse.urljoin(c["url"], ifr_clean)
+                if not ifr_clean.startswith("http"):
+                    continue
+
+                # Check if iframe URL itself carries stream URL in query or path
+                streams.extend(extract_jagobd_streams_from_text(ifr_clean))
+                if streams:
+                    break
+
+                try:
+                    eh = http_get(
+                        ifr_clean,
+                        headers={
+                            "User-Agent": UA,
+                            "Referer": c["url"],
+                            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                        },
+                        timeout=8,
+                        max_bytes=2_000_000,
+                    )
+                    streams.extend(extract_jagobd_streams_from_text(eh))
+                    if not streams:
+                        for sub_ifr in re.findall(r"<(?:iframe|embed|source)[^>]*(?:src|data-src)=[\x27\"]([^\x27\"]+)[\x27\"]", eh, re.I)[:4]:
+                            sub_u = sub_ifr.replace("&amp;", "&").strip()
+                            if sub_u.startswith("//"):
+                                sub_u = "https:" + sub_u
+                            elif sub_u.startswith("/"):
+                                sub_u = urllib.parse.urljoin(ifr_clean, sub_u)
+                            if sub_u.startswith("http"):
+                                streams.extend(extract_jagobd_streams_from_text(sub_u))
+                                try:
+                                    sub_eh = http_get(sub_u, headers={"User-Agent": UA, "Referer": ifr_clean}, timeout=6, max_bytes=1_000_000)
+                                    streams.extend(extract_jagobd_streams_from_text(sub_eh))
+                                except Exception:
+                                    pass
+                    if not streams:
+                        for scr in re.findall(r"<script[^>]+src=[\x27\"]([^\x27\"]+)[\x27\"]", eh, re.I)[:10]:
                             scr_u = scr.replace("&amp;", "&").strip()
                             if scr_u.startswith("//"):
                                 scr_u = "https:" + scr_u
                             elif scr_u.startswith("/"):
                                 scr_u = urllib.parse.urljoin(ifr_clean, scr_u)
-                            if scr_u.startswith("http") and ("jagobd" in scr_u.lower() or "player" in scr_u.lower() or "embed" in scr_u.lower()):
+                            if scr_u.startswith("http"):
                                 try:
                                     s_txt = http_get(scr_u, headers={"User-Agent": UA, "Referer": ifr_clean}, timeout=6, max_bytes=1_000_000)
                                     streams.extend(extract_jagobd_streams_from_text(s_txt))
                                 except Exception:
                                     pass
-                        if streams:
-                            break
-                    except Exception as e:
-                        if len(sample_err) < 4:
-                            sample_err.append(f"{c['slug']}(iframe): {type(e).__name__}: {e}")
+                    if streams:
+                        break
+                except Exception as e:
+                    if len(sample_err) < 4:
+                        sample_err.append(f"{c['slug']}(iframe): {type(e).__name__}: {e}")
 
             streams = list(dict.fromkeys(streams))
             if streams:
@@ -834,7 +918,6 @@ def scrape_jagobd():
     if not res and sample_err:
         log(f"[JagoBD] sample resolve info: {sample_err}")
     return res
-
 
 def scrape_discovered_and_global_feeds(checked_feed_urls):
     upstream_urls = [u for _, u in DIRECT_GLOBAL_FEEDS]
@@ -1071,6 +1154,24 @@ def check_hls_key(m3u8_text, base_url, headers, timeout=2.5):
         return False
 
 
+def is_valid_media_segment_bytes(data_bytes):
+    if not data_bytes or len(data_bytes) < 6000:
+        return False
+    head = data_bytes[:32].lstrip()
+    if head.startswith((b"<", b"{", b"[", b"#EXTM3U")):
+        return False
+    # Check MPEG-TS sync byte (0x47 every 188 bytes)
+    if data_bytes[0] == 0x47:
+        if len(data_bytes) >= 377 and data_bytes[188] == 0x47 and data_bytes[376] == 0x47:
+            return True
+        if data_bytes[:2048].count(0x47) >= 8:
+            return True
+    # Check ISO BMFF / fMP4 boxes (`ftyp`, `moof`, `styp`, `mdat`, `sidx`)
+    if any(box in data_bytes[:512] for box in (b"ftyp", b"moof", b"styp", b"mdat", b"sidx")):
+        return True
+    return False
+
+
 def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
     if not check_hls_key(m3u8_text, base_url, headers, timeout=2.0):
         return False, 0.0
@@ -1111,10 +1212,10 @@ def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
                         seg_data = r2.read(32768)
                         dt2 = max(time.time() - t_seg2, 0.01)
                         kbps = (len(seg_data) / 1024.0) / dt2
-                        if r2.status in (200, 206) and len(seg_data) >= 6000 and not seg_data[:20].lstrip().startswith(b"<"):
+                        if r2.status in (200, 206) and is_valid_media_segment_bytes(seg_data):
                             if kbps >= MIN_CHUNK_KBPS:
                                 return True, kbps
-                elif len(chunk) >= 6000 and not chunk[:20].lstrip().startswith(b"<"):
+                elif is_valid_media_segment_bytes(chunk):
                     kbps = (len(chunk) / 1024.0) / dt
                     if kbps >= MIN_CHUNK_KBPS:
                         return True, kbps
@@ -1122,8 +1223,15 @@ def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
             continue
     return False, 0.0
 
-
 def check_stream(raw_url, timeout=CHECK_TIMEOUT):
+    if not raw_url:
+        return False, 0, "empty url", UA, "", 0.0
+    _host = urllib.parse.urlparse(raw_url.split("|", 1)[0].strip()).netloc.lower()
+    with get_host_semaphore(_host):
+        return _check_stream_inner(raw_url, timeout=timeout)
+
+
+def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
     if not raw_url:
         return False, 0, "empty url", UA, "", 0.0
     base, url, custom_ua = dict(HEADERS), raw_url, False
@@ -1279,7 +1387,7 @@ def load_checkpoint():
 
 
 def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_created_at):
-    """Checks remaining unchecked channels in chunks, saves checkpoints, and cleanly pauses before timeout."""
+    """Checks remaining unchecked channels using Dynamic Worker Management (60-140 adaptive threads), saves checkpoints, and pauses cleanly before timeout."""
     total = len(channels)
     already_done = sum(1 for c in channels if c.get("checked"))
     remaining = [c for c in channels if not c.get("checked")]
@@ -1288,7 +1396,8 @@ def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_
         alive_so_far = sum(1 for c in channels if c.get("alive"))
         log(f"[Resume] Checkpoint theke resume hocche: {already_done}/{total} agei checked ({alive_so_far} alive), baki {len(remaining)} ti check hobe...")
 
-    BATCH_SIZE = 2500
+    BATCH_SIZE = 1000
+    current_workers = INITIAL_WORKERS
     done = already_done
     paused = False
 
@@ -1298,7 +1407,8 @@ def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_
             break
 
         batch = remaining[start_idx:start_idx + BATCH_SIZE]
-        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        batch_timeouts_or_429 = 0
+        with ThreadPoolExecutor(max_workers=current_workers) as ex:
             fut = {ex.submit(check_stream, c["url"]): c for c in batch}
             for f in as_completed(fut):
                 c = fut[f]
@@ -1310,10 +1420,22 @@ def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_
                 c["alive"], c["latency"], c["reason"], c["matched_ua"], c["kbps"] = ok, lat, reason, matched_ua, kbps
                 if stream_lang:
                     c["stream_lang"] = stream_lang
+                if not ok and any(k in (reason or "").lower() for k in ("timeout", "429", "cooling")):
+                    batch_timeouts_or_429 += 1
                 done += 1
 
+        congestion_rate = batch_timeouts_or_429 / max(len(batch), 1)
+        prev_workers = current_workers
+        if congestion_rate > 0.15 and current_workers > MIN_WORKERS:
+            current_workers = max(MIN_WORKERS, current_workers - 20)
+        elif congestion_rate < 0.05 and current_workers < MAX_WORKERS:
+            current_workers = min(MAX_WORKERS, current_workers + 15)
+
         alive_now = sum(1 for x in channels if x.get("alive"))
-        log(f"checked {done}/{total} | high-speed alive {alive_now}")
+        log(
+            f"checked {done}/{total} | high-speed alive {alive_now} | "
+            f"workers={prev_workers}->{current_workers} (congestion={congestion_rate:.1%})"
+        )
         save_checkpoint(channels, checked_feed_urls, original_created_at)
 
         if done < total and (time.time() - run_start_time >= MAX_RUNTIME_SECONDS):
@@ -1323,7 +1445,6 @@ def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_
     dead = Counter(c["reason"] for c in channels if c.get("checked") and not c.get("alive") and c.get("reason"))
     log("Slow/Dead/Invalid er karon: " + ", ".join(f"{k}: {v}" for k, v in dead.most_common(8)))
     return paused
-
 
 # ------------------------------------------------------------------ canonical name normalization & deduplication
 NOISE = {
@@ -2223,8 +2344,9 @@ def load_stream_history():
 
 def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
     """
-    Updates 24-hour rolling check history (3-5 runs) to compute availability & stability scores,
-    prevents false offline drops for recently verified streams, and ranks Primary + Backup links.
+    Updates 24-hour rolling check history (3-5 runs), computes a 0-100 Stream Quality Score
+    (Availability + Speed + Latency Stability + Source Reliability + EPG Match, without Resolution Detection),
+    and performs Smart Backup Switching so the highest-quality stable link is promoted to Primary.
     """
     now_ts = time.time()
     cutoff_ts = now_ts - HISTORY_WINDOW_SECONDS
@@ -2279,31 +2401,30 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
             if chks else float(c.get("latency") or 1.5)
         )
 
-        tid = clean_tvg_id(c.get("tvg_id", "")).lower()
-        has_epg = bool(tid and (tid in epg_channel_ids or tid.split("@")[0] in epg_channel_ids))
-
-        avail_score = avail_ratio * 40.0
-        speed_score = min(avg_kbps / 12.0, 25.0)
-        stability_score = max(0.0, 20.0 - (avg_lat * 6.0)) + (3.0 if total_c >= 3 and avail_ratio >= 0.66 else 0.0)
-        src_rank = SOURCE_RANK.get(c.get("source", ""), 12)
-        reliability_score = max(0.0, 15.0 - src_rank)
-        epg_bonus = 2.0 if has_epg else 0.0
-
-        # Multi-Time Stability Gate (3-5 checks):
-        # 1) If a stream has been checked >=3 times in 24h and fails >40% of the time, drop it as unstable.
-        # 2) Streams verified across >=3 checks with >=66% uptime get a Verified Stable boost over 1-check streams.
+        # Multi-Time Stability Gate (3-5 checks): drop chronically unstable streams
         if total_c >= 3 and avail_ratio < 0.60:
             continue
 
-        verified_stable = total_c >= 3 and avail_ratio >= 0.66
-        stability_bonus = 12.0 if verified_stable else (4.0 if total_c == 2 and ok_c == 2 else 0.0)
+        tid = clean_tvg_id(c.get("tvg_id", "")).lower()
+        has_epg = bool(tid and (tid in epg_channel_ids or tid.split("@")[0] in epg_channel_ids))
 
-        total_score = round(avail_score + speed_score + stability_score + reliability_score + epg_bonus + stability_bonus, 2)
+        # Stream Quality Score (0 to 100 scale, excluding resolution detection)
+        avail_score = avail_ratio * 40.0
+        speed_score = min(avg_kbps / 10.0, 25.0)
+        latency_score = max(0.0, 15.0 - (avg_lat * 5.0))
+        src_rank = SOURCE_RANK.get(c.get("source", ""), 12)
+        reliability_score = max(0.0, 10.0 - (src_rank * 0.7))
+        verified_stable = total_c >= 3 and avail_ratio >= 0.66
+        stability_bonus = 6.0 if verified_stable else (2.5 if total_c == 2 and ok_c == 2 else 0.0)
+        epg_bonus = 4.0 if has_epg else 0.0
+
+        quality_score = round(min(100.0, avail_score + speed_score + latency_score + reliability_score + stability_bonus + epg_bonus), 2)
         c["avail_24h"] = round(avail_ratio * 100.0, 1)
         c["checks_24h"] = total_c
         c["verified_stable"] = verified_stable
         c["has_epg"] = has_epg
-        c["rank_score"] = total_score
+        c["quality_score"] = quality_score
+        c["rank_score"] = quality_score
 
         grp = c.get("group") or "Others"
         canon = norm(c.get("name", "")) or c.get("name", "").lower()
@@ -2311,20 +2432,24 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
 
     ranked_final = []
     for (_grp, _canon), cands in grouped.items():
+        # Smart Backup Switching: highest Quality Score + lowest latency stream becomes Primary;
+        # next best links become Backup 1..3 automatically.
         cands_sorted = sorted(
             cands,
-            key=lambda x: (-x.get("rank_score", 0.0), float(x.get("latency", 99.0)), -float(x.get("kbps", 0.0))),
+            key=lambda x: (-x.get("quality_score", 0.0), float(x.get("latency", 99.0)), -float(x.get("kbps", 0.0))),
         )
         chosen = cands_sorted[: 1 + MAX_BACKUPS_PER_CHANNEL]
         for idx, ch_item in enumerate(chosen):
             ch_item["is_primary"] = idx == 0
             ch_item["backup_index"] = idx
-            if idx > 0 and "(Backup" not in ch_item["name"]:
-                ch_item["name"] = f"{ch_item['name']} (Backup {idx})"
+            base_clean_name = re.sub(r"\s*\(Backup\s*\d+\)$", "", ch_item["name"], flags=re.I).strip()
+            if idx == 0:
+                ch_item["name"] = base_clean_name
+            else:
+                ch_item["name"] = f"{base_clean_name} (Backup {idx})"
             ranked_final.append(ch_item)
 
     return ranked_final
-
 
 def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec):
     """Generates dashboard_summary.json and updates README.md monitoring table."""
@@ -2438,7 +2563,7 @@ def main():
     create_playlist_snapshot()
     prev_existing = load_existing_playlist_candidates()
     prev_urls = {clean_stream_url(x["url"].split("|")[0].strip()) for x in prev_existing if x.get("url")}
-    id_to_name, epg_channel_ids = fetch_official_channel_names()
+    id_to_name, name_to_id, epg_channel_ids = fetch_official_channel_names()
 
     ckpt = load_checkpoint()
     if ckpt:
@@ -2557,6 +2682,13 @@ def main():
             c["name"] = id_to_name[tid_base]
         else:
             c["name"] = clean_display_name(c["name"])
+            nk_match = norm(c["name"])
+            if nk_match and nk_match in name_to_id:
+                matched_cid = name_to_id[nk_match]
+                if not tid:
+                    c["tvg_id"] = matched_cid
+                if matched_cid.lower() in id_to_name:
+                    c["name"] = id_to_name[matched_cid.lower()]
 
     alive = [c for c in alive if not is_garbage_channel_name(c["name"])]
 
