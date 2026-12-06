@@ -684,6 +684,172 @@ def expand_channels_from_discovered_domains(alive_candidates, known_domains_set)
 
     return expanded, new_domains
 
+
+
+# ------------------------------------------------------------------ Regional Priority & Historical Discovery Comparison
+REGIONAL_PRIORITY_KEYWORDS = (
+    "bangladesh", "bdix", "bangla", "bengali", "kolkata", "calcutta",
+    "jagobd", "aynaott", "hindi", "bollywood", "india", "indian",
+    "sports", "cricket", "football", "kids", "cartoon", "animation",
+    "movie", "movies", "music", "documentary", "news"
+)
+
+
+def regional_discovery_score(candidate):
+    """Gives priority weight to Bangladesh, India/Bangla/Hindi, and core entertainment/sports/kids/informative feeds."""
+    txt = f"{candidate.get('name', '')} {candidate.get('group', '')} {candidate.get('url', '')} {candidate.get('source', '')}".lower()
+    score = 0
+    for kw in ("bangladesh", "bdix", "jagobd", "aynaott", ".bd"):
+        if kw in txt:
+            score += 30
+    for kw in ("bangla", "bengali", "kolkata", "calcutta", "hindi", "india", ".in"):
+        if kw in txt:
+            score += 20
+    for kw in ("sports", "cricket", "football", "kids", "cartoon", "movie", "movies", "music", "documentary"):
+        if kw in txt:
+            score += 10
+    return score
+
+
+def compare_with_historical_discovery(alive_channels, discovery_state):
+    """Compares currently active channels against historical discovery database to tag brand-new channels."""
+    hist_keys = set(discovery_state.get("known_channel_keys", []))
+    new_ch_items = []
+    returning_ch_items = []
+    for ch in alive_channels:
+        ck = norm(ch.get("name", ""))
+        if not ck:
+            continue
+        if ck not in hist_keys:
+            ch["is_brand_new_channel"] = True
+            new_ch_items.append(ch)
+        else:
+            ch["is_brand_new_channel"] = False
+            returning_ch_items.append(ch)
+    return new_ch_items, returning_ch_items
+
+
+
+# ------------------------------------------------------------------ Phase 1 & Phase 2: Maximum Collection + Multi-Source Backup/Recovery
+def build_two_phase_database_and_backups(items, alive_channels, discovery_state):
+    """
+    Phase 1 (Maximum Collection): Stores all discovered streams in `all_discovered_streams` without deleting offline URLs.
+    Phase 2 (Intelligent Verification & Backup Registry): Builds `active_channels` and `backup_and_recovery`
+    lists, plus per-channel source status (`ACTIVE` / `OFFLINE`, `total_sources`, `active_sources`).
+    """
+    now_str = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+
+    # 1. All Discovered registry (persistent across runs; never wipes offline URLs)
+    prev_discovered = discovery_state.get("all_discovered_streams") or {}
+    if not isinstance(prev_discovered, dict):
+        prev_discovered = {}
+
+    alive_url_set = {
+        clean_stream_url(c.get("url", "").split("|")[0].strip())
+        for c in alive_channels
+        if c.get("url")
+    }
+
+    for c in items:
+        clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+        if not clean_u:
+            continue
+        is_act = clean_u in alive_url_set or bool(c.get("alive"))
+        prev_rec = prev_discovered.get(clean_u) or {}
+        prev_discovered[clean_u] = {
+            "name": c.get("name") or prev_rec.get("name") or "Unknown",
+            "group": c.get("group") or prev_rec.get("group") or "Others",
+            "source": c.get("source") or prev_rec.get("source") or "Unknown",
+            "status": "ACTIVE" if is_act else "OFFLINE",
+            "last_seen": now_str if is_act else prev_rec.get("last_seen", now_str),
+            "last_checked": now_str,
+        }
+
+    # Keep bounded so state stays fast (< 2 MB)
+    if len(prev_discovered) > 15000:
+        kept_keys = list(prev_discovered.keys())[-15000:]
+        prev_discovered = {k: prev_discovered[k] for k in kept_keys}
+
+    discovery_state["all_discovered_streams"] = prev_discovered
+
+    # 2. Per-channel source map (Primary + Backups with ACTIVE / OFFLINE status)
+    channel_sources_map = defaultdict(list)
+    seen_ch_url = defaultdict(set)
+
+    # First add alive (Primary + Backup) entries
+    for c in alive_channels:
+        base_nm = re.sub(r"\s*\(Backup\s*\d+\)$", "", c.get("name", ""), flags=re.I).strip()
+        ck = norm(base_nm) or base_nm.lower()
+        clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+        if not ck or not clean_u or clean_u in seen_ch_url[ck]:
+            continue
+        seen_ch_url[ck].add(clean_u)
+        role = "Primary" if c.get("is_primary", True) else f"Backup {c.get('backup_index', 1)}"
+        channel_sources_map[ck].append({
+            "channel_name": base_nm,
+            "role": role,
+            "source": c.get("source", "Unknown"),
+            "url": clean_u,
+            "status": "ACTIVE",
+            "quality_score": c.get("quality_score", 0.0),
+        })
+
+    # Also attach known offline/backup URLs for the same channel from items/all_discovered_streams
+    for c in items:
+        base_nm = re.sub(r"\s*\(Backup\s*\d+\)$", "", c.get("name", ""), flags=re.I).strip()
+        ck = norm(base_nm) or base_nm.lower()
+        clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+        if not ck or not clean_u or clean_u in seen_ch_url[ck]:
+            continue
+        seen_ch_url[ck].add(clean_u)
+        b_idx = len([x for x in channel_sources_map[ck] if x["role"] != "Primary"]) + 1
+        channel_sources_map[ck].append({
+            "channel_name": base_nm,
+            "role": f"Backup {b_idx}",
+            "source": c.get("source", "Unknown"),
+            "url": clean_u,
+            "status": "ACTIVE" if c.get("alive") else "OFFLINE",
+            "quality_score": 0.0,
+        })
+
+    channel_source_summary = {}
+    backup_and_recovery_list = []
+
+    for ck, src_list in channel_sources_map.items():
+        # Ensure at most one Primary and ordered Backups
+        prim = [s for s in src_list if s["role"] == "Primary"]
+        bkps = [s for s in src_list if s["role"] != "Primary"]
+        if not prim and bkps:
+            bkps[0]["role"] = "Primary"
+            prim = [bkps[0]]
+            bkps = bkps[1:]
+        ordered = (prim[:1] + bkps[:6])
+        for idx, item in enumerate(ordered):
+            item["role"] = "Primary" if idx == 0 else f"Backup {idx}"
+            if idx > 0 or item["status"] != "ACTIVE":
+                backup_and_recovery_list.append(item)
+
+        act_cnt = sum(1 for s in ordered if s["status"] == "ACTIVE")
+        disp_name = ordered[0]["channel_name"] if ordered else ck
+        channel_source_summary[disp_name] = {
+            "total_sources": len(ordered),
+            "active_sources": act_cnt,
+            "sources": [
+                {"slot": s["role"], "source": s["source"], "status": s["status"]}
+                for s in ordered
+            ],
+        }
+
+    discovery_state["backup_and_recovery"] = backup_and_recovery_list[:6000]
+    save_discovery_state(discovery_state)
+
+    return {
+        "all_discovered_count": len(prev_discovered),
+        "active_channels_count": len(alive_channels),
+        "backup_and_recovery_count": len(backup_and_recovery_list),
+        "channel_source_summary": channel_source_summary,
+    }
+
 # ------------------------------------------------------------------ scrapers
 def extract_ayna_stream_url(payload):
     if not isinstance(payload, dict):
@@ -2861,6 +3027,8 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
         "new_domains_today": new_domains_today,
         "github_playlists_discovered": int(discovery_metrics.get("github_sources_found", 0)),
         "recursive_playlists_discovered": int(discovery_metrics.get("recursive_playlists_found", 0)),
+        "all_discovered_streams": int(discovery_metrics.get("all_discovered_total") or total_channels_found),
+        "backup_and_recovery_streams": int(discovery_metrics.get("backup_and_recovery_total") or offline_cnt),
         "total_channels_found": total_channels_found,
         "new_channels_today": brand_new_channels_today,
         "active_channels": actual_pl_count,
@@ -3052,7 +3220,7 @@ def main():
             c["priority_missing"] = is_prio
             items.append(c)
 
-        items.sort(key=lambda x: (not x.get("priority_missing", False)))
+        items.sort(key=lambda x: (not x.get("priority_missing", False), -regional_discovery_score(x)))
 
         log(f"Total unique BD/Bangla-Hindi/English/Informative/Kids candidate: {len(items)}")
         save_checkpoint(items, checked_feed_urls, original_created_at)
@@ -3206,6 +3374,18 @@ def main():
     CHECKPOINT_FILE.unlink(missing_ok=True)
     PLAYLIST_BACKUP_SNAPSHOT.unlink(missing_ok=True)
 
+    two_phase_info = build_two_phase_database_and_backups(items, alive, discovery_state)
+    discovery_metrics["all_discovered_total"] = two_phase_info["all_discovered_count"]
+    discovery_metrics["backup_and_recovery_total"] = two_phase_info["backup_and_recovery_count"]
+    log(
+        f"[TwoPhaseEngine] All Discovered: {two_phase_info['all_discovered_count']} | "
+        f"Active: {two_phase_info['active_channels_count']} | "
+        f"Backup & Recovery: {two_phase_info['backup_and_recovery_count']}"
+    )
+
+    new_hist_chs, _ret_chs = compare_with_historical_discovery(alive, discovery_state)
+    if new_hist_chs:
+        log(f"[HistoricalDiscoveryDB] {len(new_hist_chs)} ti notun channel ager database er sathe tulona kore chihnhito hoyeche.")
     recovered_count = sum(1 for c in alive if c.get("from_dead_recovery"))
     if not raw_pool_count:
         raw_pool_count = len(items)
