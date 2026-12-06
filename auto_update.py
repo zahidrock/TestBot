@@ -6,7 +6,8 @@ Features:
 - Recursive sub-playlist discovery for deeper active channel harvesting
 - Logo-free lightweight M3U output for faster parsing and cleaner player UI
 - Unlimited high-speed backup links per channel (MAX_LINKS_PER_CHANNEL = None), sorted fastest-first
-- Strict Speed & Throughput Gate: drops slow/buffering streams (manifest latency > 2.2s or chunk throughput < 25 KB/s)
+- Strict Speed & Throughput Gate: drops slow/buffering streams (manifest latency > 2.8s or chunk throughput < 20 KB/s)
+- Strict Auth/Status Gate: immediately drops HTTP 401 Unauthorized / 403 Forbidden / 404 / 410 / 451 streams
 - Official Channel Name Enrichment from 'iptv-org/api/channels.json' + AynaOTT Catalog
 - Dedicated 'Kids & Animation' & 'Informative' groups alongside BD, Bangla/Hindi India, English & Sports
 - Active Pool vs. Sleeping Pool sync ('source_health.json' & 'sleeping_sources.json')
@@ -229,7 +230,7 @@ DROP_SUBSTRING_KEYWORDS = (
 HOST_TEMP_COOLDOWN = {}
 HOST_ISSUE_COUNTS = Counter()
 HOST_COOLDOWN_LOCK = threading.Lock()
-HOST_COOLDOWN_SECONDS = 900  # 15 mins temporary cool-down on repeated 403/429/timeout
+HOST_COOLDOWN_SECONDS = 900  # 15 mins temporary cool-down on repeated 401/403/429/timeout
 
 
 def is_host_in_cooldown(host):
@@ -247,7 +248,7 @@ def record_host_issue(host, reason_str=""):
     if not host:
         return
     low_r = (reason_str or "").lower()
-    if any(k in low_r for k in ("403", "429", "timeout", "timed out")):
+    if any(k in low_r for k in ("401", "403", "429", "timeout", "timed out")):
         with HOST_COOLDOWN_LOCK:
             HOST_ISSUE_COUNTS[host] += 1
             if HOST_ISSUE_COUNTS[host] >= 4:
@@ -629,21 +630,18 @@ def extract_jagobd_streams_from_text(text_blob):
         .replace("&amp;", "&")
     )
 
-    # 1. JS array join patterns (single/double/backtick quotes, optional whitespace)
     for _fn, arr in re.findall(
-            r"function\s+\w+\s*\([^)]*\)\s*\{[^\}]*?return\s*\(?\s*\[([^\]]+)\]\s*\.join\(\s*[\x27\"\`][^\x27\"\`]*[\x27\"\`]\s*\)\s*\)?",
+            r"function\s+\w+\s*\([^)]*\)\s*\{[^\}]*?return\s*\(?\s*\[([^\]]+)\]\s*\.join\(\s*[\x27\"`][^\x27\"`]*[\x27\"`]\s*\)\s*\)?",
             unescaped, re.S | re.I):
         val = "".join(x.strip().strip('\'"`') for x in arr.split(",")).strip()
         if ".m3u8" in val or ".stream" in val:
             found.append(val)
 
-    # 2. Direct stream URLs (.m3u8 / .stream) inside quotes, attributes, or JSON
     for m_url in re.findall(
             r"(?:https?:)?//[^\s\x27\"<>\`\\)]+?\.(?:m3u8|stream)(?:\?[^\s\x27\"<>\`\\)]*)?",
             unescaped, re.I):
         found.append(m_url.strip())
 
-    # 3. Base64-encoded stream strings if any
     for b64 in re.findall(r"[A-Za-z0-9+/=]{24,}", unescaped):
         try:
             import base64
@@ -1128,14 +1126,16 @@ def check_stream(raw_url, timeout=CHECK_TIMEOUT):
                 lat = time.time() - t0
 
                 if lat > MAX_MANIFEST_LATENCY:
-                    return False, lat, "slow manifest (>2.2s)", ua, "", 0.0
+                    return False, lat, "slow manifest (>2.8s)", ua, "", 0.0
 
                 if r.status not in (200, 206):
+                    if r.status in (401, 403):
+                        return False, 0, f"HTTP {r.status}", ua, "", 0.0
                     reason = f"HTTP {r.status}"
                     continue
-                if ("<html" in low or "<body" in low) and "#extm3u" not in low:
-                    reason = "html page (block/login)"
-                    continue
+
+                if ("<html" in low or "<body" in low or "401 unauthorized" in low or "authentication failed" in low) and "#extm3u" not in low:
+                    return False, 0, "html/auth page (block/login)", ua, "", 0.0
 
                 if "#ext-x-endlist" in low:
                     return False, 0, "VOD m3u8 (ENDLIST)", ua, "", 0.0
@@ -1165,9 +1165,9 @@ def check_stream(raw_url, timeout=CHECK_TIMEOUT):
         except urllib.error.HTTPError as e:
             reason = f"HTTP {e.code}"
             record_host_issue(host, reason)
-            if e.code in (404, 410, 451):
+            if e.code in (401, 403, 404, 410, 451):
                 return False, 0, reason, ua, "", 0.0
-            if e.code in (401, 403, 429) and idx + 1 < len(uas):
+            if e.code == 429 and idx + 1 < len(uas):
                 continue
         except urllib.error.URLError as e:
             msg = str(e.reason)
@@ -1653,8 +1653,6 @@ def classify_by_language_and_name(c):
             or (detected_lang == "ben" and re.search(r"\b(india|indian|west bengal|kolkata)\b", lgroup))):
         return "Bangla Music" if music else "Bangla (India)"
 
-    # Trusted BD sources (AynaOTT, JagoBD, .bd, gpcdn.net) take priority for BD channels
-    # before generic English/India keyword checks (e.g., prevents BD "News 24" from being misclassified as India "News24")
     is_trusted_bd_source = (
         c.get("source") in ("AynaOTT", "JagoBD")
         or ".bd" in ltvg
@@ -1963,7 +1961,6 @@ def load_m3u_candidates_from_path(path, source_tag="ExistingPlaylist"):
     return out
 
 
-
 def load_existing_playlist_candidates():
     return load_m3u_candidates_from_path(OUTPUT, source_tag="ExistingPlaylist")
 
@@ -1996,7 +1993,6 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
     if not custom_names:
         return
 
-    # Collect live URLs verified in this run
     live_url_to_item = {}
     for c in alive_channels:
         clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
@@ -2012,7 +2008,6 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
                     c_copy["group"] = "Bangladesh"
                 live_url_to_item[clean_u] = c_copy
 
-    # Candidate links ONLY from playlist.m3u and Dead_channels_backup.m3u
     main_pl_cands = load_m3u_candidates_from_path(OUTPUT, source_tag="ExistingPlaylist")
     dead_backup_cands = load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry")
 
@@ -2048,7 +2043,6 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
             clean_u = clean_stream_url(cand.get("url", "").split("|")[0].strip())
             if not clean_u or clean_u in seen_custom_urls:
                 continue
-            # Only move into custom playlist if confirmed alive in this check cycle
             if clean_u in live_url_to_item:
                 seen_custom_urls.add(clean_u)
                 item = dict(live_url_to_item[clean_u])
@@ -2059,7 +2053,6 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
 
         if found_for_ch:
             matched_custom.extend(found_for_ch)
-            # If the live link moved to custom playlist is not in main playlist, also add it to main playlist
             for m_item in found_for_ch:
                 m_u = clean_stream_url(m_item.get("url", "").split("|")[0].strip())
                 if m_u and m_u not in main_url_set:
@@ -2087,7 +2080,6 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
     else:
         MISSING_CUSTOM_FILE.unlink(missing_ok=True)
 
-    # Remove from Dead_channels_backup.m3u ONLY if the live link actually moved into custom_playlist.m3u
     moved_custom_urls = {
         clean_stream_url(x.get("url", "").split("|")[0].strip())
         for x in matched_custom
@@ -2103,6 +2095,7 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
         else:
             DEAD_CHANNELS_BACKUP.unlink(missing_ok=True)
         log(f"[DeadBackup-Cleaned] {len(moved_custom_urls)} ti sochol link {DEAD_CHANNELS_BACKUP} theke custom playlist e sthanantor kora holo.")
+
 
 def main():
     start_time = time.time()
@@ -2242,7 +2235,7 @@ def main():
     log("Language & Category wise high-speed channel: " + ", ".join(f"{g}: {n}" for g, n in cnt.most_common()))
 
     # Separate dead/slow links from this check cycle and track retry attempts.
-    # If a dead link still fails after MAX_DEAD_RETRY_RUNS search cycles, remove it permanently.
+    # Drop HTTP 401/403 unauthorized links immediately so expired credentials don't bloat dead backup.
     retry_state = load_dead_retry_state()
     alive_clean_urls = {clean_stream_url(c["url"].split("|")[0].strip()) for c in alive}
     for au in alive_clean_urls:
@@ -2257,6 +2250,11 @@ def main():
             continue
         clean_u = clean_stream_url(c["url"].split("|")[0].strip())
         if not clean_u or clean_u in alive_clean_urls or clean_u in seen_dead:
+            continue
+        reason_str = c.get("reason", "dead")
+        if reason_str in ("HTTP 401", "HTTP 403", "html/auth page (block/login)"):
+            retry_state.pop(clean_u, None)
+            permanently_dropped_count += 1
             continue
         grp = classify_by_language_and_name(c)
         if grp not in ALLOWED_GROUPS:
@@ -2275,7 +2273,7 @@ def main():
 
         retry_state[clean_u] = {
             "fail_runs": new_fails,
-            "last_reason": c.get("reason", "dead"),
+            "last_reason": reason_str,
             "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
         }
 
@@ -2292,7 +2290,6 @@ def main():
         if not is_garbage_channel_name(c_copy["name"]):
             dead_entries.append(c_copy)
 
-    # Prune stale entries from retry_state that are no longer in dead_entries
     valid_dead_urls = {clean_stream_url(d["url"].split("|")[0].strip()) for d in dead_entries}
     for k in list(retry_state.keys()):
         if k not in valid_dead_urls:
@@ -2300,7 +2297,7 @@ def main():
 
     save_dead_retry_state(retry_state)
     if permanently_dropped_count:
-        log(f"[Dead-Expired] {MAX_DEAD_RETRY_RUNS} ti poroborti search e active na paoay {permanently_dropped_count} ti dead link permanently remove kora holo.")
+        log(f"[Dead-Expired] {permanently_dropped_count} ti expired/401/dead link permanently remove kora holo.")
 
     if dead_entries:
         dead_entries.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else 99, c["name"].lower()))
