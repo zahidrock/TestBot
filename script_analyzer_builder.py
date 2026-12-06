@@ -1,6 +1,6 @@
 """
 Script-Only Harvester & Autonomous Scraper Builder
-- Collects scraper scripts (.py, .js, .sh, .php, .ts) from GitHub, GitLab, and Codeberg
+- Collects scraper scripts (.py, .js, .sh, .php, .ts) from GitHub, GitLab, Codeberg, and discovered repos
 - Ignores `.m3u` / `.m3u8` playlist files completely (does not harvest links from others' playlists)
 - Extracts scraping patterns: HTTP headers/User-Agents, JSON/API/web endpoints, and parsing hints
 - Generates a standalone runnable Python collector script `synthesized_channel_scraper.py`
@@ -16,6 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
@@ -23,6 +24,7 @@ ENABLE_GITHUB_API = os.getenv("ENABLE_GITHUB_API", "1").strip().lower() in ("1",
 
 OUT_REPORT_JSON = Path("analyzed_scripts_report.json")
 OUT_SCRAPER_PY = Path("synthesized_channel_scraper.py")
+DISCOVERED_JSON = Path("discovered_sources.json")
 SLOT_STATE_JSON = Path("search_slot_state.json")
 TOTAL_SLOTS = 6
 
@@ -52,6 +54,10 @@ SCRIPT_QUERIES = [
     "live tv scraper",
     "m3u playlist generator python",
     "ott stream python",
+    "xtream iptv python",
+    "hls m3u8 parser python",
+    "iptv checker python",
+    "bangladesh live tv m3u8",
 ]
 
 SCRIPT_FILENAMES = (
@@ -68,6 +74,8 @@ SCRIPT_FILENAMES = (
     "m3u.py",
     "playlist.py",
     "run.py",
+    "discover.py",
+    "harvest.py",
     "index.js",
     "scraper.js",
     "server.js",
@@ -102,6 +110,7 @@ EXCLUDED_DOMAINS = (
 
 PLAYLIST_LIKE_SUFFIXES = (".m3u", ".m3u8", ".pls", ".xspf")
 
+
 def log(msg):
     print(msg, flush=True)
 
@@ -118,26 +127,25 @@ def get_current_slot_idx():
         return 0
 
 
-def slot_slice(items, slot_idx, slots=TOTAL_SLOTS, min_keep=1):
+def slot_window(items, slot_idx, slots=TOTAL_SLOTS, window_size=3):
+    """Returns a rotating window of items so every slot gets multiple diverse queries/keywords."""
     if not items:
         return []
     total = len(items)
-    if total <= min_keep:
+    if total <= window_size:
         return list(items)
-    base_size, extra = divmod(total, slots)
-    start = slot_idx * base_size + min(slot_idx, extra)
-    end = start + base_size + (1 if slot_idx < extra else 0)
-    sliced = items[start:end]
-    if not sliced:
-        sliced = [items[slot_idx % total]]
-    return sliced
+    start = (slot_idx * max(1, total // slots)) % total
+    out = []
+    for i in range(window_size):
+        out.append(items[(start + i) % total])
+    return out
 
 
 def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000, pause_tracker=None):
     if pause_tracker and time.time() < pause_tracker.get("until", 0.0):
         return ""
     try:
-        time.sleep(random.uniform(0.4, 0.9))
+        time.sleep(random.uniform(0.25, 0.65))
         req = urllib.request.Request(url, headers=headers or {"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
             if pause_tracker:
@@ -147,7 +155,7 @@ def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000, pause_trac
         if pause_tracker and e.code in (403, 429):
             pause_tracker["streak"] = pause_tracker.get("streak", 0) + 1
             ra = int(e.headers.get("Retry-After", 0) or 0)
-            cool = min(max(ra, 30) if ra > 0 else 45, 70)
+            cool = min(max(ra, 25) if ra > 0 else 40, 65)
             pause_tracker["until"] = time.time() + cool
             log(f"[Safe-Pause {e.code}] script analyzer -> {cool}s cool-down.")
         return ""
@@ -174,6 +182,8 @@ def looks_like_scraper_script(code_txt):
     if not code_txt or len(code_txt.strip()) < 40:
         return False
     low = code_txt.lower()
+    if "#extm3u" in low and "def " not in low and "function " not in low:
+        return False
     markers = (
         "def ", "function ", "requests", "urllib", "httpx", "aiohttp",
         "fetch(", "axios", "re.findall", "re.search", "beautifulsoup",
@@ -182,27 +192,45 @@ def looks_like_scraper_script(code_txt):
     return any(m in low for m in markers)
 
 
+def _probe_single_raw_url(repo_label, fname, raw_url, timeout=7):
+    txt = http_get_text(raw_url, headers={"User-Agent": UA}, timeout=timeout)
+    if looks_like_scraper_script(txt):
+        return {
+            "repo": repo_label,
+            "file": fname,
+            "url": raw_url,
+            "code": txt,
+        }
+    return None
+
+
 def fetch_github_script_from_repo(full_name, default_branch="main", gh_pause=None):
     if gh_pause and time.time() < gh_pause.get("until", 0.0):
-        return None
+        return []
     branches = []
     for b in (default_branch, "main", "master"):
         if b and b not in branches:
             branches.append(b)
-    for br in branches:
-        for fname in SCRIPT_FILENAMES[:8]:
+
+    candidate_urls = []
+    for br in branches[:2]:
+        for fname in SCRIPT_FILENAMES[:12]:
             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                 continue
-            raw_url = f"https://raw.githubusercontent.com/{full_name}/{br}/{fname}"
-            code_txt = http_get_text(raw_url, headers={"User-Agent": UA}, timeout=8)
-            if looks_like_scraper_script(code_txt):
-                return {
-                    "repo": full_name,
-                    "file": fname,
-                    "url": raw_url,
-                    "code": code_txt,
-                }
-    return None
+            candidate_urls.append((fname, f"https://raw.githubusercontent.com/{full_name}/{br}/{fname}"))
+
+    found = []
+    seen_u = set()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futs = {pool.submit(_probe_single_raw_url, full_name, fn, ru): (fn, ru) for fn, ru in candidate_urls}
+        for fut in as_completed(futs):
+            res = fut.result()
+            if res and res["url"] not in seen_u:
+                seen_u.add(res["url"])
+                found.append(res)
+                if len(found) >= 2:
+                    break
+    return found
 
 
 def collect_scripts_from_github(slot_idx, gh_pause):
@@ -212,7 +240,7 @@ def collect_scripts_from_github(slot_idx, gh_pause):
     scripts = []
     seen_repos = set()
 
-    active_queries = slot_slice(SCRIPT_QUERIES, slot_idx, slots=TOTAL_SLOTS, min_keep=1)
+    active_queries = slot_window(SCRIPT_QUERIES, slot_idx, slots=TOTAL_SLOTS, window_size=3)
     log(f"[Script-Slot {slot_idx + 1}/{TOTAL_SLOTS}] GitHub script queries: {active_queries}")
 
     for q in active_queries:
@@ -220,7 +248,7 @@ def collect_scripts_from_github(slot_idx, gh_pause):
             break
         search_url = (
             f"https://api.github.com/search/repositories"
-            f"?q={urllib.parse.quote(q)}&sort=updated&per_page=15&page=1"
+            f"?q={urllib.parse.quote(q)}&sort=updated&per_page=20&page=1"
         )
         raw = http_get_text(search_url, headers=GH_HEADERS, timeout=15, pause_tracker=gh_pause)
         if not raw:
@@ -230,53 +258,69 @@ def collect_scripts_from_github(slot_idx, gh_pause):
         except Exception:
             continue
 
-        for repo in data.get("items", [])[:4]:
+        items = data.get("items", [])[:8]
+        for repo in items:
             full_name = repo.get("full_name", "")
             branch = repo.get("default_branch", "main")
             if not full_name or full_name in seen_repos:
                 continue
             seen_repos.add(full_name)
-            found_s = fetch_github_script_from_repo(full_name, branch, gh_pause)
-            if found_s:
-                scripts.append(found_s)
-        time.sleep(5.5)
+            found_list = fetch_github_script_from_repo(full_name, branch, gh_pause)
+            for sc in found_list:
+                scripts.append(sc)
+        time.sleep(2.5)
 
     return scripts
 
 
 def collect_scripts_from_discovered_repos(slot_idx, gh_pause):
-    disc_path = Path("discovered_sources.json")
-    if not disc_path.exists():
+    if not DISCOVERED_JSON.exists():
         return []
     scripts = []
     seen_repos = set()
     try:
-        data = json.loads(disc_path.read_text(encoding="utf-8"))
-        gh_bots = [
-            b for b in data.get("bots", [])
-            if b.get("platform", "github") == "github" and (b.get("repo") or "").strip()
-        ]
-        slot_bots = slot_slice(gh_bots, slot_idx, slots=TOTAL_SLOTS, min_keep=3)[:6]
-        for b in slot_bots:
+        data = json.loads(DISCOVERED_JSON.read_text(encoding="utf-8"))
+        candidate_repos = []
+
+        for b in data.get("bots", []):
+            if isinstance(b, dict) and b.get("platform", "github") == "github" and (b.get("repo") or "").strip():
+                candidate_repos.append((b["repo"].strip(), b.get("branch") or "main"))
+
+        for u in (data.get("all_bot_playlists", []) + data.get("all_upstream_sources", [])):
+            if not isinstance(u, str):
+                continue
+            m = re.match(r"https?://raw\.githubusercontent\.com/([^/]+/[^/]+)/([^/]+)/", u.strip())
+            if m:
+                candidate_repos.append((m.group(1), m.group(2)))
+
+        # Deduplicate while preserving order
+        unique_repos = []
+        seen_pairs = set()
+        for r_name, r_br in candidate_repos:
+            key = r_name.lower()
+            if key not in seen_pairs:
+                seen_pairs.add(key)
+                unique_repos.append((r_name, r_br))
+
+        slot_repos = slot_window(unique_repos, slot_idx, slots=TOTAL_SLOTS, window_size=8)
+        for repo_name, br in slot_repos:
             if time.time() < gh_pause.get("until", 0.0):
                 break
-            repo_name = (b.get("repo") or "").strip()
-            if not repo_name or repo_name in seen_repos:
+            if repo_name in seen_repos:
                 continue
             seen_repos.add(repo_name)
-            found_s = fetch_github_script_from_repo(repo_name, b.get("branch") or "main", gh_pause)
-            if found_s:
-                scripts.append(found_s)
-    except Exception:
-        pass
+            found_list = fetch_github_script_from_repo(repo_name, br, gh_pause)
+            scripts.extend(found_list)
+    except Exception as e:
+        log(f"[DiscoveredRepos] script harvest info: {e}")
     return scripts
 
 
 def collect_scripts_from_gitlab_and_codeberg(slot_idx):
     scripts = []
     seen_ns = set()
-    keywords = ["iptv", "m3u8", "bangla tv", "bdix", "live tv"]
-    active_kw = slot_slice(keywords, slot_idx, slots=TOTAL_SLOTS, min_keep=1)
+    keywords = ["iptv", "m3u8", "bangla tv", "bdix", "live tv", "xtream"]
+    active_kw = slot_window(keywords, slot_idx, slots=TOTAL_SLOTS, window_size=2)
 
     for kw in active_kw:
         gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=15&page=1"
@@ -284,7 +328,7 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
         if raw_gl:
             try:
                 projects = json.loads(raw_gl)
-                for p in projects[:5]:
+                for p in projects[:6]:
                     ns = p.get("path_with_namespace", "")
                     if not ns or ns in seen_ns:
                         continue
@@ -292,7 +336,7 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
                     branches = [b for b in (p.get("default_branch"), "main", "master") if b]
                     for br in dict.fromkeys(branches):
                         matched = False
-                        for fname in SCRIPT_FILENAMES[:8]:
+                        for fname in SCRIPT_FILENAMES[:10]:
                             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                                 continue
                             r_url = f"https://gitlab.com/{ns}/-/raw/{br}/{fname}"
@@ -305,16 +349,16 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
                             break
             except Exception:
                 pass
-        time.sleep(2.0)
+        time.sleep(1.2)
 
-    cb_kw = slot_slice(["iptv", "m3u8", "tv", "bdix"], slot_idx, slots=TOTAL_SLOTS, min_keep=1)
+    cb_kw = slot_window(["iptv", "m3u8", "tv", "bdix", "stream"], slot_idx, slots=TOTAL_SLOTS, window_size=2)
     for kw in cb_kw:
         cb_url = f"https://codeberg.org/api/v1/repos/search?q={urllib.parse.quote(kw)}&sort=updated&limit=15"
         raw_cb = http_get_text(cb_url, timeout=12)
         if raw_cb:
             try:
                 res = json.loads(raw_cb)
-                for item in res.get("data", [])[:4]:
+                for item in res.get("data", [])[:6]:
                     fn = item.get("full_name", "")
                     key = f"codeberg:{fn}"
                     if not fn or key in seen_ns:
@@ -323,7 +367,7 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
                     branches = [b for b in (item.get("default_branch"), "main", "master") if b]
                     for br in dict.fromkeys(branches):
                         matched = False
-                        for fname in SCRIPT_FILENAMES[:8]:
+                        for fname in SCRIPT_FILENAMES[:10]:
                             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                                 continue
                             r_url = f"https://codeberg.org/{fn}/raw/branch/{br}/{fname}"
@@ -336,9 +380,10 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
                             break
             except Exception:
                 pass
-        time.sleep(2.0)
+        time.sleep(1.2)
 
     return scripts
+
 
 def analyze_scripts(scripts):
     endpoint_counter = Counter()
