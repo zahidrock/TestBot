@@ -290,7 +290,7 @@ def fetch_official_channel_names():
     id_to_name = {}
     epg_channel_ids = set()
     try:
-        raw = http_get("https://iptv-org.github.io/api/channels.json", timeout=15, max_bytes=15_000_000)
+        raw = http_get("https://iptv-org.github.io/api/channels.json", timeout=20, max_bytes=60_000_000)
         channels = json.loads(raw)
         for ch in channels:
             cid = (ch.get("id") or "").strip()
@@ -304,7 +304,7 @@ def fetch_official_channel_names():
         log(f"[ChannelIntel] channels.json fetch info: {e}")
 
     try:
-        g_raw = http_get("https://iptv-org.github.io/api/guides.json", timeout=15, max_bytes=15_000_000)
+        g_raw = http_get("https://iptv-org.github.io/api/guides.json", timeout=25, max_bytes=100_000_000)
         guides = json.loads(g_raw)
         for g in guides:
             gcid = (g.get("channel") or "").strip().lower()
@@ -983,7 +983,7 @@ def scrape_iptv_org_base():
             res.append({**c, "group": "Sports" if "sport" in c.get("group", "").lower() else group, "lang": detected_lg})
 
     try:
-        streams_api = json.loads(http_get("https://iptv-org.github.io/api/streams.json", timeout=15, max_bytes=15_000_000))
+        streams_api = json.loads(http_get("https://iptv-org.github.io/api/streams.json", timeout=25, max_bytes=80_000_000))
         for st in streams_api:
             ch_id = st.get("channel") or ""
             st_url = st.get("url") or ""
