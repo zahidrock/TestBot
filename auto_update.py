@@ -676,6 +676,11 @@ def extract_jagobd_streams_from_text(text_blob):
         if ".m3u8" in val or ".stream" in val:
             found.append(val)
 
+    for _key, m_val in re.findall(
+            r"""(?:file|source|src|stream(?:_?url)?|hls|m3u8)\s*[:=]\s*[\x27\"`]((?:https?:)?//[^\x27\"`\s]+?\.(?:m3u8|stream)(?:[^\x27\"`\s]*)?)[\x27\"`]""",
+            unescaped, re.I):
+        found.append(m_val.strip())
+
     for m_url in re.findall(
             r"(?:https?:)?//[^\s\x27\"<>\`\\)]+?\.(?:m3u8|stream)(?:\?[^\s\x27\"<>\`\\)]*)?",
             unescaped, re.I):
@@ -773,7 +778,20 @@ def scrape_jagobd():
                             max_bytes=2_000_000,
                         )
                         streams.extend(extract_jagobd_streams_from_text(eh))
-                        for scr in re.findall(r"<script[^>]+src=[\x27\"]([^\x27\"]+)[\x27\"]", eh, re.I)[:4]:
+                        if not streams:
+                            for sub_ifr in re.findall(r"<iframe[^>]+src=[\x27\"]([^\x27\"]+)[\x27\"]", eh, re.I)[:3]:
+                                sub_u = sub_ifr.replace("&amp;", "&").strip()
+                                if sub_u.startswith("//"):
+                                    sub_u = "https:" + sub_u
+                                elif sub_u.startswith("/"):
+                                    sub_u = urllib.parse.urljoin(ifr_clean, sub_u)
+                                if sub_u.startswith("http"):
+                                    try:
+                                        sub_eh = http_get(sub_u, headers={"User-Agent": UA, "Referer": ifr_clean}, timeout=6, max_bytes=1_000_000)
+                                        streams.extend(extract_jagobd_streams_from_text(sub_eh))
+                                    except Exception:
+                                        pass
+                        for scr in re.findall(r"<script[^>]+src=[\x27\"]([^\x27\"]+)[\x27\"]", eh, re.I)[:8]:
                             scr_u = scr.replace("&amp;", "&").strip()
                             if scr_u.startswith("//"):
                                 scr_u = "https:" + scr_u
