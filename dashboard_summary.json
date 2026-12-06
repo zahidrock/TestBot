@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-12-06 15:19:26 UTC",
+  "status": "SUCCESS",
+  "runtime_seconds": 1376,
+  "total_active_streams": 9166,
+  "unique_primary_channels": 5387,
+  "newly_added_streams": 922,
+  "offline_filtered_streams": 58088,
+  "epg_matched_streams": 1560,
+  "verified_public_premium_brand_streams": 722,
+  "category_breakdown": {
+    "English Entertainment": 4161,
+    "Sports": 1178,
+    "Kids & Animation": 954,
+    "India": 802,
+    "Informative": 699,
+    "English Movies": 552,
+    "Bangladesh": 315,
+    "English Music": 190,
+    "Bangla (India)": 138,
+    "Hindi Movies": 112,
+    "Hindi Music": 51,
+    "Bangla Music": 10,
+    "Kolkata Movies": 4
+  },
+  "source_breakdown": {
+    "GitHub": 6844,
+    "ExistingPlaylist": 849,
+    "Web/Git": 618,
+    "FAST-TV": 585,
+    "IPTV-org": 186,
+    "AynaOTT": 57,
+    "DeadBackupRetry": 19,
+    "GitHub-Gist": 7,
+    "WebPaste": 1
+  }
+}
