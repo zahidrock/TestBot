@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-05 17:25:54 UTC",
-  "slot": "6/6",
-  "fresh_scripts_this_run": 0,
-  "total_scripts_analyzed": 1,
+  "updated_at": "2026-12-06 01:51:38 UTC",
+  "slot": "1/6",
+  "fresh_scripts_this_run": 2,
+  "total_scripts_analyzed": 2,
   "learned_techniques": {
-    "json_api_parsing": 16,
+    "json_api_parsing": 17,
     "concurrent_fetching": 10,
     "regex_extraction": 4,
     "html_dom_parsing": 4
   },
   "learned_endpoints_count": 35,
   "learned_endpoints": [
+    "https://webtv.nettv.com.np/",
+    "https://webtv.nettv.com.np",
+    "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
+    "https://ott-livetv-resources.geniustv.geniussystems.com.np/subscriber/livetv/v1/namespaces/",
     "https://livetvmax.com/channels/videoland-sports/",
     "https://livetvmax.com/channels/elta-sports1/",
     "https://livetvmax.com/channels/elta-sports2/",
     "https://livetvmax.com/channels/dazn1/",
     "https://livetvmax.com/channels/dazn2/",
-    "https://webtv.nettv.com.np/",
-    "https://webtv.nettv.com.np",
-    "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
-    "https://ott-livetv-resources.geniustv.geniussystems.com.np/subscriber/livetv/v1/namespaces/",
     "https://thetvapp.to",
     "http://drewlive24.duckdns.org",
     "https://v2.redeitv.com.br/channels?sort=recent",
@@ -49,9 +49,18 @@
   ],
   "scripts": [
     {
-      "repo": "amekusa03/GroupieMp3",
+      "repo": "JOGINDHARR/Net-Tv-Iptv-Playlist",
       "file": "main.py",
-      "source_url": "https://raw.githubusercontent.com/amekusa03/GroupieMp3/main/main.py",
+      "source_url": "https://raw.githubusercontent.com/JOGINDHARR/Net-Tv-Iptv-Playlist/main/main.py",
+      "techniques": [
+        "json_api_parsing"
+      ],
+      "extracted_endpoints_count": 4
+    },
+    {
+      "repo": "ICEZOMBIE-m3u/xmltv-m3u-generator",
+      "file": "main.py",
+      "source_url": "https://raw.githubusercontent.com/ICEZOMBIE-m3u/xmltv-m3u-generator/master/main.py",
       "techniques": [],
       "extracted_endpoints_count": 0
     }

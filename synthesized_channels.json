@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05 17:26:04 UTC",
-  "total": 1363,
+  "updated_at": "2026-12-06 01:51:49 UTC",
+  "total": 1361,
   "channels": [
     {
       "name": "65D32Fee",
@@ -20,11 +20,6 @@
     {
       "name": "Junior5083",
       "url": "https://Stmv1.samcast.com.br/junior5083/junior5083/playlist.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
-      "name": "Lvw9375 6I0Wpbchyc",
-      "url": "https://cdn.live.br1.jmvstream.com/w/LVW-9375/LVW9375_6i0wPBCHYc/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -188,7 +183,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 38",
+      "name": "Channel 37",
       "url": "https://sbtnews.maissbt.com/3.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -278,7 +273,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 56",
+      "name": "Channel 55",
       "url": "https://www.latinasat.com.br/hls/live/stream/index.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -610,11 +605,6 @@
     {
       "name": "Tvmarajoara",
       "url": "https://tv02.zas.media:1936/tvmarajoara/tvmarajoara/playlist.m3u8",
-      "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
-    },
-    {
-      "name": "Operacaotbomt.Com",
-      "url": "https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
@@ -1103,7 +1093,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 221",
+      "name": "Channel 219",
       "url": "https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
@@ -1333,7 +1323,7 @@
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
     {
-      "name": "Channel 267",
+      "name": "Channel 265",
       "url": "https://player.twitch.tv/?channel=prismaTVofc&parent=playlist.m3u8",
       "source_endpoint": "https://v2.redeitv.com.br/channels?sort=recent"
     },
