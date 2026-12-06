@@ -1,4 +1,4 @@
-name: IPTV Multi-Engine Auto Update
+name: TestBot V2 Autonomous IPTV Pipeline
 
 on:
   schedule:
@@ -23,31 +23,95 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Repo Hygiene, Harvesters & Scraper Builder
+      - name: Restore Runtime State & 24h Stream History Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            stream_history.json
+            source_health.json
+            sleeping_sources.json
+            dead_retry_state.json
+            check_checkpoint.json
+            analyzed_scripts_report.json
+            search_slot_state.json
+          key: testbot-v2-state-${{ github.run_id }}
+          restore-keys: |
+            testbot-v2-state-
+
+      - name: Verify Required Scripts Exist
+        run: |
+          test -f auto_update.py
+          test -f script_analyzer_builder.py
+
+      - name: Run Script-Only Scraper Builder & Synthesized Collector
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python repo_security_and_hygiene.py || true
-          python deep_playlist_harvester.py || true
-          python premium_channel_research.py || true
-          python advanced_api_scraper.py || true
-          python script_analyzer_builder.py || true
+          python script_analyzer_builder.py
+          python synthesized_channel_scraper.py
 
-      - name: Run Main Updater & Playlist Health Monitor
+      - name: Run TestBot V2 Main Engine
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAX_RUNTIME_SECONDS: "8400"
+          STRICT_SSL: "0"
         run: |
           python auto_update.py
-          python playlist_health_monitor.py
 
-      - name: Commit and Push Updated Playlist
+      - name: Automated Regression & Sanity Gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          pl = Path("playlist.m3u")
+          assert pl.exists(), "Regression FAIL: playlist.m3u missing!"
+          txt = pl.read_text(encoding="utf-8", errors="ignore")
+          lines = [ln.strip() for ln in txt.splitlines() if ln.strip()]
+          assert lines and lines[0].startswith("#EXTM3U"), "Regression FAIL: invalid #EXTM3U header!"
+
+          extinf_cnt = sum(1 for ln in lines if ln.startswith("#EXTINF"))
+          assert extinf_cnt >= 20, f"Regression FAIL: too few channels ({extinf_cnt})!"
+
+          bad_leaks = [
+              ln for ln in lines
+              if ln.startswith(("http://", "https://"))
+              and any(k in ln.lower() for k in ("401", "unauthorized", "login"))
+          ]
+          assert not bad_leaks, f"Regression FAIL: found {len(bad_leaks)} auth/401 URL leaks!"
+
+          dash = Path("dashboard_summary.json")
+          assert dash.exists(), "Regression FAIL: dashboard_summary.json missing!"
+          d = json.loads(dash.read_text(encoding="utf-8"))
+          assert d.get("total_active_streams", 0) == extinf_cnt, "Regression FAIL: dashboard count mismatch!"
+          print(f"[Regression PASS] playlist.m3u verified: {extinf_cnt} channels, 0 auth leaks.")
+          PY
+
+      - name: Upload Diagnostics & Large Runtime Reports as Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testbot-v2-runtime-reports-${{ github.run_number }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            source_report.txt
+            dead_links_backup.m3u
+            Dead_channels_backup.m3u
+            stream_history.json
+            source_health.json
+            sleeping_sources.json
+            dead_retry_state.json
+            analyzed_scripts_report.json
+
+      - name: Commit and Push Clean Production Outputs Only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm --cached -r --ignore-unmatch discovered_sources.json source_health.json sleeping_sources.json stream_history.json dead_retry_state.json check_checkpoint.json bot_report.txt source_report.txt dead_links_backup.m3u Dead_channels_backup.m3u analyzed_scripts_report.json synthesized_channels.json synthesized_channel_scraper_full.txt .playlist_last_good.m3u || true
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update IPTV playlist and multi-engine outputs"
+            git commit -m "chore(testbot-v2): update verified IPTV playlist & dashboard"
             git pull --rebase origin main || true
             git push
           else
