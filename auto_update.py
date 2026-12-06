@@ -1,5 +1,5 @@
 """
-TestBot V2 — Unified Autonomous Global Live TV IPTV Engine (Zero File-Bloat Edition)
+TestBot V8 — Autonomous Global Live TV IPTV Engine (Permanent Discovery & Recovery Edition)
 Integrated Modules inside single file:
 1. Deep Source Intelligence & Multi-Feed Harvester (AynaOTT, JagoBD, FAST/OTT, BDIX, IPTV-org, Discovered APIs/Feeds)
 2. Multi-Time Stream Validator (24-hour rolling check history across 3-5 runs to prevent false offline drops)
@@ -36,7 +36,7 @@ README_FILE = Path("README.md")
 PLAYLIST_BACKUP_SNAPSHOT = Path(".playlist_last_good.m3u")
 
 HISTORY_WINDOW_SECONDS = 86400  # 24-hour rolling availability window
-MAX_BACKUPS_PER_CHANNEL = 3
+MAX_BACKUPS_PER_CHANNEL = 25
 
 MIN_WORKERS = 40
 INITIAL_WORKERS = 85
@@ -591,12 +591,12 @@ def load_discovery_state():
 
 def save_discovery_state(state):
     try:
-        state["known_repositories"] = list(dict.fromkeys(state.get("known_repositories", [])))[-4000:]
-        state["known_playlists"] = list(dict.fromkeys(state.get("known_playlists", [])))[-8000:]
-        state["known_endpoints"] = list(dict.fromkeys(state.get("known_endpoints", [])))[-4000:]
-        state["known_sources"] = list(dict.fromkeys(state.get("known_sources", [])))[-12000:]
-        state["known_domains"] = list(dict.fromkeys(state.get("known_domains", [])))[-4000:]
-        state["known_channel_keys"] = list(dict.fromkeys(state.get("known_channel_keys", [])))[-15000:]
+        state["known_repositories"] = list(dict.fromkeys(state.get("known_repositories", [])))
+        state["known_playlists"] = list(dict.fromkeys(state.get("known_playlists", [])))
+        state["known_endpoints"] = list(dict.fromkeys(state.get("known_endpoints", [])))
+        state["known_sources"] = list(dict.fromkeys(state.get("known_sources", [])))
+        state["known_domains"] = list(dict.fromkeys(state.get("known_domains", [])))
+        state["known_channel_keys"] = list(dict.fromkeys(state.get("known_channel_keys", [])))
         tmp_p = DISCOVERY_STATE_FILE.with_suffix(".tmp")
         tmp_p.write_text(json.dumps(state), encoding="utf-8")
         tmp_p.replace(DISCOVERY_STATE_FILE)
@@ -823,7 +823,7 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             bkps[0]["role"] = "Primary"
             prim = [bkps[0]]
             bkps = bkps[1:]
-        ordered = (prim[:1] + bkps[:6])
+        ordered = (prim[:1] + bkps[:25])
         for idx, item in enumerate(ordered):
             item["role"] = "Primary" if idx == 0 else f"Backup {idx}"
             if idx > 0 or item["status"] != "ACTIVE":
@@ -840,7 +840,7 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             ],
         }
 
-    discovery_state["backup_and_recovery"] = backup_and_recovery_list[:6000]
+    discovery_state["backup_and_recovery"] = backup_and_recovery_list
     save_discovery_state(discovery_state)
 
     return {
@@ -3312,25 +3312,14 @@ def main():
         clean_u = clean_stream_url(c["url"].split("|")[0].strip())
         if not clean_u or clean_u in alive_clean_urls or clean_u in seen_dead:
             continue
-        reason_str = c.get("reason", "dead")
-        if reason_str in ("HTTP 401", "HTTP 403", "html/auth page (block/login)"):
-            retry_state.pop(clean_u, None)
-            permanently_dropped_count += 1
-            continue
+        reason_str = c.get("reason", "offline/recovery")
         grp = classify_by_language_and_name(c)
         if grp not in ALLOWED_GROUPS:
-            if c.get("priority_missing"):
-                grp = "Bangladesh"
-            else:
-                continue
+            grp = "Bangladesh" if c.get("priority_missing") else "Others"
         seen_dead.add(clean_u)
 
         prev_fails = int(retry_state.get(clean_u, {}).get("fail_runs", 0) or 0)
         new_fails = prev_fails + 1
-        if new_fails > MAX_DEAD_RETRY_RUNS:
-            retry_state.pop(clean_u, None)
-            permanently_dropped_count += 1
-            continue
 
         retry_state[clean_u] = {
             "fail_runs": new_fails,
