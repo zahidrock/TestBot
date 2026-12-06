@@ -2226,9 +2226,19 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
         reliability_score = max(0.0, 15.0 - src_rank)
         epg_bonus = 2.0 if has_epg else 0.0
 
-        total_score = round(avail_score + speed_score + stability_score + reliability_score + epg_bonus, 2)
+        # Multi-Time Stability Gate (3-5 checks):
+        # 1) If a stream has been checked >=3 times in 24h and fails >40% of the time, drop it as unstable.
+        # 2) Streams verified across >=3 checks with >=66% uptime get a Verified Stable boost over 1-check streams.
+        if total_c >= 3 and avail_ratio < 0.60:
+            continue
+
+        verified_stable = total_c >= 3 and avail_ratio >= 0.66
+        stability_bonus = 12.0 if verified_stable else (4.0 if total_c == 2 and ok_c == 2 else 0.0)
+
+        total_score = round(avail_score + speed_score + stability_score + reliability_score + epg_bonus + stability_bonus, 2)
         c["avail_24h"] = round(avail_ratio * 100.0, 1)
         c["checks_24h"] = total_c
+        c["verified_stable"] = verified_stable
         c["has_epg"] = has_epg
         c["rank_score"] = total_score
 
@@ -2323,8 +2333,43 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec):
     )
 
 
+
+
+def ensure_repo_gitignore():
+    gi = Path(".gitignore")
+    rules = [
+        "*.tmp",
+        "__pycache__/",
+        "*.pyc",
+        "check_checkpoint.json",
+        "stream_history.json",
+        "source_health.json",
+        "dead_retry_state.json",
+        "discovered_sources.json",
+        "analyzed_scripts_report.json",
+        "synthesized_channels.json",
+        "synthesized_channel_scraper_full.txt",
+        "bot_report.txt",
+        "source_report.txt",
+        "dead_links_backup.m3u",
+        "Dead_channels_backup.m3u",
+        ".playlist_last_good.m3u",
+    ]
+    existing = gi.read_text(encoding="utf-8", errors="ignore").splitlines() if gi.exists() else []
+    existing_set = {ln.strip() for ln in existing if ln.strip()}
+    added = False
+    for r in rules:
+        if r not in existing_set:
+            existing.append(r)
+            existing_set.add(r)
+            added = True
+    if added or not gi.exists():
+        gi.write_text("\n".join(existing).rstrip() + "\n", encoding="utf-8")
+
+
 def main():
     start_time = time.time()
+    ensure_repo_gitignore()
     create_playlist_snapshot()
     prev_existing = load_existing_playlist_candidates()
     prev_urls = {clean_stream_url(x["url"].split("|")[0].strip()) for x in prev_existing if x.get("url")}
