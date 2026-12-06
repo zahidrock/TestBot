@@ -263,9 +263,14 @@ DEAD_HOST_LOCK = threading.Lock()
 HOST_FAIL_COUNTS = Counter()
 
 # ------------------------------------------------------------------ http
+STRICT_SSL = os.getenv("STRICT_SSL", "0").strip().lower() in ("1", "true", "yes")
 SSL_CTX = ssl.create_default_context()
-SSL_CTX.check_hostname = False
-SSL_CTX.verify_mode = ssl.CERT_NONE
+if STRICT_SSL:
+    SSL_CTX.check_hostname = True
+    SSL_CTX.verify_mode = ssl.CERT_REQUIRED
+else:
+    SSL_CTX.check_hostname = False
+    SSL_CTX.verify_mode = ssl.CERT_NONE
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
 PAY_UAS = (
@@ -358,6 +363,22 @@ def clean_display_name(raw_name):
 
 
 # ------------------------------------------------------------------ URL converter & m3u parse
+def canonicalize_stream_url(raw_url):
+    """Normalizes stream URLs so equivalent mirrors/query variants map cleanly."""
+    if not raw_url:
+        return ""
+    base_u = raw_url.split("|", 1)[0].strip()
+    cleaned = clean_stream_url(base_u)
+    try:
+        parsed = urllib.parse.urlparse(cleaned)
+        scheme = (parsed.scheme or "https").lower()
+        host = (parsed.netloc or "").lower().removeprefix("www.")
+        path = re.sub(r"/+", "/", parsed.path or "/")
+        return f"{scheme}://{host}{path}"
+    except Exception:
+        return cleaned
+
+
 def clean_stream_url(url):
     if not url:
         return ""
@@ -2114,8 +2135,6 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
         log(f"[DeadBackup-Cleaned] {len(moved_custom_urls)} ti sochol link {DEAD_CHANNELS_BACKUP} theke custom playlist e sthanantor kora holo.")
 
 
-
-
 # ------------------------------------------------------------------ TestBot V2: Multi-Time Validator, Ranking, Recovery & Dashboard
 PREMIUM_BRAND_RE = re.compile(
     r"\b(hbo|star sports|sony ten|sony sports|ten sports|t sports|willow|eurosport|"
@@ -2226,9 +2245,6 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
         reliability_score = max(0.0, 15.0 - src_rank)
         epg_bonus = 2.0 if has_epg else 0.0
 
-        # Multi-Time Stability Gate (3-5 checks):
-        # 1) If a stream has been checked >=3 times in 24h and fails >40% of the time, drop it as unstable.
-        # 2) Streams verified across >=3 checks with >=66% uptime get a Verified Stable boost over 1-check streams.
         if total_c >= 3 and avail_ratio < 0.60:
             continue
 
@@ -2333,8 +2349,6 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec):
     )
 
 
-
-
 def ensure_repo_gitignore():
     gi = Path(".gitignore")
     rules = [
@@ -2344,6 +2358,7 @@ def ensure_repo_gitignore():
         "check_checkpoint.json",
         "stream_history.json",
         "source_health.json",
+        "sleeping_sources.json",
         "dead_retry_state.json",
         "discovered_sources.json",
         "analyzed_scripts_report.json",
@@ -2420,7 +2435,7 @@ def main():
 
         seen, items = set(), []
         for c in pool:
-            raw = clean_stream_url(c["url"].split("|")[0].strip())
+            raw = canonicalize_stream_url(c["url"])
             is_prio = bool(priority_keys and norm(c.get("name", "")) in priority_keys)
             if not raw:
                 continue
