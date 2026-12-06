@@ -169,6 +169,8 @@ https://tv02.zas.media:1936/tvtudo/tvtudo/playlist.m3u8
 https://cdn.live.br1.jmvstream.com/w/LVW-8410/LVW8410_uiZOVm6vz1/playlist.m3u8
 #EXTINF:-1 tvg-name="Smil:Tvmana Brasil.Smil" group-title="Synthesized",Smil:Tvmana Brasil.Smil
 https://w1.manasat.com:443/tvmana-brasil/smil:tvmana-brasil.smil/playlist.m3u8
+#EXTINF:-1 tvg-name="Redevivaxtv" group-title="Synthesized",Redevivaxtv
+https://video11.logicahost.com.br/redevivaxtv/redevivaxtv/playlist.m3u8
 #EXTINF:-1 tvg-name="Smil:Ktv.Smil" group-title="Synthesized",Smil:Ktv.Smil
 https://w1.manasat.com:443/ktv/smil:ktv.smil/playlist.m3u8
 #EXTINF:-1 tvg-name="Tvpetropolis" group-title="Synthesized",Tvpetropolis
@@ -437,7 +439,7 @@ https://pop.uniquetv.com.br/hls/conexaotv.m3u8
 https://video10.logicahost.com.br/tvbanqueta/tvbanqueta/playlist.m3u8
 #EXTINF:-1 tvg-name="Abc" group-title="Synthesized",Abc
 https://br5093.streamingdevideo.com.br:443/abc/abc/playlist.m3u8
-#EXTINF:-1 tvg-name="Channel 220" group-title="Synthesized",Channel 220
+#EXTINF:-1 tvg-name="Channel 221" group-title="Synthesized",Channel 221
 https://tvgrandenatalhdtv.duckdns.org:3334/hls/live.m3u8
 #EXTINF:-1 tvg-name="Clagpl2" group-title="Synthesized",Clagpl2
 https://stmv1.paineldevideo.com.br/clagpl2/clagpl2/playlist.m3u8
@@ -529,7 +531,7 @@ https://awtv.nuvemplay.live/hls/stream.m3u8
 https://cdn.live.br1.jmvstream.com/webtv/AVJ-15538/playlist/playlist.m3u8
 #EXTINF:-1 tvg-name="Stream" group-title="Synthesized",Stream
 https://40gtv-aovivo.nuvemplay.live/hls/stream.m3u8
-#EXTINF:-1 tvg-name="Channel 266" group-title="Synthesized",Channel 266
+#EXTINF:-1 tvg-name="Channel 267" group-title="Synthesized",Channel 267
 https://player.twitch.tv/?channel=prismaTVofc&parent=playlist.m3u8
 #EXTINF:-1 tvg-name="Megaonetv" group-title="Synthesized",Megaonetv
 https://stmv6.voxtvhd.com.br/megaonetv/megaonetv/playlist.m3u8

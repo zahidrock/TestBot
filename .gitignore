@@ -15,3 +15,4 @@ source_report.txt
 dead_links_backup.m3u
 Dead_channels_backup.m3u
 .playlist_last_good.m3u
+discovery_engine_state.json
