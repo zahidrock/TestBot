@@ -18,6 +18,21 @@ import urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+try:
+    from smart_duplicate_backup import organize_primary_and_backups
+except Exception:
+    organize_primary_and_backups = None
+
+try:
+    from autonomous_learning_engine import run_autonomous_learning
+except Exception:
+    run_autonomous_learning = None
+
+try:
+    from repo_security_and_hygiene import build_ssl_context
+except Exception:
+    build_ssl_context = None
+
 socket.setdefaulttimeout(5)
 
 # ------------------------------------------------------------------ settings
@@ -33,6 +48,9 @@ CUSTOM_CHANNELS_FILE = Path("custom_channels.txt")
 DEAD_CHANNELS_BACKUP = Path("Dead_channels_backup.m3u")
 CUSTOM_PLAYLIST_FILE = Path("custom_playlist.m3u")
 SYNTH_PLAYLIST_FILE = Path("synthesized_channels.m3u")
+HARVESTED_PLAYLIST_FILE = Path("harvested_playlists.m3u")
+PREMIUM_CANDIDATES_FILE = Path("premium_candidates.m3u")
+ADVANCED_API_PLAYLIST_FILE = Path("advanced_api_channels.m3u")
 
 WORKERS = 220
 CHECK_TIMEOUT = 3.0
@@ -260,9 +278,12 @@ DEAD_HOST_LOCK = threading.Lock()
 HOST_FAIL_COUNTS = Counter()
 
 # ------------------------------------------------------------------ http
-SSL_CTX = ssl.create_default_context()
-SSL_CTX.check_hostname = False
-SSL_CTX.verify_mode = ssl.CERT_NONE
+if build_ssl_context is not None:
+    SSL_CTX = build_ssl_context()
+else:
+    SSL_CTX = ssl.create_default_context()
+    SSL_CTX.check_hostname = False
+    SSL_CTX.verify_mode = ssl.CERT_NONE
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
 PAY_UAS = (
@@ -2140,6 +2161,17 @@ def main():
                 log(f"[Synth-Pool] {SYNTH_PLAYLIST_FILE} theke {len(synth_links)} ti link check-pool e neya holo.")
                 pool.extend(synth_links)
 
+        for extra_path, src_tag, log_prefix in (
+            (HARVESTED_PLAYLIST_FILE, "DeepPlaylistHarvester", "Harvest-Pool"),
+            (PREMIUM_CANDIDATES_FILE, "PremiumResearch", "Premium-Pool"),
+            (ADVANCED_API_PLAYLIST_FILE, "AdvancedAPIScraper", "API-Pool"),
+        ):
+            if extra_path.exists():
+                extra_links = load_m3u_candidates_from_path(extra_path, source_tag=src_tag)
+                if extra_links:
+                    log(f"[{log_prefix}] {extra_path} theke {len(extra_links)} ti link check-pool e neya holo.")
+                    pool.extend(extra_links)
+
         priority_keys = load_missing_priority_keys() | {norm(n) for n in load_custom_channel_names() if norm(n)}
         if priority_keys:
             log(f"[Priority-Missing] missing_custom.txt theke {len(priority_keys)} ti missing channel high priority te khoja hocche.")
@@ -2198,6 +2230,11 @@ def main():
         alive.append(c)
 
     update_source_health(checked_feed_urls, alive)
+    if run_autonomous_learning is not None:
+        try:
+            run_autonomous_learning(items, checked_feed_urls)
+        except Exception as e:
+            log(f"[AutonomousLearning] info: {e}")
 
     log(f"High-Speed Alive (Filtered Groups only): {len(alive)} / {len(items)}")
 
@@ -2220,7 +2257,11 @@ def main():
 
     alive = [c for c in alive if not is_garbage_channel_name(c["name"])]
 
-    if MAX_LINKS_PER_CHANNEL:
+    if organize_primary_and_backups is not None:
+        before_pb = len(alive)
+        alive = organize_primary_and_backups(alive, norm, max_backups=3)
+        log(f"[SmartDedup] {before_pb} ti stream -> {len(alive)} ti Primary+Backup stream.")
+    elif MAX_LINKS_PER_CHANNEL:
         before = len(alive)
         alive = dedupe_by_name(alive, MAX_LINKS_PER_CHANNEL)
         log(f"Duplicate naam bad: {before} -> {len(alive)}")
