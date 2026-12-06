@@ -566,37 +566,34 @@ REGIONAL_SEED_REPOS = [
 
 
 def load_discovery_state():
-    if not DISCOVERY_STATE_FILE.exists():
-        return {
-            "known_sources": [],
-            "known_domains": [],
-            "known_channel_keys": [],
-            "query_cursor": 0,
-            "daily_history": {},
-        }
-    try:
-        data = json.loads(DISCOVERY_STATE_FILE.read_text(encoding="utf-8"))
-        if isinstance(data, dict):
-            data.setdefault("known_sources", [])
-            data.setdefault("known_domains", [])
-            data.setdefault("known_channel_keys", [])
-            data.setdefault("query_cursor", 0)
-            data.setdefault("daily_history", {})
-            return data
-    except Exception:
-        pass
-    return {
+    default_state = {
+        "known_repositories": [],
+        "known_playlists": [],
+        "known_endpoints": [],
         "known_sources": [],
         "known_domains": [],
         "known_channel_keys": [],
         "query_cursor": 0,
         "daily_history": {},
     }
+    if not DISCOVERY_STATE_FILE.exists():
+        return default_state
+    try:
+        data = json.loads(DISCOVERY_STATE_FILE.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            for k, v in default_state.items():
+                data.setdefault(k, list(v) if isinstance(v, list) else (dict(v) if isinstance(v, dict) else v))
+            return data
+    except Exception:
+        pass
+    return default_state
 
 
 def save_discovery_state(state):
     try:
-        # Keep state compact (<2 MB) so GitHub Actions cache stays fast and light
+        state["known_repositories"] = list(dict.fromkeys(state.get("known_repositories", [])))[-4000:]
+        state["known_playlists"] = list(dict.fromkeys(state.get("known_playlists", [])))[-8000:]
+        state["known_endpoints"] = list(dict.fromkeys(state.get("known_endpoints", [])))[-4000:]
         state["known_sources"] = list(dict.fromkeys(state.get("known_sources", [])))[-12000:]
         state["known_domains"] = list(dict.fromkeys(state.get("known_domains", [])))[-4000:]
         state["known_channel_keys"] = list(dict.fromkeys(state.get("known_channel_keys", [])))[-15000:]
@@ -1249,11 +1246,32 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
             for f in as_completed([ex.submit(fetch_any_feed, ru, 1) for ru in new_rec_urls]):
                 res.extend(f.result())
 
+    known_repos_set = set(discovery_state.get("known_repositories", []))
+    known_playlists_set = set(discovery_state.get("known_playlists", []))
+    known_endpoints_set = set(discovery_state.get("known_endpoints", []))
+
+    for u_item in all_discovered_now:
+        low_u = u_item.lower()
+        m_gh = re.match(r"https?://raw\.githubusercontent\.com/([^/]+/[^/]+)/", low_u)
+        if m_gh:
+            known_repos_set.add(m_gh.group(1))
+        if ".m3u" in low_u or "playlist" in low_u:
+            known_playlists_set.add(u_item)
+        else:
+            known_endpoints_set.add(u_item)
+
+    discovery_state["known_repositories"] = list(known_repos_set)
+    discovery_state["known_playlists"] = list(known_playlists_set)
+    discovery_state["known_endpoints"] = list(known_endpoints_set)
+
     all_discovered_now = set(all_urls) | set(new_rec_urls)
     new_sources_today = len(all_discovered_now - known_sources_set)
     updated_known_sources = list(known_sources_set | all_discovered_now)
     discovery_state["known_sources"] = updated_known_sources
     discovery_metrics["total_sources_discovered"] = len(updated_known_sources)
+    discovery_metrics["total_repositories_tracked"] = len(known_repos_set)
+    discovery_metrics["total_playlists_tracked"] = len(known_playlists_set)
+    discovery_metrics["total_endpoints_tracked"] = len(known_endpoints_set)
     discovery_metrics["new_sources_today"] = new_sources_today
     discovery_metrics["github_sources_found"] = len(gh_new_feeds)
     discovery_metrics["recursive_playlists_found"] = len(new_rec_urls)
@@ -1589,11 +1607,16 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
                     reason = "empty/invalid m3u8"
                     continue
 
+                if "<mpd" in low and "xmlns" in low:
+                    if len(raw) >= 400 and ("baseurl" in low or "segmenttemplate" in low or "adaptation" in low):
+                        return True, lat, "ok", ua, "", 120.0
+                    reason = "invalid/empty DASH MPD"
+                    continue
                 if raw and raw[0] == 0x47:
                     return False, 0, "raw ts stream (not m3u8)", ua, "", 0.0
                 if ".ts" in final_url.lower():
                     return False, 0, "raw ts stream (not m3u8)", ua, "", 0.0
-                reason = "not an m3u8 live stream"
+                reason = "not an m3u8/mpd live stream"
         except urllib.error.HTTPError as e:
             reason = f"HTTP {e.code}"
             record_host_issue(host, reason)
