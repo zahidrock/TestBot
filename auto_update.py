@@ -363,6 +363,8 @@ def clean_display_name(raw_name):
 
 
 # ------------------------------------------------------------------ URL converter & m3u parse
+
+
 def canonicalize_stream_url(raw_url):
     """Normalizes stream URLs so equivalent mirrors/query variants map cleanly."""
     if not raw_url:
@@ -377,7 +379,6 @@ def canonicalize_stream_url(raw_url):
         return f"{scheme}://{host}{path}"
     except Exception:
         return cleaned
-
 
 def clean_stream_url(url):
     if not url:
@@ -1831,10 +1832,28 @@ def update_source_health(checked_feed_urls, all_candidate_items):
 
 
 # ------------------------------------------------------------------ output (logo-free)
+AUTH_LEAK_URL_RE = re.compile(
+    r"(?:^|[/?&=])(401|unauthorized|auth[_-]?fail|login\.php|wp-login|/signin|/sign-in)(?:$|[/?&=])",
+    re.I,
+)
+
+
+def is_auth_or_leak_url(url):
+    if not url:
+        return True
+    base_u = url.split("|", 1)[0].strip()
+    if not re.match(r"^https?://", base_u, re.I):
+        return True
+    if AUTH_LEAK_URL_RE.search(base_u):
+        return True
+    return False
+
+
 def write_playlist(channels, target_path=OUTPUT):
     def q(s):
         return str(s).replace('"', "'").replace("\n", " ")
     lines = ["#EXTM3U"]
+    seen_out_urls = set()
     for c in channels:
         raw_url = c["url"]
         ref = ""
@@ -1853,6 +1872,12 @@ def write_playlist(channels, target_path=OUTPUT):
         else:
             clean_url = clean_stream_url(raw_url)
 
+        if is_auth_or_leak_url(clean_url):
+            continue
+        if clean_url in seen_out_urls:
+            continue
+        seen_out_urls.add(clean_url)
+
         if "jagobd.com" in clean_url and not ref:
             ref = "https://www.jagobd.com/"
         elif "aynaott.com" in clean_url and not ref:
@@ -1868,7 +1893,6 @@ def write_playlist(channels, target_path=OUTPUT):
             lines.append(f"#EXTVLCOPT:http-referrer={ref}")
         lines.append(clean_url)
     target_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
 
 def write_source_report(alive):
     by_source = defaultdict(list)
@@ -2040,7 +2064,7 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
     for c in checked_items:
         if c.get("checked") and c.get("alive"):
             clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
-            if clean_u and clean_u not in live_url_to_item:
+            if clean_u and not is_auth_or_leak_url(clean_u) and clean_u not in live_url_to_item:
                 c_copy = dict(c)
                 if not c_copy.get("group") or c_copy.get("group") == "Others":
                     c_copy["group"] = "Bangladesh"
@@ -2133,6 +2157,8 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
         else:
             DEAD_CHANNELS_BACKUP.unlink(missing_ok=True)
         log(f"[DeadBackup-Cleaned] {len(moved_custom_urls)} ti sochol link {DEAD_CHANNELS_BACKUP} theke custom playlist e sthanantor kora holo.")
+
+
 
 
 # ------------------------------------------------------------------ TestBot V2: Multi-Time Validator, Ranking, Recovery & Dashboard
@@ -2245,6 +2271,9 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
         reliability_score = max(0.0, 15.0 - src_rank)
         epg_bonus = 2.0 if has_epg else 0.0
 
+        # Multi-Time Stability Gate (3-5 checks):
+        # 1) If a stream has been checked >=3 times in 24h and fails >40% of the time, drop it as unstable.
+        # 2) Streams verified across >=3 checks with >=66% uptime get a Verified Stable boost over 1-check streams.
         if total_c >= 3 and avail_ratio < 0.60:
             continue
 
@@ -2292,11 +2321,12 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec):
     top_sources = Counter(c.get("source", "Unknown") for c in alive)
     now_utc = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
 
+    actual_pl_count = OUTPUT.read_text(encoding="utf-8", errors="ignore").count("#EXTINF") if OUTPUT.exists() else len(alive)
     summary = {
         "updated_at": now_utc,
         "status": "SUCCESS",
         "runtime_seconds": elapsed_sec,
-        "total_active_streams": len(alive),
+        "total_active_streams": actual_pl_count,
         "unique_primary_channels": primary_cnt,
         "newly_added_streams": newly_found,
         "offline_filtered_streams": offline_cnt,
@@ -2347,6 +2377,8 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec):
         f"[Dashboard] Active: {len(alive)} (Primary: {primary_cnt}, New: +{newly_found}) | "
         f"Offline filtered: {offline_cnt} | EPG: {epg_cnt} | Public Premium-brand: {prem_cnt}"
     )
+
+
 
 
 def ensure_repo_gitignore():
