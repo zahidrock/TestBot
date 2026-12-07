@@ -28,6 +28,7 @@ jobs:
         with:
           path: |
             stream_history.json
+            discovery_engine_state.json
             source_health.json
             sleeping_sources.json
             dead_retry_state.json
@@ -38,10 +39,11 @@ jobs:
           restore-keys: |
             testbot-v2-state-
 
-      - name: Verify Required Scripts Exist
+      - name: Verify Required Scripts & Python Syntax (compileall)
         run: |
           test -f auto_update.py
           test -f script_analyzer_builder.py
+          python -m compileall -q .
 
       - name: Run Script-Only Scraper Builder & Synthesized Collector
         env:
