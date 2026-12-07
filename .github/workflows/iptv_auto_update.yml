@@ -1,4 +1,4 @@
-ame: TestBot V2 Autonomous IPTV Pipeline
+name: TestBot V2 Autonomous IPTV Pipeline
 
 on:
   schedule:
