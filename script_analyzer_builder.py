@@ -131,9 +131,11 @@ def get_current_slot_idx():
         return 0
     try:
         st = json.loads(SLOT_STATE_JSON.read_text(encoding="utf-8"))
-        if "last_ran_slot" in st:
-            return int(st["last_ran_slot"]) % TOTAL_SLOTS
-        return int(st.get("next_slot", 0)) % TOTAL_SLOTS
+        if "next_slot" in st and st["next_slot"] is not None:
+            return int(st["next_slot"]) % TOTAL_SLOTS
+        if "last_ran_slot" in st and st["last_ran_slot"] is not None:
+            return (int(st["last_ran_slot"]) + 1) % TOTAL_SLOTS
+        return 0
     except Exception:
         return 0
 
