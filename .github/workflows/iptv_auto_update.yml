@@ -45,12 +45,13 @@ jobs:
           test -f script_analyzer_builder.py
           python -m compileall -q .
 
-      - name: Run Script-Only Scraper Builder & Synthesized Collector
+      - name: Run Source Discovery (if present), Script Builder & Synthesized Collector
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ -f discover_sources.py ]; then python discover_sources.py; fi
           python script_analyzer_builder.py
-          python synthesized_channel_scraper.py
+          if [ -f synthesized_channel_scraper.py ]; then python synthesized_channel_scraper.py; fi
 
       - name: Run TestBot V2 Main Engine
         env:
@@ -59,6 +60,12 @@ jobs:
           STRICT_SSL: "0"
         run: |
           python auto_update.py
+
+      - name: Run Playlist Prune / Recovery (if present)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f prune_playlist.py ]; then python prune_playlist.py; fi
 
       - name: Automated Regression & Sanity Gate (Comprehensive)
         run: |
