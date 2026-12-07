@@ -2647,6 +2647,29 @@ def load_custom_channel_names():
 
 
 def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
+    legacy_custom_file = Path("playlist_custom.m3u")
+    if legacy_custom_file.exists():
+        try:
+            legacy_cands = load_m3u_candidates_from_path(legacy_custom_file, source_tag="LegacyCustom")
+            if legacy_cands and CUSTOM_CHANNELS_FILE.exists():
+                existing_names = load_custom_channel_names()
+                existing_norm = {norm(x) for x in existing_names}
+                migrated_names = list(existing_names)
+                for lc in legacy_cands:
+                    lnm = (lc.get("name") or "").strip()
+                    if lnm and norm(lnm) not in existing_norm:
+                        existing_norm.add(norm(lnm))
+                        migrated_names.append(lnm)
+                if len(migrated_names) > len(existing_names):
+                    CUSTOM_CHANNELS_FILE.write_text("\n".join(migrated_names) + "\n", encoding="utf-8")
+            legacy_custom_file.unlink(missing_ok=True)
+            log("[CustomPlaylist-Unified] Legacy playlist_custom.m3u migrated & removed; canonical output is custom_playlist.m3u.")
+        except Exception:
+            pass
+    return _sync_custom_playlist_and_missing_run(alive_channels, checked_items, id_to_name)
+
+
+def _sync_custom_playlist_and_missing_run(alive_channels, checked_items, id_to_name):
     custom_names = load_custom_channel_names()
     if not custom_names:
         return
@@ -2971,21 +2994,39 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
     epg_cnt = sum(1 for c in alive if c.get("has_epg"))
     prem_cnt = sum(1 for c in alive if PREMIUM_BRAND_RE.search(c.get("name", "")))
 
-    # Track New Channel Detector against historical canonical channel keys
-    known_ch_keys = set(discovery_state.get("known_channel_keys", []))
-    current_ch_keys = {norm(c.get("name", "")) for c in alive if norm(c.get("name", ""))}
-    brand_new_channels_today = len(current_ch_keys - known_ch_keys) if known_ch_keys else newly_found
-    discovery_state["known_channel_keys"] = list(known_ch_keys | current_ch_keys)
+    today_utc = time.strftime("%Y-%m-%d", time.gmtime())
+    daily_seen = discovery_state.get("daily_seen_tracker") or {}
+    if not isinstance(daily_seen, dict):
+        daily_seen = {}
 
-    # Track Domain Discovery
-    known_domains = set(discovery_state.get("known_domains", []))
+    prior_ch_keys = set(discovery_state.get("known_channel_keys", []))
+    current_ch_keys = {norm(c.get("name", "")) for c in alive if norm(c.get("name", ""))}
+    today_ch_rec = daily_seen.get(today_utc) or {"channels": [], "domains": [], "sources": []}
+    today_ch_set = set(today_ch_rec.get("channels", [])) | (current_ch_keys - prior_ch_keys)
+    today_ch_rec["channels"] = sorted(today_ch_set)
+    brand_new_channels_today = len(today_ch_set)
+    discovery_state["known_channel_keys"] = sorted(prior_ch_keys | current_ch_keys)
+
+    prior_domains = set(discovery_state.get("known_domains", []))
     current_domains = {
         urllib.parse.urlparse(c["url"].split("|")[0].strip()).netloc.lower()
         for c in alive if c.get("url", "").startswith("http")
     }
     current_domains.discard("")
-    new_domains_today = len(current_domains - known_domains)
-    discovery_state["known_domains"] = list(known_domains | current_domains)
+    today_dom_set = set(today_ch_rec.get("domains", [])) | (current_domains - prior_domains)
+    today_ch_rec["domains"] = sorted(today_dom_set)
+    new_domains_today = len(today_dom_set)
+    discovery_state["known_domains"] = sorted(prior_domains | current_domains)
+
+    today_src_set = set(today_ch_rec.get("sources", []))
+    if int(discovery_metrics.get("new_sources_today", 0)) > 0:
+        today_src_set.add(f"run_{int(time.time())}_{int(discovery_metrics.get('new_sources_today', 0))}")
+    today_ch_rec["sources"] = sorted(today_src_set)
+    daily_seen[today_utc] = today_ch_rec
+
+    for old_d in sorted(daily_seen.keys())[:-30]:
+        daily_seen.pop(old_d, None)
+    discovery_state["daily_seen_tracker"] = daily_seen
 
     # Count failed sources from source_health.json
     failed_sources_cnt = 0
@@ -2999,7 +3040,7 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
     cat_counts = Counter(c.get("group", "Others") for c in alive)
     top_sources = Counter(c.get("source", "Unknown") for c in alive)
     now_utc = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
-    today_str = time.strftime("%Y-%m-%d", time.gmtime())
+    today_str = today_utc
 
     actual_pl_count = OUTPUT.read_text(encoding="utf-8", errors="ignore").count("#EXTINF") if OUTPUT.exists() else len(alive)
     total_sources_disc = int(discovery_metrics.get("total_sources_discovered") or len(discovery_state.get("known_sources", [])))
@@ -3240,8 +3281,8 @@ def main():
         is_prio = bool(c.get("priority_missing") or (priority_keys and norm(c.get("name", "")) in priority_keys))
         grp = classify_by_language_and_name(c)
         if grp not in ALLOWED_GROUPS:
-            if is_prio:
-                grp = "Bangladesh"
+            if is_prio and not is_blocked_or_non_tv(c):
+                grp = c.get("group") if c.get("group") in ALLOWED_GROUPS else "English Entertainment"
             else:
                 continue
         if (not is_prio and c["source"] not in ("AynaOTT", "JagoBD")
