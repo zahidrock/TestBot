@@ -1,5 +1,5 @@
 """
-Autonomous Synthesized Channel Scraper (V4)
+Autonomous Synthesized Channel Scraper (V3 — TestBot V3 Discovery Engine)
 - Multi-format extraction: M3U8, JSON/API fields, M3U #EXTINF
 - Auto Categorization & Language/Region detection
 - Live HLS/TS stream check & concise endpoint error summary
@@ -185,12 +185,18 @@ def main():
                         seen_u.add(u)
                         raw_candidates.append(item)
     verified_channels = []
+    unverified_channels = []
     with ThreadPoolExecutor(max_workers=36) as vpool:
-        vfut = {vpool.submit(is_stream_playable_hls, ch["url"]): ch for ch in raw_candidates[:600]}
+        vfut = {vpool.submit(is_stream_playable_hls, ch["url"]): ch for ch in raw_candidates[:900]}
         for fut in as_completed(vfut):
+            ch_rec = dict(vfut[fut])
             if fut.result():
-                verified_channels.append(vfut[fut])
-    final_list = verified_channels if verified_channels else raw_candidates
+                ch_rec["verification_status"] = "VERIFIED"
+                verified_channels.append(ch_rec)
+            else:
+                ch_rec["verification_status"] = "UNVERIFIED"
+                unverified_channels.append(ch_rec)
+    final_list = verified_channels
     OUT_SYNTH_JSON.write_text(
         json.dumps(
             {
@@ -198,9 +204,11 @@ def main():
                 "working_endpoints": working_endpoints,
                 "total_endpoints": len(LEARNED_SCRAPE_ENDPOINTS),
                 "verified_playable": len(verified_channels),
+                "unverified_count": len(unverified_channels),
                 "total": len(final_list),
                 "errors": dict(err_counter.most_common(6)),
                 "channels": final_list,
+                "unverified_channels": unverified_channels[:1500],
             },
             indent=2,
         ),
