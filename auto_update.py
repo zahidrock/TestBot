@@ -1,5 +1,5 @@
 """
-TestBot V8 — Autonomous Global Live TV IPTV Engine (Permanent Discovery & Recovery Edition)
+TestBot V3 — Advanced Global IPTV Discovery Engine (Category-Level Recovery & Unlimited Backup Edition)
 Integrated Modules inside single file:
 1. Deep Source Intelligence & Multi-Feed Harvester (AynaOTT, JagoBD, FAST/OTT, BDIX, IPTV-org, Discovered APIs/Feeds)
 2. Multi-Time Stream Validator (24-hour rolling check history across 3-5 runs to prevent false offline drops)
@@ -36,7 +36,7 @@ README_FILE = Path("README.md")
 PLAYLIST_BACKUP_SNAPSHOT = Path(".playlist_last_good.m3u")
 
 HISTORY_WINDOW_SECONDS = 86400  # 24-hour rolling availability window
-MAX_BACKUPS_PER_CHANNEL = 25
+MAX_BACKUPS_PER_CHANNEL = 50
 
 MIN_WORKERS = 40
 INITIAL_WORKERS = 85
@@ -2812,6 +2812,77 @@ def _sync_custom_playlist_and_missing_run(alive_channels, checked_items, id_to_n
 
 
 
+
+
+def apply_category_level_recovery(alive_channels, all_items):
+    """
+    Category-Level Recovery System (TestBot V3):
+    - If Bangladesh drops by >=50% vs previous playlist, restores missing Bangladesh channels.
+    - If Hindi Movies drops by >=50%, emits a clear CategoryAlert and restores missing Hindi Movies channels.
+    - If any category becomes completely empty (0) while previously non-empty, restores prior category entries.
+    """
+    if not PLAYLIST_BACKUP_SNAPSHOT.exists():
+        return alive_channels
+
+    try:
+        prev_cands = load_m3u_candidates_from_path(PLAYLIST_BACKUP_SNAPSHOT, source_tag="CategoryRecoverySnapshot")
+    except Exception:
+        return alive_channels
+
+    if not prev_cands:
+        return alive_channels
+
+    prev_by_grp = defaultdict(list)
+    seen_prev_u_by_grp = defaultdict(set)
+    for pc in prev_cands:
+        p_grp = (pc.get("group") or "").strip()
+        p_u = clean_stream_url(pc.get("url", "").split("|")[0].strip())
+        if p_grp in ALLOWED_GROUPS and p_u and p_u not in seen_prev_u_by_grp[p_grp]:
+            seen_prev_u_by_grp[p_grp].add(p_u)
+            prev_by_grp[p_grp].append(pc)
+
+    if not prev_by_grp:
+        return alive_channels
+
+    current_urls = {clean_stream_url(c.get("url", "").split("|")[0].strip()) for c in alive_channels}
+    curr_by_grp = Counter(c.get("group") for c in alive_channels)
+
+    recovered_additions = []
+    for grp_name, old_list in prev_by_grp.items():
+        old_cnt = len(old_list)
+        if old_cnt == 0:
+            continue
+        new_cnt = curr_by_grp.get(grp_name, 0)
+        is_empty_drop = (new_cnt == 0)
+        is_half_drop = (new_cnt < old_cnt * 0.50)
+
+        if is_empty_drop or is_half_drop:
+            if grp_name == "Hindi Movies" and is_half_drop:
+                log(f"[CategoryAlert] Hindi Movies dropped >=50% ({new_cnt}/{old_cnt})! Running category recovery.")
+            elif grp_name == "Bangladesh" and is_half_drop:
+                log(f"[CategoryAlert] Bangladesh dropped >=50% ({new_cnt}/{old_cnt})! Running category recovery.")
+            elif is_empty_drop:
+                log(f"[CategoryAlert] Category '{grp_name}' became empty (0/{old_cnt})! Restoring previous category channels.")
+
+            added_for_grp = 0
+            for old_item in old_list:
+                u_c = clean_stream_url(old_item.get("url", "").split("|")[0].strip())
+                if not u_c or u_c in current_urls:
+                    continue
+                item_copy = dict(old_item)
+                item_copy["source"] = "CategoryRecovery"
+                item_copy["from_dead_recovery"] = True
+                recovered_additions.append(item_copy)
+                current_urls.add(u_c)
+                added_for_grp += 1
+
+            if added_for_grp:
+                log(f"[CategoryRecovery] Restored {added_for_grp} channel(s) for '{grp_name}'.")
+
+    if recovered_additions:
+        return list(alive_channels) + recovered_additions
+    return alive_channels
+
 # ------------------------------------------------------------------ TestBot V2: Multi-Time Validator, Ranking, Recovery & Dashboard
 PREMIUM_BRAND_RE = re.compile(
     r"\b(hbo|star sports|sony ten|sony sports|ten sports|t sports|willow|eurosport|"
@@ -3429,6 +3500,7 @@ def main():
     else:
         DEAD_LINKS_BACKUP.unlink(missing_ok=True)
 
+    alive = apply_category_level_recovery(alive, items)
     write_playlist(alive, OUTPUT)
     sync_custom_playlist_and_missing(alive, items, id_to_name)
     write_source_report(alive)
