@@ -138,6 +138,21 @@ def get_current_slot_idx():
         return 0
 
 
+
+
+def advance_and_save_slot_state(current_slot_idx):
+    next_slot = (int(current_slot_idx) + 1) % TOTAL_SLOTS
+    payload = {
+        "last_ran_slot": int(current_slot_idx),
+        "next_slot": int(next_slot),
+        "total_slots": TOTAL_SLOTS,
+        "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+    }
+    tmp_p = SLOT_STATE_JSON.with_suffix(".tmp")
+    tmp_p.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    tmp_p.replace(SLOT_STATE_JSON)
+    log(f"[SlotState] Completed slot {int(current_slot_idx) + 1}/{TOTAL_SLOTS}; next run will use slot {next_slot + 1}/{TOTAL_SLOTS}.")
+
 def slot_window(items, slot_idx, slots=TOTAL_SLOTS, window_size=3):
     if not items:
         return []
@@ -717,6 +732,7 @@ def main():
     OUT_REPORT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     Path("synthesized_channel_scraper_full.txt").write_text(synth_code, encoding="utf-8")
+    advance_and_save_slot_state(slot_idx)
     log(
         f"[ScriptBuilder] Somponno! Fresh scripts: {len(all_scripts)} | "
         f"Total endpoints active: {len(merged_endpoints)} | "
