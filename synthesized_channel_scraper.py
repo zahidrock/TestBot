@@ -24,6 +24,9 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 LEARNED_SCRAPE_ENDPOINTS = [
+  "https://api.telegram.org/bot",
+  "https://da.gd/g8pHvl",
+  "http://217.20.112.199",
   "https://anikai.to/",
   "https://livetvmax.com/channels/videoland-sports/",
   "https://livetvmax.com/channels/elta-sports1/",
