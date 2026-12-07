@@ -119,7 +119,8 @@ GROUP_ORDER = [
     "Hindi Movies", "Hindi Music", "India",
     "Informative", "Kids & Animation",
     "English Movies", "English Entertainment", "English Music",
-    "Sports"
+    "Sports",
+    "Unclassified"
 ]
 
 BLOCK_URLS = [
@@ -2651,21 +2652,36 @@ def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
     if legacy_custom_file.exists():
         try:
             legacy_cands = load_m3u_candidates_from_path(legacy_custom_file, source_tag="LegacyCustom")
-            if legacy_cands and CUSTOM_CHANNELS_FILE.exists():
+            if legacy_cands:
                 existing_names = load_custom_channel_names()
                 existing_norm = {norm(x) for x in existing_names}
                 migrated_names = list(existing_names)
+                added_cnt = 0
                 for lc in legacy_cands:
                     lnm = (lc.get("name") or "").strip()
                     if lnm and norm(lnm) not in existing_norm:
                         existing_norm.add(norm(lnm))
                         migrated_names.append(lnm)
-                if len(migrated_names) > len(existing_names):
+                        added_cnt += 1
+                if added_cnt > 0 or CUSTOM_CHANNELS_FILE.exists():
                     CUSTOM_CHANNELS_FILE.write_text("\n".join(migrated_names) + "\n", encoding="utf-8")
-            legacy_custom_file.unlink(missing_ok=True)
-            log("[CustomPlaylist-Unified] Legacy playlist_custom.m3u migrated & removed; canonical output is custom_playlist.m3u.")
-        except Exception:
-            pass
+                    verified_after = {norm(x) for x in load_custom_channel_names()}
+                    all_migrated_ok = all(
+                        norm(lc.get("name", "")) in verified_after
+                        for lc in legacy_cands if norm(lc.get("name", ""))
+                    )
+                    if all_migrated_ok:
+                        legacy_custom_file.unlink(missing_ok=True)
+                        log(f"[CustomPlaylist-Unified] Migrated {added_cnt} legacy channel(s) to {CUSTOM_CHANNELS_FILE} & removed playlist_custom.m3u safely.")
+                    else:
+                        log("[CustomPlaylist-Safe] Migration verification pending; keeping playlist_custom.m3u intact.")
+                else:
+                    log("[CustomPlaylist-Safe] No migratable channel names in playlist_custom.m3u; keeping file intact.")
+            else:
+                legacy_custom_file.unlink(missing_ok=True)
+                log("[CustomPlaylist-Unified] Empty playlist_custom.m3u cleaned up.")
+        except Exception as e:
+            log(f"[CustomPlaylist-Safe] Migration skipped due to error (file preserved): {e}")
     return _sync_custom_playlist_and_missing_run(alive_channels, checked_items, id_to_name)
 
 
@@ -3282,7 +3298,7 @@ def main():
         grp = classify_by_language_and_name(c)
         if grp not in ALLOWED_GROUPS:
             if is_prio and not is_blocked_or_non_tv(c):
-                grp = c.get("group") if c.get("group") in ALLOWED_GROUPS else "English Entertainment"
+                grp = c.get("group") if c.get("group") in ALLOWED_GROUPS else "Unclassified"
             else:
                 continue
         if (not is_prio and c["source"] not in ("AynaOTT", "JagoBD")
