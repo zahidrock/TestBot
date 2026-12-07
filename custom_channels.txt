@@ -1,4 +1,3 @@
-# Write one desired channel name per line
 Star Jalsha HD
 Zee Bangla HD
 Colors Bangla HD
@@ -14,7 +13,6 @@ Somoy TV
 Channel 24
 Ekattor HD
 ATN News
-News 24
 DBC News
 Independent TV
 Deepto TV
@@ -44,7 +42,6 @@ Deshi TV
 Channel 9
 Ekushy TV
 Green TV
-Gazi TV
 Sangeet Bangla
 T Sports HD
 Sony Max HD
@@ -55,7 +52,6 @@ AND PICTURES
 All Time Movies
 B4U Movies
 Sony MAX 2
-Sony Max HD
 Star Gold Select
 Star Gold Thrills
 ZEE ACTION
@@ -73,3 +69,5 @@ Sony YAY!
 Discovery Kids
 Nick Sonic
 Disney Junior
+Ekushey TV
+&Pictures HD
