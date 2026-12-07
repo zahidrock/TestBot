@@ -45,11 +45,11 @@ WORKERS = INITIAL_WORKERS
 FEED_DISCOVERY_WORKERS = 65
 JAGOBD_WORKERS = 12
 PER_HOST_MAX_CONCURRENCY = 4
-CHECK_TIMEOUT = 3.0
+CHECK_TIMEOUT = 5.0
 MAX_MANIFEST_LATENCY = 2.8
 MIN_CHUNK_KBPS = 20.0
 MAX_LINKS_PER_CHANNEL = None
-MIN_KEEP_RATIO = 0.1
+MIN_KEEP_RATIO = 0.80
 
 # Auto-pause cleanly before GitHub Actions workflow timeout (default 140 mins = 8400s)
 MAX_RUNTIME_SECONDS = int(os.getenv("MAX_RUNTIME_SECONDS", "8400"))
@@ -247,6 +247,8 @@ HOST_SEMAPHORES = {}
 HOST_SEM_LOCK = threading.Lock()
 
 
+
+
 def get_memory_pressure_ratio():
     """Returns system memory usage ratio (0.0 to 1.0) on Linux runners to prevent OOM/network stalls."""
     try:
@@ -265,7 +267,6 @@ def get_memory_pressure_ratio():
     except Exception:
         pass
     return 0.0
-
 
 def get_host_semaphore(host):
     h = (host or "default").lower()
@@ -371,7 +372,6 @@ def fetch_official_channel_names():
 
     return id_to_name, name_to_id, epg_channel_ids
 
-
 def looks_like_random_id(token_str):
     s = re.sub(r"\s+", "", token_str or "")
     if len(s) < 9:
@@ -412,6 +412,8 @@ def clean_display_name(raw_name):
 
 
 # ------------------------------------------------------------------ URL converter & m3u parse
+
+
 def canonicalize_stream_url(raw_url):
     """Normalizes stream URLs so equivalent mirrors/query variants map cleanly."""
     if not raw_url:
@@ -426,7 +428,6 @@ def canonicalize_stream_url(raw_url):
         return f"{scheme}://{host}{path}"
     except Exception:
         return cleaned
-
 
 def clean_stream_url(url):
     if not url:
@@ -536,6 +537,8 @@ def parse_m3u(text, source):
             meta = None
             vlc_ua, vlc_ref = "", ""
     return out
+
+
 
 
 # ------------------------------------------------------------------ Advanced Channel Discovery Engine (Zero Paid API)
@@ -662,6 +665,7 @@ def expand_channels_from_discovered_domains(alive_candidates, known_domains_set)
             new_domains.add(dom)
         domain_sample_paths[dom].append((c, parsed))
 
+    # Probe up to 25 newly discovered domains for sibling playlists
     for dom in list(new_domains)[:25]:
         samples = domain_sample_paths.get(dom, [])
         if not samples:
@@ -680,6 +684,7 @@ def expand_channels_from_discovered_domains(alive_candidates, known_domains_set)
             })
 
     return expanded, new_domains
+
 
 
 # ------------------------------------------------------------------ Regional Priority & Historical Discovery Comparison
@@ -725,6 +730,7 @@ def compare_with_historical_discovery(alive_channels, discovery_state):
     return new_ch_items, returning_ch_items
 
 
+
 # ------------------------------------------------------------------ Phase 1 & Phase 2: Maximum Collection + Multi-Source Backup/Recovery
 def build_two_phase_database_and_backups(items, alive_channels, discovery_state):
     """
@@ -734,6 +740,7 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
     """
     now_str = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
 
+    # 1. All Discovered registry (persistent across runs; never wipes offline URLs)
     prev_discovered = discovery_state.get("all_discovered_streams") or {}
     if not isinstance(prev_discovered, dict):
         prev_discovered = {}
@@ -759,15 +766,18 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             "last_checked": now_str,
         }
 
+    # Keep bounded so state stays fast (< 2 MB)
     if len(prev_discovered) > 15000:
         kept_keys = list(prev_discovered.keys())[-15000:]
         prev_discovered = {k: prev_discovered[k] for k in kept_keys}
 
     discovery_state["all_discovered_streams"] = prev_discovered
 
+    # 2. Per-channel source map (Primary + Backups with ACTIVE / OFFLINE status)
     channel_sources_map = defaultdict(list)
     seen_ch_url = defaultdict(set)
 
+    # First add alive (Primary + Backup) entries
     for c in alive_channels:
         base_nm = re.sub(r"\s*\(Backup\s*\d+\)$", "", c.get("name", ""), flags=re.I).strip()
         ck = norm(base_nm) or base_nm.lower()
@@ -785,6 +795,7 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             "quality_score": c.get("quality_score", 0.0),
         })
 
+    # Also attach known offline/backup URLs for the same channel from items/all_discovered_streams
     for c in items:
         base_nm = re.sub(r"\s*\(Backup\s*\d+\)$", "", c.get("name", ""), flags=re.I).strip()
         ck = norm(base_nm) or base_nm.lower()
@@ -806,6 +817,7 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
     backup_and_recovery_list = []
 
     for ck, src_list in channel_sources_map.items():
+        # Ensure at most one Primary and ordered Backups
         prim = [s for s in src_list if s["role"] == "Primary"]
         bkps = [s for s in src_list if s["role"] != "Primary"]
         if not prim and bkps:
@@ -838,7 +850,6 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
         "backup_and_recovery_count": len(backup_and_recovery_list),
         "channel_source_summary": channel_source_summary,
     }
-
 
 # ------------------------------------------------------------------ scrapers
 def extract_ayna_stream_url(payload):
@@ -1169,6 +1180,7 @@ def scrape_jagobd():
                 if not ifr_clean.startswith("http"):
                     continue
 
+                # Check if iframe URL itself carries stream URL in query or path
                 streams.extend(extract_jagobd_streams_from_text(ifr_clean))
                 if streams:
                     break
@@ -1244,7 +1256,6 @@ def scrape_jagobd():
         log(f"[JagoBD] sample resolve info: {sample_err}")
     return res
 
-
 def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, discovery_metrics=None):
     if discovery_state is None:
         discovery_state = load_discovery_state()
@@ -1263,6 +1274,7 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
         except Exception as e:
             log(f"[DiscoveredSources] JSON read error: {e}")
 
+    # Continuous Discovery: include previously saved known_sources + newly discovered GitHub playlists
     upstream_urls.extend(discovery_state.get("known_sources", [])[-3000:])
     gh_new_feeds = discover_github_public_playlists(known_sources_set, discovery_state)
     if gh_new_feeds:
@@ -1274,23 +1286,30 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
     except Exception:
         health_map = {}
 
+    # Automatic Source Ranking: sort feeds by highest historical `last_hits` and lowest `fails`
     def _feed_priority(u):
         info = health_map.get(u, {})
         return (-int(info.get("last_hits", 0) or 0), int(info.get("fails", 0) or 0))
 
     always_keep = {u for _, u in DIRECT_GLOBAL_FEEDS}
+    now_ts_f = time.time()
+    RETRY_STALE_SECONDS = 21600  # Re-test previously failed/sleeping sources every 6 hours
+
+    def _is_source_eligible(src_u):
+        if src_u in always_keep or src_u in gh_new_feeds:
+            return True
+        st_info = health_map.get(src_u, {})
+        if int(st_info.get("last_hits", 0) or 0) > 0 or int(st_info.get("fails", 0) or 0) < 2:
+            return True
+        last_try = float(st_info.get("last_checked_ts", 0) or 0)
+        return (now_ts_f - last_try) >= RETRY_STALE_SECONDS
+
     upstream_urls = sorted(
-        [
-            u for u in dict.fromkeys(upstream_urls)
-            if u in always_keep or u in gh_new_feeds or health_map.get(u, {}).get("last_hits", 0) > 0 or health_map.get(u, {}).get("fails", 0) < 2
-        ],
+        [u for u in dict.fromkeys(upstream_urls) if _is_source_eligible(u)],
         key=_feed_priority,
     )
     bot_playlists = sorted(
-        [
-            p for p in dict.fromkeys(bot_playlists)
-            if p in always_keep or health_map.get(p, {}).get("last_hits", 0) > 0 or health_map.get(p, {}).get("fails", 0) < 2
-        ],
+        [p for p in dict.fromkeys(bot_playlists) if _is_source_eligible(p)],
         key=_feed_priority,
     )
 
@@ -1338,8 +1357,9 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
                 if len(chs) <= 4500:
                     for ch in chs:
                         ch["feed_url"] = u
+                        # Recursive Playlist Discovery: if an entry points to another .m3u/.m3u8 playlist index
                         sub_u = ch.get("url", "").split("|")[0].strip()
-                        if depth == 0 and (sub_u.lower().endswith(".m3u") or "playlist" in sub_u.lower()) and sub_u != u:
+                        if depth < 2 and (sub_u.lower().endswith((".m3u", ".m3u8")) or "playlist" in sub_u.lower() or "gist" in u.lower() or any(p in u.lower() for p in ("pastebin", "rentry", "dpaste", "paste.ee"))) and sub_u != u:
                             with rec_lock:
                                 if len(recursive_discovered_feeds) < 150:
                                     recursive_discovered_feeds.add(sub_u)
@@ -1348,7 +1368,7 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
             links = re.findall(r'(https?://[^\s\' "<>]+?\.m3u8?(?:\?[^\s\' "<>]*)?)', txt, re.I)
             for lk in list(dict.fromkeys(links))[:40]:
                 clean_lk = clean_stream_url(lk)
-                if depth == 0 and (clean_lk.lower().endswith(".m3u") or "/raw/" in clean_lk.lower()):
+                if depth < 2 and (clean_lk.lower().endswith((".m3u", ".m3u8")) or "/raw/" in clean_lk.lower() or "gist" in u.lower() or any(p in u.lower() for p in ("pastebin", "rentry", "dpaste", "paste.ee"))):
                     with rec_lock:
                         if len(recursive_discovered_feeds) < 150:
                             recursive_discovered_feeds.add(clean_lk)
@@ -1390,6 +1410,7 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
             if done_sources % 1000 == 0 or done_sources == total_sources:
                 log(f"[InternetSources] progress: {done_sources}/{total_sources} source checked | {len(res)} channel paoa gese")
 
+    # Follow newly discovered recursive playlists (depth=1)
     new_rec_urls = [ru for ru in recursive_discovered_feeds if ru not in set(all_urls)]
     if new_rec_urls:
         log(f"[RecursiveDiscovery] {len(new_rec_urls)} ti nested playlist link scan kora hocche...")
@@ -1430,3 +1451,2017 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
 
     log(f"[InternetSources] mot {len(res)} ti candidate channel paoa gese (New sources today: +{new_sources_today})")
     return res
+
+def scrape_adaptive_repos():
+    res = []
+    adaptive_repos = [
+        ("amazeyourself", "adaptive-streams", "main"),
+    ]
+    h = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
+    if GITHUB_TOKEN:
+        h["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+
+    for owner, repo, branch in adaptive_repos:
+        try:
+            tree_url = f"https://api.github.com/repos/{owner}/{repo}/git/trees/{branch}?recursive=1"
+            data = json.loads(http_get(tree_url, headers=h, timeout=10))
+            count = 0
+            for item in data.get("tree", []):
+                path = item.get("path", "")
+                if item.get("type") == "blob" and path.endswith(".m3u8"):
+                    fname = path.rsplit("/", 1)[-1].replace(".m3u8", "")
+                    ch_name = re.sub(r"([a-z])([A-Z])", r"\1 \2", fname).replace("_", " ").replace("-", " ").strip()
+                    raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{urllib.parse.quote(path)}"
+                    res.append({
+                        "name": ch_name,
+                        "url": raw_url,
+                        "tvg_id": f"{repo}-{fname.lower()}",
+                        "group": "Others",
+                        "lang": "",
+                        "source": "GitHub"
+                    })
+                    count += 1
+            log(f"[{owner}/{repo}] {count} ta adaptive stream file paoa gese")
+        except Exception as e:
+            log(f"[{owner}/{repo}] error: {e}")
+    return res
+
+
+def scrape_iptv_org_base():
+    cache = {}
+
+    def get(url):
+        if url not in cache:
+            try:
+                cache[url] = parse_m3u(http_get(url, timeout=12, max_bytes=3_000_000), "IPTV-org")
+            except Exception as e:
+                log(f"[IPTV-org] fail {url}: {e}")
+                cache[url] = []
+        return cache[url]
+
+    url_lang_map = {}
+    for lg in ("ben", "hin", "eng", "tam", "tel", "mal", "kan", "mar", "pan", "guj", "ori", "asm", "tha", "pol"):
+        for c in get(f"{IPTV_BASE}/languages/{lg}.m3u"):
+            url_lang_map[c["url"].split("|")[0]] = lg
+
+    res = []
+    for group, cat, lang in COMBOS:
+        langs = (lang,) if isinstance(lang, str) else (lang if lang else None)
+        lang_urls = {c["url"].split("|")[0] for lg in langs for c in get(f"{IPTV_BASE}/languages/{lg}.m3u")} if langs else None
+        for c in get(f"{IPTV_BASE}/categories/{cat}.m3u"):
+            clean_u = c["url"].split("|")[0]
+            if lang_urls is None or clean_u in lang_urls:
+                detected_lg = url_lang_map.get(clean_u, c.get("lang", ""))
+                res.append({**c, "group": group, "lang": detected_lg})
+
+    for group, url in COUNTRY_SOURCES:
+        for c in get(url):
+            clean_u = c["url"].split("|")[0]
+            default_lg = "ben" if group == "Bangladesh" else ("eng" if group == "English Entertainment" else c.get("lang", ""))
+            detected_lg = url_lang_map.get(clean_u, default_lg)
+            res.append({**c, "group": "Sports" if "sport" in c.get("group", "").lower() else group, "lang": detected_lg})
+
+    try:
+        streams_api = json.loads(http_get("https://iptv-org.github.io/api/streams.json", timeout=25, max_bytes=80_000_000))
+        for st in streams_api:
+            ch_id = st.get("channel") or ""
+            st_url = st.get("url") or ""
+            if st_url and any(ch_id.lower().endswith(ext) for ext in (".bd", ".in", ".us", ".uk", ".ca", ".au", ".nz", ".sg", ".ie")):
+                res.append({
+                    "name": ch_id.split(".")[0],
+                    "url": clean_stream_url(st_url),
+                    "tvg_id": clean_tvg_id(ch_id),
+                    "group": "Bangladesh" if ch_id.lower().endswith(".bd") else ("India" if ch_id.lower().endswith(".in") else "English Entertainment"),
+                    "lang": "ben" if ch_id.lower().endswith(".bd") else ("eng" if not ch_id.lower().endswith(".in") else ""),
+                    "source": "IPTV-org"
+                })
+    except Exception as e:
+        log(f"[IPTV-org JSON API] error: {e}")
+
+    log(f"[IPTV-org] mot {len(res)} official channel load hoyeche")
+    return res
+
+
+# ------------------------------------------------------------------ stream check & speed/throughput verification
+def detect_m3u8_audio_lang(m3u8_text):
+    langs = M3U8_AUDIO_LANG_RE.findall(m3u8_text)
+    if not langs:
+        return ""
+    normed = [normalize_lang_code(lg) for lg in langs if lg.strip()]
+    for pref in ("ben", "hin", "eng"):
+        if pref in normed:
+            return pref
+    return normed[0] if normed else ""
+
+
+def check_hls_key(m3u8_text, base_url, headers, timeout=2.5):
+    low = m3u8_text.lower()
+    if "#ext-x-key" not in low or "method=none" in low:
+        return True
+    m = KEY_URI_RE.search(m3u8_text)
+    if not m:
+        return False
+    key_url = urllib.parse.urljoin(base_url, m.group(1).strip())
+    try:
+        req = urllib.request.Request(key_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+            return r.status in (200, 206) and len(r.read(64)) == 16
+    except Exception:
+        return False
+
+
+def is_valid_media_segment_bytes(data_bytes):
+    if not data_bytes or len(data_bytes) < 6000:
+        return False
+    head = data_bytes[:32].lstrip()
+    if head.startswith((b"<", b"{", b"[", b"#EXTM3U")):
+        return False
+    # 1) MPEG-TS sync byte (0x47 every 188 bytes)
+    if data_bytes[0] == 0x47:
+        if len(data_bytes) >= 377 and data_bytes[188] == 0x47 and data_bytes[376] == 0x47:
+            return True
+        if data_bytes[:2048].count(0x47) >= 8:
+            return True
+    # 2) ISO BMFF / fMP4 boxes (`ftyp`, `moof`, `styp`, `mdat`, `sidx`)
+    if any(box in data_bytes[:512] for box in (b"ftyp", b"moof", b"styp", b"mdat", b"sidx")):
+        return True
+    # 3) Raw ADTS AAC audio/video segment sync word (0xFF 0xF0..0xF9) or ID3 tag before AAC/TS
+    if data_bytes[:3] == b"ID3" or (data_bytes[0] == 0xFF and (data_bytes[1] & 0xF0) == 0xF0):
+        return True
+    return False
+
+
+def _download_and_verify_segment(seg_url, headers, timeout=3.0):
+    if not seg_url or VOD_EXT_RE.search(seg_url):
+        return False, 0.0
+    try:
+        t0 = time.time()
+        req = urllib.request.Request(seg_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+            if r.status not in (200, 206):
+                return False, 0.0
+            seg_data = r.read(32768)
+            dt = max(time.time() - t0, 0.01)
+            if not is_valid_media_segment_bytes(seg_data):
+                return False, 0.0
+            kbps = (len(seg_data) / 1024.0) / dt
+            if kbps < MIN_CHUNK_KBPS:
+                return False, 0.0
+            return True, kbps
+    except Exception:
+        return False, 0.0
+
+
+def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
+    """
+    4-Stage HLS Playback Verification:
+    Stage 1: Validate Master Playlist (#EXT-X-STREAM-INF) and resolve variant Media Playlist URL
+    Stage 2: Validate Media Playlist (#EXTINF segments, live stream without ENDLIST, valid encryption key)
+    Stage 3: Resolve actual TS/AAC/fMP4 media segment URL
+    Stage 4: Download segment bytes and verify binary playback structure & throughput
+    """
+    if not check_hls_key(m3u8_text, base_url, headers, timeout=2.0):
+        return False, 0.0
+
+    low_master = m3u8_text.lower()
+    if "#ext-x-endlist" in low_master:
+        return False, 0.0
+
+    # Stage 1: Master Playlist -> Variant Media Playlist
+    if "#ext-x-stream-inf" in low_master:
+        variant_urls = []
+        raw_lines = [ln.strip() for ln in m3u8_text.splitlines() if ln.strip()]
+        for i, ln in enumerate(raw_lines):
+            if ln.lower().startswith("#ext-x-stream-inf") and i + 1 < len(raw_lines):
+                nxt = raw_lines[i + 1]
+                if not nxt.startswith("#"):
+                    variant_urls.append(urllib.parse.urljoin(base_url, nxt))
+        if not variant_urls:
+            variant_urls = [
+                urllib.parse.urljoin(base_url, ln)
+                for ln in raw_lines if not ln.startswith("#")
+            ]
+
+        for media_pl_url in variant_urls[:2]:
+            try:
+                req_m = urllib.request.Request(media_pl_url, headers=headers)
+                with urllib.request.urlopen(req_m, timeout=timeout, context=SSL_CTX) as rm:
+                    if rm.status not in (200, 206):
+                        continue
+                    media_raw = rm.read(16384)
+                    media_txt = media_raw.decode("utf-8", errors="ignore")
+                    low_med = media_txt.lower()
+                    if "#extm3u" not in low_med or "#ext-x-endlist" in low_med:
+                        continue
+                    if any(drm in low_med for drm in ("sample-aes", "widevine", "playready", "skd://")):
+                        continue
+                    if not check_hls_key(media_txt, media_pl_url, headers, timeout=2.0):
+                        continue
+                    seg_lines = [ln.strip() for ln in media_txt.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+                    if not seg_lines:
+                        continue
+                    # Stage 3 & 4: Verify first available TS/AAC/fMP4 segment
+                    for seg_rel in seg_lines[:2]:
+                        ok_s, kbps = _download_and_verify_segment(urllib.parse.urljoin(media_pl_url, seg_rel), headers, timeout=timeout)
+                        if ok_s:
+                            return True, kbps
+            except Exception:
+                continue
+        return False, 0.0
+
+    # Stage 2: Direct Media Playlist -> TS/AAC/fMP4 Segment
+    seg_candidates = [ln.strip() for ln in m3u8_text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    if not seg_candidates:
+        return False, 0.0
+
+    for candidate in seg_candidates[:2]:
+        target_url = urllib.parse.urljoin(base_url, candidate)
+        ok_s, kbps = _download_and_verify_segment(target_url, headers, timeout=timeout)
+        if ok_s:
+            return True, kbps
+    return False, 0.0
+
+def check_stream(raw_url, timeout=CHECK_TIMEOUT):
+    if not raw_url:
+        return False, 0, "empty url", UA, "", 0.0
+    _host = urllib.parse.urlparse(raw_url.split("|", 1)[0].strip()).netloc.lower()
+    with get_host_semaphore(_host):
+        return _check_stream_inner(raw_url, timeout=timeout)
+
+
+def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
+    if not raw_url:
+        return False, 0, "empty url", UA, "", 0.0
+    base, url, custom_ua = dict(HEADERS), raw_url, False
+    if "|" in raw_url:
+        url, extra = raw_url.split("|", 1)
+        url = clean_stream_url(url.strip())
+        for part in extra.split("&"):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                base[k.strip()] = v.strip()
+                if k.strip().lower() == "user-agent":
+                    custom_ua = True
+    else:
+        url = clean_stream_url(raw_url)
+
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if is_host_in_cooldown(host):
+        return False, 0, "host cooling/dead (cached)", UA, "", 0.0
+
+    exp_m = re.search(r"(?:exp|expires)=(\d{10})", url, re.I)
+    if exp_m and int(exp_m.group(1)) < int(time.time()) + 7200:
+        return False, 0, "token expired or expiring soon", UA, "", 0.0
+
+    if AUDIO_EXT_RE.search(url):
+        return False, 0, "radio/audio file", UA, "", 0.0
+    if VOD_EXT_RE.search(url) or VOD_PATH_RE.search(url):
+        return False, 0, "VOD/movie file", UA, "", 0.0
+
+    if "jagobd.com" in url and "Referer" not in base:
+        base["Referer"] = "https://www.jagobd.com/"
+    elif "aynaott.com" in url and "Referer" not in base:
+        base["Referer"] = "https://web.aynaott.com/"
+
+    uas = (base.get("User-Agent", UA),) if custom_ua else PAY_UAS
+    reason = "unknown"
+    for idx, ua in enumerate(uas):
+        headers = dict(base)
+        headers["User-Agent"] = ua
+        t0 = time.time()
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+                final_url = r.geturl() or url
+                if VOD_EXT_RE.search(final_url):
+                    return False, 0, "VOD redirect", ua, "", 0.0
+
+                ctype = r.headers.get("Content-Type", "").lower()
+                icy_name = r.headers.get("icy-name") or r.headers.get("icy-genre")
+                if icy_name or ctype.startswith("audio/"):
+                    return False, 0, "radio/audio stream", ua, "", 0.0
+                if any(v in ctype for v in ("video/mp4", "video/x-matroska", "video/avi", "video/webm")):
+                    return False, 0, "direct movie file", ua, "", 0.0
+
+                raw = r.read(32768)
+                text_body = raw.decode("utf-8", errors="ignore")
+                low = text_body.strip().lower()
+                lat = time.time() - t0
+
+                if lat > MAX_MANIFEST_LATENCY:
+                    return False, lat, "slow manifest (>2.8s)", ua, "", 0.0
+
+                if r.status not in (200, 206):
+                    if r.status in (401, 403):
+                        return False, 0, f"HTTP {r.status}", ua, "", 0.0
+                    reason = f"HTTP {r.status}"
+                    continue
+
+                if ("<html" in low or "<body" in low or "401 unauthorized" in low or "authentication failed" in low) and "#extm3u" not in low:
+                    return False, 0, "html/auth page (block/login)", ua, "", 0.0
+
+                if "#ext-x-endlist" in low:
+                    return False, 0, "VOD m3u8 (ENDLIST)", ua, "", 0.0
+
+                if any(drm in low for drm in ("sample-aes", "widevine", "playready", "skd://",
+                                              "edef8ba9-79d6-4ace-a3c8-27dcd51d21ed")):
+                    return False, 0, "DRM encrypted", ua, "", 0.0
+
+                if "#extm3u" in low and AUDIO_EXT_RE.search(low) and ".ts" not in low and "#ext-x-stream-inf" not in low:
+                    return False, 0, "audio-only m3u8", ua, "", 0.0
+
+                if "#extm3u" in low:
+                    if any(tag in low for tag in ("#ext-x-stream-inf", "#extinf", "#ext-x-targetduration")):
+                        ok_seg, kbps = verify_deep_hls_and_speed(text_body, final_url, headers, timeout=3.0)
+                        if ok_seg:
+                            stream_lang = detect_m3u8_audio_lang(text_body)
+                            return True, lat, "ok", ua, stream_lang, kbps
+                        return False, 0, "slow/dead HLS segment", ua, "", 0.0
+                    reason = "empty/invalid m3u8"
+                    continue
+
+                if "<mpd" in low and "xmlns" in low:
+                    if len(raw) >= 400 and ("baseurl" in low or "segmenttemplate" in low or "adaptation" in low):
+                        return True, lat, "ok", ua, "", 120.0
+                    reason = "invalid/empty DASH MPD"
+                    continue
+                if raw and raw[0] == 0x47:
+                    return False, 0, "raw ts stream (not m3u8)", ua, "", 0.0
+                if ".ts" in final_url.lower():
+                    return False, 0, "raw ts stream (not m3u8)", ua, "", 0.0
+                reason = "not an m3u8/mpd live stream"
+        except urllib.error.HTTPError as e:
+            reason = f"HTTP {e.code}"
+            record_host_issue(host, reason)
+            if e.code in (401, 403, 404, 410, 451):
+                return False, 0, reason, ua, "", 0.0
+            if e.code == 429 and idx + 1 < len(uas):
+                continue
+        except urllib.error.URLError as e:
+            msg = str(e.reason)
+            reason = "timeout" if "timed out" in msg.lower() else f"connect: {msg[:35]}"
+            record_host_issue(host, reason)
+            if "name or service not known" in msg.lower() or "errno -2" in msg.lower() or "errno 111" in msg.lower():
+                with DEAD_HOST_LOCK:
+                    HOST_FAIL_COUNTS[host] += 1
+                    if HOST_FAIL_COUNTS[host] >= 2:
+                        DEAD_HOSTS.add(host)
+                return False, 0, reason, ua, "", 0.0
+            if idx == 0 and reason != "timeout":
+                break
+        except TimeoutError:
+            reason = "timeout"
+            record_host_issue(host, reason)
+        except Exception as e:
+            reason = f"error: {type(e).__name__}"
+            break
+    return False, 0, reason, UA, "", 0.0
+
+
+def save_checkpoint(channels, checked_feed_urls, started_at):
+    payload = {
+        "created_at": started_at,
+        "updated_at": time.time(),
+        "checked_feed_urls": checked_feed_urls,
+        "channels": channels,
+    }
+    tmp_path = CHECKPOINT_FILE.with_suffix(".tmp")
+    tmp_path.write_text(json.dumps(payload), encoding="utf-8")
+    tmp_path.replace(CHECKPOINT_FILE)
+
+
+def load_checkpoint():
+    if not CHECKPOINT_FILE.exists():
+        return None
+    try:
+        data = json.loads(CHECKPOINT_FILE.read_text(encoding="utf-8"))
+        age = time.time() - float(data.get("updated_at", 0))
+        if age > CHECKPOINT_MAX_AGE_SECONDS:
+            log(f"[Checkpoint] Purono checkpoint ({int(age // 3600)}h age) expire hoyeche, notun kore shuru hocche.")
+            CHECKPOINT_FILE.unlink(missing_ok=True)
+            return None
+        chs = data.get("channels", [])
+        if not chs:
+            return None
+        return data
+    except Exception as e:
+        log(f"[Checkpoint] Read error: {e}")
+        return None
+
+
+def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_created_at):
+    """Checks remaining unchecked channels using Dynamic Worker Management (60-140 adaptive threads), saves checkpoints, and pauses cleanly before timeout."""
+    total = len(channels)
+    already_done = sum(1 for c in channels if c.get("checked"))
+    remaining = [c for c in channels if not c.get("checked")]
+
+    if already_done > 0:
+        alive_so_far = sum(1 for c in channels if c.get("alive"))
+        log(f"[Resume] Checkpoint theke resume hocche: {already_done}/{total} agei checked ({alive_so_far} alive), baki {len(remaining)} ti check hobe...")
+
+    BATCH_SIZE = 1000
+    current_workers = INITIAL_WORKERS
+    done = already_done
+    paused = False
+
+    for start_idx in range(0, len(remaining), BATCH_SIZE):
+        if time.time() - run_start_time >= MAX_RUNTIME_SECONDS:
+            paused = True
+            break
+
+        batch = remaining[start_idx:start_idx + BATCH_SIZE]
+        batch_timeouts_or_429 = 0
+        with ThreadPoolExecutor(max_workers=current_workers) as ex:
+            fut = {ex.submit(check_stream, c["url"]): c for c in batch}
+            for f in as_completed(fut):
+                c = fut[f]
+                try:
+                    ok, lat, reason, matched_ua, stream_lang, kbps = f.result()
+                except Exception as e:
+                    ok, lat, reason, matched_ua, stream_lang, kbps = False, 0, f"error: {type(e).__name__}", UA, "", 0.0
+                c["checked"] = True
+                c["alive"], c["latency"], c["reason"], c["matched_ua"], c["kbps"] = ok, lat, reason, matched_ua, kbps
+                if stream_lang:
+                    c["stream_lang"] = stream_lang
+                if not ok and any(k in (reason or "").lower() for k in ("timeout", "429", "cooling")):
+                    batch_timeouts_or_429 += 1
+                done += 1
+
+        congestion_rate = batch_timeouts_or_429 / max(len(batch), 1)
+        mem_ratio = get_memory_pressure_ratio()
+        prev_workers = current_workers
+        if (congestion_rate > 0.15 or mem_ratio > 0.82) and current_workers > MIN_WORKERS:
+            current_workers = max(MIN_WORKERS, current_workers - 20)
+        elif congestion_rate < 0.05 and mem_ratio < 0.70 and current_workers < MAX_WORKERS:
+            current_workers = min(MAX_WORKERS, current_workers + 15)
+
+        alive_now = sum(1 for x in channels if x.get("alive"))
+        log(
+            f"checked {done}/{total} | high-speed alive {alive_now} | "
+            f"workers={prev_workers}->{current_workers} (congestion={congestion_rate:.1%})"
+        )
+        save_checkpoint(channels, checked_feed_urls, original_created_at)
+
+        if done < total and (time.time() - run_start_time >= MAX_RUNTIME_SECONDS):
+            paused = True
+            break
+
+    dead = Counter(c["reason"] for c in channels if c.get("checked") and not c.get("alive") and c.get("reason"))
+    log("Slow/Dead/Invalid er karon: " + ", ".join(f"{k}: {v}" for k, v in dead.most_common(8)))
+    return paused
+
+# ------------------------------------------------------------------ canonical name normalization & deduplication
+NOISE = {
+    "hd", "fhd", "sd", "uhd", "4k", "live", "official", "hevc", "h265", "h264",
+    "bd", "in", "ind", "india", "bangladesh", "bangladeshi", "uk", "us", "usa", "ca", "canada",
+    "ch", "channel", "tv", "television", "news", "network", "digital", "plus"
+}
+
+SOURCE_RANK = {
+    "AynaOTT": 0, "JagoBD": 1, "FAST-TV": 2, "IPTV-org": 3,
+    "GitHub": 4, "GitLab": 5, "Codeberg": 6, "Bitbucket": 7, "HuggingFace": 8,
+    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11, "ExistingPlaylist": 12, "DeadBackupRetry": 13, "SynthesizedScraper": 14
+}
+
+CANONICAL_ALIASES = {
+    "aakaashaath": "akashaath",
+    "akashahtt": "akashaath",
+    "akashaath": "akashaath",
+    "gazitv": "gtv",
+    "gtv": "gtv",
+    "satv": "satv",
+    "btvctg": "btvchattogram",
+    "btvchattrogram": "btvchattogram",
+    "btvchattogram": "btvchattogram",
+    "btvshangshad": "sangsadbangladesh",
+    "sangsadbangladesh": "sangsadbangladesh",
+    "ekushe": "ekusheytv",
+    "ekusheetv": "ekusheytv",
+    "ekusheytv": "ekusheytv",
+    "ekusheyetv": "ekusheytv",
+    "ekusheytv1": "ekusheytv",
+    "somoy": "somoytv",
+    "somoytv": "somoytv",
+    "jamuna": "jamunatv",
+    "jamunatv": "jamunatv",
+    "ekattor": "ekattortv",
+    "ekattortv": "ekattortv",
+    "maasranga": "maasrangatv",
+    "maasrangatv": "maasrangatv",
+    "deepto": "deeptotv",
+    "deeptotv": "deeptotv",
+    "boishakhi": "boishakhitv",
+    "boishakhitv": "boishakhitv",
+    "desh": "deshtv",
+    "deshtv": "deshtv",
+    "bijoy": "bijoytv",
+    "bijoytv": "bijoytv",
+    "mohona": "mohonatv",
+    "mohonatv": "mohonatv",
+    "nagorik": "nagoriktv",
+    "nagoriktv": "nagoriktv",
+    "ananda": "anandatv",
+    "anandatv": "anandatv",
+    "ekhon": "ekhontv",
+    "ekhontv": "ekhontv",
+    "global": "globaltv",
+    "globaltv": "globaltv",
+    "banglavision": "banglavision",
+    "ntveurope": "ntveurope",
+    "atnbanglauk": "atnbanglauk",
+    "channelsuk": "channelsuk",
+    "biswabangla24": "biswabangla24",
+    "বিশ্ববাংলা২৪": "biswabangla24",
+    "abpananda": "abpananda",
+    "zeebangla": "zeebangla",
+    "starjalsha": "starjalsha",
+    "colorsbangla": "colorsbangla",
+    "sunbangla": "sunbangla",
+    "sonyaath": "sonyaath",
+    "news18bangla": "news18bangla",
+    "tv9bangla": "tv9bangla",
+    "zee24ghanta": "zee24ghanta",
+    "kolkatatv": "kolkatatv",
+    "calcuttanews": "calcuttanews",
+    "enter10bangla": "enter10bangla",
+    "enterr10bangla": "enter10bangla",
+    "enteertenbangla": "enter10bangla",
+    "rupashibangla": "rupashibangla",
+    "ruposhibangla": "rupashibangla",
+    "rupasibangla": "rupashibangla",
+    "khushboobangla": "khushboobangla",
+    "khusbobangla": "khushboobangla",
+    "b4umovie": "b4umovies",
+    "b4umovies": "b4umovies",
+    "goldminesmovie": "goldminesmovies",
+    "goldminesmovies": "goldminesmovies",
+    "nationalgiography": "nationalgeographic",
+    "nationalgeographic": "nationalgeographic",
+    "natgeo": "nationalgeographic",
+    "travelxp": "travelchannel",
+    "travelchannel": "travelchannel",
+    "cgtndocumentary": "cgtndocumentary",
+    "dwnews": "dw",
+    "aljazeera": "aljazeera",
+    "duronto": "durontotv",
+    "durontotv": "durontotv",
+    "rongeen": "rongeentv",
+    "rongeentv": "rongeentv",
+    "cartoonnetwork": "cartoonnetwork",
+    "sonyyay": "sonyyay",
+    "nickjr": "nickjr",
+}
+
+VALID_SHORT_NAMES = {
+    "bbc", "cnn", "ndtv", "mtv", "btv", "rtv", "ntv", "gtv", "atn", "dbc", "satv",
+    "hbo", "axn", "tlc", "fx", "fxx", "wb", "cbs", "nbc", "abc", "itv", "ptv", "ary",
+    "geo", "dd", "wion", "cnbc", "espn", "tnt", "tbs", "amc", "vtv", "otv", "ktv",
+    "mh1", "9xm", "e24", "b4u", "tv9", "tv5", "sky", "fox", "pbs", "hln", "cw", "id",
+    "osn", "mbc", "dw", "nhk", "cgtn", "rt", "trt", "tcm", "mgm", "mnx", "vh1", "zing",
+    "axs", "etv", "eet"
+}
+
+GARBAGE_EXACT_RE = re.compile(
+    r"^(unknown|untitled|no\s*name|none|null|test|testing|test\s*live\s*tv|demo|sample|offline|error|"
+    r"live|stream|live\s*stream|tv|channel|ch|server|link|backup|main|default|"
+    r"index|playlist|master|chunklist|mono|tracks|video|audio|hd|fhd|sd|uhd|4k|"
+    r"720p|1080p|480p|360p|hls|m3u8|ts|mp4)(\s*[-_#]?\s*\d+)?$",
+    re.I
+)
+
+
+def is_garbage_channel_name(name):
+    if not name or len(name.strip()) > 65:
+        return True
+    s = name.strip()
+    low_s = s.lower()
+    if any(bad in low_s for bad in ("http://", "https://", ".m3u8", ".stream", "#extvlcopt", "http-user-agent", "http-referrer", "user-agent=")):
+        return True
+    if looks_like_random_id(s):
+        return True
+
+    clean = re.sub(r"[\(\[].*?[\)\]]", " ", s).strip()
+    clean = re.sub(r"\s+", " ", clean)
+    if not clean or looks_like_random_id(clean):
+        return True
+
+    alnum_only = re.sub(r"[^a-zA-Z0-9\u0980-\u09ff]", "", clean)
+    if not alnum_only or alnum_only.isdigit() or len(alnum_only) < 2:
+        return True
+
+    low_clean = clean.lower()
+    if low_clean in VALID_SHORT_NAMES or alnum_only.lower() in VALID_SHORT_NAMES:
+        return False
+
+    if GARBAGE_EXACT_RE.match(low_clean):
+        return True
+
+    if re.search(r"\b(amg\d+[a-z0-9]*|amgplt\d+|tracks[-_]?v\d|chunklist|playlist|master|index|mono|hls|stream\d+|ch[-_]?\d{3,}|tv[-_]?\d{3,}|up\s*off)\b", low_clean):
+        return True
+    if re.fullmatch(r"[0-9a-f]{8,}", alnum_only.lower()):
+        return True
+
+    digits = sum(c.isdigit() for c in alnum_only)
+    letters = len(alnum_only) - digits
+    if letters == 0 or (digits >= 4 and digits > letters):
+        return True
+
+    return False
+
+
+def norm(name):
+    n = name.lower().strip()
+    n = re.sub(r"^\d+\s*[.\-_|:]\s*", "", n)
+    n = re.sub(r"[_#]\d+$", "", n)
+    n = re.sub(r"\s*-\s*\d+$", "", n)
+    n = re.sub(r"[\(\[【].*?[\)\]】]", " ", n)
+    n = re.sub(r"\b\d{3,4}p\b", " ", n)
+    n = re.sub(r"\b24x7\b", " ", n)
+    n = n.replace("television", "tv")
+    n = re.sub(r"[^a-z0-9\u0980-\u09ff\u09e6-\u09ef]+", " ", n)
+
+    tokens = [t for t in n.split() if t not in NOISE]
+    if not tokens:
+        tokens = [t for t in n.split() if t not in {"hd", "fhd", "sd", "uhd", "4k", "live"}]
+    raw_key = "".join(tokens) or re.sub(r"[^a-z0-9\u0980-\u09ff]+", "", name.lower())
+    return CANONICAL_ALIASES.get(raw_key, raw_key)
+
+
+def is_blocked_or_non_tv(c):
+    if c.get("radio_tag"):
+        return True
+    name = c["name"]
+    if is_garbage_channel_name(name):
+        return True
+
+    group = c.get("group", "")
+    url = c.get("url", "")
+    t = f"{name} {group}".lower()
+
+    if any(m in url for m in ("[DEVICE_ID]", "[IFA]", "[APP_BUNDLE]", "[COUNTRY]", "{PSID}", "{APP_DOMAIN}")):
+        return True
+
+    if c.get("source") not in ("AynaOTT", "JagoBD", "FAST-TV") and EXPIRED_TOKEN_URL_RE.search(url):
+        return True
+
+    if any(re.search(rf"\b{re.escape(w)}\b", t) for w in BLOCK_WORDS):
+        return True
+    if RADIO_RE.search(t) or AUDIO_EXT_RE.search(url):
+        return True
+    if VOD_EXT_RE.search(url) or VOD_PATH_RE.search(url):
+        return True
+    if VOD_NAME_RE.search(name):
+        return True
+    if re.search(r"\b(vod|24/7\s*movies?|box\s*office)\b", group.lower()):
+        return True
+    return False
+
+
+BANGLA_RE = re.compile(r"\b(bangla|bengali|bengal|bangladesh|bangladeshi|jalsha|aath|ananda|kolkata|calcutta|ghanta|ebela|sangeet bangla)\b", re.I)
+
+HINDI_RE = re.compile(
+    r"\b(hindi|bollywood|star plus|star bharat|star utsav|star gold|sony sab|sab tv|sony tv|sony entertainment|"
+    r"sony pal|sony max|sony pix|sony wah|colors|colors tv|colors rishtey|colors cineplex|"
+    r"zee tv|zee anmol|zee cinema|zee classic|zee action|zee bollywood|zee news|zee hindustan|zee zing|zee zest|zee cafe|"
+    r"zee business|zee salaam|&tv|and tv|and pictures|&pictures|and priv|&priv|dangal|ishara|shemaroo|big magic|bindass|"
+    r"aaj tak|abp news|abp ganga|ndtv|india tv|news18|republic bharat|republic tv|tv9|dd national|dd news|dd bharati|"
+    r"dd kisan|dd retro|dd india|sanskar|aastha|sadhna|b4u|mtv india|9xm|9x jalwa|9x tashan|9x jhakaas|zing|utv|"
+    r"filamchi|goldmines|manoranjan|cineplex|news nation|india news|good news today|bharat 24|tez|zoom tv|mastiii|"
+    r"movie plus|enter10|bflix|e24|times now|mirror now|et now|wion|india today|cnbc awaaz|cnbc tv18|zee bihar|"
+    r"zee rajasthan|zee mp|zee up|news24 india|sudarshan|jansatta|shubh tv|dhamaal|maha movie|"
+    r"wow cinema|abzy|pitara|popkorn|housefull|dil se|dhinchaak|bharat samachar|sadhna prime|tehelka tv|khushboo|yrf music)\b", re.I
+)
+
+KIDS_ANIMATION_RE = re.compile(
+    r"\b(cartoon|cartoons|animation|anime|animax|crunchyroll|retrocrush|hidive|toon|toons|toonami|"
+    r"cartoon network|cn hd|pogo|sony yay|hungama|super hungama|marvel hq|disney|disney channel|disney xd|disney jr|disney junior|"
+    r"nickelodeon|nick|nick jr|nickjr|nicktoons|nick bangla|nick rewind|teen nick|"
+    r"boomerang|baby tv|babytv|babyfirst|baby first|pbs kids|cbbc|cbeebies|pop tv|tiny pop|kix|"
+    r"duronto|duronto tv|rongeen|rongeen tv|zb cartoon|discovery kids|"
+    r"moonbug|moonbug kids|3abn kids|kids|kidz|junior|children|"
+    r"spongebob|sonic the hedgehog|mario vs sonic|beyblade|pokemon|pokémon|doraemon|shinchan|motu patlu|"
+    r"chhota bheem|green gold tv|gubbare|maha cartoon|sonic nickelodeon|tom and jerry|looney tunes|"
+    r"peppa pig|paw patrol|blue's clues|blues clues|blaze and the monster|totally turtles|tmnt|ninja turtles|"
+    r"icarly|power rangers|transformers|he-man|scooby|flintstones|jetsons|garfield|smurfs|ben 10)\b",
+    re.I
+)
+
+INFORMATIVE_RE = re.compile(
+    r"\b(discovery|discovery channel|discovery science|discovery turbo|discovery world|discovery\+|\bds\b|"
+    r"animal planet|national geographic|national giography|nat geo|natgeo|nat geo wild|nat geo people|nat geo adventure|"
+    r"history tv|history channel|history 18|history18|history tv18|sony bbc earth|bbc earth|bbc knowledge|"
+    r"travel xp|travelxp|travel channel|fyi tv18|fyi tv|investigation discovery|id channel|science channel|"
+    r"smithsonian|curiosity|curiositystream|love nature|wild earth|wildearth|sky nature|pbs|"
+    r"nasa tv|esa tv|dw documentary|cgtn documentary|cgtndocumentary|epic tv|epic channel|documentary|docubay|planete\+|"
+    r"crime \+ investigation|crime and investigation|bio channel|biography|h2 channel|military history|stingray naturescape)\b",
+    re.I
+)
+
+KOLKATA_RE = re.compile(r"\b(jalsha movies|zee bangla cinema|colors bangla cinema|bangla cinema|"
+                        r"bangla movies?|bengali movies?|bengali cinema)\b", re.I)
+
+HINDI_MOVIE_CH_RE = re.compile(
+    r"\b(star gold|sony max|sony wah|zee cinema|zee classic|zee action|zee bollywood|zee anmol cinema|"
+    r"colors cineplex|and pictures|&pictures|utv movies|utv action|b4u movies|b4u movie|b4u kadak|"
+    r"filamchi|goldmines|gold mines|manoranjan|enter10|bflix|movie plus|maha movie|wow cinema|abzy movies|"
+    r"housefull movies|bollywood old|hindi movie classic|all time movies|public movies|roja movies|shubh cinema|the movie club)\b", re.I
+)
+ENGLISH_MOVIE_CH_RE = re.compile(
+    r"\b(star movies|hbo|sony pix|zee cafe|and priv|&priv|movies now|mnx|mn\+|romedy now|axn|wb|warner bros|"
+    r"paramount|amc|cinemax|showtime|tcm|hallmark|syfy|mgm|universal movies|sony movies|film4|sky cinema|"
+    r"rakuten|plex movies|cinevault|miramax|lionsgate|starz|encore|epix)\b", re.I
+)
+ENGLISH_ENT_CH_RE = re.compile(
+    r"\b(star world|colors infinity|comedy central|fox life|fox crime|fox news|fox business|fx|fxx|tlc|"
+    r"bbc|cnn|cnbc|bloomberg|al jazeera|aljazeera|dw|dwnews|france 24|france24|france news 24|nhk|cgtn|trt world|euronews|"
+    r"arirang|kbs world|cna|channel news asia|cbs|nbc|abc|fox|itv|channel 4|channel 5|e4|more4|voa|voice of america|"
+    r"sky one|sky witness|sky atlantic|sky news|sky arts|bravo|lifetime|hgtv|food network|mtv|vh1|"
+    r"a&e|tnt|tbs|usa network|cw|msnbc|hln|trutv|vice|dave|gold uk|alibi|drama uk|yesterday uk|eden uk|quest uk|really uk|pick tv|challenge tv|"
+    r"axs|axs tv|pix 11|pix11|laff tv|theq|un web tv)\b", re.I
+)
+
+PAY_ENT_CH_RE = re.compile(
+    r"\b(star plus|star bharat|star utsav|star jalsha|colors|rishtey|sony entertainment|sony tv|set hd|set india|"
+    r"sony sab|sab tv|sony pal|sony aath|zee tv|zee anmol|zee bangla|zee news|zee hindustan|"
+    r"zee zing|zee zest|zee business|zee salaam|&tv|and tv|dangal|ishara|shemaroo|big magic|bindass)\b", re.I
+)
+PAY_SPORTS_RE = re.compile(
+    r"\b(star sports|sony ten|sony sports|ten sports|t sports|willow|willo tv|ptv sports|eurosport|"
+    r"bein sports|beinsports|sky sports|bt sport|tnt sports|fox sports|espn|dazn|super sport|dd sports|sports 18|sports18|"
+    r"geo super|a sports|premier sports|arena sport|sport tv|nova sport|canal\+ sport|fancode|"
+    r"nfl network|golfchannel|golf channel|psl \+ ipl)\b", re.I
+)
+
+FOREIGN_COUNTRY_TAG_RE = re.compile(
+    r"(\.(nl|rs|ru|tr|it|es|au|id|bg|gh|vn|ba|xk|al|cl|ec|cr|cm|ci|kh|mn|hu|at|ch|de|fr|br|pe|do|lt|pk|ro|cz|sk|pl|iq|ir|uz|kz|gr|fi|ug|gp|ee|kr|hn|ar|kw|sd|th|er|bo|pt)\b|"
+    r"\b(netherlands|serbia|russia|russian|turkiye|turkey|italy|spain|españa|australia|indonesia|bulgaria|"
+    r"ghana|vietnam|bosnia|kosovo|albania|chile|ecuador|costa rica|cameroon|ivory coast|cambodia|"
+    r"mongolia|hungary|austria|switzerland|brazil|brasil|peru|dominican|san antonio|nashua|santa maria|"
+    r"lompoc|east bridgewater|toscana|utrecht|noord|drenthe|rijnmond|oost|maastricht|meppel|"
+    r"purmerend|veluwezoom|westerwolde|zulthe|dordrecht|manilva|malaga|calima|balkanweb|rai news|"
+    r"bắc ninh|nghệ an|gia lai|silverbird|united kingdom|united states|czech republic|slovakia|colombia|finland|latin america|german|iraq|san clemente|andes|nacional|zeeland)\b)",
+    re.I
+)
+
+FOREIGN_HOMONYM_DOMAINS = (
+    "btnrwanda.com", "balkanweb.com", "ecuaradiotv.net", "rtv-ooe.at",
+    "rtv.co.id", "dens.tv", "skygo.mn", "bitel.com.pe", "msinteractiva.com",
+    "swagit.com", "telvue.com", "dogus.daioncdn.net", "nossatv", "43.252.18.195",
+    "connectiktv.ddns.net", "mediawork.cz", "mediatailor.us-west-2.amazonaws.com",
+    "skynewsau-live-premium.akamaized.net", "pishow.tv/ott/live/253", "ottlive.co.in/news24",
+    "antenaplay.ro", "polar.cz", "tennet.ro", "cra.cz", "realitatea.net", "rtve.es",
+    "rutube.ru", "tustreaming.cl", "tvkaista.net", "staratv.id", "telewebion.ir",
+    "cinerama.uz", "desdeparaguay.net", "voxtvhd.com.br", "edgenextcdn.net", "mjunoon.tv",
+    "tvradiozap.eu", "zettawiseroutes.com", "sb.err.ee", "artidijitalmedya.com",
+    "181.224.255.210", "181.224.200.5", "yuppcdn.net/110322/channel24",
+    "elitelatrade.com", "fawanews.sc", "193.47.62.41", "thaipbs", "byteark.com",
+    "thaimomo.com", "acessaradios.com.br", "enhdtv.com", "powertvkannada.com"
+)
+
+BD_ONLY_RE = re.compile(
+    r"(\b(bangladesh|bangladeshi|sangsad|shangshad|somoy|jamuna|ekattor|channel 24|dbc|independent|"
+    r"atn bangla|atn news|atn islamic|atn music|news 24 bd|news24 tv|channel i|channel 9|channel s|channel 1 news|channel 52|"
+    r"banglavision|bangla vision|maasranga|deepto|boishakhi|desh tv|desh bangla|deshe bideshe|"
+    r"deshi tv|nagorik|gazi tv|g tv|asian tv|sa tv|satv|mohona|my tv|mytv|bijoy|ananda tv|anando tv|anandabarta|"
+    r"nexus|t sports|gaan bangla|ekhon tv|global tv|green tv|bangla tv|spice tv|diganta|"
+    r"islamic tv|madani channel bangla|madani ch\. bangla|peace tv bangla|ekushey|ekushe|etv ekushey|"
+    r"enter tv|matribhumi|me tv|movie bangla|rajdhani tv|ja tv|jago news|nan tv|probashi tv|"
+    r"jonmobhumi|doyel tv|cb24|ayna tv|ash tv|shikor tv|thikana tv|vision 24|news 21 bangla|news 21 hd|"
+    r"banglar kontho|biswa bangla|biswabangla|বিশ্ব বাংলা|azan tv|b prime bangla|bprimebangla|nrb tv|"
+    r"star news|time television|ranacable|amar bangla|aamar bangla|amardigital)\b|"
+    r"^(?:\d+\s*\.\s*)?(btv|btv news|btv ctg|btv chattogram|btv chattrogram|rtv|rtv hd|ntv|ntv hd|ntv europe|gtv|gtv hd|news 24|news 24 hd|news24|etv)$)",
+    re.I
+)
+
+INDIA_BANGLA_RE = re.compile(
+    r"\b(star jalsha|jalsha|zee bangla|sony aath|colors bangla|sun bangla|akas aath|akash aath|aakaash aath|akash ahtt|"
+    r"sangeet bangla|dhoom music|music bangla|musicbangla|rupashi bangla|ruposhi bangla|rupasi bangla|dd bangla|dd tripura|abp ananda|"
+    r"star ananda|news18 bangla|news 18 bangla|etv bangla|zee 24 ghanta|24 ghanta|republic bangla|"
+    r"r bangla|tv9 bangla|calcutta news|kolkata tv|r plus|rplus|cn tv|tara muzik|tara newz|tara tv|"
+    r"bangla time|onkar news|high news|sadhu bangla|khabor 365|bangla jagao|bangla jago|nkh bangla|"
+    r"ctvn|akd plus|bflix bangla|khoj khobor|newstime bangla|prime news bangla|"
+    r"bangla plus|bangla express|kolkata|calcutta|west bengal|sananda|baraza indian bangla|"
+    r"indian bangla|orange bangla|enter 10 bangla|enterr 10 bangla|enterr10 bangla|enteer ten bangla|enter10 bangla|"
+    r"khushboo bangla|khusbo bangla|mon bangla|news live bangla|nk tv bangla|raatdin bangla|"
+    r"salam bangla|snb cinema|sonar bangla|sonic bangla|u bangla|uphar bangla|upohar bangla|"
+    r"zb bhakti|zb music|zb cinema|zodiak tv|jtbs classic|bhi channel|globe tv|"
+    r"headlines tripura|friends tv|ananda barta|ananda livetv|ak bangla|ekhonkolkata|jhankar tv|sristi tv|stv bangla|channel vision|deen tv|deentv)\b",
+    re.I
+)
+
+
+def classify_by_language_and_name(c):
+    name = c["name"]
+    group = c.get("group", "")
+    tvg_id = c.get("tvg_id", "")
+    url = c.get("url", "")
+    lname = name.lower()
+    lgroup = group.lower()
+    lurl = url.lower()
+    ltvg = tvg_id.lower()
+    t = f"{lname} {lgroup}"
+
+    if any(dom in lurl for dom in FOREIGN_HOMONYM_DOMAINS):
+        return "DROP"
+    if FOREIGN_COUNTRY_TAG_RE.search(f"{lname} {ltvg}") and not any(x in ltvg for x in (".bd", "aynaott", "jagobd")):
+        return "DROP"
+
+    detected_lang = c.get("stream_lang") or c.get("lang") or ""
+    if detected_lang in DROP_LANG_CODES:
+        return "DROP"
+
+    compact_text = re.sub(r"[^a-z0-9]", "", f"{lname}{ltvg}")
+    if any(kw in lname or kw in compact_text for kw in DROP_SUBSTRING_KEYWORDS):
+        return "DROP"
+
+    clean_lname = re.sub(r"^\d+\s*\.\s*", "", lname).strip()
+    music = bool(re.search(r"\b(music|song|songs|gaan|mtv|vevo|hits|zing|sangeet|muzik|dhoom|9xm|9x)\b", clean_lname))
+    movie_ch = bool(re.search(r"\b(movies?\s*(tv|channel|hd|plus|now|action|gold|club)?|cinema\s*(tv|hd)?|flix\s*tv)\b", clean_lname))
+
+    if PAY_SPORTS_RE.search(t) or re.search(r"\b(sport|sports|cricket|football|soccer)\b", clean_lname):
+        return "Sports"
+
+    if (KIDS_ANIMATION_RE.search(clean_lname)
+            or group == "Kids & Animation"
+            or re.search(r"\b(kids|cartoon|animation|anime)\b", lgroup)):
+        return "Kids & Animation"
+
+    if INFORMATIVE_RE.search(clean_lname) or re.search(r"\b(documentary|science|wildlife|nature|history)\b", lgroup):
+        return "Informative"
+
+    if KOLKATA_RE.search(clean_lname):
+        return "Kolkata Movies"
+    if (INDIA_BANGLA_RE.search(clean_lname) or "kolkata" in clean_lname or "calcutta" in clean_lname
+            or (detected_lang == "ben" and re.search(r"\b(india|indian|west bengal|kolkata)\b", lgroup))):
+        return "Bangla Music" if music else "Bangla (India)"
+
+    is_trusted_bd_source = (
+        c.get("source") in ("AynaOTT", "JagoBD")
+        or ".bd" in ltvg
+        or "jagobd.com" in lurl
+        or "aynaott.com" in lurl
+        or "gpcdn.net" in lurl
+        or "gpcdn" in lurl
+        or re.search(r"\bbangladesh\b", lgroup)
+    )
+    if is_trusted_bd_source and not HINDI_RE.search(clean_lname) and not HINDI_MOVIE_CH_RE.search(clean_lname) and not ENGLISH_MOVIE_CH_RE.search(clean_lname) and not ENGLISH_ENT_CH_RE.search(clean_lname):
+        return "Bangla Music" if music else "Bangladesh"
+
+    if HINDI_MOVIE_CH_RE.search(clean_lname):
+        return "Hindi Movies"
+    if (detected_lang == "hin" or HINDI_RE.search(clean_lname)) and music:
+        return "Hindi Music"
+
+    if ENGLISH_MOVIE_CH_RE.search(clean_lname):
+        return "English Movies"
+    if ENGLISH_ENT_CH_RE.search(clean_lname) and detected_lang != "ben":
+        return "English Music" if music else "English Entertainment"
+
+    if (detected_lang == "eng"
+            or re.search(r"\b(english|usa|uk|united states|united kingdom|canada|australia|hollywood)\b", lgroup)
+            or re.search(r"(\(|\[|\b)(us|usa|uk|ca|au)(\)|\]|\b)", clean_lname)) and not BD_ONLY_RE.search(clean_lname) and not BANGLA_RE.search(clean_lname):
+        if music:
+            return "English Music"
+        if movie_ch:
+            return "English Movies"
+        return "English Entertainment"
+
+    if (detected_lang == "hin"
+            or HINDI_RE.search(clean_lname)
+            or PAY_ENT_CH_RE.search(clean_lname)
+            or re.search(r"\b(india|indian|hindi|bollywood)\b", lgroup)
+            or re.search(r"(\(|\[)(in|ind|india)(\)|\])", clean_lname)):
+        if "zing" in clean_lname or music:
+            return "Hindi Music"
+        if movie_ch:
+            return "Hindi Movies"
+        return "India"
+
+    if (BD_ONLY_RE.search(clean_lname)
+            or ".bd" in ltvg
+            or "jagobd.com" in lurl
+            or "gpcdn.net" in lurl
+            or re.search(r"\bbangladesh\b", lgroup)):
+        if music:
+            return "Bangla Music"
+        return "Bangladesh"
+
+    if "aynaott.com" in lurl:
+        if music:
+            return "Bangla Music"
+        return "Bangladesh"
+
+    if detected_lang == "ben" or BANGLA_RE.search(clean_lname):
+        if music:
+            return "Bangla Music"
+        return "Bangla (India)"
+
+    if re.search(r"\b(english|hollywood|usa|uk|british|american)\b", t):
+        if music:
+            return "English Music"
+        if movie_ch:
+            return "English Movies"
+        return "English Entertainment"
+
+    if group in ALLOWED_GROUPS and group != "Bangladesh":
+        return group
+
+    return "DROP"
+
+
+def dedupe_by_name(chs, limit):
+    specific = {g for g, _c, _l in COMBOS}
+
+    def rank(c):
+        g = c["group"]
+        return (0 if g in specific else 1 if g in GROUP_ORDER else 2,
+                round(c.get("latency", 99), 2),
+                -c.get("kbps", 0),
+                SOURCE_RANK.get(c["source"], 9))
+
+    kept, count = set(), {}
+    for c in sorted(chs, key=rank):
+        key = (c["group"], norm(c["name"]) or c["name"].lower())
+        if count.get(key, 0) < limit:
+            count[key] = count.get(key, 0) + 1
+            kept.add(id(c))
+    return [c for c in chs if id(c) in kept]
+
+
+# ------------------------------------------------------------------ source health & sleeping pool sync
+def update_source_health(checked_feed_urls, all_candidate_items):
+    if not checked_feed_urls:
+        return
+    try:
+        health_data = json.loads(HEALTH_FILE.read_text(encoding="utf-8")) if HEALTH_FILE.exists() else {}
+    except Exception:
+        health_data = {}
+
+    try:
+        sleeping_data = json.loads(SLEEPING_FILE.read_text(encoding="utf-8")) if SLEEPING_FILE.exists() else {}
+        sleeping_set = set(sleeping_data.get("sleeping_urls", []))
+    except Exception:
+        sleeping_set = set()
+
+    always_keep = {u for _, u in DIRECT_GLOBAL_FEEDS}
+    alive_hits_by_feed = Counter()
+    for c in all_candidate_items:
+        f_url = c.get("feed_url")
+        if f_url and c.get("alive") and c.get("group") in ALLOWED_GROUPS:
+            alive_hits_by_feed[f_url] += 1
+
+    working_count, newly_sleeping = 0, 0
+    for f_url in set(checked_feed_urls):
+        hits = alive_hits_by_feed.get(f_url, 0)
+        if hits > 0:
+            health_data[f_url] = {"fails": 0, "last_hits": hits, "last_checked_ts": round(time.time(), 1)}
+            sleeping_set.discard(f_url)
+            working_count += 1
+        else:
+            prev_fails = health_data.get(f_url, {}).get("fails", 0) + 1
+            health_data[f_url] = {"fails": prev_fails, "last_hits": 0, "last_checked_ts": round(time.time(), 1)}
+            if prev_fails >= 2 and f_url not in always_keep:
+                if f_url not in sleeping_set:
+                    sleeping_set.add(f_url)
+                    newly_sleeping += 1
+
+    HEALTH_FILE.write_text(json.dumps(health_data, indent=2), encoding="utf-8")
+    SLEEPING_FILE.write_text(json.dumps({
+        "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+        "total_sleeping": len(sleeping_set),
+        "sleeping_urls": sorted(sleeping_set)
+    }, indent=2), encoding="utf-8")
+    log(f"[SourceHealth] {working_count} working feeds active | {newly_sleeping} moved to Sleeping Pool (Total sleeping: {len(sleeping_set)}).")
+
+
+# ------------------------------------------------------------------ output (logo-free)
+AUTH_LEAK_URL_RE = re.compile(
+    r"(?:^|[/?&=])(401|unauthorized|auth[_-]?fail|login\.php|wp-login|/signin|/sign-in)(?:$|[/?&=])",
+    re.I,
+)
+
+
+def is_auth_or_leak_url(url):
+    if not url:
+        return True
+    base_u = url.split("|", 1)[0].strip()
+    if not re.match(r"^https?://", base_u, re.I):
+        return True
+    if AUTH_LEAK_URL_RE.search(base_u):
+        return True
+    return False
+
+
+def write_playlist(channels, target_path=OUTPUT):
+    def q(s):
+        return str(s).replace('"', "'").replace("\n", " ")
+    lines = ["#EXTM3U"]
+    seen_out_urls = set()
+    for c in channels:
+        raw_url = c["url"]
+        ref = ""
+        ua = c.get("matched_ua") or UA
+
+        if "|" in raw_url:
+            clean_url, extra = raw_url.split("|", 1)
+            clean_url = clean_stream_url(clean_url)
+            for part in extra.split("&"):
+                if "=" in part:
+                    k, v = part.split("=", 1)
+                    if k.strip().lower() == "referer":
+                        ref = v.strip()
+                    elif k.strip().lower() == "user-agent":
+                        ua = v.strip()
+        else:
+            clean_url = clean_stream_url(raw_url)
+
+        if is_auth_or_leak_url(clean_url):
+            continue
+        if clean_url in seen_out_urls:
+            continue
+        seen_out_urls.add(clean_url)
+
+        if "jagobd.com" in clean_url and not ref:
+            ref = "https://www.jagobd.com/"
+        elif "aynaott.com" in clean_url and not ref:
+            ref = "https://web.aynaott.com/"
+
+        tvg_id = clean_tvg_id(c.get("tvg_id", ""))
+        lang_attr = f' tvg-language="{q(c.get("stream_lang") or c.get("lang") or "")}"' if (c.get("stream_lang") or c.get("lang")) else ""
+        lines.append(f'#EXTINF:-1 tvg-id="{q(tvg_id)}" tvg-name="{q(c["name"])}" '
+                     f'tvg-logo=""{lang_attr} group-title="{q(c["group"])}",{c["name"]}')
+        if ua:
+            lines.append(f"#EXTVLCOPT:http-user-agent={ua}")
+        if ref:
+            lines.append(f"#EXTVLCOPT:http-referrer={ref}")
+        lines.append(clean_url)
+    target_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+def write_source_report(alive):
+    by_source = defaultdict(list)
+    by_domain = defaultdict(list)
+
+    for c in alive:
+        src = c.get("source", "Unknown")
+        clean_u = c["url"].split("|")[0].strip()
+        dom = urllib.parse.urlparse(clean_u).netloc.lower() or "unknown"
+        entry = f"{c['name']} [{c['group']}] ({int(c.get('latency', 0) * 1000)}ms | {int(c.get('kbps', 0))}KB/s)"
+        by_source[src].append(entry)
+        by_domain[dom].append(entry)
+
+    rep = [
+        f"=== Global IPTV Source & Channel Breakdown Report ({time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}) ===",
+        f"Total High-Speed Alive Streams: {len(alive)}\n",
+        "--- 1. SUMMARY BY SOURCE PLATFORM / ENGINE ---"
+    ]
+    for src, ch_list in sorted(by_source.items(), key=lambda x: -len(x[1])):
+        rep.append(f"  * {src}: {len(ch_list)} channels")
+
+    rep.append("\n--- 2. TOP STREAMING SERVERS / DOMAINS ---")
+    for dom, ch_list in sorted(by_domain.items(), key=lambda x: -len(x[1]))[:40]:
+        rep.append(f"  * {dom}: {len(ch_list)} channels")
+
+    rep.append("\n--- 3. CHANNEL LIST BY SOURCE ENGINE ---")
+    for src, ch_list in sorted(by_source.items(), key=lambda x: -len(x[1])):
+        rep.append(f"\n[{src}] ({len(ch_list)} channels):")
+        for item in sorted(set(ch_list)):
+            rep.append(f"  - {item}")
+
+    rep.append("\n--- 4. CHANNEL LIST BY SERVER / DOMAIN (TOP 25) ---")
+    for dom, ch_list in sorted(by_domain.items(), key=lambda x: -len(x[1]))[:25]:
+        rep.append(f"\n[{dom}] ({len(ch_list)} channels):")
+        for item in sorted(set(ch_list)):
+            rep.append(f"  - {item}")
+
+    SOURCE_REPORT.write_text("\n".join(rep) + "\n", encoding="utf-8")
+
+
+def load_missing_priority_keys():
+    if not MISSING_CUSTOM_FILE.exists():
+        return set()
+    keys = set()
+    for raw_ln in MISSING_CUSTOM_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+        ln = raw_ln.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        k = norm(ln)
+        if k:
+            keys.add(k)
+    return keys
+
+
+def is_priority_missing_channel(ch):
+    m_keys = load_missing_priority_keys()
+    if not m_keys:
+        return False
+    nk = norm(ch.get("name", ""))
+    return bool(nk and nk in m_keys)
+
+
+MAX_DEAD_RETRY_RUNS = 3
+DEAD_RETRY_STATE = Path("dead_retry_state.json")
+
+
+def load_dead_retry_state():
+    if not DEAD_RETRY_STATE.exists():
+        return {}
+    try:
+        data = json.loads(DEAD_RETRY_STATE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_dead_retry_state(state_map):
+    tmp_p = DEAD_RETRY_STATE.with_suffix(".tmp")
+    tmp_p.write_text(json.dumps(state_map, indent=2), encoding="utf-8")
+    tmp_p.replace(DEAD_RETRY_STATE)
+
+
+def load_m3u_candidates_from_path(path, source_tag="ExistingPlaylist"):
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    out = []
+    meta = None
+    vlc_ua, vlc_ref = "", ""
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line == "#EXTM3U":
+            continue
+        if line.startswith("#EXTINF"):
+            def attr(k):
+                m = re.search(rf'{k}="([^"]*)"', line, re.I)
+                return m.group(1).strip() if m else ""
+            name = line.rsplit(",", 1)[-1].strip() if "," in line else "Unknown"
+            meta = {
+                "name": name,
+                "tvg_id": clean_tvg_id(attr("tvg-id")),
+                "group": attr("group-title") or "Others",
+                "lang": normalize_lang_code(attr("tvg-language") or attr("language")),
+                "source": source_tag,
+                "from_existing_playlist": True,
+            }
+            vlc_ua, vlc_ref = "", ""
+        elif line.startswith("#EXTVLCOPT:"):
+            opt = line.split(":", 1)[1].strip()
+            if opt.lower().startswith("http-user-agent="):
+                vlc_ua = opt.split("=", 1)[1].strip()
+            elif opt.lower().startswith("http-referrer="):
+                vlc_ref = opt.split("=", 1)[1].strip()
+        elif meta and not line.startswith("#"):
+            if re.match(r"^https?://", line):
+                full_u = clean_stream_url(line)
+                if "|" not in full_u and (vlc_ua or vlc_ref):
+                    parts = []
+                    if vlc_ua:
+                        parts.append(f"User-Agent={vlc_ua}")
+                    if vlc_ref:
+                        parts.append(f"Referer={vlc_ref}")
+                    full_u = f"{full_u}|{'&'.join(parts)}"
+                meta["url"] = full_u
+                out.append(meta)
+            meta = None
+            vlc_ua, vlc_ref = "", ""
+    return out
+
+
+def load_existing_playlist_candidates():
+    return load_m3u_candidates_from_path(OUTPUT, source_tag="ExistingPlaylist")
+
+
+def load_dead_backup_candidates():
+    lower_dead = Path("dead_channels_backup.m3u")
+    if lower_dead.exists() and lower_dead != DEAD_CHANNELS_BACKUP:
+        try:
+            l_cands = load_m3u_candidates_from_path(lower_dead, source_tag="LowerDeadBackup")
+            if l_cands:
+                existing_d = load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry")
+                write_playlist(existing_d + l_cands, DEAD_CHANNELS_BACKUP)
+            lower_dead.unlink(missing_ok=True)
+        except Exception:
+            pass
+    cands = load_m3u_candidates_from_path(DEAD_LINKS_BACKUP, source_tag="DeadBackupRetry")
+    if DEAD_CHANNELS_BACKUP.exists() and DEAD_CHANNELS_BACKUP != DEAD_LINKS_BACKUP:
+        cands.extend(load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry"))
+    return cands
+
+
+def load_custom_channel_names():
+    if not CUSTOM_CHANNELS_FILE.exists():
+        return []
+    names = []
+    seen_k = set()
+    for raw_ln in CUSTOM_CHANNELS_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+        ln = raw_ln.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        k = norm(ln)
+        if k and k not in seen_k:
+            seen_k.add(k)
+            names.append(ln)
+    return names
+
+
+def sync_custom_playlist_and_missing(alive_channels, checked_items, id_to_name):
+    legacy_custom_file = Path("playlist_custom.m3u")
+    if legacy_custom_file.exists():
+        try:
+            legacy_cands = load_m3u_candidates_from_path(legacy_custom_file, source_tag="LegacyCustom")
+            if legacy_cands:
+                existing_names = load_custom_channel_names()
+                existing_norm = {norm(x) for x in existing_names}
+                migrated_names = list(existing_names)
+                added_cnt = 0
+                for lc in legacy_cands:
+                    lnm = (lc.get("name") or "").strip()
+                    if lnm and norm(lnm) not in existing_norm:
+                        existing_norm.add(norm(lnm))
+                        migrated_names.append(lnm)
+                        added_cnt += 1
+                if added_cnt > 0 or CUSTOM_CHANNELS_FILE.exists():
+                    CUSTOM_CHANNELS_FILE.write_text("\n".join(migrated_names) + "\n", encoding="utf-8")
+                    verified_after = {norm(x) for x in load_custom_channel_names()}
+                    all_migrated_ok = all(
+                        norm(lc.get("name", "")) in verified_after
+                        for lc in legacy_cands if norm(lc.get("name", ""))
+                    )
+                    if all_migrated_ok:
+                        legacy_custom_file.unlink(missing_ok=True)
+                        log(f"[CustomPlaylist-Unified] Migrated {added_cnt} legacy channel(s) to {CUSTOM_CHANNELS_FILE} & removed playlist_custom.m3u safely.")
+                    else:
+                        log("[CustomPlaylist-Safe] Migration verification pending; keeping playlist_custom.m3u intact.")
+                else:
+                    log("[CustomPlaylist-Safe] No migratable channel names in playlist_custom.m3u; keeping file intact.")
+            else:
+                legacy_custom_file.unlink(missing_ok=True)
+                log("[CustomPlaylist-Unified] Empty playlist_custom.m3u cleaned up.")
+        except Exception as e:
+            log(f"[CustomPlaylist-Safe] Migration skipped due to error (file preserved): {e}")
+    return _sync_custom_playlist_and_missing_run(alive_channels, checked_items, id_to_name)
+
+
+def _sync_custom_playlist_and_missing_run(alive_channels, checked_items, id_to_name):
+    custom_names = load_custom_channel_names()
+    if not custom_names:
+        return
+
+    live_url_to_item = {}
+    for c in alive_channels:
+        clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+        if clean_u:
+            live_url_to_item[clean_u] = dict(c)
+
+    for c in checked_items:
+        if c.get("checked") and c.get("alive"):
+            clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+            if clean_u and not is_auth_or_leak_url(clean_u) and clean_u not in live_url_to_item:
+                c_copy = dict(c)
+                if not c_copy.get("group") or c_copy.get("group") == "Others":
+                    c_copy["group"] = "Bangladesh"
+                live_url_to_item[clean_u] = c_copy
+
+    main_pl_cands = load_m3u_candidates_from_path(OUTPUT, source_tag="ExistingPlaylist")
+    dead_backup_cands = load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry")
+
+    main_url_set = {
+        clean_stream_url(mc.get("url", "").split("|")[0].strip())
+        for mc in main_pl_cands
+        if clean_stream_url(mc.get("url", "").split("|")[0].strip())
+    }
+
+    by_key = defaultdict(list)
+    for cand in (main_pl_cands + dead_backup_cands):
+        nk = norm(cand.get("name", ""))
+        if nk:
+            by_key[nk].append(cand)
+
+    matched_custom = []
+    seen_custom_urls = set()
+    recovered_dead_urls = set()
+    added_to_main_items = []
+    missing_names = []
+
+    dead_url_set = {
+        clean_stream_url(dc.get("url", "").split("|")[0].strip())
+        for dc in dead_backup_cands
+        if clean_stream_url(dc.get("url", "").split("|")[0].strip())
+    }
+
+    for raw_ch_name in custom_names:
+        ckey = norm(raw_ch_name)
+        found_for_ch = []
+
+        for cand in by_key.get(ckey, []):
+            clean_u = clean_stream_url(cand.get("url", "").split("|")[0].strip())
+            if not clean_u or clean_u in seen_custom_urls:
+                continue
+            if clean_u in live_url_to_item:
+                seen_custom_urls.add(clean_u)
+                item = dict(live_url_to_item[clean_u])
+                item["name"] = raw_ch_name
+                found_for_ch.append(item)
+                if clean_u in dead_url_set:
+                    recovered_dead_urls.add(clean_u)
+
+        if found_for_ch:
+            matched_custom.extend(found_for_ch)
+            for m_item in found_for_ch:
+                m_u = clean_stream_url(m_item.get("url", "").split("|")[0].strip())
+                if m_u and m_u not in main_url_set:
+                    main_url_set.add(m_u)
+                    m_copy = dict(m_item)
+                    if not m_copy.get("group") or m_copy.get("group") == "Others":
+                        m_copy["group"] = "Bangladesh"
+                    added_to_main_items.append(m_copy)
+        else:
+            missing_names.append(raw_ch_name)
+
+    if added_to_main_items:
+        merged_main = list(alive_channels) + added_to_main_items
+        write_playlist(merged_main, OUTPUT)
+        alive_channels.extend(added_to_main_items)
+        log(f"[MainPlaylist-Synced] {len(added_to_main_items)} ti custom live link {OUTPUT} e jukto kora holo.")
+
+    if matched_custom:
+        write_playlist(matched_custom, CUSTOM_PLAYLIST_FILE)
+        log(f"[CustomPlaylist] playlist.m3u o Dead_channels_backup.m3u theke {len(matched_custom)} ti sochol link {CUSTOM_PLAYLIST_FILE} e neya holo.")
+
+    if missing_names:
+        MISSING_CUSTOM_FILE.write_text("\n".join(missing_names) + "\n", encoding="utf-8")
+        log(f"[MissingCustom] {len(missing_names)} ti custom channel {MISSING_CUSTOM_FILE} e save hoyeche.")
+    else:
+        MISSING_CUSTOM_FILE.unlink(missing_ok=True)
+
+    moved_custom_urls = {
+        clean_stream_url(x.get("url", "").split("|")[0].strip())
+        for x in matched_custom
+        if clean_stream_url(x.get("url", "").split("|")[0].strip()) in recovered_dead_urls
+    }
+    if moved_custom_urls and DEAD_CHANNELS_BACKUP.exists():
+        remaining_dead = [
+            dc for dc in dead_backup_cands
+            if clean_stream_url(dc.get("url", "").split("|")[0].strip()) not in moved_custom_urls
+        ]
+        if remaining_dead:
+            write_playlist(remaining_dead, DEAD_CHANNELS_BACKUP)
+        else:
+            DEAD_CHANNELS_BACKUP.unlink(missing_ok=True)
+        log(f"[DeadBackup-Cleaned] {len(moved_custom_urls)} ti sochol link {DEAD_CHANNELS_BACKUP} theke custom playlist e sthanantor kora holo.")
+
+
+
+
+# ------------------------------------------------------------------ TestBot V2: Multi-Time Validator, Ranking, Recovery & Dashboard
+PREMIUM_BRAND_RE = re.compile(
+    r"\b(hbo|star sports|sony ten|sony sports|ten sports|t sports|willow|eurosport|"
+    r"bein sports|sky sports|tnt sports|fox sports|espn|dazn|star movies|star gold|"
+    r"sony max|sony pix|zee cinema|zee bangla cinema|jalsha movies|colors cineplex|"
+    r"discovery|animal planet|national geographic|nat geo|history|bbc earth|cartoon network|"
+    r"disney|nickelodeon|star plus|star jalsha|zee tv|zee bangla|sony sab|sony aath)\b",
+    re.I,
+)
+
+
+def create_playlist_snapshot():
+    """Creates a safe pre-run snapshot of playlist.m3u for automatic rollback recovery."""
+    try:
+        if OUTPUT.exists() and OUTPUT.stat().st_size > 200:
+            PLAYLIST_BACKUP_SNAPSHOT.write_bytes(OUTPUT.read_bytes())
+    except Exception as e:
+        log(f"[Recovery] Snapshot warning: {e}")
+
+
+def restore_playlist_snapshot():
+    """Restores previous good playlist.m3u if current run fails or produces broken output."""
+    try:
+        if PLAYLIST_BACKUP_SNAPSHOT.exists() and PLAYLIST_BACKUP_SNAPSHOT.stat().st_size > 200:
+            OUTPUT.write_bytes(PLAYLIST_BACKUP_SNAPSHOT.read_bytes())
+            log("[Recovery] Broken/incomplete run detected -> Previous good playlist.m3u restored!")
+            return True
+    except Exception as e:
+        log(f"[Recovery] Restore error: {e}")
+    return False
+
+
+def load_stream_history():
+    if not STREAM_HISTORY_FILE.exists():
+        return {}
+    try:
+        data = json.loads(STREAM_HISTORY_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
+    """
+    Intelligent Recovery Engine & Multi-Time Validator:
+    1. Updates 24-hour rolling check history (3-5 runs) & computes 0-100 Stream Quality Score.
+    2. Smart Primary/Backup Failover: If previous Primary is Offline or Slow, automatically promotes
+       the highest-scoring Working Backup (e.g., Backup 2) to Primary.
+    3. Self-Healing Primary Restoration: If an old Primary comes back online later, evaluates its
+       Quality Score & 24h stability and restores it to Primary only when it outperforms the active stream.
+    """
+    now_ts = time.time()
+    cutoff_ts = now_ts - HISTORY_WINDOW_SECONDS
+    history = load_stream_history()
+
+    # Load previous active primary URL per (group, canonical_name) from snapshot or history metadata
+    prev_primary_by_channel = {}
+    if PLAYLIST_BACKUP_SNAPSHOT.exists():
+        try:
+            for prev_c in load_m3u_candidates_from_path(PLAYLIST_BACKUP_SNAPSHOT, source_tag="Snapshot"):
+                raw_nm = prev_c.get("name", "")
+                if "(Backup" in raw_nm:
+                    continue
+                g_key = prev_c.get("group") or "Others"
+                c_key = norm(raw_nm) or raw_nm.lower()
+                u_clean = clean_stream_url(prev_c.get("url", "").split("|")[0].strip())
+                if c_key and u_clean and (g_key, c_key) not in prev_primary_by_channel:
+                    prev_primary_by_channel[(g_key, c_key)] = u_clean
+        except Exception:
+            pass
+
+    for c in items:
+        if not c.get("checked"):
+            continue
+        clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+        if not clean_u:
+            continue
+        rec = history.get(clean_u) or {"checks": []}
+        checks = [
+            chk for chk in rec.get("checks", [])
+            if isinstance(chk, dict) and float(chk.get("ts", 0)) >= cutoff_ts
+        ]
+        checks.append({
+            "ts": round(now_ts, 1),
+            "ok": 1 if c.get("alive") else 0,
+            "lat": round(float(c.get("latency") or 0.0), 3),
+            "kbps": round(float(c.get("kbps") or 0.0), 1),
+        })
+        rec["checks"] = checks[-8:]
+        history[clean_u] = rec
+
+    pruned_history = {}
+    for u, rec in history.items():
+        valid_chks = [
+            chk for chk in rec.get("checks", [])
+            if isinstance(chk, dict) and float(chk.get("ts", 0)) >= cutoff_ts
+        ]
+        if valid_chks:
+            pruned_history[u] = {"checks": valid_chks}
+
+    tmp_h = STREAM_HISTORY_FILE.with_suffix(".tmp")
+    tmp_h.write_text(json.dumps(pruned_history), encoding="utf-8")
+    tmp_h.replace(STREAM_HISTORY_FILE)
+
+    grouped = defaultdict(list)
+    for c in alive_channels:
+        clean_u = clean_stream_url(c.get("url", "").split("|")[0].strip())
+        chks = pruned_history.get(clean_u, {}).get("checks", [])
+        total_c = max(len(chks), 1)
+        ok_c = sum(int(x.get("ok", 0)) for x in chks) if chks else 1
+        avail_ratio = ok_c / total_c
+        avg_kbps = (
+            sum(float(x.get("kbps", 0)) for x in chks if x.get("ok")) / max(ok_c, 1)
+            if chks else float(c.get("kbps") or 0.0)
+        )
+        avg_lat = (
+            sum(float(x.get("lat", 0)) for x in chks if x.get("ok")) / max(ok_c, 1)
+            if chks else float(c.get("latency") or 1.5)
+        )
+
+        # Multi-Time Stability Gate (3-5 checks): drop chronically unstable streams
+        if total_c >= 3 and avail_ratio < 0.60:
+            continue
+
+        tid = clean_tvg_id(c.get("tvg_id", "")).lower()
+        has_epg = bool(tid and (tid in epg_channel_ids or tid.split("@")[0] in epg_channel_ids))
+
+        # Stream Quality Score (0 to 100 scale, without resolution detection)
+        avail_score = avail_ratio * 40.0
+        speed_score = min(avg_kbps / 10.0, 25.0)
+        latency_score = max(0.0, 15.0 - (avg_lat * 5.0))
+        src_rank = SOURCE_RANK.get(c.get("source", ""), 12)
+        reliability_score = max(0.0, 10.0 - (src_rank * 0.7))
+        verified_stable = total_c >= 3 and avail_ratio >= 0.66
+        stability_bonus = 6.0 if verified_stable else (2.5 if total_c == 2 and ok_c == 2 else 0.0)
+        epg_bonus = 4.0 if has_epg else 0.0
+
+        quality_score = round(min(100.0, avail_score + speed_score + latency_score + reliability_score + stability_bonus + epg_bonus), 2)
+        c["avail_24h"] = round(avail_ratio * 100.0, 1)
+        c["checks_24h"] = total_c
+        c["verified_stable"] = verified_stable
+        c["has_epg"] = has_epg
+        c["quality_score"] = quality_score
+        c["rank_score"] = quality_score
+        c["clean_url"] = clean_u
+
+        grp = c.get("group") or "Others"
+        canon = norm(c.get("name", "")) or c.get("name", "").lower()
+        grouped[(grp, canon)].append(c)
+
+    promoted_backups_cnt = 0
+    restored_primaries_cnt = 0
+    ranked_final = []
+
+    for (grp, canon), cands in grouped.items():
+        cands_sorted = sorted(
+            cands,
+            key=lambda x: (-x.get("quality_score", 0.0), float(x.get("latency", 99.0)), -float(x.get("kbps", 0.0))),
+        )
+        prev_prim_u = prev_primary_by_channel.get((grp, canon))
+
+        if prev_prim_u and cands_sorted:
+            top_cand = cands_sorted[0]
+            prev_prim_cand = next((x for x in cands_sorted if x.get("clean_url") == prev_prim_u), None)
+
+            if prev_prim_cand is None:
+                # Previous Primary went Offline -> Backup automatically promoted to Primary
+                promoted_backups_cnt += 1
+            elif prev_prim_cand.get("clean_url") != top_cand.get("clean_url"):
+                # Previous Primary is alive, check if it is Slow/degraded vs Best Backup,
+                # or if it recovered with strong quality & stability (within 4 pts of top candidate)
+                score_gap = top_cand.get("quality_score", 0.0) - prev_prim_cand.get("quality_score", 0.0)
+                if prev_prim_cand.get("latency", 99.0) <= 1.8 and prev_prim_cand.get("kbps", 0.0) >= 40.0 and score_gap <= 4.0:
+                    # Recovered old Primary has good quality -> keep/restore as Primary
+                    cands_sorted.remove(prev_prim_cand)
+                    cands_sorted.insert(0, prev_prim_cand)
+                    restored_primaries_cnt += 1
+                else:
+                    # Old Primary is Slow/degraded -> promote faster Working Backup to Primary
+                    promoted_backups_cnt += 1
+
+        chosen = cands_sorted[: 1 + MAX_BACKUPS_PER_CHANNEL]
+        for idx, ch_item in enumerate(chosen):
+            ch_item["is_primary"] = idx == 0
+            ch_item["backup_index"] = idx
+            base_clean_name = re.sub(r"\s*\(Backup\s*\d+\)$", "", ch_item["name"], flags=re.I).strip()
+            if idx == 0:
+                ch_item["name"] = base_clean_name
+            else:
+                ch_item["name"] = f"{base_clean_name} (Backup {idx})"
+            ranked_final.append(ch_item)
+
+    if promoted_backups_cnt or restored_primaries_cnt:
+        log(
+            f"[RecoveryEngine] Backup->Primary failover: {promoted_backups_cnt} ti channel | "
+            f"Recovered old Primary restored: {restored_primaries_cnt} ti channel"
+        )
+
+    return ranked_final
+
+def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_state=None, discovery_metrics=None, raw_pool_count=0, recovered_count=0):
+    """Generates dashboard_summary.json and updates README.md with Live Monitoring & Discovery Dashboard."""
+    if discovery_state is None:
+        discovery_state = load_discovery_state()
+    if discovery_metrics is None:
+        discovery_metrics = {}
+
+    alive_urls = {clean_stream_url(c["url"].split("|")[0].strip()) for c in alive}
+    newly_found = len(alive_urls - prev_urls)
+    offline_cnt = sum(1 for c in items if c.get("checked") and not c.get("alive"))
+    primary_cnt = sum(1 for c in alive if c.get("is_primary", True))
+    epg_cnt = sum(1 for c in alive if c.get("has_epg"))
+    prem_cnt = sum(1 for c in alive if PREMIUM_BRAND_RE.search(c.get("name", "")))
+
+    today_utc = time.strftime("%Y-%m-%d", time.gmtime())
+    daily_seen = discovery_state.get("daily_seen_tracker") or {}
+    if not isinstance(daily_seen, dict):
+        daily_seen = {}
+
+    prior_ch_keys = set(discovery_state.get("known_channel_keys", []))
+    current_ch_keys = {norm(c.get("name", "")) for c in alive if norm(c.get("name", ""))}
+    today_ch_rec = daily_seen.get(today_utc) or {"channels": [], "domains": [], "sources": []}
+    today_ch_set = set(today_ch_rec.get("channels", [])) | (current_ch_keys - prior_ch_keys)
+    today_ch_rec["channels"] = sorted(today_ch_set)
+    brand_new_channels_today = len(today_ch_set)
+    discovery_state["known_channel_keys"] = sorted(prior_ch_keys | current_ch_keys)
+
+    prior_domains = set(discovery_state.get("known_domains", []))
+    current_domains = {
+        urllib.parse.urlparse(c["url"].split("|")[0].strip()).netloc.lower()
+        for c in alive if c.get("url", "").startswith("http")
+    }
+    current_domains.discard("")
+    today_dom_set = set(today_ch_rec.get("domains", [])) | (current_domains - prior_domains)
+    today_ch_rec["domains"] = sorted(today_dom_set)
+    new_domains_today = len(today_dom_set)
+    discovery_state["known_domains"] = sorted(prior_domains | current_domains)
+
+    today_src_set = set(today_ch_rec.get("sources", []))
+    if int(discovery_metrics.get("new_sources_today", 0)) > 0:
+        today_src_set.add(f"run_{int(time.time())}_{int(discovery_metrics.get('new_sources_today', 0))}")
+    today_ch_rec["sources"] = sorted(today_src_set)
+    daily_seen[today_utc] = today_ch_rec
+
+    for old_d in sorted(daily_seen.keys())[:-30]:
+        daily_seen.pop(old_d, None)
+    discovery_state["daily_seen_tracker"] = daily_seen
+
+    # Count failed sources from source_health.json
+    failed_sources_cnt = 0
+    try:
+        if HEALTH_FILE.exists():
+            h_map = json.loads(HEALTH_FILE.read_text(encoding="utf-8"))
+            failed_sources_cnt = sum(1 for _u, st in h_map.items() if int(st.get("fails", 0) or 0) >= 2)
+    except Exception:
+        pass
+
+    cat_counts = Counter(c.get("group", "Others") for c in alive)
+    top_sources = Counter(c.get("source", "Unknown") for c in alive)
+    now_utc = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+    today_str = today_utc
+
+    actual_pl_count = OUTPUT.read_text(encoding="utf-8", errors="ignore").count("#EXTINF") if OUTPUT.exists() else len(alive)
+    total_sources_disc = int(discovery_metrics.get("total_sources_discovered") or len(discovery_state.get("known_sources", [])))
+    new_sources_today = int(discovery_metrics.get("new_sources_today", 0))
+    total_channels_found = max(raw_pool_count, len(items), actual_pl_count)
+    duplicate_channels_cnt = max(0, raw_pool_count - len(items))
+
+    # Update daily discovery history
+    daily_hist = discovery_state.get("daily_history") or {}
+    daily_hist[today_str] = {
+        "new_sources": new_sources_today,
+        "new_channels": brand_new_channels_today,
+        "active_channels": actual_pl_count,
+        "recovered_channels": recovered_count,
+    }
+    # Keep last 30 days of discovery history
+    for old_day in sorted(daily_hist.keys())[:-30]:
+        daily_hist.pop(old_day, None)
+    discovery_state["daily_history"] = daily_hist
+    save_discovery_state(discovery_state)
+
+    discovery_summary = {
+        "total_sources_discovered": total_sources_disc,
+        "new_sources_today": new_sources_today,
+        "new_domains_today": new_domains_today,
+        "github_playlists_discovered": int(discovery_metrics.get("github_sources_found", 0)),
+        "recursive_playlists_discovered": int(discovery_metrics.get("recursive_playlists_found", 0)),
+        "all_discovered_streams": int(discovery_metrics.get("all_discovered_total") or total_channels_found),
+        "backup_and_recovery_streams": int(discovery_metrics.get("backup_and_recovery_total") or offline_cnt),
+        "total_channels_found": total_channels_found,
+        "new_channels_today": brand_new_channels_today,
+        "active_channels": actual_pl_count,
+        "recovered_channels": recovered_count,
+        "duplicate_channels": duplicate_channels_cnt,
+        "failed_sources": failed_sources_cnt,
+    }
+
+    summary = {
+        "updated_at": now_utc,
+        "status": "SUCCESS",
+        "runtime_seconds": elapsed_sec,
+        "total_active_streams": actual_pl_count,
+        "unique_primary_channels": primary_cnt,
+        "newly_added_streams": newly_found,
+        "offline_filtered_streams": offline_cnt,
+        "epg_matched_streams": epg_cnt,
+        "verified_public_premium_brand_streams": prem_cnt,
+        "discovery_dashboard": discovery_summary,
+        "category_breakdown": dict(cat_counts.most_common()),
+        "source_breakdown": dict(top_sources.most_common()),
+    }
+    DASHBOARD_JSON_FILE.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    cat_rows = "\n".join(f"| {g} | {n} |" for g, n in cat_counts.most_common())
+    dashboard_md = (
+        "<!-- TESTBOT_DASHBOARD_START -->\n"
+        "## TestBot V2 Live Monitoring & Discovery Dashboard\n\n"
+        f"- **Last Updated:** `{now_utc}`\n"
+        f"- **Total Active Streams (Primary + Backup):** `{actual_pl_count}`\n"
+        f"- **Unique Primary Channels:** `{primary_cnt}`\n"
+        f"- **Offline / Blocked / 401 Filtered:** `{offline_cnt}`\n"
+        f"- **EPG-Matched Streams:** `{epg_cnt}`\n"
+        f"- **Verified Public/FAST Premium-Brand Streams:** `{prem_cnt}`\n\n"
+        "### Discovery Engine Metrics\n"
+        "| Metric | Value |\n"
+        "| :--- | ---: |\n"
+        f"| Total Sources Discovered | {total_sources_disc:,} |\n"
+        f"| New Sources Today | {new_sources_today:,} |\n"
+        f"| New Domains Discovered Today | {new_domains_today:,} |\n"
+        f"| Total Channels Found (Pool) | {total_channels_found:,} |\n"
+        f"| New Channels Today | {brand_new_channels_today:,} |\n"
+        f"| Active Channels | {actual_pl_count:,} |\n"
+        f"| Recovered Channels | {recovered_count:,} |\n"
+        f"| Duplicate Channels Filtered | {duplicate_channels_cnt:,} |\n"
+        f"| Failed Sources (Sleeping/Dead) | {failed_sources_cnt:,} |\n\n"
+        "### Category Breakdown\n"
+        "| Category | Active Streams |\n"
+        "| :--- | ---: |\n"
+        f"{cat_rows}\n"
+        "<!-- TESTBOT_DASHBOARD_END -->\n"
+    )
+
+    try:
+        if README_FILE.exists():
+            existing = README_FILE.read_text(encoding="utf-8", errors="ignore")
+            if "<!-- TESTBOT_DASHBOARD_START -->" in existing and "<!-- TESTBOT_DASHBOARD_END -->" in existing:
+                updated_readme = re.sub(
+                    r"<!-- TESTBOT_DASHBOARD_START -->.*?<!-- TESTBOT_DASHBOARD_END -->\n?",
+                    dashboard_md,
+                    existing,
+                    flags=re.S,
+                )
+            else:
+                updated_readme = existing.rstrip() + "\n\n" + dashboard_md
+        else:
+            updated_readme = "# TestBot V2 Autonomous IPTV Pipeline\n\n" + dashboard_md
+        README_FILE.write_text(updated_readme, encoding="utf-8")
+    except Exception as e:
+        log(f"[Dashboard] README update info: {e}")
+
+    log(
+        f"[DiscoveryDashboard] Sources: {total_sources_disc} (+{new_sources_today} today) | "
+        f"Pool: {total_channels_found} | Active: {actual_pl_count} (+{brand_new_channels_today} new) | "
+        f"Recovered: {recovered_count} | Dupes: {duplicate_channels_cnt} | Failed Sources: {failed_sources_cnt}"
+    )
+
+
+def ensure_repo_gitignore():
+    gi = Path(".gitignore")
+    rules = [
+        "*.tmp",
+        "__pycache__/",
+        "*.pyc",
+        "check_checkpoint.json",
+        "stream_history.json",
+        "discovery_engine_state.json",
+        "source_health.json",
+        "sleeping_sources.json",
+        "dead_retry_state.json",
+        "discovered_sources.json",
+        "analyzed_scripts_report.json",
+        "synthesized_channels.json",
+        "synthesized_channel_scraper_full.txt",
+        "bot_report.txt",
+        "source_report.txt",
+        "dead_links_backup.m3u",
+        "Dead_channels_backup.m3u",
+        ".playlist_last_good.m3u",
+    ]
+    existing = gi.read_text(encoding="utf-8", errors="ignore").splitlines() if gi.exists() else []
+    existing_set = {ln.strip() for ln in existing if ln.strip()}
+    added = False
+    for r in rules:
+        if r not in existing_set:
+            existing.append(r)
+            existing_set.add(r)
+            added = True
+    if added or not gi.exists():
+        gi.write_text("\n".join(existing).rstrip() + "\n", encoding="utf-8")
+
+
+def main():
+    start_time = time.time()
+    ensure_repo_gitignore()
+    create_playlist_snapshot()
+    prev_existing = load_existing_playlist_candidates()
+    prev_urls = {clean_stream_url(x["url"].split("|")[0].strip()) for x in prev_existing if x.get("url")}
+    discovery_state = load_discovery_state()
+    discovery_metrics = {}
+    raw_pool_count = 0
+    id_to_name, name_to_id, epg_channel_ids = fetch_official_channel_names()
+
+    ckpt = load_checkpoint()
+    if ckpt:
+        items = ckpt.get("channels", [])
+        checked_feed_urls = ckpt.get("checked_feed_urls", [])
+        original_created_at = ckpt.get("created_at", start_time)
+    else:
+        pool = []
+        checked_feed_urls = []
+        original_created_at = start_time
+
+        scrapers = (
+            ("AynaOTT", scrape_aynaott),
+            ("JagoBD", scrape_jagobd),
+            ("InternetSources", lambda: scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state, discovery_metrics)),
+            ("AdaptiveRepos", scrape_adaptive_repos),
+            ("IPTV-org", scrape_iptv_org_base),
+        )
+        for name, fn in scrapers:
+            try:
+                pool.extend(fn())
+            except Exception as e:
+                log(f"[{name}] error: {e}")
+
+        existing_links = load_existing_playlist_candidates()
+        if existing_links:
+            log(f"[Preserve-Existing] Ager playlist.m3u theke {len(existing_links)} ti link check-pool e jukto kora holo; live test e dead holei shudhu bad jabe.")
+            pool.extend(existing_links)
+
+        dead_retry_links = load_dead_backup_candidates()
+        if dead_retry_links:
+            log(f"[Dead-Retry] Ager {DEAD_LINKS_BACKUP} theke {len(dead_retry_links)} ti dead link punoray check-pool e jukto kora holo.")
+            for dl in dead_retry_links:
+                dl["from_dead_recovery"] = True
+            pool.extend(dead_retry_links)
+
+        if SYNTH_PLAYLIST_FILE.exists():
+            synth_links = load_m3u_candidates_from_path(SYNTH_PLAYLIST_FILE, source_tag="SynthesizedScraper")
+            if synth_links:
+                log(f"[Synth-Pool] {SYNTH_PLAYLIST_FILE} theke {len(synth_links)} ti link check-pool e neya holo.")
+                pool.extend(synth_links)
+
+        priority_keys = load_missing_priority_keys() | {norm(n) for n in load_custom_channel_names() if norm(n)}
+        if priority_keys:
+            log(f"[Priority-Missing] missing_custom.txt theke {len(priority_keys)} ti missing channel high priority te khoja hocche.")
+
+        raw_pool_count = len(pool)
+        seen, items = set(), []
+        for c in pool:
+            raw = canonicalize_stream_url(c["url"])
+            is_prio = bool(priority_keys and norm(c.get("name", "")) in priority_keys)
+            if not raw:
+                continue
+            if raw in seen:
+                continue
+            if not is_prio and is_blocked_or_non_tv(c):
+                continue
+            if any(b in c["url"] for b in BLOCK_URLS):
+                continue
+
+            pre_grp = classify_by_language_and_name(c)
+            if not is_prio and pre_grp == "DROP":
+                continue
+
+            seen.add(raw)
+            c["checked"] = False
+            c["priority_missing"] = is_prio
+            items.append(c)
+
+        items.sort(key=lambda x: (not x.get("priority_missing", False), -regional_discovery_score(x)))
+
+        log(f"Total unique BD/Bangla-Hindi/English/Informative/Kids candidate: {len(items)}")
+        save_checkpoint(items, checked_feed_urls, original_created_at)
+
+    paused = check_all_with_resume(items, checked_feed_urls, start_time, original_created_at)
+    if paused:
+        done_cnt = sum(1 for c in items if c.get("checked"))
+        alive_cnt = sum(1 for c in items if c.get("alive"))
+        log(f"[PAUSED] Time limit ({MAX_RUNTIME_SECONDS}s) reached! Progress saved: {done_cnt}/{len(items)} checked ({alive_cnt} alive). Poroborti run e ekhan thekei resume hobe.")
+        return 0
+
+    alive_raw = [c for c in items if c.get("alive")]
+
+    priority_keys = load_missing_priority_keys()
+    alive = []
+    for c in alive_raw:
+        is_prio = bool(c.get("priority_missing") or (priority_keys and norm(c.get("name", "")) in priority_keys))
+        grp = classify_by_language_and_name(c)
+        if grp not in ALLOWED_GROUPS:
+            if is_prio and not is_blocked_or_non_tv(c):
+                grp = c.get("group") if c.get("group") in ALLOWED_GROUPS else "Unclassified"
+            else:
+                continue
+        if (not is_prio and c["source"] not in ("AynaOTT", "JagoBD")
+                and grp in ("Bangladesh", "Kolkata Movies", "Bangla Music")
+                and any(h in c["url"].lower() for h in NOT_BANGLA_HOSTS)):
+            continue
+        c["group"] = grp
+        alive.append(c)
+
+    update_source_health(checked_feed_urls, alive)
+
+    log(f"High-Speed Alive (Filtered Groups only): {len(alive)} / {len(items)}")
+
+    prev = OUTPUT.read_text(encoding="utf-8", errors="ignore").count("#EXTINF") if OUTPUT.exists() else 0
+    if prev >= 20 and len(alive) < prev * MIN_KEEP_RATIO:
+        log(f"[SAFETY] Alive ({len(alive)}) ager playlist ({prev}) er theke onek kom. Rollback recovery chalano hocche.")
+        restore_playlist_snapshot()
+        CHECKPOINT_FILE.unlink(missing_ok=True)
+        return 1
+
+    for c in alive:
+        tid = clean_tvg_id(c.get("tvg_id", "")).lower()
+        tid_base = tid.split("@")[0]
+
+        if tid in id_to_name:
+            c["name"] = id_to_name[tid]
+        elif tid_base in id_to_name:
+            c["name"] = id_to_name[tid_base]
+        else:
+            c["name"] = clean_display_name(c["name"])
+            nk_match = norm(c["name"])
+            if nk_match and nk_match in name_to_id:
+                matched_cid = name_to_id[nk_match]
+                if not tid:
+                    c["tvg_id"] = matched_cid
+                if matched_cid.lower() in id_to_name:
+                    c["name"] = id_to_name[matched_cid.lower()]
+
+    alive = [c for c in alive if not is_garbage_channel_name(c["name"])]
+
+    before_rank = len(alive)
+    alive = update_multi_time_history_and_rank(items, alive, epg_channel_ids)
+    log(f"[TestBot-V2-Rank] {before_rank} ti stream -> {len(alive)} ti Primary+Backup stream (24h stability + EPG + speed ranked).")
+
+    alive.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else 99,
+                              c["name"].lower(),
+                              round(c.get("latency", 99), 2),
+                              -c.get("kbps", 0),
+                              SOURCE_RANK.get(c["source"], 9)))
+
+    cnt = Counter(c["group"] for c in alive)
+    log("Language & Category wise high-speed channel: " + ", ".join(f"{g}: {n}" for g, n in cnt.most_common()))
+
+    # Separate dead/slow links from this check cycle and track retry attempts.
+    # Drop HTTP 401/403 unauthorized links immediately so expired credentials don't bloat dead backup.
+    retry_state = load_dead_retry_state()
+    alive_clean_urls = {clean_stream_url(c["url"].split("|")[0].strip()) for c in alive}
+    for au in alive_clean_urls:
+        retry_state.pop(au, None)
+
+    dead_entries = []
+    seen_dead = set()
+    permanently_dropped_count = 0
+
+    for c in items:
+        if not c.get("checked") or c.get("alive"):
+            continue
+        clean_u = clean_stream_url(c["url"].split("|")[0].strip())
+        if not clean_u or clean_u in alive_clean_urls or clean_u in seen_dead:
+            continue
+        reason_str = c.get("reason", "offline/recovery")
+        grp = classify_by_language_and_name(c)
+        if grp not in ALLOWED_GROUPS:
+            grp = "Unclassified" if c.get("priority_missing") else "Others"
+        seen_dead.add(clean_u)
+
+        prev_fails = int(retry_state.get(clean_u, {}).get("fail_runs", 0) or 0)
+        new_fails = prev_fails + 1
+
+        retry_state[clean_u] = {
+            "fail_runs": new_fails,
+            "last_reason": reason_str,
+            "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+        }
+
+        c_copy = dict(c)
+        c_copy["group"] = grp
+        tid = clean_tvg_id(c_copy.get("tvg_id", "")).lower()
+        tid_base = tid.split("@")[0]
+        if tid in id_to_name:
+            c_copy["name"] = id_to_name[tid]
+        elif tid_base in id_to_name:
+            c_copy["name"] = id_to_name[tid_base]
+        else:
+            c_copy["name"] = clean_display_name(c_copy["name"])
+        if not is_garbage_channel_name(c_copy["name"]):
+            dead_entries.append(c_copy)
+
+    valid_dead_urls = {clean_stream_url(d["url"].split("|")[0].strip()) for d in dead_entries}
+    for k in list(retry_state.keys()):
+        if k not in valid_dead_urls:
+            retry_state.pop(k, None)
+
+    save_dead_retry_state(retry_state)
+    if permanently_dropped_count:
+        log(f"[Dead-Expired] {permanently_dropped_count} ti expired/401/dead link permanently remove kora holo.")
+
+    if dead_entries:
+        dead_entries.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else 99, c["name"].lower()))
+        write_playlist(dead_entries, DEAD_LINKS_BACKUP)
+        log(f"[Dead-Separated] {len(dead_entries)} ti dead/slow link {DEAD_LINKS_BACKUP} e alada kora holo (poroborti search e abar check hobe).")
+    else:
+        DEAD_LINKS_BACKUP.unlink(missing_ok=True)
+
+    write_playlist(alive, OUTPUT)
+    sync_custom_playlist_and_missing(alive, items, id_to_name)
+    write_source_report(alive)
+
+    CHECKPOINT_FILE.unlink(missing_ok=True)
+    PLAYLIST_BACKUP_SNAPSHOT.unlink(missing_ok=True)
+
+    two_phase_info = build_two_phase_database_and_backups(items, alive, discovery_state)
+    discovery_metrics["all_discovered_total"] = two_phase_info["all_discovered_count"]
+    discovery_metrics["backup_and_recovery_total"] = two_phase_info["backup_and_recovery_count"]
+    log(
+        f"[TwoPhaseEngine] All Discovered: {two_phase_info['all_discovered_count']} | "
+        f"Active: {two_phase_info['active_channels_count']} | "
+        f"Backup & Recovery: {two_phase_info['backup_and_recovery_count']}"
+    )
+
+    new_hist_chs, _ret_chs = compare_with_historical_discovery(alive, discovery_state)
+    if new_hist_chs:
+        log(f"[HistoricalDiscoveryDB] {len(new_hist_chs)} ti notun channel ager database er sathe tulona kore chihnhito hoyeche.")
+    recovered_count = sum(1 for c in alive if c.get("from_dead_recovery"))
+    if not raw_pool_count:
+        raw_pool_count = len(items)
+    elapsed = int(time.time() - start_time)
+    update_monitoring_dashboard(
+        alive, items, prev_urls, elapsed,
+        discovery_state=discovery_state,
+        discovery_metrics=discovery_metrics,
+        raw_pool_count=raw_pool_count,
+        recovered_count=recovered_count,
+    )
+    log(f"{OUTPUT} e {len(alive)} ta high-speed channel ebong {SOURCE_REPORT} save hoise (Total time: {elapsed // 60}m {elapsed % 60}s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
