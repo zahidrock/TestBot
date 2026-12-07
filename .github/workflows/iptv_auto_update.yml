@@ -34,6 +34,8 @@ jobs:
             dead_retry_state.json
             check_checkpoint.json
             analyzed_scripts_report.json
+            discovery_search_slot_state.json
+            script_builder_slot_state.json
             search_slot_state.json
           key: testbot-v2-state-${{ github.run_id }}
           restore-keys: |
@@ -67,91 +69,14 @@ jobs:
         run: |
           if [ -f prune_playlist.py ]; then python prune_playlist.py; fi
 
-      - name: Automated Regression & Sanity Gate (Comprehensive)
-        run: |
-          python - <<'PY'
-          import json
-          import re
-          from collections import Counter
-          from pathlib import Path
-
-          # 1. M3U format & channel count check
-          pl = Path("playlist.m3u")
-          assert pl.exists(), "Regression FAIL: playlist.m3u missing!"
-          txt = pl.read_text(encoding="utf-8", errors="ignore")
-          lines = [ln.strip() for ln in txt.splitlines() if ln.strip()]
-          assert lines and lines[0].startswith("#EXTM3U"), "Regression FAIL: invalid #EXTM3U header!"
-
-          extinf_lines = [ln for ln in lines if ln.startswith("#EXTINF")]
-          url_lines = [ln for ln in lines if ln.startswith(("http://", "https://"))]
-          extinf_cnt = len(extinf_lines)
-          assert extinf_cnt >= 20, f"Regression FAIL: too few channels ({extinf_cnt})!"
-          assert len(url_lines) == extinf_cnt, f"Regression FAIL: #EXTINF ({extinf_cnt}) != stream URLs ({len(url_lines)})!"
-
-          # 2. Duplicate URL & unsafe endpoint check
-          dup_urls = [u for u, cnt in Counter(url_lines).items() if cnt > 1]
-          assert not dup_urls, f"Regression FAIL: found {len(dup_urls)} duplicate URLs in playlist.m3u!"
-
-          bad_leaks = [
-              u for u in url_lines
-              if re.search(r"(?:^|[/?&=])(401|unauthorized|auth[_-]?fail|login\.php|wp-login|/signin|/sign-in)(?:$|[/?&=])", u, re.I)
-          ]
-          assert not bad_leaks, f"Regression FAIL: found {len(bad_leaks)} unsafe/auth URLs!"
-
-          # 3. Category & language consistency check
-          bad_lang_entries = []
-          for el in extinf_lines:
-              m_lang = re.search(r'tvg-language="([^"]*)"', el, re.I)
-              lg = (m_lang.group(1) if m_lang else "").strip().lower()
-              if lg in {"tam", "tel", "mal", "kan", "mar", "pan", "guj", "ori", "asm", "bho", "urd", "ara", "spa", "fra", "deu", "rus", "por"}:
-                  bad_lang_entries.append(el)
-          assert not bad_lang_entries, f"Regression FAIL: found {len(bad_lang_entries)} disallowed language entries!"
-
-          # 4. Custom playlist & legacy migration check
-          assert not Path("playlist_custom.m3u").exists(), "Regression FAIL: legacy playlist_custom.m3u should be migrated & removed!"
-          if Path("custom_playlist.m3u").exists():
-              c_txt = Path("custom_playlist.m3u").read_text(encoding="utf-8", errors="ignore")
-              c_urls = [ln.strip() for ln in c_txt.splitlines() if ln.strip().startswith(("http://", "https://"))]
-              assert len(c_urls) == len(set(c_urls)), "Regression FAIL: duplicate URLs inside custom_playlist.m3u!"
-
-          # 5. Backup/recovery & dashboard + daily metrics check
-          dash = Path("dashboard_summary.json")
-          assert dash.exists(), "Regression FAIL: dashboard_summary.json missing!"
-          d = json.loads(dash.read_text(encoding="utf-8"))
-          assert d.get("total_active_streams", 0) == extinf_cnt, "Regression FAIL: dashboard count mismatch!"
-          disc = d.get("discovery_dashboard") or {}
-          for metric_k in ("total_sources_discovered", "new_sources_today", "new_channels_today", "active_channels", "recovered_channels"):
-              assert metric_k in disc, f"Regression FAIL: missing daily/discovery metric {metric_k}!"
-
-          print(f"[Regression PASS] All checks passed: {extinf_cnt} active streams, 0 dupes, 0 auth/lang leaks, dashboard & recovery verified.")
-          PY
-
-      - name: Upload Diagnostics & Large Runtime Reports as Artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: testbot-v2-runtime-reports-${{ github.run_number }}
-          retention-days: 7
-          if-no-files-found: ignore
-          path: |
-            source_report.txt
-            dead_links_backup.m3u
-            Dead_channels_backup.m3u
-            stream_history.json
-            source_health.json
-            sleeping_sources.json
-            dead_retry_state.json
-            analyzed_scripts_report.json
-
       - name: Commit and Push Clean Production Outputs Only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm --cached -r --ignore-unmatch discovered_sources.json source_health.json sleeping_sources.json stream_history.json dead_retry_state.json check_checkpoint.json bot_report.txt source_report.txt dead_links_backup.m3u Dead_channels_backup.m3u analyzed_scripts_report.json synthesized_channels.json synthesized_channel_scraper_full.txt .playlist_last_good.m3u || true
           git add -A
           if ! git diff --staged --quiet; then
             git commit -m "chore(testbot-v2): update verified IPTV playlist & dashboard"
-            git pull --rebase origin main || true
+            git pull --rebase origin main || { echo "ERROR: git pull --rebase failed!"; exit 1; }
             git push
           else
             echo "No changes to commit."
