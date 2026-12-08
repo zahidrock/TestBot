@@ -4,14 +4,19 @@ Custom-First Single-Link Priority IPTV Playlist Pruner & Auto-Replacer
 - Priority order for selecting/replacing custom channel links:
     1. AynaOTT
     2. JagoBD
-    3. YuppTV / YuppCDN
-    4. Others
+    3. GPCDN
+    4. YuppTV / YuppCDN
+    5. Others
 - Checks existing custom links FIRST; if dead/slow/missing, checks candidates from 'playlist.m3u'
-  strictly in priority order (AynaOTT -> JagoBD -> Yupp -> Others) and picks the first working link
+  strictly in priority order (AynaOTT -> JagoBD -> GPCDN -> Yupp -> Others) and picks the first working link
+- Maintains an enhanced Dead Channel Backup ('dead_channels_backup.json') tracking:
+  Channel Name, Original Stream URL, Last Working Date, Last Failed Date,
+  Failure Reason, Source Repository, and Recovery Status
 - If ALL custom channels have a working link and none are missing/dead, SKIPS scanning the full 'playlist.m3u'
 """
-import re, socket, ssl, sys, threading, time
+import json, re, socket, ssl, sys, threading, time
 from collections import Counter, defaultdict
+from datetime import datetime
 import urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -21,6 +26,8 @@ socket.setdefaulttimeout(5)
 PLAYLIST_FILE = Path("playlist.m3u")
 CUSTOM_CHANNELS_FILE = Path("custom_channels.txt")
 CUSTOM_PLAYLIST_FILE = Path("playlist_custom.m3u")
+DEAD_BACKUP_JSON = Path("dead_channels_backup.json")
+LEGACY_DEAD_BACKUP_M3U = Path("dead_channels_backup.m3u")
 
 WORKERS = 180
 CHECK_TIMEOUT = 3.0
@@ -55,6 +62,10 @@ def log(msg):
     print(msg, flush=True)
 
 
+def now_str():
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
 def detect_entry_priority(entry):
     extinf = (entry.get("extinf") or "").lower()
     url = (entry.get("url") or "").lower()
@@ -71,6 +82,35 @@ def detect_entry_priority(entry):
     if "yupp" in src or "yupp" in url:
         return 3
     return 4
+
+
+def detect_source_repository(entry):
+    if entry.get("source_repository") and entry["source_repository"] != "Unknown":
+        return entry["source_repository"]
+    extinf = entry.get("extinf") or ""
+    url = entry.get("url") or ""
+    for attr_name in ("source-repo", "tvg-url", "tvg-id", "group-title"):
+        m = re.search(rf'{attr_name}="([^"]*)"', extinf, re.I)
+        if m and m.group(1).strip():
+            val = m.group(1).strip()
+            if attr_name in ("source-repo", "tvg-url") or "http" in val.lower() or "github" in val.lower():
+                return val
+    low_url = url.lower()
+    if "aynaott" in low_url:
+        return "AynaOTT"
+    if "jagobd" in low_url:
+        return "JagoBD"
+    if "gpcdn" in low_url:
+        return "GPCDN"
+    if "yupp" in low_url:
+        return "YuppTV / YuppCDN"
+    if "github" in low_url or "githubusercontent" in low_url:
+        parsed = urllib.parse.urlparse(url)
+        parts = [p for p in parsed.path.split("/") if p]
+        if len(parts) >= 2:
+            return f"https://github.com/{parts[0]}/{parts[1]}"
+    parsed = urllib.parse.urlparse(url)
+    return parsed.netloc or "Unknown"
 
 
 def parse_existing_m3u(path):
@@ -96,6 +136,7 @@ def parse_existing_m3u(path):
                 "ua": UA,
                 "ref": "",
                 "url": "",
+                "source_repository": attr("source-repo") or "",
             }
         elif cur and line.startswith("#EXTVLCOPT:"):
             cur["vlc_opts"].append(line)
@@ -107,6 +148,7 @@ def parse_existing_m3u(path):
         elif cur and not line.startswith("#"):
             cur["url"] = line
             cur["priority"] = detect_entry_priority(cur)
+            cur["source_repository"] = detect_source_repository(cur)
             entries.append(cur)
             cur = None
     return entries
@@ -291,6 +333,7 @@ def clone_entry(e):
         "ref": e.get("ref", ""),
         "url": e["url"],
         "priority": e.get("priority", detect_entry_priority(e)),
+        "source_repository": e.get("source_repository") or detect_source_repository(e),
         "latency": e.get("latency", 99.0),
         "kbps": e.get("kbps", 0.0),
     }
@@ -339,28 +382,129 @@ def pick_best_per_key(candidates):
     return candidates[0]
 
 
-DEAD_BACKUP_FILE = Path("dead_channels_backup.m3u")
+# ==============================================================================
+# Enhanced Dead Channel Backup System (JSON Metadata + M3U Compatibility)
+# Fields:
+#   - channel_name
+#   - original_stream_url
+#   - last_working_date
+#   - last_failed_date
+#   - failure_reason
+#   - source_repository
+#   - recovery_status ("Pending" | "Still Dead" | "Recovered")
+#   - metadata (extinf, group, vlc_opts, ua, ref for instant restoration)
+# ==============================================================================
+
+def load_dead_backup():
+    backup_map = {}
+    if DEAD_BACKUP_JSON.exists():
+        try:
+            raw = json.loads(DEAD_BACKUP_JSON.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                backup_map = raw
+        except Exception as e:
+            log(f"[Dead-Backup] JSON parse error ({e}), starting clean.")
+
+    # Migrate legacy dead_channels_backup.m3u entries if present
+    if LEGACY_DEAD_BACKUP_M3U.exists():
+        legacy_entries = parse_existing_m3u(LEGACY_DEAD_BACKUP_M3U)
+        ts = now_str()
+        for le in legacy_entries:
+            url = le.get("url", "").strip()
+            if url and url not in backup_map:
+                backup_map[url] = {
+                    "channel_name": le.get("name", "Unknown"),
+                    "original_stream_url": url,
+                    "last_working_date": "Unknown",
+                    "last_failed_date": ts,
+                    "failure_reason": "Migrated from legacy backup",
+                    "source_repository": detect_source_repository(le),
+                    "recovery_status": "Pending",
+                    "metadata": {
+                        "extinf": le.get("extinf", f'#EXTINF:-1,{le.get("name", "Unknown")}'),
+                        "group": le.get("group", "Others"),
+                        "vlc_opts": list(le.get("vlc_opts", [])),
+                        "ua": le.get("ua", UA),
+                        "ref": le.get("ref", ""),
+                    },
+                }
+        LEGACY_DEAD_BACKUP_M3U.unlink(missing_ok=True)
+
+    return backup_map
 
 
-def load_dead_backup_entries():
-    return parse_existing_m3u(DEAD_BACKUP_FILE)
-
-
-def save_dead_backup_entries(entries):
-    if not entries:
-        DEAD_BACKUP_FILE.unlink(missing_ok=True)
+def save_dead_backup(backup_map):
+    if not backup_map:
+        DEAD_BACKUP_JSON.unlink(missing_ok=True)
         return
-    write_entries(entries, DEAD_BACKUP_FILE)
+    DEAD_BACKUP_JSON.write_text(
+        json.dumps(backup_map, indent=4, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
 
-def upsert_dead_backup(dead_map, entry, reason=""):
-    # Store entry keyed by normalized channel name (keep latest/manual or first dead entry cleanly)
-    nk = norm_key(entry["name"])
-    if not nk:
+def record_dead_channel(backup_map, entry, reason, last_working_date=None):
+    url = (entry.get("url") or "").strip()
+    if not url:
         return
-    cloned = clone_entry(entry)
-    cloned["dead_reason"] = reason
-    dead_map[nk] = cloned
+    ts = now_str()
+    src_repo = detect_source_repository(entry)
+    meta = {
+        "extinf": entry.get("extinf", f'#EXTINF:-1,{entry.get("name", "Unknown")}'),
+        "group": entry.get("group", "Others"),
+        "vlc_opts": list(entry.get("vlc_opts", [])),
+        "ua": entry.get("ua", UA),
+        "ref": entry.get("ref", ""),
+    }
+
+    if url in backup_map:
+        rec = backup_map[url]
+        rec["channel_name"] = entry.get("name") or rec.get("channel_name", "Unknown")
+        if last_working_date:
+            rec["last_working_date"] = last_working_date
+        rec["last_failed_date"] = ts
+        rec["failure_reason"] = reason
+        if src_repo and src_repo != "Unknown":
+            rec["source_repository"] = src_repo
+        rec["recovery_status"] = "Still Dead"
+        rec["metadata"] = meta
+    else:
+        backup_map[url] = {
+            "channel_name": entry.get("name", "Unknown"),
+            "original_stream_url": url,
+            "last_working_date": last_working_date or "Unknown",
+            "last_failed_date": ts,
+            "failure_reason": reason,
+            "source_repository": src_repo,
+            "recovery_status": "Pending",
+            "metadata": meta,
+        }
+
+
+def mark_channel_recovered(backup_map, url):
+    url = (url or "").strip()
+    if url in backup_map:
+        ts = now_str()
+        backup_map[url]["last_working_date"] = ts
+        backup_map[url]["recovery_status"] = "Recovered"
+
+
+def backup_record_to_entry(rec):
+    meta = rec.get("metadata") or {}
+    name = rec.get("channel_name", "Unknown")
+    url = rec.get("original_stream_url", "")
+    entry = {
+        "extinf": meta.get("extinf") or f"#EXTINF:-1,{name}",
+        "name": name,
+        "group": meta.get("group") or "Others",
+        "vlc_opts": list(meta.get("vlc_opts") or []),
+        "ua": meta.get("ua") or UA,
+        "ref": meta.get("ref") or "",
+        "url": url,
+        "source_repository": rec.get("source_repository") or "Unknown",
+    }
+    entry["priority"] = detect_entry_priority(entry)
+    return entry
 
 
 def main():
@@ -375,6 +519,11 @@ def main():
 
     existing_custom = parse_existing_m3u(CUSTOM_PLAYLIST_FILE)
     had_existing_custom = bool(existing_custom)
+    custom_mtime_str = (
+        datetime.fromtimestamp(CUSTOM_PLAYLIST_FILE.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S")
+        if CUSTOM_PLAYLIST_FILE.exists()
+        else "Unknown"
+    )
 
     # Group existing custom entries by normalized key (keep highest priority first)
     existing_by_key = defaultdict(list)
@@ -389,18 +538,13 @@ def main():
         cand_list.sort(key=lambda x: x.get("priority", 4))
         first_check_list.append((nk, cand_list[0]))
 
-    existing_dead_backup = load_dead_backup_entries()
-    dead_backup_map = {}
-    for de in existing_dead_backup:
-        dnk = norm_key(de["name"])
-        if dnk and dnk not in dead_backup_map:
-            dead_backup_map[dnk] = clone_entry(de)
+    dead_backup_map = load_dead_backup()
+    backup_modified = False
 
     alive_by_key = {}
     dead_or_missing_keys = set()
     dead_urls = set()
     had_dead_custom_link = False
-    restored_from_backup_keys = set()
 
     if first_check_list:
         log(f"[Custom-First] {len(first_check_list)} ti custom channel link age check hocche...")
@@ -413,36 +557,58 @@ def main():
                     e["latency"] = lat
                     e["kbps"] = kbps
                     alive_by_key[nk] = e
-                    dead_backup_map.pop(nk, None)
+                    if e["url"] in dead_backup_map and dead_backup_map[e["url"]].get("recovery_status") != "Recovered":
+                        mark_channel_recovered(dead_backup_map, e["url"])
+                        backup_modified = True
                 else:
                     had_dead_custom_link = True
                     dead_urls.add(e["url"])
                     dead_or_missing_keys.add(nk)
-                    upsert_dead_backup(dead_backup_map, e, reason)
-                    log(f"[Custom-Dead] {e['name']} -> dead/slow ({reason}), {DEAD_BACKUP_FILE} e save o replacement khoja hobe.")
+                    record_dead_channel(dead_backup_map, e, reason, last_working_date=custom_mtime_str)
+                    backup_modified = True
+                    log(f"[Custom-Dead] {e['name']} -> dead/slow ({reason}), {DEAD_BACKUP_JSON} e save o replacement khoja hobe.")
 
-    # Check dead_channels_backup.m3u: if a link was manually replaced or revived & is now alive, restore it!
-    if dead_backup_map:
-        log(f"[Dead-Backup-Check] {DEAD_BACKUP_FILE} theke {len(dead_backup_map)} ti channel link check hocche...")
-        with ThreadPoolExecutor(max_workers=min(WORKERS, len(dead_backup_map))) as ex:
-            b_fut_map = {ex.submit(verify_entry, be): (bnk, be) for bnk, be in dead_backup_map.items()}
+    # Check Dead Backup records (Pending / Still Dead): revive if any stream is back online!
+    pending_backup_items = [
+        (url, rec)
+        for url, rec in dead_backup_map.items()
+        if rec.get("recovery_status") in ("Pending", "Still Dead")
+    ]
+    if pending_backup_items:
+        log(f"[Dead-Backup-Check] {DEAD_BACKUP_JSON} theke {len(pending_backup_items)} ti dead/pending stream re-check hocche...")
+        check_pairs = [(url, backup_record_to_entry(rec)) for url, rec in pending_backup_items]
+        with ThreadPoolExecutor(max_workers=min(WORKERS, len(check_pairs))) as ex:
+            b_fut_map = {ex.submit(verify_entry, be): (url, be) for url, be in check_pairs}
             for f in as_completed(b_fut_map):
-                bnk, be = b_fut_map[f]
-                ok, lat, kbps, _reason = f.result()
+                url, be = b_fut_map[f]
+                ok, lat, kbps, reason = f.result()
+                bnk = norm_key(be["name"])
                 if ok:
+                    mark_channel_recovered(dead_backup_map, url)
+                    backup_modified = True
                     be["latency"] = lat
                     be["kbps"] = kbps
                     be["priority"] = detect_entry_priority(be)
-                    alive_by_key[bnk] = be
-                    dead_or_missing_keys.discard(bnk)
-                    restored_from_backup_keys.add(bnk)
-                    dead_backup_map.pop(bnk, None)
-                    log(f"[Restored-From-Backup] {be['name']} -> {DEAD_BACKUP_FILE} theke active link restore kora holo!")
+                    # Restore to active custom playlist if channel is wanted & currently missing/lower priority
+                    if (not wanted_keys or bnk in wanted_keys):
+                        cur_alive = alive_by_key.get(bnk)
+                        if not cur_alive or be["priority"] < cur_alive.get("priority", 4):
+                            alive_by_key[bnk] = be
+                            dead_or_missing_keys.discard(bnk)
+                            log(f"[Restored-From-Backup] {be['name']} -> {DEAD_BACKUP_JSON} theke active stream restore kora holo!")
+                else:
+                    dead_backup_map[url]["last_failed_date"] = now_str()
+                    dead_backup_map[url]["failure_reason"] = reason
+                    dead_backup_map[url]["recovery_status"] = "Still Dead"
+                    backup_modified = True
 
     # Any wanted channel from custom_channels.txt not yet alive -> needs lookup in priority order
     for nk, _raw_nm in wanted_channels:
         if nk not in alive_by_key:
             dead_or_missing_keys.add(nk)
+
+    if backup_modified:
+        save_dead_backup(dead_backup_map)
 
     # Smart Skip: If custom playlist already existed, ALL checked links were alive, and NO wanted channels are missing -> do not touch custom playlist or scan full playlist!
     if had_existing_custom and not had_dead_custom_link and not dead_or_missing_keys:
@@ -452,7 +618,7 @@ def main():
         log(f"[Skip-Full-Scan] Sob {len(alive_by_key)} ti custom channel active ache! playlist_custom.m3u untouched rakha holo o full playlist.m3u check skip kora holo ({elapsed}s).")
         return 0
 
-    # Step 2: Priority tier lookup (0=AynaOTT -> 1=JagoBD -> 2=Yupp -> 3=Others)
+    # Step 2: Priority tier lookup (0=AynaOTT -> 1=JagoBD -> 2=GPCDN -> 3=Yupp -> 4=Others)
     # Stop checking lower tiers for a channel once a working link is found in a higher priority tier
     if dead_or_missing_keys:
         pool_by_key = defaultdict(list)
@@ -494,6 +660,8 @@ def main():
                 if best and nk not in alive_by_key:
                     alive_by_key[nk] = best
                     unresolved_keys.discard(nk)
+                    if best["url"] in dead_backup_map:
+                        mark_channel_recovered(dead_backup_map, best["url"])
                     log(f"[Replaced-{tier_names[tier]}] {best['name']} -> working link paoa geche ({int(best['latency']*1000)}ms | {int(best['kbps'])}KB/s)")
 
     order_map = {nk: idx for idx, (nk, _nm) in enumerate(wanted_channels)}
@@ -505,15 +673,12 @@ def main():
     found_keys = {norm_key(e["name"]) for e in single_custom}
     still_missing = [raw_nm for nk, raw_nm in wanted_channels if nk not in found_keys]
 
-    # Persist dead_channels_backup.m3u (only keep entries not restored into playlist_custom.m3u)
-    remaining_backup = [
-        dead_backup_map[k]
-        for k in dead_backup_map
-        if k not in found_keys and k not in restored_from_backup_keys
-    ]
-    save_dead_backup_entries(remaining_backup)
-    if remaining_backup:
-        log(f"[Dead-Backup] {len(remaining_backup)} ti dead/pending channel link {DEAD_BACKUP_FILE} e rakha hoyeche.")
+    save_dead_backup(dead_backup_map)
+    pending_count = sum(1 for r in dead_backup_map.values() if r.get("recovery_status") in ("Pending", "Still Dead"))
+    recovered_count = sum(1 for r in dead_backup_map.values() if r.get("recovery_status") == "Recovered")
+    if dead_backup_map:
+        log(f"[Dead-Backup] {DEAD_BACKUP_JSON} updated (Pending/Dead: {pending_count} | Recovered: {recovered_count}).")
+
     missing_list_file = Path("missing_custom.txt")
     Path("missing_custom.flag").unlink(missing_ok=True)
     Path("missing_custom.txt").unlink(missing_ok=True)
@@ -544,8 +709,13 @@ def main():
                 alive_entries.append(e)
             else:
                 reasons[reason] += 1
+                # Record dead custom-wanted channels from playlist.m3u into backup as well
+                if wanted_keys and norm_key(e["name"]) in wanted_keys:
+                    record_dead_channel(dead_backup_map, e, reason)
             if done % 1000 == 0 or done == total:
                 log(f"[Pruner] checked {done}/{total} | alive {len(alive_entries)}")
+
+    save_dead_backup(dead_backup_map)
 
     removed = total - len(alive_entries)
     log(f"[Pruner] Alive: {len(alive_entries)}/{total} | Dead/Slow removed: {removed}")
