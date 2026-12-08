@@ -1,23 +1,29 @@
 """
-Zero-Rate-Limit Deep Multi-Platform IPTV Source Discovery Engine
+Zero-Rate-Limit Deep Multi-Platform IPTV Source & Intelligent Endpoint Discovery Engine
 Features:
 - PAT Authentication + ETag / If-None-Match Conditional Caching (stores lightweight ETag strings only)
 - Header-Aware Sequential Request Queue with Secondary Rate-Limit Cool-Down on 403/429
 - Deep Tree & Raw File Harvesting (zero rate limit on raw.githubusercontent.com)
-- Crawls Priority Repos, Forks, Maintainer Sibling Repos, GitLab, Codeberg, Gists & Web Dorks
+- Crawls Priority Repos, Forks, Maintainer Sibling Repos, GitLab, Codeberg, Gists, Public APIs, Public Playlists & FAST TV Sources
+- Intelligent Stream Endpoint Discovery: extracts .m3u8/.mpd endpoints across public sources, verifies live manifest & segment health, and maintains Discovery Database (discovered_channels.json + discovered_playlist.m3u)
 - Preserves URL Query Parameters intact & queues unverified sources to validation_queue.json
 """
 import json
 import os
 import random
 import re
+import socket
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 from pathlib import Path
+
+socket.setdefaulttimeout(6)
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 OUT_JSON = Path("discovered_sources.json")
@@ -27,7 +33,21 @@ HEALTH_JSON = Path("source_health.json")
 SLEEPING_JSON = Path("sleeping_sources.json")
 ETAG_CACHE_JSON = Path("etag_cache.json")
 
+# Intelligent Channel Discovery Database & Output Files
+DISCOVERY_DB_JSON = Path("discovered_channels.json")
+DISCOVERED_M3U_FILE = Path("discovered_playlist.m3u")
+DISCOVERY_SEED_TXT = Path("discovery_seed_sources.txt")
+
 CANARY_BATCH_SIZE = 1200
+
+# Intelligent Discovery Verification Settings
+DISC_WORKERS = 55
+DISC_FETCH_TIMEOUT = 8.0
+DISC_VERIFY_TIMEOUT = 3.5
+DISC_MAX_LATENCY_MS = 4000
+DISC_MIN_KBPS = 15.0
+DISC_MAX_FAIL_COUNT = 5
+DISC_MAX_NEW_CHECKS = 600
 
 BD_PRIORITY_REPOS = [
     "saeidrahmanbd/BDIX-IPTV",
@@ -193,7 +213,38 @@ BUILTIN_DIRECT_FEEDS = [
     "https://raw.githubusercontent.com/time2shine/Rokon-IPTV/main/playlist.m3u",
 ]
 
-URL_RE = re.compile(r'https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&\'()*+,;=-]*)?')
+# Tagged Seed Sources for Intelligent Stream Endpoint Discovery (Public API, Public Playlist, FAST TV)
+INTELLIGENT_ENDPOINT_SEEDS = [
+    ("Public API", "https://iptv-org.github.io/api/streams.json"),
+    ("Public Playlist", "https://iptv-org.github.io/iptv/countries/bd.m3u"),
+    ("Public Playlist", "https://iptv-org.github.io/iptv/countries/in.m3u"),
+    ("Public Playlist", "https://iptv-org.github.io/iptv/languages/ben.m3u"),
+    ("Public Playlist", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
+    ("FAST TV", "https://i.mjh.nz/SamsungTVPlus/all.m3u8"),
+    ("FAST TV", "https://i.mjh.nz/PlutoTV/all.m3u8"),
+    ("FAST TV", "https://i.mjh.nz/Plex/all.m3u8"),
+    ("FAST TV", "https://i.mjh.nz/Roku/all.m3u8"),
+    ("FAST TV", "https://i.mjh.nz/Stirr/all.m3u8"),
+    ("FAST TV", "https://www.apsattv.com/lg.m3u"),
+    ("FAST TV", "https://www.apsattv.com/vizio.m3u"),
+    ("FAST TV", "https://www.apsattv.com/xumo.m3u"),
+    ("FAST TV", "https://www.apsattv.com/distrotv.m3u"),
+    ("FAST TV", "https://www.apsattv.com/localnow.m3u"),
+    ("FAST TV", "https://www.apsattv.com/tubi.m3u"),
+    ("FAST TV", "https://www.apsattv.com/redbox.m3u"),
+]
+
+URL_RE = re.compile(r'https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'()*+,;=-]*)?')
+STREAM_ENDPOINT_RE = re.compile(
+    r"https?://[^\s"'<>\]\)\},;]+?\.(?:m3u8|mpd)(?:\?[^\s"'<>\]\)\},;]*)?",
+    re.I,
+)
+VOD_EXT_RE = re.compile(r"\.(mp4|mkv|avi|mov|wmv|flv|webm|m4v|mpg|mpeg|3gp|vob)(\?|$)", re.I)
+AUDIO_EXT_RE = re.compile(r"\.(mp3|aac|ogg|oga|wav|flac|m4a|wma|opus|pls|asx)(\?|$)", re.I)
+
+DISC_DEAD_HOSTS = set()
+DISC_HOST_LOCK = threading.Lock()
+DISC_HOST_FAILS = {}
 
 IGNORE_DOMAINS = (
     "github.com", "gitlab.com", "codeberg.org", "duckduckgo.com",
@@ -256,7 +307,6 @@ def is_syntactically_valid_url(url, self_repo_prefix=""):
         return False
     if "@" in url.split("//", 1)[-1].split("/", 1)[0]:
         return False
-    # Check extension/domain on path part ONLY, while preserving full query string in the returned URL
     path_only = url.lower().split("?")[0].split("#")[0]
     if path_only.endswith(IGNORE_EXTENSIONS):
         return False
@@ -396,7 +446,7 @@ def fetch_json_external(url, headers=None, retries=1):
     return {}
 
 
-def fetch_text(url, timeout=10, post_data=None):
+def fetch_text(url, timeout=10, post_data=None, max_bytes=1_500_000):
     try:
         hdrs = {
             "User-Agent": UA,
@@ -408,7 +458,7 @@ def fetch_text(url, timeout=10, post_data=None):
             hdrs["Referer"] = "https://lite.duckduckgo.com/"
         req = urllib.request.Request(url, data=post_data, headers=hdrs)
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-            return r.read(1_000_000).decode("utf-8", errors="ignore")
+            return r.read(max_bytes).decode("utf-8", errors="ignore")
     except Exception:
         return ""
 
@@ -685,9 +735,9 @@ def search_web_pastes_and_gists(gh):
         post_bytes = urllib.parse.urlencode({"q": dq}).encode("utf-8")
         html = fetch_text("https://lite.duckduckgo.com/lite/", timeout=12, post_data=post_bytes)
         if html:
-            raw_links = re.findall(r'uddg=([^&"\']+)', html)
+            raw_links = re.findall(r'uddg=([^&"']+)', html)
             if not raw_links:
-                raw_links = re.findall(r'class=["\']result-link["\'][^>]*href=["\']([^"\']+)["\']', html, re.I)
+                raw_links = re.findall(r'class=["']result-link["'][^>]*href=["']([^"']+)["']', html, re.I)
             for raw_link in raw_links:
                 decoded = urllib.parse.unquote(raw_link)
                 norm_u = normalize_web_discovered_url(decoded)
@@ -697,6 +747,304 @@ def search_web_pastes_and_gists(gh):
 
     log(f"[Web Pastes, Datasets & Gists] {len(discovered_urls)} ti global URL paoa gese.")
     return discovered_urls
+
+
+# ==============================================================================
+# Intelligent Channel & Stream Endpoint Discovery Engine
+# ==============================================================================
+def _disc_now_str():
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _infer_channel_name(url):
+    parsed = urllib.parse.urlparse(url)
+    parts = [p for p in parsed.path.split("/") if p]
+    if not parts:
+        return parsed.netloc or "Unknown Channel"
+    stem = re.sub(r"\.(m3u8|mpd|m3u|ts)$", "", parts[-1], flags=re.I)
+    if stem.lower() in ("index", "playlist", "master", "live", "stream", "manifest", "chunklist") and len(parts) >= 2:
+        stem = parts[-2]
+    clean = re.sub(r"[_\-\.]+", " ", stem).strip()
+    return clean.title() if clean else parsed.netloc
+
+
+def _classify_source_type(origin_url):
+    low = (origin_url or "").lower()
+    if "gitlab.com" in low:
+        return "GitLab"
+    if "codeberg.org" in low:
+        return "Codeberg"
+    if any(k in low for k in ("mjh.nz", "apsattv.com", "pluto.tv", "samsungtv", "xumo", "distrotv", "tubi", "plex")):
+        return "FAST TV"
+    if "/api/" in low or low.endswith(".json"):
+        return "Public API"
+    if "github.com" in low or "githubusercontent.com" in low:
+        return "GitHub"
+    return "Public Playlist"
+
+
+def _extract_stream_endpoints_from_text(text, source_type, source_origin):
+    extracted = []
+    seen = set()
+    cur_name = ""
+    cur_group = source_type
+
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line == "#EXTM3U":
+            continue
+        if line.startswith("#EXTINF"):
+            m_grp = re.search(r'group-title="([^"]*)"', line, re.I)
+            cur_group = m_grp.group(1).strip() if m_grp and m_grp.group(1).strip() else source_type
+            cur_name = line.rsplit(",", 1)[-1].strip() if "," in line else ""
+        elif not line.startswith("#") and line.lower().startswith(("http://", "https://")):
+            clean_u = clean_discovered_url(line)
+            if clean_u and not VOD_EXT_RE.search(clean_u) and not AUDIO_EXT_RE.search(clean_u) and clean_u not in seen:
+                seen.add(clean_u)
+                extracted.append({
+                    "channel_name": cur_name or _infer_channel_name(clean_u),
+                    "stream_url": clean_u,
+                    "group": cur_group,
+                    "source_type": source_type,
+                    "source_origin": source_origin,
+                })
+            cur_name = ""
+            cur_group = source_type
+
+    for m in STREAM_ENDPOINT_RE.finditer(text):
+        u = clean_discovered_url(m.group(0))
+        if u and u not in seen and not VOD_EXT_RE.search(u) and not AUDIO_EXT_RE.search(u):
+            seen.add(u)
+            extracted.append({
+                "channel_name": _infer_channel_name(u),
+                "stream_url": u,
+                "group": source_type,
+                "source_type": source_type,
+                "source_origin": source_origin,
+            })
+    return extracted
+
+
+def _verify_live_stream_endpoint(url):
+    if not url:
+        return False, 9999, 0.0, "empty"
+
+    host = urllib.parse.urlparse(url).netloc.lower()
+    with DISC_HOST_LOCK:
+        if host in DISC_DEAD_HOSTS:
+            return False, 9999, 0.0, "dead host"
+
+    hdrs = {
+        "User-Agent": UA,
+        "Accept": "*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    t0 = time.time()
+    try:
+        req = urllib.request.Request(url, headers=hdrs)
+        with urllib.request.urlopen(req, timeout=DISC_VERIFY_TIMEOUT, context=SSL_CTX) as r:
+            final_url = r.geturl() or url
+            if VOD_EXT_RE.search(final_url) or AUDIO_EXT_RE.search(final_url):
+                return False, 9999, 0.0, "non-live"
+            raw = r.read(8192)
+            lat_ms = int((time.time() - t0) * 1000)
+            if lat_ms > DISC_MAX_LATENCY_MS or r.status not in (200, 206):
+                return False, lat_ms, 0.0, f"HTTP/slow ({r.status})"
+
+            text_body = raw.decode("utf-8", errors="ignore")
+            low = text_body.strip().lower()
+
+            # DASH (.mpd) check
+            if ".mpd" in final_url.lower() or "<mpd" in low:
+                if 'type="dynamic"' in low or "<segmenttemplate" in low or "<segmenttimeline" in low:
+                    return True, lat_ms, 100.0, "ok (MPD)"
+                return False, lat_ms, 0.0, "static MPD"
+
+            # HLS (.m3u8) check
+            if "#ext-x-endlist" in low or "#extm3u" not in low:
+                return False, lat_ms, 0.0, "invalid/VOD"
+            if any(drm in low for drm in ("sample-aes", "widevine", "playready", "skd://")):
+                return False, lat_ms, 0.0, "DRM"
+
+            lines = [ln.strip() for ln in text_body.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+            if not lines:
+                return False, lat_ms, 0.0, "empty manifest"
+
+            seg_url = urllib.parse.urljoin(final_url, lines[0])
+            t_seg = time.time()
+            req2 = urllib.request.Request(seg_url, headers=hdrs)
+            with urllib.request.urlopen(req2, timeout=DISC_VERIFY_TIMEOUT, context=SSL_CTX) as r2:
+                chunk = r2.read(16384)
+                dt = max(time.time() - t_seg, 0.01)
+                if r2.status in (200, 206) and len(chunk) >= 1024:
+                    kbps = round((len(chunk) / 1024.0) / dt, 1)
+                    if "#extm3u" in chunk[:64].decode("utf-8", errors="ignore").lower() or kbps >= DISC_MIN_KBPS:
+                        return True, lat_ms, kbps, "ok"
+            return False, lat_ms, 0.0, "dead segment"
+    except urllib.error.HTTPError as e:
+        return False, 9999, 0.0, f"HTTP {e.code}"
+    except urllib.error.URLError as e:
+        msg = str(getattr(e, "reason", "")).lower()
+        if "name or service not known" in msg or "errno -2" in msg or "errno 111" in msg:
+            with DISC_HOST_LOCK:
+                DISC_HOST_FAILS[host] = DISC_HOST_FAILS.get(host, 0) + 1
+                if DISC_HOST_FAILS[host] >= 2:
+                    DISC_DEAD_HOSTS.add(host)
+        return False, 9999, 0.0, "connect error"
+    except Exception as e:
+        return False, 9999, 0.0, type(e).__name__
+
+
+def run_intelligent_channel_discovery(raw_candidate_urls, harvested_endpoints):
+    """
+    Fetches candidate feeds across Public APIs, Public Playlists, FAST TV, GitHub, GitLab & Codeberg,
+    extracts direct stream endpoints (.m3u8/.mpd), verifies live stream playback health,
+    and saves active channels to discovered_channels.json & discovered_playlist.m3u.
+    """
+    t0 = time.time()
+    log("[Intelligent-Discovery] Stream endpoint discovery & live verification shuru hocche...")
+
+    db = load_json_safe(DISCOVERY_DB_JSON, {})
+    if not isinstance(db, dict):
+        db = {}
+
+    # Combine built-in tagged seeds + optional custom seed file + newly found platform feeds
+    tagged_feeds = list(INTELLIGENT_ENDPOINT_SEEDS)
+    if DISCOVERY_SEED_TXT.exists():
+        for raw in DISCOVERY_SEED_TXT.read_text(encoding="utf-8", errors="ignore").splitlines():
+            ln = raw.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            if "|" in ln:
+                st, su = [x.strip() for x in ln.split("|", 1)]
+                tagged_feeds.append((st or "Custom Seed", su))
+            else:
+                tagged_feeds.append((_classify_source_type(ln), ln))
+
+    seen_feed_urls = {u for _, u in tagged_feeds}
+    sample_extra_feeds = list(raw_candidate_urls)
+    random.shuffle(sample_extra_feeds)
+    for u in sample_extra_feeds[:140]:
+        if u not in seen_feed_urls:
+            seen_feed_urls.add(u)
+            tagged_feeds.append((_classify_source_type(u), u))
+
+    all_endpoints = {}
+    for ep in harvested_endpoints:
+        u = ep.get("stream_url", "").strip()
+        if u and u not in all_endpoints:
+            all_endpoints[u] = ep
+
+    def _fetch_and_extract_feed(feed_tuple):
+        stype, furl = feed_tuple
+        body = fetch_text(furl, timeout=DISC_FETCH_TIMEOUT, max_bytes=2_500_000)
+        if not body:
+            return []
+        if furl.lower().endswith(".json") and "streams.json" in furl.lower():
+            out = []
+            try:
+                for it in json.loads(body):
+                    s_url = clean_discovered_url(it.get("url") or "")
+                    if s_url and not VOD_EXT_RE.search(s_url) and not AUDIO_EXT_RE.search(s_url):
+                        out.append({
+                            "channel_name": it.get("channel") or _infer_channel_name(s_url),
+                            "stream_url": s_url,
+                            "group": stype,
+                            "source_type": stype,
+                            "source_origin": furl,
+                        })
+            except Exception:
+                pass
+            return out
+        return _extract_stream_endpoints_from_text(body, stype, furl)
+
+    with ThreadPoolExecutor(max_workers=32) as ex:
+        for res_list in ex.map(_fetch_and_extract_feed, tagged_feeds):
+            for ep in res_list:
+                u = ep["stream_url"]
+                if u not in all_endpoints:
+                    all_endpoints[u] = ep
+
+    new_urls = [u for u in all_endpoints if u not in db][:DISC_MAX_NEW_CHECKS]
+    recheck_urls = [u for u, r in db.items() if r.get("fail_count", 0) < DISC_MAX_FAIL_COUNT][:150]
+
+    to_verify = [all_endpoints[u] for u in new_urls]
+    seen_verify = {x["stream_url"] for x in to_verify}
+    for u in recheck_urls:
+        if u not in seen_verify:
+            rec = db[u]
+            to_verify.append({
+                "channel_name": rec.get("channel_name", "Unknown"),
+                "stream_url": u,
+                "group": rec.get("group", "Discovered"),
+                "source_type": rec.get("source_type", "Unknown"),
+                "source_origin": rec.get("source_origin", "Unknown"),
+            })
+
+    log(f"[Intelligent-Discovery] Mot {len(to_verify)} ti stream endpoint verify kora hocche (New: {len(new_urls)})...")
+
+    ts = _disc_now_str()
+    added_count = 0
+    verified_active = 0
+
+    with ThreadPoolExecutor(max_workers=min(DISC_WORKERS, max(1, len(to_verify)))) as ex:
+        fut_map = {ex.submit(_verify_live_stream_endpoint, it["stream_url"]): it for it in to_verify}
+        for f in as_completed(fut_map):
+            it = fut_map[f]
+            u = it["stream_url"]
+            ok, lat_ms, kbps, reason = f.result()
+            if ok:
+                verified_active += 1
+                if u not in db:
+                    added_count += 1
+                    db[u] = {
+                        "channel_name": it["channel_name"],
+                        "stream_url": u,
+                        "group": it.get("group", it["source_type"]),
+                        "source_type": it["source_type"],
+                        "source_origin": it["source_origin"],
+                        "stream_format": "DASH (.mpd)" if ".mpd" in u.lower() else "HLS (.m3u8)",
+                        "status": "Active",
+                        "latency_ms": lat_ms,
+                        "kbps": kbps,
+                        "first_discovered": ts,
+                        "last_verified": ts,
+                        "fail_count": 0,
+                    }
+                else:
+                    db[u]["status"] = "Active"
+                    db[u]["latency_ms"] = lat_ms
+                    db[u]["kbps"] = kbps
+                    db[u]["last_verified"] = ts
+                    db[u]["fail_count"] = 0
+            elif u in db:
+                db[u]["status"] = "Dead"
+                db[u]["last_failure_reason"] = reason
+                db[u]["fail_count"] = db[u].get("fail_count", 0) + 1
+
+    db = {u: r for u, r in db.items() if r.get("fail_count", 0) < DISC_MAX_FAIL_COUNT}
+    save_json_atomic(DISCOVERY_DB_JSON, db)
+
+    active_records = [r for r in db.values() if r.get("status") == "Active"]
+    active_records.sort(key=lambda x: (x.get("channel_name", ""), x.get("latency_ms", 9999)))
+    m3u_lines = ["#EXTM3U"]
+    for r in active_records:
+        m3u_lines.append(
+            f'#EXTINF:-1 group-title="{r.get("group", "Discovered")}" source-repo="{r.get("source_origin", "")}",'
+            f'{r.get("channel_name", "Discovered Channel")}'
+        )
+        m3u_lines.append(r["stream_url"])
+    DISCOVERED_M3U_FILE.write_text("
+".join(m3u_lines) + "
+", encoding="utf-8")
+
+    elapsed = int(time.time() - t0)
+    log(
+        f"[Intelligent-Discovery] Done in {elapsed}s! "
+        f"New Endpoints Added: {added_count} | Verified Active: {verified_active} | "
+        f"Total Active DB Channels: {len(active_records)}"
+    )
+    return len(active_records), added_count
 
 
 def discover():
@@ -755,6 +1103,9 @@ def discover():
         if scanned_trees % 150 == 0:
             log(f"[TreeScan] {scanned_trees} ti repo tree checked...")
 
+    harvested_stream_endpoints = []
+    endpoints_lock = threading.Lock()
+
     def harvest_raw_files(repo_info):
         repo = repo_info["repo"]
         branch = repo_info["branch"]
@@ -784,6 +1135,7 @@ def discover():
                 script_paths.append(path)
 
         upstream = set()
+        local_endpoints = []
         self_repo_prefix = f"raw.githubusercontent.com/{repo.lower()}/"
         for sp in script_paths[:max_scripts]:
             raw_code_url = f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(sp)}"
@@ -791,10 +1143,16 @@ def discover():
             if not code_text:
                 continue
             for found_url in URL_RE.findall(code_text):
-                # Preserve query parameters (?...) intact instead of truncating with .split("?")[0]
                 clean_u = clean_discovered_url(found_url)
                 if is_syntactically_valid_url(clean_u, self_repo_prefix):
                     upstream.add(clean_u)
+            for ep in _extract_stream_endpoints_from_text(code_text, "GitHub", f"https://github.com/{repo}"):
+                if self_repo_prefix not in ep["stream_url"].lower():
+                    local_endpoints.append(ep)
+
+        if local_endpoints:
+            with endpoints_lock:
+                harvested_stream_endpoints.extend(local_endpoints)
 
         repo_info["upstream_sources"] = sorted(upstream)
         return repo_info
@@ -811,6 +1169,14 @@ def discover():
                     newly_discovered_candidates.add(up)
             except Exception:
                 pass
+
+    # Run Intelligent Channel & Endpoint Discovery across GitHub, GitLab, Codeberg, Public API, Public Playlist & FAST TV
+    active_db_channels, new_db_endpoints = run_intelligent_channel_discovery(
+        newly_discovered_candidates,
+        harvested_stream_endpoints,
+    )
+    if active_db_channels > 0 and DISCOVERED_M3U_FILE.exists():
+        merged_playlists.add(DISCOVERED_M3U_FILE.as_posix())
 
     # Route newly discovered URLs to validation_queue.json instead of blindly trusting them
     existing_queue_doc = load_json_safe(VALIDATION_QUEUE_JSON, {"items": []})
@@ -847,6 +1213,8 @@ def discover():
             "total_repos": len(merged_bots),
             "verified_upstream_sources": len(merged_upstream),
             "verified_bot_playlists": len(merged_playlists),
+            "intelligent_discovery_active_channels": active_db_channels,
+            "intelligent_discovery_new_endpoints": new_db_endpoints,
             "pending_validation_queue": len(validation_queue),
             "sleeping_sources": len(sleeping_set),
             "github_api_stats": gh.stats,
@@ -862,12 +1230,16 @@ def discover():
         f"- Total Tracked Repos: {len(merged_bots)}",
         f"- Verified Upstream Sources: {len(merged_upstream)}",
         f"- Verified Bot Playlists: {len(merged_playlists)}",
+        f"- Intelligent Discovery DB Active Channels: {active_db_channels} (+{new_db_endpoints} new)",
         f"- Pending Validation Queue: {len(validation_queue)} (+{new_queued_count} new)",
         f"- Sleeping Pool: {len(sleeping_set)}",
         f"- GitHub API Stats: {gh.stats}",
     ]
-    OUT_REPORT.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
-    log("\n".join(report_lines))
+    OUT_REPORT.write_text("
+".join(report_lines) + "
+", encoding="utf-8")
+    log("
+".join(report_lines))
 
 
 if __name__ == "__main__":
