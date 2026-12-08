@@ -4,10 +4,9 @@ Script-Only Harvester & Autonomous Scraper Builder (V2 — Smart Categorized & V
 - Ignores `.m3u` / `.m3u8` playlist files completely (does not harvest links from others' playlists)
 - Extracts scraping patterns: HTTP headers/User-Agents, JSON/API/web endpoints, and parsing hints
 - Generates a standalone runnable Python collector script `synthesized_channel_scraper.py` with:
-  * Multi-format extraction (M3U8, JSON/API, XML/HTML/JS)
-  * Smart Auto Categorization & Language/Region detection (no raw "Synthesized" dump)
-  * Live HLS/stream segment verification
-  * Concise endpoint error summary & reliability logging
+  * Multi-format extraction (M3U8, TS, MPD, JSON/API, Base64/Escaped JS, Nested M3U8, M3U #EXTINF)
+  * Smart Auto Categorization & Language/Region detection
+  * Live HLS/TS stream check & concise endpoint error summary
 - Saves analysis details to `analyzed_scripts_report.json`
 """
 import json
@@ -144,8 +143,6 @@ def get_current_slot_idx():
         return 0
 
 
-
-
 def advance_and_save_slot_state(current_slot_idx):
     next_slot = (int(current_slot_idx) + 1) % TOTAL_SLOTS
     payload = {
@@ -158,6 +155,7 @@ def advance_and_save_slot_state(current_slot_idx):
     tmp_p.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     tmp_p.replace(SLOT_STATE_JSON)
     log(f"[SlotState] Completed slot {int(current_slot_idx) + 1}/{TOTAL_SLOTS}; next run will use slot {next_slot + 1}/{TOTAL_SLOTS}.")
+
 
 def slot_window(items, slot_idx, slots=TOTAL_SLOTS, window_size=3):
     if not items:
@@ -417,8 +415,6 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
     return scripts
 
 
-
-
 def extract_raw_playlists_from_alt_repos(slot_idx):
     """Extracts direct raw playlist URLs from GitLab & Codeberg repositories into discovered_sources.json."""
     raw_playlists = []
@@ -461,6 +457,7 @@ def extract_raw_playlists_from_alt_repos(slot_idx):
         time.sleep(1.0)
 
     return list(dict.fromkeys(raw_playlists))
+
 
 def analyze_scripts(scripts):
     endpoint_counter = Counter()
@@ -519,11 +516,12 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     bs = chr(92)
     lines = [
         tq,
-        "Autonomous Synthesized Channel Scraper (V4 Full — Multi-Format Discovery, Batch Validation & Unknown Categorization)",
-        "- Multi-format extraction: M3U8, JSON/API fields, M3U #EXTINF",
+        "Autonomous Synthesized Channel Scraper (V5 — Multi-Format Discovery, Nested M3U8, JS/JSON/TS & Verification)",
+        "- Multi-format extraction: M3U8, TS, MPD, JSON/API fields, Base64/Escaped JS, Nested M3U8, M3U #EXTINF",
         "- Auto Categorization & Language/Region detection",
-        "- Live HLS/TS stream check & concise endpoint error summary",
+        "- Live HLS/TS/MPD stream check & concise endpoint error summary",
         tq,
+        "import base64",
         "import json",
         "import re",
         "import ssl",
@@ -545,8 +543,9 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"DEFAULT_UA = {ua_str}",
         f"LEARNED_SCRAPE_ENDPOINTS = {ep_str}",
         "",
-        f"STREAM_URL_RE = re.compile(r{q}https?://[^\\s\\x27\\\"<>`\\)]+?\\.m3u8(?:\\?[^\\s\\x27\\\"<>`\\)]*)?{q}, re.I)",
-        f"JSON_STREAM_RE = re.compile(r{q}(?:stream_url|hls|m3u8|play_url|playback_url|url|file|source)\\s*[:=]\\s*[\\x27\\\"](https?://[^\\x27\\\"]+\\.m3u8(?:[^\\x27\\\"]*)?)[\\x27\\\"]{q}, re.I)",
+        f"STREAM_URL_RE = re.compile(r{q}https?://[^\\s\\x27\\\"<>`\\)]+(?:\\.m3u8|\\.ts|\\.mpd|\\.m3u)(?:\\?[^\\s\\x27\\\"<>`\\)]*)?|https?://[^\\s\\x27\\\"<>`\\)]*(?:/live/|/hls/|/stream/)[^\\s\\x27\\\"<>`\\)]*{q}, re.I)",
+        f"ESCAPED_STREAM_RE = re.compile(r{q}https?:(?:\\\\/|/)+[^\\s\\x27\\\"<>`\\)]+(?:\\.m3u8|\\.ts|\\.mpd|\\.m3u)(?:\\\\?[^\\s\\x27\\\"<>`\\)]*)?{q}, re.I)",
+        f"JSON_STREAM_RE = re.compile(r{q}(?:stream_url|hls|m3u8|play_url|playback_url|manifest|mpd|url|file|source)\\s*[:=]\\s*[\\x27\\\"]([^\\x27\\\"]+)[\\x27\\\"]{q}, re.I)",
         f"DROP_LANG_RE = re.compile(r{q}\\b(tamil|telugu|malayalam|kannada|marathi|punjabi|gujarati|odia|assamese|bhojpuri|urdu|arabic|nepali|spanish|french|german|russian|portuguese|thai|polish)\\b{q}, re.I)",
         f"SPORTS_RE = re.compile(r{q}\\b(sport|sports|cricket|football|soccer|espn|willow|eurosport|bein|ten sports|star sports|t sports)\\b{q}, re.I)",
         f"KIDS_RE = re.compile(r{q}\\b(kids|cartoon|animation|anime|nick|disney|pogo|sonic yay|hungama|duronto|rongeen|boomerang|cbeebies)\\b{q}, re.I)",
@@ -561,12 +560,105 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "def log(msg):",
         "    print(msg, flush=True)",
         "",
+        "def clean_and_resolve_url(raw_u, base_url=\"\"):",
+        f"    if not raw_u or not isinstance(raw_u, str):",
+        f"        return {q}{q}",
+        f"    u = raw_u.replace({q}{bs}/{q}, {q}/{q}).replace({q}{bs}u002f{q}, {q}/{q}).replace({q}{bs}u002F{q}, {q}/{q}).strip()",
+        f"    u = u.rstrip({q}.,;\\x27\\")]}}> {q})",
+        f"    if u.startswith(({q}http://{q}, {q}https://{q})):",
+        "        return u",
+        f"    if base_url and u and not u.startswith(({q}#{q}, {q}javascript:{q}, {q}data:{q})):",
+        "        return urllib.parse.urljoin(base_url, u)",
+        f"    return {q}{q}",
+        "",
+        "def looks_like_stream_url(u):",
+        f"    if not u or not u.startswith(({q}http://{q}, {q}https://{q})):",
+        "        return False",
+        f"    low = u.lower()",
+        f"    path_only = low.split({q}?{q})[0]",
+        f"    if any(path_only.endswith(ext) for ext in ({q}.m3u8{q}, {q}.ts{q}, {q}.mpd{q}, {q}.m3u{q})):",
+        "        return True",
+        f"    return any(seg in low for seg in ({q}/live/{q}, {q}/hls/{q}, {q}/stream/{q}, {q}.m3u8?{q}, {q}.ts?{q}))",
+        "",
+        "def extract_from_json_node(node, base_url=\"\", out=None):",
+        "    if out is None:",
+        "        out = set()",
+        "    if isinstance(node, dict):",
+        "        host_hint = base_url",
+        f"        for hk in ({q}base_url{q}, {q}baseUrl{q}, {q}server{q}, {q}cdn{q}, {q}host{q}, {q}domain{q}):",
+        "            hv = node.get(hk)",
+        f"            if isinstance(hv, str) and hv.startswith(({q}http://{q}, {q}https://{q})):",
+        f"                host_hint = hv.rstrip({q}/{q}) + {q}/{q}",
+        "                break",
+        "        for k, v in node.items():",
+        "            kl = str(k).lower()",
+        "            if isinstance(v, str):",
+        "                cand = clean_and_resolve_url(v, host_hint)",
+        f"                if cand and (looks_like_stream_url(cand) or kl in ({q}stream_url{q}, {q}hls{q}, {q}m3u8{q}, {q}play_url{q}, {q}playback_url{q}, {q}manifest{q}, {q}mpd{q})):",
+        "                    out.add(cand)",
+        "                else:",
+        "                    for m in STREAM_URL_RE.findall(v):",
+        "                        rc = clean_and_resolve_url(m, host_hint)",
+        "                        if rc:",
+        "                            out.add(rc)",
+        "            elif isinstance(v, (dict, list)):",
+        "                extract_from_json_node(v, host_hint, out)",
+        "    elif isinstance(node, list):",
+        "        for item in node:",
+        "            extract_from_json_node(item, base_url, out)",
+        "    return out",
+        "",
+        "def extract_base64_urls(text, base_url=\"\"):",
+        "    found = set()",
+        f"    for b64 in re.findall(r{q}[A-Za-z0-9+/=]{{24,}}{q}, text):",
+        "        try:",
+        f"            padded = b64 + ({q}={q} * ((4 - len(b64) % 4) % 4))",
+        f"            dec = base64.b64decode(padded, validate=False).decode({q}utf-8{q}, errors={q}ignore{q})",
+        f"            if {q}http{q} in dec or {q}.m3u8{q} in dec or {q}.ts{q} in dec:",
+        "                for m in STREAM_URL_RE.findall(dec):",
+        "                    rc = clean_and_resolve_url(m, base_url)",
+        "                    if rc:",
+        "                        found.add(rc)",
+        "        except Exception:",
+        "            continue",
+        "    return found",
+        "",
+        "def resolve_nested_m3u8_links(m3u8_url, max_depth=2, max_children=12):",
+        "    nested = []",
+        "    visited = {m3u8_url}",
+        "    queue = [(m3u8_url, 0)]",
+        "    while queue and len(nested) < max_children:",
+        "        cur_url, depth = queue.pop(0)",
+        "        if depth >= max_depth:",
+        "            continue",
+        "        try:",
+        f"            req = urllib.request.Request(cur_url, headers={{{q}User-Agent{q}: DEFAULT_UA, {q}Accept{q}: {q}*/*{q}}})",
+        "            with urllib.request.urlopen(req, timeout=6, context=SSL_CTX) as resp:",
+        f"                txt = resp.read(262_144).decode({q}utf-8{q}, errors={q}ignore{q})",
+        "        except Exception:",
+        "            continue",
+        "        for line in txt.splitlines():",
+        "            s_line = line.strip()",
+        f"            if not s_line or s_line.startswith({q}#{q}):",
+        "                continue",
+        "            resolved = clean_and_resolve_url(s_line, cur_url)",
+        "            if not resolved or resolved in visited:",
+        "                continue",
+        "            visited.add(resolved)",
+        "            if looks_like_stream_url(resolved):",
+        "                nested.append(resolved)",
+        "                if len(nested) >= max_children:",
+        "                    break",
+        f"                if {q}.m3u8{q} in resolved.lower().split({q}?{q})[0] and depth + 1 < max_depth:",
+        "                    queue.append((resolved, depth + 1))",
+        "    return nested",
+        "",
         f"def auto_categorize(name, url={q}{q}):",
         f"    t = f{q}{{name}} {{url}}{q}.lower()",
         "    if DROP_LANG_RE.search(t):",
         "        return None",
         f"    path_low = url.lower().split({q}?{q})[0]",
-        f"    if {q}.m3u{q} in path_low and not path_low.endswith({q}.m3u8{q}):",
+        f"    if {q}.m3u{q} in path_low and not path_low.endswith(({q}.m3u8{q}, {q}.ts{q}, {q}.mpd{q})):",
         "        return None",
         f"    is_music = bool(re.search(r{q}\\b(music|song|gaan|mtv|vevo|sangeet|9xm|zing)\\b{q}, t))",
         f"    if SPORTS_RE.search(t): return {q}Sports{q}",
@@ -587,9 +679,9 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"        path_parts = [p for p in urllib.parse.urlparse(stream_url).path.split({q}/{q}) if p]",
         "        for part in reversed(path_parts):",
         "            low = part.lower()",
-        f"            if low in ({q}index.m3u8{q}, {q}playlist.m3u8{q}, {q}master.m3u8{q}, {q}live.m3u8{q}, {q}hls{q}, {q}live{q}, {q}stream{q}, {q}chunklist.m3u8{q}):",
+        f"            if low in ({q}index.m3u8{q}, {q}playlist.m3u8{q}, {q}master.m3u8{q}, {q}live.m3u8{q}, {q}hls{q}, {q}live{q}, {q}stream{q}, {q}chunklist.m3u8{q}, {q}manifest.mpd{q}):",
         "                continue",
-        f"            cleaned = re.sub(r{q}\\.m3u8?${q}, {q}{q}, part, flags=re.I)",
+        f"            cleaned = re.sub(r{q}\\.(m3u8?|ts|mpd)${q}, {q}{q}, part, flags=re.I)",
         f"            cleaned = re.sub(r{q}([a-z])([A-Z]){q}, r{q}\\1 \\2{q}, cleaned)",
         f"            cleaned = re.sub(r{q}[-_]+{q}, {q} {q}, cleaned).strip()",
         "            if len(cleaned) >= 2 and not cleaned.isdigit():",
@@ -612,6 +704,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"            if {q}#ext-x-endlist{q} in txt: return False",
         f"            if any(k in txt for k in ({q}sample-aes{q}, {q}widevine{q}, {q}playready{q})): return False",
         f"            if {q}#extm3u{q} in txt and any(tag in txt for tag in ({q}#ext-x-stream-inf{q}, {q}#extinf{q}, {q}#ext-x-targetduration{q})): return True",
+        f"            if {q}<mpd{q} in txt and {q}mpd{q} in txt: return True",
         "            if sample and sample[0] == 0x47: return True",
         "            return False",
         "    except Exception:",
@@ -631,43 +724,52 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "    except Exception as e:",
         f"        return [], f{q}err:{{type(e).__name__}}{q}",
         f"    if not body: return [], {q}empty{q}",
+        "    collected_urls = set()",
+        "    extinf_meta = {}",
+        f"    for ext_line, s_url in re.findall(r{q}(#EXTINF[^\\r\\n]+)[\\r\\n]+([^\\s\\r\\n]+){q}, body, re.I):",
+        "        resolved_s = clean_and_resolve_url(s_url, ep_url)",
+        "        if resolved_s and looks_like_stream_url(resolved_s):",
+        "            collected_urls.add(resolved_s)",
+        f"            ch_title = ext_line.rsplit({q},{q}, 1)[-1].strip() if {q},{q} in ext_line else {q}{q}",
+        f"            gm = re.search(r{q}group-title=\\\"([^\\\"]*)\\\"{q}, ext_line, re.I)",
+        "            raw_grp = gm.group(1).strip() if gm else \"\"",
+        "            extinf_meta[resolved_s] = (ch_title, raw_grp)",
         f"    stripped = body.strip()",
         f"    if stripped.startswith(({q}{{{q}, {q}[{q})):",
         "        try:",
         "            parsed = json.loads(stripped)",
-        f"            blob = json.dumps(parsed).replace({q}{bs}/{q}, {q}/{q})",
-        "            for idx, m_url in enumerate(dict.fromkeys(STREAM_URL_RE.findall(blob) + JSON_STREAM_RE.findall(blob)), 1):",
-        "                u_val = (m_url[1] if isinstance(m_url, tuple) else m_url).strip()",
-        "                nm = infer_channel_name(u_val, idx)",
-        "                grp = auto_categorize(nm, u_val)",
-        "                if grp:",
-        f"                    results.append({{{q}name{q}: nm, {q}url{q}: u_val, {q}group{q}: grp, {q}source_endpoint{q}: ep_url}})",
-        "            if results: return results, None",
+        "            extract_from_json_node(parsed, ep_url, collected_urls)",
+        f"            blob = json.dumps(parsed).replace(r{q}{bs}/{q}, {q}/{q})",
+        "            for m_url in STREAM_URL_RE.findall(blob) + ESCAPED_STREAM_RE.findall(blob):",
+        "                rc = clean_and_resolve_url(m_url, ep_url)",
+        "                if rc and looks_like_stream_url(rc):",
+        "                    collected_urls.add(rc)",
+        "            for _k, j_val in JSON_STREAM_RE.findall(blob):",
+        "                rc = clean_and_resolve_url(j_val, ep_url)",
+        "                if rc and looks_like_stream_url(rc):",
+        "                    collected_urls.add(rc)",
         "        except Exception:",
         "            pass",
-        f"    for idx, (ext_line, s_url) in enumerate(re.findall(r{q}(#EXTINF[^\\r\\n]+)[\\r\\n]+(https?://[^\\s\\r\\n]+){q}, body, re.I), 1):",
-        f"        ch_title = ext_line.rsplit({q},{q}, 1)[-1].strip() if {q},{q} in ext_line else {q}{q}",
-        f"        gm = re.search(r{q}group-title=\\\"([^\\\"]*)\\\"{q}, ext_line, re.I)",
-        f"        raw_grp = gm.group(1).strip() if gm else {q}{q}",
-        "        u_val = s_url.strip()",
+        "    for m_url in STREAM_URL_RE.findall(body) + ESCAPED_STREAM_RE.findall(body):",
+        "        rc = clean_and_resolve_url(m_url, ep_url)",
+        "        if rc and looks_like_stream_url(rc):",
+        "            collected_urls.add(rc)",
+        "    collected_urls.update(extract_base64_urls(body, ep_url))",
+        "    nested_seeds = [u for u in list(collected_urls) if \".m3u8\" in u.lower().split(\"?\")[0]][:5]",
+        "    for n_seed in nested_seeds:",
+        "        for child_u in resolve_nested_m3u8_links(n_seed):",
+        "            collected_urls.add(child_u)",
+        "    for idx, u_val in enumerate(sorted(collected_urls), 1):",
+        "        ch_title, raw_grp = extinf_meta.get(u_val, (\"\", \"\"))",
         "        nm = ch_title or infer_channel_name(u_val, idx)",
         f"        grp = auto_categorize(f{q}{{nm}} {{raw_grp}}{q}, u_val)",
         "        if grp:",
         f"            results.append({{{q}name{q}: nm, {q}url{q}: u_val, {q}group{q}: grp, {q}source_endpoint{q}: ep_url}})",
-        f"    seen_urls = {{r[{q}url{q}] for r in results}}",
-        "    for idx, m_url in enumerate(dict.fromkeys(STREAM_URL_RE.findall(body)), len(results) + 1):",
-        "        clean_u = m_url.strip()",
-        "        if clean_u not in seen_urls:",
-        "            seen_urls.add(clean_u)",
-        "            nm = infer_channel_name(clean_u, idx)",
-        "            grp = auto_categorize(nm, clean_u)",
-        "            if grp:",
-        f"                results.append({{{q}name{q}: nm, {q}url{q}: clean_u, {q}group{q}: grp, {q}source_endpoint{q}: ep_url}})",
-        f"    if not results: return [], {q}no_m3u8_found{q}",
+        f"    if not results: return [], {q}no_stream_found{q}",
         "    return results, None",
         "",
         "def main():",
-        f"    log(f{q}[SynthScraper V4] {{len(LEARNED_SCRAPE_ENDPOINTS)}} ti learned endpoint theke channel collect hocche...{q})",
+        f"    log(f{q}[SynthScraper V5] {{len(LEARNED_SCRAPE_ENDPOINTS)}} ti learned endpoint theke channel collect hocche...{q})",
         "    raw_candidates = []",
         "    seen_u = set()",
         "    err_counter = Counter()",
@@ -727,7 +829,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"    OUT_SYNTH_M3U.write_text({q}{bs}n{q}.join(m3u_lines) + {q}{bs}n{q}, encoding={q}utf-8{q})",
         f"    err_summary = {q}, {q}.join(f{q}{{k}}:{{v}}{q} for k, v in err_counter.most_common(5)) or {q}none{q}",
         "    log(",
-        f"        f{q}[SynthScraper V4] Working endpoints: {{working_endpoints}}/{{len(LEARNED_SCRAPE_ENDPOINTS)}} | {q}",
+        f"        f{q}[SynthScraper V5] Working endpoints: {{working_endpoints}}/{{len(LEARNED_SCRAPE_ENDPOINTS)}} | {q}",
         f"        f{q}Playable verified: {{len(verified_channels)}}/{{len(raw_candidates)}} | {q}",
         f"        f{q}Saved {{len(final_list)}} categorized channels to {{OUT_SYNTH_M3U}} | Errors: {{err_summary}}{q}",
         "    )",
@@ -739,6 +841,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     compile(synth_code, "synthesized_channel_scraper.py", "exec")
     OUT_SCRAPER_PY.write_text(synth_code, encoding="utf-8")
     return synth_code
+
 
 def load_previous_learnings():
     prev_endpoints = []
