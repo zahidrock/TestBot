@@ -1,5 +1,5 @@
 """
-Autonomous Synthesized Channel Scraper (V3 — TestBot V3 Discovery Engine)
+Autonomous Synthesized Channel Scraper (V4 Phase 1 — Full Batch Validation & Unknown Categorization)
 - Multi-format extraction: M3U8, JSON/API fields, M3U #EXTINF
 - Auto Categorization & Language/Region detection
 - Live HLS/TS stream check & concise endpoint error summary
@@ -25,6 +25,7 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 LEARNED_SCRAPE_ENDPOINTS = [
   "https://api.telegram.org/bot",
+  "https://roscoche.com/",
   "https://da.gd/g8pHvl",
   "http://217.20.112.199",
   "https://anikai.to/",
@@ -82,7 +83,7 @@ def auto_categorize(name, url=""):
     if ENG_MOVIE_RE.search(t): return "English Movies"
     if re.search(r"\b(bbc|cnn|cnbc|bloomberg|al jazeera|france 24|nhk|cgtn|cbs|nbc|abc|fox|itv|sky|comedy central|tlc|mtv|vh1)\b", t):
         return "English Music" if is_music else "English Entertainment"
-    return "English Entertainment"
+    return "Unknown"
 
 def infer_channel_name(stream_url, fallback_idx):
     try:
@@ -189,16 +190,19 @@ def main():
                         raw_candidates.append(item)
     verified_channels = []
     unverified_channels = []
-    with ThreadPoolExecutor(max_workers=36) as vpool:
-        vfut = {vpool.submit(is_stream_playable_hls, ch["url"]): ch for ch in raw_candidates[:900]}
-        for fut in as_completed(vfut):
-            ch_rec = dict(vfut[fut])
-            if fut.result():
-                ch_rec["verification_status"] = "VERIFIED"
-                verified_channels.append(ch_rec)
-            else:
-                ch_rec["verification_status"] = "UNVERIFIED"
-                unverified_channels.append(ch_rec)
+    batch_sz = 500
+    for b_idx in range(0, len(raw_candidates), batch_sz):
+        batch_slice = raw_candidates[b_idx:b_idx + batch_sz]
+        with ThreadPoolExecutor(max_workers=40) as vpool:
+            vfut = {vpool.submit(is_stream_playable_hls, ch["url"]): ch for ch in batch_slice}
+            for fut in as_completed(vfut):
+                ch_rec = dict(vfut[fut])
+                if fut.result():
+                    ch_rec["verification_status"] = "VERIFIED"
+                    verified_channels.append(ch_rec)
+                else:
+                    ch_rec["verification_status"] = "UNVERIFIED"
+                    unverified_channels.append(ch_rec)
     final_list = verified_channels
     OUT_SYNTH_JSON.write_text(
         json.dumps(
