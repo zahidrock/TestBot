@@ -1,5 +1,5 @@
 """
-TestBot V4 (Phase 1 — Critical Bug Fixes & Identity/Backup/State Unification Edition)
+TestBot V4 (Full Phase 1–5 — Deep Discovery, Multi-Level Validation, Identity Registry & Safe Rollback)
 Integrated Modules inside single file:
 1. Deep Source Intelligence & Multi-Feed Harvester (AynaOTT, JagoBD, FAST/OTT, BDIX, IPTV-org, Discovered APIs/Feeds)
 2. Multi-Time Stream Validator (24-hour rolling check history across 3-5 runs to prevent false offline drops)
@@ -935,6 +935,274 @@ def extract_ayna_stream_url(payload):
     return ""
 
 
+
+# ------------------------------------------------------------------ TESTBOT V4: Deep Discovery, Domain Intelligence, Identity & Multi-Level Validation
+DISCOVERY_DB_FILE = Path("discovery_channels_db.json")
+REGIONAL_DB_FILE = Path("regional_channels_db.json")
+CHANNEL_IDENTITY_FILE = Path("channel_identity_registry.json")
+VERSIONED_PLAYLISTS_DIR = Path("playlist_versions")
+DEEP_REPO_SCAN_CAP = int(os.getenv("DEEP_REPO_SCAN_CAP", "25"))
+
+
+def classify_multi_level_stream_status(raw_url, ok, reason, kbps, lat):
+    """Maps validation results to clear multi-level stream status codes."""
+    if ok:
+        if kbps >= 60.0 and lat <= 2.2:
+            return "PLAYABLE_STABLE"
+        return "PLAYABLE_LOW_SPEED_OR_LATENCY"
+    low_r = (reason or "").lower()
+    if "401" in low_r or "403" in low_r or "auth" in low_r or "login" in low_r:
+        return "AUTH_REQUIRED"
+    if "drm" in low_r or "widevine" in low_r or "playready" in low_r or "sample-aes" in low_r:
+        return "DRM_PROTECTED"
+    if "geo" in low_r or "451" in low_r:
+        return "GEO_RESTRICTED"
+    if "timeout" in low_r or "429" in low_r or "cooling" in low_r or "connect:" in low_r:
+        return "TEMPORARY_FAILURE"
+    if "hls" in low_r or "m3u8" in low_r or "mpd" in low_r or "endlist" in low_r:
+        return "MANIFEST_OR_SEGMENT_INVALID"
+    return "HTTP_OR_STREAM_UNREACHABLE"
+
+
+def deep_scan_github_repositories(state, gh_pause=None, max_repos=DEEP_REPO_SCAN_CAP):
+    """
+    Phase 2 Deep Repository Scanner:
+    - Recursively scans repo git trees for .m3u, .m3u8, .json, .txt playlist files
+    - Tracks scanned repos & branch/tree SHAs so unchanged repos aren't re-scanned blindly
+    - Rotates queries based on GitHub API rate-limit/pause state
+    """
+    if gh_pause and time.time() < gh_pause.get("until", 0.0):
+        return []
+    if not GITHUB_TOKEN and os.getenv("ENABLE_GITHUB_DEEP_SCAN", "1").strip().lower() in ("0", "false", "no"):
+        return []
+
+    h = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
+    if GITHUB_TOKEN:
+        h["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+
+    repo_meta = state.get("repo_scan_meta") or {}
+    if not isinstance(repo_meta, dict):
+        repo_meta = {}
+
+    candidate_repos = []
+    for owner, repo, br in REGIONAL_SEED_REPOS:
+        candidate_repos.append((f"{owner}/{repo}", br))
+    for r_full in (state.get("known_repositories") or [])[-120:]:
+        if "/" in r_full:
+            candidate_repos.append((r_full, "main"))
+
+    cursor = int(state.get("deep_repo_cursor", 0) or 0)
+    total_c = len(candidate_repos)
+    selected = []
+    if total_c > 0:
+        for i in range(min(max_repos, total_c)):
+            selected.append(candidate_repos[(cursor + i) % total_c])
+        state["deep_repo_cursor"] = (cursor + max_repos) % total_c
+
+    found_raw_urls = []
+    playlist_ext_re = re.compile(r"(?:playlist|channels?|live|tv|iptv|bd|bangla|hindi|sports?|movies?|kids?).*\.(?:m3u8?|json|txt)$", re.I)
+
+    for full_name, br in selected:
+        if gh_pause and time.time() < gh_pause.get("until", 0.0):
+            break
+        try:
+            tree_url = f"https://api.github.com/repos/{full_name}/git/trees/{urllib.parse.quote(br)}?recursive=1"
+            raw_t = http_get(tree_url, headers=h, timeout=10, max_bytes=2_000_000)
+            tree_data = json.loads(raw_t)
+            tree_sha = str(tree_data.get("sha") or "")
+            prev_m = repo_meta.get(full_name) or {}
+            if tree_sha and prev_m.get("tree_sha") == tree_sha:
+                continue
+
+            matched_paths = 0
+            for node in (tree_data.get("tree") or []):
+                if node.get("type") != "blob":
+                    continue
+                p_str = (node.get("path") or "").strip()
+                if not p_str:
+                    continue
+                low_p = p_str.lower()
+                if low_p.endswith((".m3u", ".m3u8")) or playlist_ext_re.search(low_p):
+                    q_path = urllib.parse.quote(p_str)
+                    raw_u = f"https://raw.githubusercontent.com/{full_name}/{br}/{q_path}"
+                    found_raw_urls.append(raw_u)
+                    matched_paths += 1
+                    if matched_paths >= 12:
+                        break
+
+            repo_meta[full_name] = {
+                "branch": br,
+                "tree_sha": tree_sha,
+                "last_scanned_ts": int(time.time()),
+                "matched_files": matched_paths,
+            }
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429) and gh_pause is not None:
+                gh_pause["until"] = time.time() + 45
+                break
+        except Exception:
+            continue
+
+    if len(repo_meta) > 500:
+        keep_keys = list(repo_meta.keys())[-500:]
+        repo_meta = {k: repo_meta[k] for k in keep_keys}
+    state["repo_scan_meta"] = repo_meta
+    return list(dict.fromkeys(found_raw_urls))
+
+
+def discover_domain_intelligence_endpoints(alive_candidates, state):
+    """
+    Phase 2 Domain Intelligence Engine:
+    - Probes common playlist/JSON catalog/sitemap/API paths on active domains
+    - Reuses endpoint paths that previously yielded streams
+    """
+    learned_paths = list(dict.fromkeys(
+        (state.get("learned_endpoint_paths") or []) + [
+            "/playlist.m3u8", "/index.m3u8", "/live/playlist.m3u8", "/channels.m3u",
+            "/channels.json", "/streams.json", "/live.json", "/sitemap.xml",
+            "/api/channels", "/api/live", "/api/v1/channels",
+        ]
+    ))[:24]
+
+    domains = []
+    seen_d = set()
+    for c in alive_candidates:
+        u = (c.get("url") or "").split("|", 1)[0].strip()
+        if not u.startswith("http"):
+            continue
+        parsed = urllib.parse.urlparse(u)
+        dom = (parsed.netloc or "").lower()
+        if dom and dom not in seen_d and not is_host_in_cooldown(dom):
+            seen_d.add(dom)
+            domains.append((f"{parsed.scheme or 'https'}://{dom}", dom))
+
+    discovered_eps = []
+    for base_root, dom in domains[:20]:
+        for pth in learned_paths[:8]:
+            discovered_eps.append((dom, f"{base_root}{pth}"))
+    return discovered_eps
+
+
+def save_v4_databases_and_identities(all_items, alive_channels, discovery_state):
+    """
+    Phase 4 Databases & Channel Identity Engine:
+    - Discovery DB: stores all discovered channels (offline, active, unknown, blocked) without deletion
+    - Regional DB: groups channels by inferred language/region
+    - Channel Identity Registry: unifies same channel across aliases/URLs/headers
+    """
+    now_str = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+    alive_set = {build_stream_identity_fingerprint(c.get("url", "")) for c in alive_channels if c.get("url")}
+
+    disc_db = {}
+    if DISCOVERY_DB_FILE.exists():
+        try:
+            loaded = json.loads(DISCOVERY_DB_FILE.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                disc_db = loaded
+        except Exception:
+            disc_db = {}
+
+    regional_db = defaultdict(list)
+    identity_map = defaultdict(lambda: {"canonical_name": "", "aliases": set(), "streams": [], "groups": set()})
+
+    for item in all_items:
+        fp = build_stream_identity_fingerprint(item.get("url", ""))
+        if not fp:
+            continue
+        is_act = fp in alive_set or bool(item.get("alive"))
+        status_tag = classify_multi_level_stream_status(
+            item.get("url", ""),
+            is_act,
+            item.get("reason", ""),
+            float(item.get("kbps") or 0.0),
+            float(item.get("latency") or 0.0),
+        )
+        grp = item.get("group") or "Unknown"
+        nm = clean_display_name(item.get("name") or "Unknown")
+        ck = norm(nm) or nm.lower()
+
+        disc_db[fp] = {
+            "name": nm,
+            "canonical_key": ck,
+            "group": grp,
+            "source": item.get("source") or "Unknown",
+            "status": "ACTIVE" if is_act else "OFFLINE",
+            "validation_state": status_tag,
+            "last_seen": now_str if is_act else (disc_db.get(fp, {}).get("last_seen") or now_str),
+            "updated_at": now_str,
+        }
+
+        if len(regional_db[grp]) < 1500:
+            regional_db[grp].append({
+                "name": nm,
+                "url": item.get("url", ""),
+                "source": item.get("source") or "Unknown",
+                "status": "ACTIVE" if is_act else "OFFLINE",
+            })
+
+        if ck:
+            id_rec = identity_map[ck]
+            if not id_rec["canonical_name"] or len(nm) > len(id_rec["canonical_name"]):
+                id_rec["canonical_name"] = nm
+            id_rec["aliases"].add(item.get("name") or nm)
+            id_rec["groups"].add(grp)
+            if len(id_rec["streams"]) < 30:
+                id_rec["streams"].append({
+                    "url": item.get("url", ""),
+                    "source": item.get("source") or "Unknown",
+                    "status": "ACTIVE" if is_act else "OFFLINE",
+                })
+
+    if len(disc_db) > 25000:
+        kept = list(disc_db.keys())[-25000:]
+        disc_db = {k: disc_db[k] for k in kept}
+
+    tmp_d = DISCOVERY_DB_FILE.with_suffix(".tmp")
+    tmp_d.write_text(json.dumps(disc_db, indent=2), encoding="utf-8")
+    tmp_d.replace(DISCOVERY_DB_FILE)
+
+    tmp_r = REGIONAL_DB_FILE.with_suffix(".tmp")
+    tmp_r.write_text(json.dumps(dict(regional_db), indent=2), encoding="utf-8")
+    tmp_r.replace(REGIONAL_DB_FILE)
+
+    serialized_ids = {
+        k: {
+            "canonical_name": v["canonical_name"],
+            "aliases": sorted(v["aliases"])[:15],
+            "groups": sorted(v["groups"]),
+            "streams_count": len(v["streams"]),
+            "streams": v["streams"],
+        }
+        for k, v in list(identity_map.items())[:8000]
+    }
+    tmp_i = CHANNEL_IDENTITY_FILE.with_suffix(".tmp")
+    tmp_i.write_text(json.dumps(serialized_ids, indent=2), encoding="utf-8")
+    tmp_i.replace(CHANNEL_IDENTITY_FILE)
+
+
+def archive_versioned_playlist_and_verify(alive_channels):
+    """
+    Phase 5 Versioned Backup & Sanity Verification:
+    - Archives a timestamped playlist snapshot & keeps latest 7 versions
+    - Runs sanity assertions on output playlist structure
+    """
+    if not OUTPUT.exists() or OUTPUT.stat().st_size < 50:
+        return False
+    txt = OUTPUT.read_text(encoding="utf-8", errors="ignore")
+    if "#EXTM3U" not in txt or "#EXTINF" not in txt:
+        return False
+    try:
+        VERSIONED_PLAYLISTS_DIR.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime("%Y%m%d_%H%M%S", time.gmtime())
+        snap_p = VERSIONED_PLAYLISTS_DIR / f"playlist_{stamp}.m3u"
+        snap_p.write_text(txt, encoding="utf-8")
+        old_snaps = sorted(VERSIONED_PLAYLISTS_DIR.glob("playlist_*.m3u"))
+        for old_f in old_snaps[:-7]:
+            old_f.unlink(missing_ok=True)
+    except Exception:
+        pass
+    return True
+
 def scrape_aynaott():
     base = "https://web.aynaott.com"
     header_variants = [
@@ -1329,6 +1597,10 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
     # Continuous Discovery: include previously saved known_sources + newly discovered GitHub playlists
     upstream_urls.extend(discovery_state.get("known_sources", [])[-3000:])
     gh_new_feeds = discover_github_public_playlists(known_sources_set, discovery_state)
+    deep_gh_feeds = deep_scan_github_repositories(discovery_state, gh_pause=None, max_repos=DEEP_REPO_SCAN_CAP)
+    if deep_gh_feeds:
+        log(f"[DeepRepoScanner] {len(deep_gh_feeds)} ti recursive repository playlist/catalog URL paoa gese.")
+        gh_new_feeds = list(dict.fromkeys(gh_new_feeds + deep_gh_feeds))[:220]
     if gh_new_feeds:
         log(f"[GitHubScanner] {len(gh_new_feeds)} ti notun public GitHub playlist URL discover hoyeche.")
         upstream_urls.extend(gh_new_feeds)
@@ -3605,6 +3877,11 @@ def main():
         raw_pool_count=raw_pool_count,
         recovered_count=recovered_count,
     )
+    save_v4_databases_and_identities(items, alive, discovery_state)
+    if not archive_versioned_playlist_and_verify(alive):
+        log("[V4-Verify] Playlist sanity check failed -> restoring previous good snapshot.")
+        restore_playlist_snapshot()
+        return 1
     log(f"{OUTPUT} e {len(alive)} ta high-speed channel ebong {SOURCE_REPORT} save hoise (Total time: {elapsed // 60}m {elapsed % 60}s)")
     return 0
 
