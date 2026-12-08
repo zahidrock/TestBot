@@ -519,7 +519,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     bs = chr(92)
     lines = [
         tq,
-        "Autonomous Synthesized Channel Scraper (V4 Phase 1 — Full Batch Validation & Unknown Categorization)",
+        "Autonomous Synthesized Channel Scraper (V4 Full — Multi-Format Discovery, Batch Validation & Unknown Categorization)",
         "- Multi-format extraction: M3U8, JSON/API fields, M3U #EXTINF",
         "- Auto Categorization & Language/Region detection",
         "- Live HLS/TS stream check & concise endpoint error summary",
