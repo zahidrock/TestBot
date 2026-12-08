@@ -234,9 +234,9 @@ INTELLIGENT_ENDPOINT_SEEDS = [
     ("FAST TV", "https://www.apsattv.com/redbox.m3u"),
 ]
 
-URL_RE = re.compile(r'https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'()*+,;=-]*)?')
+URL_RE = re.compile(r"https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'()*+,;=-]*)?")
 STREAM_ENDPOINT_RE = re.compile(
-    r"https?://[^\s"'<>\]\)\},;]+?\.(?:m3u8|mpd)(?:\?[^\s"'<>\]\)\},;]*)?",
+    r"https?://[^\s\"'<>\]\)\},;]+?\.(?:m3u8|mpd)(?:\?[^\s\"'<>\]\)\},;]*)?",
     re.I,
 )
 VOD_EXT_RE = re.compile(r"\.(mp4|mkv|avi|mov|wmv|flv|webm|m4v|mpg|mpeg|3gp|vob)(\?|$)", re.I)
@@ -735,9 +735,9 @@ def search_web_pastes_and_gists(gh):
         post_bytes = urllib.parse.urlencode({"q": dq}).encode("utf-8")
         html = fetch_text("https://lite.duckduckgo.com/lite/", timeout=12, post_data=post_bytes)
         if html:
-            raw_links = re.findall(r'uddg=([^&"']+)', html)
+            raw_links = re.findall(r"uddg=([^&\"']+)", html)
             if not raw_links:
-                raw_links = re.findall(r'class=["']result-link["'][^>]*href=["']([^"']+)["']', html, re.I)
+                raw_links = re.findall(r'class=["\']result-link["\'][^>]*href=["\']([^"\']+)["\']', html, re.I)
             for raw_link in raw_links:
                 decoded = urllib.parse.unquote(raw_link)
                 norm_u = normalize_web_discovered_url(decoded)
@@ -895,6 +895,117 @@ def _verify_live_stream_endpoint(url):
         return False, 9999, 0.0, type(e).__name__
 
 
+
+
+# ==============================================================================
+# Automatic Source Learning & Reliability Scoring Engine
+# ==============================================================================
+SOURCE_LEARNING_JSON = Path("source_learning_stats.json")
+LEARN_DEMOTE_THRESHOLD = 20.0
+LEARN_DEMOTE_MIN_CHECKS = 5
+
+
+def _load_source_learning_stats():
+    data = load_json_safe(SOURCE_LEARNING_JSON, {})
+    return data if isinstance(data, dict) else {}
+
+
+def _save_source_learning_stats(stats_map):
+    save_json_atomic(SOURCE_LEARNING_JSON, stats_map)
+
+
+def compute_source_reliability(rec):
+    checks = int(rec.get("total_checks", 0))
+    active_hits = int(rec.get("active_hits", 0))
+    if checks <= 0:
+        return 50.0
+    raw_rate = (active_hits / checks) * 100.0
+    # Smooth reliability with prior weight so a single lucky hit or single failure doesn't swing wildly
+    smoothed = ((active_hits + 1.0) / (checks + 2.0)) * 100.0
+    return round((0.75 * raw_rate) + (0.25 * smoothed), 2)
+
+
+def update_source_learning_stats(origin_url, source_type, checked_count, active_count):
+    if not origin_url or checked_count <= 0:
+        return
+    stats_map = _load_source_learning_stats()
+    rec = stats_map.get(origin_url, {
+        "source": origin_url,
+        "source_type": source_type or _classify_source_type(origin_url),
+        "active": 0,
+        "active_hits": 0,
+        "total_checks": 0,
+        "reliability": 50.0,
+        "priority_weight": 1.0,
+        "consecutive_low": 0,
+        "status": "Active",
+        "last_updated": "",
+    })
+
+    rec["source_type"] = source_type or rec.get("source_type") or _classify_source_type(origin_url)
+    rec["active"] = int(active_count)
+    rec["active_hits"] = int(rec.get("active_hits", 0)) + int(active_count)
+    rec["total_checks"] = int(rec.get("total_checks", 0)) + int(checked_count)
+    rel = compute_source_reliability(rec)
+    rec["reliability"] = rel
+
+    # Weight multiplier: high reliability sources get boosted up to 3.0x, low reliability gets reduced
+    if rel >= 80.0 and rec["active"] >= 20:
+        rec["priority_weight"] = 3.0
+    elif rel >= 65.0 and rec["active"] >= 5:
+        rec["priority_weight"] = 2.0
+    elif rel >= 40.0:
+        rec["priority_weight"] = 1.25
+    else:
+        rec["priority_weight"] = 0.35
+
+    if rec["total_checks"] >= LEARN_DEMOTE_MIN_CHECKS and rel < LEARN_DEMOTE_THRESHOLD:
+        rec["consecutive_low"] = int(rec.get("consecutive_low", 0)) + 1
+        if rec["consecutive_low"] >= 2:
+            rec["status"] = "Deprioritized"
+    else:
+        rec["consecutive_low"] = 0
+        rec["status"] = "Active"
+
+    rec["last_updated"] = _disc_now_str()
+    stats_map[origin_url] = rec
+    _save_source_learning_stats(stats_map)
+
+
+def rank_feeds_by_learning(feeds_list):
+    stats_map = _load_source_learning_stats()
+    if not stats_map:
+        return list(feeds_list)
+
+    def _score(feed_tuple):
+        stype, furl = feed_tuple
+        rec = stats_map.get(furl)
+        if not rec:
+            # Unseen/new feeds get neutral baseline priority so new sources still get tested
+            return (1.0, 50.0, 0)
+        weight = float(rec.get("priority_weight", 1.0))
+        rel = float(rec.get("reliability", 50.0))
+        active_cnt = int(rec.get("active", 0))
+        if rec.get("status") == "Deprioritized":
+            weight *= 0.25
+        return (weight, rel, active_cnt)
+
+    ranked = sorted(feeds_list, key=_score, reverse=True)
+    top_learned = [
+        (u, r) for u, r in stats_map.items()
+        if r.get("total_checks", 0) > 0
+    ]
+    top_learned.sort(key=lambda kv: (kv[1].get("reliability", 0), kv[1].get("active", 0)), reverse=True)
+    if top_learned:
+        log("[Auto-Source-Learning] Top effective sources:")
+        for u, r in top_learned[:5]:
+            log(
+                f"  - {u} | Active: {r.get('active', 0)} | "
+                f"Reliability: {r.get('reliability', 0)}% | Weight: {r.get('priority_weight', 1.0)}x"
+            )
+    return ranked
+
+
 def run_intelligent_channel_discovery(raw_candidate_urls, harvested_endpoints):
     """
     Fetches candidate feeds across Public APIs, Public Playlists, FAST TV, GitHub, GitLab & Codeberg,
@@ -958,10 +1069,19 @@ def run_intelligent_channel_discovery(raw_candidate_urls, harvested_endpoints):
             return out
         return _extract_stream_endpoints_from_text(body, stype, furl)
 
+    tagged_feeds = rank_feeds_by_learning(tagged_feeds)
+    feed_origin_counts = {}
+
     with ThreadPoolExecutor(max_workers=32) as ex:
         for res_list in ex.map(_fetch_and_extract_feed, tagged_feeds):
             for ep in res_list:
                 u = ep["stream_url"]
+                orig = ep.get("source_origin") or "Unknown"
+                stype = ep.get("source_type") or _classify_source_type(orig)
+                feed_origin_counts[orig] = {
+                    "source_type": stype,
+                    "extracted": feed_origin_counts.get(orig, {}).get("extracted", 0) + 1,
+                }
                 if u not in all_endpoints:
                     all_endpoints[u] = ep
 
@@ -1025,6 +1145,30 @@ def run_intelligent_channel_discovery(raw_candidate_urls, harvested_endpoints):
     db = {u: r for u, r in db.items() if r.get("fail_count", 0) < DISC_MAX_FAIL_COUNT}
     save_json_atomic(DISCOVERY_DB_JSON, db)
 
+    # Update Automatic Source Learning metrics based on verified active vs total endpoints per origin
+    origin_checked = {}
+    origin_active = {}
+    origin_types = {}
+    for it in to_verify:
+        orig = it.get("source_origin") or "Unknown"
+        stype = it.get("source_type") or _classify_source_type(orig)
+        u = it["stream_url"]
+        origin_types[orig] = stype
+        origin_checked[orig] = origin_checked.get(orig, 0) + 1
+        if u in db and db[u].get("status") == "Active":
+            origin_active[orig] = origin_active.get(orig, 0) + 1
+
+    # Also count all currently active channels in DB per source origin
+    db_active_by_origin = {}
+    for rec in db.values():
+        if rec.get("status") == "Active":
+            orig = rec.get("source_origin") or "Unknown"
+            db_active_by_origin[orig] = db_active_by_origin.get(orig, 0) + 1
+
+    for orig, chk_cnt in origin_checked.items():
+        act_cnt = db_active_by_origin.get(orig, origin_active.get(orig, 0))
+        update_source_learning_stats(orig, origin_types.get(orig, "Unknown"), chk_cnt, act_cnt)
+
     active_records = [r for r in db.values() if r.get("status") == "Active"]
     active_records.sort(key=lambda x: (x.get("channel_name", ""), x.get("latency_ms", 9999)))
     m3u_lines = ["#EXTM3U"]
@@ -1034,9 +1178,7 @@ def run_intelligent_channel_discovery(raw_candidate_urls, harvested_endpoints):
             f'{r.get("channel_name", "Discovered Channel")}'
         )
         m3u_lines.append(r["stream_url"])
-    DISCOVERED_M3U_FILE.write_text("
-".join(m3u_lines) + "
-", encoding="utf-8")
+    DISCOVERED_M3U_FILE.write_text("\n".join(m3u_lines) + "\n", encoding="utf-8")
 
     elapsed = int(time.time() - t0)
     log(
@@ -1235,11 +1377,8 @@ def discover():
         f"- Sleeping Pool: {len(sleeping_set)}",
         f"- GitHub API Stats: {gh.stats}",
     ]
-    OUT_REPORT.write_text("
-".join(report_lines) + "
-", encoding="utf-8")
-    log("
-".join(report_lines))
+    OUT_REPORT.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
+    log("\n".join(report_lines))
 
 
 if __name__ == "__main__":
