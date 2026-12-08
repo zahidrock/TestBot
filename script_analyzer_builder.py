@@ -89,7 +89,7 @@ SCRIPT_FILENAMES = (
 )
 
 URL_RE = re.compile(
-    r"https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&\x27()*+,;=-]*)?"
+    r"https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'()*+,;=-]*)?"
 )
 
 EXCLUDED_DOMAINS = (
@@ -545,7 +545,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "",
         f"STREAM_URL_RE = re.compile(r{q}https?://[^\\s\\x27\\\\\\\"<>`\\)]+(?:\\.m3u8|\\.ts|\\.mpd|\\.m3u)(?:\\?[^\\s\\x27\\\\\\\"<>`\\)]*)?|https?://[^\\s\\x27\\\\\\\"<>`\\)]*(?:/live/|/hls/|/stream/)[^\\s\\x27\\\\\\\"<>`\\)]*{q}, re.I)",
         f"ESCAPED_STREAM_RE = re.compile(r{q}https?:(?:\\\\/|/)+[^\\s\\x27\\\\\\\"<>`\\)]+(?:\\.m3u8|\\.ts|\\.mpd|\\.m3u)(?:\\\\?[^\\s\\x27\\\\\\\"<>`\\)]*)?{q}, re.I)",
-        f"JSON_STREAM_RE = re.compile(r{q}(?:stream_url|hls|m3u8|play_url|playback_url|manifest|mpd|url|file|source)\\s*[:=]\\s*[\\x27\\\\\\\"]([^\\x27\\\\\\\"]+)[\\x27\\\\\\\"]{q}, re.I)",
+        f"JSON_STREAM_RE = re.compile(r{q}(?:stream_url|hls|m3u8|play_url|playback_url|manifest|mpd|url|file|source)\\s*[:=]\\s*[\\x27\\\"]([^\\x27\\\"]+)[\\x27\\\"]{q}, re.I)",
         f"DROP_LANG_RE = re.compile(r{q}\\b(tamil|telugu|malayalam|kannada|marathi|punjabi|gujarati|odia|assamese|bhojpuri|urdu|arabic|nepali|spanish|french|german|russian|portuguese|thai|polish)\\b{q}, re.I)",
         f"SPORTS_RE = re.compile(r{q}\\b(sport|sports|cricket|football|soccer|espn|willow|eurosport|bein|ten sports|star sports|t sports)\\b{q}, re.I)",
         f"KIDS_RE = re.compile(r{q}\\b(kids|cartoon|animation|anime|nick|disney|pogo|sonic yay|hungama|duronto|rongeen|boomerang|cbeebies)\\b{q}, re.I)",
@@ -563,7 +563,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "def clean_and_resolve_url(raw_u, base_url=\"\"):",
         "    if not raw_u or not isinstance(raw_u, str):",
         f"        return {q}{q}",
-        f"    u = raw_u.replace(r{q}{bs}/{q}, {q}/{q}).replace(r{q}{bs}u002f{q}, {q}/{q}).replace(r{q}{bs}u002F{q}, {q}/{q}).strip()",
+        f"    u = raw_u.replace({q}{bs}{bs}/{q}, {q}/{q}).replace({q}{bs}{bs}u002f{q}, {q}/{q}).replace({q}{bs}{bs}u002F{q}, {q}/{q}).strip()",
         f"    u = u.rstrip({q}.,;\\x27\\\\\\\")]}}> {q})",
         f"    if u.startswith(({q}http://{q}, {q}https://{q})):",
         "        return u",
@@ -840,7 +840,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "        try:",
         "            parsed = json.loads(stripped)",
         "            extract_from_json_node(parsed, ep_url, collected_urls)",
-        f"            blob = json.dumps(parsed).replace(r{q}{bs}/{q}, {q}/{q})",
+        f"            blob = json.dumps(parsed).replace({q}{bs}{bs}/{q}, {q}/{q})",
         "            for m_url in STREAM_URL_RE.findall(blob) + ESCAPED_STREAM_RE.findall(blob):",
         "                rc = clean_and_resolve_url(m_url, ep_url)",
         "                if rc and looks_like_stream_url(rc):",
