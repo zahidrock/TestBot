@@ -9,18 +9,18 @@ STATE_FILE = Path("discovered_sources.json")
 VALIDATION_QUEUE_FILE = Path("validation_queue.json")
 
 URL_PATTERN = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
-TRAILING_PUNCTUATION = ".,;'\")]}>"
+TRAILING_PUNCTUATION = ".,;\')\]}>"
 
 
 def clean_discovered_url(raw_url: str) -> str:
     """Keep query parameters intact while stripping accidental trailing punctuation."""
     if not raw_url:
         return ""
-    cleaned = raw_url.strip().rstrip(TRAILING_PUNCTUATION)
-    return cleaned
+    return raw_url.strip().rstrip(TRAILING_PUNCTUATION)
 
 
 def load_json_state(path: Path, default: Dict[str, Any]) -> Dict[str, Any]:
+    """Load JSON state safely, falling back to a fresh copy of default on error."""
     if not path.exists():
         return json.loads(json.dumps(default))
     try:
@@ -34,6 +34,7 @@ def load_json_state(path: Path, default: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def save_json_state(path: Path, payload: Dict[str, Any]) -> None:
+    """Atomically write JSON state to disk via temporary file + os.replace."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
     with tmp_path.open("w", encoding="utf-8") as f:
@@ -42,6 +43,7 @@ def save_json_state(path: Path, payload: Dict[str, Any]) -> None:
 
 
 def harvest_raw_files(raw_texts: List[str]) -> List[str]:
+    """Extract unique HTTP/HTTPS URLs while preserving query strings."""
     found: List[str] = []
     seen: Set[str] = set()
     for text in raw_texts:
@@ -105,6 +107,7 @@ def run_discovery(
     raw_texts: List[str] | None = None,
     repos: List[Dict[str, Any]] | None = None,
 ) -> Dict[str, Any]:
+    """Execute source discovery, update persistent state, and write validation queue."""
     default_state = {
         "updated_at": None,
         "sources": [],
