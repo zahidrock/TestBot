@@ -1,5 +1,5 @@
 """
-TestBot V3 — Advanced Global IPTV Discovery Engine (Category-Level Recovery & Unlimited Backup Edition)
+TestBot V4 (Phase 1 — Critical Bug Fixes & Identity/Backup/State Unification Edition)
 Integrated Modules inside single file:
 1. Deep Source Intelligence & Multi-Feed Harvester (AynaOTT, JagoBD, FAST/OTT, BDIX, IPTV-org, Discovered APIs/Feeds)
 2. Multi-Time Stream Validator (24-hour rolling check history across 3-5 runs to prevent false offline drops)
@@ -414,36 +414,88 @@ def clean_display_name(raw_name):
 # ------------------------------------------------------------------ URL converter & m3u parse
 
 
-def canonicalize_stream_url(raw_url):
-    """Normalizes stream URLs so equivalent mirrors/query variants map cleanly."""
+def extract_url_and_headers(raw_url):
+    """Splits raw M3U/VLC pipe URL into (clean_url_with_query, user_agent, referer)."""
     if not raw_url:
+        return "", "", ""
+    ua_val, ref_val = "", ""
+    if "|" in raw_url:
+        u_part, extra = raw_url.split("|", 1)
+        u_clean = clean_stream_url(u_part.strip())
+        for part in extra.split("&"):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                kl = k.strip().lower()
+                if kl == "user-agent":
+                    ua_val = v.strip()
+                elif kl == "referer":
+                    ref_val = v.strip()
+        return u_clean, ua_val, ref_val
+    return clean_stream_url(raw_url.strip()), "", ""
+
+
+def build_stream_identity_fingerprint(raw_url):
+    """
+    Creates an Exact + Header-aware Stream Identity Fingerprint:
+    - Preserves query parameters (e.g., ?token=ABC vs ?token=XYZ remain distinct)
+    - Incorporates User-Agent & Referer so the same URL with different headers is never dropped
+    """
+    u_clean, ua_val, ref_val = extract_url_and_headers(raw_url)
+    if not u_clean:
         return ""
-    base_u = raw_url.split("|", 1)[0].strip()
-    cleaned = clean_stream_url(base_u)
     try:
-        parsed = urllib.parse.urlparse(cleaned)
+        parsed = urllib.parse.urlparse(u_clean)
         scheme = (parsed.scheme or "https").lower()
         host = (parsed.netloc or "").lower().removeprefix("www.")
         path = re.sub(r"/+", "/", parsed.path or "/")
-        return f"{scheme}://{host}{path}"
+        query = f"?{parsed.query}" if parsed.query else ""
+        exact_u = f"{scheme}://{host}{path}{query}"
     except Exception:
-        return cleaned
+        exact_u = u_clean
+    hdr_sig = f"|ua={ua_val.lower()}|ref={ref_val.lower()}" if (ua_val or ref_val) else ""
+    return f"{exact_u}{hdr_sig}"
+
+
+def canonicalize_stream_url(raw_url):
+    """Returns header-aware exact URL identity so distinct tokens/headers are preserved."""
+    return build_stream_identity_fingerprint(raw_url)
+
 
 def clean_stream_url(url):
+    """Cleans escape artifacts while preserving original URL & query/token intact."""
     if not url:
         return ""
     url = url.replace("\\u0026", "&").replace("\\/", "/")
     url = url.split("#")[0].strip().rstrip("\\").strip()
-    if "output=ts" in url.lower():
-        url = re.sub(r"output=ts", "output=m3u8", url, flags=re.I)
-    if "output=mpegts" in url.lower():
-        url = re.sub(r"output=mpegts", "output=m3u8", url, flags=re.I)
-    base_part = url.split("?")[0]
-    m = XTREAM_NUM_RE.match(base_part)
-    if m:
-        qs = ("?" + url.split("?", 1)[1]) if "?" in url else ""
-        return f"{m.group(1)}.m3u8{qs}"
     return url
+
+
+def generate_xtream_alt_candidate(url):
+    """Generates an optional .m3u8 normalized variant for Xtream .ts URLs without overwriting the original."""
+    if not url:
+        return ""
+    base_u, ua_val, ref_val = extract_url_and_headers(url)
+    alt_u = ""
+    if "output=ts" in base_u.lower():
+        alt_u = re.sub(r"output=ts", "output=m3u8", base_u, flags=re.I)
+    elif "output=mpegts" in base_u.lower():
+        alt_u = re.sub(r"output=mpegts", "output=m3u8", base_u, flags=re.I)
+    else:
+        base_part = base_u.split("?")[0]
+        m = XTREAM_NUM_RE.match(base_part)
+        if m and not base_part.lower().endswith(".m3u8"):
+            qs = ("?" + base_u.split("?", 1)[1]) if "?" in base_u else ""
+            alt_u = f"{m.group(1)}.m3u8{qs}"
+    if not alt_u or alt_u == base_u:
+        return ""
+    if ua_val or ref_val:
+        parts = []
+        if ua_val:
+            parts.append(f"User-Agent={ua_val}")
+        if ref_val:
+            parts.append(f"Referer={ref_val}")
+        return f"{alt_u}|{'&'.join(parts)}"
+    return alt_u
 
 
 def clean_tvg_id(raw_id):
@@ -824,7 +876,7 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             bkps[0]["role"] = "Primary"
             prim = [bkps[0]]
             bkps = bkps[1:]
-        ordered = (prim[:1] + bkps[:25])
+        ordered = (prim[:1] + bkps[:MAX_BACKUPS_PER_CHANNEL])
         for idx, item in enumerate(ordered):
             item["role"] = "Primary" if idx == 0 else f"Backup {idx}"
             if idx > 0 or item["status"] != "ACTIVE":
@@ -2477,9 +2529,10 @@ def write_playlist(channels, target_path=OUTPUT):
 
         if is_auth_or_leak_url(clean_url):
             continue
-        if clean_url in seen_out_urls:
+        stream_fp = f"{clean_url}|ua={(ua or '').lower()}|ref={(ref or '').lower()}"
+        if stream_fp in seen_out_urls:
             continue
-        seen_out_urls.add(clean_url)
+        seen_out_urls.add(stream_fp)
 
         if "jagobd.com" in clean_url and not ref:
             ref = "https://www.jagobd.com/"
@@ -2630,21 +2683,27 @@ def load_existing_playlist_candidates():
     return load_m3u_candidates_from_path(OUTPUT, source_tag="ExistingPlaylist")
 
 
+def get_unified_dead_backup_candidates():
+    """Loads and merges all legacy dead backup files into a single deduplicated registry."""
+    merged = []
+    seen_fp = set()
+    for p, tag in (
+        (DEAD_LINKS_BACKUP, "DeadBackupRetry"),
+        (DEAD_CHANNELS_BACKUP, "DeadChannelsBackupRetry"),
+        (Path("dead_channels_backup.m3u"), "LowerDeadBackup"),
+    ):
+        if not p.exists():
+            continue
+        for item in load_m3u_candidates_from_path(p, source_tag=tag):
+            fp = build_stream_identity_fingerprint(item.get("url", ""))
+            if fp and fp not in seen_fp:
+                seen_fp.add(fp)
+                merged.append(item)
+    return merged
+
+
 def load_dead_backup_candidates():
-    lower_dead = Path("dead_channels_backup.m3u")
-    if lower_dead.exists() and lower_dead != DEAD_CHANNELS_BACKUP:
-        try:
-            l_cands = load_m3u_candidates_from_path(lower_dead, source_tag="LowerDeadBackup")
-            if l_cands:
-                existing_d = load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry")
-                write_playlist(existing_d + l_cands, DEAD_CHANNELS_BACKUP)
-            lower_dead.unlink(missing_ok=True)
-        except Exception:
-            pass
-    cands = load_m3u_candidates_from_path(DEAD_LINKS_BACKUP, source_tag="DeadBackupRetry")
-    if DEAD_CHANNELS_BACKUP.exists() and DEAD_CHANNELS_BACKUP != DEAD_LINKS_BACKUP:
-        cands.extend(load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry"))
-    return cands
+    return get_unified_dead_backup_candidates()
 
 
 def load_custom_channel_names():
@@ -2722,7 +2781,7 @@ def _sync_custom_playlist_and_missing_run(alive_channels, checked_items, id_to_n
                 live_url_to_item[clean_u] = c_copy
 
     main_pl_cands = load_m3u_candidates_from_path(OUTPUT, source_tag="ExistingPlaylist")
-    dead_backup_cands = load_m3u_candidates_from_path(DEAD_CHANNELS_BACKUP, source_tag="DeadChannelsBackupRetry")
+    dead_backup_cands = get_unified_dead_backup_candidates()
 
     main_url_set = {
         clean_stream_url(mc.get("url", "").split("|")[0].strip())
@@ -3258,12 +3317,7 @@ def ensure_repo_gitignore():
         "__pycache__/",
         "*.pyc",
         "check_checkpoint.json",
-        "stream_history.json",
-        "discovery_engine_state.json",
-        "source_health.json",
-        "sleeping_sources.json",
-        "dead_retry_state.json",
-        "discovered_sources.json",
+        # Persistent state files are tracked across runs for 24h stability & historical recovery
         "analyzed_scripts_report.json",
         "synthesized_channels.json",
         "synthesized_channel_scraper_full.txt",
@@ -3331,6 +3385,15 @@ def main():
                 dl["from_dead_recovery"] = True
             pool.extend(dead_retry_links)
 
+        synth_script_path = Path("synthesized_channel_scraper.py")
+        if synth_script_path.exists():
+            try:
+                import subprocess
+                log("[Synth-Engine] Running synthesized_channel_scraper.py before main pool merge...")
+                subprocess.run([sys.executable, str(synth_script_path)], timeout=600, check=False)
+            except Exception as e:
+                log(f"[Synth-Engine] Execution warning: {e}")
+
         if SYNTH_PLAYLIST_FILE.exists():
             synth_links = load_m3u_candidates_from_path(SYNTH_PLAYLIST_FILE, source_tag="SynthesizedScraper")
             if synth_links:
@@ -3343,7 +3406,17 @@ def main():
 
         raw_pool_count = len(pool)
         seen, items = set(), []
+        expanded_pool = []
         for c in pool:
+            expanded_pool.append(c)
+            alt_xt = generate_xtream_alt_candidate(c.get("url", ""))
+            if alt_xt:
+                c_alt = dict(c)
+                c_alt["url"] = alt_xt
+                c_alt["xtream_variant"] = True
+                expanded_pool.append(c_alt)
+
+        for c in expanded_pool:
             raw = canonicalize_stream_url(c["url"])
             is_prio = bool(priority_keys and norm(c.get("name", "")) in priority_keys)
             if not raw:
@@ -3496,6 +3569,7 @@ def main():
     if dead_entries:
         dead_entries.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else 99, c["name"].lower()))
         write_playlist(dead_entries, DEAD_LINKS_BACKUP)
+        write_playlist(dead_entries, DEAD_CHANNELS_BACKUP)
         log(f"[Dead-Separated] {len(dead_entries)} ti dead/slow link {DEAD_LINKS_BACKUP} e alada kora holo (poroborti search e abar check hobe).")
     else:
         DEAD_LINKS_BACKUP.unlink(missing_ok=True)
