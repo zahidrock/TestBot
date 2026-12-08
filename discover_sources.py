@@ -248,7 +248,7 @@ def clean_discovered_url(raw_url):
     """Strip accidental trailing punctuation while strictly preserving query parameters (?...)."""
     if not raw_url:
         return ""
-    return raw_url.strip().rstrip(".,;\')\]}>")
+    return raw_url.strip().rstrip(".,;')]>")
 
 
 def is_syntactically_valid_url(url, self_repo_prefix=""):
@@ -685,9 +685,9 @@ def search_web_pastes_and_gists(gh):
         post_bytes = urllib.parse.urlencode({"q": dq}).encode("utf-8")
         html = fetch_text("https://lite.duckduckgo.com/lite/", timeout=12, post_data=post_bytes)
         if html:
-            raw_links = re.findall(r'uddg=([^&"']+)', html)
+            raw_links = re.findall(r'uddg=([^&"\']+)', html)
             if not raw_links:
-                raw_links = re.findall(r'class=["']result-link["'][^>]*href=["']([^"']+)["']', html, re.I)
+                raw_links = re.findall(r'class=["\']result-link["\'][^>]*href=["\']([^"\']+)["\']', html, re.I)
             for raw_link in raw_links:
                 decoded = urllib.parse.unquote(raw_link)
                 norm_u = normalize_web_discovered_url(decoded)
