@@ -7,11 +7,11 @@ Jalsha Bangla BD
 Doyel TV
 Prime TV
 Gazi TV HD
-Nagorik HD
+Nagorik TV
 Jamuna TV
 Somoy TV
 Channel 24
-Ekattor HD
+Ekattor TV
 ATN News
 DBC News
 Independent TV
@@ -24,11 +24,11 @@ Channel I
 Desh TV
 EKHON TV
 SA TV
-GLOBAL TV HD
+GLOBAL TV
 ATN Bangla
 Mohona TV
 Asian TV
-Nexus TV HD
+Nexus TV
 RTV
 Channel 1
 Boishakhi TV
@@ -36,14 +36,14 @@ Duronto TV
 Bangla TV
 Bijoy TV
 Sananda TV
-RAJDHANI TV HD
+RAJDHANI TV
 News 21
 Deshi TV
 Channel 9
 Ekushy TV
 Green TV
 Sangeet Bangla
-T Sports HD
+T Sports
 Sony Max HD
 Zee Cinema
 South Station
