@@ -5,14 +5,23 @@ Features:
 - Header-Aware Sequential Request Queue with Secondary Rate-Limit Cool-Down on 403/429
 - Deep Tree & Raw File Harvesting (zero rate limit on raw.githubusercontent.com)
 - Crawls Priority Repos, Forks, Maintainer Sibling Repos, GitLab, Codeberg, Gists & Web Dorks
+- Preserves URL Query Parameters intact & queues unverified sources to validation_queue.json
 """
-import json, os, random, re, ssl, time
-import urllib.error, urllib.parse, urllib.request
+import json
+import os
+import random
+import re
+import ssl
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 OUT_JSON = Path("discovered_sources.json")
+VALIDATION_QUEUE_JSON = Path("validation_queue.json")
 OUT_REPORT = Path("bot_report.txt")
 HEALTH_JSON = Path("source_health.json")
 SLEEPING_JSON = Path("sleeping_sources.json")
@@ -204,7 +213,7 @@ IGNORE_EXTENSIONS = (
 )
 
 CAPTURE_URL_HINTS = (
-    "/api/", "api.", "/live", "live.", "/stream", "stream.", ".m3u", ".m3u8",
+    "/api/", "api.", "/live", "live.", "/stream", "stream.", ".m3u", ".m3u8", ".mpd",
     "/cdn", "cdn.", "/portal", "portal.", "/play", "play.", "iptv",
     "mjh.nz", "apsattv.com", "gist.githubusercontent", "pastebin.com/raw",
     "rentry.co", "telegra.ph", "dpaste.org", "paste.ee", "huggingface.co",
@@ -228,19 +237,37 @@ def load_json_safe(path, default):
         return default
 
 
+def save_json_atomic(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    tmp_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp_path.replace(path)
+
+
+def clean_discovered_url(raw_url):
+    """Strip accidental trailing punctuation while strictly preserving query parameters (?...)."""
+    if not raw_url:
+        return ""
+    return raw_url.strip().rstrip(".,;\')\]}>")
+
+
 def is_syntactically_valid_url(url, self_repo_prefix=""):
+    if not url or not url.startswith(("http://", "https://")):
+        return False
     if "@" in url.split("//", 1)[-1].split("/", 1)[0]:
         return False
-    low_u = url.lower().split("?")[0].split("#")[0]
-    if low_u.endswith(IGNORE_EXTENSIONS):
+    # Check extension/domain on path part ONLY, while preserving full query string in the returned URL
+    path_only = url.lower().split("?")[0].split("#")[0]
+    if path_only.endswith(IGNORE_EXTENSIONS):
         return False
-    if self_repo_prefix and self_repo_prefix in low_u:
+    if self_repo_prefix and self_repo_prefix in path_only:
         return False
-    if any(d in low_u for d in IGNORE_DOMAINS):
+    if any(d in path_only for d in IGNORE_DOMAINS):
         return False
     if url in BUILTIN_DIRECT_FEEDS:
         return True
-    if any(k in low_u for k in CAPTURE_URL_HINTS):
+    low_full = url.lower()
+    if any(k in low_full for k in CAPTURE_URL_HINTS):
         return True
     return False
 
@@ -393,7 +420,8 @@ def canary_probe_url(url):
             if r.status not in (200, 206):
                 return False
             sample = r.read(4096).decode("utf-8", errors="ignore")
-            return "#EXTINF" in sample or ".m3u8" in sample.lower()
+            low_s = sample.lower()
+            return "#extinf" in low_s or "#extm3u" in low_s or ".m3u8" in low_s or "<mpd" in low_s
     except Exception:
         return False
 
@@ -609,7 +637,7 @@ def search_gitlab_and_codeberg():
 
 
 def normalize_web_discovered_url(decoded):
-    decoded = decoded.strip().rstrip(".,;\'\")}]")
+    decoded = clean_discovered_url(decoded)
     if not decoded.startswith("http"):
         return None
     if "pastebin.com/" in decoded and "/raw/" not in decoded:
@@ -632,7 +660,7 @@ def normalize_web_discovered_url(decoded):
         parts = [p for p in urllib.parse.urlparse(decoded).path.split("/") if p]
         if len(parts) >= 2:
             return f"https://gist.githubusercontent.com/{parts[0]}/{parts[1]}/raw"
-    elif any(h in decoded for h in ("telegra.ph/", "gist.githubusercontent.com/", ".m3u", ".m3u8")):
+    elif any(h in decoded for h in ("telegra.ph/", "gist.githubusercontent.com/", ".m3u", ".m3u8", ".mpd")):
         return decoded
     return None
 
@@ -651,15 +679,15 @@ def search_web_pastes_and_gists(gh):
                     if low_f.endswith((".m3u", ".m3u8")) or any(k in f"{desc} {low_f}" for k in ("iptv", "m3u", "bangla", "hindi", "bdix", "live tv", "cartoon", "kids", "sports")):
                         raw_u = fmeta.get("raw_url")
                         if raw_u:
-                            discovered_urls.add(raw_u)
+                            discovered_urls.add(clean_discovered_url(raw_u))
 
     for dq in get_time_slot_slice(WEB_DORK_QUERIES, slots=6, min_keep=8):
         post_bytes = urllib.parse.urlencode({"q": dq}).encode("utf-8")
         html = fetch_text("https://lite.duckduckgo.com/lite/", timeout=12, post_data=post_bytes)
         if html:
-            raw_links = re.findall(r'uddg=([^&"\']+)', html)
+            raw_links = re.findall(r'uddg=([^&"']+)', html)
             if not raw_links:
-                raw_links = re.findall(r'class=["\']result-link["\'][^>]*href=["\']([^"\']+)["\']', html, re.I)
+                raw_links = re.findall(r'class=["']result-link["'][^>]*href=["']([^"']+)["']', html, re.I)
             for raw_link in raw_links:
                 decoded = urllib.parse.unquote(raw_link)
                 norm_u = normalize_web_discovered_url(decoded)
@@ -701,8 +729,9 @@ def discover():
     revived_by_probe = revive_sleeping_sources(sleeping_set, health_data)
     sleeping_set -= revived_by_probe
 
-    merged_playlists.update(alt_playlists)
-    merged_upstream.update(web_paste_urls)
+    newly_discovered_candidates = set()
+    newly_discovered_candidates.update(alt_playlists)
+    newly_discovered_candidates.update(web_paste_urls)
     merged_bots.update(alt_repos)
 
     log(f"GitHub er {len(gh_found)} ti repo sequential ETag queue te deeply analyze kora hocche...")
@@ -758,113 +787,87 @@ def discover():
         self_repo_prefix = f"raw.githubusercontent.com/{repo.lower()}/"
         for sp in script_paths[:max_scripts]:
             raw_code_url = f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(sp)}"
-            code_txt = fetch_text(raw_code_url, timeout=8)
-            if code_txt:
-                for found_url in URL_RE.findall(code_txt):
-                    clean_u = found_url.rstrip(".,;\'\")}]").split("?")[0]
-                    if is_syntactically_valid_url(clean_u, self_repo_prefix):
-                        upstream.add(clean_u)
+            code_text = fetch_text(raw_code_url, timeout=8)
+            if not code_text:
+                continue
+            for found_url in URL_RE.findall(code_text):
+                # Preserve query parameters (?...) intact instead of truncating with .split("?")[0]
+                clean_u = clean_discovered_url(found_url)
+                if is_syntactically_valid_url(clean_u, self_repo_prefix):
+                    upstream.add(clean_u)
+
         repo_info["upstream_sources"] = sorted(upstream)
         return repo_info
 
-    with ThreadPoolExecutor(max_workers=20) as ex:
-        for f in as_completed([ex.submit(harvest_raw_files, info) for info in gh_found.values()]):
-            b = f.result()
-            repo_key = b["repo"]
-            if repo_key in merged_bots:
-                old_b = merged_bots[repo_key]
-                b["is_auto_bot"] = b["is_auto_bot"] or old_b.get("is_auto_bot", False)
-                b["playlists"] = sorted(set(old_b.get("playlists", [])) | set(b["playlists"]))
-                b["upstream_sources"] = sorted(set(old_b.get("upstream_sources", [])) | set(b["upstream_sources"]))
-            merged_bots[repo_key] = b
+    with ThreadPoolExecutor(max_workers=24) as executor:
+        futures = {executor.submit(harvest_raw_files, r_info): repo for repo, r_info in gh_found.items()}
+        for fut in as_completed(futures):
+            try:
+                updated_repo = fut.result()
+                merged_bots[updated_repo["repo"]] = updated_repo
+                for pl in updated_repo.get("playlists", []):
+                    newly_discovered_candidates.add(pl)
+                for up in updated_repo.get("upstream_sources", []):
+                    newly_discovered_candidates.add(up)
+            except Exception:
+                pass
+
+    # Route newly discovered URLs to validation_queue.json instead of blindly trusting them
+    existing_queue_doc = load_json_safe(VALIDATION_QUEUE_JSON, {"items": []})
+    validation_queue = set(existing_queue_doc.get("items", [])) if isinstance(existing_queue_doc, dict) else set()
+    known_verified = merged_upstream | merged_playlists
+
+    new_queued_count = 0
+    for cand_url in newly_discovered_candidates:
+        if cand_url not in known_verified and cand_url not in sleeping_set:
+            if cand_url not in validation_queue:
+                validation_queue.add(cand_url)
+                new_queued_count += 1
+
+    # Keep active verified pools clean from sleeping URLs
+    merged_upstream = (merged_upstream - sleeping_set) | set(BUILTIN_DIRECT_FEEDS)
+    merged_playlists = merged_playlists - sleeping_set
 
     gh.save_cache()
-    log(f"[API Stats] 304 Cache Hits: {gh.stats['304_hits']} | 200 Fresh: {gh.stats['200_hits']} | Rate Waits: {gh.stats['rate_waits']}")
-
-    all_bots_list = list(merged_bots.values())
-    all_bots_list.sort(key=lambda x: (not x.get("is_auto_bot", False), x.get("updated", "")), reverse=False)
-
-    candidate_upstream = {u for u in merged_upstream if is_syntactically_valid_url(u)}
-    for b in all_bots_list:
-        candidate_upstream.update(b.get("upstream_sources", []))
-        merged_playlists.update(b.get("playlists", []))
-
-    active_upstream = set(BUILTIN_DIRECT_FEEDS)
-    active_playlists = set()
-
-    for u in candidate_upstream:
-        if u in BUILTIN_DIRECT_FEEDS:
-            continue
-        h = health_data.get(u, {})
-        if h.get("last_hits", 0) > 0 or h.get("fails", 0) < 2:
-            active_upstream.add(u)
-            sleeping_set.discard(u)
-        else:
-            sleeping_set.add(u)
-
-    for p in merged_playlists:
-        h = health_data.get(p, {})
-        if h.get("last_hits", 0) > 0 or h.get("fails", 0) < 2:
-            active_playlists.add(p)
-            sleeping_set.discard(p)
-        else:
-            sleeping_set.add(p)
-
-    HEALTH_JSON.write_text(json.dumps(health_data, indent=2), encoding="utf-8")
-    SLEEPING_JSON.write_text(json.dumps({
-        "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
-        "total_sleeping": len(sleeping_set),
-        "sleeping_urls": sorted(sleeping_set)
-    }, indent=2), encoding="utf-8")
-
-    bot_only_playlists = set()
-    for b in all_bots_list:
-        if b.get("is_auto_bot"):
-            bot_only_playlists.update(b.get("playlists", []))
-
-    all_upstream_urls = sorted(active_upstream)
-    all_bot_playlists = sorted(
-        active_playlists,
-        key=lambda u: (0 if u in bot_only_playlists else 1, u)
+    save_json_atomic(HEALTH_JSON, health_data)
+    save_json_atomic(SLEEPING_JSON, {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sleeping_urls": sorted(sleeping_set)})
+    save_json_atomic(
+        VALIDATION_QUEUE_JSON,
+        {
+            "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "pending_count": len(validation_queue),
+            "newly_queued": new_queued_count,
+            "items": sorted(validation_queue),
+        },
     )
 
-    result_data = {
-        "generated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
-        "total_bots_found": len(all_bots_list),
-        "total_sleeping_sources": len(sleeping_set),
-        "bots": all_bots_list,
-        "all_upstream_sources": all_upstream_urls,
-        "all_bot_playlists": all_bot_playlists,
+    out_payload = {
+        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "stats": {
+            "total_repos": len(merged_bots),
+            "verified_upstream_sources": len(merged_upstream),
+            "verified_bot_playlists": len(merged_playlists),
+            "pending_validation_queue": len(validation_queue),
+            "sleeping_sources": len(sleeping_set),
+            "github_api_stats": gh.stats,
+        },
+        "bots": sorted(merged_bots.values(), key=lambda x: (x.get("is_auto_bot", False), x.get("stars", 0)), reverse=True),
+        "all_upstream_sources": sorted(merged_upstream),
+        "all_bot_playlists": sorted(merged_playlists),
     }
-    OUT_JSON.write_text(json.dumps(result_data, indent=2), encoding="utf-8")
+    save_json_atomic(OUT_JSON, out_payload)
 
     report_lines = [
-        f"=== Zero-Rate-Limit Deep IPTV Discovery Report ({result_data['generated_at']}) ===",
-        f"Total Repositories Tracked (GitHub + GitLab + Codeberg): {len(all_bots_list)}",
-        f"Active Upstream Scraping Sources & Pastes: {len(all_upstream_urls)}",
-        f"Active Direct M3U Feeds: {len(all_bot_playlists)}",
-        f"Sleeping Pool (Auto-Probed Daily for Revival): {len(sleeping_set)}\n",
-        "--- 1. ACTIVE UPSTREAM WEBSITES / APIS / PASTES ---"
+        f"IPTV Discovery Report ({out_payload['updated_at']})",
+        f"- Total Tracked Repos: {len(merged_bots)}",
+        f"- Verified Upstream Sources: {len(merged_upstream)}",
+        f"- Verified Bot Playlists: {len(merged_playlists)}",
+        f"- Pending Validation Queue: {len(validation_queue)} (+{new_queued_count} new)",
+        f"- Sleeping Pool: {len(sleeping_set)}",
+        f"- GitHub API Stats: {gh.stats}",
     ]
-    for u in all_upstream_urls:
-        report_lines.append(f"  - {u}")
-
-    report_lines.append("\n--- 2. DISCOVERED REPOSITORIES & BOTS ---")
-    for b in all_bots_list:
-        plat = b.get("platform", "github").upper()
-        tag = f"[{plat}-BOT]" if b.get("is_auto_bot") else f"[{plat}]"
-        report_lines.append(f"\n{tag} {b['repo']} (Updated: {b.get('updated', 'N/A')}, Stars: {b.get('stars', 0)})")
-        if b.get("upstream_sources"):
-            report_lines.append("  Scrapes from:")
-            for src in b["upstream_sources"]:
-                report_lines.append(f"    * {src}")
-        if b.get("playlists"):
-            report_lines.append("  Outputs (M3U):")
-            for pl in b["playlists"]:
-                report_lines.append(f"    > {pl}")
-
     OUT_REPORT.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
-    log(f"Done! Active: {len(all_upstream_urls)} upstream + {len(all_bot_playlists)} M3U feeds | Sleeping: {len(sleeping_set)} sources.")
+    log("\n".join(report_lines))
 
 
 if __name__ == "__main__":
