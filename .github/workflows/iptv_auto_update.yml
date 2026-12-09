@@ -20,6 +20,8 @@ env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   MAX_RUNTIME_SECONDS: "8400"
   STRICT_SSL: "0"
+  SYNTH_FRESH_ONLY: "1"
+  SYNTH_MAX_AGE_SECONDS: "7200"
 
 jobs:
   update-iptv:
@@ -90,8 +92,9 @@ jobs:
             discovered_sources.json
             validation_queue.json
             dead_channels_backup.json
-          key: testbot-v2-state-${{ github.run_id }}
+          key: testbot-v2-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
+            testbot-v2-state-${{ github.run_id }}-
             testbot-v2-state-
 
       - name: Verify Required Scripts & Python Syntax (compileall)
@@ -104,7 +107,7 @@ jobs:
         id: backup
         run: |
           mkdir -p .backup_tmp
-          for f in playlist.m3u playlist_clean.m3u discovered_playlist.m3u discovered_channels.json discovered_sources.json dead_channels_backup.json; do
+          for f in playlist.m3u playlist_clean.m3u discovered_playlist.m3u discovered_channels.json discovered_sources.json dead_channels_backup.json synthesized_channels.m3u synthesized_channels.json; do
             if [ -f "$f" ]; then
               cp -p "$f" ".backup_tmp/$f"
               echo "[Backup] Saved $f"
@@ -112,8 +115,11 @@ jobs:
           done
 
       - name: Run Source Discovery, Script Builder & Synthesized Collector
+        env:
+          SYNTH_RUN_ID: "${{ github.run_id }}_${{ github.run_attempt }}"
         run: |
           set -e
+          rm -f synthesized_channels.m3u synthesized_channels.json
           if [ -f discover_sources.py ]; then
             python discover_sources.py || echo "[Warn] discover_sources.py exited non-zero; continuing with existing sources."
           fi
@@ -123,6 +129,8 @@ jobs:
           fi
 
       - name: Run TestBot V2 Main Engine
+        env:
+          SYNTH_RUN_ID: "${{ github.run_id }}_${{ github.run_attempt }}"
         run: |
           set -e
           python auto_update.py
@@ -176,31 +184,42 @@ jobs:
                       shutil.copy2(src, Path(name))
                       print(f"[ROLLBACK] Restored {name}")
 
-          staged_any = False
-          for name in playlist_targets:
-              p = Path(name)
-              if p.exists():
-                  staged_any = True
-                  st_file = staging_dir / name
-                  shutil.copy2(p, st_file)
-                  if not is_valid_playlist(st_file):
-                      print(f"[ERROR] Generated {name} failed integrity verification!")
-                      rollback_from_backup()
-                      sys.exit(1)
-
-          if not staged_any:
-              print("[ERROR] Expected playlist files not found after pipeline run!")
+          primary_pl = Path("playlist.m3u")
+          if not primary_pl.exists():
+              print("[ERROR] Primary playlist.m3u not found after pipeline run!")
               rollback_from_backup()
               sys.exit(1)
 
-          # Atomic replacement only after backup & staged verification succeed
-          for name in playlist_targets:
-              st_file = staging_dir / name
-              if st_file.exists():
-                  tmp_target = Path(f".{name}.atomic.tmp")
-                  shutil.copy2(st_file, tmp_target)
-                  os.replace(tmp_target, Path(name))
-                  print(f"[ATOMIC-UPDATE] {name} verified and atomically updated.")
+          st_primary = staging_dir / "playlist.m3u"
+          shutil.copy2(primary_pl, st_primary)
+          if not is_valid_playlist(st_primary):
+              print("[ERROR] Generated playlist.m3u failed integrity verification!")
+              rollback_from_backup()
+              sys.exit(1)
+
+          clean_pl = Path("playlist_clean.m3u")
+          has_clean = False
+          if clean_pl.exists():
+              st_clean = staging_dir / "playlist_clean.m3u"
+              shutil.copy2(clean_pl, st_clean)
+              if not is_valid_playlist(st_clean):
+                  print("[ERROR] Generated playlist_clean.m3u failed integrity verification!")
+                  rollback_from_backup()
+                  sys.exit(1)
+              has_clean = True
+          else:
+              print("[INFO] playlist_clean.m3u not generated in this run; proceeding with verified playlist.m3u.")
+
+          tmp_target = Path(".playlist.m3u.atomic.tmp")
+          shutil.copy2(st_primary, tmp_target)
+          os.replace(tmp_target, primary_pl)
+          print("[ATOMIC-UPDATE] playlist.m3u verified and atomically updated.")
+
+          if has_clean:
+              tmp_clean = Path(".playlist_clean.m3u.atomic.tmp")
+              shutil.copy2(staging_dir / "playlist_clean.m3u", tmp_clean)
+              os.replace(tmp_clean, clean_pl)
+              print("[ATOMIC-UPDATE] playlist_clean.m3u verified and atomically updated.")
           EOF
 
       - name: Cleanup Temporary Backup & Staging Files
