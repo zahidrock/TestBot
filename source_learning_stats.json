@@ -14,14 +14,14 @@
   "https://github.com/allialshareefhissainn-creator/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/allialshareefhissainn-creator/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
-    "active": 11,
-    "active_hits": 11,
-    "total_checks": 64,
-    "reliability": 17.44,
+    "active": 9,
+    "active_hits": 20,
+    "total_checks": 75,
+    "reliability": 26.82,
     "priority_weight": 0.35,
-    "consecutive_low": 1,
+    "consecutive_low": 0,
     "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/Rak-git/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/Rak-git/Mrgify-BDIX-IPTV",
@@ -38,38 +38,38 @@
   "https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
-    "active": 33,
-    "active_hits": 33,
-    "total_checks": 101,
-    "reliability": 32.76,
-    "priority_weight": 0.35,
+    "active": 31,
+    "active_hits": 64,
+    "total_checks": 134,
+    "reliability": 47.77,
+    "priority_weight": 1.25,
     "consecutive_low": 0,
     "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/habibullah33/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/habibullah33/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 1,
-    "active_hits": 1,
-    "total_checks": 4,
-    "reliability": 27.08,
-    "priority_weight": 0.35,
+    "active_hits": 2,
+    "total_checks": 5,
+    "reliability": 40.71,
+    "priority_weight": 1.25,
     "consecutive_low": 0,
     "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/khan1637/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/khan1637/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 3,
-    "active_hits": 3,
-    "total_checks": 13,
-    "reliability": 23.97,
+    "active_hits": 6,
+    "total_checks": 16,
+    "reliability": 37.85,
     "priority_weight": 0.35,
     "consecutive_low": 0,
     "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/XnirobX/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/XnirobX/Mrgify-BDIX-IPTV",
@@ -87,13 +87,13 @@
     "source": "https://github.com/abusaeeidx/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 1,
-    "active_hits": 1,
-    "total_checks": 2,
-    "reliability": 50.0,
+    "active_hits": 2,
+    "total_checks": 3,
+    "reliability": 65.0,
     "priority_weight": 1.25,
     "consecutive_low": 0,
     "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/shagor78/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/shagor78/Mrgify-BDIX-IPTV",
@@ -111,13 +111,13 @@
     "source": "https://github.com/mdmunnaislam041-ship-it/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 1,
-    "active_hits": 1,
-    "total_checks": 10,
-    "reliability": 11.67,
+    "active_hits": 2,
+    "total_checks": 11,
+    "reliability": 19.41,
     "priority_weight": 0.35,
-    "consecutive_low": 1,
-    "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "consecutive_low": 2,
+    "status": "Deprioritized",
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/ls120/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/ls120/Mrgify-BDIX-IPTV",
@@ -135,13 +135,13 @@
     "source": "https://github.com/localhost8083/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 1,
-    "active_hits": 1,
-    "total_checks": 28,
-    "reliability": 4.35,
+    "active_hits": 2,
+    "total_checks": 29,
+    "reliability": 7.59,
     "priority_weight": 0.35,
-    "consecutive_low": 1,
-    "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "consecutive_low": 2,
+    "status": "Deprioritized",
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/has9alv3/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/has9alv3/Mrgify-BDIX-IPTV",
@@ -171,13 +171,13 @@
     "source": "https://github.com/mahfuz4223/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 1,
-    "active_hits": 1,
-    "total_checks": 12,
-    "reliability": 9.82,
+    "active_hits": 2,
+    "total_checks": 13,
+    "reliability": 16.54,
     "priority_weight": 0.35,
-    "consecutive_low": 1,
-    "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "consecutive_low": 2,
+    "status": "Deprioritized",
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/priyoarman/Mergify-BDIX-IPTV": {
     "source": "https://github.com/priyoarman/Mergify-BDIX-IPTV",
@@ -243,13 +243,13 @@
     "source": "https://github.com/rafsun-riad/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 1,
-    "active_hits": 1,
-    "total_checks": 2,
-    "reliability": 50.0,
+    "active_hits": 2,
+    "total_checks": 3,
+    "reliability": 65.0,
     "priority_weight": 1.25,
     "consecutive_low": 0,
     "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/mahmud-tech4/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/mahmud-tech4/Mrgify-BDIX-IPTV",
@@ -266,14 +266,14 @@
   "https://github.com/Maxmentor/IPTV-PLAYLIST-24": {
     "source": "https://github.com/Maxmentor/IPTV-PLAYLIST-24",
     "source_type": "GitHub",
-    "active": 6,
-    "active_hits": 6,
-    "total_checks": 116,
-    "reliability": 5.36,
+    "active": 5,
+    "active_hits": 11,
+    "total_checks": 122,
+    "reliability": 9.18,
     "priority_weight": 0.35,
-    "consecutive_low": 1,
-    "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "consecutive_low": 2,
+    "status": "Deprioritized",
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/stoneshoron/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/stoneshoron/Mrgify-BDIX-IPTV",
@@ -303,13 +303,13 @@
     "source": "https://github.com/Almamun-Hossain/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 1,
-    "active_hits": 1,
-    "total_checks": 13,
-    "reliability": 9.1,
+    "active_hits": 2,
+    "total_checks": 14,
+    "reliability": 15.4,
     "priority_weight": 0.35,
-    "consecutive_low": 1,
-    "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "consecutive_low": 2,
+    "status": "Deprioritized",
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/air5212002/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/air5212002/Mrgify-BDIX-IPTV",
@@ -327,13 +327,13 @@
     "source": "https://github.com/sadbinsiddique/Mrgify-BDIX-IPTV",
     "source_type": "GitHub",
     "active": 2,
-    "active_hits": 2,
-    "total_checks": 60,
-    "reliability": 3.71,
+    "active_hits": 4,
+    "total_checks": 62,
+    "reliability": 6.79,
     "priority_weight": 0.35,
-    "consecutive_low": 1,
-    "status": "Active",
-    "last_updated": "2026-12-08 18:34:47"
+    "consecutive_low": 2,
+    "status": "Deprioritized",
+    "last_updated": "2026-12-09 00:21:44"
   },
   "https://github.com/MundaZaiNi/Mrgify-BDIX-IPTV": {
     "source": "https://github.com/MundaZaiNi/Mrgify-BDIX-IPTV",
@@ -358,5 +358,173 @@
     "consecutive_low": 1,
     "status": "Active",
     "last_updated": "2026-12-08 18:34:47"
+  },
+  "https://github.com/dhaka-livestream/Cross2-proxy-m3u8": {
+    "source": "https://github.com/dhaka-livestream/Cross2-proxy-m3u8",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 8.33,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/mobilelegendsbkrjd-oss/anonimoplugin": {
+    "source": "https://github.com/mobilelegendsbkrjd-oss/anonimoplugin",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 2,
+    "reliability": 6.25,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/hkvsak/ChinaIPTV": {
+    "source": "https://github.com/hkvsak/ChinaIPTV",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 8.33,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/hkvsak/Live": {
+    "source": "https://github.com/hkvsak/Live",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 90,
+    "reliability": 0.27,
+    "priority_weight": 0.35,
+    "consecutive_low": 1,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/midesidotnet/hypnotix": {
+    "source": "https://github.com/midesidotnet/hypnotix",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 4,
+    "reliability": 4.17,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/2025git/TVBox": {
+    "source": "https://github.com/2025git/TVBox",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 4,
+    "reliability": 4.17,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/famsalcas/Xtream-m3u_plus-IPTV-Player": {
+    "source": "https://github.com/famsalcas/Xtream-m3u_plus-IPTV-Player",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 25,
+    "reliability": 0.93,
+    "priority_weight": 0.35,
+    "consecutive_low": 1,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/shihan84/Bitstream-scte35": {
+    "source": "https://github.com/shihan84/Bitstream-scte35",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 8.33,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/shihan84/streamcontrol": {
+    "source": "https://github.com/shihan84/streamcontrol",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 8.33,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/ClementeCEO/yukistreams-addon": {
+    "source": "https://github.com/ClementeCEO/yukistreams-addon",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 8.33,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/mozartisme/iptv-tool": {
+    "source": "https://github.com/mozartisme/iptv-tool",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 4,
+    "reliability": 4.17,
+    "priority_weight": 0.35,
+    "consecutive_low": 0,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/2025git/TV": {
+    "source": "https://github.com/2025git/TV",
+    "source_type": "GitHub",
+    "active": 0,
+    "active_hits": 0,
+    "total_checks": 8,
+    "reliability": 2.5,
+    "priority_weight": 0.35,
+    "consecutive_low": 1,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/hkvsak/TVAPP": {
+    "source": "https://github.com/hkvsak/TVAPP",
+    "source_type": "GitHub",
+    "active": 3,
+    "active_hits": 3,
+    "total_checks": 104,
+    "reliability": 3.11,
+    "priority_weight": 0.35,
+    "consecutive_low": 1,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
+  },
+  "https://github.com/hkvsak/iptv": {
+    "source": "https://github.com/hkvsak/iptv",
+    "source_type": "GitHub",
+    "active": 2,
+    "active_hits": 2,
+    "total_checks": 354,
+    "reliability": 0.63,
+    "priority_weight": 0.35,
+    "consecutive_low": 1,
+    "status": "Active",
+    "last_updated": "2026-12-09 00:21:44"
   }
 }

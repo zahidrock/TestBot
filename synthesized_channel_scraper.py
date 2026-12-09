@@ -25,6 +25,9 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 LEARNED_SCRAPE_ENDPOINTS = [
+  "http://drewlive24.duckdns.org",
+  "https://thetvapp.to",
+  "https://tinyurl.com/DrewLive002-epg",
   "https://livetvmax.com/channels/videoland-sports/",
   "https://livetvmax.com/channels/elta-sports1/",
   "https://livetvmax.com/channels/elta-sports2/",

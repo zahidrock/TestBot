@@ -29,6 +29,8 @@ http://103.175.73.12:8080/live/378/378_0.m3u8
 http://103.175.73.12:8080/live/417/417_0.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",52 0
 http://103.175.73.12:8080/live/52/52_0.m3u8
+#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/hkvsak/iptv",5Df41355939756000921D15B
+https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5df41355939756000921d15b/master.m3u8?deviceId=0&deviceVersion=0&appVersion=0&deviceType=0&deviceMake=0&sid=627f&deviceDNT=0&deviceModel=0
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",720
 https://cdn3.wowza.com/1/ZVBYYXFLLzE0c3NC/Qk1FMURC/hls/qrpsvkxl/720/chunklist.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/Maxmentor/IPTV-PLAYLIST-24",720P
@@ -55,6 +57,8 @@ https://amg17292-amg17292c1-distrotv-us-4170.playouts.now.amagi.tv/playlist/amg1
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor_480p.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/rafsun-riad/Mrgify-BDIX-IPTV",Atv
 https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8
+#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/hkvsak/iptv",Babes
+https://cdn4.skygo.mn/live/disk1/Babes/HLSv3-FTA/Babes.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/mahfuz4223/Mrgify-BDIX-IPTV",C250
 http://maxotts.maxdigitaltv.com/x-media/C250/master.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Chunklist B1196000
@@ -65,18 +69,18 @@ https://aasthaott.akamaized.net/110923/smil:arihant.smil/chunklist_b1928000.m3u8
 http://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b3128000.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",D3E49B76 Ac06 4689 A641 9200445B647F
 https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8
-#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Dwstream102
-https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/khan1637/Mrgify-BDIX-IPTV",Dwstream102
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8?v=1
+#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Dwstream102
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/allialshareefhissainn-creator/Mrgify-BDIX-IPTV",Dwstream102
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/localhost8083/Mrgify-BDIX-IPTV",Hls Roku
 https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Hls Roku
-https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8
-#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Hls Roku
 https://cdn-globecast.akamaized.net/live/eds/al_ekhbariya/hls_roku/index.m3u8
+#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Hls Roku
+https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/abusaeeidx/Mrgify-BDIX-IPTV",Index
 https://m3uworld4k.paid4k.workers.dev/index.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/Maxmentor/IPTV-PLAYLIST-24",Jtv
@@ -95,26 +99,18 @@ https://tv-trtturk.medya.trt.com.tr/master_720.m3u8
 http://stream.pardesitv.online/pardesi/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/allialshareefhissainn-creator/Mrgify-BDIX-IPTV",Mono
 http://27.124.71.27/Zee_Bangla/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Mono
-https://tvsen3.aynaott.com/Sports1/mono.m3u8
-#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/allialshareefhissainn-creator/Mrgify-BDIX-IPTV",Mono
-https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Mono Ts
 https://mcncdndigital.com/balleballetv/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Mono Ts
-https://s2.bufaloweb.com/bufalo9/tracks-v4a1/mono.ts.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/habibullah33/Mrgify-BDIX-IPTV",Music
 https://30a-tv.com/music.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/allialshareefhissainn-creator/Mrgify-BDIX-IPTV",Mystream
 https://deshitv.deshitv24.net/live/myStream/playlist.m3u8
+#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/hkvsak/TVAPP",Nanguodushi
+http://tencentplaygzrb01.gztv.com/live/nanguodushi.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Playlist
 https://travelxp-travelxp-1-eu.rakuten.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Playlist
 https://travelxp-travelxp-1-nz.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/Maxmentor/IPTV-PLAYLIST-24",Playlist
-https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/allialshareefhissainn-creator/Mrgify-BDIX-IPTV",Playlist
-https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/allialshareefhissainn-creator/Mrgify-BDIX-IPTV",Playlistr1080P
 https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Rtdoc
@@ -123,3 +119,7 @@ https://rt-rtd.rttv.com/dvr/rtdoc/playlist.m3u8?v=1
 https://stream.spicefmbd.com/stream.m3u8
 #EXTINF:-1 group-title="GitHub" source-repo="https://github.com/monirrenata-cloud/Mrgify-BDIX-IPTV",Streamplaylist
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream02/streamPlaylist.m3u8
+#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/hkvsak/TVAPP",Xinwen
+http://tencentplaygzrb01.gztv.com/live/xinwen.m3u8
+#EXTINF:-1 group-title="GitHub" source-repo="https://github.com/hkvsak/TVAPP",Zonghes
+http://tencentplaygzrb01.gztv.com/live/zonghes.m3u8
