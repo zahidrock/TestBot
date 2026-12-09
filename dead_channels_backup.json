@@ -20,11 +20,11 @@
     "http://190.93.224.42/GLOBAL/index.m3u8": {
         "channel_name": "Global TV (Backup 4)",
         "original_stream_url": "http://190.93.224.42/GLOBAL/index.m3u8",
-        "last_working_date": "2026-12-09 00:35:34",
+        "last_working_date": "2026-12-09 15:04:13",
         "last_failed_date": "2026-12-09 10:57:17",
         "failure_reason": "slow/dead segment",
         "source_repository": "190.93.224.42",
-        "recovery_status": "Still Dead",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"GLOBALTV.bd\" tvg-name=\"Global TV (Backup 4)\" tvg-logo=\"\" group-title=\"Bangladesh\",Global TV (Backup 4)",
             "group": "Bangladesh",
@@ -57,11 +57,11 @@
     "https://tvsen6.aynaott.com/dzxhhhbsdgtuiolui/index.m3u8": {
         "channel_name": "Maasranga TV (Backup 4)",
         "original_stream_url": "https://tvsen6.aynaott.com/dzxhhhbsdgtuiolui/index.m3u8",
-        "last_working_date": "2026-12-09 10:57:06",
+        "last_working_date": "2026-12-09 15:04:15",
         "last_failed_date": "2026-12-09 10:57:18",
         "failure_reason": "slow/dead segment",
         "source_repository": "AynaOTT",
-        "recovery_status": "Still Dead",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"aynaott-maasranga-tv\" tvg-name=\"Maasranga TV (Backup 4)\" tvg-logo=\"\" group-title=\"Bangladesh\",Maasranga TV (Backup 4)",
             "group": "Bangladesh",
@@ -113,7 +113,7 @@
         "channel_name": "Deepto TV",
         "original_stream_url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:19",
+        "last_failed_date": "2026-12-09 15:04:34",
         "failure_reason": "slow/dead segment",
         "source_repository": "GPCDN",
         "recovery_status": "Still Dead",
@@ -130,11 +130,11 @@
     "https://tvsen3.b-cdn.net/qUud8Nxs/index.m3u8": {
         "channel_name": "Channel I (Backup 2)",
         "original_stream_url": "https://tvsen3.b-cdn.net/qUud8Nxs/index.m3u8",
-        "last_working_date": "Unknown",
+        "last_working_date": "2026-12-09 15:04:15",
         "last_failed_date": "2026-12-09 10:57:19",
         "failure_reason": "TimeoutError",
         "source_repository": "tvsen3.b-cdn.net",
-        "recovery_status": "Still Dead",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"ChannelI.bd\" tvg-name=\"Channel I (Backup 2)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangladesh\",Channel I (Backup 2)",
             "group": "Bangladesh",
@@ -149,7 +149,7 @@
         "channel_name": "NTV (Backup 6)",
         "original_stream_url": "https://stream.logichost.in/NTV/live/chunklist_w1420234415.m3u8",
         "last_working_date": "2026-12-09 00:35:35",
-        "last_failed_date": "2026-12-09 10:57:20",
+        "last_failed_date": "2026-12-09 15:04:16",
         "failure_reason": "slow/dead segment",
         "source_repository": "stream.logichost.in",
         "recovery_status": "Still Dead",
@@ -164,15 +164,15 @@
         }
     },
     "https://mtv.sunplex.live/MAASRANGA/tracks-v1a1/mono.m3u8": {
-        "channel_name": "Maasranga TV (Backup 5)",
+        "channel_name": "Maasranga TV (Backup 4)",
         "original_stream_url": "https://mtv.sunplex.live/MAASRANGA/tracks-v1a1/mono.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:19",
+        "last_failed_date": "2026-12-09 15:04:35",
         "failure_reason": "slow/dead segment",
         "source_repository": "mtv.sunplex.live",
         "recovery_status": "Still Dead",
         "metadata": {
-            "extinf": "#EXTINF:-1 tvg-id=\"MaasrangaTV.bd\" tvg-name=\"Maasranga TV (Backup 5)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangladesh\",Maasranga TV (Backup 5)",
+            "extinf": "#EXTINF:-1 tvg-id=\"MaasrangaTV.bd\" tvg-name=\"Maasranga TV (Backup 4)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangladesh\",Maasranga TV (Backup 4)",
             "group": "Bangladesh",
             "vlc_opts": [
                 "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -185,7 +185,7 @@
         "channel_name": "B Prime Bangla",
         "original_stream_url": "https://ranacable.duckdns.org/Bprimebangla/tracks-v1a1/mono.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:19",
+        "last_failed_date": "2026-12-09 15:04:16",
         "failure_reason": "slow/dead segment",
         "source_repository": "ranacable.duckdns.org",
         "recovery_status": "Still Dead",
@@ -220,11 +220,11 @@
     "https://fta.ektv.in/live/54/54_0.m3u8": {
         "channel_name": "All Time Movies",
         "original_stream_url": "https://fta.ektv.in/live/54/54_0.m3u8",
-        "last_working_date": "2026-12-09 10:57:16",
+        "last_working_date": "2026-12-09 15:04:14",
         "last_failed_date": "2026-12-09 10:57:21",
         "failure_reason": "slow/dead segment",
         "source_repository": "fta.ektv.in",
-        "recovery_status": "Still Dead",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"AllTimeMovies.in@SD\" tvg-name=\"All Time Movies\" tvg-logo=\"\" tvg-language=\"hin\" group-title=\"Hindi Movies\",All Time Movies",
             "group": "Hindi Movies",
@@ -236,15 +236,15 @@
         }
     },
     "https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/tracks-v1a1/mono.m3u8": {
-        "channel_name": "Sangeet Bangla (Backup 11)",
+        "channel_name": "Sangeet Bangla (Backup 4)",
         "original_stream_url": "https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/tracks-v1a1/mono.m3u8",
         "last_working_date": "2026-12-09 00:35:35",
-        "last_failed_date": "2026-12-09 10:57:21",
+        "last_failed_date": "2026-12-09 15:04:37",
         "failure_reason": "slow/dead segment",
         "source_repository": "mumt05.tangotv.in",
         "recovery_status": "Still Dead",
         "metadata": {
-            "extinf": "#EXTINF:-1 tvg-id=\"SangeetBangla.in@SD\" tvg-name=\"Sangeet Bangla (Backup 11)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangla Music\",Sangeet Bangla (Backup 11)",
+            "extinf": "#EXTINF:-1 tvg-id=\"SangeetBangla.in@SD\" tvg-name=\"Sangeet Bangla (Backup 4)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangla Music\",Sangeet Bangla (Backup 4)",
             "group": "Bangla Music",
             "vlc_opts": [
                 "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -254,15 +254,15 @@
         }
     },
     "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8": {
-        "channel_name": "Sony Max (Backup 2)",
+        "channel_name": "Sony Max (Backup 1)",
         "original_stream_url": "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:22",
+        "last_failed_date": "2026-12-09 15:04:37",
         "failure_reason": "slow/dead segment",
         "source_repository": "GPCDN",
         "recovery_status": "Still Dead",
         "metadata": {
-            "extinf": "#EXTINF:-1 tvg-id=\"SonyMax.in@SD\" tvg-name=\"Sony Max (Backup 2)\" tvg-logo=\"\" group-title=\"Hindi Movies\",Sony Max (Backup 2)",
+            "extinf": "#EXTINF:-1 tvg-id=\"SonyMax.in@SD\" tvg-name=\"Sony Max (Backup 1)\" tvg-logo=\"\" group-title=\"Hindi Movies\",Sony Max (Backup 1)",
             "group": "Hindi Movies",
             "vlc_opts": [
                 "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -275,7 +275,7 @@
         "channel_name": "Zee Action (Backup 2)",
         "original_stream_url": "https://drk6xq0vhn.gpcdn.net/hls/zee_action_y1kb7mn3xd8vr5w_720/index.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:22",
+        "last_failed_date": "2026-12-09 15:04:37",
         "failure_reason": "slow/dead segment",
         "source_repository": "GPCDN",
         "recovery_status": "Still Dead",
@@ -292,7 +292,7 @@
     "https://ekusheyserver.com/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8": {
         "channel_name": "Ekushey TV (Backup 4)",
         "original_stream_url": "https://ekusheyserver.com/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
-        "last_working_date": "2026-12-09 10:57:03",
+        "last_working_date": "2026-12-09 15:04:31",
         "last_failed_date": "2026-12-09 00:35:37",
         "failure_reason": "slow/dead segment",
         "source_repository": "ekusheyserver.com",
@@ -326,16 +326,16 @@
         }
     },
     "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI2NTIiLCJjaGFpbiI6InIyIiwidHMiOjE3OTQ4Njc4ODI0MDR9": {
-        "channel_name": "Disney Junior (Backup 2)",
+        "channel_name": "Disney Junior",
         "original_stream_url": "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI2NTIiLCJjaGFpbiI6InIyIiwidHMiOjE3OTQ4Njc4ODI0MDR9",
         "last_working_date": "2026-12-09 00:35:35",
-        "last_failed_date": "2026-12-09 10:57:34",
+        "last_failed_date": "2026-12-09 15:04:59",
         "failure_reason": "slow/dead segment",
         "source_repository": "chunk.tvnow247.today",
         "recovery_status": "Still Dead",
         "metadata": {
-            "extinf": "#EXTINF:-1 tvg-id=\"DisneyJunior.us\" tvg-name=\"Disney Junior (Backup 2)\" tvg-logo=\"\" tvg-language=\"eng\" group-title=\"Kids & Animation\",Disney Junior (Backup 2)",
-            "group": "Kids & Animation",
+            "extinf": "#EXTINF:-1 tvg-id=\"DisneyJunior.us\" tvg-name=\"Disney Junior\" tvg-logo=\"\" tvg-language=\"eng\" group-title=\"English Entertainment\",Disney Junior",
+            "group": "English Entertainment",
             "vlc_opts": [
                 "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
             ],
@@ -346,8 +346,8 @@
     "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8": {
         "channel_name": "Deepto TV",
         "original_stream_url": "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8",
-        "last_working_date": "2026-12-09 10:57:02",
-        "last_failed_date": "2026-12-09 10:57:56",
+        "last_working_date": "2026-12-09 15:04:15",
+        "last_failed_date": "2026-12-09 15:05:12",
         "failure_reason": "slow/dead segment",
         "source_repository": "AynaOTT",
         "recovery_status": "Still Dead",
@@ -366,8 +366,8 @@
         "channel_name": "Nagorik TV",
         "original_stream_url": "https://box.bbaria.net/Nagorik_TV/tracks-v1a1/mono.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:01",
-        "failure_reason": "HTTP 404",
+        "last_failed_date": "2026-12-09 15:04:16",
+        "failure_reason": "slow/dead segment",
         "source_repository": "box.bbaria.net",
         "recovery_status": "Still Dead",
         "metadata": {
@@ -383,11 +383,11 @@
     "https://app.ncare.live/live-orgin/gazibdz.stream/playlist.m3u8": {
         "channel_name": "Gazi TV",
         "original_stream_url": "https://app.ncare.live/live-orgin/gazibdz.stream/playlist.m3u8",
-        "last_working_date": "Unknown",
+        "last_working_date": "2026-12-09 15:04:13",
         "last_failed_date": "2026-12-09 10:57:03",
         "failure_reason": "slow/dead segment",
         "source_repository": "app.ncare.live",
-        "recovery_status": "Still Dead",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"GaziTV.bd\" tvg-name=\"Gazi TV\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangladesh\",Gazi TV",
             "group": "Bangladesh",
@@ -402,10 +402,10 @@
         "channel_name": "ATN Bangla (Backup 1)",
         "original_stream_url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8",
         "last_working_date": "2026-12-09 10:57:00",
-        "last_failed_date": "2026-12-09 00:35:53",
-        "failure_reason": "slow/dead segment",
+        "last_failed_date": "2026-12-09 15:04:31",
+        "failure_reason": "HTTP 500",
         "source_repository": "app.ncare.live",
-        "recovery_status": "Recovered",
+        "recovery_status": "Still Dead",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"atnbangla.uk\" tvg-name=\"ATN Bangla (Backup 1)\" tvg-logo=\"\" group-title=\"Bangladesh\",ATN Bangla (Backup 1)",
             "group": "Bangladesh",
@@ -435,15 +435,15 @@
         }
     },
     "https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8": {
-        "channel_name": "ATN Bangla (Backup 3)",
+        "channel_name": "ATN Bangla (Backup 4)",
         "original_stream_url": "https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8",
-        "last_working_date": "2026-12-09 10:57:02",
-        "last_failed_date": "2026-12-09 00:35:57",
+        "last_working_date": "2026-12-09 15:04:18",
+        "last_failed_date": "2026-12-09 15:04:33",
         "failure_reason": "slow/dead segment",
         "source_repository": "AynaOTT",
-        "recovery_status": "Recovered",
+        "recovery_status": "Still Dead",
         "metadata": {
-            "extinf": "#EXTINF:-1 tvg-id=\"aynaott-atn-bangla\" tvg-name=\"ATN Bangla (Backup 3)\" tvg-logo=\"\" group-title=\"Bangladesh\",ATN Bangla (Backup 3)",
+            "extinf": "#EXTINF:-1 tvg-id=\"aynaott-atn-bangla\" tvg-name=\"ATN Bangla (Backup 4)\" tvg-logo=\"\" group-title=\"Bangladesh\",ATN Bangla (Backup 4)",
             "group": "Bangladesh",
             "vlc_opts": [
                 "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -457,7 +457,7 @@
         "channel_name": "DBC News",
         "original_stream_url": "https://tvsen6.aynaott.com/pF66Tkzxfgjhftyaht/index.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:00",
+        "last_failed_date": "2026-12-09 15:04:13",
         "failure_reason": "HTTP 404",
         "source_repository": "AynaOTT",
         "recovery_status": "Still Dead",
@@ -476,8 +476,8 @@
         "channel_name": "Jalsha Movies",
         "original_stream_url": "https://box.bbaria.net:8083/Jalsha_Movie/tracks-v1a1/mono.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:01",
-        "failure_reason": "HTTP 404",
+        "last_failed_date": "2026-12-09 15:04:16",
+        "failure_reason": "slow/dead segment",
         "source_repository": "box.bbaria.net:8083",
         "recovery_status": "Still Dead",
         "metadata": {
@@ -493,7 +493,7 @@
     "https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8": {
         "channel_name": "Bangla Vision",
         "original_stream_url": "https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8",
-        "last_working_date": "2026-12-09 10:57:02",
+        "last_working_date": "2026-12-09 15:04:18",
         "last_failed_date": "2026-12-09 00:35:59",
         "failure_reason": "slow/dead segment",
         "source_repository": "AynaOTT",
@@ -512,7 +512,7 @@
     "https://tvsen5.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.fmp4.m3u8": {
         "channel_name": "Duronto TV",
         "original_stream_url": "https://tvsen5.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.fmp4.m3u8",
-        "last_working_date": "2026-12-09 10:57:06",
+        "last_working_date": "2026-12-09 15:04:18",
         "last_failed_date": "2026-12-09 10:57:02",
         "failure_reason": "slow/dead segment",
         "source_repository": "AynaOTT",
@@ -531,11 +531,11 @@
     "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/Global-tv.stream/playlist.m3u8": {
         "channel_name": "Global TV (Backup 11)",
         "original_stream_url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/Global-tv.stream/playlist.m3u8",
-        "last_working_date": "Unknown",
+        "last_working_date": "2026-12-09 15:04:13",
         "last_failed_date": "2026-12-09 10:57:17",
         "failure_reason": "slow/dead segment",
         "source_repository": "JagoBD",
-        "recovery_status": "Pending",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"GlobalTV.bd\" tvg-name=\"Global TV (Backup 11)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangladesh\",Global TV (Backup 11)",
             "group": "Bangladesh",
@@ -550,11 +550,11 @@
     "https://tvsen5.aynaott.com/JHPxHAWonztVucyc4GzF/index.m3u8": {
         "channel_name": "NTV (Backup 7)",
         "original_stream_url": "https://tvsen5.aynaott.com/JHPxHAWonztVucyc4GzF/index.m3u8",
-        "last_working_date": "Unknown",
+        "last_working_date": "2026-12-09 15:04:15",
         "last_failed_date": "2026-12-09 10:57:18",
         "failure_reason": "slow/dead segment",
         "source_repository": "AynaOTT",
-        "recovery_status": "Pending",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"NTV.bd\" tvg-name=\"NTV (Backup 7)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangladesh\",NTV (Backup 7)",
             "group": "Bangladesh",
@@ -569,11 +569,11 @@
     "https://tvsen6.aynaott.com/hT5jHczt/tracks-v1a1/mono.ts.m3u8": {
         "channel_name": "Sangeet Bangla (Backup 12)",
         "original_stream_url": "https://tvsen6.aynaott.com/hT5jHczt/tracks-v1a1/mono.ts.m3u8",
-        "last_working_date": "Unknown",
+        "last_working_date": "2026-12-09 15:04:14",
         "last_failed_date": "2026-12-09 10:57:19",
         "failure_reason": "HTTP 404",
         "source_repository": "AynaOTT",
-        "recovery_status": "Pending",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"SangeetBangla.in\" tvg-name=\"Sangeet Bangla (Backup 12)\" tvg-logo=\"\" group-title=\"Bangla Music\",Sangeet Bangla (Backup 12)",
             "group": "Bangla Music",
@@ -589,10 +589,10 @@
         "channel_name": "Ekushey TV (Backup 2)",
         "original_stream_url": "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/ekushey_tv_1af92712.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:19",
+        "last_failed_date": "2026-12-09 15:04:15",
         "failure_reason": "slow/dead segment",
         "source_repository": "https://github.com/LiveTVCollector/BugsfreeStreams",
-        "recovery_status": "Pending",
+        "recovery_status": "Still Dead",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"\" tvg-name=\"Ekushey TV (Backup 2)\" tvg-logo=\"\" group-title=\"Bangladesh\",Ekushey TV (Backup 2)",
             "group": "Bangladesh",
@@ -606,11 +606,11 @@
     "https://fta.ektv.in/live/95/95_0.m3u8": {
         "channel_name": "News 24",
         "original_stream_url": "https://fta.ektv.in/live/95/95_0.m3u8",
-        "last_working_date": "Unknown",
+        "last_working_date": "2026-12-09 15:04:14",
         "last_failed_date": "2026-12-09 10:57:28",
         "failure_reason": "slow/dead segment",
         "source_repository": "fta.ektv.in",
-        "recovery_status": "Pending",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"News24.in\" tvg-name=\"News 24\" tvg-logo=\"\" group-title=\"India\",News 24",
             "group": "India",
@@ -624,11 +624,11 @@
     "https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8": {
         "channel_name": "Nickelodeon",
         "original_stream_url": "https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8",
-        "last_working_date": "Unknown",
+        "last_working_date": "2026-12-09 15:04:13",
         "last_failed_date": "2026-12-09 10:57:32",
         "failure_reason": "slow/dead segment",
         "source_repository": "stmv2.srvif.com",
-        "recovery_status": "Pending",
+        "recovery_status": "Recovered",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"Nickelodeon.us\" tvg-name=\"Nickelodeon\" tvg-logo=\"\" group-title=\"Kids & Animation\",Nickelodeon",
             "group": "Kids & Animation",
@@ -643,12 +643,122 @@
         "channel_name": "Cartoon Network (Backup 2)",
         "original_stream_url": "https://vodzong.mjunoon.tv:8087/streamtest/cartoon-network-87/live/87H/chunks.m3u8",
         "last_working_date": "Unknown",
-        "last_failed_date": "2026-12-09 10:57:57",
+        "last_failed_date": "2026-12-09 15:05:13",
         "failure_reason": "slow/dead segment",
         "source_repository": "vodzong.mjunoon.tv:8087",
-        "recovery_status": "Pending",
+        "recovery_status": "Still Dead",
         "metadata": {
             "extinf": "#EXTINF:-1 tvg-id=\"CartoonNetwork.pk@SD\" tvg-name=\"Cartoon Network (Backup 2)\" tvg-logo=\"\" group-title=\"Unclassified\",Cartoon Network (Backup 2)",
+            "group": "Unclassified",
+            "vlc_opts": [
+                "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ],
+            "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "ref": ""
+        }
+    },
+    "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshtv.stream/index.m3u8": {
+        "channel_name": "Desh TV",
+        "original_stream_url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshtv.stream/index.m3u8",
+        "last_working_date": "Unknown",
+        "last_failed_date": "2026-12-09 15:04:31",
+        "failure_reason": "HTTP 500",
+        "source_repository": "JagoBD",
+        "recovery_status": "Pending",
+        "metadata": {
+            "extinf": "#EXTINF:-1 tvg-id=\"DeshTV.bd\" tvg-name=\"Desh TV\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangladesh\",Desh TV",
+            "group": "Bangladesh",
+            "vlc_opts": [
+                "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "#EXTVLCOPT:http-referrer=https://www.jagobd.com/"
+            ],
+            "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "ref": "https://www.jagobd.com/"
+        }
+    },
+    "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/index.m3u8": {
+        "channel_name": "Ekhon TV (Backup 2)",
+        "original_stream_url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/index.m3u8",
+        "last_working_date": "Unknown",
+        "last_failed_date": "2026-12-09 15:04:31",
+        "failure_reason": "HTTP 500",
+        "source_repository": "JagoBD",
+        "recovery_status": "Pending",
+        "metadata": {
+            "extinf": "#EXTINF:-1 tvg-id=\"EkhonTV.bd\" tvg-name=\"Ekhon TV (Backup 2)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangladesh\",Ekhon TV (Backup 2)",
+            "group": "Bangladesh",
+            "vlc_opts": [
+                "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "#EXTVLCOPT:http-referrer=https://www.jagobd.com/"
+            ],
+            "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "ref": "https://www.jagobd.com/"
+        }
+    },
+    "https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/index.m3u8": {
+        "channel_name": "Sangeet Bangla (Backup 10)",
+        "original_stream_url": "https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/index.m3u8",
+        "last_working_date": "Unknown",
+        "last_failed_date": "2026-12-09 15:04:36",
+        "failure_reason": "slow/dead segment",
+        "source_repository": "mumt05.tangotv.in",
+        "recovery_status": "Pending",
+        "metadata": {
+            "extinf": "#EXTINF:-1 tvg-id=\"SangeetBangla.in@SD\" tvg-name=\"Sangeet Bangla (Backup 10)\" tvg-logo=\"\" tvg-language=\"ben\" group-title=\"Bangla Music\",Sangeet Bangla (Backup 10)",
+            "group": "Bangla Music",
+            "vlc_opts": [
+                "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ],
+            "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "ref": ""
+        }
+    },
+    "http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=and_picturs_hd&sm=.m3u8": {
+        "channel_name": "And Pictures hd",
+        "original_stream_url": "http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=and_picturs_hd&sm=.m3u8",
+        "last_working_date": "Unknown",
+        "last_failed_date": "2026-12-09 15:04:39",
+        "failure_reason": "slow/dead segment",
+        "source_repository": "sm-monirul.xyz",
+        "recovery_status": "Pending",
+        "metadata": {
+            "extinf": "#EXTINF:-1 tvg-id=\"\" tvg-name=\"And Pictures hd\" tvg-logo=\"\" group-title=\"Hindi Movies\",And Pictures hd",
+            "group": "Hindi Movies",
+            "vlc_opts": [
+                "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ],
+            "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "ref": ""
+        }
+    },
+    "http://176.65.153.40:6002/play/a013/index.m3u8": {
+        "channel_name": "Cartoon Network",
+        "original_stream_url": "http://176.65.153.40:6002/play/a013/index.m3u8",
+        "last_working_date": "Unknown",
+        "last_failed_date": "2026-12-09 15:05:11",
+        "failure_reason": "slow/dead segment",
+        "source_repository": "176.65.153.40:6002",
+        "recovery_status": "Pending",
+        "metadata": {
+            "extinf": "#EXTINF:-1 tvg-id=\"CartoonNetwork.tr@SD\" tvg-name=\"Cartoon Network\" tvg-logo=\"\" group-title=\"Unclassified\",Cartoon Network",
+            "group": "Unclassified",
+            "vlc_opts": [
+                "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ],
+            "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "ref": ""
+        }
+    },
+    "https://ma.anixa.tv/clips/stream/nickelodeon/playlist.php": {
+        "channel_name": "Nickelodeon (Backup 5)",
+        "original_stream_url": "https://ma.anixa.tv/clips/stream/nickelodeon/playlist.php",
+        "last_working_date": "Unknown",
+        "last_failed_date": "2026-12-09 15:05:13",
+        "failure_reason": "slow/dead segment",
+        "source_repository": "ma.anixa.tv",
+        "recovery_status": "Pending",
+        "metadata": {
+            "extinf": "#EXTINF:-1 tvg-id=\"Nickelodeon.de@SD\" tvg-name=\"Nickelodeon (Backup 5)\" tvg-logo=\"\" tvg-language=\"und\" group-title=\"Unclassified\",Nickelodeon (Backup 5)",
             "group": "Unclassified",
             "vlc_opts": [
                 "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"

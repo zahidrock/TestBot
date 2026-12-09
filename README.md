@@ -3,41 +3,41 @@
 <!-- TESTBOT_DASHBOARD_START -->
 ## TestBot V2 Live Monitoring & Discovery Dashboard
 
-- **Last Updated:** `2026-12-09 10:56:59 UTC`
-- **Total Active Streams (Primary + Backup):** `5554`
-- **Unique Primary Channels:** `4069`
-- **Offline / Blocked / 401 Filtered:** `3407`
-- **EPG-Matched Streams:** `2897`
-- **Verified Public/FAST Premium-Brand Streams:** `388`
+- **Last Updated:** `2026-12-09 15:04:11 UTC`
+- **Total Active Streams (Primary + Backup):** `5550`
+- **Unique Primary Channels:** `4033`
+- **Offline / Blocked / 401 Filtered:** `3395`
+- **EPG-Matched Streams:** `2923`
+- **Verified Public/FAST Premium-Brand Streams:** `381`
 
 ### Discovery Engine Metrics
 | Metric | Value |
 | :--- | ---: |
-| Total Sources Discovered | 5,528 |
-| New Sources Today | 4,986 |
-| New Domains Discovered Today | 27 |
-| Total Channels Found (Pool) | 74,143 |
-| New Channels Today | 44 |
-| Active Channels | 5,554 |
+| Total Sources Discovered | 6,440 |
+| New Sources Today | 912 |
+| New Domains Discovered Today | 29 |
+| Total Channels Found (Pool) | 60,611 |
+| New Channels Today | 46 |
+| Active Channels | 5,550 |
 | Recovered Channels | 0 |
-| Duplicate Channels Filtered | 62,933 |
-| Failed Sources (Sleeping/Dead) | 519 |
+| Duplicate Channels Filtered | 49,379 |
+| Failed Sources (Sleeping/Dead) | 5,087 |
 
 ### Category Breakdown
 | Category | Active Streams |
 | :--- | ---: |
-| English Entertainment | 4442 |
-| India | 912 |
-| Sports | 566 |
-| Kids & Animation | 464 |
-| Informative | 374 |
-| Bangladesh | 224 |
-| English Movies | 206 |
-| Bangla (India) | 159 |
-| Hindi Movies | 98 |
-| English Music | 73 |
-| Hindi Music | 63 |
+| English Entertainment | 4448 |
+| India | 945 |
+| Sports | 554 |
+| Kids & Animation | 456 |
+| Informative | 356 |
+| Bangladesh | 243 |
+| English Movies | 210 |
+| Bangla (India) | 156 |
+| Hindi Movies | 102 |
+| English Music | 76 |
+| Hindi Music | 61 |
 | Unclassified | 32 |
-| Bangla Music | 23 |
+| Bangla Music | 21 |
 | Kolkata Movies | 1 |
 <!-- TESTBOT_DASHBOARD_END -->
