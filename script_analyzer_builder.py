@@ -1,5 +1,5 @@
 """
-Script-Only Harvester & Autonomous Scraper Builder (V3 — Strict End-to-End Segment Verification)
+Script-Only Harvester & Autonomous Scraper Builder (V4 â€” Bounded Multi-Platform Harvester + Strict End-to-End Verification)
 - Collects scraper scripts (.py, .js, .sh, .php, .ts) from GitHub, GitLab, Codeberg, and discovered repos
 - Ignores `.m3u` / `.m3u8` playlist files completely (does not harvest links from others' playlists)
 - Extracts scraping patterns: HTTP headers/User-Agents, JSON/API/web endpoints, and parsing hints
@@ -13,6 +13,8 @@ import json
 import os
 import random
 import re
+import hashlib
+import threading
 import ssl
 import time
 import urllib.error
@@ -31,6 +33,15 @@ DISCOVERED_JSON = Path("discovered_sources.json")
 SLOT_STATE_JSON = Path("script_builder_slot_state.json")
 LEGACY_SLOT_STATE_JSON = Path("search_slot_state.json")
 TOTAL_SLOTS = 6
+MAX_HTTP_REQUESTS = max(20, min(500, int(os.getenv("SCRIPT_BUILDER_MAX_REQUESTS", "150"))))
+MAX_REPOS_PER_PLATFORM = max(1, min(12, int(os.getenv("SCRIPT_BUILDER_MAX_REPOS", "6"))))
+MAX_SCRIPTS_PER_RUN = max(1, min(40, int(os.getenv("SCRIPT_BUILDER_MAX_SCRIPTS", "18"))))
+REQUEST_CACHE_FILE = Path("script_builder_http_cache.json")
+REQUEST_CACHE_TTL = max(3600, min(7 * 86400, int(os.getenv("SCRIPT_BUILDER_CACHE_TTL", "43200"))))
+REQUEST_LOCK = threading.Lock()
+REQUEST_CACHE = {}
+HOST_PAUSES = {}
+REQUEST_STATS = {"network_requests": 0, "cache_hits": 0, "budget_skips": 0, "http_errors": 0}
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -124,6 +135,31 @@ NON_STREAM_ENDPOINT_RE = re.compile(
 PLAYLIST_LIKE_SUFFIXES = (".m3u", ".m3u8", ".pls", ".xspf")
 
 
+def load_request_cache():
+    global REQUEST_CACHE
+    if not REQUEST_CACHE_FILE.exists():
+        return
+    try:
+        data = json.loads(REQUEST_CACHE_FILE.read_text(encoding="utf-8"))
+        now = time.time()
+        REQUEST_CACHE = {k: v for k, v in data.items()
+                         if isinstance(v, dict) and now - float(v.get("ts", 0)) < REQUEST_CACHE_TTL
+                         and isinstance(v.get("body"), str)}
+    except Exception:
+        REQUEST_CACHE = {}
+
+
+def save_request_cache():
+    try:
+        with REQUEST_LOCK:
+            items = sorted(REQUEST_CACHE.items(), key=lambda kv: float(kv[1].get("ts", 0)), reverse=True)[:300]
+            tmp = REQUEST_CACHE_FILE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(dict(items), ensure_ascii=False), encoding="utf-8")
+            tmp.replace(REQUEST_CACHE_FILE)
+    except Exception as exc:
+        log(f"[Cache] Save failed: {type(exc).__name__}")
+
+
 def log(msg):
     print(msg, flush=True)
 
@@ -171,22 +207,51 @@ def slot_window(items, slot_idx, slots=TOTAL_SLOTS, window_size=3):
 
 
 def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000, pause_tracker=None):
-    if pause_tracker and time.time() < pause_tracker.get("until", 0.0):
+    if not url:
         return ""
+    cache_key = hashlib.sha256(url.encode("utf-8", errors="ignore")).hexdigest()
+    now = time.time()
+    host = urllib.parse.urlparse(url).netloc.lower()
+    with REQUEST_LOCK:
+        if now < HOST_PAUSES.get(host, 0.0):
+            return ""
+        cached = REQUEST_CACHE.get(cache_key)
+        if cached and now - float(cached.get("ts", 0)) < REQUEST_CACHE_TTL:
+            REQUEST_STATS["cache_hits"] += 1
+            return cached.get("body", "")
+        if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS:
+            REQUEST_STATS["budget_skips"] += 1
+            return ""
+        if pause_tracker and now < pause_tracker.get("until", 0.0):
+            return ""
+        REQUEST_STATS["network_requests"] += 1
     try:
-        time.sleep(random.uniform(0.25, 0.65))
+        time.sleep(random.uniform(0.15, 0.35))
         req = urllib.request.Request(url, headers=headers or {"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-            if pause_tracker:
-                pause_tracker["streak"] = 0
-            return resp.read(max_bytes).decode("utf-8", errors="ignore")
+            body = resp.read(max_bytes).decode("utf-8", errors="ignore")
+        if body:
+            with REQUEST_LOCK:
+                REQUEST_CACHE[cache_key] = {"ts": time.time(), "body": body}
+        return body
     except urllib.error.HTTPError as e:
+        with REQUEST_LOCK:
+            REQUEST_STATS["http_errors"] += 1
+            if e.code in (403, 429):
+                try:
+                    retry_after = int(e.headers.get("Retry-After", 0) or 0)
+                except Exception:
+                    retry_after = 0
+                HOST_PAUSES[host] = time.time() + min(max(retry_after, 30) if retry_after else 45, 180)
         if pause_tracker and e.code in (403, 429):
             pause_tracker["streak"] = pause_tracker.get("streak", 0) + 1
-            ra = int(e.headers.get("Retry-After", 0) or 0)
-            cool = min(max(ra, 25) if ra > 0 else 40, 65)
-            pause_tracker["until"] = time.time() + cool
-            log(f"[Safe-Pause {e.code}] script analyzer -> {cool}s cool-down.")
+            try:
+                retry_after = int(e.headers.get("Retry-After", 0) or 0)
+            except Exception:
+                retry_after = 0
+            cooldown = min(max(retry_after, 30) if retry_after else 45, 180)
+            pause_tracker["until"] = time.time() + cooldown
+            log(f"[Safe-Pause {e.code}] cooldown {cooldown}s")
         return ""
     except Exception:
         return ""
@@ -244,15 +309,15 @@ def fetch_github_script_from_repo(full_name, default_branch="main", gh_pause=Non
             branches.append(b)
 
     candidate_urls = []
-    for br in branches[:2]:
-        for fname in SCRIPT_FILENAMES[:12]:
+    for br in branches[:1]:
+        for fname in SCRIPT_FILENAMES[:8]:
             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                 continue
             candidate_urls.append((fname, f"https://raw.githubusercontent.com/{full_name}/{br}/{fname}"))
 
     found = []
     seen_u = set()
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         futs = {pool.submit(_probe_single_raw_url, full_name, fn, ru): (fn, ru) for fn, ru in candidate_urls}
         for fut in as_completed(futs):
             res = fut.result()
@@ -275,6 +340,8 @@ def collect_scripts_from_github(slot_idx, gh_pause):
     log(f"[Script-Slot {slot_idx + 1}/{TOTAL_SLOTS}] GitHub script queries: {active_queries}")
 
     for q in active_queries:
+        if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS or len(scripts) >= MAX_SCRIPTS_PER_RUN:
+            break
         if time.time() < gh_pause.get("until", 0.0):
             break
         search_url = (
@@ -289,7 +356,7 @@ def collect_scripts_from_github(slot_idx, gh_pause):
         except Exception:
             continue
 
-        items = data.get("items", [])[:8]
+        items = data.get("items", [])[:MAX_REPOS_PER_PLATFORM]
         for repo in items:
             full_name = repo.get("full_name", "")
             branch = repo.get("default_branch", "main")
@@ -298,7 +365,8 @@ def collect_scripts_from_github(slot_idx, gh_pause):
             seen_repos.add(full_name)
             found_list = fetch_github_script_from_repo(full_name, branch, gh_pause)
             for sc in found_list:
-                scripts.append(sc)
+                if len(scripts) < MAX_SCRIPTS_PER_RUN:
+                    scripts.append(sc)
         time.sleep(2.5)
 
     return scripts
@@ -334,6 +402,8 @@ def collect_scripts_from_discovered_repos(slot_idx, gh_pause):
 
         slot_repos = slot_window(unique_repos, slot_idx, slots=TOTAL_SLOTS, window_size=8)
         for repo_name, br in slot_repos:
+            if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS or len(scripts) >= MAX_SCRIPTS_PER_RUN:
+                break
             if time.time() < gh_pause.get("until", 0.0):
                 break
             if repo_name in seen_repos:
@@ -353,20 +423,22 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
     active_kw = slot_window(keywords, slot_idx, slots=TOTAL_SLOTS, window_size=2)
 
     for kw in active_kw:
+        if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS or len(scripts) >= MAX_SCRIPTS_PER_RUN:
+            break
         gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=15&page=1"
         raw_gl = http_get_text(gl_url, timeout=12)
         if raw_gl:
             try:
                 projects = json.loads(raw_gl)
-                for p in projects[:6]:
+                for p in projects[:MAX_REPOS_PER_PLATFORM]:
                     ns = p.get("path_with_namespace", "")
                     if not ns or ns in seen_ns:
                         continue
                     seen_ns.add(ns)
-                    branches = [b for b in (p.get("default_branch"), "main", "master") if b]
+                    branches = [b for b in (p.get("default_branch"),) if b]
                     for br in dict.fromkeys(branches):
                         matched = False
-                        for fname in SCRIPT_FILENAMES[:10]:
+                        for fname in SCRIPT_FILENAMES[:6]:
                             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                                 continue
                             r_url = f"https://gitlab.com/{ns}/-/raw/{br}/{fname}"
@@ -383,21 +455,23 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
 
     cb_kw = slot_window(["iptv", "m3u8", "tv", "bdix", "stream"], slot_idx, slots=TOTAL_SLOTS, window_size=2)
     for kw in cb_kw:
+        if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS or len(scripts) >= MAX_SCRIPTS_PER_RUN:
+            break
         cb_url = f"https://codeberg.org/api/v1/repos/search?q={urllib.parse.quote(kw)}&sort=updated&limit=15"
         raw_cb = http_get_text(cb_url, timeout=12)
         if raw_cb:
             try:
                 res = json.loads(raw_cb)
-                for item in res.get("data", [])[:6]:
+                for item in res.get("data", [])[:MAX_REPOS_PER_PLATFORM]:
                     fn = item.get("full_name", "")
                     key = f"codeberg:{fn}"
                     if not fn or key in seen_ns:
                         continue
                     seen_ns.add(key)
-                    branches = [b for b in (item.get("default_branch"), "main", "master") if b]
+                    branches = [b for b in (item.get("default_branch"),) if b]
                     for br in dict.fromkeys(branches):
                         matched = False
-                        for fname in SCRIPT_FILENAMES[:10]:
+                        for fname in SCRIPT_FILENAMES[:6]:
                             if fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                                 continue
                             r_url = f"https://codeberg.org/{fn}/raw/branch/{br}/{fname}"
@@ -422,6 +496,8 @@ def extract_raw_playlists_from_alt_repos(slot_idx):
     playlist_names = ("playlist.m3u", "playlist.m3u8", "index.m3u", "index.m3u8", "tv.m3u", "bd.m3u", "bangla.m3u", "in.m3u")
 
     for kw in slot_window(["iptv", "m3u8", "bangla", "bdix", "live tv"], slot_idx, slots=TOTAL_SLOTS, window_size=2):
+        if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS:
+            break
         gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=10&page=1"
         raw_gl = http_get_text(gl_url, timeout=10)
         if raw_gl:
@@ -439,6 +515,8 @@ def extract_raw_playlists_from_alt_repos(slot_idx):
         time.sleep(1.0)
 
     for kw in slot_window(["iptv", "m3u8", "tv", "bdix"], slot_idx, slots=TOTAL_SLOTS, window_size=2):
+        if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS:
+            break
         cb_url = f"https://codeberg.org/api/v1/repos/search?q={urllib.parse.quote(kw)}&sort=updated&limit=10"
         raw_cb = http_get_text(cb_url, timeout=10)
         if raw_cb:
@@ -471,6 +549,11 @@ def analyze_scripts(scripts):
         low_code = code.lower()
 
         techs = []
+        quality_score = sum(points for marker, points in (
+            ("m3u8", 2), ("extinf", 2), ("requests", 1), ("urllib", 1),
+            ("json.loads", 1), ("beautifulsoup", 1), ("threadpoolexecutor", 1),
+            ("aiohttp", 1), ("hls", 1), ("stream", 1),
+        ) if marker in low_code)
         if "re.findall" in code or "re.search" in code:
             techs.append("regex_extraction")
             technique_counter["regex_extraction"] += 1
@@ -499,6 +582,7 @@ def analyze_scripts(scripts):
             "file": s["file"],
             "source_url": s["url"],
             "techniques": techs,
+            "quality_score": quality_score,
             "extracted_endpoints_count": len(found_endpoints),
         })
 
@@ -516,7 +600,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     bs = chr(92)
     lines = [
         tq,
-        "Autonomous Synthesized Channel Scraper (V7 — Multi-Format Discovery + Strict End-to-End Segment Verification)",
+        "Autonomous Synthesized Channel Scraper (V8 â€” Bounded Multi-Format Discovery + Strict End-to-End Segment Verification)",
         "- Multi-format extraction: M3U8, TS, MPD, JSON/API fields, Base64/Escaped JS, Nested M3U8, M3U #EXTINF",
         "- Auto Categorization & Language/Region detection",
         "- Strict Verification: Direct TS binary check | HLS Master -> Media Playlist -> Segment check | DASH MPD -> Segment check",
@@ -557,6 +641,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"HINDI_MOVIE_RE = re.compile(r{q}\\b(star gold|sony max|sony wah|zee cinema|zee classic|zee action|zee bollywood|colors cineplex|and pictures|&pictures|b4u movies|goldmines|manoranjan)\\b{q}, re.I)",
         f"HINDI_RE = re.compile(r{q}\\b(hindi|bollywood|star plus|star bharat|sony sab|sab tv|sony tv|colors tv|zee tv|aaj tak|abp news|ndtv|india tv|news18|republic bharat|dd national|dd news)\\b{q}, re.I)",
         f"ENG_MOVIE_RE = re.compile(r{q}\\b(star movies|hbo|sony pix|zee cafe|and priv|&priv|movies now|mnx|romedy now|warner|paramount|amc|cinemax|showtime)\\b{q}, re.I)",
+        f"ENG_MUSIC_RE = re.compile(r{q}\\b(mtv|vh1|vevo|4music|trace urban|trace tv|clubland|magic music|box hits|now music|q music|music choice|stingray music|deluxe music)\\b{q}, re.I)",
         "",
         "def log(msg):",
         "    print(msg, flush=True)",
@@ -661,7 +746,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"    path_low = url.lower().split({q}?{q})[0]",
         f"    if {q}.m3u{q} in path_low and not path_low.endswith(({q}.m3u8{q}, {q}.ts{q}, {q}.mpd{q})):",
         "        return None",
-        f"    is_music = bool(re.search(r{q}\\b(music|song|gaan|mtv|vevo|sangeet|9xm|zing)\\b{q}, t))",
+        f"    is_music = bool(re.search(r{q}\\b(music|song|gaan|mtv|vevo|sangeet|9xm|zing|vh1|4music|trace urban|clubland|box hits)\\b{q}, t))",
         f"    if SPORTS_RE.search(t): return {q}Sports{q}",
         f"    if KIDS_RE.search(t): return {q}Kids & Animation{q}",
         f"    if INFO_RE.search(t): return {q}Informative{q}",
@@ -671,6 +756,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"    if HINDI_MOVIE_RE.search(t): return {q}Hindi Movies{q}",
         f"    if HINDI_RE.search(t): return {q}Hindi Music{q} if is_music else {q}India{q}",
         f"    if ENG_MOVIE_RE.search(t): return {q}English Movies{q}",
+        f"    if ENG_MUSIC_RE.search(t): return {q}English Music{q}",
         f"    if re.search(r{q}\\b(bbc|cnn|cnbc|bloomberg|al jazeera|france 24|nhk|cgtn|cbs|nbc|abc|fox|itv|sky|comedy central|tlc|mtv|vh1)\\b{q}, t):",
         f"        return {q}English Music{q} if is_music else {q}English Entertainment{q}",
         f"    return {q}Unknown{q}",
@@ -990,7 +1076,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "                rc = clean_and_resolve_url(m_url, ep_url)",
         "                if rc and looks_like_stream_url(rc):",
         "                    collected_urls.add(rc)",
-        "            for _k, j_val in JSON_STREAM_RE.findall(blob):",
+        "            for j_val in JSON_STREAM_RE.findall(blob):",
         "                rc = clean_and_resolve_url(j_val, ep_url)",
         "                if rc and looks_like_stream_url(rc):",
         "                    collected_urls.add(rc)",
@@ -1015,15 +1101,19 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "    return results, None",
         "",
         "def main():",
-        f"    log(f{q}[SynthScraper V7] Collecting channels from {{len(LEARNED_SCRAPE_ENDPOINTS)}} learned endpoints...{q})",
+        f"    log(f{q}[SynthScraper V8] Collecting channels from {{len(LEARNED_SCRAPE_ENDPOINTS)}} learned endpoints...{q})",
         "    raw_candidates = []",
         "    seen_u = set()",
         "    err_counter = Counter()",
         "    working_endpoints = 0",
-        "    with ThreadPoolExecutor(max_workers=20) as pool:",
+        "    with ThreadPoolExecutor(max_workers=8) as pool:",
         "        futures = {pool.submit(extract_channels_from_endpoint, ep): ep for ep in LEARNED_SCRAPE_ENDPOINTS}",
         "        for fut in as_completed(futures):",
-        "            items, err_reason = fut.result()",
+        "            try:",
+        "                items, err_reason = fut.result()",
+        "            except Exception as exc:",
+        "                err_counter[type(exc).__name__] += 1",
+        "                continue",
         "            if err_reason:",
         "                err_counter[err_reason] += 1",
         "            elif items:",
@@ -1039,11 +1129,14 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "    batch_sz = 400",
         "    for b_idx in range(0, len(raw_candidates), batch_sz):",
         "        batch_slice = raw_candidates[b_idx:b_idx + batch_sz]",
-        "        with ThreadPoolExecutor(max_workers=32) as vpool:",
+        "        with ThreadPoolExecutor(max_workers=12) as vpool:",
         f"            vfut = {{vpool.submit(verify_stream_3step, ch[{q}url{q}]): ch for ch in batch_slice}}",
         "            for fut in as_completed(vfut):",
         "                ch_rec = dict(vfut[fut])",
-        "                ok, v_reason = fut.result()",
+        "                try:",
+        "                    ok, v_reason = fut.result()",
+        "                except Exception as exc:",
+        "                    ok, v_reason = False, f'worker_error:{type(exc).__name__}'",
         "                verify_stats[v_reason] += 1",
         "                if ok:",
         f"                    ch_rec[{q}verification_status{q}] = {q}VERIFIED{q}",
@@ -1081,7 +1174,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"    OUT_SYNTH_M3U.write_text({q}{bs}n{q}.join(m3u_lines) + {q}{bs}n{q}, encoding={q}utf-8{q})",
         f"    err_summary = {q}, {q}.join(f{q}{{k}}:{{v}}{q} for k, v in err_counter.most_common(5)) or {q}none{q}",
         "    log(",
-        f"        f{q}[SynthScraper V7] Working endpoints: {{working_endpoints}}/{{len(LEARNED_SCRAPE_ENDPOINTS)}} | {q}",
+        f"        f{q}[SynthScraper V8] Working endpoints: {{working_endpoints}}/{{len(LEARNED_SCRAPE_ENDPOINTS)}} | {q}",
         f"        f{q}Playable verified: {{len(verified_channels)}}/{{len(raw_candidates)}} | {q}",
         f"        f{q}Saved {{len(final_list)}} categorized channels to {{OUT_SYNTH_M3U}} | Errors: {{err_summary}}{q}",
         "    )",
@@ -1111,6 +1204,7 @@ def load_previous_learnings():
 
 
 def main():
+    load_request_cache()
     slot_idx = get_current_slot_idx()
     gh_pause = {"until": 0.0, "streak": 0}
     log(f"[ScriptBuilder Slot {slot_idx + 1}/{TOTAL_SLOTS}] Collecting scraper scripts from GitHub, GitLab, Codeberg, and discovered repos...")
@@ -1147,10 +1241,14 @@ def main():
         except Exception:
             pass
 
+    save_request_cache()
     report = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
         "slot": f"{slot_idx + 1}/{TOTAL_SLOTS}",
         "fresh_scripts_this_run": len(all_scripts),
+        "request_budget": MAX_HTTP_REQUESTS,
+        "request_stats": dict(REQUEST_STATS),
+        "cache_entries": len(REQUEST_CACHE),
         "total_scripts_analyzed": len(final_scripts_meta),
         "learned_techniques": dict(merged_techniques),
         "learned_endpoints_count": len(merged_endpoints),
@@ -1161,6 +1259,10 @@ def main():
 
     Path("synthesized_channel_scraper_full.txt").write_text(synth_code, encoding="utf-8")
     advance_and_save_slot_state(slot_idx)
+    log("[RequestStats] network={}/{} cache_hits={} budget_skips={} http_errors={}".format(
+        REQUEST_STATS["network_requests"], MAX_HTTP_REQUESTS,
+        REQUEST_STATS["cache_hits"], REQUEST_STATS["budget_skips"], REQUEST_STATS["http_errors"]
+    ))
     log(
         f"[ScriptBuilder] Completed! Fresh scripts: {len(all_scripts)} | "
         f"Total active endpoints: {len(merged_endpoints)} | "
