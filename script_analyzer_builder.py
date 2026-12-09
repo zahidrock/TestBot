@@ -1,5 +1,5 @@
 """
-Script-Only Harvester & Autonomous Scraper Builder (V5.1)
+Script-Only Harvester & Autonomous Scraper Builder (V5.2 - API/OTT Priority)
 """
 import hashlib
 import json
@@ -56,11 +56,20 @@ if GITHUB_TOKEN:
     GH_HEADERS["Authorization"] = f"Bearer {GITHUB_TOKEN}"
 
 SCRIPT_QUERIES = [
-    "iptv scraper python", "m3u8 scraper python", "iptv m3u python",
-    "bdix iptv python", "bangla tv m3u8", "live tv scraper",
-    "m3u playlist generator python", "ott stream python", "xtream iptv python",
-    "hls m3u8 parser python", "iptv checker python", "bangladesh live tv m3u8",
-    "somoy tv jamuna tv ekattor tv m3u8", "channel 24 independent tv rtv deepto tv m3u8",
+    "iptv api json scraper python",
+    "ott live tv api m3u8 python",
+    "bangla tv m3u8 api python",
+    "bdix iptv api scraper python",
+    "xtream iptv api python",
+    "m3u8 scraper python",
+    "iptv m3u python",
+    "live tv scraper api",
+    "m3u playlist generator python",
+    "hls m3u8 parser python",
+    "iptv checker python",
+    "bangladesh live tv m3u8",
+    "somoy tv jamuna tv ekattor tv m3u8",
+    "channel 24 independent tv rtv deepto tv m3u8",
 ]
 
 SCRIPT_FILENAMES = (
@@ -80,6 +89,12 @@ EXCLUDED_DOMAINS = (
 )
 
 PLAYLIST_LIKE_SUFFIXES = (".m3u", ".m3u8", ".pls", ".xspf")
+
+API_OTT_HINTS = (
+    "/api/", "/v1/", "/v2/", "/v3/", "json", "ott", "channel",
+    "channels", "live", "stream", "streams", "m3u8", "xtream",
+    "ayna", "jago", "bdix", "bangla",
+)
 
 def log(msg):
     print(msg, flush=True)
@@ -210,17 +225,36 @@ def fetch_text(url, timeout=REQUEST_TIMEOUT):
     except Exception:
         return ""
 
+def _collect_json_strings(obj, out):
+    if isinstance(obj, str):
+        if obj.startswith(("http://", "https://")):
+            out.append(obj)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            _collect_json_strings(v, out)
+    elif isinstance(obj, list):
+        for item in obj:
+            _collect_json_strings(item, out)
+
 def extract_stream_urls(text):
     if not text:
         return []
+    raw_candidates = list(STREAM_URL_RE.findall(text))
+    stripped = text.strip()
+    if stripped.startswith(("{", "[")):
+        try:
+            parsed = json.loads(stripped)
+            _collect_json_strings(parsed, raw_candidates)
+        except Exception:
+            pass
     found = []
     seen = set()
-    for m in STREAM_URL_RE.findall(text):
+    for m in raw_candidates:
         u = m.strip().rstrip(".,;\\")\\']}> ")
         low = u.lower()
         if any(b in low for b in BLOCKED_DOMAINS):
             continue
-        if (".m3u8" in low or ".ts" in low or "/live/" in low or "/hls/" in low) and u not in seen:
+        if (".m3u8" in low or ".ts" in low or "/live/" in low or "/hls/" in low or "stream" in low) and u not in seen:
             seen.add(u)
             found.append(u)
     return found
@@ -292,7 +326,7 @@ class EndpointIntelligenceStore:
             cur.execute("CREATE TABLE IF NOT EXISTS telemetry_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, recorded_at TEXT, sources_discovered INTEGER, stream_urls_extracted INTEGER, verified_playable_streams INTEGER, revived_endpoints INTEGER)")
             self.conn.commit()
 
-    def register_endpoints(self, urls):
+    def register_endpoints(self, urls, initial_score=50.0):
         now = datetime.now(timezone.utc).isoformat()
         added = 0
         with self.lock:
@@ -303,7 +337,7 @@ class EndpointIntelligenceStore:
                 domain = urllib.parse.urlparse(u).netloc.lower()
                 cur.execute("SELECT 1 FROM learned_endpoints WHERE url = ?", (u,))
                 if not cur.fetchone():
-                    cur.execute("INSERT INTO learned_endpoints (url, domain, status, score, discovered_at, last_checked_at) VALUES (?, ?, 'ACTIVE', 50.0, ?, ?)", (u, domain, now, now))
+                    cur.execute("INSERT INTO learned_endpoints (url, domain, status, score, discovered_at, last_checked_at) VALUES (?, ?, 'ACTIVE', ?, ?, ?)", (u, domain, float(initial_score), now, now))
                     added += 1
             self.conn.commit()
         return added
@@ -450,19 +484,37 @@ def is_script_source_endpoint(url):
         return False
     return True
 
-def looks_like_scraper_script(code_txt):
+def is_api_or_ott_endpoint(url):
+    low = (url or "").lower()
+    return any(hint in low for hint in API_OTT_HINTS)
+
+def score_scraper_script(code_txt):
     if not code_txt or len(code_txt.strip()) < 40:
-        return False
+        return 0
     low = code_txt.lower()
     if "#extm3u" in low and "def " not in low and "function " not in low:
-        return False
+        return 0
     markers = ("def ", "function ", "requests", "urllib", "httpx", "aiohttp", "fetch(", "axios", "re.findall", "re.search", "beautifulsoup", "m3u8", "extinf", "extm3u", "json.loads")
-    return any(m in low for m in markers)
+    if not any(m in low for m in markers):
+        return 0
+    score = 1
+    for mk, pts in (
+        ("json.loads", 3), (".json()", 3), ("/api/", 3), ("ott", 3),
+        ("m3u8", 2), ("extinf", 2), ("channel", 2), ("bdix", 2),
+        ("bangla", 2), ("ayna", 3), ("jago", 3), ("xtream", 2),
+    ):
+        if mk in low:
+            score += pts
+    return score
+
+def looks_like_scraper_script(code_txt):
+    return score_scraper_script(code_txt) > 0
 
 def _probe_single_raw_url(repo_label, fname, raw_url, timeout=7):
     txt = http_get_text(raw_url, headers={"User-Agent": UA}, timeout=timeout)
-    if looks_like_scraper_script(txt):
-        return {"repo": repo_label, "file": fname, "url": raw_url, "code": txt}
+    sc_val = score_scraper_script(txt)
+    if sc_val > 0:
+        return {"repo": repo_label, "file": fname, "url": raw_url, "code": txt, "script_priority": sc_val}
     return None
 
 def fetch_github_script_from_repo(full_name, default_branch="main", gh_pause=None):
@@ -534,7 +586,7 @@ def collect_scripts_from_discovered_repos(slot_idx, gh_pause):
 def collect_scripts_from_gitlab_and_codeberg(slot_idx):
     scripts = []
     seen_ns = set()
-    for kw in slot_window(["iptv", "m3u8", "bangla tv", "bdix", "live tv", "xtream"], slot_idx, slots=TOTAL_SLOTS, window_size=2):
+    for kw in slot_window(["iptv api", "m3u8 json", "bangla tv", "bdix", "live tv", "xtream"], slot_idx, slots=TOTAL_SLOTS, window_size=2):
         if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS or len(scripts) >= MAX_SCRIPTS_PER_RUN:
             break
         raw_gl = http_get_text(f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=15&page=1", timeout=12)
@@ -549,8 +601,9 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
                             if not fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                                 r_url = f"https://gitlab.com/{ns}/-/raw/{br}/{fname}"
                                 txt = http_get_text(r_url, timeout=8)
-                                if looks_like_scraper_script(txt):
-                                    scripts.append({"repo": f"gitlab:{ns}", "file": fname, "url": r_url, "code": txt})
+                                sc_val = score_scraper_script(txt)
+                                if sc_val > 0:
+                                    scripts.append({"repo": f"gitlab:{ns}", "file": fname, "url": r_url, "code": txt, "script_priority": sc_val})
                                     break
             except Exception:
                 pass
@@ -571,8 +624,9 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
                             if not fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES):
                                 r_url = f"https://codeberg.org/{fn}/raw/branch/{br}/{fname}"
                                 txt = http_get_text(r_url, timeout=8)
-                                if looks_like_scraper_script(txt):
-                                    scripts.append({"repo": key, "file": fname, "url": r_url, "code": txt})
+                                sc_val = score_scraper_script(txt)
+                                if sc_val > 0:
+                                    scripts.append({"repo": key, "file": fname, "url": r_url, "code": txt, "script_priority": sc_val})
                                     break
             except Exception:
                 pass
@@ -581,16 +635,23 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
 
 def analyze_scripts(scripts):
     endpoint_counter = Counter()
+    api_ott_counter = Counter()
     technique_counter = Counter()
     user_agents = set()
     analyzed_meta = []
     url_re = re.compile(r"https?://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'*+,;=-]*)?")
-    for s in scripts:
+    sorted_scripts = sorted(scripts, key=lambda x: int(x.get("script_priority") or score_scraper_script(x.get("code", ""))), reverse=True)
+    for s in sorted_scripts:
         code = s["code"]
         low_code = code.lower()
         techs = []
-        quality_score = sum(pts for mk, pts in (("m3u8", 2), ("extinf", 2), ("requests", 1), ("urllib", 1), ("json.loads", 1), ("beautifulsoup", 1), ("threadpoolexecutor", 1), ("aiohttp", 1), ("hls", 1), ("stream", 1)) if mk in low_code)
-        for t_name, t_markers in (("regex_extraction", ("re.findall", "re.search")), ("json_api_parsing", ("json.loads", ".json()")), ("html_dom_parsing", ("beautifulsoup", "html.parser", "<a", "<iframe")), ("concurrent_fetching", ("threadpoolexecutor", "asyncio"))):
+        quality_score = int(s.get("script_priority") or score_scraper_script(code))
+        for t_name, t_markers in (
+            ("regex_extraction", ("re.findall", "re.search")),
+            ("json_api_parsing", ("json.loads", ".json()", "/api/")),
+            ("html_dom_parsing", ("beautifulsoup", "html.parser", "<a", "<iframe")),
+            ("concurrent_fetching", ("threadpoolexecutor", "asyncio")),
+        ):
             if any(m in code or m in low_code for m in t_markers):
                 techs.append(t_name)
                 technique_counter[t_name] += 1
@@ -598,10 +659,23 @@ def analyze_scripts(scripts):
         for match in url_re.findall(code):
             clean_u = match.strip().rstrip(".,;\"')]}> ")
             if is_script_source_endpoint(clean_u):
-                endpoint_counter[clean_u] += 1
+                weight = 3 if is_api_or_ott_endpoint(clean_u) else 1
+                endpoint_counter[clean_u] += weight
                 found_endpoints.append(clean_u)
-        analyzed_meta.append({"repo": s["repo"], "file": s["file"], "source_url": s["url"], "techniques": techs, "quality_score": quality_score, "extracted_endpoints_count": len(found_endpoints)})
-    return analyzed_meta, [ep for ep, _cnt in endpoint_counter.most_common(60)], dict(technique_counter), sorted(user_agents)[:10]
+                if is_api_or_ott_endpoint(clean_u):
+                    api_ott_counter[clean_u] += weight
+        analyzed_meta.append({
+            "repo": s["repo"],
+            "file": s["file"],
+            "source_url": s["url"],
+            "techniques": techs,
+            "quality_score": quality_score,
+            "extracted_endpoints_count": len(found_endpoints),
+        })
+    prioritized_eps = [ep for ep, _cnt in api_ott_counter.most_common(30)]
+    general_eps = [ep for ep, _cnt in endpoint_counter.most_common(60)]
+    merged_top = list(dict.fromkeys(prioritized_eps + general_eps))[:60]
+    return analyzed_meta, merged_top, [ep for ep, _cnt in api_ott_counter.most_common(30)], dict(technique_counter), sorted(user_agents)[:10]
 
 def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     default_ua = user_agents[0] if user_agents else UA
@@ -634,7 +708,7 @@ def main():
     try:
         slot_idx = get_current_slot_idx()
         gh_pause = {"until": 0.0, "streak": 0}
-        log(f"[ScriptBuilder V5.1 Slot {slot_idx + 1}/{TOTAL_SLOTS}] Collecting scraper scripts...")
+        log(f"[ScriptBuilder V5.2 Slot {slot_idx + 1}/{TOTAL_SLOTS}] Collecting API/OTT-prioritized scraper scripts...")
         gh_scripts = collect_scripts_from_github(slot_idx, gh_pause)
         alt_scripts = collect_scripts_from_gitlab_and_codeberg(slot_idx)
         disc_scripts = collect_scripts_from_discovered_repos(slot_idx, gh_pause)
@@ -644,12 +718,13 @@ def main():
             if sc["url"] not in seen_urls:
                 seen_urls.add(sc["url"])
                 all_scripts.append(sc)
-        analyzed_meta, fresh_endpoints, fresh_techniques, user_agents = analyze_scripts(all_scripts)
-        newly_registered = store.register_endpoints(fresh_endpoints)
+        analyzed_meta, fresh_endpoints, api_ott_endpoints, fresh_techniques, user_agents = analyze_scripts(all_scripts)
+        newly_registered = store.register_endpoints(fresh_endpoints, initial_score=65.0)
+        store.register_endpoints(api_ott_endpoints, initial_score=75.0)
         prev_endpoints, prev_techniques, prev_scripts = load_previous_learnings(store)
         ranked_endpoints = store.select_ranked_endpoints(limit=60, revival_hours=24)
-        merged_endpoints = list(dict.fromkeys(ranked_endpoints + fresh_endpoints + prev_endpoints))[:60]
-        store.register_endpoints(merged_endpoints)
+        merged_endpoints = list(dict.fromkeys(api_ott_endpoints + ranked_endpoints + fresh_endpoints + prev_endpoints))[:60]
+        store.register_endpoints(merged_endpoints, initial_score=60.0)
         merged_techniques = Counter(prev_techniques)
         merged_techniques.update(fresh_techniques)
         final_scripts_meta = analyzed_meta if analyzed_meta else prev_scripts
@@ -657,12 +732,23 @@ def main():
         save_request_cache()
         summary_counts = store.get_counts_summary()
         store.record_telemetry(summary_counts["sources_discovered_total"], summary_counts["stream_urls_extracted_latest"], summary_counts["verified_playable_streams_latest"], 0)
-        report = {"updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), "slot": f"{slot_idx + 1}/{TOTAL_SLOTS}", "fresh_scripts_this_run": len(all_scripts), "newly_registered_endpoints": newly_registered, "endpoint_health_summary": summary_counts, "learned_techniques": dict(merged_techniques), "learned_endpoints_count": len(merged_endpoints), "learned_endpoints": merged_endpoints, "scripts": final_scripts_meta}
+        report = {
+            "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+            "slot": f"{slot_idx + 1}/{TOTAL_SLOTS}",
+            "fresh_scripts_this_run": len(all_scripts),
+            "newly_registered_endpoints": newly_registered,
+            "api_or_ott_endpoints": api_ott_endpoints,
+            "endpoint_health_summary": summary_counts,
+            "learned_techniques": dict(merged_techniques),
+            "learned_endpoints_count": len(merged_endpoints),
+            "learned_endpoints": merged_endpoints,
+            "scripts": final_scripts_meta,
+        }
         OUT_REPORT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
         Path("synthesized_channel_scraper_full.txt").write_text(synth_code, encoding="utf-8")
         advance_and_save_slot_state(slot_idx)
         total_ep = summary_counts["sources_discovered_total"]
-        log(f"[ScriptBuilder V5.1] Endpoints={total_ep} (+{newly_registered} new)")
+        log(f"[ScriptBuilder V5.2] Endpoints={total_ep} (+{newly_registered} new) | API/OTT={len(api_ott_endpoints)}")
     finally:
         store.close()
 
