@@ -155,7 +155,6 @@ jobs:
           staging_dir = Path(".staging_tmp")
           staging_dir.mkdir(parents=True, exist_ok=True)
 
-          playlist_targets = ["playlist.m3u", "playlist_clean.m3u"]
           backup_targets = [
               "playlist.m3u",
               "playlist_clean.m3u",
@@ -254,13 +253,35 @@ jobs:
               pushed=1
               break
             fi
-            echo "[Git] Push conflict on attempt ${attempt}; pulling with --rebase..."
-            git pull --rebase --autostash origin "${branch_name}" || {
-              echo "[Git] Rebase conflict encountered!"
+
+            echo "[Git] Push conflict on attempt ${attempt}; fetching & rebasing..."
+            git fetch origin "${branch_name}"
+
+            if git pull --rebase --autostash origin "${branch_name}"; then
+              continue
+            fi
+
+            echo "[Git] Rebase conflict detected! Resolving conflicted files using incoming remote state..."
+            conflicted_files=$(git diff --name-only --diff-filter=U || true)
+            if [ -n "$conflicted_files" ]; then
+              for cf in $conflicted_files; do
+                echo "[Git] Resolving conflict on: $cf"
+                if git ls-files --error-unmatch "$cf" >/dev/null 2>&1; then
+                  git checkout --theirs "$cf" 2>/dev/null || git checkout --ours "$cf"
+                  git add "$cf"
+                else
+                  # Handle add/add conflict on newly created files
+                  git checkout --theirs "$cf" 2>/dev/null || true
+                  git add "$cf" 2>/dev/null || git rm -f "$cf" 2>/dev/null || true
+                fi
+              done
+            fi
+
+            if ! git rebase --continue; then
+              echo "[Git] Could not continue rebase cleanly; aborting rebase."
               git rebase --abort || true
               exit 1
-            }
-            sleep 3
+            fi
           done
 
           if [ "$pushed" -ne 1 ]; then
