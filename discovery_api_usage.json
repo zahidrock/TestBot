@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 15:21:00 UTC",
+  "updated_at": "2026-12-09 16:55:06 UTC",
   "github_requests_this_run": 3,
   "gitlab_requests_this_run": 2,
   "codeberg_requests_this_run": 2,
@@ -12,5 +12,5 @@
     "max_probes_per_run": 100,
     "workers": 12
   },
-  "duration_seconds": 9.61
+  "duration_seconds": 16.49
 }

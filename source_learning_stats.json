@@ -557,10 +557,10 @@
   },
   "github:saeidrahmanbd/BDIX-IPTV": {
     "active_hits": 2,
-    "total_checks": 14,
-    "reliability": 0.142857,
-    "priority_weight": 0.25,
-    "last_updated": 1796827564.0002635
+    "total_checks": 20,
+    "reliability": 0.1,
+    "priority_weight": 0.1,
+    "last_updated": 1796835306.5353878
   },
   "github:abusaeeidx/Mrgify-BDIX-IPTV": {
     "active_hits": 1,
@@ -662,10 +662,10 @@
   },
   "github:4yck52py9g-bot/Nazrul-IPTV": {
     "active_hits": 0,
-    "total_checks": 18,
+    "total_checks": 24,
     "reliability": 0.0,
-    "priority_weight": 0.05,
-    "last_updated": 1796829660.3857768
+    "priority_weight": 0.0,
+    "last_updated": 1796835306.5353878
   },
   "upstream:i.mjh.nz": {
     "active_hits": 0,
@@ -857,11 +857,11 @@
     "last_updated": 1796827564.0002635
   },
   "upstream:cdn.pishow.tv": {
-    "active_hits": 1,
-    "total_checks": 1,
+    "active_hits": 5,
+    "total_checks": 5,
     "reliability": 1.0,
-    "priority_weight": 0.525,
-    "last_updated": 1796827564.0002635
+    "priority_weight": 0.625,
+    "last_updated": 1796835306.5353878
   },
   "upstream:5.57.74.130": {
     "active_hits": 1,
@@ -1030,5 +1030,222 @@
     "reliability": 1.0,
     "priority_weight": 0.525,
     "last_updated": 1796829660.3857768
+  },
+  "github:bermufine/dcmp": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796835306.5353878
+  },
+  "github:iqbal8846/sports-iptv": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796835306.5353878
+  },
+  "github:mdmehedi12/mehedi": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796835306.5353878
+  },
+  "github:Sandoy1/tvh": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:da86m1sqpm3o0.cloudfront.net": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:yuppmedtaorire.akamaized.net": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:live.skystream.in": {
+    "active_hits": 4,
+    "total_checks": 4,
+    "reliability": 1.0,
+    "priority_weight": 0.6,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:stream.pardesitv.online": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:d1msejlow1t3l4.cloudfront.net": {
+    "active_hits": 2,
+    "total_checks": 2,
+    "reliability": 1.0,
+    "priority_weight": 0.55,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:stream.logichost.in": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:d3qs3d2rkhfqrt.cloudfront.net": {
+    "active_hits": 2,
+    "total_checks": 2,
+    "reliability": 1.0,
+    "priority_weight": 0.55,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:cloud.logichost.in:1935": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:m6gdavepdn93-hls-live.5centscdn.com": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:fta.ektv.in": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:galaxyott.live": {
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 0.0,
+    "priority_weight": 0.475,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:mumt06.tangotv.in": {
+    "active_hits": 2,
+    "total_checks": 2,
+    "reliability": 1.0,
+    "priority_weight": 0.55,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:stream.ottlive.co.in": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:cdn12.henico.net:8080": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:vglivessai.akamaized.net": {
+    "active_hits": 2,
+    "total_checks": 2,
+    "reliability": 1.0,
+    "priority_weight": 0.55,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:mumt01.tangotv.in": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:punjabplustv.akamaized.net": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:segment.yuppcdn.net": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:mumt03.tangotv.in": {
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 0.0,
+    "priority_weight": 0.475,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:airtelapp.shemaroo.com": {
+    "active_hits": 2,
+    "total_checks": 2,
+    "reliability": 1.0,
+    "priority_weight": 0.55,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:mumbai-edge.smartplaytv.in": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:wurlsonypicturestv.global.transmit.live": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:mumt04.tangotv.in": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:live.rojatv.cloud": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:live.ekamraott.com": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:livestream.rajtv.tv": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796835306.5353878
+  },
+  "upstream:drk6xq0vhn.gpcdn.net": {
+    "active_hits": 2,
+    "total_checks": 2,
+    "reliability": 1.0,
+    "priority_weight": 0.55,
+    "last_updated": 1796835306.5353878
   }
 }
