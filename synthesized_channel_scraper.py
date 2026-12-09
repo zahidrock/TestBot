@@ -26,6 +26,10 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 LEARNED_SCRAPE_ENDPOINTS = [
+  "https://webtv.nettv.com.np/",
+  "https://webtv.nettv.com.np",
+  "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
+  "https://ott-livetv-resources.geniustv.geniussystems.com.np/subscriber/livetv/v1/namespaces/",
   "https://api.telegram.org/bot",
   "https://roscoche.com/",
   "http://drewlive24.duckdns.org",

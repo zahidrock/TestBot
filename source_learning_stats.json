@@ -529,10 +529,10 @@
   },
   "github:Mrbotrx/BDXI_KB": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 12,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796812857.6110795
+    "priority_weight": 0.2,
+    "last_updated": 1796829660.3857768
   },
   "github:amazeyourself/m3u": {
     "active_hits": 0,
@@ -570,11 +570,11 @@
     "last_updated": 1796812857.6110795
   },
   "github:time2shine/Rokon-IPTV": {
-    "active_hits": 2,
-    "total_checks": 12,
+    "active_hits": 3,
+    "total_checks": 18,
     "reliability": 0.166667,
-    "priority_weight": 0.3,
-    "last_updated": 1796827564.0002635
+    "priority_weight": 0.2,
+    "last_updated": 1796829660.3857768
   },
   "github:tunnabri-ops/BDIX-IPTV": {
     "active_hits": 0,
@@ -662,10 +662,10 @@
   },
   "github:4yck52py9g-bot/Nazrul-IPTV": {
     "active_hits": 0,
-    "total_checks": 12,
+    "total_checks": 18,
     "reliability": 0.0,
-    "priority_weight": 0.2,
-    "last_updated": 1796827564.0002635
+    "priority_weight": 0.05,
+    "last_updated": 1796829660.3857768
   },
   "upstream:i.mjh.nz": {
     "active_hits": 0,
@@ -697,10 +697,10 @@
   },
   "github:Tahliluzzaman/Sportiva-bangladeshi-iptv": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 12,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796827564.0002635
+    "priority_weight": 0.2,
+    "last_updated": 1796829660.3857768
   },
   "upstream:vs-cmaf-pushb-uk-live.akamaized.net": {
     "active_hits": 0,
@@ -932,5 +932,103 @@
     "reliability": 0.0,
     "priority_weight": 0.475,
     "last_updated": 1796827564.0002635
+  },
+  "github:sulthanpamenan/IPTV_Master": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "github:moefqy/open-iptv": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "gitlab:moyeen1986/m3u8": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "github:jopsis/InputStreamPlayer": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "github:nexonic-technologies/nexonic-iptv": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "github:bilipp/Lume": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "github:dearbulut/iptv": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "github:CCSH/IPTV": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "github:ngrch/iptv": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796829660.3857768
+  },
+  "upstream:lotus.stingray.com": {
+    "active_hits": 10,
+    "total_checks": 10,
+    "reliability": 1.0,
+    "priority_weight": 0.75,
+    "last_updated": 1796829660.3857768
+  },
+  "upstream:aka-live1050.delivery.roku.com": {
+    "active_hits": 2,
+    "total_checks": 2,
+    "reliability": 1.0,
+    "priority_weight": 0.55,
+    "last_updated": 1796829660.3857768
+  },
+  "upstream:jmp2.uk": {
+    "active_hits": 0,
+    "total_checks": 8,
+    "reliability": 0.0,
+    "priority_weight": 0.3,
+    "last_updated": 1796829660.3857768
+  },
+  "upstream:d10cyxntpn0bwm.cloudfront.net": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796829660.3857768
+  },
+  "upstream:dash4.antik.sk": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796829660.3857768
   }
 }

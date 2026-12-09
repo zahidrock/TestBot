@@ -20,7 +20,7 @@ https://cdn.bestream.io/prime/prime.m3u8
 #EXTINF:-1 tvg-id="GaziTV.bd" tvg-name="Gazi TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Gazi TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://app.ncare.live/live-orgin/gazibdz.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="aynaott-jamuna-tv" tvg-name="Jamuna TV (Backup 2)" tvg-logo="" group-title="Bangladesh",Jamuna TV (Backup 2)
+#EXTINF:-1 tvg-id="aynaott-jamuna-tv" tvg-name="Jamuna TV" tvg-logo="" group-title="Bangladesh",Jamuna TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8
@@ -28,9 +28,9 @@ https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen5.aynaott.com/somoytv/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="News24.in" tvg-name="News 24" tvg-logo="" group-title="India",News 24
+#EXTINF:-1 tvg-id="24News.in@SD" tvg-name="24 News" tvg-logo="" group-title="Bangladesh",24 News
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://fta.ektv.in/live/95/95_0.m3u8
+https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/24_nim_https/110322/channel24/playlist.m3u8
 #EXTINF:-1 tvg-id="aynaott-ekattor-tv" tvg-name="Ekattor TV (Backup 2)" tvg-logo="" group-title="Bangladesh",Ekattor TV (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
@@ -46,11 +46,10 @@ https://drk6xq0vhn.gpcdn.net/hls/independent_tv.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-maasranga-tv" tvg-name="Maasranga TV (Backup 4)" tvg-logo="" group-title="Bangladesh",Maasranga TV (Backup 4)
+#EXTINF:-1 tvg-id="MaasrangaTV.bd" tvg-name="Maasranga TV (Backup 1)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Maasranga TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://web.aynaott.com/
-https://tvsen6.aynaott.com/dzxhhhbsdgtuiolui/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-bangla-vision" tvg-name="Bangla Vision" tvg-logo="" group-title="Bangladesh",Bangla Vision
+https://nkafmbewiff.gpcdn.net/tile_4/master.m3u8
+#EXTINF:-1 tvg-id="aynaott-bangla-vision" tvg-name="Bangla Vision (Backup 1)" tvg-logo="" group-title="Bangladesh",Bangla Vision (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8
@@ -58,30 +57,31 @@ https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen5.aynaott.com/JHPxHAWonztVucyc4GzF/index.m3u8
-#EXTINF:-1 tvg-id="ChannelI.bd" tvg-name="Channel I (Backup 2)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Channel I (Backup 2)
+#EXTINF:-1 tvg-id="ChannelI.bd" tvg-name="Channel I (Backup 5)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Channel I (Backup 5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://tvsen3.b-cdn.net/qUud8Nxs/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-desh-tv" tvg-name="Desh TV (Backup 1)" tvg-logo="" group-title="Bangladesh",Desh TV (Backup 1)
+#EXTVLCOPT:http-referrer=https://www.jagobd.com/
+https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="aynaott-desh-tv" tvg-name="Desh TV" tvg-logo="" group-title="Bangladesh",Desh TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen6.aynaott.com/ryFkXfhmcgjfhfhfnf/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-ekhon-tv" tvg-name="Ekhon TV" tvg-logo="" group-title="Bangladesh",Ekhon TV
+#EXTINF:-1 tvg-id="EkhonTV.bd" tvg-name="Ekhon TV (Backup 2)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Ekhon TV (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://web.aynaott.com/
-https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-sa-tv" tvg-name="Sa TV (Backup 6)" tvg-logo="" group-title="Bangladesh",Sa TV (Backup 6)
+#EXTVLCOPT:http-referrer=https://www.jagobd.com/
+http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/index.m3u8
+#EXTINF:-1 tvg-id="aynaott-sa-tv" tvg-name="SA TV" tvg-logo="" group-title="Bangladesh",SA TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8
-#EXTINF:-1 tvg-id="GlobalTV.bd" tvg-name="Global TV (Backup 11)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Global TV (Backup 11)
+#EXTINF:-1 tvg-id="aynaott-global-tv" tvg-name="Global TV (Backup 10)" tvg-logo="" group-title="Bangladesh",Global TV (Backup 10)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://www.jagobd.com/
-http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/Global-tv.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="aynaott-atn-bangla" tvg-name="ATN Bangla (Backup 5)" tvg-logo="" group-title="Bangladesh",ATN Bangla (Backup 5)
+#EXTVLCOPT:http-referrer=https://web.aynaott.com/
+https://tvsen6.aynaott.com/y0q9eFAuquAfgjxdfhdhh/index.m3u8
+#EXTINF:-1 tvg-id="aynaott-atn-bangla" tvg-name="ATN Bangla (Backup 4)" tvg-logo="" group-title="Bangladesh",ATN Bangla (Backup 4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-mohona-tv" tvg-name="Mohona TV (Backup 2)" tvg-logo="" group-title="Bangladesh",Mohona TV (Backup 2)
+#EXTINF:-1 tvg-id="aynaott-mohona-tv" tvg-name="Mohona TV (Backup 3)" tvg-logo="" group-title="Bangladesh",Mohona TV (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen6.aynaott.com/tnuxfnunffynyunudn/index.m3u8
@@ -92,29 +92,25 @@ https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen6.aynaott.com/xdfhdjhfjjxxdxfjfgj/index.m3u8
-#EXTINF:-1 tvg-id="RTV.bd" tvg-name="RTV (Backup 7)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",RTV (Backup 7)
+#EXTINF:-1 tvg-id="RTV.bd" tvg-name="RTV" tvg-logo="" tvg-language="ben" group-title="Bangladesh",RTV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
-https://tvsen5.aynaott.com/ba47dHpDk3Se/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-boishakhi-tv" tvg-name="Boishakhi TV" tvg-logo="" group-title="Bangladesh",Boishakhi TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://web.aynaott.com/
-https://tvsen6.aynaott.com/cvnhkyoetRtWZM57/index.m3u8
+https://tvsen6.aynaott.com/rtv/index.m3u8
 #EXTINF:-1 tvg-id="DurontoTV.bd" tvg-name="Duronto TV (Backup 1)" tvg-logo="" tvg-language="ben" group-title="Unclassified",Duronto TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen5.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.fmp4.m3u8
-#EXTINF:-1 tvg-id="BanglaTV.bd" tvg-name="Bangla TV (Backup 1)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Bangla TV (Backup 1)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://drk6xq0vhn.gpcdn.net/hls/bangla_tv_hd.m3u8
-#EXTINF:-1 tvg-id="aynaott-bijoy-tv" tvg-name="Bijoy TV (Backup 1)" tvg-logo="" group-title="Bangladesh",Bijoy TV (Backup 1)
+#EXTINF:-1 tvg-id="aynaott-bangla-tv" tvg-name="Bangla TV (Backup 1)" tvg-logo="" group-title="Bangladesh",Bangla TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
-https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Sananda TV" tvg-logo="" group-title="Bangla (India)",Sananda TV
+https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8
+#EXTINF:-1 tvg-id="BijoyTV.bd" tvg-name="Bijoy TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Bijoy TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://27.124.71.27/Zee_Bangla/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="RajdhaniTV.bd" tvg-name="Rajdhani TV (Backup 3)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Rajdhani TV (Backup 3)
+https://drk6xq0vhn.gpcdn.net/hls/bijoy_tv.m3u8
+#EXTINF:-1 tvg-id="SanandaTV.in" tvg-name="Sananda (Backup 1)" tvg-logo="" tvg-language="ben" group-title="Bangla (India)",Sananda (Backup 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+http://27.124.71.27/Sun_Bangla/index.m3u8
+#EXTINF:-1 tvg-id="RajdhaniTV.bd" tvg-name="Rajdhani TV (Backup 1)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Rajdhani TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://drk6xq0vhn.gpcdn.net/hls/rajdhani_tv.m3u8
 #EXTINF:-1 tvg-id="deshitv.bd" tvg-name="Deshi TV" tvg-logo="" group-title="Bangladesh",Deshi TV
@@ -126,17 +122,16 @@ https://ekusheyserver.com/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8
 #EXTINF:-1 tvg-id="kids-5" tvg-name="Green TV" tvg-logo="" group-title="Kids & Animation",Green TV
 #EXTVLCOPT:http-user-agent=plaYtv/7.1.5 (Linux;Android 14) ExoPlayerLib/2.11.7
 https://greengold.cdn.runn.tv/greengold/stream/grngld/manifest/1.m3u8
-#EXTINF:-1 tvg-id="SangeetBangla.in" tvg-name="Sangeet Bangla (Backup 12)" tvg-logo="" group-title="Bangla Music",Sangeet Bangla (Backup 12)
+#EXTINF:-1 tvg-id="SangeetBangla.in" tvg-name="Sangeet Bangla (Backup 5)" tvg-logo="" group-title="Bangla Music",Sangeet Bangla (Backup 5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://web.aynaott.com/
-https://tvsen6.aynaott.com/hT5jHczt/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="aynaott-t-sports-hd" tvg-name="T Sports (Backup 1)" tvg-logo="" group-title="Sports",T Sports (Backup 1)
+https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/sangeet_bangla_66bdf2f6.m3u8
+#EXTINF:-1 tvg-id="aynaott-t-sports-hd" tvg-name="T Sports" tvg-logo="" group-title="Sports",T Sports
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8
-#EXTINF:-1 tvg-id="SonyMax.in@SD" tvg-name="Sony Max (Backup 2)" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",Sony Max (Backup 2)
+#EXTINF:-1 tvg-id="SonyMax.in@SD" tvg-name="Sony Max" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",Sony Max
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s.m3u8
+https://drk6xq0vhn.gpcdn.net/hls/set_max_hd_x9yw3tq7lm1rv5k.m3u8
 #EXTINF:-1 tvg-id="zee_cinema_hd" tvg-name="Zee Cinema (Backup 3)" tvg-logo="" group-title="Hindi Movies",Zee Cinema (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://drk6xq0vhn.gpcdn.net/hls/zee_cinema_hd_t4tm1xp7lv5fd9z.m3u8
@@ -149,8 +144,8 @@ http://cdn.pishow.tv/live/1169/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="And Pictures hd" tvg-logo="" group-title="Hindi Movies",And Pictures hd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=and_picturs_hd&sm=.m3u8
-#EXTINF:-1 tvg-id="AllTimeMovies.in@SD" tvg-name="All Time Movies" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",All Time Movies
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-id="AllTimeMovies.in@SD" tvg-name="All Time Movies" tvg-logo="" group-title="Hindi Movies",All Time Movies
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36
 https://fta.ektv.in/live/54/54_0.m3u8
 #EXTINF:-1 tvg-id="sony_max_2" tvg-name="Sony Max 2 (Backup 3)" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",Sony Max 2 (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
