@@ -29,6 +29,7 @@ CUSTOM_CHANNELS_FILE = Path("custom_channels.txt")
 DEAD_CHANNELS_BACKUP = Path("Dead_channels_backup.m3u")
 CUSTOM_PLAYLIST_FILE = Path("custom_playlist.m3u")
 SYNTH_PLAYLIST_FILE = Path("synthesized_channels.m3u")
+SYNTH_META_FILE = Path("synthesized_channels.json")
 STREAM_HISTORY_FILE = Path("stream_history.json")
 DISCOVERY_STATE_FILE = Path("discovery_engine_state.json")
 DASHBOARD_JSON_FILE = Path("dashboard_summary.json")
@@ -37,6 +38,9 @@ PLAYLIST_BACKUP_SNAPSHOT = Path(".playlist_last_good.m3u")
 
 HISTORY_WINDOW_SECONDS = 86400  # 24-hour rolling availability window
 MAX_BACKUPS_PER_CHANNEL = 50
+SYNTH_MAX_AGE_SECONDS = int(os.getenv("SYNTH_MAX_AGE_SECONDS", "7200"))
+SYNTH_EXPECTED_RUN_ID = os.getenv("SYNTH_RUN_ID", "").strip()
+SYNTH_FRESH_ONLY = os.getenv("SYNTH_FRESH_ONLY", "1").strip().lower() in ("1", "true", "yes")
 
 MIN_WORKERS = 40
 INITIAL_WORKERS = 85
@@ -247,8 +251,6 @@ HOST_SEMAPHORES = {}
 HOST_SEM_LOCK = threading.Lock()
 
 
-
-
 def get_memory_pressure_ratio():
     """Returns system memory usage ratio (0.0 to 1.0) on Linux runners to prevent OOM/network stalls."""
     try:
@@ -267,6 +269,7 @@ def get_memory_pressure_ratio():
     except Exception:
         pass
     return 0.0
+
 
 def get_host_semaphore(host):
     h = (host or "default").lower()
@@ -332,6 +335,74 @@ def http_get(url, headers=None, timeout=6, max_bytes=1_500_000):
         return r.read(max_bytes).decode("utf-8", errors="ignore")
 
 
+# ------------------------------------------------------------------ Freshness & Run Guard for Synthesized Scraper Output
+def is_synthesized_output_fresh():
+    """
+    Verifies whether synthesized_channels.m3u belongs to the current/fresh run
+    and is NOT a stale leftover artifact from a prior or failed run.
+    """
+    if not SYNTH_PLAYLIST_FILE.exists() or SYNTH_PLAYLIST_FILE.stat().st_size == 0:
+        return False
+
+    now_ts = time.time()
+    file_age = max(0.0, now_ts - SYNTH_PLAYLIST_FILE.stat().st_mtime)
+
+    meta_obj = {}
+    if SYNTH_META_FILE.exists():
+        try:
+            parsed_meta = json.loads(SYNTH_META_FILE.read_text(encoding="utf-8", errors="ignore"))
+            if isinstance(parsed_meta, dict):
+                meta_obj = parsed_meta
+        except Exception:
+            meta_obj = {}
+
+    run_id_in_file = str(
+        meta_obj.get("run_id")
+        or meta_obj.get("session_id")
+        or ""
+    ).strip()
+
+    if not run_id_in_file:
+        head_txt = SYNTH_PLAYLIST_FILE.read_text(encoding="utf-8", errors="ignore")[:1024]
+        m_rid = re.search(r"#\s*EXT-X-RUN-ID\s*:\s*([^\r\n]+)", head_txt, re.I)
+        if m_rid:
+            run_id_in_file = m_rid.group(1).strip()
+
+    if SYNTH_EXPECTED_RUN_ID:
+        if run_id_in_file != SYNTH_EXPECTED_RUN_ID:
+            log(
+                f"[Synth-Guard] Rejected {SYNTH_PLAYLIST_FILE}: run_id mismatch "
+                f"(got='{run_id_in_file or 'missing'}', expected='{SYNTH_EXPECTED_RUN_ID}')."
+            )
+            return False
+
+    gen_ts_raw = meta_obj.get("generated_ts") or meta_obj.get("timestamp_unix") or meta_obj.get("created_at")
+    effective_age = file_age
+    if gen_ts_raw is not None:
+        try:
+            gen_ts = float(gen_ts_raw)
+            if gen_ts > 0:
+                effective_age = max(0.0, now_ts - gen_ts)
+        except (TypeError, ValueError):
+            pass
+
+    if effective_age > SYNTH_MAX_AGE_SECONDS:
+        log(
+            f"[Synth-Guard] Rejected {SYNTH_PLAYLIST_FILE}: stale output "
+            f"(age={int(effective_age)}s > max={SYNTH_MAX_AGE_SECONDS}s)."
+        )
+        return False
+
+    if SYNTH_FRESH_ONLY and not run_id_in_file and gen_ts_raw is None and file_age > 900:
+        log(
+            f"[Synth-Guard] Rejected {SYNTH_PLAYLIST_FILE}: no run_id/generated_ts metadata "
+            f"and file age is {int(file_age)}s (SYNTH_FRESH_ONLY=1)."
+        )
+        return False
+
+    return True
+
+
 # ------------------------------------------------------------------ EPG & Channel Intelligence (Official DB)
 def fetch_official_channel_names():
     id_to_name = {}
@@ -371,6 +442,7 @@ def fetch_official_channel_names():
         log(f"[ChannelIntel] guides.json fetch info: {e}")
 
     return id_to_name, name_to_id, epg_channel_ids
+
 
 def looks_like_random_id(token_str):
     s = re.sub(r"\s+", "", token_str or "")
@@ -412,8 +484,6 @@ def clean_display_name(raw_name):
 
 
 # ------------------------------------------------------------------ URL converter & m3u parse
-
-
 def extract_url_and_headers(raw_url):
     """Splits raw M3U/VLC pipe URL into (clean_url_with_query, user_agent, referer)."""
     if not raw_url:
@@ -591,8 +661,6 @@ def parse_m3u(text, source):
     return out
 
 
-
-
 # ------------------------------------------------------------------ Advanced Channel Discovery Engine (Zero Paid API)
 GITHUB_DISCOVERY_QUERIES = [
     "iptv bangladesh m3u8",
@@ -658,11 +726,6 @@ def save_discovery_state(state):
 
 
 def discover_github_public_playlists(known_sources_set, state):
-    """
-    GitHub Auto Scanner (Free GitHub REST API, rate-limit safe):
-    Rotates 3 search queries per run to discover new public IPTV repositories & raw M3U/M3U8 playlists
-    without exhausting GitHub Actions free limits.
-    """
     discovered_urls = []
     h = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
     if GITHUB_TOKEN:
@@ -695,61 +758,8 @@ def discover_github_public_playlists(known_sources_set, state):
     return list(dict.fromkeys(discovered_urls))[:120]
 
 
-def expand_channels_from_discovered_domains(alive_candidates, known_domains_set):
-    """
-    Channel Expansion Engine & Domain Discovery:
-    Identifies newly discovered active streaming domains/broadcasters and probes standard sibling
-    playlist/index paths on those domains to uncover alternative streams & regional channels.
-    """
-    expanded = []
-    new_domains = set()
-    domain_sample_paths = defaultdict(list)
-
-    for c in alive_candidates:
-        u = c.get("url", "").split("|")[0].strip()
-        if not u.startswith("http"):
-            continue
-        parsed = urllib.parse.urlparse(u)
-        dom = parsed.netloc.lower()
-        if not dom or dom in DEAD_HOSTS:
-            continue
-        if dom not in known_domains_set:
-            new_domains.add(dom)
-        domain_sample_paths[dom].append((c, parsed))
-
-    # Probe up to 25 newly discovered domains for sibling playlists
-    for dom in list(new_domains)[:25]:
-        samples = domain_sample_paths.get(dom, [])
-        if not samples:
-            continue
-        sample_ch, parsed = samples[0]
-        base_root = f"{parsed.scheme}://{parsed.netloc}"
-        for probe_path in ("/playlist.m3u8", "/index.m3u8", "/live/playlist.m3u8", "/channels.m3u"):
-            probe_url = base_root + probe_path
-            expanded.append({
-                "name": sample_ch.get("name", dom),
-                "url": probe_url,
-                "tvg_id": "",
-                "group": sample_ch.get("group", "Others"),
-                "lang": sample_ch.get("lang", ""),
-                "source": "DomainExpansion",
-            })
-
-    return expanded, new_domains
-
-
-
 # ------------------------------------------------------------------ Regional Priority & Historical Discovery Comparison
-REGIONAL_PRIORITY_KEYWORDS = (
-    "bangladesh", "bdix", "bangla", "bengali", "kolkata", "calcutta",
-    "jagobd", "aynaott", "hindi", "bollywood", "india", "indian",
-    "sports", "cricket", "football", "kids", "cartoon", "animation",
-    "movie", "movies", "music", "documentary", "news"
-)
-
-
 def regional_discovery_score(candidate):
-    """Gives priority weight to Bangladesh, India/Bangla/Hindi, and core entertainment/sports/kids/informative feeds."""
     txt = f"{candidate.get('name', '')} {candidate.get('group', '')} {candidate.get('url', '')} {candidate.get('source', '')}".lower()
     score = 0
     for kw in ("bangladesh", "bdix", "jagobd", "aynaott", ".bd"):
@@ -758,14 +768,13 @@ def regional_discovery_score(candidate):
     for kw in ("bangla", "bengali", "kolkata", "calcutta", "hindi", "india", ".in"):
         if kw in txt:
             score += 20
-    for kw in ("sports", "cricket", "football", "kids", "cartoon", "movie", "movies", "music", "documentary"):
+    for kw in ("sports", "cricket", "football", "kids", "cartoon", "animation", "movie", "movies", "music", "documentary"):
         if kw in txt:
             score += 10
     return score
 
 
 def compare_with_historical_discovery(alive_channels, discovery_state):
-    """Compares currently active channels against historical discovery database to tag brand-new channels."""
     hist_keys = set(discovery_state.get("known_channel_keys", []))
     new_ch_items = []
     returning_ch_items = []
@@ -782,17 +791,10 @@ def compare_with_historical_discovery(alive_channels, discovery_state):
     return new_ch_items, returning_ch_items
 
 
-
 # ------------------------------------------------------------------ Phase 1 & Phase 2: Maximum Collection + Multi-Source Backup/Recovery
 def build_two_phase_database_and_backups(items, alive_channels, discovery_state):
-    """
-    Phase 1 (Maximum Collection): Stores all discovered streams in `all_discovered_streams` without deleting offline URLs.
-    Phase 2 (Intelligent Verification & Backup Registry): Builds `active_channels` and `backup_and_recovery`
-    lists, plus per-channel source status (`ACTIVE` / `OFFLINE`, `total_sources`, `active_sources`).
-    """
     now_str = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
 
-    # 1. All Discovered registry (persistent across runs; never wipes offline URLs)
     prev_discovered = discovery_state.get("all_discovered_streams") or {}
     if not isinstance(prev_discovered, dict):
         prev_discovered = {}
@@ -818,18 +820,15 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             "last_checked": now_str,
         }
 
-    # Keep bounded so state stays fast (< 2 MB)
     if len(prev_discovered) > 15000:
         kept_keys = list(prev_discovered.keys())[-15000:]
         prev_discovered = {k: prev_discovered[k] for k in kept_keys}
 
     discovery_state["all_discovered_streams"] = prev_discovered
 
-    # 2. Per-channel source map (Primary + Backups with ACTIVE / OFFLINE status)
     channel_sources_map = defaultdict(list)
     seen_ch_url = defaultdict(set)
 
-    # First add alive (Primary + Backup) entries
     for c in alive_channels:
         base_nm = re.sub(r"\s*\(Backup\s*\d+\)$", "", c.get("name", ""), flags=re.I).strip()
         ck = norm(base_nm) or base_nm.lower()
@@ -847,7 +846,6 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             "quality_score": c.get("quality_score", 0.0),
         })
 
-    # Also attach known offline/backup URLs for the same channel from items/all_discovered_streams
     for c in items:
         base_nm = re.sub(r"\s*\(Backup\s*\d+\)$", "", c.get("name", ""), flags=re.I).strip()
         ck = norm(base_nm) or base_nm.lower()
@@ -869,7 +867,6 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
     backup_and_recovery_list = []
 
     for ck, src_list in channel_sources_map.items():
-        # Ensure at most one Primary and ordered Backups
         prim = [s for s in src_list if s["role"] == "Primary"]
         bkps = [s for s in src_list if s["role"] != "Primary"]
         if not prim and bkps:
@@ -903,6 +900,7 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
         "channel_source_summary": channel_source_summary,
     }
 
+
 # ------------------------------------------------------------------ scrapers
 def extract_ayna_stream_url(payload):
     if not isinstance(payload, dict):
@@ -935,7 +933,6 @@ def extract_ayna_stream_url(payload):
     return ""
 
 
-
 # ------------------------------------------------------------------ TESTBOT V4: Deep Discovery, Domain Intelligence, Identity & Multi-Level Validation
 DISCOVERY_DB_FILE = Path("discovery_channels_db.json")
 REGIONAL_DB_FILE = Path("regional_channels_db.json")
@@ -945,7 +942,6 @@ DEEP_REPO_SCAN_CAP = int(os.getenv("DEEP_REPO_SCAN_CAP", "25"))
 
 
 def classify_multi_level_stream_status(raw_url, ok, reason, kbps, lat):
-    """Maps validation results to clear multi-level stream status codes."""
     if ok:
         if kbps >= 60.0 and lat <= 2.2:
             return "PLAYABLE_STABLE"
@@ -965,12 +961,6 @@ def classify_multi_level_stream_status(raw_url, ok, reason, kbps, lat):
 
 
 def deep_scan_github_repositories(state, gh_pause=None, max_repos=DEEP_REPO_SCAN_CAP):
-    """
-    Phase 2 Deep Repository Scanner:
-    - Recursively scans repo git trees for .m3u, .m3u8, .json, .txt playlist files
-    - Tracks scanned repos & branch/tree SHAs so unchanged repos aren't re-scanned blindly
-    - Rotates queries based on GitHub API rate-limit/pause state
-    """
     if gh_pause and time.time() < gh_pause.get("until", 0.0):
         return []
     if not GITHUB_TOKEN and os.getenv("ENABLE_GITHUB_DEEP_SCAN", "1").strip().lower() in ("0", "false", "no"):
@@ -1050,46 +1040,7 @@ def deep_scan_github_repositories(state, gh_pause=None, max_repos=DEEP_REPO_SCAN
     return list(dict.fromkeys(found_raw_urls))
 
 
-def discover_domain_intelligence_endpoints(alive_candidates, state):
-    """
-    Phase 2 Domain Intelligence Engine:
-    - Probes common playlist/JSON catalog/sitemap/API paths on active domains
-    - Reuses endpoint paths that previously yielded streams
-    """
-    learned_paths = list(dict.fromkeys(
-        (state.get("learned_endpoint_paths") or []) + [
-            "/playlist.m3u8", "/index.m3u8", "/live/playlist.m3u8", "/channels.m3u",
-            "/channels.json", "/streams.json", "/live.json", "/sitemap.xml",
-            "/api/channels", "/api/live", "/api/v1/channels",
-        ]
-    ))[:24]
-
-    domains = []
-    seen_d = set()
-    for c in alive_candidates:
-        u = (c.get("url") or "").split("|", 1)[0].strip()
-        if not u.startswith("http"):
-            continue
-        parsed = urllib.parse.urlparse(u)
-        dom = (parsed.netloc or "").lower()
-        if dom and dom not in seen_d and not is_host_in_cooldown(dom):
-            seen_d.add(dom)
-            domains.append((f"{parsed.scheme or 'https'}://{dom}", dom))
-
-    discovered_eps = []
-    for base_root, dom in domains[:20]:
-        for pth in learned_paths[:8]:
-            discovered_eps.append((dom, f"{base_root}{pth}"))
-    return discovered_eps
-
-
 def save_v4_databases_and_identities(all_items, alive_channels, discovery_state):
-    """
-    Phase 4 Databases & Channel Identity Engine:
-    - Discovery DB: stores all discovered channels (offline, active, unknown, blocked) without deletion
-    - Regional DB: groups channels by inferred language/region
-    - Channel Identity Registry: unifies same channel across aliases/URLs/headers
-    """
     now_str = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
     alive_set = {build_stream_identity_fingerprint(c.get("url", "")) for c in alive_channels if c.get("url")}
 
@@ -1181,11 +1132,6 @@ def save_v4_databases_and_identities(all_items, alive_channels, discovery_state)
 
 
 def archive_versioned_playlist_and_verify(alive_channels):
-    """
-    Phase 5 Versioned Backup & Sanity Verification:
-    - Archives a timestamped playlist snapshot & keeps latest 7 versions
-    - Runs sanity assertions on output playlist structure
-    """
     if not OUTPUT.exists() or OUTPUT.stat().st_size < 50:
         return False
     txt = OUTPUT.read_text(encoding="utf-8", errors="ignore")
@@ -1202,6 +1148,7 @@ def archive_versioned_playlist_and_verify(alive_channels):
     except Exception:
         pass
     return True
+
 
 def scrape_aynaott():
     base = "https://web.aynaott.com"
@@ -1351,7 +1298,6 @@ def format_jagobd_url(raw):
 
 
 def _unpack_js_eval(text_blob):
-    """Unpacks Dean Edwards style `eval(function(p,a,c,k,e,d){...}('...',a,c,'...'.split('|')))` if present."""
     unpacked_chunks = []
     for p_str, a_str, c_str, k_str in re.findall(
             r"eval\(function\(p,a,c,k,e,[dr]\)\{.*?\}\(\s*[\x27\"](.*?)[\x27\"]\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*[\x27\"](.*?)[\x27\"]\.split\(\s*[\x27\"]\|[\x27\"]\s*\)",
@@ -1500,7 +1446,6 @@ def scrape_jagobd():
                 if not ifr_clean.startswith("http"):
                     continue
 
-                # Check if iframe URL itself carries stream URL in query or path
                 streams.extend(extract_jagobd_streams_from_text(ifr_clean))
                 if streams:
                     break
@@ -1576,6 +1521,7 @@ def scrape_jagobd():
         log(f"[JagoBD] sample resolve info: {sample_err}")
     return res
 
+
 def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, discovery_metrics=None):
     if discovery_state is None:
         discovery_state = load_discovery_state()
@@ -1594,7 +1540,6 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
         except Exception as e:
             log(f"[DiscoveredSources] JSON read error: {e}")
 
-    # Continuous Discovery: include previously saved known_sources + newly discovered GitHub playlists
     upstream_urls.extend(discovery_state.get("known_sources", [])[-3000:])
     gh_new_feeds = discover_github_public_playlists(known_sources_set, discovery_state)
     deep_gh_feeds = deep_scan_github_repositories(discovery_state, gh_pause=None, max_repos=DEEP_REPO_SCAN_CAP)
@@ -1610,14 +1555,13 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
     except Exception:
         health_map = {}
 
-    # Automatic Source Ranking: sort feeds by highest historical `last_hits` and lowest `fails`
     def _feed_priority(u):
         info = health_map.get(u, {})
         return (-int(info.get("last_hits", 0) or 0), int(info.get("fails", 0) or 0))
 
     always_keep = {u for _, u in DIRECT_GLOBAL_FEEDS}
     now_ts_f = time.time()
-    RETRY_STALE_SECONDS = 21600  # Re-test previously failed/sleeping sources every 6 hours
+    RETRY_STALE_SECONDS = 21600
 
     def _is_source_eligible(src_u):
         if src_u in always_keep or src_u in gh_new_feeds:
@@ -1681,7 +1625,6 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
                 if len(chs) <= 4500:
                     for ch in chs:
                         ch["feed_url"] = u
-                        # Recursive Playlist Discovery: if an entry points to another .m3u/.m3u8 playlist index
                         sub_u = ch.get("url", "").split("|")[0].strip()
                         if depth < 2 and (sub_u.lower().endswith((".m3u", ".m3u8")) or "playlist" in sub_u.lower() or "gist" in u.lower() or any(p in u.lower() for p in ("pastebin", "rentry", "dpaste", "paste.ee"))) and sub_u != u:
                             with rec_lock:
@@ -1734,7 +1677,6 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
             if done_sources % 1000 == 0 or done_sources == total_sources:
                 log(f"[InternetSources] progress: {done_sources}/{total_sources} source checked | {len(res)} channel paoa gese")
 
-    # Follow newly discovered recursive playlists (depth=1)
     new_rec_urls = [ru for ru in recursive_discovered_feeds if ru not in set(all_urls)]
     if new_rec_urls:
         log(f"[RecursiveDiscovery] {len(new_rec_urls)} ti nested playlist link scan kora hocche...")
@@ -1775,6 +1717,7 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
 
     log(f"[InternetSources] mot {len(res)} ti candidate channel paoa gese (New sources today: +{new_sources_today})")
     return res
+
 
 def scrape_adaptive_repos():
     res = []
@@ -1937,13 +1880,6 @@ def _download_and_verify_segment(seg_url, headers, timeout=3.0):
 
 
 def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
-    """
-    4-Stage HLS Playback Verification:
-    Stage 1: Validate Master Playlist (#EXT-X-STREAM-INF) and resolve variant Media Playlist URL
-    Stage 2: Validate Media Playlist (#EXTINF segments, live stream without ENDLIST, valid encryption key)
-    Stage 3: Resolve actual TS/AAC/fMP4 media segment URL
-    Stage 4: Download segment bytes and verify binary playback structure & throughput
-    """
     if not check_hls_key(m3u8_text, base_url, headers, timeout=2.0):
         return False, 0.0
 
@@ -1951,7 +1887,6 @@ def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
     if "#ext-x-endlist" in low_master:
         return False, 0.0
 
-    # Stage 1: Master Playlist -> Variant Media Playlist
     if "#ext-x-stream-inf" in low_master:
         variant_urls = []
         raw_lines = [ln.strip() for ln in m3u8_text.splitlines() if ln.strip()]
@@ -1984,7 +1919,6 @@ def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
                     seg_lines = [ln.strip() for ln in media_txt.splitlines() if ln.strip() and not ln.strip().startswith("#")]
                     if not seg_lines:
                         continue
-                    # Stage 3 & 4: Verify first available TS/AAC/fMP4 segment
                     for seg_rel in seg_lines[:2]:
                         ok_s, kbps = _download_and_verify_segment(urllib.parse.urljoin(media_pl_url, seg_rel), headers, timeout=timeout)
                         if ok_s:
@@ -1993,7 +1927,6 @@ def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
                 continue
         return False, 0.0
 
-    # Stage 2: Direct Media Playlist -> TS/AAC/fMP4 Segment
     seg_candidates = [ln.strip() for ln in m3u8_text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
     if not seg_candidates:
         return False, 0.0
@@ -2004,6 +1937,74 @@ def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
         if ok_s:
             return True, kbps
     return False, 0.0
+
+
+def verify_deep_dash_and_speed(mpd_text, base_url, headers, timeout=3.0):
+    """
+    Resolves DASH BaseURL / SegmentTemplate into concrete segment URLs and verifies
+    actual media segment download + throughput instead of trusting MPD XML tags alone.
+    """
+    if not mpd_text or "<mpd" not in mpd_text.lower():
+        return False, 0.0
+    low_mpd = mpd_text.lower()
+    if any(drm in low_mpd for drm in ("urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed", "urn:uuid:9a04f079-9840-4286-ab92-e65be0885f95", "widevine", "playready", "cenc:pssh")):
+        return False, 0.0
+
+    # Extract top-level or adaptation/representation BaseURLs
+    base_urls = [
+        m.group(1).strip()
+        for m in re.finditer(r"<baseurl[^>]*>\s*([^<\s]+)\s*</baseurl>", mpd_text, re.I)
+        if m.group(1).strip()
+    ]
+    resolved_base = base_url
+    for bu in base_urls[:2]:
+        if not bu.lower().endswith(".mpd"):
+            resolved_base = urllib.parse.urljoin(resolved_base, bu)
+
+    rep_ids = re.findall(r"<representation[^>]*\bid=[\x27\"]([^\x27\"]+)[\x27\"]", mpd_text, re.I)
+    rep_id = rep_ids[0] if rep_ids else "1"
+
+    candidate_seg_urls = []
+    for tmpl_match in re.finditer(r"<segmenttemplate\b([^>]*)>", mpd_text, re.I):
+        attrs_blob = tmpl_match.group(1)
+
+        def _attr_val(k):
+            am = re.search(rf'\b{k}=[\x27"]([^\x27"]+)[\x27"]', attrs_blob, re.I)
+            return am.group(1).strip() if am else ""
+
+        start_num_raw = _attr_val("startnumber")
+        try:
+            start_num = int(start_num_raw) if start_num_raw else 1
+        except ValueError:
+            start_num = 1
+
+        init_tmpl = _attr_val("initialization")
+        media_tmpl = _attr_val("media")
+
+        for tmpl in (media_tmpl, init_tmpl):
+            if not tmpl:
+                continue
+            seg_name = tmpl.replace("$RepresentationID$", rep_id)
+            seg_name = re.sub(r"\$Number(?:%0(\d+)d)?\$", lambda mm: f"{start_num:0{int(mm.group(1))}d}" if mm.group(1) else str(start_num), seg_name)
+            seg_name = seg_name.replace("$Time$", "0").replace("$Bandwidth$", "1000000")
+            seg_full = urllib.parse.urljoin(resolved_base, seg_name)
+            if seg_full not in candidate_seg_urls:
+                candidate_seg_urls.append(seg_full)
+
+    # Fallback: check direct segment/media URLs inside MPD if no SegmentTemplate matched
+    if not candidate_seg_urls:
+        for bu in base_urls:
+            full_bu = urllib.parse.urljoin(base_url, bu)
+            if full_bu != base_url and re.search(r"\.(m4s|mp4|ts|aac)(\?|$)", full_bu, re.I):
+                candidate_seg_urls.append(full_bu)
+
+    for seg_u in candidate_seg_urls[:3]:
+        ok_s, kbps = _download_and_verify_segment(seg_u, headers, timeout=timeout)
+        if ok_s:
+            return True, kbps
+
+    return False, 0.0
+
 
 def check_stream(raw_url, timeout=CHECK_TIMEOUT):
     if not raw_url:
@@ -2068,9 +2069,9 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
                     return False, 0, "direct movie file", ua, "", 0.0
 
                 raw = r.read(32768)
+                lat = time.time() - t0
                 text_body = raw.decode("utf-8", errors="ignore")
                 low = text_body.strip().lower()
-                lat = time.time() - t0
 
                 if lat > MAX_MANIFEST_LATENCY:
                     return False, lat, "slow manifest (>2.8s)", ua, "", 0.0
@@ -2105,10 +2106,10 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
                     continue
 
                 if "<mpd" in low and "xmlns" in low:
-                    if len(raw) >= 400 and ("baseurl" in low or "segmenttemplate" in low or "adaptation" in low):
-                        return True, lat, "ok", ua, "", 120.0
-                    reason = "invalid/empty DASH MPD"
-                    continue
+                    ok_dash, kbps_dash = verify_deep_dash_and_speed(text_body, final_url, headers, timeout=3.0)
+                    if ok_dash:
+                        return True, lat, "ok", ua, "", kbps_dash
+                    return False, 0, "invalid/dead DASH segment", ua, "", 0.0
                 if raw and raw[0] == 0x47:
                     return False, 0, "raw ts stream (not m3u8)", ua, "", 0.0
                 if ".ts" in final_url.lower():
@@ -2174,7 +2175,6 @@ def load_checkpoint():
 
 
 def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_created_at):
-    """Checks remaining unchecked channels using Dynamic Worker Management (60-140 adaptive threads), saves checkpoints, and pauses cleanly before timeout."""
     total = len(channels)
     already_done = sum(1 for c in channels if c.get("checked"))
     remaining = [c for c in channels if not c.get("checked")]
@@ -2233,6 +2233,7 @@ def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_
     dead = Counter(c["reason"] for c in channels if c.get("checked") and not c.get("alive") and c.get("reason"))
     log("Slow/Dead/Invalid er karon: " + ", ".join(f"{k}: {v}" for k, v in dead.most_common(8)))
     return paused
+
 
 # ------------------------------------------------------------------ canonical name normalization & deduplication
 NOISE = {
@@ -2693,25 +2694,6 @@ def classify_by_language_and_name(c):
     return "DROP"
 
 
-def dedupe_by_name(chs, limit):
-    specific = {g for g, _c, _l in COMBOS}
-
-    def rank(c):
-        g = c["group"]
-        return (0 if g in specific else 1 if g in GROUP_ORDER else 2,
-                round(c.get("latency", 99), 2),
-                -c.get("kbps", 0),
-                SOURCE_RANK.get(c["source"], 9))
-
-    kept, count = set(), {}
-    for c in sorted(chs, key=rank):
-        key = (c["group"], norm(c["name"]) or c["name"].lower())
-        if count.get(key, 0) < limit:
-            count[key] = count.get(key, 0) + 1
-            kept.add(id(c))
-    return [c for c in chs if id(c) in kept]
-
-
 # ------------------------------------------------------------------ source health & sleeping pool sync
 def update_source_health(checked_feed_urls, all_candidate_items):
     if not checked_feed_urls:
@@ -2822,6 +2804,7 @@ def write_playlist(channels, target_path=OUTPUT):
         lines.append(clean_url)
     target_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+
 def write_source_report(alive):
     by_source = defaultdict(list)
     by_domain = defaultdict(list)
@@ -2875,15 +2858,6 @@ def load_missing_priority_keys():
     return keys
 
 
-def is_priority_missing_channel(ch):
-    m_keys = load_missing_priority_keys()
-    if not m_keys:
-        return False
-    nk = norm(ch.get("name", ""))
-    return bool(nk and nk in m_keys)
-
-
-MAX_DEAD_RETRY_RUNS = 3
 DEAD_RETRY_STATE = Path("dead_retry_state.json")
 
 
@@ -2956,7 +2930,6 @@ def load_existing_playlist_candidates():
 
 
 def get_unified_dead_backup_candidates():
-    """Loads and merges all legacy dead backup files into a single deduplicated registry."""
     merged = []
     seen_fp = set()
     for p, tag in (
@@ -3141,17 +3114,7 @@ def _sync_custom_playlist_and_missing_run(alive_channels, checked_items, id_to_n
         log(f"[DeadBackup-Cleaned] {len(moved_custom_urls)} ti sochol link {DEAD_CHANNELS_BACKUP} theke custom playlist e sthanantor kora holo.")
 
 
-
-
-
-
 def apply_category_level_recovery(alive_channels, all_items):
-    """
-    Category-Level Recovery System (TestBot V3):
-    - If Bangladesh drops by >=50% vs previous playlist, restores missing Bangladesh channels.
-    - If Hindi Movies drops by >=50%, emits a clear CategoryAlert and restores missing Hindi Movies channels.
-    - If any category becomes completely empty (0) while previously non-empty, restores prior category entries.
-    """
     if not PLAYLIST_BACKUP_SNAPSHOT.exists():
         return alive_channels
 
@@ -3214,6 +3177,7 @@ def apply_category_level_recovery(alive_channels, all_items):
         return list(alive_channels) + recovered_additions
     return alive_channels
 
+
 # ------------------------------------------------------------------ TestBot V2: Multi-Time Validator, Ranking, Recovery & Dashboard
 PREMIUM_BRAND_RE = re.compile(
     r"\b(hbo|star sports|sony ten|sony sports|ten sports|t sports|willow|eurosport|"
@@ -3226,7 +3190,6 @@ PREMIUM_BRAND_RE = re.compile(
 
 
 def create_playlist_snapshot():
-    """Creates a safe pre-run snapshot of playlist.m3u for automatic rollback recovery."""
     try:
         if OUTPUT.exists() and OUTPUT.stat().st_size > 200:
             PLAYLIST_BACKUP_SNAPSHOT.write_bytes(OUTPUT.read_bytes())
@@ -3235,7 +3198,6 @@ def create_playlist_snapshot():
 
 
 def restore_playlist_snapshot():
-    """Restores previous good playlist.m3u if current run fails or produces broken output."""
     try:
         if PLAYLIST_BACKUP_SNAPSHOT.exists() and PLAYLIST_BACKUP_SNAPSHOT.stat().st_size > 200:
             OUTPUT.write_bytes(PLAYLIST_BACKUP_SNAPSHOT.read_bytes())
@@ -3244,6 +3206,14 @@ def restore_playlist_snapshot():
     except Exception as e:
         log(f"[Recovery] Restore error: {e}")
     return False
+
+
+def cleanup_playlist_snapshot():
+    """Removes snapshot only after all outputs and final verifications succeed."""
+    try:
+        PLAYLIST_BACKUP_SNAPSHOT.unlink(missing_ok=True)
+    except Exception as e:
+        log(f"[Recovery] Snapshot cleanup warning: {e}")
 
 
 def load_stream_history():
@@ -3257,19 +3227,10 @@ def load_stream_history():
 
 
 def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
-    """
-    Intelligent Recovery Engine & Multi-Time Validator:
-    1. Updates 24-hour rolling check history (3-5 runs) & computes 0-100 Stream Quality Score.
-    2. Smart Primary/Backup Failover: If previous Primary is Offline or Slow, automatically promotes
-       the highest-scoring Working Backup (e.g., Backup 2) to Primary.
-    3. Self-Healing Primary Restoration: If an old Primary comes back online later, evaluates its
-       Quality Score & 24h stability and restores it to Primary only when it outperforms the active stream.
-    """
     now_ts = time.time()
     cutoff_ts = now_ts - HISTORY_WINDOW_SECONDS
     history = load_stream_history()
 
-    # Load previous active primary URL per (group, canonical_name) from snapshot or history metadata
     prev_primary_by_channel = {}
     if PLAYLIST_BACKUP_SNAPSHOT.exists():
         try:
@@ -3334,14 +3295,12 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
             if chks else float(c.get("latency") or 1.5)
         )
 
-        # Multi-Time Stability Gate (3-5 checks): drop chronically unstable streams
         if total_c >= 3 and avail_ratio < 0.60:
             continue
 
         tid = clean_tvg_id(c.get("tvg_id", "")).lower()
         has_epg = bool(tid and (tid in epg_channel_ids or tid.split("@")[0] in epg_channel_ids))
 
-        # Stream Quality Score (0 to 100 scale, without resolution detection)
         avail_score = avail_ratio * 40.0
         speed_score = min(avg_kbps / 10.0, 25.0)
         latency_score = max(0.0, 15.0 - (avg_lat * 5.0))
@@ -3380,19 +3339,14 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
             prev_prim_cand = next((x for x in cands_sorted if x.get("clean_url") == prev_prim_u), None)
 
             if prev_prim_cand is None:
-                # Previous Primary went Offline -> Backup automatically promoted to Primary
                 promoted_backups_cnt += 1
             elif prev_prim_cand.get("clean_url") != top_cand.get("clean_url"):
-                # Previous Primary is alive, check if it is Slow/degraded vs Best Backup,
-                # or if it recovered with strong quality & stability (within 4 pts of top candidate)
                 score_gap = top_cand.get("quality_score", 0.0) - prev_prim_cand.get("quality_score", 0.0)
                 if prev_prim_cand.get("latency", 99.0) <= 1.8 and prev_prim_cand.get("kbps", 0.0) >= 40.0 and score_gap <= 4.0:
-                    # Recovered old Primary has good quality -> keep/restore as Primary
                     cands_sorted.remove(prev_prim_cand)
                     cands_sorted.insert(0, prev_prim_cand)
                     restored_primaries_cnt += 1
                 else:
-                    # Old Primary is Slow/degraded -> promote faster Working Backup to Primary
                     promoted_backups_cnt += 1
 
         chosen = cands_sorted[: 1 + MAX_BACKUPS_PER_CHANNEL]
@@ -3414,8 +3368,8 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
 
     return ranked_final
 
+
 def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_state=None, discovery_metrics=None, raw_pool_count=0, recovered_count=0):
-    """Generates dashboard_summary.json and updates README.md with Live Monitoring & Discovery Dashboard."""
     if discovery_state is None:
         discovery_state = load_discovery_state()
     if discovery_metrics is None:
@@ -3462,7 +3416,6 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
         daily_seen.pop(old_d, None)
     discovery_state["daily_seen_tracker"] = daily_seen
 
-    # Count failed sources from source_health.json
     failed_sources_cnt = 0
     try:
         if HEALTH_FILE.exists():
@@ -3482,7 +3435,6 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
     total_channels_found = max(raw_pool_count, len(items), actual_pl_count)
     duplicate_channels_cnt = max(0, raw_pool_count - len(items))
 
-    # Update daily discovery history
     daily_hist = discovery_state.get("daily_history") or {}
     daily_hist[today_str] = {
         "new_sources": new_sources_today,
@@ -3490,7 +3442,6 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
         "active_channels": actual_pl_count,
         "recovered_channels": recovered_count,
     }
-    # Keep last 30 days of discovery history
     for old_day in sorted(daily_hist.keys())[:-30]:
         daily_hist.pop(old_day, None)
     discovery_state["daily_history"] = daily_hist
@@ -3589,7 +3540,6 @@ def ensure_repo_gitignore():
         "__pycache__/",
         "*.pyc",
         "check_checkpoint.json",
-        # Persistent state files are tracked across runs for 24h stability & historical recovery
         "analyzed_scripts_report.json",
         "synthesized_channels.json",
         "synthesized_channel_scraper_full.txt",
@@ -3657,20 +3607,14 @@ def main():
                 dl["from_dead_recovery"] = True
             pool.extend(dead_retry_links)
 
-        synth_script_path = Path("synthesized_channel_scraper.py")
-        if synth_script_path.exists():
-            try:
-                import subprocess
-                log("[Synth-Engine] Running synthesized_channel_scraper.py before main pool merge...")
-                subprocess.run([sys.executable, str(synth_script_path)], timeout=600, check=False)
-            except Exception as e:
-                log(f"[Synth-Engine] Execution warning: {e}")
-
-        if SYNTH_PLAYLIST_FILE.exists():
+        # Scraper is invoked once in Workflow; Main Engine only consumes verified fresh output
+        if is_synthesized_output_fresh():
             synth_links = load_m3u_candidates_from_path(SYNTH_PLAYLIST_FILE, source_tag="SynthesizedScraper")
             if synth_links:
-                log(f"[Synth-Pool] {SYNTH_PLAYLIST_FILE} theke {len(synth_links)} ti link check-pool e neya holo.")
+                log(f"[Synth-Pool] Fresh {SYNTH_PLAYLIST_FILE} theke {len(synth_links)} ti link check-pool e neya holo.")
                 pool.extend(synth_links)
+        else:
+            log(f"[Synth-Pool] No fresh {SYNTH_PLAYLIST_FILE} found for current run; skipping stale/missing output.")
 
         priority_keys = load_missing_priority_keys() | {norm(n) for n in load_custom_channel_names() if norm(n)}
         if priority_keys:
@@ -3784,8 +3728,6 @@ def main():
     cnt = Counter(c["group"] for c in alive)
     log("Language & Category wise high-speed channel: " + ", ".join(f"{g}: {n}" for g, n in cnt.most_common()))
 
-    # Separate dead/slow links from this check cycle and track retry attempts.
-    # Drop HTTP 401/403 unauthorized links immediately so expired credentials don't bloat dead backup.
     retry_state = load_dead_retry_state()
     alive_clean_urls = {clean_stream_url(c["url"].split("|")[0].strip()) for c in alive}
     for au in alive_clean_urls:
@@ -3846,13 +3788,13 @@ def main():
     else:
         DEAD_LINKS_BACKUP.unlink(missing_ok=True)
 
+    # Keep snapshot until after category recovery, playlist write, dashboard, and final verification
     alive = apply_category_level_recovery(alive, items)
     write_playlist(alive, OUTPUT)
     sync_custom_playlist_and_missing(alive, items, id_to_name)
     write_source_report(alive)
 
     CHECKPOINT_FILE.unlink(missing_ok=True)
-    PLAYLIST_BACKUP_SNAPSHOT.unlink(missing_ok=True)
 
     two_phase_info = build_two_phase_database_and_backups(items, alive, discovery_state)
     discovery_metrics["all_discovered_total"] = two_phase_info["all_discovered_count"]
@@ -3878,10 +3820,14 @@ def main():
         recovered_count=recovered_count,
     )
     save_v4_databases_and_identities(items, alive, discovery_state)
+
     if not archive_versioned_playlist_and_verify(alive):
         log("[V4-Verify] Playlist sanity check failed -> restoring previous good snapshot.")
         restore_playlist_snapshot()
         return 1
+
+    # Snapshot removed only after all outputs and final verification pass
+    cleanup_playlist_snapshot()
     log(f"{OUTPUT} e {len(alive)} ta high-speed channel ebong {SOURCE_REPORT} save hoise (Total time: {elapsed // 60}m {elapsed % 60}s)")
     return 0
 
