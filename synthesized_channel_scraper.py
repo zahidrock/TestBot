@@ -1,8 +1,8 @@
 """
-Autonomous Synthesized Channel Scraper (V6 — Multi-Format Discovery + 3-Step Stream Verification)
+Autonomous Synthesized Channel Scraper (V7 — Multi-Format Discovery + Strict End-to-End Segment Verification)
 - Multi-format extraction: M3U8, TS, MPD, JSON/API fields, Base64/Escaped JS, Nested M3U8, M3U #EXTINF
 - Auto Categorization & Language/Region detection
-- 3-Step Verification: HTTP Status + Retry -> HLS Master/Media/MPD Validation -> Segment Availability Check
+- Strict Verification: Direct TS binary check | HLS Master -> Media Playlist -> Segment check | DASH MPD -> Segment check
 """
 import base64
 import json
@@ -12,6 +12,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -25,6 +26,7 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 LEARNED_SCRAPE_ENDPOINTS = [
+  "https://api.telegram.org/bot",
   "http://drewlive24.duckdns.org",
   "https://thetvapp.to",
   "https://tinyurl.com/DrewLive002-epg",
@@ -182,7 +184,7 @@ def infer_channel_name(stream_url, fallback_idx):
         pass
     return f"Channel {fallback_idx}"
 
-def _open_stream_url(target_url, timeout=5.5, retries=1):
+def _open_stream_url(target_url, timeout=6.0, retries=1):
     headers = {"User-Agent": DEFAULT_UA, "Accept": "*/*"}
     for attempt in range(retries + 1):
         try:
@@ -204,15 +206,32 @@ def _open_stream_url(target_url, timeout=5.5, retries=1):
             return None
     return None
 
-def _check_segment_available(seg_url, timeout=3.5):
+def _is_valid_media_chunk(chunk):
+    if not chunk or len(chunk) < 16:
+        return False
+    head_str = chunk[:256].lstrip().lower()
+    if head_str.startswith((b"<!doctype", b"<html", b"<?xml", b"<error", b"{")):
+        return False
+    if chunk[0] == 0x47:
+        return True
+    if len(chunk) >= 8 and chunk[4:8] in (b"ftyp", b"styp", b"sidx", b"moof", b"moov", b"mdat"):
+        return True
+    if chunk[0] == 0xFF and (chunk[1] & 0xF0) == 0xF0:
+        return True
+    if chunk[:3] == b"ID3":
+        return True
+    non_ascii = sum(1 for b in chunk[:512] if b >= 0x80 or b < 0x09)
+    return non_ascii >= 8
+
+def _check_segment_available(seg_url, timeout=4.0):
     if not seg_url or not seg_url.startswith(("http://", "https://")):
         return False
     resp = _open_stream_url(seg_url, timeout=timeout, retries=1)
     if not resp:
         return False
     try:
-        chunk = resp.read(2048)
-        return len(chunk) > 0
+        chunk = resp.read(4096)
+        return _is_valid_media_chunk(chunk)
     except Exception:
         return False
     finally:
@@ -221,33 +240,138 @@ def _check_segment_available(seg_url, timeout=3.5):
         except Exception:
             pass
 
-def _extract_first_media_entry(playlist_text, playlist_url):
-    variant_m3u8 = ""
-    segment_url = ""
+def _extract_hls_entries(playlist_text, playlist_url):
+    variant_urls = []
+    segment_urls = []
     lines = [ln.strip() for ln in playlist_text.splitlines() if ln.strip()]
-    for idx, ln in enumerate(lines):
+    expect_variant = False
+    expect_segment = False
+    for ln in lines:
         if ln.startswith("#"):
+            up = ln.upper()
+            if up.startswith("#EXT-X-STREAM-INF"):
+                expect_variant = True
+                expect_segment = False
+            elif up.startswith("#EXTINF"):
+                expect_segment = True
+                expect_variant = False
+            elif up.startswith("#EXT-X-MAP:"):
+                m_uri = re.search(r"URI=\"([^\"]+)\"", ln, re.I)
+                if m_uri:
+                    init_u = clean_and_resolve_url(m_uri.group(1), playlist_url)
+                    if init_u and init_u not in segment_urls:
+                        segment_urls.append(init_u)
             continue
         resolved = clean_and_resolve_url(ln, playlist_url)
         if not resolved:
+            expect_variant = False
+            expect_segment = False
             continue
-        prev_tag = lines[idx - 1].upper() if idx > 0 and lines[idx - 1].startswith("#") else ""
-        if "#EXT-X-STREAM-INF" in prev_tag or ".m3u8" in resolved.lower().split("?")[0]:
-            if not variant_m3u8:
-                variant_m3u8 = resolved
-        elif not segment_url:
-            segment_url = resolved
-    return variant_m3u8, segment_url
+        path_low = resolved.lower().split("?")[0]
+        if expect_variant or path_low.endswith(".m3u8"):
+            if resolved not in variant_urls:
+                variant_urls.append(resolved)
+        elif expect_segment or not path_low.endswith(".m3u"):
+            if resolved not in segment_urls:
+                segment_urls.append(resolved)
+        expect_variant = False
+        expect_segment = False
+    return variant_urls, segment_urls
 
-def verify_stream_3step(stream_url, timeout=5.5):
+def _resolve_dash_template(template, rep_id="", number=1, time_val=0, bandwidth=""):
+    out = template.replace("$RepresentationID$", rep_id)
+    out = out.replace("$Bandwidth$", str(bandwidth or "1000000"))
+    def _fmt_sub(match):
+        var_name = match.group(1)
+        width = int(match.group(2) or 1)
+        val = number if var_name == "Number" else time_val
+        return f"{val:0{width}d}"
+    out = re.sub(r"\$(Number|Time)(?:%0(\d+)d)?\$", _fmt_sub, out)
+    out = out.replace("$$", "$")
+    return out
+
+def _extract_dash_probe_segments(mpd_text, mpd_url):
+    probe_urls = []
+    try:
+        xml_clean = re.sub(r"\sxmlns(?:[:a-zA-Z0-9_-]+)?=\"[^\"]+\"", "", mpd_text, count=10)
+        root = ET.fromstring(xml_clean)
+    except Exception:
+        return probe_urls
+    mpd_base = mpd_url
+    top_base_el = root.find("BaseURL")
+    if top_base_el is not None and (top_base_el.text or "").strip():
+        mpd_base = clean_and_resolve_url(top_base_el.text.strip(), mpd_url) or mpd_url
+    for period in root.findall(".//Period"):
+        p_base = mpd_base
+        p_base_el = period.find("BaseURL")
+        if p_base_el is not None and (p_base_el.text or "").strip():
+            p_base = clean_and_resolve_url(p_base_el.text.strip(), p_base) or p_base
+        for aset in period.findall(".//AdaptationSet"):
+            a_base = p_base
+            a_base_el = aset.find("BaseURL")
+            if a_base_el is not None and (a_base_el.text or "").strip():
+                a_base = clean_and_resolve_url(a_base_el.text.strip(), a_base) or a_base
+            aset_tmpl = aset.find("SegmentTemplate")
+            aset_slist = aset.find("SegmentList")
+            for rep in aset.findall(".//Representation"):
+                rep_id = (rep.attrib.get("id") or "1").strip()
+                bw = (rep.attrib.get("bandwidth") or "1000000").strip()
+                r_base = a_base
+                r_base_el = rep.find("BaseURL")
+                if r_base_el is not None and (r_base_el.text or "").strip():
+                    cand_r_base = clean_and_resolve_url(r_base_el.text.strip(), a_base)
+                    if cand_r_base:
+                        r_base = cand_r_base
+                        if any(r_base.lower().split("?")[0].endswith(ext) for ext in (".mp4", ".m4s", ".webm", ".ts")):
+                            if r_base not in probe_urls:
+                                probe_urls.append(r_base)
+                tmpl = rep.find("SegmentTemplate")
+                if tmpl is None:
+                    tmpl = aset_tmpl
+                if tmpl is not None:
+                    start_num = int(tmpl.attrib.get("startNumber") or 1)
+                    first_time = 0
+                    s_node = tmpl.find(".//SegmentTimeline/S")
+                    if s_node is not None and s_node.attrib.get("t"):
+                        first_time = int(s_node.attrib["t"])
+                    init_attr = (tmpl.attrib.get("initialization") or "").strip()
+                    media_attr = (tmpl.attrib.get("media") or "").strip()
+                    if init_attr:
+                        init_rel = _resolve_dash_template(init_attr, rep_id=rep_id, number=start_num, time_val=first_time, bandwidth=bw)
+                        u_init = clean_and_resolve_url(init_rel, r_base)
+                        if u_init and u_init not in probe_urls:
+                            probe_urls.append(u_init)
+                    if media_attr:
+                        media_rel = _resolve_dash_template(media_attr, rep_id=rep_id, number=start_num, time_val=first_time, bandwidth=bw)
+                        u_media = clean_and_resolve_url(media_rel, r_base)
+                        if u_media and u_media not in probe_urls:
+                            probe_urls.append(u_media)
+                slist = rep.find("SegmentList")
+                if slist is None:
+                    slist = aset_slist
+                if slist is not None:
+                    init_el = slist.find("Initialization")
+                    if init_el is not None and init_el.attrib.get("sourceURL"):
+                        u_init = clean_and_resolve_url(init_el.attrib["sourceURL"], r_base)
+                        if u_init and u_init not in probe_urls:
+                            probe_urls.append(u_init)
+                    for seg_el in slist.findall("SegmentURL")[:2]:
+                        if seg_el.attrib.get("media"):
+                            u_seg = clean_and_resolve_url(seg_el.attrib["media"], r_base)
+                            if u_seg and u_seg not in probe_urls:
+                                probe_urls.append(u_seg)
+                if len(probe_urls) >= 4:
+                    return probe_urls[:4]
+    return probe_urls[:4]
+
+def verify_stream_3step(stream_url, timeout=6.0):
     if not stream_url or not stream_url.startswith(("http://", "https://")):
         return False, "invalid_url"
-    # Step 1: HTTP Status Check with retry
     resp = _open_stream_url(stream_url, timeout=timeout, retries=1)
     if not resp:
         return False, "http_unreachable"
     try:
-        sample = resp.read(65536)
+        sample = resp.read(131072)
     except Exception:
         return False, "read_error"
     finally:
@@ -257,49 +381,71 @@ def verify_stream_3step(stream_url, timeout=5.5):
             pass
     if not sample:
         return False, "empty_response"
-    if sample[0] == 0x47:
-        return True, "verified_ts"
+    if sample[0] == 0x47 and _is_valid_media_chunk(sample):
+        return True, "verified_direct_ts"
     txt = sample.decode("utf-8", errors="ignore")
     low = txt.lower()
-    if "#ext-x-endlist" in low:
-        return False, "vod_endlist"
-    if any(k in low for k in ("sample-aes", "widevine", "playready")):
+    if any(k in low for k in ("sample-aes", "widevine", "playready", "cenc:default_kid")):
         return False, "drm_protected"
-    if "<mpd" in low and ("<period" in low or "<representation" in low or "</mpd>" in low):
-        return True, "verified_mpd"
-    # Step 2: HLS Playlist Validation (Master -> Media resolution)
+    if "<mpd" in low:
+        if "type=\"static\"" in low or "type='static'" in low:
+            return False, "dash_static_vod"
+        dash_segments = _extract_dash_probe_segments(txt, stream_url)
+        if not dash_segments:
+            return False, "dash_no_segment_url"
+        for seg_u in dash_segments[:3]:
+            if _check_segment_available(seg_u, timeout=4.0):
+                return True, "verified_dash_segment"
+        return False, "dash_segment_unavailable"
     if "#extm3u" in low:
-        variant_url, seg_url = _extract_first_media_entry(txt, stream_url)
-        if variant_url and not seg_url:
-            v_resp = _open_stream_url(variant_url, timeout=timeout, retries=1)
-            if not v_resp:
-                return False, "variant_unreachable"
-            try:
-                v_sample = v_resp.read(65536)
-            except Exception:
-                return False, "variant_read_error"
-            finally:
+        if "#ext-x-endlist" in low:
+            return False, "hls_vod_endlist"
+        variant_urls, seg_urls = _extract_hls_entries(txt, stream_url)
+        if variant_urls and not seg_urls:
+            last_variant_err = "hls_variant_unreachable"
+            for var_u in variant_urls[:2]:
+                v_resp = _open_stream_url(var_u, timeout=timeout, retries=1)
+                if not v_resp:
+                    continue
                 try:
-                    v_resp.close()
+                    v_sample = v_resp.read(131072)
                 except Exception:
-                    pass
-            v_txt = v_sample.decode("utf-8", errors="ignore")
-            v_low = v_txt.lower()
-            if "#ext-x-endlist" in v_low:
-                return False, "variant_vod_endlist"
-            if any(k in v_low for k in ("sample-aes", "widevine", "playready")):
-                return False, "variant_drm"
-            _, seg_url = _extract_first_media_entry(v_txt, variant_url)
-        # Step 3: Segment Availability Check
-        if seg_url:
-            if _check_segment_available(seg_url, timeout=3.5):
-                return True, "verified_hls_segment"
-            return False, "segment_unavailable"
-        if any(tag in low for tag in ("#extinf", "#ext-x-targetduration", "#ext-x-stream-inf")):
-            return True, "verified_hls_manifest"
+                    last_variant_err = "hls_variant_read_error"
+                    continue
+                finally:
+                    try:
+                        v_resp.close()
+                    except Exception:
+                        pass
+                v_txt = v_sample.decode("utf-8", errors="ignore")
+                v_low = v_txt.lower()
+                if "#extm3u" not in v_low:
+                    last_variant_err = "hls_variant_not_m3u8"
+                    continue
+                if "#ext-x-endlist" in v_low:
+                    last_variant_err = "hls_variant_vod"
+                    continue
+                if any(k in v_low for k in ("sample-aes", "widevine", "playready")):
+                    last_variant_err = "hls_variant_drm"
+                    continue
+                _, v_segs = _extract_hls_entries(v_txt, var_u)
+                if not v_segs:
+                    last_variant_err = "hls_media_playlist_no_segments"
+                    continue
+                for s_u in v_segs[:2]:
+                    if _check_segment_available(s_u, timeout=4.0):
+                        return True, "verified_hls_master_to_segment"
+                last_variant_err = "hls_variant_segment_unavailable"
+            return False, last_variant_err
+        if seg_urls:
+            for s_u in seg_urls[:2]:
+                if _check_segment_available(s_u, timeout=4.0):
+                    return True, "verified_hls_media_segment"
+            return False, "hls_segment_unavailable"
+        return False, "hls_no_playable_segments"
     return False, "not_valid_stream"
 
-def is_stream_playable_hls(stream_url, timeout=5.5):
+def is_stream_playable_hls(stream_url, timeout=6.0):
     ok, _reason = verify_stream_3step(stream_url, timeout=timeout)
     return ok
 
@@ -362,7 +508,7 @@ def extract_channels_from_endpoint(ep_url):
     return results, None
 
 def main():
-    log(f"[SynthScraper V6] {len(LEARNED_SCRAPE_ENDPOINTS)} ti learned endpoint theke channel collect hocche...")
+    log(f"[SynthScraper V7] Collecting channels from {len(LEARNED_SCRAPE_ENDPOINTS)} learned endpoints...")
     raw_candidates = []
     seen_u = set()
     err_counter = Counter()
@@ -428,7 +574,7 @@ def main():
     OUT_SYNTH_M3U.write_text("\n".join(m3u_lines) + "\n", encoding="utf-8")
     err_summary = ", ".join(f"{k}:{v}" for k, v in err_counter.most_common(5)) or "none"
     log(
-        f"[SynthScraper V6] Working endpoints: {working_endpoints}/{len(LEARNED_SCRAPE_ENDPOINTS)} | "
+        f"[SynthScraper V7] Working endpoints: {working_endpoints}/{len(LEARNED_SCRAPE_ENDPOINTS)} | "
         f"Playable verified: {len(verified_channels)}/{len(raw_candidates)} | "
         f"Saved {len(final_list)} categorized channels to {OUT_SYNTH_M3U} | Errors: {err_summary}"
     )

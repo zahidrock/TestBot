@@ -526,5 +526,173 @@
     "consecutive_low": 1,
     "status": "Active",
     "last_updated": "2026-12-09 00:21:44"
+  },
+  "github:Mrbotrx/BDXI_KB": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:amazeyourself/m3u": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:Mrbotrx/BD-OTT-PLAYLIST": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:tunnabri-ops/bdstreamhub-admin": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:saeidrahmanbd/BDIX-IPTV": {
+    "active_hits": 2,
+    "total_checks": 8,
+    "reliability": 0.25,
+    "priority_weight": 0.4,
+    "last_updated": 1796812857.6110795
+  },
+  "github:abusaeeidx/Mrgify-BDIX-IPTV": {
+    "active_hits": 1,
+    "total_checks": 6,
+    "reliability": 0.166667,
+    "priority_weight": 0.4,
+    "last_updated": 1796812857.6110795
+  },
+  "github:time2shine/Rokon-IPTV": {
+    "active_hits": 1,
+    "total_checks": 6,
+    "reliability": 0.166667,
+    "priority_weight": 0.4,
+    "last_updated": 1796812857.6110795
+  },
+  "github:tunnabri-ops/BDIX-IPTV": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:justjibon/NAZ-IPTV": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:dhrubonai/Free-BD-IPTV": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:ashik4u/mrgify-clean": {
+    "active_hits": 1,
+    "total_checks": 6,
+    "reliability": 0.166667,
+    "priority_weight": 0.4,
+    "last_updated": 1796812857.6110795
+  },
+  "github:devfahim00/TvCore": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:Zaman-Topu/Ip-tv-Collection": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:codewithrabbi/bdix-iptv": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:munna550/BDIX-IPTV": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:istiakrahman15/iptv-api": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:mdislammondol160-del/Bangladesh-IPTV-Scraper": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "upstream:": {
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 0.0,
+    "priority_weight": 0.475,
+    "last_updated": 1796812857.6110795
+  },
+  "github:kanizafroza859-pixel/m3u8-playlist": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "github:4yck52py9g-bot/Nazrul-IPTV": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796812857.6110795
+  },
+  "upstream:i.mjh.nz": {
+    "active_hits": 0,
+    "total_checks": 5,
+    "reliability": 0.0,
+    "priority_weight": 0.375,
+    "last_updated": 1796812857.6110795
+  },
+  "upstream:iptv-org.github.io": {
+    "active_hits": 9,
+    "total_checks": 10,
+    "reliability": 0.9,
+    "priority_weight": 0.7,
+    "last_updated": 1796812857.6110795
+  },
+  "upstream:www.apsattv.com": {
+    "active_hits": 4,
+    "total_checks": 7,
+    "reliability": 0.571429,
+    "priority_weight": 0.525,
+    "last_updated": 1796812857.6110795
+  },
+  "github:Free-TV/IPTV": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796812857.6110795
   }
 }
