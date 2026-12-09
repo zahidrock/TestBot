@@ -1,27 +1,34 @@
 """
-Script-Only Harvester & Autonomous Scraper Builder (V4 â€” Bounded Multi-Platform Harvester + Strict End-to-End Verification)
+Script-Only Harvester & Autonomous Scraper Builder (V5 — Bounded Multi-Platform Harvester +
+Historical Endpoint Memory + Endpoint Change Detection + Performance Ranking + Dead Revival +
+Separated 3-Tier Metrics + Strict End-to-End Verification)
 - Collects scraper scripts (.py, .js, .sh, .php, .ts) from GitHub, GitLab, Codeberg, and discovered repos
 - Ignores `.m3u` / `.m3u8` playlist files completely (does not harvest links from others' playlists)
 - Extracts scraping patterns: HTTP headers/User-Agents, JSON/API/web endpoints, and parsing hints
+- Tracks Source/Endpoint History, Content Hash Change Detection, Performance Scoring, and Dead Endpoint Revival
+- Separates 3 core counts: (1) Sources/Endpoints Discovered, (2) Stream/Channel URLs Extracted, (3) Verified Playable Streams
 - Generates a standalone runnable Python collector script `synthesized_channel_scraper.py` with:
   * Multi-format extraction (M3U8, TS, MPD, JSON/API, Base64/Escaped JS, Nested M3U8, M3U #EXTINF)
   * Smart Auto Categorization & Language/Region detection
   * Strict End-to-End Stream Verification (HLS Master -> Media Playlist -> Media Segment & DASH Manifest -> Media Segment)
-- Saves analysis details to `analyzed_scripts_report.json`
+- Saves analysis details to `analyzed_scripts_report.json` and 3-tier telemetry to `endpoint_intelligence_db.sqlite`
 """
+import hashlib
 import json
 import os
 import random
 import re
-import hashlib
-import threading
+import sqlite3
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
@@ -32,6 +39,7 @@ OUT_SCRAPER_PY = Path("synthesized_channel_scraper.py")
 DISCOVERED_JSON = Path("discovered_sources.json")
 SLOT_STATE_JSON = Path("script_builder_slot_state.json")
 LEGACY_SLOT_STATE_JSON = Path("search_slot_state.json")
+ENDPOINT_DB_PATH = Path("endpoint_intelligence_db.sqlite")
 TOTAL_SLOTS = 6
 MAX_HTTP_REQUESTS = max(20, min(500, int(os.getenv("SCRIPT_BUILDER_MAX_REQUESTS", "150"))))
 MAX_REPOS_PER_PLATFORM = max(1, min(12, int(os.getenv("SCRIPT_BUILDER_MAX_REPOS", "6"))))
@@ -135,6 +143,158 @@ NON_STREAM_ENDPOINT_RE = re.compile(
 PLAYLIST_LIKE_SUFFIXES = (".m3u", ".m3u8", ".pls", ".xspf")
 
 
+class EndpointIntelligenceStore:
+    """
+    SQLite store for:
+    1. Historical Source/Endpoint Database (never loses previously learned endpoints)
+    2. Endpoint Change Detection (SHA-256 content hash)
+    3. Endpoint Performance Ranking (dynamic score based on working stream ratio & reliability)
+    4. Dead Endpoint Revival (periodically re-checks DEAD endpoints and revives working ones)
+    5. Separated 3-Tier Telemetry (Sources Discovered vs Stream URLs Extracted vs Verified Playable Streams)
+    """
+
+    def __init__(self, db_path=ENDPOINT_DB_PATH):
+        self.db_path = Path(db_path)
+        self.lock = threading.Lock()
+        self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        self.conn.row_factory = sqlite3.Row
+        self._init_schema()
+
+    def _init_schema(self):
+        with self.lock:
+            cur = self.conn.cursor()
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS learned_endpoints (
+                    url TEXT PRIMARY KEY,
+                    domain TEXT,
+                    content_hash TEXT,
+                    status TEXT DEFAULT 'ACTIVE',
+                    score REAL DEFAULT 50.0,
+                    last_raw_urls_count INTEGER DEFAULT 0,
+                    last_verified_count INTEGER DEFAULT 0,
+                    consecutive_failures INTEGER DEFAULT 0,
+                    discovered_at TEXT,
+                    last_checked_at TEXT,
+                    last_alive_at TEXT
+                )
+                """
+            )
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS telemetry_runs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    recorded_at TEXT,
+                    sources_discovered INTEGER,
+                    stream_urls_extracted INTEGER,
+                    verified_playable_streams INTEGER,
+                    revived_endpoints INTEGER
+                )
+                """
+            )
+            self.conn.commit()
+
+    def register_endpoints(self, urls):
+        now = datetime.now(timezone.utc).isoformat()
+        added = 0
+        with self.lock:
+            cur = self.conn.cursor()
+            for u in urls:
+                if not u:
+                    continue
+                domain = urllib.parse.urlparse(u).netloc.lower()
+                cur.execute("SELECT 1 FROM learned_endpoints WHERE url = ?", (u,))
+                if not cur.fetchone():
+                    cur.execute(
+                        """
+                        INSERT INTO learned_endpoints (
+                            url, domain, status, score, discovered_at, last_checked_at
+                        ) VALUES (?, ?, 'ACTIVE', 50.0, ?, ?)
+                        """,
+                        (u, domain, now, now),
+                    )
+                    added += 1
+            self.conn.commit()
+        return added
+
+    def select_ranked_endpoints(self, limit=60, revival_hours=24):
+        """
+        Returns prioritized endpoints:
+        - ACTIVE and REVIVED endpoints ranked by highest score & verified stream count
+        - DEAD endpoints older than `revival_hours` eligible for revival check
+        """
+        cutoff = (datetime.now(timezone.utc) - timedelta(hours=revival_hours)).isoformat()
+        with self.lock:
+            cur = self.conn.cursor()
+            cur.execute(
+                """
+                SELECT url, status, score, last_verified_count, consecutive_failures
+                FROM learned_endpoints
+                WHERE status IN ('ACTIVE', 'REVIVED')
+                   OR (status = 'DEAD' AND (last_checked_at IS NULL OR last_checked_at < ?))
+                ORDER BY
+                    CASE status WHEN 'REVIVED' THEN 1 WHEN 'ACTIVE' THEN 2 ELSE 3 END,
+                    score DESC,
+                    last_verified_count DESC
+                LIMIT ?
+                """,
+                (cutoff, limit),
+            )
+            rows = [dict(r) for r in cur.fetchall()]
+        return [r["url"] for r in rows]
+
+    def get_all_historical_endpoints(self, limit=120):
+        with self.lock:
+            cur = self.conn.cursor()
+            cur.execute(
+                """
+                SELECT url FROM learned_endpoints
+                ORDER BY
+                    CASE status WHEN 'ACTIVE' THEN 1 WHEN 'REVIVED' THEN 2 ELSE 3 END,
+                    score DESC
+                LIMIT ?
+                """,
+                (limit,),
+            )
+            return [r["url"] for r in cur.fetchall()]
+
+    def record_telemetry(self, sources_discovered, stream_urls_extracted, verified_playable_streams, revived_endpoints):
+        now = datetime.now(timezone.utc).isoformat()
+        with self.lock:
+            cur = self.conn.cursor()
+            cur.execute(
+                """
+                INSERT INTO telemetry_runs (
+                    recorded_at, sources_discovered, stream_urls_extracted,
+                    verified_playable_streams, revived_endpoints
+                ) VALUES (?, ?, ?, ?, ?)
+                """,
+                (now, sources_discovered, stream_urls_extracted, verified_playable_streams, revived_endpoints),
+            )
+            self.conn.commit()
+
+    def get_counts_summary(self):
+        with self.lock:
+            cur = self.conn.cursor()
+            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints")
+            total_sources = int(cur.fetchone()["c"])
+            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status IN ('ACTIVE', 'REVIVED')")
+            healthy_sources = int(cur.fetchone()["c"])
+            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status = 'DEAD'")
+            dead_sources = int(cur.fetchone()["c"])
+            cur.execute("SELECT COALESCE(SUM(last_raw_urls_count), 0) AS s FROM learned_endpoints")
+            total_stream_urls = int(cur.fetchone()["s"])
+            cur.execute("SELECT COALESCE(SUM(last_verified_count), 0) AS s FROM learned_endpoints")
+            total_verified_streams = int(cur.fetchone()["s"])
+        return {
+            "sources_discovered_total": total_sources,
+            "healthy_sources_count": healthy_sources,
+            "dead_sources_count": dead_sources,
+            "stream_urls_extracted_latest": total_stream_urls,
+            "verified_playable_streams_latest": total_verified_streams,
+        }
+
+
 def load_request_cache():
     global REQUEST_CACHE
     if not REQUEST_CACHE_FILE.exists():
@@ -142,9 +302,13 @@ def load_request_cache():
     try:
         data = json.loads(REQUEST_CACHE_FILE.read_text(encoding="utf-8"))
         now = time.time()
-        REQUEST_CACHE = {k: v for k, v in data.items()
-                         if isinstance(v, dict) and now - float(v.get("ts", 0)) < REQUEST_CACHE_TTL
-                         and isinstance(v.get("body"), str)}
+        REQUEST_CACHE = {
+            k: v
+            for k, v in data.items()
+            if isinstance(v, dict)
+            and now - float(v.get("ts", 0)) < REQUEST_CACHE_TTL
+            and isinstance(v.get("body"), str)
+        }
     except Exception:
         REQUEST_CACHE = {}
 
@@ -165,7 +329,11 @@ def log(msg):
 
 
 def get_current_slot_idx():
-    target_path = SLOT_STATE_JSON if SLOT_STATE_JSON.exists() else (LEGACY_SLOT_STATE_JSON if LEGACY_SLOT_STATE_JSON.exists() else None)
+    target_path = (
+        SLOT_STATE_JSON
+        if SLOT_STATE_JSON.exists()
+        else (LEGACY_SLOT_STATE_JSON if LEGACY_SLOT_STATE_JSON.exists() else None)
+    )
     if not target_path:
         return 0
     try:
@@ -190,7 +358,10 @@ def advance_and_save_slot_state(current_slot_idx):
     tmp_p = SLOT_STATE_JSON.with_suffix(".tmp")
     tmp_p.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     tmp_p.replace(SLOT_STATE_JSON)
-    log(f"[SlotState] Completed slot {int(current_slot_idx) + 1}/{TOTAL_SLOTS}; next run will use slot {next_slot + 1}/{TOTAL_SLOTS}.")
+    log(
+        f"[SlotState] Completed slot {int(current_slot_idx) + 1}/{TOTAL_SLOTS}; "
+        f"next run will use slot {next_slot + 1}/{TOTAL_SLOTS}."
+    )
 
 
 def slot_window(items, slot_idx, slots=TOTAL_SLOTS, window_size=3):
@@ -260,7 +431,7 @@ def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000, pause_trac
 def is_script_source_endpoint(url):
     if not url or not url.startswith(("http://", "https://")):
         return False
-    cleaned = url.strip().rstrip(".,;\x27\")]}>")
+    cleaned = url.strip().rstrip(".,;'\")]}>")
     low = cleaned.lower()
     path_only = low.split("?")[0]
     if path_only.endswith(PLAYLIST_LIKE_SUFFIXES):
@@ -269,7 +440,10 @@ def is_script_source_endpoint(url):
         return False
     if NON_STREAM_ENDPOINT_RE.search(cleaned):
         return False
-    if any(path_only.endswith(ext) for ext in (".png", ".jpg", ".jpeg", ".gif", ".svg", ".css", ".html", ".md", ".zip", ".exe", ".apk")):
+    if any(
+        path_only.endswith(ext)
+        for ext in (".png", ".jpg", ".jpeg", ".gif", ".svg", ".css", ".html", ".md", ".zip", ".exe", ".apk")
+    ):
         return False
     return True
 
@@ -281,9 +455,21 @@ def looks_like_scraper_script(code_txt):
     if "#extm3u" in low and "def " not in low and "function " not in low:
         return False
     markers = (
-        "def ", "function ", "requests", "urllib", "httpx", "aiohttp",
-        "fetch(", "axios", "re.findall", "re.search", "beautifulsoup",
-        "m3u8", "extinf", "extm3u", "json.loads"
+        "def ",
+        "function ",
+        "requests",
+        "urllib",
+        "httpx",
+        "aiohttp",
+        "fetch(",
+        "axios",
+        "re.findall",
+        "re.search",
+        "beautifulsoup",
+        "m3u8",
+        "extinf",
+        "extm3u",
+        "json.loads",
     )
     return any(m in low for m in markers)
 
@@ -382,7 +568,11 @@ def collect_scripts_from_discovered_repos(slot_idx, gh_pause):
         candidate_repos = []
 
         for b in data.get("bots", []):
-            if isinstance(b, dict) and b.get("platform", "github") == "github" and (b.get("repo") or "").strip():
+            if (
+                isinstance(b, dict)
+                and b.get("platform", "github") == "github"
+                and (b.get("repo") or "").strip()
+            ):
                 candidate_repos.append((b["repo"].strip(), b.get("branch") or "main"))
 
         for u in (data.get("all_bot_playlists", []) + data.get("all_upstream_sources", [])):
@@ -425,7 +615,10 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
     for kw in active_kw:
         if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS or len(scripts) >= MAX_SCRIPTS_PER_RUN:
             break
-        gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=15&page=1"
+        gl_url = (
+            f"https://gitlab.com/api/v4/projects"
+            f"?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=15&page=1"
+        )
         raw_gl = http_get_text(gl_url, timeout=12)
         if raw_gl:
             try:
@@ -498,7 +691,10 @@ def extract_raw_playlists_from_alt_repos(slot_idx):
     for kw in slot_window(["iptv", "m3u8", "bangla", "bdix", "live tv"], slot_idx, slots=TOTAL_SLOTS, window_size=2):
         if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS:
             break
-        gl_url = f"https://gitlab.com/api/v4/projects?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=10&page=1"
+        gl_url = (
+            f"https://gitlab.com/api/v4/projects"
+            f"?search={urllib.parse.quote(kw)}&order_by=last_activity_at&per_page=10&page=1"
+        )
         raw_gl = http_get_text(gl_url, timeout=10)
         if raw_gl:
             try:
@@ -542,18 +738,29 @@ def analyze_scripts(scripts):
     technique_counter = Counter()
     user_agents = set()
     analyzed_meta = []
-    ua_pattern = re.compile(r"(?:User-Agent|user_agent)\s*[:=]\s*[\x27\"]([^\x27\"]{12,140})[\x27\"]")
+    ua_pattern = re.compile(r"(?:User-Agent|user_agent)\s*[:=]\s*['\"]([^'\"]{12,140})['\"]")
 
     for s in scripts:
         code = s["code"]
         low_code = code.lower()
 
         techs = []
-        quality_score = sum(points for marker, points in (
-            ("m3u8", 2), ("extinf", 2), ("requests", 1), ("urllib", 1),
-            ("json.loads", 1), ("beautifulsoup", 1), ("threadpoolexecutor", 1),
-            ("aiohttp", 1), ("hls", 1), ("stream", 1),
-        ) if marker in low_code)
+        quality_score = sum(
+            points
+            for marker, points in (
+                ("m3u8", 2),
+                ("extinf", 2),
+                ("requests", 1),
+                ("urllib", 1),
+                ("json.loads", 1),
+                ("beautifulsoup", 1),
+                ("threadpoolexecutor", 1),
+                ("aiohttp", 1),
+                ("hls", 1),
+                ("stream", 1),
+            )
+            if marker in low_code
+        )
         if "re.findall" in code or "re.search" in code:
             techs.append("regex_extraction")
             technique_counter["regex_extraction"] += 1
@@ -572,19 +779,21 @@ def analyze_scripts(scripts):
 
         found_endpoints = []
         for match in URL_RE.findall(code):
-            clean_u = match.strip().rstrip(".,;\x27\")]}>")
+            clean_u = match.strip().rstrip(".,;'\")]}>")
             if is_script_source_endpoint(clean_u):
                 endpoint_counter[clean_u] += 1
                 found_endpoints.append(clean_u)
 
-        analyzed_meta.append({
-            "repo": s["repo"],
-            "file": s["file"],
-            "source_url": s["url"],
-            "techniques": techs,
-            "quality_score": quality_score,
-            "extracted_endpoints_count": len(found_endpoints),
-        })
+        analyzed_meta.append(
+            {
+                "repo": s["repo"],
+                "file": s["file"],
+                "source_url": s["url"],
+                "techniques": techs,
+                "quality_score": quality_score,
+                "extracted_endpoints_count": len(found_endpoints),
+            }
+        )
 
     top_endpoints = [ep for ep, _cnt in endpoint_counter.most_common(60)]
     return analyzed_meta, top_endpoints, dict(technique_counter), sorted(user_agents)[:10]
@@ -600,14 +809,16 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     bs = chr(92)
     lines = [
         tq,
-        "Autonomous Synthesized Channel Scraper (V8 â€” Bounded Multi-Format Discovery + Strict End-to-End Segment Verification)",
+        "Autonomous Synthesized Channel Scraper (V9 — Bounded Multi-Format Discovery + Endpoint Intelligence + Strict End-to-End Segment Verification)",
         "- Multi-format extraction: M3U8, TS, MPD, JSON/API fields, Base64/Escaped JS, Nested M3U8, M3U #EXTINF",
         "- Auto Categorization & Language/Region detection",
         "- Strict Verification: Direct TS binary check | HLS Master -> Media Playlist -> Segment check | DASH MPD -> Segment check",
         tq,
         "import base64",
+        "import hashlib",
         "import json",
         "import re",
+        "import sqlite3",
         "import ssl",
         "import time",
         "import urllib.error",
@@ -616,10 +827,12 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "import xml.etree.ElementTree as ET",
         "from collections import Counter",
         "from concurrent.futures import ThreadPoolExecutor, as_completed",
+        "from datetime import datetime, timezone",
         "from pathlib import Path",
         "",
         f"OUT_SYNTH_M3U = Path({q}synthesized_channels.m3u{q})",
         f"OUT_SYNTH_JSON = Path({q}synthesized_channels.json{q})",
+        f"ENDPOINT_DB_PATH = Path({q}endpoint_intelligence_db.sqlite{q})",
         "",
         "SSL_CTX = ssl.create_default_context()",
         "SSL_CTX.check_hostname = False",
@@ -645,6 +858,41 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "",
         "def log(msg):",
         "    print(msg, flush=True)",
+        "",
+        "def _update_endpoint_db(ep_url, body_txt, raw_cnt, verified_cnt, ok):",
+        "    try:",
+        "        conn = sqlite3.connect(str(ENDPOINT_DB_PATH))",
+        "        cur = conn.cursor()",
+        f"        cur.execute({q}CREATE TABLE IF NOT EXISTS learned_endpoints (url TEXT PRIMARY KEY, domain TEXT, content_hash TEXT, status TEXT DEFAULT {q}ACTIVE{q}, score REAL DEFAULT 50.0, last_raw_urls_count INTEGER DEFAULT 0, last_verified_count INTEGER DEFAULT 0, consecutive_failures INTEGER DEFAULT 0, discovered_at TEXT, last_checked_at TEXT, last_alive_at TEXT){q})",
+        f"        cur.execute({q}CREATE TABLE IF NOT EXISTS telemetry_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, recorded_at TEXT, sources_discovered INTEGER, stream_urls_extracted INTEGER, verified_playable_streams INTEGER, revived_endpoints INTEGER){q})",
+        "        now = datetime.now(timezone.utc).isoformat()",
+        f"        h = hashlib.sha256((body_txt or {q}{q}).encode({q}utf-8{q}, errors={q}ignore{q})).hexdigest()",
+        f"        dom = urllib.parse.urlparse(ep_url).netloc.lower()",
+        f"        cur.execute({q}SELECT status, score, consecutive_failures FROM learned_endpoints WHERE url = ?{q}, (ep_url,))",
+        "        row = cur.fetchone()",
+        "        revived = 0",
+        "        if not row:",
+        f"            st = {q}ACTIVE{q} if (ok and raw_cnt > 0) else {q}DEAD{q}",
+        "            sc = 65.0 if (ok and verified_cnt > 0) else 35.0",
+        f"            cur.execute({q}INSERT INTO learned_endpoints (url, domain, content_hash, status, score, last_raw_urls_count, last_verified_count, consecutive_failures, discovered_at, last_checked_at, last_alive_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?){q}, (ep_url, dom, h, st, sc, raw_cnt, verified_cnt, 0 if ok else 1, now, now, now if ok else None))",
+        "        else:",
+        "            old_st, old_sc, fails = row[0], float(row[1] or 50.0), int(row[2] or 0)",
+        "            if ok and raw_cnt > 0:",
+        "                ratio = verified_cnt / max(raw_cnt, 1)",
+        "                new_sc = min(100.0, (old_sc * 0.65) + (ratio * 35.0) + min(verified_cnt * 0.5, 15.0))",
+        f"                new_st = {q}REVIVED{q} if old_st == {q}DEAD{q} else {q}ACTIVE{q}",
+        f"                if old_st == {q}DEAD{q}: revived = 1",
+        f"                cur.execute({q}UPDATE learned_endpoints SET content_hash=?, status=?, score=?, last_raw_urls_count=?, last_verified_count=?, consecutive_failures=0, last_checked_at=?, last_alive_at=? WHERE url=?{q}, (h, new_st, round(new_sc, 2), raw_cnt, verified_cnt, now, now, ep_url))",
+        "            else:",
+        "                fails += 1",
+        "                new_sc = max(0.0, old_sc - 12.0)",
+        f"                new_st = {q}DEAD{q} if fails >= 3 else old_st",
+        f"                cur.execute({q}UPDATE learned_endpoints SET content_hash=?, status=?, score=?, last_raw_urls_count=?, last_verified_count=0, consecutive_failures=?, last_checked_at=? WHERE url=?{q}, (h, new_st, round(new_sc, 2), raw_cnt, fails, now, ep_url))",
+        "        conn.commit()",
+        "        conn.close()",
+        "        return revived",
+        "    except Exception:",
+        "        return 0",
         "",
         f"def clean_and_resolve_url(raw_u, base_url={q}{q}):",
         "    if not raw_u or not isinstance(raw_u, str):",
@@ -926,7 +1174,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "                    first_time = 0",
         f"                    s_node = tmpl.find({q}.//SegmentTimeline/S{q})",
         f"                    if s_node is not None and s_node.attrib.get({q}t{q}):",
-        f"                        first_time = int(s_node.attrib[{q}t{q}])",
+        "                        first_time = int(s_node.attrib[\"t\"])",
         f"                    init_attr = (tmpl.attrib.get({q}initialization{q}) or {q}{q}).strip()",
         f"                    media_attr = (tmpl.attrib.get({q}media{q}) or {q}{q}).strip()",
         "                    if init_attr:",
@@ -944,13 +1192,13 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "                    slist = aset_slist",
         "                if slist is not None:",
         f"                    init_el = slist.find({q}Initialization{q})",
-        f"                    if init_el is not None and init_el.attrib.get({q}sourceURL{q}):",
-        f"                        u_init = clean_and_resolve_url(init_el.attrib[{q}sourceURL{q}], r_base)",
+        "                    if init_el is not None and init_el.attrib.get(\"sourceURL\"):",
+        "                        u_init = clean_and_resolve_url(init_el.attrib[\"sourceURL\"], r_base)",
         "                        if u_init and u_init not in probe_urls:",
         "                            probe_urls.append(u_init)",
         f"                    for seg_el in slist.findall({q}SegmentURL{q})[:2]:",
-        f"                        if seg_el.attrib.get({q}media{q}):",
-        f"                            u_seg = clean_and_resolve_url(seg_el.attrib[{q}media{q}], r_base)",
+        "                        if seg_el.attrib.get(\"media\"):",
+        "                            u_seg = clean_and_resolve_url(seg_el.attrib[\"media\"], r_base)",
         "                            if u_seg and u_seg not in probe_urls:",
         "                                probe_urls.append(u_seg)",
         "                if len(probe_urls) >= 4:",
@@ -1044,18 +1292,19 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "",
         "def extract_channels_from_endpoint(ep_url):",
         "    results = []",
+        f"    body = {q}{q}",
         "    try:",
         f"        headers = {{{q}User-Agent{q}: DEFAULT_UA, {q}Accept{q}: {q}*/*{q}}}",
         "        req = urllib.request.Request(ep_url, headers=headers)",
         "        with urllib.request.urlopen(req, timeout=9, context=SSL_CTX) as resp:",
         f"            body = resp.read(1_500_000).decode({q}utf-8{q}, errors={q}ignore{q})",
         "    except urllib.error.HTTPError as e:",
-        f"        return [], f{q}HTTP {{e.code}}{q}",
+        f"        return [], f{q}HTTP {{e.code}}{q}, body",
         "    except urllib.error.URLError as e:",
-        f"        return [], f{q}net:{{str(e.reason)[:25]}}{q}",
+        f"        return [], f{q}net:{{str(e.reason)[:25]}}{q}, body",
         "    except Exception as e:",
-        f"        return [], f{q}err:{{type(e).__name__}}{q}",
-        f"    if not body: return [], {q}empty{q}",
+        f"        return [], f{q}err:{{type(e).__name__}}{q}, body",
+        f"    if not body: return [], {q}empty{q}, body",
         "    collected_urls = set()",
         "    extinf_meta = {}",
         f"    for ext_line, s_url in re.findall(r{q}(#EXTINF[^\\r\\n]+)[\\r\\n]+([^\\s\\r\\n]+){q}, body, re.I):",
@@ -1097,27 +1346,34 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"        grp = auto_categorize(f{q}{{nm}} {{raw_grp}}{q}, u_val)",
         "        if grp:",
         f"            results.append({{{q}name{q}: nm, {q}url{q}: u_val, {q}group{q}: grp, {q}source_endpoint{q}: ep_url}})",
-        f"    if not results: return [], {q}no_stream_found{q}",
-        "    return results, None",
+        f"    if not results: return [], {q}no_stream_found{q}, body",
+        "    return results, None, body",
         "",
         "def main():",
-        f"    log(f{q}[SynthScraper V8] Collecting channels from {{len(LEARNED_SCRAPE_ENDPOINTS)}} learned endpoints...{q})",
+        f"    log(f{q}[SynthScraper V9] Collecting channels from {{len(LEARNED_SCRAPE_ENDPOINTS)}} learned endpoints...{q})",
         "    raw_candidates = []",
         "    seen_u = set()",
         "    err_counter = Counter()",
         "    working_endpoints = 0",
+        "    ep_raw_counts = Counter()",
+        "    ep_bodies = {}",
         "    with ThreadPoolExecutor(max_workers=8) as pool:",
         "        futures = {pool.submit(extract_channels_from_endpoint, ep): ep for ep in LEARNED_SCRAPE_ENDPOINTS}",
         "        for fut in as_completed(futures):",
+        "            ep = futures[fut]",
         "            try:",
-        "                items, err_reason = fut.result()",
+        "                items, err_reason, body_txt = fut.result()",
         "            except Exception as exc:",
         "                err_counter[type(exc).__name__] += 1",
+        f"                _update_endpoint_db(ep, {q}{q}, 0, 0, False)",
         "                continue",
+        "            ep_bodies[ep] = body_txt",
         "            if err_reason:",
         "                err_counter[err_reason] += 1",
+        "                _update_endpoint_db(ep, body_txt, 0, 0, False)",
         "            elif items:",
         "                working_endpoints += 1",
+        "                ep_raw_counts[ep] = len(items)",
         "                for item in items:",
         f"                    u = item[{q}url{q}]",
         "                    if u not in seen_u:",
@@ -1126,6 +1382,7 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "    verified_channels = []",
         "    unverified_channels = []",
         "    verify_stats = Counter()",
+        "    ep_verified_counts = Counter()",
         "    batch_sz = 400",
         "    for b_idx in range(0, len(raw_candidates), batch_sz):",
         "        batch_slice = raw_candidates[b_idx:b_idx + batch_sz]",
@@ -1138,22 +1395,37 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         "                except Exception as exc:",
         "                    ok, v_reason = False, f'worker_error:{type(exc).__name__}'",
         "                verify_stats[v_reason] += 1",
+        f"                src_ep = ch_rec.get({q}source_endpoint{q}, {q}{q})",
         "                if ok:",
         f"                    ch_rec[{q}verification_status{q}] = {q}VERIFIED{q}",
         f"                    ch_rec[{q}verification_detail{q}] = v_reason",
         "                    verified_channels.append(ch_rec)",
+        "                    if src_ep:",
+        "                        ep_verified_counts[src_ep] += 1",
         "                else:",
         f"                    ch_rec[{q}verification_status{q}] = {q}UNVERIFIED{q}",
         f"                    ch_rec[{q}verification_detail{q}] = v_reason",
         "                    unverified_channels.append(ch_rec)",
+        "    revived_cnt = 0",
+        "    for ep in LEARNED_SCRAPE_ENDPOINTS:",
+        "        if ep in ep_raw_counts:",
+        f"            revived_cnt += _update_endpoint_db(ep, ep_bodies.get(ep, {q}{q}), ep_raw_counts[ep], ep_verified_counts[ep], True)",
         "    final_list = verified_channels",
+        "    metrics_3tier = {",
+        f"        {q}1_sources_or_endpoints_discovered{q}: len(LEARNED_SCRAPE_ENDPOINTS),",
+        f"        {q}2_stream_urls_extracted{q}: len(raw_candidates),",
+        f"        {q}3_verified_playable_streams{q}: len(verified_channels),",
+        "    }",
         "    OUT_SYNTH_JSON.write_text(",
         "        json.dumps(",
         "            {",
         f"                {q}updated_at{q}: time.strftime({q}%Y-%m-%d %H:%M:%S UTC{q}, time.gmtime()),",
+        f"                {q}metrics_3tier{q}: metrics_3tier,",
         f"                {q}working_endpoints{q}: working_endpoints,",
         f"                {q}total_endpoints{q}: len(LEARNED_SCRAPE_ENDPOINTS),",
+        f"                {q}raw_urls_extracted{q}: len(raw_candidates),",
         f"                {q}verified_playable{q}: len(verified_channels),",
+        f"                {q}revived_endpoints{q}: revived_cnt,",
         f"                {q}unverified_count{q}: len(unverified_channels),",
         f"                {q}verification_breakdown{q}: dict(verify_stats.most_common()),",
         f"                {q}total{q}: len(final_list),",
@@ -1174,8 +1446,8 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
         f"    OUT_SYNTH_M3U.write_text({q}{bs}n{q}.join(m3u_lines) + {q}{bs}n{q}, encoding={q}utf-8{q})",
         f"    err_summary = {q}, {q}.join(f{q}{{k}}:{{v}}{q} for k, v in err_counter.most_common(5)) or {q}none{q}",
         "    log(",
-        f"        f{q}[SynthScraper V8] Working endpoints: {{working_endpoints}}/{{len(LEARNED_SCRAPE_ENDPOINTS)}} | {q}",
-        f"        f{q}Playable verified: {{len(verified_channels)}}/{{len(raw_candidates)}} | {q}",
+        f"        f{q}[SynthScraper V9] 1.Endpoints={{len(LEARNED_SCRAPE_ENDPOINTS)}} (Working={{working_endpoints}}, Revived={{revived_cnt}}) | {q}",
+        f"        f{q}2.StreamURLs={{len(raw_candidates)}} | 3.PlayableVerified={{len(verified_channels)}} | {q}",
         f"        f{q}Saved {{len(final_list)}} categorized channels to {{OUT_SYNTH_M3U}} | Errors: {{err_summary}}{q}",
         "    )",
         f"if __name__ == {q}__main__{q}:",
@@ -1188,14 +1460,16 @@ def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     return synth_code
 
 
-def load_previous_learnings():
-    prev_endpoints = []
+def load_previous_learnings(store):
+    prev_endpoints = store.get_all_historical_endpoints(limit=120)
     prev_techniques = {}
     prev_scripts = []
     if OUT_REPORT_JSON.exists():
         try:
             old_rep = json.loads(OUT_REPORT_JSON.read_text(encoding="utf-8"))
-            prev_endpoints = [ep for ep in old_rep.get("learned_endpoints", []) if is_script_source_endpoint(ep)]
+            for ep in old_rep.get("learned_endpoints", []):
+                if is_script_source_endpoint(ep) and ep not in prev_endpoints:
+                    prev_endpoints.append(ep)
             prev_techniques = old_rep.get("learned_techniques") or {}
             prev_scripts = old_rep.get("scripts") or []
         except Exception:
@@ -1205,9 +1479,13 @@ def load_previous_learnings():
 
 def main():
     load_request_cache()
+    store = EndpointIntelligenceStore(ENDPOINT_DB_PATH)
     slot_idx = get_current_slot_idx()
     gh_pause = {"until": 0.0, "streak": 0}
-    log(f"[ScriptBuilder Slot {slot_idx + 1}/{TOTAL_SLOTS}] Collecting scraper scripts from GitHub, GitLab, Codeberg, and discovered repos...")
+    log(
+        f"[ScriptBuilder V5 Slot {slot_idx + 1}/{TOTAL_SLOTS}] "
+        "Collecting scraper scripts from GitHub, GitLab, Codeberg, and discovered repos..."
+    )
 
     gh_scripts = collect_scripts_from_github(slot_idx, gh_pause)
     alt_scripts = collect_scripts_from_gitlab_and_codeberg(slot_idx)
@@ -1221,9 +1499,14 @@ def main():
             all_scripts.append(sc)
 
     analyzed_meta, fresh_endpoints, fresh_techniques, user_agents = analyze_scripts(all_scripts)
-    prev_endpoints, prev_techniques, prev_scripts = load_previous_learnings()
+    newly_registered = store.register_endpoints(fresh_endpoints)
 
-    merged_endpoints = list(dict.fromkeys(fresh_endpoints + prev_endpoints))[:60]
+    prev_endpoints, prev_techniques, prev_scripts = load_previous_learnings(store)
+    ranked_endpoints = store.select_ranked_endpoints(limit=60, revival_hours=24)
+
+    merged_endpoints = list(dict.fromkeys(ranked_endpoints + fresh_endpoints + prev_endpoints))[:60]
+    store.register_endpoints(merged_endpoints)
+
     merged_techniques = Counter(prev_techniques)
     merged_techniques.update(fresh_techniques)
 
@@ -1242,10 +1525,27 @@ def main():
             pass
 
     save_request_cache()
+    summary_counts = store.get_counts_summary()
+    store.record_telemetry(
+        sources_discovered=summary_counts["sources_discovered_total"],
+        stream_urls_extracted=summary_counts["stream_urls_extracted_latest"],
+        verified_playable_streams=summary_counts["verified_playable_streams_latest"],
+        revived_endpoints=0,
+    )
+
+    metrics_3tier = {
+        "1_sources_or_endpoints_discovered": summary_counts["sources_discovered_total"],
+        "2_stream_urls_extracted": summary_counts["stream_urls_extracted_latest"],
+        "3_verified_playable_streams": summary_counts["verified_playable_streams_latest"],
+    }
+
     report = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
         "slot": f"{slot_idx + 1}/{TOTAL_SLOTS}",
         "fresh_scripts_this_run": len(all_scripts),
+        "newly_registered_endpoints": newly_registered,
+        "metrics_3tier": metrics_3tier,
+        "endpoint_health_summary": summary_counts,
         "request_budget": MAX_HTTP_REQUESTS,
         "request_stats": dict(REQUEST_STATS),
         "cache_entries": len(REQUEST_CACHE),
@@ -1259,14 +1559,20 @@ def main():
 
     Path("synthesized_channel_scraper_full.txt").write_text(synth_code, encoding="utf-8")
     advance_and_save_slot_state(slot_idx)
-    log("[RequestStats] network={}/{} cache_hits={} budget_skips={} http_errors={}".format(
-        REQUEST_STATS["network_requests"], MAX_HTTP_REQUESTS,
-        REQUEST_STATS["cache_hits"], REQUEST_STATS["budget_skips"], REQUEST_STATS["http_errors"]
-    ))
     log(
-        f"[ScriptBuilder] Completed! Fresh scripts: {len(all_scripts)} | "
-        f"Total active endpoints: {len(merged_endpoints)} | "
-        f"Generated: {OUT_SCRAPER_PY} & synthesized_channel_scraper_full.txt"
+        "[RequestStats] network={}/{} cache_hits={} budget_skips={} http_errors={}".format(
+            REQUEST_STATS["network_requests"],
+            MAX_HTTP_REQUESTS,
+            REQUEST_STATS["cache_hits"],
+            REQUEST_STATS["budget_skips"],
+            REQUEST_STATS["http_errors"],
+        )
+    )
+    log(
+        f"[ScriptBuilder V5] 1.Endpoints={metrics_3tier['1_sources_or_endpoints_discovered']} "
+        f"(+{newly_registered} new, Healthy={summary_counts['healthy_sources_count']}, Dead={summary_counts['dead_sources_count']}) | "
+        f"2.StreamURLs={metrics_3tier['2_stream_urls_extracted']} | "
+        f"3.PlayableVerified={metrics_3tier['3_verified_playable_streams']}"
     )
 
 
