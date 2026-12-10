@@ -3,6 +3,7 @@ Autonomous IPTV Source Discovery Engine V7
 - Discovers public playlist repositories from GitHub, GitLab and Codeberg.
 - Uses bounded searches, persistent platform cache and GitHub ETag/body cache.
 - Verifies HLS/DASH/TS streams down to a media segment before marking a playlist active.
+- Uses a persistent Round-Robin Queue for fair source rechecking and dead-source eviction.
 - Keeps the existing discovered_sources.json and source_learning_stats.json schemas.
 - SSL verification settings intentionally preserved from V6 (verification disabled).
 """
@@ -18,6 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
@@ -33,6 +35,9 @@ GITHUB_SEARCHES_PER_RUN = max(1, min(3, int(os.getenv("GITHUB_SEARCHES_PER_RUN",
 OTHER_PLATFORM_SEARCHES_PER_RUN = max(1, min(3, int(os.getenv("OTHER_PLATFORM_SEARCHES_PER_RUN", "2"))))
 MAX_REPOS_PER_QUERY = max(5, min(15, int(os.getenv("MAX_REPOS_PER_QUERY", "10"))))
 MAX_PROBES_PER_RUN = max(20, min(180, int(os.getenv("MAX_PROBES_PER_RUN", "100"))))
+RR_RECHECK_BATCH_SIZE = max(10, min(120, int(os.getenv("RR_RECHECK_BATCH_SIZE", "60"))))
+RR_MAX_DEAD_STRIKES = max(1, min(10, int(os.getenv("RR_MAX_DEAD_STRIKES", "3"))))
+RR_COOLDOWN_SECONDS = max(0, int(os.getenv("RR_COOLDOWN_SECONDS", "3600")))
 WORKERS = max(4, min(16, int(os.getenv("DISCOVERY_WORKERS", "12"))))
 PLATFORM_CACHE_TTL = 12 * 60 * 60
 
@@ -42,6 +47,7 @@ SOURCE_STATS_JSON = Path("source_learning_stats.json")
 SLOT_STATE_JSON = Path("discovery_slot_state.json")
 PLATFORM_CACHE_JSON = Path("discovery_platform_cache.json")
 API_USAGE_JSON = Path("discovery_api_usage.json")
+RR_QUEUE_JSON = Path("source_rr_queue.json")
 TOTAL_SLOTS = 6
 
 # Preserve the V6 SSL behavior exactly as requested by the repository owner.
@@ -96,6 +102,205 @@ def save_json_file(path: Path, payload: Any) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     tmp.replace(path)
+
+
+def infer_source_id(url: str) -> str:
+    match = re.match(r"https?://raw\.githubusercontent\.com/([^/]+/[^/]+)/", url)
+    if match:
+        return f"github:{match.group(1)}"
+    return f"upstream:{urllib.parse.urlparse(url).netloc}"
+
+
+class RoundRobinSourceQueue:
+    """
+    Persistent round-robin queue for source URLs:
+    - Rotates checked items to the back so every source gets a fair turn.
+    - Evicts (retires) dead sources after `max_dead_strikes` consecutive failures.
+    - Inserts newly discovered or active sources without duplicate entries.
+    """
+
+    def __init__(
+        self,
+        path: Path = RR_QUEUE_JSON,
+        max_dead_strikes: int = RR_MAX_DEAD_STRIKES,
+        cooldown_seconds: int = RR_COOLDOWN_SECONDS,
+    ) -> None:
+        self.path = path
+        self.max_dead_strikes = max(1, int(max_dead_strikes))
+        self.cooldown_seconds = max(0, int(cooldown_seconds))
+        self.queue: deque[str] = deque()
+        self.entries: Dict[str, Dict[str, Any]] = {}
+        self.retired: Dict[str, Dict[str, Any]] = {}
+        self._load()
+
+    def _load(self) -> None:
+        data = load_json_file(self.path, {})
+        if not isinstance(data, dict):
+            return
+        raw_entries = data.get("entries")
+        raw_retired = data.get("retired")
+        raw_queue = data.get("queue")
+
+        if isinstance(raw_entries, dict):
+            self.entries = {
+                str(k).strip(): v
+                for k, v in raw_entries.items()
+                if isinstance(k, str) and k.strip() and isinstance(v, dict)
+            }
+        if isinstance(raw_retired, dict):
+            self.retired = {
+                str(k).strip(): v
+                for k, v in raw_retired.items()
+                if isinstance(k, str) and k.strip() and isinstance(v, dict)
+            }
+
+        seen = set()
+        clean_q: deque[str] = deque()
+        if isinstance(raw_queue, list):
+            for u in raw_queue:
+                if isinstance(u, str):
+                    url = u.strip()
+                    if url and url in self.entries and url not in self.retired and url not in seen:
+                        seen.add(url)
+                        clean_q.append(url)
+
+        for url in self.entries:
+            if url not in self.retired and url not in seen:
+                seen.add(url)
+                clean_q.append(url)
+
+        self.queue = clean_q
+
+    def sync_urls(self, urls: Iterable[str], kind: str = "upstream", front_if_new: bool = False) -> int:
+        now = int(time.time())
+        added = 0
+        q_set = set(self.queue)
+
+        for raw_u in urls:
+            if not isinstance(raw_u, str):
+                continue
+            url = raw_u.strip()
+            if not url:
+                continue
+
+            # Re-admit if a previously retired URL reappears in discovery
+            if url in self.retired:
+                del self.retired[url]
+
+            if url not in self.entries:
+                self.entries[url] = {
+                    "url": url,
+                    "source_id": infer_source_id(url),
+                    "kind": kind,
+                    "added_at": now,
+                    "last_checked": 0,
+                    "dead_strikes": 0,
+                    "status": "new",
+                }
+                added += 1
+            else:
+                if kind:
+                    self.entries[url]["kind"] = kind
+
+            if url not in q_set:
+                if front_if_new:
+                    self.queue.appendleft(url)
+                else:
+                    self.queue.append(url)
+                q_set.add(url)
+
+        return added
+
+    def pop_batch(self, batch_size: int) -> List[Tuple[str, str]]:
+        if batch_size <= 0 or not self.queue:
+            return []
+
+        now = int(time.time())
+        selected: List[Tuple[str, str]] = []
+        deferred: List[str] = []
+        scanned = 0
+        limit = len(self.queue)
+
+        while self.queue and len(selected) < batch_size and scanned < limit:
+            url = self.queue.popleft()
+            scanned += 1
+
+            if url in self.retired or url not in self.entries:
+                continue
+
+            entry = self.entries[url]
+            last_checked = int(entry.get("last_checked") or 0)
+            in_cooldown = (
+                self.cooldown_seconds > 0
+                and last_checked > 0
+                and (now - last_checked) < self.cooldown_seconds
+            )
+            if in_cooldown:
+                deferred.append(url)
+                continue
+
+            sid = str(entry.get("source_id") or infer_source_id(url))
+            selected.append((sid, url))
+
+        for url in reversed(deferred):
+            self.queue.appendleft(url)
+
+        return selected
+
+    def mark_result(self, url: str, is_active: bool) -> str:
+        url = url.strip()
+        now = int(time.time())
+        entry = self.entries.setdefault(url, {
+            "url": url,
+            "source_id": infer_source_id(url),
+            "kind": "upstream",
+            "added_at": now,
+            "last_checked": 0,
+            "dead_strikes": 0,
+            "status": "unknown",
+        })
+        entry["last_checked"] = now
+
+        # Remove duplicate queue positions if any exist
+        self.queue = deque(u for u in self.queue if u != url)
+
+        if is_active:
+            entry["dead_strikes"] = 0
+            entry["status"] = "active"
+            self.queue.append(url)
+            return "active"
+
+        strikes = int(entry.get("dead_strikes") or 0) + 1
+        entry["dead_strikes"] = strikes
+
+        if strikes >= self.max_dead_strikes:
+            entry["status"] = "retired"
+            entry["retired_at"] = now
+            self.retired[url] = entry
+            self.entries.pop(url, None)
+            return "retired"
+
+        entry["status"] = "dead_retry"
+        self.queue.append(url)
+        return "dead_retry"
+
+    def active_urls(self) -> List[str]:
+        return [
+            u for u in self.queue
+            if u in self.entries and u not in self.retired
+        ]
+
+    def save(self) -> None:
+        save_json_file(self.path, {
+            "updated_at": int(time.time()),
+            "max_dead_strikes": self.max_dead_strikes,
+            "cooldown_seconds": self.cooldown_seconds,
+            "queue_length": len(self.queue),
+            "retired_count": len(self.retired),
+            "queue": list(self.queue),
+            "entries": self.entries,
+            "retired": self.retired,
+        })
 
 
 def get_current_slot_idx() -> int:
@@ -619,6 +824,11 @@ def main():
     if not isinstance(old, dict):
         old = {}
     platform_cache = platform_cache_load()
+    rr_queue = RoundRobinSourceQueue(
+        path=RR_QUEUE_JSON,
+        max_dead_strikes=RR_MAX_DEAD_STRIKES,
+        cooldown_seconds=RR_COOLDOWN_SECONDS,
+    )
 
     repositories = discover_repositories(gh_client, slot_idx, platform_cache)
     platform_cache_save(platform_cache)
@@ -653,20 +863,12 @@ def main():
         u for u in old.get("all_bot_playlists", []) if isinstance(u, str)
     ]
 
-    recheck = []
-    for url in slot_window(
-        previous_playlists + previous_upstreams,
-        slot_idx, TOTAL_SLOTS, 40
-    ):
-        match = re.match(
-            r"https?://raw\.githubusercontent\.com/([^/]+/[^/]+)/", url
-        )
-        sid = (
-            f"github:{match.group(1)}"
-            if match
-            else f"upstream:{urllib.parse.urlparse(url).netloc}"
-        )
-        recheck.append((sid, url))
+    # Sync historical playlists & upstreams into the persistent Round-Robin queue
+    synced_playlists = rr_queue.sync_urls(previous_playlists, kind="playlist", front_if_new=False)
+    synced_upstreams = rr_queue.sync_urls(previous_upstreams, kind="upstream", front_if_new=False)
+
+    recheck_budget = min(RR_RECHECK_BATCH_SIZE, max(10, MAX_PROBES_PER_RUN // 2))
+    recheck = rr_queue.pop_batch(batch_size=recheck_budget)
 
     # Round-robin fresh endpoints by platform, then reserve remaining slots for rechecks.
     fresh_by_platform = {p: [] for p in grouped}
@@ -689,10 +891,13 @@ def main():
     to_check = combined[:MAX_PROBES_PER_RUN]
     log(
         f"[Discovery V7] Repositories: {len(new_bots)} "
+        f"| RR Recheck popped: {len(recheck)} (Queue: {len(rr_queue.queue)}, "
+        f"New synced: +{synced_playlists + synced_upstreams}) "
         f"| Candidate endpoints: {len(to_check)}"
     )
 
-    results, active_playlists, upstreams = [], [], []
+    results, active_playlists, upstreams, retired_urls = [], [], [], []
+    recheck_url_set = {u for _, u in recheck}
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         future_map = {
@@ -717,9 +922,20 @@ def main():
 
             if active:
                 active_playlists.append(url)
-                upstreams.extend(
-                    extract_upstream_links_from_text(body, url)
-                )
+                extracted = extract_upstream_links_from_text(body, url)
+                upstreams.extend(extracted)
+                if url in recheck_url_set:
+                    rr_queue.mark_result(url, is_active=True)
+                else:
+                    rr_queue.sync_urls([url], kind="playlist", front_if_new=False)
+                if extracted:
+                    rr_queue.sync_urls(extracted, kind="upstream", front_if_new=False)
+            elif url in recheck_url_set:
+                rr_status = rr_queue.mark_result(url, is_active=False)
+                if rr_status == "retired":
+                    retired_urls.append(url)
+
+    rr_queue.save()
 
     stats = update_source_learning_stats(stats, results)
     save_json_file(SOURCE_STATS_JSON, stats)
@@ -745,13 +961,18 @@ def main():
         reverse=True,
     )
 
-    merged_playlists = list(
-        dict.fromkeys(active_playlists + previous_playlists)
-    )[:2500]
+    retired_set = set(retired_urls)
+    rr_active_set = set(rr_queue.active_urls())
 
-    merged_upstreams = list(
-        dict.fromkeys(upstreams + previous_upstreams)
-    )[:5000]
+    merged_playlists = [
+        u for u in dict.fromkeys(active_playlists + previous_playlists)
+        if u not in retired_set and (u in rr_active_set or u in active_playlists)
+    ][:2500]
+
+    merged_upstreams = [
+        u for u in dict.fromkeys(upstreams + previous_upstreams)
+        if u not in retired_set and (u in rr_active_set or u in upstreams)
+    ][:5000]
 
     payload = {
         "updated_at": time.strftime(
@@ -760,6 +981,8 @@ def main():
         "slot": f"{slot_idx + 1}/{TOTAL_SLOTS}",
         "checked_this_run": len(results),
         "active_this_run": len(active_playlists),
+        "retired_this_run": len(retired_urls),
+        "rr_queue_size": len(rr_queue.queue),
         "bots_count": len(sorted_bots),
         "bots": sorted_bots,
         "all_bot_playlists": merged_playlists,
@@ -784,6 +1007,8 @@ def main():
             "other_platform_searches_per_run": OTHER_PLATFORM_SEARCHES_PER_RUN,
             "max_repos_per_query": MAX_REPOS_PER_QUERY,
             "max_probes_per_run": MAX_PROBES_PER_RUN,
+            "rr_recheck_batch_size": recheck_budget,
+            "rr_max_dead_strikes": RR_MAX_DEAD_STRIKES,
             "workers": WORKERS,
         },
         "duration_seconds": round(time.time() - started, 2),
@@ -794,6 +1019,7 @@ def main():
     log(
         f"[Discovery V7] Done | Checked: {len(results)} "
         f"| Active: {len(active_playlists)} "
+        f"| Retired Dead: {len(retired_urls)} "
         f"| Total playlists: {len(merged_playlists)} "
         f"| Tracked sources: {len(stats)}"
     )
