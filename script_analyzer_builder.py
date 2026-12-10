@@ -1,5 +1,5 @@
 """
-Script-Only Harvester & Autonomous Scraper Builder (V5.3 - Validated M3U Output)
+Script-Only Harvester & Autonomous Scraper Builder (V5.4 - Validated M3U & Run-ID Sync)
 """
 import hashlib
 import json
@@ -25,6 +25,7 @@ OUT_REPORT_JSON = Path("analyzed_scripts_report.json")
 OUT_SCRAPER_PY = Path("synthesized_channel_scraper.py")
 OUT_M3U_PATH = Path("synthesized_channels.m3u")
 OUT_META_JSON = Path("synthesized_channels_meta.json")
+OUT_ALT_META_JSON = Path("synthesized_channels.json")
 OUT_BACKUP_M3U = Path("synthesized_channels.last_good.m3u")
 DISCOVERED_JSON = Path("discovered_sources.json")
 SLOT_STATE_JSON = Path("script_builder_slot_state.json")
@@ -90,8 +91,29 @@ API_OTT_HINTS = (
     "ayna", "jago", "bdix", "bangla",
 )
 
+
 def log(msg):
     print(msg, flush=True)
+
+
+def resolve_synth_run_id():
+    for env_key in ("SYNTH_RUN_ID", "PIPELINE_RUN_ID"):
+        val = (os.getenv(env_key) or "").strip()
+        if val:
+            return val
+    gh_run = (os.getenv("GITHUB_RUN_ID") or "").strip()
+    gh_att = (os.getenv("GITHUB_RUN_ATTEMPT") or "").strip()
+    if gh_run:
+        return f"{gh_run}_{gh_att}" if gh_att else gh_run
+    return f"synth_{int(time.time())}"
+
+
+def atomic_write_text(path: Path, content: str):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp.write_text(content, encoding="utf-8")
+    tmp.replace(path)
+
 
 SYNTH_SCRAPER_TEMPLATE = '''import hashlib
 import json
@@ -104,7 +126,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -114,6 +135,7 @@ LEARNED_SCRAPE_ENDPOINTS = __ENDPOINTS_JSON__
 ENDPOINT_DB_PATH = Path("endpoint_intelligence_db.sqlite")
 OUT_M3U_PATH = Path("synthesized_channels.m3u")
 OUT_META_JSON = Path("synthesized_channels_meta.json")
+OUT_ALT_META_JSON = Path("synthesized_channels.json")
 OUT_BACKUP_M3U = Path("synthesized_channels.last_good.m3u")
 OUT_STREAMS_TXT = Path("synthesized_verified_streams.txt")
 
@@ -132,8 +154,30 @@ BLOCKED_DOMAINS = (
 )
 STREAM_URL_RE = re.compile(r"https?://[a-zA-Z0-9._~:/?#\\[\\]@!$&\\\'()*+,;=-]+")
 
+
 def log(msg):
     print(msg, flush=True)
+
+
+def resolve_run_id():
+    for k in ("SYNTH_RUN_ID", "PIPELINE_RUN_ID"):
+        v = (os.getenv(k) or "").strip()
+        if v:
+            return v
+    gh_r = (os.getenv("GITHUB_RUN_ID") or "").strip()
+    gh_a = (os.getenv("GITHUB_RUN_ATTEMPT") or "").strip()
+    if gh_r:
+        return f"{gh_r}_{gh_a}" if gh_a else gh_r
+    return f"synth_{int(time.time())}"
+
+
+def atomic_write(path, content):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp.write_text(content, encoding="utf-8")
+    tmp.replace(path)
+
 
 class EndpointDB:
     def __init__(self, db_path=ENDPOINT_DB_PATH):
@@ -217,6 +261,7 @@ class EndpointDB:
         with self.lock:
             self.conn.close()
 
+
 def fetch_text(url, timeout=REQUEST_TIMEOUT):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA})
@@ -224,6 +269,7 @@ def fetch_text(url, timeout=REQUEST_TIMEOUT):
             return resp.read(1_000_000).decode("utf-8", errors="ignore")
     except Exception:
         return ""
+
 
 def _infer_category(name_or_url):
     low = (name_or_url or "").lower()
@@ -235,12 +281,14 @@ def _infer_category(name_or_url):
         return "News & TV"
     return "General"
 
+
 def _clean_channel_name(url, idx):
     parsed = urllib.parse.urlparse(url)
     path_parts = [p for p in parsed.path.split("/") if p and not p.endswith((".m3u8", ".ts", ".m3u"))]
     raw_label = path_parts[-1] if path_parts else (parsed.netloc or f"Channel {idx}")
     cleaned = re.sub(r"[-_+]+", " ", urllib.parse.unquote(raw_label)).strip()
     return cleaned.title() if cleaned else f"Synthesized Channel {idx}"
+
 
 def _collect_json_entries(obj, out, fallback_name=""):
     if isinstance(obj, str):
@@ -256,6 +304,7 @@ def _collect_json_entries(obj, out, fallback_name=""):
     elif isinstance(obj, list):
         for item in obj:
             _collect_json_entries(item, out, fallback_name=fallback_name)
+
 
 def extract_stream_entries(text, source_url):
     if not text:
@@ -294,6 +343,7 @@ def extract_stream_entries(text, source_url):
             entries.append({"name": ch_name, "url": u, "category": _infer_category(f"{ch_name} {u}"), "source": source_url})
     return entries
 
+
 def probe_stream(url, timeout=5):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA})
@@ -302,6 +352,7 @@ def probe_stream(url, timeout=5):
             return resp.status in (200, 206) and ("#extm3u" in head.lower() or len(head) > 0)
     except Exception:
         return False
+
 
 def process_endpoint(db, item):
     url = item["url"]
@@ -316,8 +367,14 @@ def process_endpoint(db, item):
     revived = db.update_result(url, len(raw_entries), len(verified_entries), c_hash, was_dead)
     return {"endpoint": url, "raw_count": len(raw_entries), "verified_count": len(verified_entries), "revived": revived, "verified_entries": verified_entries}
 
+
 def build_m3u_content(entries, synth_run_id, generated_ts):
-    out_lines = ["#EXTM3U", f"#SYNTH_RUN_ID:{synth_run_id}", f"#GENERATED_TS:{generated_ts}"]
+    out_lines = [
+        "#EXTM3U",
+        f"#EXT-X-RUN-ID:{synth_run_id}",
+        f"#SYNTH_RUN_ID:{synth_run_id}",
+        f"#GENERATED_TS:{generated_ts}",
+    ]
     for e in entries:
         safe_name = e["name"].replace('"', "").replace("\r", " ").replace("\n", " ").strip() or "Stream"
         safe_cat = e["category"].replace('"', "").replace("\r", " ").replace("\n", " ").strip() or "General"
@@ -326,18 +383,20 @@ def build_m3u_content(entries, synth_run_id, generated_ts):
         out_lines.append(e["url"])
     return "\n".join(out_lines) + "\n"
 
+
 def validate_m3u_output(m3u_text, expected_run_id):
     if not m3u_text or not isinstance(m3u_text, str):
         return False, "empty_m3u_text"
     lines = [ln.strip() for ln in m3u_text.splitlines() if ln.strip()]
     if not lines or lines[0] != "#EXTM3U":
         return False, "missing_extm3u_header"
-    if f"#SYNTH_RUN_ID:{expected_run_id}" not in lines:
+    if f"#SYNTH_RUN_ID:{expected_run_id}" not in lines and f"#EXT-X-RUN-ID:{expected_run_id}" not in lines:
         return False, "run_id_mismatch"
     stream_urls = [ln for ln in lines if ln.startswith(("http://", "https://"))]
     if not stream_urls:
         return False, "no_verified_stream_urls"
     return True, "ok"
+
 
 def write_validated_outputs(verified_entries, synth_run_id, generated_ts):
     if not verified_entries:
@@ -346,22 +405,29 @@ def write_validated_outputs(verified_entries, synth_run_id, generated_ts):
     is_valid, reason = validate_m3u_output(m3u_content, synth_run_id)
     if not is_valid:
         return False, reason
-    tmp_m3u = OUT_M3U_PATH.with_suffix(".tmp.m3u")
-    tmp_m3u.write_text(m3u_content, encoding="utf-8")
-    tmp_m3u.replace(OUT_M3U_PATH)
-    tmp_bak = OUT_BACKUP_M3U.with_suffix(".tmp.m3u")
-    tmp_bak.write_text(m3u_content, encoding="utf-8")
-    tmp_bak.replace(OUT_BACKUP_M3U)
-    OUT_STREAMS_TXT.write_text("\n".join(e["url"] for e in verified_entries) + "\n", encoding="utf-8")
-    meta_payload = {"synth_run_id": synth_run_id, "generated_ts": generated_ts, "output_m3u": str(OUT_M3U_PATH), "verified_count": len(verified_entries), "valid": True, "channels": verified_entries}
-    tmp_meta = OUT_META_JSON.with_suffix(".tmp.json")
-    tmp_meta.write_text(json.dumps(meta_payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    tmp_meta.replace(OUT_META_JSON)
+    atomic_write(OUT_M3U_PATH, m3u_content)
+    atomic_write(OUT_BACKUP_M3U, m3u_content)
+    atomic_write(OUT_STREAMS_TXT, "\n".join(e["url"] for e in verified_entries) + "\n")
+    meta_payload = {
+        "run_id": synth_run_id,
+        "synth_run_id": synth_run_id,
+        "generated_ts": generated_ts,
+        "generated_at_utc": datetime.fromtimestamp(generated_ts, tz=timezone.utc).isoformat(),
+        "output_m3u": str(OUT_M3U_PATH),
+        "verified_count": len(verified_entries),
+        "channel_count": len(verified_entries),
+        "valid": True,
+        "channels": verified_entries,
+    }
+    serialized = json.dumps(meta_payload, indent=2, ensure_ascii=False)
+    atomic_write(OUT_META_JSON, serialized)
+    atomic_write(OUT_ALT_META_JSON, serialized)
     return True, "ok"
 
+
 def main():
-    synth_run_id = f"synth_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:8]}"
-    generated_ts = datetime.now(timezone.utc).isoformat()
+    synth_run_id = resolve_run_id()
+    generated_ts = round(time.time(), 3)
     db = EndpointDB(ENDPOINT_DB_PATH)
     try:
         db.seed_endpoints(LEARNED_SCRAPE_ENDPOINTS)
@@ -384,9 +450,22 @@ def main():
         ok, reason = write_validated_outputs(all_verified, synth_run_id, generated_ts)
         if not ok:
             if OUT_BACKUP_M3U.exists() and not OUT_M3U_PATH.exists():
-                OUT_M3U_PATH.write_text(OUT_BACKUP_M3U.read_text(encoding="utf-8"), encoding="utf-8")
-            fail_meta = {"synth_run_id": synth_run_id, "generated_ts": generated_ts, "output_m3u": str(OUT_M3U_PATH), "verified_count": 0, "valid": False, "reason": reason, "preserved_existing_m3u": OUT_M3U_PATH.exists()}
-            OUT_META_JSON.write_text(json.dumps(fail_meta, indent=2), encoding="utf-8")
+                atomic_write(OUT_M3U_PATH, OUT_BACKUP_M3U.read_text(encoding="utf-8"))
+            fail_meta = {
+                "run_id": synth_run_id,
+                "synth_run_id": synth_run_id,
+                "generated_ts": generated_ts,
+                "generated_at_utc": datetime.fromtimestamp(generated_ts, tz=timezone.utc).isoformat(),
+                "output_m3u": str(OUT_M3U_PATH),
+                "verified_count": 0,
+                "channel_count": 0,
+                "valid": False,
+                "reason": reason,
+                "preserved_existing_m3u": OUT_M3U_PATH.exists(),
+            }
+            serialized_fail = json.dumps(fail_meta, indent=2)
+            atomic_write(OUT_META_JSON, serialized_fail)
+            atomic_write(OUT_ALT_META_JSON, serialized_fail)
             ex_m3u = OUT_M3U_PATH.exists()
             log(f"[SynthesizedScraper] Run={synth_run_id} | Skipped/Preserved ({reason}) | ExistingM3U={ex_m3u}")
             return
@@ -397,9 +476,11 @@ def main():
     finally:
         db.close()
 
+
 if __name__ == "__main__":
     main()
 '''
+
 
 class EndpointIntelligenceStore:
     def __init__(self, db_path=ENDPOINT_DB_PATH):
@@ -471,6 +552,7 @@ class EndpointIntelligenceStore:
         with self.lock:
             self.conn.close()
 
+
 def load_request_cache():
     global REQUEST_CACHE
     if not REQUEST_CACHE_FILE.exists():
@@ -482,15 +564,15 @@ def load_request_cache():
     except Exception:
         REQUEST_CACHE = {}
 
+
 def save_request_cache():
     try:
         with REQUEST_LOCK:
             items = sorted(REQUEST_CACHE.items(), key=lambda kv: float(kv[1].get("ts", 0)), reverse=True)[:300]
-            tmp = REQUEST_CACHE_FILE.with_suffix(".tmp")
-            tmp.write_text(json.dumps(dict(items), ensure_ascii=False), encoding="utf-8")
-            tmp.replace(REQUEST_CACHE_FILE)
+            atomic_write_text(REQUEST_CACHE_FILE, json.dumps(dict(items), ensure_ascii=False))
     except Exception as exc:
         log(f"[Cache] Save failed: {type(exc).__name__}")
+
 
 def get_current_slot_idx():
     target_path = SLOT_STATE_JSON if SLOT_STATE_JSON.exists() else (LEGACY_SLOT_STATE_JSON if LEGACY_SLOT_STATE_JSON.exists() else None)
@@ -506,13 +588,13 @@ def get_current_slot_idx():
     except Exception:
         return 0
 
+
 def advance_and_save_slot_state(current_slot_idx):
     next_slot = (int(current_slot_idx) + 1) % TOTAL_SLOTS
     payload = {"last_ran_slot": int(current_slot_idx), "next_slot": int(next_slot), "total_slots": TOTAL_SLOTS, "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())}
-    tmp_p = SLOT_STATE_JSON.with_suffix(".tmp")
-    tmp_p.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    tmp_p.replace(SLOT_STATE_JSON)
+    atomic_write_text(SLOT_STATE_JSON, json.dumps(payload, indent=2))
     log(f"[SlotState] Completed slot {int(current_slot_idx) + 1}/{TOTAL_SLOTS}; next run will use slot {next_slot + 1}/{TOTAL_SLOTS}.")
+
 
 def slot_window(items, slot_idx, slots=TOTAL_SLOTS, window_size=3):
     if not items:
@@ -522,6 +604,7 @@ def slot_window(items, slot_idx, slots=TOTAL_SLOTS, window_size=3):
         return list(items)
     start = (slot_idx * max(1, total // slots)) % total
     return [items[(start + i) % total] for i in range(window_size)]
+
 
 def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000, pause_tracker=None):
     if not url:
@@ -562,6 +645,7 @@ def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000, pause_trac
     except Exception:
         return ""
 
+
 def is_script_source_endpoint(url):
     if not url or not url.startswith(("http://", "https://")):
         return False
@@ -574,9 +658,11 @@ def is_script_source_endpoint(url):
         return False
     return True
 
+
 def is_api_or_ott_endpoint(url):
     low = (url or "").lower()
     return any(hint in low for hint in API_OTT_HINTS)
+
 
 def score_scraper_script(code_txt):
     if not code_txt or len(code_txt.strip()) < 40:
@@ -593,12 +679,14 @@ def score_scraper_script(code_txt):
             score += pts
     return score
 
+
 def _probe_single_raw_url(repo_label, fname, raw_url, timeout=7):
     txt = http_get_text(raw_url, headers={"User-Agent": UA}, timeout=timeout)
     sc_val = score_scraper_script(txt)
     if sc_val > 0:
         return {"repo": repo_label, "file": fname, "url": raw_url, "code": txt, "script_priority": sc_val}
     return None
+
 
 def fetch_github_script_from_repo(full_name, default_branch="main", gh_pause=None):
     if gh_pause and time.time() < gh_pause.get("until", 0.0):
@@ -617,6 +705,7 @@ def fetch_github_script_from_repo(full_name, default_branch="main", gh_pause=Non
                 if len(found) >= 2:
                     break
     return found
+
 
 def collect_scripts_from_github(slot_idx, gh_pause):
     if not ENABLE_GITHUB_API:
@@ -644,6 +733,7 @@ def collect_scripts_from_github(slot_idx, gh_pause):
         time.sleep(2.5)
     return scripts
 
+
 def collect_scripts_from_discovered_repos(slot_idx, gh_pause):
     if not DISCOVERED_JSON.exists():
         return []
@@ -665,6 +755,7 @@ def collect_scripts_from_discovered_repos(slot_idx, gh_pause):
     except Exception as e:
         log(f"[DiscoveredRepos] script harvest info: {e}")
     return scripts
+
 
 def collect_scripts_from_gitlab_and_codeberg(slot_idx):
     scripts = []
@@ -716,6 +807,7 @@ def collect_scripts_from_gitlab_and_codeberg(slot_idx):
         time.sleep(3.0)
     return scripts
 
+
 def analyze_scripts(scripts):
     endpoint_counter = Counter()
     api_ott_counter = Counter()
@@ -748,14 +840,16 @@ def analyze_scripts(scripts):
     merged_top = list(dict.fromkeys(prioritized_eps + general_eps))[:60]
     return analyzed_meta, merged_top, [ep for ep, _cnt in api_ott_counter.most_common(30)], dict(technique_counter), sorted(user_agents)[:10]
 
+
 def build_synthesized_scraper(top_endpoints, techniques, user_agents):
     default_ua = user_agents[0] if user_agents else UA
     ep_str = json.dumps(top_endpoints, indent=2)
     ua_str = json.dumps(default_ua)
     synth_code = SYNTH_SCRAPER_TEMPLATE.replace("__DEFAULT_UA_JSON__", ua_str).replace("__ENDPOINTS_JSON__", ep_str)
     compile(synth_code, "synthesized_channel_scraper.py", "exec")
-    OUT_SCRAPER_PY.write_text(synth_code, encoding="utf-8")
+    atomic_write_text(OUT_SCRAPER_PY, synth_code)
     return synth_code
+
 
 def load_previous_learnings(store):
     prev_endpoints = store.get_all_historical_endpoints(limit=120)
@@ -773,13 +867,16 @@ def load_previous_learnings(store):
             pass
     return prev_endpoints, prev_techniques, prev_scripts
 
+
 def main():
+    synth_run_id = resolve_synth_run_id()
+    generated_ts = round(time.time(), 3)
     load_request_cache()
     store = EndpointIntelligenceStore(ENDPOINT_DB_PATH)
     try:
         slot_idx = get_current_slot_idx()
         gh_pause = {"until": 0.0, "streak": 0}
-        log(f"[ScriptBuilder V5.3 Slot {slot_idx + 1}/{TOTAL_SLOTS}] Collecting API/OTT-prioritized scraper scripts...")
+        log(f"[ScriptBuilder V5.4 Slot {slot_idx + 1}/{TOTAL_SLOTS}] Run={synth_run_id} | Collecting API/OTT-prioritized scraper scripts...")
         gh_scripts = collect_scripts_from_github(slot_idx, gh_pause)
         alt_scripts = collect_scripts_from_gitlab_and_codeberg(slot_idx)
         disc_scripts = collect_scripts_from_discovered_repos(slot_idx, gh_pause)
@@ -804,14 +901,31 @@ def main():
         summary_counts = store.get_counts_summary()
         store.record_telemetry(summary_counts["sources_discovered_total"], summary_counts["stream_urls_extracted_latest"], summary_counts["verified_playable_streams_latest"], 0)
         m3u_ok = OUT_M3U_PATH.exists() and OUT_M3U_PATH.stat().st_size > 0
-        report = {"updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), "slot": f"{slot_idx + 1}/{TOTAL_SLOTS}", "fresh_scripts_this_run": len(all_scripts), "newly_registered_endpoints": newly_registered, "api_or_ott_endpoints": api_ott_endpoints, "synthesized_m3u_path": str(OUT_M3U_PATH), "synthesized_m3u_valid": m3u_ok, "endpoint_health_summary": summary_counts, "learned_techniques": dict(merged_techniques), "learned_endpoints_count": len(merged_endpoints), "learned_endpoints": merged_endpoints, "scripts": final_scripts_meta}
-        OUT_REPORT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
-        Path("synthesized_channel_scraper_full.txt").write_text(synth_code, encoding="utf-8")
+        report = {
+            "run_id": synth_run_id,
+            "synth_run_id": synth_run_id,
+            "generated_ts": generated_ts,
+            "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(generated_ts)),
+            "slot": f"{slot_idx + 1}/{TOTAL_SLOTS}",
+            "fresh_scripts_this_run": len(all_scripts),
+            "newly_registered_endpoints": newly_registered,
+            "api_or_ott_endpoints": api_ott_endpoints,
+            "synthesized_m3u_path": str(OUT_M3U_PATH),
+            "synthesized_m3u_valid": m3u_ok,
+            "endpoint_health_summary": summary_counts,
+            "learned_techniques": dict(merged_techniques),
+            "learned_endpoints_count": len(merged_endpoints),
+            "learned_endpoints": merged_endpoints,
+            "scripts": final_scripts_meta,
+        }
+        atomic_write_text(OUT_REPORT_JSON, json.dumps(report, indent=2))
+        atomic_write_text(Path("synthesized_channel_scraper_full.txt"), synth_code)
         advance_and_save_slot_state(slot_idx)
         total_ep = summary_counts["sources_discovered_total"]
-        log(f"[ScriptBuilder V5.3] Endpoints={total_ep} (+{newly_registered} new) | API/OTT={len(api_ott_endpoints)} | M3UValid={m3u_ok}")
+        log(f"[ScriptBuilder V5.4] Run={synth_run_id} | Endpoints={total_ep} (+{newly_registered} new) | API/OTT={len(api_ott_endpoints)} | M3UValid={m3u_ok}")
     finally:
         store.close()
+
 
 if __name__ == "__main__":
     main()
