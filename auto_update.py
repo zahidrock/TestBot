@@ -2166,60 +2166,132 @@ def parse_m3u_to_channel_dicts(
     return header, items
 
 
-def load_custom_top_channels(
-    explicit_names: Optional[Iterable[str]] = None,
+def parse_custom_channel_spec(raw_line: str) -> Tuple[str, str]:
+    """
+    Parses a custom channel entry which may contain an optional fallback stream URL.
+    Supported separators: ` | `, ` -> `, or `, https://` / `, http://`.
+    Returns (channel_name, fallback_url).
+    """
+    line = str(raw_line or "").strip()
+    if not line or line.startswith("#"):
+        return "", ""
+
+    # Check explicit delimiters like ` | ` or ` -> `
+    for sep in (" | ", " -> "):
+        if sep in line:
+            left, right = line.split(sep, 1)
+            name_part = left.strip()
+            url_part = clean_url(right.strip())
+            if url_part:
+                return name_part, url_part
+
+    # Check comma followed by http(s)://
+    m_comma = re.match(r"^(.*?),\s*(https?://\S+)\s*$", line, re.I)
+    if m_comma:
+        name_part = m_comma.group(1).strip()
+        url_part = clean_url(m_comma.group(2).strip())
+        if url_part:
+            return name_part, url_part
+
+    # Check trailing http(s):// separated by whitespace
+    m_space = re.match(r"^(.*?)\s+(https?://\S+)\s*$", line, re.I)
+    if m_space:
+        name_part = m_space.group(1).strip()
+        url_part = clean_url(m_space.group(2).strip())
+        if url_part:
+            return name_part, url_part
+
+    return line, ""
+
+
+def load_custom_channel_specs(
+    explicit_names: Optional[Iterable[Any]] = None,
     txt_path: Path = CUSTOM_CHANNELS_TXT,
     json_path: Path = CUSTOM_CHANNELS_JSON,
-) -> List[str]:
-    raw_names: List[str] = []
+) -> List[Dict[str, str]]:
+    """
+    Loads custom channel entries as dicts: `{"name": ..., "fallback_url": ...}`.
+    Preserves order and deduplicates by normalized channel name while retaining fallback_url if provided.
+    """
+    raw_entries: List[Tuple[str, str]] = []
+
     if explicit_names is not None:
-        raw_names.extend([str(n or "").strip() for n in explicit_names if str(n or "").strip()])
+        for item in explicit_names:
+            if isinstance(item, dict):
+                nm = str(item.get("name") or item.get("channel") or "").strip()
+                fb = clean_url(str(item.get("fallback_url") or item.get("url") or item.get("link") or ""))
+                if nm:
+                    raw_entries.append((nm, fb))
+            else:
+                nm, fb = parse_custom_channel_spec(str(item or ""))
+                if nm:
+                    raw_entries.append((nm, fb))
     else:
         env_top = os.getenv("CUSTOM_TOP_CHANNELS", "").strip()
         if env_top:
-            for part in re.split(r"[,\n;]+", env_top):
-                cleaned = part.strip()
-                if cleaned and not cleaned.startswith("#"):
-                    raw_names.append(cleaned)
+            for part in re.split(r"[\n;]+", env_top):
+                nm, fb = parse_custom_channel_spec(part)
+                if nm:
+                    raw_entries.append((nm, fb))
         elif txt_path.exists():
             try:
                 content = txt_path.read_text(encoding="utf-8-sig", errors="ignore")
                 for line in content.splitlines():
-                    cleaned = line.strip()
-                    if cleaned and not cleaned.startswith("#"):
-                        raw_names.append(cleaned)
+                    nm, fb = parse_custom_channel_spec(line)
+                    if nm:
+                        raw_entries.append((nm, fb))
             except Exception as exc:
                 log(f"Failed loading {txt_path}: {exc}")
         elif json_path.exists():
             try:
                 data = json.loads(json_path.read_text(encoding="utf-8-sig"))
+                candidates_list: List[Any] = []
                 if isinstance(data, list):
-                    for row in data:
-                        nm = row.get("name") if isinstance(row, dict) else row
-                        if str(nm or "").strip():
-                            raw_names.append(str(nm).strip())
+                    candidates_list = data
                 elif isinstance(data, dict):
                     for k in ("custom_channels", "top_channels", "channels"):
                         arr = data.get(k)
                         if isinstance(arr, list):
-                            for row in arr:
-                                nm = row.get("name") if isinstance(row, dict) else row
-                                if str(nm or "").strip():
-                                    raw_names.append(str(nm).strip())
+                            candidates_list = arr
+                            break
+                for row in candidates_list:
+                    if isinstance(row, dict):
+                        nm = str(row.get("name") or row.get("channel") or "").strip()
+                        fb = clean_url(str(row.get("fallback_url") or row.get("url") or row.get("link") or ""))
+                        if nm:
+                            raw_entries.append((nm, fb))
+                    else:
+                        nm, fb = parse_custom_channel_spec(str(row or ""))
+                        if nm:
+                            raw_entries.append((nm, fb))
             except Exception as exc:
                 log(f"Failed loading {json_path}: {exc}")
 
-    if not raw_names:
-        raw_names = list(DEFAULT_CUSTOM_TOP_CHANNELS)
+    if not raw_entries:
+        for nm in DEFAULT_CUSTOM_TOP_CHANNELS:
+            raw_entries.append((nm, ""))
 
-    ordered: List[str] = []
-    seen_exact: Set[str] = set()
-    for nm in raw_names:
+    ordered: List[Dict[str, str]] = []
+    index_by_key: Dict[str, int] = {}
+    for nm, fb in raw_entries:
         k = normalize_channel_key(nm)
-        if k and k not in seen_exact:
-            seen_exact.add(k)
-            ordered.append(nm)
+        if not k:
+            continue
+        if k not in index_by_key:
+            index_by_key[k] = len(ordered)
+            ordered.append({"name": nm, "fallback_url": fb})
+        else:
+            if fb and not ordered[index_by_key[k]]["fallback_url"]:
+                ordered[index_by_key[k]]["fallback_url"] = fb
     return ordered
+
+
+def load_custom_top_channels(
+    explicit_names: Optional[Iterable[Any]] = None,
+    txt_path: Path = CUSTOM_CHANNELS_TXT,
+    json_path: Path = CUSTOM_CHANNELS_JSON,
+) -> List[str]:
+    return [spec["name"] for spec in load_custom_channel_specs(explicit_names, txt_path, json_path)]
 
 
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
@@ -2270,7 +2342,7 @@ def find_near_match_suggestions(
 
 
 def write_unmatched_suggestions_report(
-    unmatched_items: List[Tuple[str, List[Tuple[str, float]]]],
+    unmatched_items: List[Tuple[str, str, str, List[Tuple[str, float]]]],
     output_path: Path = UNMATCHED_SUGGESTIONS_TXT,
 ) -> None:
     lines: List[str] = [
@@ -2282,8 +2354,10 @@ def write_unmatched_suggestions_report(
     if not unmatched_items:
         lines.append("All custom names matched exact entries in the playlist.")
     else:
-        for idx, (target_name, suggestions) in enumerate(unmatched_items, start=1):
+        for idx, (target_name, fallback_url, fallback_status, suggestions) in enumerate(unmatched_items, start=1):
             lines.append(f"{idx}. Custom Name Not Found (Exact): {target_name}")
+            if fallback_url:
+                lines.append(f"   -> Fallback Link: {fallback_url} [{fallback_status}]")
             if suggestions:
                 for s_name, score in suggestions:
                     lines.append(f"   -> Possible Match: {s_name} (similarity: {score:.2f})")
@@ -2306,17 +2380,19 @@ def build_custom_priority_playlist(
         entries,
         key=lambda c: (-float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999))),
     )
-    priority_names = load_custom_top_channels(custom_top_names)
+    priority_specs = load_custom_channel_specs(custom_top_names)
+    priority_names = [s["name"] for s in priority_specs]
 
     seen_urls: Set[str] = set()
     seen_names: Set[str] = set()
     final_channels: List[Dict[str, Any]] = []
 
     top_added = 0
+    fallback_added = 0
     rest_added = 0
     skipped_dups = 0
 
-    unmatched_report: List[Tuple[str, List[Tuple[str, float]]]] = []
+    unmatched_report: List[Tuple[str, str, str, List[Tuple[str, float]]]] = []
 
     def _register_keys(ch: Dict[str, Any]) -> None:
         u_key = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
@@ -2342,7 +2418,9 @@ def build_custom_priority_playlist(
             return True
         return False
 
-    for raw_target in priority_names:
+    for spec in priority_specs:
+        raw_target = spec["name"]
+        fallback_url = clean_url(spec.get("fallback_url", ""))
         matched_candidates = [
             ch for ch in entries_sorted
             if _matches_priority_name(ch, raw_target) and not _is_already_used(ch, strict_exact_only=True)
@@ -2360,7 +2438,35 @@ def build_custom_priority_playlist(
                     skipped_dups += 1
         else:
             suggestions = find_near_match_suggestions(raw_target, entries_sorted, limit=5)
-            unmatched_report.append((raw_target, suggestions))
+            fb_status = "not_provided"
+            if fallback_url:
+                fb_norm_u = normalize_url_key(fallback_url)
+                fb_norm_n = normalize_channel_key(raw_target)
+                fb_core_n = normalize_core_channel_key(raw_target)
+                if fb_norm_u and fb_norm_u not in seen_urls:
+                    _, fb_can_key, fb_qual = stage_channel_identification(raw_target, fallback_url)
+                    fb_group, _ = auto_correct_channel_category(raw_target, "Custom Fallback", fallback_url)
+                    fb_entry: Dict[str, Any] = {
+                        "name": raw_target,
+                        "canonical_key": fb_can_key,
+                        "quality": fb_qual,
+                        "norm_name": fb_norm_n,
+                        "core_name": fb_core_n,
+                        "group": fb_group,
+                        "url": fallback_url,
+                        "norm_url": fb_norm_u,
+                        "extinf": f'#EXTINF:-1 group-title="{fb_group}" tvg-quality="{fb_qual}" tvg-source="custom-fallback",{raw_target}',
+                        "latency_ms": int(latency_lookup.get(fallback_url, latency_lookup.get(fb_norm_u, 999999)) if latency_lookup else 999999),
+                        "rank_score": 50.0,
+                    }
+                    _register_keys(fb_entry)
+                    final_channels.append(fb_entry)
+                    top_added += 1
+                    fallback_added += 1
+                    fb_status = "shown_in_custom_playlist"
+                else:
+                    fb_status = "duplicate_url_skipped"
+            unmatched_report.append((raw_target, fallback_url, fb_status, suggestions))
 
     write_unmatched_suggestions_report(unmatched_report, UNMATCHED_SUGGESTIONS_TXT)
 
@@ -2391,9 +2497,11 @@ def build_custom_priority_playlist(
         "main_rest": rest_added,
         "duplicates_skipped": skipped_dups,
     }
+    stats["fallback_used"] = fallback_added
     log(
         f"Clean Custom playlist -> {output_path}: total={stats['total']} "
-        f"(top_custom={top_added}/{len(priority_names)}, main_rest={rest_added}, dups_or_backups_skipped={skipped_dups})"
+        f"(top_custom={top_added}/{len(priority_names)}, fallback_used={fallback_added}, "
+        f"main_rest={rest_added}, dups_or_backups_skipped={skipped_dups})"
     )
     return stats
 
