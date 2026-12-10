@@ -1,14 +1,15 @@
 """
-Synthesized OTT & Scraper Analyzer Builder (V2.3)
+Synthesized OTT & Scraper Analyzer Builder (V2.4)
 -------------------------------------------------
 - Absorbs candidate endpoints from `discovered_sources.json`, `mined_scraper_patterns.json`,
   and existing `synthesized_endpoints.json` without deleting older working endpoints.
+- Uses domain-specific header profiles (`domain_headers.json`) during GET probing so
+  Referer/Origin-gated OTT streams verify reliably.
 - Enforces strict protocol-aware GET verification (HLS manifests/segments, DASH MPDs/segments,
   MPEG-TS 0x47 sync signatures) while rejecting HTML/login/error pages, empty payloads, and DRM.
 - Rejects unverified candidate scores (`verified_count > 0` required to be healthy/active).
 - Validates public hosts (`is_public_host` with DNS cache) and re-checks redirects (`_SafeRedirectHandler`).
-- Generates a self-contained runnable `synthesized_ott_scraper.py` module from all verified
-  OTT & scraper endpoints so new patterns automatically become reusable scraper code.
+- Generates `synthesized_ott_scraper.py` containing verified endpoints and domain headers.
 """
 from __future__ import annotations
 
@@ -30,18 +31,30 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
 MINED_PATTERNS_JSON = Path(os.getenv("MINED_PATTERNS_JSON", "mined_scraper_patterns.json"))
+SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "source_history.json"))
+DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json"))
 SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpoints.json"))
 SYNTH_SCRAPER_PY = Path(os.getenv("SYNTH_SCRAPER_PY", "synthesized_ott_scraper.py"))
 
 PROBE_TIMEOUT = max(2.5, min(20.0, float(os.getenv("SYNTH_PROBE_TIMEOUT", "7.0"))))
 PROBE_WORKERS = max(4, min(24, int(os.getenv("SYNTH_PROBE_WORKERS", "12"))))
-MAX_CANDIDATE_ENDPOINTS = max(10, min(500, int(os.getenv("SYNTH_MAX_CANDIDATES", "160"))))
+MAX_CANDIDATE_ENDPOINTS = max(10, min(500, int(os.getenv("SYNTH_MAX_CANDIDATES", "180"))))
 MAX_STREAMS_PER_ENDPOINT = max(1, min(20, int(os.getenv("SYNTH_STREAMS_PER_EP", "6"))))
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+
+DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
+    "aynaott.com": {"Referer": "https://aynaott.com/", "Origin": "https://aynaott.com"},
+    "jagobd.com": {"Referer": "https://www.jagobd.com/", "Origin": "https://www.jagobd.com"},
+    "toffeelive.com": {"Referer": "https://toffeelive.com/", "Origin": "https://toffeelive.com"},
+    "bioscopelive.com": {"Referer": "https://www.bioscopelive.com/", "Origin": "https://www.bioscopelive.com"},
+    "bongobd.com": {"Referer": "https://bongobd.com/", "Origin": "https://bongobd.com"},
+    "tsports.com": {"Referer": "https://www.tsports.com/", "Origin": "https://www.tsports.com"},
+    "rabbitholebd.com": {"Referer": "https://www.rabbitholebd.com/", "Origin": "https://www.rabbitholebd.com"},
+}
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -72,7 +85,51 @@ HTML_MARKERS = (
 
 
 def log(msg: str) -> None:
-    print(f"[SynthBuilderV2.3] {msg}", flush=True)
+    print(f"[SynthBuilderV2.4] {msg}", flush=True)
+
+
+def load_json_dict(path: Path) -> Dict[str, Any]:
+    try:
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+    except Exception as exc:
+        log(f"Could not read {path}: {exc}")
+    return {}
+
+
+def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
+    profiles: Dict[str, Dict[str, str]] = {k: dict(v) for k, v in DEFAULT_DOMAIN_HEADER_PROFILES.items()}
+    custom = load_json_dict(DOMAIN_HEADERS_JSON)
+    for dom, hdrs in custom.items():
+        if isinstance(hdrs, dict):
+            clean_dom = str(dom or "").strip().lower().lstrip(".")
+            if clean_dom:
+                base = profiles.get(clean_dom, {})
+                base.update({str(hk): str(hv) for hk, hv in hdrs.items() if hk and hv})
+                profiles[clean_dom] = base
+    return profiles
+
+
+DOMAIN_HEADERS = load_domain_header_profiles()
+
+
+def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, str]:
+    headers: Dict[str, str] = {
+        "User-Agent": USER_AGENT,
+        "Accept": "*/*",
+        "Connection": "close",
+    }
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if host:
+        for dom_suffix, prof in DOMAIN_HEADERS.items():
+            if host == dom_suffix or host.endswith("." + dom_suffix):
+                headers.update(prof)
+                break
+    if referer and "Referer" not in headers:
+        headers["Referer"] = referer
+    return headers
 
 
 def _is_global_ip_str(ip_str: str) -> bool:
@@ -172,13 +229,7 @@ def http_get_bytes(
 ) -> Tuple[int, Dict[str, str], bytes, str]:
     if not is_public_host(url):
         return 0, {}, b"", url
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "*/*",
-        "Connection": "close",
-    }
-    if referer:
-        headers["Referer"] = referer
+    headers = get_headers_for_url(url, referer=referer)
     try:
         req = urllib.request.Request(url, headers=headers, method="GET")
         with _SAFE_OPENER.open(req, timeout=timeout) as resp:
@@ -529,17 +580,6 @@ def probe_candidate_endpoint(endpoint_url: str) -> Dict[str, Any]:
     }
 
 
-def load_json_dict(path: Path) -> Dict[str, Any]:
-    try:
-        if path.exists():
-            data = json.loads(path.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                return data
-    except Exception as exc:
-        log(f"Could not read {path}: {exc}")
-    return {}
-
-
 def atomic_write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
@@ -555,13 +595,12 @@ def collect_candidate_endpoints(
     discovered: Dict[str, Any],
     mined_patterns: Dict[str, Any],
     existing: Dict[str, Any],
+    history_data: Dict[str, Any],
 ) -> List[str]:
     urls: List[str] = []
     seen: Set[str] = set()
 
     def add_u(raw: Any) -> None:
-        if len(urls) >= MAX_CANDIDATE_ENDPOINTS:
-            return
         u = clean_url(str(raw or ""))
         if u and u not in seen and is_public_host(u):
             seen.add(u)
@@ -584,14 +623,20 @@ def collect_candidate_endpoints(
         for ep_obj in prev_eps:
             add_u(ep_obj.get("url") if isinstance(ep_obj, dict) else ep_obj)
 
-    return urls
+    hist_sources = history_data.get("sources") if isinstance(history_data, dict) else {}
+    if not isinstance(hist_sources, dict):
+        hist_sources = {}
+    prev_map = prev_eps if isinstance(prev_eps, dict) else {}
+
+    def endpoint_rank(u: str) -> float:
+        h_rec = hist_sources.get(u) if isinstance(hist_sources.get(u), dict) else {}
+        e_rec = prev_map.get(u) if isinstance(prev_map.get(u), dict) else {}
+        return float(h_rec.get("trust_score", 50.0)) + float(e_rec.get("score", 0.0))
+
+    return sorted(urls, key=endpoint_rank, reverse=True)[:MAX_CANDIDATE_ENDPOINTS]
 
 
 def generate_synthesized_scraper_module(endpoints_map: Dict[str, Dict[str, Any]], out_py: Path = SYNTH_SCRAPER_PY) -> None:
-    """
-    Synthesizes an up-to-date standalone Python scraper module containing all
-    healthy, verified OTT & API endpoints discovered across runs.
-    """
     healthy_urls = sorted(
         ep_url
         for ep_url, rec in endpoints_map.items()
@@ -600,10 +645,10 @@ def generate_synthesized_scraper_module(endpoints_map: Dict[str, Dict[str, Any]]
     code_lines = [
         '"""',
         "Auto-Synthesized OTT & IPTV Scraper Module",
-        "Generated automatically by script_analyzer_builder.py (V2.3)",
+        "Generated automatically by script_analyzer_builder.py (V2.4)",
         '"""',
         "from __future__ import annotations",
-        "from typing import List",
+        "from typing import Dict, List",
         "",
         "SYNTHESIZED_VERIFIED_ENDPOINTS: List[str] = [",
     ]
@@ -611,6 +656,8 @@ def generate_synthesized_scraper_module(endpoints_map: Dict[str, Dict[str, Any]]
         code_lines.append(f"    {json.dumps(u)},")
     code_lines.extend([
         "]",
+        "",
+        f"SYNTHESIZED_DOMAIN_HEADERS: Dict[str, Dict[str, str]] = {json.dumps(DOMAIN_HEADERS, indent=2)}",
         "",
         "def get_synthesized_endpoints() -> List[str]:",
         "    return list(SYNTHESIZED_VERIFIED_ENDPOINTS)",
@@ -623,6 +670,7 @@ def build_and_update_endpoints() -> int:
     discovered = load_json_dict(DISCOVERED_SOURCES_JSON)
     mined_patterns = load_json_dict(MINED_PATTERNS_JSON)
     existing = load_json_dict(SYNTH_ENDPOINTS_JSON)
+    history_data = load_json_dict(SOURCE_HISTORY_JSON)
 
     prev_map: Dict[str, Dict[str, Any]] = {}
     if isinstance(existing.get("endpoints"), dict):
@@ -630,7 +678,7 @@ def build_and_update_endpoints() -> int:
             if isinstance(v, dict):
                 prev_map[k] = dict(v)
 
-    candidates = collect_candidate_endpoints(discovered, mined_patterns, existing)
+    candidates = collect_candidate_endpoints(discovered, mined_patterns, existing, history_data)
     if not candidates:
         log("No candidate endpoints found; preserving existing endpoint records untouched.")
         return 0
