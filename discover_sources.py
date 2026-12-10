@@ -1,9 +1,10 @@
 """
-Autonomous IPTV Source Discovery Engine V7
+Autonomous IPTV Source Discovery Engine V7.1
 - Discovers public playlist repositories from GitHub, GitLab and Codeberg.
 - Uses bounded searches, persistent platform cache and GitHub ETag/body cache.
 - Verifies HLS/DASH/TS streams down to a media segment before marking a playlist active.
-- Uses a persistent Round-Robin Queue for fair source rechecking and dead-source eviction.
+- Uses a persistent Round-Robin Queue with dedicated fresh/recheck budgets,
+  safe requeue for unprobed items, and retry tracking for failed fresh candidates.
 - Keeps the existing discovered_sources.json and source_learning_stats.json schemas.
 - SSL verification settings intentionally preserved from V6 (verification disabled).
 """
@@ -111,10 +112,48 @@ def infer_source_id(url: str) -> str:
     return f"upstream:{urllib.parse.urlparse(url).netloc}"
 
 
+def compute_probe_budgets(
+    max_probes_per_run: int,
+    fresh_count: int,
+    recheck_count: int,
+    preferred_recheck_batch: int,
+) -> Tuple[int, int]:
+    """Allocates separate probe budgets for fresh and recheck candidates."""
+    cap = max(0, int(max_probes_per_run))
+    if cap == 0:
+        return 0, 0
+    if recheck_count <= 0:
+        return min(cap, max(0, fresh_count)), 0
+    if fresh_count <= 0:
+        return 0, min(cap, recheck_count, max(1, preferred_recheck_batch))
+
+    target_recheck = min(
+        cap,
+        recheck_count,
+        max(10, min(preferred_recheck_batch, max(10, cap // 2))),
+    )
+    fresh_budget = min(max(0, fresh_count), max(0, cap - target_recheck))
+    recheck_budget = min(recheck_count, max(0, cap - fresh_budget))
+
+    # Rebalance if one side has fewer candidates than allocated
+    remaining = cap - (fresh_budget + recheck_budget)
+    if remaining > 0 and fresh_count > fresh_budget:
+        extra_f = min(remaining, fresh_count - fresh_budget)
+        fresh_budget += extra_f
+        remaining -= extra_f
+    if remaining > 0 and recheck_count > recheck_budget:
+        extra_r = min(remaining, recheck_count - recheck_budget)
+        recheck_budget += extra_r
+
+    return fresh_budget, recheck_budget
+
+
 class RoundRobinSourceQueue:
     """
     Persistent round-robin queue for source URLs:
     - Rotates checked items to the back so every source gets a fair turn.
+    - Re-queues unprobed popped items cleanly without losing them.
+    - Tracks failed fresh candidates so transient errors can be retried.
     - Evicts (retires) dead sources after `max_dead_strikes` consecutive failures.
     - Inserts newly discovered or active sources without duplicate entries.
     """
@@ -171,6 +210,9 @@ class RoundRobinSourceQueue:
 
         self.queue = clean_q
 
+    def __len__(self) -> int:
+        return len(self.queue)
+
     def sync_urls(self, urls: Iterable[str], kind: str = "upstream", front_if_new: bool = False) -> int:
         now = int(time.time())
         added = 0
@@ -183,7 +225,6 @@ class RoundRobinSourceQueue:
             if not url:
                 continue
 
-            # Re-admit if a previously retired URL reappears in discovery
             if url in self.retired:
                 del self.retired[url]
 
@@ -210,6 +251,43 @@ class RoundRobinSourceQueue:
                 q_set.add(url)
 
         return added
+
+    def requeue_items(self, items: Iterable[Tuple[str, str]], to_front: bool = True) -> int:
+        """Returns popped items that were not probed back into the queue."""
+        existing = set(self.queue)
+        now = int(time.time())
+        to_add: List[str] = []
+
+        for sid, raw_u in items:
+            url = (raw_u or "").strip()
+            if not url:
+                continue
+            if url in self.retired:
+                del self.retired[url]
+            if url not in self.entries:
+                self.entries[url] = {
+                    "url": url,
+                    "source_id": sid or infer_source_id(url),
+                    "kind": "upstream",
+                    "added_at": now,
+                    "last_checked": 0,
+                    "dead_strikes": 0,
+                    "status": "requeued",
+                }
+            if url not in existing and url not in to_add:
+                to_add.append(url)
+
+        if not to_add:
+            return 0
+
+        if to_front:
+            for url in reversed(to_add):
+                self.queue.appendleft(url)
+        else:
+            for url in to_add:
+                self.queue.append(url)
+
+        return len(to_add)
 
     def pop_batch(self, batch_size: int) -> List[Tuple[str, str]]:
         if batch_size <= 0 or not self.queue:
@@ -247,21 +325,32 @@ class RoundRobinSourceQueue:
 
         return selected
 
-    def mark_result(self, url: str, is_active: bool) -> str:
+    def mark_result(
+        self,
+        url: str,
+        is_active: bool,
+        source_id: Optional[str] = None,
+        kind: str = "upstream",
+        is_fresh: bool = False,
+    ) -> str:
         url = url.strip()
         now = int(time.time())
+        if url in self.retired:
+            del self.retired[url]
+
         entry = self.entries.setdefault(url, {
             "url": url,
-            "source_id": infer_source_id(url),
-            "kind": "upstream",
+            "source_id": source_id or infer_source_id(url),
+            "kind": kind,
             "added_at": now,
             "last_checked": 0,
             "dead_strikes": 0,
-            "status": "unknown",
+            "status": "fresh_retry" if is_fresh else "unknown",
         })
+        if source_id:
+            entry["source_id"] = source_id
         entry["last_checked"] = now
 
-        # Remove duplicate queue positions if any exist
         self.queue = deque(u for u in self.queue if u != url)
 
         if is_active:
@@ -280,9 +369,12 @@ class RoundRobinSourceQueue:
             self.entries.pop(url, None)
             return "retired"
 
-        entry["status"] = "dead_retry"
-        self.queue.append(url)
-        return "dead_retry"
+        entry["status"] = "fresh_retry" if is_fresh else "dead_retry"
+        if is_fresh:
+            self.queue.appendleft(url)
+        else:
+            self.queue.append(url)
+        return entry["status"]
 
     def active_urls(self) -> List[str]:
         return [
@@ -867,46 +959,72 @@ def main():
     synced_playlists = rr_queue.sync_urls(previous_playlists, kind="playlist", front_if_new=False)
     synced_upstreams = rr_queue.sync_urls(previous_upstreams, kind="upstream", front_if_new=False)
 
-    recheck_budget = min(RR_RECHECK_BATCH_SIZE, max(10, MAX_PROBES_PER_RUN // 2))
-    recheck = rr_queue.pop_batch(batch_size=recheck_budget)
-
-    # Round-robin fresh endpoints by platform, then reserve remaining slots for rechecks.
+    # Round-robin fresh endpoints by platform first
     fresh_by_platform = {p: [] for p in grouped}
     for sid, url in fresh_candidates:
         platform = sid.split(":", 1)[0]
         fresh_by_platform.setdefault(platform, []).append((sid, url))
 
-    fair_fresh = []
+    fair_fresh, seen_fresh = [], set()
     while any(fresh_by_platform.values()):
         for platform in ("github", "gitlab", "codeberg"):
             if fresh_by_platform.get(platform):
-                fair_fresh.append(fresh_by_platform[platform].pop(0))
+                sid, u = fresh_by_platform[platform].pop(0)
+                if u not in seen_fresh:
+                    seen_fresh.add(u)
+                    fair_fresh.append((sid, u))
 
-    combined, seen_urls = [], set()
-    for item in fair_fresh + recheck:
-        if item[1] not in seen_urls:
-            seen_urls.add(item[1])
-            combined.append(item)
+    # Separate probe budgets for Fresh and Recheck candidates
+    fresh_budget, recheck_budget = compute_probe_budgets(
+        max_probes_per_run=MAX_PROBES_PER_RUN,
+        fresh_count=len(fair_fresh),
+        recheck_count=len(rr_queue),
+        preferred_recheck_batch=RR_RECHECK_BATCH_SIZE,
+    )
 
-    to_check = combined[:MAX_PROBES_PER_RUN]
+    selected_fresh = fair_fresh[:fresh_budget]
+    unprobed_fresh = fair_fresh[fresh_budget:]
+
+    popped_recheck = rr_queue.pop_batch(batch_size=recheck_budget) if recheck_budget > 0 else []
+    selected_recheck = popped_recheck[:recheck_budget]
+    unprobed_recheck = popped_recheck[recheck_budget:]
+
+    # Return any unprobed popped recheck items to the queue without losing them
+    requeued_unprobed = rr_queue.requeue_items(unprobed_recheck, to_front=True)
+
+    # Ensure unprobed fresh candidates are also queued for future runs
+    for sid, u in unprobed_fresh:
+        rr_queue.sync_urls([u], kind="playlist", front_if_new=False)
+
+    to_check: List[Tuple[str, str, bool]] = []
+    seen_probe_urls = set()
+    for sid, u in selected_fresh:
+        if u not in seen_probe_urls:
+            seen_probe_urls.add(u)
+            to_check.append((sid, u, True))
+    for sid, u in selected_recheck:
+        if u not in seen_probe_urls:
+            seen_probe_urls.add(u)
+            to_check.append((sid, u, False))
+
     log(
-        f"[Discovery V7] Repositories: {len(new_bots)} "
-        f"| RR Recheck popped: {len(recheck)} (Queue: {len(rr_queue.queue)}, "
-        f"New synced: +{synced_playlists + synced_upstreams}) "
-        f"| Candidate endpoints: {len(to_check)}"
+        f"[Discovery V7.1] Repositories: {len(new_bots)} "
+        f"| Fresh probed/unprobed: {len(selected_fresh)}/{len(unprobed_fresh)} "
+        f"| RR Recheck probed/requeued: {len(selected_recheck)}/{requeued_unprobed} "
+        f"(Queue: {len(rr_queue.queue)}, New synced: +{synced_playlists + synced_upstreams})"
     )
 
     results, active_playlists, upstreams, retired_urls = [], [], [], []
-    recheck_url_set = {u for _, u in recheck}
+    fresh_retry_urls = []
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         future_map = {
-            pool.submit(http_probe_url, url): (sid, url)
-            for sid, url in to_check
+            pool.submit(http_probe_url, url): (sid, url, is_fresh)
+            for sid, url, is_fresh in to_check
         }
 
         for future in as_completed(future_map):
-            sid, url = future_map[future]
+            sid, url, is_fresh = future_map[future]
             try:
                 active, body = future.result()
             except Exception as exc:
@@ -924,16 +1042,27 @@ def main():
                 active_playlists.append(url)
                 extracted = extract_upstream_links_from_text(body, url)
                 upstreams.extend(extracted)
-                if url in recheck_url_set:
-                    rr_queue.mark_result(url, is_active=True)
-                else:
-                    rr_queue.sync_urls([url], kind="playlist", front_if_new=False)
+                rr_queue.mark_result(
+                    url,
+                    is_active=True,
+                    source_id=sid,
+                    kind="playlist",
+                    is_fresh=is_fresh,
+                )
                 if extracted:
                     rr_queue.sync_urls(extracted, kind="upstream", front_if_new=False)
-            elif url in recheck_url_set:
-                rr_status = rr_queue.mark_result(url, is_active=False)
+            else:
+                rr_status = rr_queue.mark_result(
+                    url,
+                    is_active=False,
+                    source_id=sid,
+                    kind="playlist",
+                    is_fresh=is_fresh,
+                )
                 if rr_status == "retired":
                     retired_urls.append(url)
+                elif is_fresh:
+                    fresh_retry_urls.append(url)
 
     rr_queue.save()
 
@@ -963,10 +1092,11 @@ def main():
 
     retired_set = set(retired_urls)
     rr_active_set = set(rr_queue.active_urls())
+    retry_set = set(fresh_retry_urls)
 
     merged_playlists = [
         u for u in dict.fromkeys(active_playlists + previous_playlists)
-        if u not in retired_set and (u in rr_active_set or u in active_playlists)
+        if u not in retired_set and (u in rr_active_set or u in active_playlists or u in retry_set)
     ][:2500]
 
     merged_upstreams = [
@@ -1007,6 +1137,8 @@ def main():
             "other_platform_searches_per_run": OTHER_PLATFORM_SEARCHES_PER_RUN,
             "max_repos_per_query": MAX_REPOS_PER_QUERY,
             "max_probes_per_run": MAX_PROBES_PER_RUN,
+            "fresh_budget": fresh_budget,
+            "recheck_budget": recheck_budget,
             "rr_recheck_batch_size": recheck_budget,
             "rr_max_dead_strikes": RR_MAX_DEAD_STRIKES,
             "workers": WORKERS,
@@ -1017,8 +1149,9 @@ def main():
     advance_and_save_slot_state(slot_idx)
 
     log(
-        f"[Discovery V7] Done | Checked: {len(results)} "
+        f"[Discovery V7.1] Done | Checked: {len(results)} "
         f"| Active: {len(active_playlists)} "
+        f"| Fresh Retries Queued: {len(fresh_retry_urls)} "
         f"| Retired Dead: {len(retired_urls)} "
         f"| Total playlists: {len(merged_playlists)} "
         f"| Tracked sources: {len(stats)}"
