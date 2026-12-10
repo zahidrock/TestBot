@@ -22,6 +22,7 @@ env:
   STRICT_SSL: "0"
   SYNTH_FRESH_ONLY: "1"
   SYNTH_MAX_AGE_SECONDS: "7200"
+  DEEP_REPO_SCAN_CAP: "25"
 
 jobs:
   update-iptv:
@@ -32,7 +33,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -77,6 +78,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
+            .cache_runtime/
             stream_history.json
             discovery_engine_state.json
             source_health.json
@@ -92,6 +94,10 @@ jobs:
             discovered_sources.json
             validation_queue.json
             dead_channels_backup.json
+            discovery_channels_db.json
+            regional_channels_db.json
+            channel_identity_registry.json
+            dashboard_summary.json
           key: testbot-v2-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             testbot-v2-state-${{ github.run_id }}-
@@ -99,7 +105,16 @@ jobs:
 
       - name: Verify Required Scripts & Python Syntax (compileall)
         run: |
-          test -f auto_update.py
+          MAIN_ENGINE=""
+          if [ -f "auto_update_3.py" ]; then
+            MAIN_ENGINE="auto_update_3.py"
+          elif [ -f "auto_update.py" ]; then
+            MAIN_ENGINE="auto_update.py"
+          else
+            echo "[ERROR] Neither auto_update_3.py nor auto_update.py found!"
+            exit 1
+          fi
+          echo "MAIN_ENGINE=${MAIN_ENGINE}" >> "$GITHUB_ENV"
           test -f script_analyzer_builder.py
           python -m compileall -q .
 
@@ -107,7 +122,7 @@ jobs:
         id: backup
         run: |
           mkdir -p .backup_tmp
-          for f in playlist.m3u playlist_clean.m3u discovered_playlist.m3u discovered_channels.json discovered_sources.json dead_channels_backup.json synthesized_channels.m3u synthesized_channels.json; do
+          for f in playlist.m3u playlist_clean.m3u discovered_playlist.m3u discovered_channels.json discovered_sources.json dead_channels_backup.json synthesized_channels.m3u synthesized_channels.json dashboard_summary.json README.md; do
             if [ -f "$f" ]; then
               cp -p "$f" ".backup_tmp/$f"
               echo "[Backup] Saved $f"
@@ -133,7 +148,7 @@ jobs:
           SYNTH_RUN_ID: "${{ github.run_id }}_${{ github.run_attempt }}"
         run: |
           set -e
-          python auto_update.py
+          python "${MAIN_ENGINE}"
 
       - name: Run Playlist Prune / Recovery (if present)
         run: |
@@ -162,6 +177,8 @@ jobs:
               "discovered_channels.json",
               "discovered_sources.json",
               "dead_channels_backup.json",
+              "dashboard_summary.json",
+              "README.md",
           ]
 
           def is_valid_playlist(p: Path) -> bool:
@@ -261,18 +278,16 @@ jobs:
               continue
             fi
 
-            echo "[Git] Rebase conflict detected! Resolving conflicted files using incoming remote state..."
+            echo "[Git] Rebase conflict detected! Preferring current pipeline output (--ours)..."
             conflicted_files=$(git diff --name-only --diff-filter=U || true)
             if [ -n "$conflicted_files" ]; then
               for cf in $conflicted_files; do
                 echo "[Git] Resolving conflict on: $cf"
-                if git ls-files --error-unmatch "$cf" >/dev/null 2>&1; then
-                  git checkout --theirs "$cf" 2>/dev/null || git checkout --ours "$cf"
-                  git add "$cf"
+                if [ -f "$cf" ]; then
+                  git checkout --ours "$cf" 2>/dev/null || true
+                  git add "$cf" 2>/dev/null || true
                 else
-                  # Handle add/add conflict on newly created files
-                  git checkout --theirs "$cf" 2>/dev/null || true
-                  git add "$cf" 2>/dev/null || git rm -f "$cf" 2>/dev/null || true
+                  git rm -f "$cf" 2>/dev/null || true
                 fi
               done
             fi
