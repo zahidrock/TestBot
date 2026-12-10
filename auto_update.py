@@ -1,27 +1,18 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.8)
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.9)
 -------------------------------------------------------------
-- Aggregates all sources without dropping previous items:
-    * `discovered_sources.json` (`playlists`, `direct_streams`, `json_api_streams`)
-    * `synthesized_endpoints.json` & `synthesized_ott_scraper.py` (verified OTT/scraper streams)
-    * Existing `playlist.last_good.m3u` carryover preservation
-- Enforces strict Stream Verification:
-    * Empty Response Detection
-    * Content-Type Validation
-    * Expired Stream Detection
-    * HLS Playlist Detection & Manifest Validation
-    * Valid TS Segment Detection (MPEG-TS sync & packet alignment)
-- Applies hierarchical category classification (`Bangladesh/*`, `India/*`, `English/*`,
-  `Sports`, `Kids & Cartoon`, `Informative`).
-- Applies domain-specific HTTP header profiles (`domain_headers.json`) during GET requests.
-- Tracks four independent source health metrics (`feed_ok`, `extracted_urls`,
-  `playable_streams`, `allowed_category_matches`) and updates long-term rolling
-  source trust scores in `source_history.json`.
-- Builds `custom_playlist.m3u` in clean mode with lowest-latency stream selection,
-  zero duplicate URLs/backup links, and `custom_channels.txt` priority ordering.
-- Creates pre-update snapshots in `.pruner_snapshots/`, enforces
-  `MIN_KEEP_RATIO = 0.85`, performs atomic writes, and promotes
-  `playlist.last_good.m3u`.
+Separates Discovery from Verification via an explicit 8-stage pipeline:
+  1. DISCOVERED
+  2. URL VALIDATION
+  3. ACCESSIBILITY CHECK
+  4. STREAM TYPE DETECTION
+  5. PLAYABILITY CHECK
+  6. CHANNEL IDENTIFICATION
+  7. CATEGORY CLASSIFICATION
+  8. APPROVED CHANNEL
+
+Only streams that pass every verification gate become APPROVED CHANNELs and enter
+`playlist.m3u`, `playlist.last_good.m3u`, and `custom_playlist.m3u`.
 """
 from __future__ import annotations
 
@@ -94,19 +85,6 @@ DEFAULT_ALLOWED_CATEGORIES: Set[str] = {
     "sports",
     "kids & cartoon",
     "informative",
-    "bangla",
-    "bangladesh",
-    "kolkata",
-    "bengali",
-    "news",
-    "entertainment",
-    "music",
-    "kids",
-    "movies",
-    "general",
-    "direct ts",
-    "json api",
-    "ott",
 }
 
 DEFAULT_CUSTOM_TOP_CHANNELS: List[str] = [
@@ -170,12 +148,561 @@ BLOCKED_CONTENT_TYPES = (
     "text/xml",
     "application/xml",
 )
+NON_MEDIA_EXTENSIONS = (
+    ".html", ".htm", ".php", ".asp", ".aspx", ".jsp",
+    ".css", ".js", ".png", ".jpg", ".jpeg", ".gif", ".webp",
+    ".svg", ".ico", ".woff", ".woff2", ".ttf", ".eot", ".pdf", ".zip",
+)
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV3.8] {msg}", flush=True)
+    print(f"[AutoUpdateV3.9] {msg}", flush=True)
 
 
+def atomic_write_text(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp_path.write_text(content, encoding="utf-8")
+    os.replace(tmp_path, path)
+
+
+def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+
+
+def load_json_dict(path: Path) -> Dict[str, Any]:
+    try:
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+    except Exception as exc:
+        log(f"Failed reading {path}: {exc}")
+    return {}
+
+
+def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
+    profiles: Dict[str, Dict[str, str]] = {k: dict(v) for k, v in DEFAULT_DOMAIN_HEADER_PROFILES.items()}
+    custom = load_json_dict(DOMAIN_HEADERS_JSON)
+    for dom, hdrs in custom.items():
+        if isinstance(hdrs, dict):
+            clean_dom = str(dom or "").strip().lower().lstrip(".")
+            if clean_dom:
+                base = profiles.get(clean_dom, {})
+                base.update({str(hk): str(hv) for hk, hv in hdrs.items() if hk and hv})
+                profiles[clean_dom] = base
+    return profiles
+
+
+DOMAIN_HEADERS = load_domain_header_profiles()
+
+
+def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, str]:
+    headers: Dict[str, str] = {
+        "User-Agent": USER_AGENT,
+        "Accept": "*/*",
+        "Connection": "close",
+    }
+    parsed = safe_urlparse(url)
+    host = (parsed.hostname or "").lower() if parsed else ""
+    if host:
+        for dom_suffix, prof in DOMAIN_HEADERS.items():
+            if host == dom_suffix or host.endswith("." + dom_suffix):
+                headers.update(prof)
+                break
+    if referer and "Referer" not in headers:
+        headers["Referer"] = referer
+    return headers
+
+
+def _has_control_or_binary_chars(s: str) -> bool:
+    return any(ord(ch) < 32 or ord(ch) == 127 for ch in s)
+
+
+def safe_urlparse(url: str) -> Optional[urllib.parse.ParseResult]:
+    raw = (url or "").strip()
+    if not raw or _has_control_or_binary_chars(raw):
+        return None
+    if "[" in raw and "]" not in raw:
+        return None
+    try:
+        parsed = urllib.parse.urlparse(raw)
+        _ = parsed.hostname
+        _ = parsed.port
+        return parsed
+    except Exception:
+        return None
+
+
+def clean_url(raw_u: str, base_url: str = "") -> str:
+    if not raw_u or not isinstance(raw_u, str) or _has_control_or_binary_chars(raw_u):
+        return ""
+    u = (
+        raw_u.replace("\\/", "/")
+        .replace("\\u002f", "/")
+        .replace("\\u002F", "/")
+        .strip()
+        .strip("\"'")
+        .rstrip(".,;)]}>")
+    )
+    if not u or u.startswith(("#", "javascript:", "data:", "mailto:")):
+        return ""
+    if u.startswith(("http://", "https://")):
+        resolved = u
+    elif base_url and safe_urlparse(base_url):
+        resolved = urllib.parse.urljoin(base_url, u)
+    else:
+        return ""
+    parsed = safe_urlparse(resolved)
+    if not parsed or parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return ""
+    return resolved
+
+
+@dataclass
+class RuntimeGuardState:
+    lock: threading.Lock = field(default_factory=threading.Lock)
+    network_failures: int = 0
+    rate_limit_hits: int = 0
+    rate_limit_until: float = 0.0
+    host_failures: Dict[str, int] = field(default_factory=dict)
+    blocked_hosts: Set[str] = field(default_factory=set)
+
+    def _host_of(self, url: str) -> str:
+        parsed = safe_urlparse(url)
+        return (parsed.hostname or "").lower() if parsed else ""
+
+    def is_host_blocked(self, url: str) -> bool:
+        host = self._host_of(url)
+        if not host:
+            return False
+        with self.lock:
+            return host in self.blocked_hosts
+
+    def wait_if_rate_limited(self) -> None:
+        sleep_for = 0.0
+        with self.lock:
+            now = time.monotonic()
+            if self.rate_limit_until > now:
+                sleep_for = min(10.0, self.rate_limit_until - now)
+        if sleep_for > 0:
+            time.sleep(sleep_for)
+
+    def record_http_429(self, url: str, retry_after_header: str = "") -> None:
+        cooldown = RATE_LIMIT_COOLDOWN_SEC
+        if retry_after_header:
+            try:
+                cooldown = max(2.0, min(60.0, float(retry_after_header.strip())))
+            except ValueError:
+                pass
+        host = self._host_of(url)
+        with self.lock:
+            self.rate_limit_hits += 1
+            self.rate_limit_until = max(self.rate_limit_until, time.monotonic() + cooldown)
+            if host:
+                self.host_failures[host] = self.host_failures.get(host, 0) + 1
+                if self.host_failures[host] >= HOST_FAILURE_THRESHOLD:
+                    self.blocked_hosts.add(host)
+
+    def record_network_failure(self, url: str) -> None:
+        host = self._host_of(url)
+        with self.lock:
+            self.network_failures += 1
+            if host:
+                self.host_failures[host] = self.host_failures.get(host, 0) + 1
+                if self.host_failures[host] >= HOST_FAILURE_THRESHOLD:
+                    self.blocked_hosts.add(host)
+
+    def record_success(self, url: str) -> None:
+        host = self._host_of(url)
+        with self.lock:
+            if host:
+                self.host_failures[host] = 0
+                self.blocked_hosts.discard(host)
+
+
+GUARD = RuntimeGuardState()
+
+
+def http_get(
+    url: str,
+    max_bytes: int = 262144,
+    timeout: float = HTTP_TIMEOUT,
+    referer: Optional[str] = None,
+) -> Tuple[int, Dict[str, str], bytes, str]:
+    if not safe_urlparse(url):
+        return 0, {}, b"", url
+    if GUARD.is_host_blocked(url):
+        return 0, {}, b"", url
+
+    GUARD.wait_if_rate_limited()
+    headers = get_headers_for_url(url, referer=referer)
+
+    try:
+        req = urllib.request.Request(url, headers=headers, method="GET")
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            status = int(getattr(resp, "status", 200) or 200)
+            final_url = resp.geturl() or url
+            hdrs = {
+                str(k).lower(): str(v)
+                for k, v in (resp.headers.items() if resp.headers else [])
+            }
+            data = resp.read(max_bytes) if max_bytes > 0 else resp.read()
+            if status == 429:
+                GUARD.record_http_429(final_url or url, hdrs.get("retry-after", ""))
+            elif 200 <= status < 400:
+                GUARD.record_success(final_url or url)
+            return status, hdrs, data or b"", final_url
+    except urllib.error.HTTPError as exc:
+        hdrs = {
+            str(k).lower(): str(v)
+            for k, v in (exc.headers.items() if exc.headers else [])
+        }
+        code = int(exc.code)
+        if code == 429:
+            GUARD.record_http_429(url, hdrs.get("retry-after", ""))
+        elif code >= 500:
+            GUARD.record_network_failure(url)
+        body = b""
+        try:
+            body = exc.read(4096) or b""
+        except Exception:
+            pass
+        return code, hdrs, body, exc.geturl() or url
+    except Exception:
+        GUARD.record_network_failure(url)
+        return 0, {}, b"", url
+
+
+# =====================================================================
+# STAGE 2: URL VALIDATION
+# =====================================================================
+def stage_url_validation(raw_url: str) -> Tuple[bool, str, str]:
+    cleaned = clean_url(raw_url)
+    if not cleaned:
+        return False, "", "invalid_or_empty_url"
+    parsed = safe_urlparse(cleaned)
+    if not parsed or parsed.scheme not in ("http", "https") or not parsed.hostname:
+        return False, "", "malformed_url_structure"
+    host = parsed.hostname.lower()
+    if host in ("localhost", "127.0.0.1", "0.0.0.0", "example.com"):
+        return False, "", "local_or_placeholder_host"
+    path_low = parsed.path.lower()
+    if path_low.endswith(NON_MEDIA_EXTENSIONS):
+        return False, "", "non_media_extension"
+    return True, cleaned, "url_valid"
+
+
+# =====================================================================
+# STAGE 3: ACCESSIBILITY CHECK
+# =====================================================================
+def is_empty_or_tiny_response(data: bytes, min_bytes: int = 16) -> bool:
+    return not data or len(data) < min_bytes or len(data.strip()) == 0
+
+
+def stage_accessibility_check(url: str) -> Tuple[bool, Dict[str, str], bytes, str, int, str]:
+    t0 = time.monotonic()
+    st, hdrs, data, final_url = http_get(url, max_bytes=262144, timeout=HTTP_TIMEOUT)
+    latency_ms = int((time.monotonic() - t0) * 1000)
+
+    if st not in (200, 206):
+        return False, hdrs, b"", final_url or url, latency_ms, f"http_{st}" if st else "network_unreachable"
+    if is_empty_or_tiny_response(data, min_bytes=16):
+        return False, hdrs, b"", final_url or url, latency_ms, "empty_response"
+
+    ctype = (hdrs.get("content-type") or "").split(";", 1)[0].strip().lower()
+    head_txt = data[:2048].lstrip().decode("utf-8", errors="ignore").lower()
+    if ctype in BLOCKED_CONTENT_TYPES and "#extm3u" not in head_txt and "<mpd" not in head_txt:
+        return False, hdrs, b"", final_url or url, latency_ms, f"blocked_content_type:{ctype}"
+    if ctype.startswith("text/") and "#extm3u" not in head_txt and "<mpd" not in head_txt:
+        return False, hdrs, b"", final_url or url, latency_ms, f"text_content_type:{ctype}"
+
+    return True, hdrs, data, final_url or url, latency_ms, "accessible"
+
+
+# =====================================================================
+# STAGE 4: STREAM TYPE DETECTION
+# =====================================================================
+def is_valid_mpeg_ts_segment(data: bytes) -> bool:
+    if not data or len(data) < 188:
+        return False
+    for start_off in range(min(len(data) - 188, 564)):
+        if data[start_off] == 0x47:
+            matched_packets = 1
+            pos = start_off + 188
+            while pos < len(data) and matched_packets < 5:
+                if data[pos] == 0x47:
+                    matched_packets += 1
+                    pos += 188
+                else:
+                    break
+            if matched_packets >= 2 or (len(data) < 376 and matched_packets == 1):
+                return True
+    return False
+
+
+def stage_stream_type_detection(final_url: str, headers: Dict[str, str], data: bytes) -> Tuple[str, str]:
+    txt = data.decode("utf-8", errors="ignore")
+    low = txt.lstrip().lower()
+    parsed = safe_urlparse(final_url)
+    path_low = parsed.path.lower() if parsed else ""
+    ctype_low = (headers.get("content-type") or "").lower()
+
+    if "#extm3u" in low or path_low.endswith(".m3u8") or "mpegurl" in ctype_low:
+        return "hls", txt
+    if "<mpd" in low or path_low.endswith(".mpd") or "dash+xml" in ctype_low:
+        return "dash", txt
+    if path_low.endswith(".ts") or is_valid_mpeg_ts_segment(data):
+        return "ts", ""
+    return "media", ""
+
+
+# =====================================================================
+# STAGE 5: PLAYABILITY CHECK
+# =====================================================================
+def has_drm(text: str) -> bool:
+    low = (text or "").lower()
+    return any(tok in low for tok in DRM_MARKERS)
+
+
+def detect_expired_stream(url: str, body_text: str, headers: Optional[Dict[str, str]] = None) -> Tuple[bool, str]:
+    low_body = (body_text or "").lower()
+    low_url = (url or "").lower()
+    hdr_status = ((headers or {}).get("x-stream-status") or "").lower()
+
+    if len(low_body) <= 16384 and "#extm3u" not in low_body and "<mpd" not in low_body:
+        for marker in EXPIRED_MARKERS:
+            if marker in low_body:
+                return True, f"expired_marker:{marker.replace(' ', '_')}"
+
+    if any(tok in hdr_status for tok in ("expired", "invalid", "revoked", "unauthorized")):
+        return True, "expired_header_status"
+
+    parsed = safe_urlparse(low_url)
+    if parsed:
+        qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=False)
+        now_epoch = int(time.time())
+        for key in ("exp", "expires", "expire", "e", "st", "endtime", "valid_until"):
+            for v in (qs.get(key) or []):
+                v_clean = v.strip()
+                if v_clean.isdigit() and len(v_clean) in (10, 13):
+                    ts_val = int(v_clean) // (1000 if len(v_clean) == 13 else 1)
+                    if 1_500_000_000 <= ts_val < (now_epoch - 60):
+                        return True, f"expired_query_param:{key}"
+
+    return False, "not_expired"
+
+
+def is_valid_media_segment(data: bytes, headers: Optional[Dict[str, str]] = None) -> Tuple[bool, str]:
+    if is_empty_or_tiny_response(data, min_bytes=16):
+        return False, "empty_or_tiny_segment"
+
+    head_txt = data[:1024].lstrip().decode("utf-8", errors="ignore").lower()
+    is_exp, exp_rsn = detect_expired_stream("", head_txt, headers)
+    if is_exp:
+        return False, exp_rsn
+
+    if any(tok in head_txt for tok in HTML_MARKERS) or head_txt.startswith(("<!doctype html", "<html", "<head", "<body", "{", "<?xml")):
+        return False, "segment_is_html_or_text"
+    if has_drm(head_txt):
+        return False, "drm_protected"
+
+    if is_valid_mpeg_ts_segment(data):
+        return True, "valid_mpeg_ts_segment"
+    if len(data) >= 8 and data[4:8] in (b"ftyp", b"styp", b"sidx", b"moof", b"moov", b"mdat", b"emsg"):
+        return True, "valid_fmp4_segment"
+    if len(data) >= 2 and data[0] == 0xFF and (data[1] & 0xF0) == 0xF0:
+        return True, "valid_aac_adts_segment"
+    if data[:3] == b"ID3" or data[:4] in (b"OggS", b"\x1a\x45\xdf\xa3"):
+        return True, "valid_media_container"
+
+    non_ascii = sum(1 for b in data[:512] if b >= 0x80)
+    if non_ascii >= max(16, len(data[:512]) // 8):
+        return True, "valid_binary_media_chunk"
+
+    return False, "invalid_media_segment"
+
+
+def validate_hls_manifest(manifest_text: str) -> Tuple[bool, str]:
+    if not manifest_text or not manifest_text.strip():
+        return False, "empty_hls_manifest"
+    low = manifest_text.lower()
+    if "#extm3u" not in low:
+        return False, "missing_extm3u"
+    if has_drm(low):
+        return False, "drm_protected"
+    if "#ext-x-endlist" in low and "#ext-x-media-sequence" not in low:
+        return False, "hls_vod_not_live"
+    if not any(tag in low for tag in ("#extinf:", "#ext-x-stream-inf:", "#ext-x-targetduration:", "#ext-x-media:")):
+        return False, "malformed_hls_manifest"
+    return True, "valid_hls_manifest"
+
+
+def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[bool, str]:
+    valid_manifest, m_reason = validate_hls_manifest(manifest_text)
+    if not valid_manifest:
+        return False, m_reason
+
+    variants: List[str] = []
+    segments: List[str] = []
+    next_is_variant = False
+
+    for raw_line in (manifest_text or "").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("#"):
+            if line.upper().startswith("#EXT-X-STREAM-INF"):
+                next_is_variant = True
+            elif line.upper().startswith("#EXT-X-MAP:"):
+                m = re.search(r'URI=(?:"([^"]+)"|\'([^\']+)\'|([^\s,]+))', line, re.I)
+                if m:
+                    u = clean_url(m.group(1) or m.group(2) or m.group(3) or "", manifest_url)
+                    if u and u not in segments:
+                        segments.append(u)
+            continue
+
+        u = clean_url(line, manifest_url)
+        if not u:
+            next_is_variant = False
+            continue
+        parsed_u = safe_urlparse(u)
+        if next_is_variant or (parsed_u and parsed_u.path.lower().endswith(".m3u8")):
+            if u not in variants:
+                variants.append(u)
+        else:
+            if u not in segments:
+                segments.append(u)
+        next_is_variant = False
+
+    for seg in segments[:3]:
+        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, timeout=min(HTTP_TIMEOUT, 6.0), referer=manifest_url)
+        if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
+            ok_seg, seg_rsn = is_valid_media_segment(seg_bytes, hdrs)
+            if ok_seg:
+                return True, f"verified_hls_segment:{seg_rsn}"
+
+    if depth < 2:
+        for var in variants[:3]:
+            st, hdrs, var_bytes, final_var = http_get(var, max_bytes=262144, timeout=HTTP_TIMEOUT, referer=manifest_url)
+            if st in (200, 206) and not is_empty_or_tiny_response(var_bytes, min_bytes=16):
+                var_txt = var_bytes.decode("utf-8", errors="ignore")
+                is_exp, _ = detect_expired_stream(final_var or var, var_txt, hdrs)
+                if is_exp or has_drm(var_txt):
+                    continue
+                if "#extm3u" in var_txt.lower():
+                    ok, rsn = verify_hls(var_txt, final_var or var, depth=depth + 1)
+                    if ok:
+                        return True, f"verified_hls_variant:{rsn}"
+                else:
+                    ok_seg, seg_rsn = is_valid_media_segment(var_bytes, hdrs)
+                    if ok_seg:
+                        return True, f"verified_hls_variant_media:{seg_rsn}"
+
+    return False, "hls_no_playable_segment"
+
+
+def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
+    low = (mpd_text or "").lower()
+    if "<mpd" not in low:
+        return False, "invalid_dash_manifest"
+    if has_drm(low):
+        return False, "drm_protected"
+    if 'type="static"' in low or "type='static'" in low:
+        return False, "dash_static_vod"
+
+    try:
+        clean_xml = re.sub(r'\sxmlns(?:[:\w-]+)?="[^"]+"', "", mpd_text, count=12)
+        root = ET.fromstring(clean_xml)
+    except Exception:
+        return False, "dash_xml_error"
+
+    seg_urls: List[str] = []
+    for rep in root.findall(".//Representation"):
+        tmpl = rep.find("SegmentTemplate")
+        if tmpl is not None:
+            start_num = int(tmpl.attrib.get("startNumber") or 1)
+            rep_id = rep.attrib.get("id", "1")
+            bw = rep.attrib.get("bandwidth", "1000000")
+            for attr in ("initialization", "media"):
+                pat = tmpl.attrib.get(attr, "")
+                if pat:
+                    exp = pat.replace("$RepresentationID$", rep_id).replace("$Bandwidth$", bw)
+                    exp = re.sub(
+                        r"\$Number(?:%0(\d+)d)?\$",
+                        lambda m: f"{start_num:0{int(m.group(1) or 1)}d}",
+                        exp,
+                    )
+                    u = clean_url(exp.replace("$$", "$"), mpd_url)
+                    if u and u not in seg_urls:
+                        seg_urls.append(u)
+        if len(seg_urls) >= 3:
+            break
+
+    for seg in seg_urls[:3]:
+        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, timeout=min(HTTP_TIMEOUT, 6.0), referer=mpd_url)
+        if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
+            ok_seg, _ = is_valid_media_segment(seg_bytes, hdrs)
+            if ok_seg:
+                return True, "verified_dash_segment"
+
+    return False, "dash_segment_failed"
+
+
+def stage_playability_check(
+    final_url: str,
+    headers: Dict[str, str],
+    data: bytes,
+    stream_kind: str,
+    manifest_text: str,
+) -> Tuple[bool, str]:
+    txt = manifest_text or data.decode("utf-8", errors="ignore")
+    low = txt.lstrip().lower()
+
+    if any(tok in low[:2048] for tok in HTML_MARKERS) or low.startswith(("<!doctype html", "<html", "<head", "<body", "<script", "<form")):
+        return False, "html_error_or_login_page"
+
+    is_exp, exp_rsn = detect_expired_stream(final_url, txt, headers)
+    if is_exp:
+        return False, exp_rsn
+
+    if has_drm(txt):
+        return False, "drm_protected"
+
+    if stream_kind == "hls":
+        return verify_hls(txt, final_url)
+    if stream_kind == "dash":
+        return verify_dash(txt, final_url)
+    if stream_kind == "ts":
+        ok = is_valid_mpeg_ts_segment(data)
+        return ok, "verified_mpeg_ts" if ok else "invalid_ts_segment"
+
+    return is_valid_media_segment(data, headers)
+
+
+# =====================================================================
+# STAGE 6: CHANNEL IDENTIFICATION
+# =====================================================================
+def _infer_name(url: str, fallback: str = "Channel") -> str:
+    parsed = safe_urlparse(url)
+    stem = Path(parsed.path).stem if parsed else ""
+    cleaned = re.sub(r"[_-]+", " ", stem).strip()
+    if cleaned and cleaned.lower() not in ("index", "playlist", "master", "live", "stream", "chunklist"):
+        return cleaned.title()
+    host = ((parsed.hostname or fallback) if parsed else fallback).split(".")[0]
+    return f"{fallback} ({host})"
+
+
+def stage_channel_identification(raw_name: str, final_url: str) -> str:
+    name = re.sub(r"\s+", " ", str(raw_name or "")).strip()
+    if not name or name.lower() in ("unknown", "unnamed", "channel", "live", "stream", "playlist", "index"):
+        name = _infer_name(final_url, "Channel")
+    return name
+
+
+# =====================================================================
+# STAGE 7: CATEGORY CLASSIFICATION
+# =====================================================================
 def classify_hierarchical_category(
     channel_name: str,
     raw_group: str = "",
@@ -296,494 +823,46 @@ def classify_hierarchical_category(
     return "English / Entertainment"
 
 
-def atomic_write_text(path: Path, content: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
-    tmp_path.write_text(content, encoding="utf-8")
-    os.replace(tmp_path, path)
+# =====================================================================
+# UNIFIED 8-STAGE VERIFICATION & APPROVAL RUNNER PER CANDIDATE
+# =====================================================================
+def evaluate_candidate_pipeline(item: Dict[str, str]) -> Tuple[bool, Optional[Dict[str, Any]], str]:
+    """
+    Executes:
+      DISCOVERED -> URL VALIDATION -> ACCESSIBILITY CHECK -> STREAM TYPE DETECTION
+      -> PLAYABILITY CHECK -> CHANNEL IDENTIFICATION -> CATEGORY CLASSIFICATION -> APPROVED CHANNEL
+    Returns (approved, approved_channel_dict, reject_or_approve_stage_reason).
+    """
+    raw_url = item.get("url", "")
+    url_ok, valid_url, url_rsn = stage_url_validation(raw_url)
+    if not url_ok:
+        return False, None, f"stage_url_validation:{url_rsn}"
 
+    acc_ok, hdrs, data, final_url, latency_ms, acc_rsn = stage_accessibility_check(valid_url)
+    if not acc_ok:
+        return False, None, f"stage_accessibility:{acc_rsn}"
 
-def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
-    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+    stream_kind, manifest_txt = stage_stream_type_detection(final_url, hdrs, data)
 
+    play_ok, play_rsn = stage_playability_check(final_url, hdrs, data, stream_kind, manifest_txt)
+    if not play_ok:
+        return False, None, f"stage_playability:{play_rsn}"
 
-def load_json_dict(path: Path) -> Dict[str, Any]:
-    try:
-        if path.exists():
-            data = json.loads(path.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                return data
-    except Exception as exc:
-        log(f"Failed reading {path}: {exc}")
-    return {}
+    channel_name = stage_channel_identification(item.get("name", ""), final_url)
+    channel_group = classify_hierarchical_category(channel_name, item.get("group", ""), final_url)
 
-
-def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
-    profiles: Dict[str, Dict[str, str]] = {k: dict(v) for k, v in DEFAULT_DOMAIN_HEADER_PROFILES.items()}
-    custom = load_json_dict(DOMAIN_HEADERS_JSON)
-    for dom, hdrs in custom.items():
-        if isinstance(hdrs, dict):
-            clean_dom = str(dom or "").strip().lower().lstrip(".")
-            if clean_dom:
-                base = profiles.get(clean_dom, {})
-                base.update({str(hk): str(hv) for hk, hv in hdrs.items() if hk and hv})
-                profiles[clean_dom] = base
-    return profiles
-
-
-DOMAIN_HEADERS = load_domain_header_profiles()
-
-
-def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, str]:
-    headers: Dict[str, str] = {
-        "User-Agent": USER_AGENT,
-        "Accept": "*/*",
-        "Connection": "close",
+    approved_channel = {
+        "name": channel_name,
+        "group": channel_group,
+        "url": valid_url,
+        "final_url": final_url,
+        "kind": stream_kind,
+        "reason": play_rsn,
+        "latency_ms": latency_ms,
+        "source_url": item.get("source_url", ""),
+        "status": "APPROVED_CHANNEL",
     }
-    host = (urllib.parse.urlparse(url).hostname or "").lower()
-    if host:
-        for dom_suffix, prof in DOMAIN_HEADERS.items():
-            if host == dom_suffix or host.endswith("." + dom_suffix):
-                headers.update(prof)
-                break
-    if referer and "Referer" not in headers:
-        headers["Referer"] = referer
-    return headers
-
-
-def clean_url(raw_u: str, base_url: str = "") -> str:
-    if not raw_u or not isinstance(raw_u, str):
-        return ""
-    u = (
-        raw_u.replace("\\/", "/")
-        .replace("\\u002f", "/")
-        .replace("\\u002F", "/")
-        .strip()
-        .strip("\"'")
-        .rstrip(".,;)]}>")
-    )
-    if not u or u.startswith(("#", "javascript:", "data:", "mailto:")):
-        return ""
-    if u.startswith(("http://", "https://")):
-        return u
-    if base_url:
-        return urllib.parse.urljoin(base_url, u)
-    return ""
-
-
-@dataclass
-class RuntimeGuardState:
-    lock: threading.Lock = field(default_factory=threading.Lock)
-    network_failures: int = 0
-    rate_limit_hits: int = 0
-    rate_limit_until: float = 0.0
-    host_failures: Dict[str, int] = field(default_factory=dict)
-    blocked_hosts: Set[str] = field(default_factory=set)
-
-    def _host_of(self, url: str) -> str:
-        return (urllib.parse.urlparse(url).hostname or "").lower()
-
-    def is_host_blocked(self, url: str) -> bool:
-        host = self._host_of(url)
-        if not host:
-            return False
-        with self.lock:
-            return host in self.blocked_hosts
-
-    def wait_if_rate_limited(self) -> None:
-        sleep_for = 0.0
-        with self.lock:
-            now = time.monotonic()
-            if self.rate_limit_until > now:
-                sleep_for = min(10.0, self.rate_limit_until - now)
-        if sleep_for > 0:
-            time.sleep(sleep_for)
-
-    def record_http_429(self, url: str, retry_after_header: str = "") -> None:
-        cooldown = RATE_LIMIT_COOLDOWN_SEC
-        if retry_after_header:
-            try:
-                cooldown = max(2.0, min(60.0, float(retry_after_header.strip())))
-            except ValueError:
-                pass
-        host = self._host_of(url)
-        with self.lock:
-            self.rate_limit_hits += 1
-            self.rate_limit_until = max(self.rate_limit_until, time.monotonic() + cooldown)
-            if host:
-                self.host_failures[host] = self.host_failures.get(host, 0) + 1
-                if self.host_failures[host] >= HOST_FAILURE_THRESHOLD:
-                    self.blocked_hosts.add(host)
-
-    def record_network_failure(self, url: str) -> None:
-        host = self._host_of(url)
-        with self.lock:
-            self.network_failures += 1
-            if host:
-                self.host_failures[host] = self.host_failures.get(host, 0) + 1
-                if self.host_failures[host] >= HOST_FAILURE_THRESHOLD:
-                    self.blocked_hosts.add(host)
-
-    def record_success(self, url: str) -> None:
-        host = self._host_of(url)
-        with self.lock:
-            if host:
-                self.host_failures[host] = 0
-                self.blocked_hosts.discard(host)
-
-
-GUARD = RuntimeGuardState()
-
-
-def http_get(
-    url: str,
-    max_bytes: int = 262144,
-    timeout: float = HTTP_TIMEOUT,
-    referer: Optional[str] = None,
-) -> Tuple[int, Dict[str, str], bytes, str]:
-    if not url.startswith(("http://", "https://")):
-        return 0, {}, b"", url
-    if GUARD.is_host_blocked(url):
-        return 0, {}, b"", url
-
-    GUARD.wait_if_rate_limited()
-    headers = get_headers_for_url(url, referer=referer)
-
-    try:
-        req = urllib.request.Request(url, headers=headers, method="GET")
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-            status = int(getattr(resp, "status", 200) or 200)
-            final_url = resp.geturl() or url
-            hdrs = {
-                str(k).lower(): str(v)
-                for k, v in (resp.headers.items() if resp.headers else [])
-            }
-            data = resp.read(max_bytes) if max_bytes > 0 else resp.read()
-            if status == 429:
-                GUARD.record_http_429(final_url or url, hdrs.get("retry-after", ""))
-            elif 200 <= status < 400:
-                GUARD.record_success(final_url or url)
-            return status, hdrs, data or b"", final_url
-    except urllib.error.HTTPError as exc:
-        hdrs = {
-            str(k).lower(): str(v)
-            for k, v in (exc.headers.items() if exc.headers else [])
-        }
-        code = int(exc.code)
-        if code == 429:
-            GUARD.record_http_429(url, hdrs.get("retry-after", ""))
-        elif code >= 500:
-            GUARD.record_network_failure(url)
-        body = b""
-        try:
-            body = exc.read(4096) or b""
-        except Exception:
-            pass
-        return code, hdrs, body, exc.geturl() or url
-    except Exception:
-        GUARD.record_network_failure(url)
-        return 0, {}, b"", url
-
-
-def is_empty_or_tiny_response(data: bytes, min_bytes: int = 16) -> bool:
-    return not data or len(data) < min_bytes or len(data.strip()) == 0
-
-
-def validate_content_type(
-    headers: Optional[Dict[str, str]],
-    body_text: str,
-    allow_manifest_or_segment: bool = True,
-) -> Tuple[bool, str]:
-    ctype = ((headers or {}).get("content-type") or "").split(";", 1)[0].strip().lower()
-    low_txt = (body_text or "").lstrip().lower()
-
-    if ctype in BLOCKED_CONTENT_TYPES:
-        return False, f"blocked_content_type:{ctype}"
-    if ctype.startswith("text/") and "#extm3u" not in low_txt and "<mpd" not in low_txt:
-        return False, f"text_content_type:{ctype}"
-    if allow_manifest_or_segment and (
-        low_txt.startswith(("<!doctype html", "<html", "<head", "<body", "<script", "<form"))
-        or any(tok in low_txt[:2048] for tok in HTML_MARKERS)
-    ):
-        return False, "html_error_or_login_page"
-    return True, "content_type_ok"
-
-
-def detect_expired_stream(url: str, body_text: str, headers: Optional[Dict[str, str]] = None) -> Tuple[bool, str]:
-    low_body = (body_text or "").lower()
-    low_url = (url or "").lower()
-    hdr_status = ((headers or {}).get("x-stream-status") or "").lower()
-
-    # Check explicit expiration/auth failure markers in small text/error payloads
-    if len(low_body) <= 16384 and "#extm3u" not in low_body and "<mpd" not in low_body:
-        for marker in EXPIRED_MARKERS:
-            if marker in low_body:
-                return True, f"expired_marker:{marker.replace(' ', '_')}"
-
-    if any(tok in hdr_status for tok in ("expired", "invalid", "revoked", "unauthorized")):
-        return True, "expired_header_status"
-
-    # Check explicit past UNIX epoch timestamps in query parameters if present
-    parsed = urllib.parse.urlparse(low_url)
-    qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=False)
-    now_epoch = int(time.time())
-    for key in ("exp", "expires", "expire", "e", "st", "endtime", "valid_until"):
-        vals = qs.get(key) or []
-        for v in vals:
-            v_clean = v.strip()
-            if v_clean.isdigit() and len(v_clean) in (10, 13):
-                ts_val = int(v_clean) // (1000 if len(v_clean) == 13 else 1)
-                if 1_500_000_000 <= ts_val < (now_epoch - 60):
-                    return True, f"expired_query_param:{key}"
-
-    return False, "not_expired"
-
-
-def has_drm(text: str) -> bool:
-    low = (text or "").lower()
-    return any(tok in low for tok in DRM_MARKERS)
-
-
-def is_valid_mpeg_ts_segment(data: bytes) -> bool:
-    """
-    Validates MPEG Transport Stream (.ts) sync bytes (0x47) and 188-byte packet stride.
-    """
-    if not data or len(data) < 188:
-        return False
-    for start_off in range(min(len(data) - 188, 564)):
-        if data[start_off] == 0x47:
-            matched_packets = 1
-            pos = start_off + 188
-            while pos < len(data) and matched_packets < 5:
-                if data[pos] == 0x47:
-                    matched_packets += 1
-                    pos += 188
-                else:
-                    break
-            if matched_packets >= 2 or (len(data) < 376 and matched_packets == 1):
-                return True
-    return False
-
-
-def is_valid_media_segment(data: bytes, headers: Optional[Dict[str, str]] = None) -> Tuple[bool, str]:
-    if is_empty_or_tiny_response(data, min_bytes=16):
-        return False, "empty_or_tiny_segment"
-
-    head_txt = data[:1024].lstrip().decode("utf-8", errors="ignore").lower()
-    is_exp, exp_rsn = detect_expired_stream("", head_txt, headers)
-    if is_exp:
-        return False, exp_rsn
-
-    if any(tok in head_txt for tok in HTML_MARKERS) or head_txt.startswith(("<!doctype html", "<html", "<head", "<body", "{", "<?xml")):
-        return False, "segment_is_html_or_text"
-    if has_drm(head_txt):
-        return False, "drm_protected"
-
-    if is_valid_mpeg_ts_segment(data):
-        return True, "valid_mpeg_ts_segment"
-    if len(data) >= 8 and data[4:8] in (b"ftyp", b"styp", b"sidx", b"moof", b"moov", b"mdat", b"emsg"):
-        return True, "valid_fmp4_segment"
-    if len(data) >= 2 and data[0] == 0xFF and (data[1] & 0xF0) == 0xF0:
-        return True, "valid_aac_adts_segment"
-    if data[:3] == b"ID3" or data[:4] in (b"OggS", b"\x1a\x45\xdf\xa3"):
-        return True, "valid_media_container"
-
-    non_ascii = sum(1 for b in data[:512] if b >= 0x80)
-    if non_ascii >= max(16, len(data[:512]) // 8):
-        return True, "valid_binary_media_chunk"
-
-    return False, "invalid_media_segment"
-
-
-def validate_hls_manifest(manifest_text: str) -> Tuple[bool, str]:
-    """
-    Validates HLS playlist structure and manifest tags.
-    """
-    if not manifest_text or not manifest_text.strip():
-        return False, "empty_hls_manifest"
-    low = manifest_text.lower()
-    if "#extm3u" not in low:
-        return False, "missing_extm3u"
-    if has_drm(low):
-        return False, "drm_protected"
-    if "#ext-x-endlist" in low and "#ext-x-media-sequence" not in low:
-        return False, "hls_vod_not_live"
-
-    has_stream_tag = any(
-        tag in low for tag in ("#extinf:", "#ext-x-stream-inf:", "#ext-x-targetduration:", "#ext-x-media:")
-    )
-    if not has_stream_tag:
-        return False, "malformed_hls_manifest"
-    return True, "valid_hls_manifest"
-
-
-def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[bool, str]:
-    valid_manifest, m_reason = validate_hls_manifest(manifest_text)
-    if not valid_manifest:
-        return False, m_reason
-
-    variants: List[str] = []
-    segments: List[str] = []
-    next_is_variant = False
-
-    for raw_line in (manifest_text or "").splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        if line.startswith("#"):
-            if line.upper().startswith("#EXT-X-STREAM-INF"):
-                next_is_variant = True
-            elif line.upper().startswith("#EXT-X-MAP:"):
-                m = re.search(r'URI=(?:"([^"]+)"|\'([^\']+)\'|([^\s,]+))', line, re.I)
-                if m:
-                    u = clean_url(m.group(1) or m.group(2) or m.group(3) or "", manifest_url)
-                    if u and u not in segments:
-                        segments.append(u)
-            continue
-
-        u = clean_url(line, manifest_url)
-        if not u:
-            next_is_variant = False
-            continue
-        if next_is_variant or urllib.parse.urlparse(u).path.lower().endswith(".m3u8"):
-            if u not in variants:
-                variants.append(u)
-        else:
-            if u not in segments:
-                segments.append(u)
-        next_is_variant = False
-
-    for seg in segments[:3]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, timeout=min(HTTP_TIMEOUT, 6.0), referer=manifest_url)
-        if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
-            ok_seg, seg_rsn = is_valid_media_segment(seg_bytes, hdrs)
-            if ok_seg:
-                return True, f"verified_hls_segment:{seg_rsn}"
-
-    if depth < 2:
-        for var in variants[:3]:
-            st, hdrs, var_bytes, final_var = http_get(var, max_bytes=262144, timeout=HTTP_TIMEOUT, referer=manifest_url)
-            if st in (200, 206) and not is_empty_or_tiny_response(var_bytes, min_bytes=16):
-                var_txt = var_bytes.decode("utf-8", errors="ignore")
-                ct_ok, _ = validate_content_type(hdrs, var_txt, allow_manifest_or_segment=True)
-                is_exp, _ = detect_expired_stream(final_var or var, var_txt, hdrs)
-                if not ct_ok or is_exp or has_drm(var_txt):
-                    continue
-                if "#extm3u" in var_txt.lower():
-                    ok, rsn = verify_hls(var_txt, final_var or var, depth=depth + 1)
-                    if ok:
-                        return True, f"verified_hls_variant:{rsn}"
-                else:
-                    ok_seg, seg_rsn = is_valid_media_segment(var_bytes, hdrs)
-                    if ok_seg:
-                        return True, f"verified_hls_variant_media:{seg_rsn}"
-
-    return False, "hls_no_playable_segment"
-
-
-def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
-    low = (mpd_text or "").lower()
-    if "<mpd" not in low:
-        return False, "invalid_dash_manifest"
-    if has_drm(low):
-        return False, "drm_protected"
-    if 'type="static"' in low or "type='static'" in low:
-        return False, "dash_static_vod"
-
-    try:
-        clean_xml = re.sub(r'\sxmlns(?:[:\w-]+)?="[^"]+"', "", mpd_text, count=12)
-        root = ET.fromstring(clean_xml)
-    except Exception:
-        return False, "dash_xml_error"
-
-    seg_urls: List[str] = []
-    for rep in root.findall(".//Representation"):
-        tmpl = rep.find("SegmentTemplate")
-        if tmpl is not None:
-            start_num = int(tmpl.attrib.get("startNumber") or 1)
-            rep_id = rep.attrib.get("id", "1")
-            bw = rep.attrib.get("bandwidth", "1000000")
-            for attr in ("initialization", "media"):
-                pat = tmpl.attrib.get(attr, "")
-                if pat:
-                    exp = pat.replace("$RepresentationID$", rep_id).replace("$Bandwidth$", bw)
-                    exp = re.sub(
-                        r"\$Number(?:%0(\d+)d)?\$",
-                        lambda m: f"{start_num:0{int(m.group(1) or 1)}d}",
-                        exp,
-                    )
-                    u = clean_url(exp.replace("$$", "$"), mpd_url)
-                    if u and u not in seg_urls:
-                        seg_urls.append(u)
-        if len(seg_urls) >= 3:
-            break
-
-    for seg in seg_urls[:3]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, timeout=min(HTTP_TIMEOUT, 6.0), referer=mpd_url)
-        if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
-            ok_seg, _ = is_valid_media_segment(seg_bytes, hdrs)
-            if ok_seg:
-                return True, "verified_dash_segment"
-
-    return False, "dash_segment_failed"
-
-
-def verify_stream_get(url: str) -> Tuple[bool, str, str, int]:
-    """
-    Returns (is_playable, kind, reason, latency_ms).
-    """
-    t0 = time.monotonic()
-    st, hdrs, data, final_url = http_get(url, max_bytes=262144, timeout=HTTP_TIMEOUT)
-    latency_ms = int((time.monotonic() - t0) * 1000)
-
-    if st not in (200, 206):
-        return False, "unknown", f"http_{st}" if st else "network_error", latency_ms
-    if is_empty_or_tiny_response(data, min_bytes=16):
-        return False, "unknown", "empty_response", latency_ms
-
-    txt = data.decode("utf-8", errors="ignore")
-    is_exp, exp_rsn = detect_expired_stream(final_url or url, txt, hdrs)
-    if is_exp:
-        return False, "unknown", exp_rsn, latency_ms
-
-    path_low = urllib.parse.urlparse(final_url or url).path.lower()
-    ctype_low = (hdrs.get("content-type") or "").lower()
-    low = txt.lower()
-
-    ct_ok, ct_rsn = validate_content_type(hdrs, txt, allow_manifest_or_segment=True)
-    if not ct_ok and "#extm3u" not in low and "<mpd" not in low:
-        return False, "unknown", ct_rsn, latency_ms
-
-    if has_drm(txt):
-        return False, "unknown", "drm_protected", latency_ms
-
-    if "#extm3u" in low or path_low.endswith(".m3u8") or "mpegurl" in ctype_low:
-        ok, rsn = verify_hls(txt, final_url or url)
-        return ok, "hls", rsn, latency_ms
-
-    if "<mpd" in low or path_low.endswith(".mpd") or "dash+xml" in ctype_low:
-        ok, rsn = verify_dash(txt, final_url or url)
-        return ok, "dash", rsn, latency_ms
-
-    if path_low.endswith(".ts") or is_valid_mpeg_ts_segment(data):
-        ok = is_valid_mpeg_ts_segment(data)
-        return ok, "ts", "verified_mpeg_ts" if ok else "invalid_ts_segment", latency_ms
-
-    ok_seg, seg_rsn = is_valid_media_segment(data, hdrs)
-    if ok_seg:
-        return True, "media", seg_rsn, latency_ms
-
-    return False, "unknown", "unverified_payload", latency_ms
-
-
-def _infer_name(url: str, fallback: str = "Channel") -> str:
-    parsed = urllib.parse.urlparse(url)
-    stem = Path(parsed.path).stem
-    cleaned = re.sub(r"[_-]+", " ", stem).strip()
-    if cleaned and cleaned.lower() not in ("index", "playlist", "master", "live", "stream", "chunklist"):
-        return cleaned.title()
-    host = (parsed.hostname or fallback).split(".")[0]
-    return f"{fallback} ({host})"
+    return True, approved_channel, f"approved:{play_rsn}"
 
 
 def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple[bool, List[Dict[str, str]]]:
@@ -815,10 +894,9 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
             continue
         u = clean_url(line, final_url or feed_url)
         if u:
-            ch_name = pending_name or _infer_name(u, "Playlist")
             items.append({
-                "name": ch_name,
-                "group": classify_hierarchical_category(ch_name, pending_group or default_group, u),
+                "name": pending_name,
+                "group": pending_group or default_group,
                 "url": u,
                 "source_url": feed_url,
                 "source_type": "playlist",
@@ -840,7 +918,7 @@ def _extract_json_stream_items(obj: Any, base_url: str, out: List[Tuple[str, str
             if isinstance(val, str):
                 u = clean_url(val, base_url)
                 if u:
-                    out.append((name or _infer_name(u, "API Stream"), group or "JSON API", u))
+                    out.append((name, group, u))
         for val in obj.values():
             if isinstance(val, (dict, list)):
                 _extract_json_stream_items(val, base_url, out)
@@ -863,7 +941,7 @@ def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tupl
         for m in URL_RE.findall(txt):
             u = clean_url(m, final_url or api_url)
             if u and any(ext in u.lower() for ext in (".m3u8", ".mpd", ".ts")):
-                raw_hits.append((_infer_name(u, "API Stream"), default_group, u))
+                raw_hits.append(("", default_group, u))
 
     items: List[Dict[str, str]] = []
     seen: Set[str] = set()
@@ -872,7 +950,7 @@ def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tupl
             seen.add(u)
             items.append({
                 "name": name,
-                "group": classify_hierarchical_category(name, grp, u),
+                "group": grp or default_group,
                 "url": u,
                 "source_url": api_url,
                 "source_type": "json_api_stream",
@@ -928,7 +1006,10 @@ def update_long_term_source_history(
     return out
 
 
-def ingest_all_sources(
+# =====================================================================
+# STAGE 1: DISCOVERED INGESTION
+# =====================================================================
+def ingest_discovered_candidates(
     discovery_data: Dict[str, Any],
     synth_data: Dict[str, Any],
     history_data: Dict[str, Any],
@@ -958,14 +1039,14 @@ def ingest_all_sources(
     )
 
     source_metrics: Dict[str, Dict[str, Any]] = {}
-    all_candidates: List[Dict[str, str]] = []
+    discovered_candidates: List[Dict[str, str]] = []
     seen_urls: Set[str] = set()
 
-    def add_candidate(item: Dict[str, str]) -> None:
+    def add_discovered(item: Dict[str, str]) -> None:
         u = item.get("url", "")
         if u and u not in seen_urls:
             seen_urls.add(u)
-            all_candidates.append(item)
+            discovered_candidates.append(item)
 
     for p_url in playlists[:70]:
         ok, p_items = _parse_m3u_feed_items(p_url, default_group="Bangla")
@@ -977,17 +1058,9 @@ def ingest_all_sources(
             "allowed_category_matches": 0,
         }
         for it in p_items:
-            add_candidate(it)
+            add_discovered(it)
 
     for d_url in direct_streams:
-        d_name = _infer_name(d_url, "Direct TS")
-        d_item = {
-            "name": d_name,
-            "group": classify_hierarchical_category(d_name, "Direct TS", d_url),
-            "url": d_url,
-            "source_url": d_url,
-            "source_type": "direct_stream",
-        }
         source_metrics[d_url] = {
             "source_type": "direct_stream",
             "feed_ok": True,
@@ -995,7 +1068,13 @@ def ingest_all_sources(
             "playable_streams": 0,
             "allowed_category_matches": 0,
         }
-        add_candidate(d_item)
+        add_discovered({
+            "name": "",
+            "group": "Direct TS",
+            "url": d_url,
+            "source_url": d_url,
+            "source_type": "direct_stream",
+        })
 
     for j_url in json_api_streams[:70]:
         ok, j_items = _parse_json_api_items(j_url, default_group="JSON API")
@@ -1007,7 +1086,7 @@ def ingest_all_sources(
             "allowed_category_matches": 0,
         }
         for it in j_items:
-            add_candidate(it)
+            add_discovered(it)
 
     endpoints_map = synth_data.get("endpoints") if isinstance(synth_data, dict) else {}
     if isinstance(endpoints_map, dict):
@@ -1030,10 +1109,9 @@ def ingest_all_sources(
             for vs in v_streams:
                 su = clean_url(str(vs.get("url") if isinstance(vs, dict) else vs))
                 if su:
-                    s_name = _infer_name(su, "OTT")
-                    add_candidate({
-                        "name": s_name,
-                        "group": classify_hierarchical_category(s_name, "OTT", su),
+                    add_discovered({
+                        "name": "",
+                        "group": "OTT",
                         "url": su,
                         "source_url": ep_url,
                         "source_type": "synthesized_ott",
@@ -1042,18 +1120,16 @@ def ingest_all_sources(
     if LAST_GOOD_PLAYLIST_M3U.exists():
         _, prev_entries = parse_m3u_to_channel_dicts(LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
         for pe in prev_entries:
-            p_name = pe.get("name") or _infer_name(pe["url"], "Channel")
-            p_raw_grp = pe.get("group") or "General"
-            add_candidate({
-                "name": p_name,
-                "group": classify_hierarchical_category(p_name, p_raw_grp, pe["url"]),
+            add_discovered({
+                "name": pe.get("name") or "",
+                "group": pe.get("group") or "General",
                 "url": pe["url"],
                 "source_url": str(LAST_GOOD_PLAYLIST_M3U),
                 "source_type": "last_good_carryover",
             })
 
-    all_candidates.sort(key=lambda it: src_trust(it.get("source_url", "")), reverse=True)
-    return all_candidates, source_metrics
+    discovered_candidates.sort(key=lambda it: src_trust(it.get("source_url", "")), reverse=True)
+    return discovered_candidates, source_metrics
 
 
 def is_allowed_category(group_name: str, allowed_categories: Set[str]) -> bool:
@@ -1097,12 +1173,14 @@ def render_master_m3u(channels: Iterable[Dict[str, Any]]) -> str:
         key=lambda c: int(c.get("latency_ms", 999999)),
     )
     for ch in ordered:
+        if ch.get("status") != "APPROVED_CHANNEL":
+            continue
         u = str(ch.get("url") or "").strip()
         if not u or u in seen:
             continue
         seen.add(u)
-        name = str(ch.get("name") or "Channel").strip()
-        group = classify_hierarchical_category(name, str(ch.get("group") or "General"), u)
+        name = stage_channel_identification(str(ch.get("name") or ""), u)
+        group = classify_hierarchical_category(name, str(ch.get("group") or ""), u)
         kind = str(ch.get("kind") or "stream").strip()
         lat = int(ch.get("latency_ms", 999999))
         lines.append(f'#EXTINF:-1 group-title="{group}" tvg-type="{kind}" tvg-latency="{lat}",{name}')
@@ -1133,7 +1211,9 @@ def normalize_url_key(url: str) -> str:
     u = str(url or "").strip()
     if not u:
         return ""
-    parsed = urllib.parse.urlparse(u)
+    parsed = safe_urlparse(u)
+    if not parsed:
+        return u.lower()
     path = re.sub(r"/+", "/", parsed.path)
     return urllib.parse.urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), path, "", parsed.query, ""))
 
@@ -1168,10 +1248,10 @@ def parse_m3u_to_channel_dicts(
         m_tvg = re.search(r'tvg-name=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
         tvg_name = (m_tvg.group(1) if m_tvg and m_tvg.group(1) is not None else (m_tvg.group(2) if m_tvg else "")).strip()
         after_comma = pending_extinf.split(",", 1)[1].strip() if "," in pending_extinf else ""
-        name = tvg_name or after_comma or _infer_name(url, "Channel")
+        name = stage_channel_identification(tvg_name or after_comma, url)
 
         m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
-        raw_group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "General").strip()
+        raw_group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "").strip()
         group = classify_hierarchical_category(name, raw_group, url)
 
         norm_u = normalize_url_key(url)
@@ -1381,49 +1461,47 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     discovery_data = load_json_dict(DISCOVERED_SOURCES_JSON)
     synth_data = load_json_dict(SYNTH_ENDPOINTS_JSON)
     history_data = load_json_dict(SOURCE_HISTORY_JSON)
-    candidates, source_health = ingest_all_sources(discovery_data, synth_data, history_data)
 
-    probe_slice = candidates[:MAX_VERIFY_STREAMS]
-    verified_results: Dict[str, Tuple[bool, str, str, int]] = {}
+    # Stage 1: DISCOVERED
+    discovered_candidates, source_health = ingest_discovered_candidates(discovery_data, synth_data, history_data)
+    probe_slice = discovered_candidates[:MAX_VERIFY_STREAMS]
+
+    # Stages 2 -> 8: URL VALIDATION -> ACCESSIBILITY -> STREAM TYPE -> PLAYABILITY -> ID -> CATEGORY -> APPROVED
+    pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]] = {}
+    stage_reject_counts: Dict[str, int] = {}
 
     if probe_slice:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-            fmap = {pool.submit(verify_stream_get, item["url"]): item["url"] for item in probe_slice}
+            fmap = {pool.submit(evaluate_candidate_pipeline, item): item["url"] for item in probe_slice}
             for fut in as_completed(fmap):
                 u = fmap[fut]
                 try:
-                    verified_results[u] = fut.result()
+                    pipeline_results[u] = fut.result()
                 except Exception as exc:
-                    verified_results[u] = (False, "unknown", f"err:{type(exc).__name__}", 999999)
+                    pipeline_results[u] = (False, None, f"pipeline_error:{type(exc).__name__}")
 
-    playable_channels: List[Dict[str, Any]] = []
+    approved_channels: List[Dict[str, Any]] = []
     allowed_channels: List[Dict[str, Any]] = []
-    seen_playable: Set[str] = set()
+    seen_approved: Set[str] = set()
     latency_lookup: Dict[str, int] = {}
 
     for item in probe_slice:
         u = item["url"]
         src_u = item.get("source_url", "")
-        is_ok, kind, reason, latency_ms = verified_results.get(u, (False, "unknown", "not_probed", 999999))
-        if not is_ok or u in seen_playable:
+        is_approved, ch_obj, outcome_rsn = pipeline_results.get(u, (False, None, "not_evaluated"))
+        if not is_approved or not ch_obj:
+            stage_reject_counts[outcome_rsn] = stage_reject_counts.get(outcome_rsn, 0) + 1
             continue
-        seen_playable.add(u)
-        latency_lookup[u] = int(latency_ms)
-        latency_lookup[normalize_url_key(u)] = int(latency_ms)
 
-        ch_name = item.get("name") or _infer_name(u, "Channel")
-        ch_group = classify_hierarchical_category(ch_name, item.get("group") or "General", u)
+        approved_url = ch_obj["url"]
+        if approved_url in seen_approved:
+            continue
+        seen_approved.add(approved_url)
 
-        ch_obj = {
-            "name": ch_name,
-            "group": ch_group,
-            "url": u,
-            "kind": kind,
-            "reason": reason,
-            "latency_ms": latency_ms,
-            "source_url": src_u,
-        }
-        playable_channels.append(ch_obj)
+        lat_ms = int(ch_obj["latency_ms"])
+        latency_lookup[approved_url] = lat_ms
+        latency_lookup[normalize_url_key(approved_url)] = lat_ms
+        approved_channels.append(ch_obj)
 
         if src_u in source_health:
             source_health[src_u]["playable_streams"] += 1
@@ -1432,6 +1510,11 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             allowed_channels.append(ch_obj)
             if src_u in source_health:
                 source_health[src_u]["allowed_category_matches"] += 1
+
+    log(
+        f"Pipeline Funnel -> discovered={len(discovered_candidates)}, evaluated={len(probe_slice)}, "
+        f"approved={len(approved_channels)}, rejected={len(probe_slice) - len(approved_channels)}"
+    )
 
     update_long_term_source_history(source_health, now_ts)
 
@@ -1443,10 +1526,11 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             "blocked_hosts": sorted(GUARD.blocked_hosts),
         },
         "summary": {
-            "candidates_ingested": len(candidates),
-            "candidates_probed": len(probe_slice),
-            "playable_streams": len(playable_channels),
+            "discovered_candidates": len(discovered_candidates),
+            "candidates_evaluated": len(probe_slice),
+            "approved_channels": len(approved_channels),
             "allowed_category_matches": len(allowed_channels),
+            "rejection_breakdown": dict(sorted(stage_reject_counts.items(), key=lambda x: x[1], reverse=True)),
         },
         "sources": source_health,
     }
@@ -1454,8 +1538,8 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
 
     create_pre_update_snapshot(MASTER_PLAYLIST_M3U, SNAPSHOT_DIR)
 
-    active_channels = allowed_channels if allowed_channels else playable_channels
-    new_m3u_text = render_master_m3u(active_channels)
+    final_approved = allowed_channels if allowed_channels else approved_channels
+    new_m3u_text = render_master_m3u(final_approved)
     new_count = _count_m3u_entries(new_m3u_text)
 
     prev_count = (
@@ -1469,7 +1553,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         atomic_write_text(MASTER_PLAYLIST_M3U, new_m3u_text)
         atomic_write_text(LAST_GOOD_PLAYLIST_M3U, new_m3u_text)
         log(
-            f"Updated {MASTER_PLAYLIST_M3U} ({new_count} channels, keep_ratio={keep_ratio:.2f}) "
+            f"Updated {MASTER_PLAYLIST_M3U} ({new_count} APPROVED channels, keep_ratio={keep_ratio:.2f}) "
             f"and promoted {LAST_GOOD_PLAYLIST_M3U}."
         )
         effective_m3u_text = new_m3u_text
