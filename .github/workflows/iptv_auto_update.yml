@@ -18,7 +18,7 @@ concurrency:
 env:
   PYTHONUNBUFFERED: "1"
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  MAX_RUNTIME_SECONDS: "8400"
+  MAX_RUNTIME_SECONDS: "7200"
   STRICT_SSL: "0"
   SYNTH_FRESH_ONLY: "1"
   SYNTH_MAX_AGE_SECONDS: "7200"
@@ -98,6 +98,7 @@ jobs:
             regional_channels_db.json
             channel_identity_registry.json
             dashboard_summary.json
+            source_rr_queue.json
           key: testbot-v2-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             testbot-v2-state-${{ github.run_id }}-
@@ -105,16 +106,7 @@ jobs:
 
       - name: Verify Required Scripts & Python Syntax (compileall)
         run: |
-          MAIN_ENGINE=""
-          if [ -f "auto_update_3.py" ]; then
-            MAIN_ENGINE="auto_update_3.py"
-          elif [ -f "auto_update.py" ]; then
-            MAIN_ENGINE="auto_update.py"
-          else
-            echo "[ERROR] Neither auto_update_3.py nor auto_update.py found!"
-            exit 1
-          fi
-          echo "MAIN_ENGINE=${MAIN_ENGINE}" >> "$GITHUB_ENV"
+          test -f auto_update.py
           test -f script_analyzer_builder.py
           python -m compileall -q .
 
@@ -148,7 +140,7 @@ jobs:
           SYNTH_RUN_ID: "${{ github.run_id }}_${{ github.run_attempt }}"
         run: |
           set -e
-          python "${MAIN_ENGINE}"
+          python auto_update.py
 
       - name: Run Playlist Prune / Recovery (if present)
         run: |
