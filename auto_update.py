@@ -1,5 +1,5 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.3)
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.4)
 -------------------------------------------------------------
 - Aggregates all sources without dropping previous items:
     * `discovered_sources.json` (`playlists`, `direct_streams`, `json_api_streams`)
@@ -17,6 +17,8 @@ TestBot Unified Auto-Update & Playlist Builder Engine (V3.3)
 - Creates pre-update snapshots in `.pruner_snapshots/`, enforces
   `MIN_KEEP_RATIO = 0.85`, performs atomic writes, and promotes
   `playlist.last_good.m3u`.
+- Supports `custom_channels.txt` (one channel name per line) with fallback to
+  `CUSTOM_TOP_CHANNELS`, `custom_channels.json`, and `DEFAULT_CUSTOM_TOP_CHANNELS`.
 """
 from __future__ import annotations
 
@@ -43,6 +45,7 @@ DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
 CUSTOM_PLAYLIST_M3U = Path(os.getenv("CUSTOM_PLAYLIST_M3U", "custom_playlist.m3u"))
+CUSTOM_CHANNELS_TXT = Path(os.getenv("CUSTOM_CHANNELS_TXT", "custom_channels.txt"))
 CUSTOM_CHANNELS_JSON = Path(os.getenv("CUSTOM_CHANNELS_JSON", "custom_channels.json"))
 SNAPSHOT_DIR = Path(os.getenv("SNAPSHOT_DIR", ".pruner_snapshots"))
 
@@ -125,7 +128,7 @@ HTML_MARKERS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV3.3] {msg}", flush=True)
+    print(f"[AutoUpdateV3.4] {msg}", flush=True)
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -904,6 +907,7 @@ def parse_m3u_to_channel_dicts(m3u_text: str) -> Tuple[str, List[Dict[str, Any]]
 
 def load_custom_top_channels(
     explicit_names: Optional[Iterable[str]] = None,
+    txt_path: Path = CUSTOM_CHANNELS_TXT,
     json_path: Path = CUSTOM_CHANNELS_JSON,
 ) -> List[str]:
     raw_names: List[str] = []
@@ -913,8 +917,17 @@ def load_custom_top_channels(
         env_top = os.getenv("CUSTOM_TOP_CHANNELS", "").strip()
         if env_top:
             for part in re.split(r"[,\n;]+", env_top):
-                if part.strip():
-                    raw_names.append(part.strip())
+                cleaned = part.strip()
+                if cleaned and not cleaned.startswith("#"):
+                    raw_names.append(cleaned)
+        elif txt_path.exists():
+            try:
+                for line in txt_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    cleaned = line.strip()
+                    if cleaned and not cleaned.startswith("#"):
+                        raw_names.append(cleaned)
+            except Exception as exc:
+                log(f"Failed loading {txt_path}: {exc}")
         elif json_path.exists():
             try:
                 data = json.loads(json_path.read_text(encoding="utf-8"))
