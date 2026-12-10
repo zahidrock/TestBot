@@ -1,10 +1,13 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.6)
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.7)
 -------------------------------------------------------------
 - Aggregates all sources without dropping previous items:
     * `discovered_sources.json` (`playlists`, `direct_streams`, `json_api_streams`)
     * `synthesized_endpoints.json` & `synthesized_ott_scraper.py` (verified OTT/scraper streams)
     * Existing `playlist.last_good.m3u` carryover preservation
+- Applies hierarchical category classification (`Bangladesh/*`, `India/*`, `English/*`,
+  `Sports`, `Kids & Cartoon`, `Informative`) so channels are cleanly separated by
+  region, language, and content type instead of dumping into a single bucket.
 - Applies domain-specific HTTP header profiles (`domain_headers.json`) during GET requests.
 - Tracks four independent source health metrics (`feed_ok`, `extracted_urls`,
   `playable_streams`, `allowed_category_matches`) and updates long-term rolling
@@ -82,12 +85,27 @@ SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
 DEFAULT_ALLOWED_CATEGORIES: Set[str] = {
+    "bangladesh / news",
+    "bangladesh / entertainment",
+    "bangladesh / movies",
+    "bangladesh / music",
+    "india / hindi movies",
+    "india / hindi music",
+    "india / entertainment",
+    "india / news",
+    "english / movies",
+    "english / music",
+    "english / news",
+    "english / entertainment",
+    "sports",
+    "kids & cartoon",
+    "informative",
+    # Backward-compatible aliases
     "bangla",
     "bangladesh",
     "kolkata",
     "bengali",
     "news",
-    "sports",
     "entertainment",
     "music",
     "kids",
@@ -135,7 +153,140 @@ HTML_MARKERS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV3.6] {msg}", flush=True)
+    print(f"[AutoUpdateV3.7] {msg}", flush=True)
+
+
+def classify_hierarchical_category(
+    channel_name: str,
+    raw_group: str = "",
+    stream_url: str = "",
+) -> str:
+    """
+    Classifies a channel into a clean hierarchical category:
+      - Bangladesh / News, Bangladesh / Entertainment, Bangladesh / Movies, Bangladesh / Music
+      - India / Hindi Movies, India / Hindi Music, India / Entertainment, India / News
+      - English / Movies, English / Music, English / News, English / Entertainment
+      - Sports
+      - Kids & Cartoon
+      - Informative
+    """
+    name_l = (channel_name or "").lower()
+    grp_l = (raw_group or "").lower()
+    url_l = (stream_url or "").lower()
+    blob = f" {name_l} {grp_l} "
+
+    def has_any(patterns: Tuple[str, ...]) -> bool:
+        return any(re.search(p, blob) for p in patterns)
+
+    # 1. Standalone top-level categories
+    kids_pats = (
+        r"\bkids?\b", r"\bcartoon\b", r"\banime\b", r"\btoon\b", r"\bnick\b",
+        r"\bdisney\b", r"\bpogo\b", r"\bcbeebies\b", r"\bboomerang\b",
+        r"\bchild", r"\bjunior\b", r"\bbaby\b",
+    )
+    if has_any(kids_pats):
+        return "Kids & Cartoon"
+
+    sports_pats = (
+        r"\bsports?\b", r"\bcricket\b", r"\bfootball\b", r"\bsoccer\b",
+        r"\bt\s*sports\b", r"\bespn\b", r"\bstar\s*sports\b", r"\bsony\s*ten\b",
+        r"\bsony\s*six\b", r"\bfight\b", r"\bwwe\b", r"\bufc\b", r"\bgolf\b",
+        r"\btennis\b", r"\bracing\b", r"\bmotorsport\b", r"\barena\b",
+    )
+    if has_any(sports_pats):
+        return "Sports"
+
+    informative_pats = (
+        r"\bdocumentary\b", r"\bdocu\b", r"\bhistory\b", r"\bscience\b",
+        r"\bnature\b", r"\bdiscovery\b", r"\bnat\s*geo\b", r"\bnational\s*geographic\b",
+        r"\banimal\s*planet\b", r"\btravel\b", r"\beducation\b", r"\blearn\b",
+        r"\bcooking\b", r"\bfood\b", r"\bhealth\b", r"\bbbc\s*earth\b",
+    )
+    if has_any(informative_pats):
+        return "Informative"
+
+    # 2. Content sub-types
+    movie_pats = (
+        r"\bmovies?\b", r"\bcinema\b", r"\bfilm[s]?\b", r"\bbollywood\b",
+        r"\bhollywood\b", r"\btollywood\b", r"\bflix\b", r"\btheatre\b", r"\btheater\b",
+    )
+    music_pats = (
+        r"\bmusic\b", r"\bsongs?\b", r"\bmasti\b", r"\b9xm\b", r"\bmtv\b",
+        r"\bvh1\b", r"\bhits\b", r"\bradio\b", r"\bgaana\b", r"\bbeats\b",
+    )
+    news_pats = (
+        r"\bnews\b", r"\bsomoy\b", r"\bjamuna\b", r"\bekattor\b", r"\bdbc\b",
+        r"\bindependent\b", r"\b71\b", r"\bbbc\b", r"\bcnn\b", r"\bal\s*jazeera\b",
+        r"\bwion\b", r"\baaj\s*tak\b", r"\bindia\s*tv\b", r"\brepublic\b", r"\babp\b",
+        r"\bndtv\b", r"\bcnbc\b", r"\bsky\s*news\b", r"\bfrench\s*24\b", r"\bdw\b",
+    )
+
+    is_movie = has_any(movie_pats)
+    is_music = has_any(music_pats)
+    is_news = has_any(news_pats)
+
+    # 3. Region & language detection
+    bd_pats = (
+        r"\bbangladesh\b", r"\bbd\b", r"\bbtv\b", r"\bntv\b", r"\brtv\b",
+        r"\batn\b", r"\bchannel\s*i\b", r"\bchannel\s*24\b", r"\bnews\s*24\b",
+        r"\bmaasranga\b", r"\bdeepto\b", r"\bboishakhi\b", r"\bdesh\s*tv\b",
+        r"\bnagorik\b", r"\bmy\s*tv\b", r"\bbijoy\b", r"\bgaaan\b", r"\bgaan\b",
+        r"\bduronto\b", r"\bbanglavision\b", r"\bsomoy\b", r"\bjamuna\b",
+        r"\bekattor\b", r"\bdbc\b", r"\bindependent\b", r"\bbgd\b",
+    )
+    india_pats = (
+        r"\bindia\b", r"\bindian\b", r"\bhindi\b", r"\bkolkata\b", r"\bbengali\b",
+        r"\bstar\s*jalsha\b", r"\bzee\s*bangla\b", r"\bcolors\s*bangla\b",
+        r"\bsun\s*bangla\b", r"\bsony\s*aath\b", r"\bjalsha\s*movies\b",
+        r"\bzee\s*cinema\b", r"\bstar\s*gold\b", r"\bcolors\b", r"\bzee\s*tv\b",
+        r"\bsony\s*sab\b", r"\bstar\s*plus\b", r"\b&tv\b", r"\b9xm\b", r"\bmasti\b",
+        r"\baaj\s*tak\b", r"\babp\b", r"\bndtv\b", r"\brepublic\b", r"\btamil\b",
+        r"\btelugu\b", r"\bmarathi\b", r"\bpunjabi\b", r"\bmalayalam\b", r"\bkannada\b",
+    )
+    hindi_pats = (
+        r"\bhindi\b", r"\bbollywood\b", r"\bzee\s*cinema\b", r"\bstar\s*gold\b",
+        r"\b&pictures\b", r"\bb4u\s*movies\b", r"\bmovies\s*now\b", r"\b9xm\b",
+        r"\bmasti\b", r"\bzinc\b", r"\bmtv\s*beats\b",
+    )
+
+    is_bd = has_any(bd_pats) or "/bd" in url_l or "/bgd" in url_l
+    is_india = has_any(india_pats) or "/in" in url_l or "/ind" in url_l
+    is_hindi = has_any(hindi_pats)
+
+    if is_bd:
+        if is_news:
+            return "Bangladesh / News"
+        if is_movie:
+            return "Bangladesh / Movies"
+        if is_music:
+            return "Bangladesh / Music"
+        return "Bangladesh / Entertainment"
+
+    if is_india or is_hindi:
+        if is_hindi and is_movie:
+            return "India / Hindi Movies"
+        if is_hindi and is_music:
+            return "India / Hindi Music"
+        if is_movie and ("hindi" in blob or "bollywood" in blob):
+            return "India / Hindi Movies"
+        if is_music and ("hindi" in blob or "masti" in blob or "9xm" in blob):
+            return "India / Hindi Music"
+        if is_news:
+            return "India / News"
+        if is_movie:
+            return "India / Hindi Movies"
+        if is_music:
+            return "India / Hindi Music"
+        return "India / Entertainment"
+
+    # 4. English / International fallback
+    if is_movie:
+        return "English / Movies"
+    if is_music:
+        return "English / Music"
+    if is_news:
+        return "English / News"
+    return "English / Entertainment"
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -557,9 +708,10 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
             continue
         u = clean_url(line, final_url or feed_url)
         if u:
+            ch_name = pending_name or _infer_name(u, "Playlist")
             items.append({
-                "name": pending_name or _infer_name(u, "Playlist"),
-                "group": pending_group or default_group,
+                "name": ch_name,
+                "group": classify_hierarchical_category(ch_name, pending_group or default_group, u),
                 "url": u,
                 "source_url": feed_url,
                 "source_type": "playlist",
@@ -612,7 +764,7 @@ def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tupl
             seen.add(u)
             items.append({
                 "name": name,
-                "group": grp,
+                "group": classify_hierarchical_category(name, grp, u),
                 "url": u,
                 "source_url": api_url,
                 "source_type": "json_api_stream",
@@ -720,9 +872,10 @@ def ingest_all_sources(
             add_candidate(it)
 
     for d_url in direct_streams:
+        d_name = _infer_name(d_url, "Direct TS")
         d_item = {
-            "name": _infer_name(d_url, "Direct TS"),
-            "group": "Direct TS",
+            "name": d_name,
+            "group": classify_hierarchical_category(d_name, "Direct TS", d_url),
             "url": d_url,
             "source_url": d_url,
             "source_type": "direct_stream",
@@ -769,9 +922,10 @@ def ingest_all_sources(
             for vs in v_streams:
                 su = clean_url(str(vs.get("url") if isinstance(vs, dict) else vs))
                 if su:
+                    s_name = _infer_name(su, "OTT")
                     add_candidate({
-                        "name": _infer_name(su, "OTT"),
-                        "group": "OTT",
+                        "name": s_name,
+                        "group": classify_hierarchical_category(s_name, "OTT", su),
                         "url": su,
                         "source_url": ep_url,
                         "source_type": "synthesized_ott",
@@ -780,9 +934,11 @@ def ingest_all_sources(
     if LAST_GOOD_PLAYLIST_M3U.exists():
         _, prev_entries = parse_m3u_to_channel_dicts(LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
         for pe in prev_entries:
+            p_name = pe.get("name") or _infer_name(pe["url"], "Channel")
+            p_raw_grp = pe.get("group") or "General"
             add_candidate({
-                "name": pe.get("name") or _infer_name(pe["url"], "Channel"),
-                "group": pe.get("group") or "General",
+                "name": p_name,
+                "group": classify_hierarchical_category(p_name, p_raw_grp, pe["url"]),
                 "url": pe["url"],
                 "source_url": str(LAST_GOOD_PLAYLIST_M3U),
                 "source_type": "last_good_carryover",
@@ -838,7 +994,7 @@ def render_master_m3u(channels: Iterable[Dict[str, Any]]) -> str:
             continue
         seen.add(u)
         name = str(ch.get("name") or "Channel").strip()
-        group = str(ch.get("group") or "General").strip()
+        group = classify_hierarchical_category(name, str(ch.get("group") or "General"), u)
         kind = str(ch.get("kind") or "stream").strip()
         lat = int(ch.get("latency_ms", 999999))
         lines.append(f'#EXTINF:-1 group-title="{group}" tvg-type="{kind}" tvg-latency="{lat}",{name}')
@@ -911,11 +1067,10 @@ def parse_m3u_to_channel_dicts(
         name = tvg_name or after_comma or _infer_name(url, "Channel")
 
         m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
-        group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "General").strip()
+        raw_group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "General").strip()
+        group = classify_hierarchical_category(name, raw_group, url)
 
-        extinf = pending_extinf or f'#EXTINF:-1 group-title="{group}",{name}'
         norm_u = normalize_url_key(url)
-
         lat_ms = int(lat_map.get(url, lat_map.get(norm_u, -1)))
         if lat_ms < 0:
             m_lat = re.search(r'tvg-latency=(?:"(\d+)"|\'(\d+)\'|(\d+))', pending_extinf, re.I)
@@ -927,6 +1082,20 @@ def parse_m3u_to_channel_dicts(
                     lat_ms = 999999
             else:
                 lat_ms = 999999
+
+        if pending_extinf:
+            if re.search(r'group-title=(?:"[^"]*"|\'[^\']*\')', pending_extinf, re.I):
+                extinf = re.sub(
+                    r'(group-title=)(?:"[^"]*"|\'[^\']*\')',
+                    rf'\1"{group}"',
+                    pending_extinf,
+                    count=1,
+                    flags=re.I,
+                )
+            else:
+                extinf = pending_extinf.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{group}"', 1)
+        else:
+            extinf = f'#EXTINF:-1 group-title="{group}",{name}'
 
         items.append({
             "name": name,
@@ -1145,9 +1314,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         latency_lookup[u] = int(latency_ms)
         latency_lookup[normalize_url_key(u)] = int(latency_ms)
 
+        ch_name = item.get("name") or _infer_name(u, "Channel")
+        ch_group = classify_hierarchical_category(ch_name, item.get("group") or "General", u)
+
         ch_obj = {
-            "name": item.get("name") or _infer_name(u, "Channel"),
-            "group": item.get("group") or "General",
+            "name": ch_name,
+            "group": ch_group,
             "url": u,
             "kind": kind,
             "reason": reason,
