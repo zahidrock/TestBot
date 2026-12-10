@@ -44,9 +44,6 @@ jobs:
     name: 1. Source Discovery
     runs-on: ubuntu-latest
     if: ${{ github.event.inputs.mode != 'update-only' }}
-    concurrency:
-      group: iptv-pipeline-${{ github.ref }}
-      cancel-in-progress: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -94,9 +91,6 @@ jobs:
       always() &&
       (needs.discover.result == 'success' || needs.discover.result == 'skipped') &&
       github.event.inputs.mode != 'discover-only'
-    concurrency:
-      group: iptv-pipeline-${{ github.ref }}
-      cancel-in-progress: false
     steps:
       - name: Checkout repository (latest state)
         uses: actions/checkout@v4
