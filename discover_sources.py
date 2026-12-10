@@ -1,5 +1,5 @@
-"""
-Autonomous Multi-Platform OTT & Scraper Discovery Engine (V9.2)
+r"""
+Autonomous Multi-Platform OTT & Scraper Discovery Engine (V9.3)
 ---------------------------------------------------------------
 - Keeps all existing sources (`aynaott`, `jagobd`, `iptv-org`, existing JSON buckets,
   `mined_scraper_patterns.json`, `source_history.json`, `domain_headers.json`) intact.
@@ -8,6 +8,8 @@ Autonomous Multi-Platform OTT & Scraper Discovery Engine (V9.2)
     * HTML `<video>`, `<source>`, `<iframe>`, `<script>`, and `data-*` attributes
     * Common hidden OTT/API/HLS/DASH probe paths on discovered OTT domains
     * GitHub repositories & code search results (when `GITHUB_TOKEN` is present)
+- Safely guards against malformed IPv6 URLs, binary/control characters, and truncated
+  JSON payloads without throwing `SyntaxWarning` or `ValueError`.
 - Outputs clean typed buckets (`playlists`, `direct_streams`, `json_api_streams`) plus
   `discovered_imported.m3u` without losing direct TS or JSON API streams.
 """
@@ -181,7 +183,26 @@ EXCLUDED_DOMAINS = (
 
 
 def log(msg: str) -> None:
-    print(f"[DiscoveryV9.2] {msg}", flush=True)
+    print(f"[DiscoveryV9.3] {msg}", flush=True)
+
+
+def _has_control_or_binary_chars(s: str) -> bool:
+    return any(ord(ch) < 32 or ord(ch) == 127 for ch in s)
+
+
+def safe_urlparse(url: str) -> Optional[urllib.parse.ParseResult]:
+    raw = (url or "").strip()
+    if not raw or _has_control_or_binary_chars(raw):
+        return None
+    if "[" in raw and "]" not in raw:
+        return None
+    try:
+        parsed = urllib.parse.urlparse(raw)
+        _ = parsed.hostname
+        _ = parsed.port
+        return parsed
+    except Exception:
+        return None
 
 
 def load_json_dict(path: Path) -> Dict[str, Any]:
@@ -233,7 +254,8 @@ def get_headers_for_url(url: str, extra_headers: Optional[Dict[str, str]] = None
         "Accept": "*/*",
         "Connection": "close",
     }
-    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    parsed = safe_urlparse(url)
+    host = (parsed.hostname or "").lower() if parsed else ""
     if host:
         for dom_suffix, prof in DOMAIN_HEADERS.items():
             if host == dom_suffix or host.endswith("." + dom_suffix):
@@ -247,6 +269,8 @@ def get_headers_for_url(url: str, extra_headers: Optional[Dict[str, str]] = None
 def clean_url(raw_u: str, base_url: str = "") -> str:
     if not raw_u or not isinstance(raw_u, str):
         return ""
+    if _has_control_or_binary_chars(raw_u):
+        return ""
     u = html.unescape(raw_u)
     u = (
         u.replace("\\/", "/")
@@ -257,21 +281,29 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
         .strip()
         .rstrip(".,;'\"])}> ")
     )
-    if not u or u.startswith(("#", "javascript:", "data:", "mailto:")):
+    if not u or _has_control_or_binary_chars(u) or u.startswith(("#", "javascript:", "data:", "mailto:")):
         return ""
     if u.startswith(("http://", "https://")):
-        return u
-    if base_url:
-        return urllib.parse.urljoin(base_url, u)
-    return ""
+        resolved = u
+    elif base_url and safe_urlparse(base_url):
+        resolved = urllib.parse.urljoin(base_url, u)
+    else:
+        return ""
+
+    parsed = safe_urlparse(resolved)
+    if not parsed or parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return ""
+    return resolved
 
 
 def is_excluded_url(url: str) -> bool:
-    low = (url or "").lower()
+    parsed = safe_urlparse(url)
+    if not parsed:
+        return True
+    low = parsed.geturl().lower()
     if any(dom in low for dom in EXCLUDED_DOMAINS):
         return True
-    parsed = urllib.parse.urlparse(low)
-    if parsed.path.endswith(
+    if parsed.path.lower().endswith(
         (".css", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".eot", ".pdf")
     ):
         return True
@@ -284,6 +316,8 @@ def http_get_sample(
     timeout: float = HTTP_TIMEOUT,
     extra_headers: Optional[Dict[str, str]] = None,
 ) -> Tuple[int, Dict[str, str], bytes, str]:
+    if not safe_urlparse(url):
+        return 0, {}, b"", url
     headers = get_headers_for_url(url, extra_headers=extra_headers)
     try:
         req = urllib.request.Request(url, headers=headers, method="GET")
@@ -306,6 +340,8 @@ def _decode_hidden_base64_urls(txt: str, base_url: str) -> List[str]:
         try:
             padded = m + ("=" * ((4 - len(m) % 4) % 4))
             raw_dec = base64.b64decode(padded, validate=False).decode("utf-8", errors="ignore")
+            if _has_control_or_binary_chars(raw_dec):
+                continue
             if "http" in raw_dec or "/" in raw_dec:
                 for sub_m in URL_RE.findall(raw_dec):
                     cu = clean_url(sub_m, base_url)
@@ -384,14 +420,15 @@ def _extract_candidates_from_text(txt: str, base_url: str, seed_host: str) -> Tu
         cleaned = clean_url(u, base_url)
         if not cleaned or is_excluded_url(cleaned) or cleaned in seen_s:
             return
-        u_host = (urllib.parse.urlparse(cleaned).hostname or "").lower()
+        parsed_u = safe_urlparse(cleaned)
+        u_host = (parsed_u.hostname or "").lower() if parsed_u else ""
         if seed_host and u_host == seed_host:
             seen_s.add(cleaned)
             subpages.append(cleaned)
 
     for line in txt.splitlines():
         s = line.strip()
-        if s and not s.startswith("#"):
+        if s and not s.startswith("#") and not _has_control_or_binary_chars(s):
             u = clean_url(s, base_url)
             if u and any(hint in u.lower() for hint in STREAM_PATH_HINTS):
                 add_c(u)
@@ -401,7 +438,8 @@ def _extract_candidates_from_text(txt: str, base_url: str, seed_host: str) -> Tu
         if not u:
             continue
         low_u = u.lower()
-        u_host = (urllib.parse.urlparse(u).hostname or "").lower()
+        parsed_u = safe_urlparse(u)
+        u_host = (parsed_u.hostname or "").lower() if parsed_u else ""
         if any(hint in low_u for hint in STREAM_PATH_HINTS):
             add_c(u)
         elif seed_host and u_host == seed_host and any(h in low_u for h in OTT_SUBPAGE_HINTS):
@@ -457,14 +495,14 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str]]:
     add_found(base)
     ctype = hdrs.get("content-type", "").lower()
     txt = data.decode("utf-8", errors="ignore")
-    parsed_base = urllib.parse.urlparse(base)
-    seed_host = (parsed_base.hostname or "").lower()
+    parsed_base = safe_urlparse(base)
+    seed_host = (parsed_base.hostname or "").lower() if parsed_base else ""
 
     cands, subpages = _extract_candidates_from_text(txt, base, seed_host)
     for c in cands:
         add_found(c)
 
-    if "html" in ctype or "<html" in txt[:1024].lower():
+    if parsed_base and ("html" in ctype or "<html" in txt[:1024].lower()):
         for sub in subpages[:MAX_SUBPAGES_PER_DOMAIN]:
             st2, _, data2, final2 = http_get_sample(
                 sub,
@@ -478,7 +516,6 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str]]:
                 for c2 in cands2:
                     add_found(c2)
 
-        # Probe common hidden paths on OTT/portal hosts when root path is short
         if parsed_base.scheme in ("http", "https") and parsed_base.netloc and parsed_base.path in ("", "/"):
             root = f"{parsed_base.scheme}://{parsed_base.netloc}"
             for hp in COMMON_HIDDEN_PROBE_PATHS[:MAX_HIDDEN_PATH_PROBES_PER_HOST]:
@@ -520,6 +557,8 @@ def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]
             continue
         try:
             res = json.loads(data.decode("utf-8", errors="ignore"))
+            if not isinstance(res, dict):
+                continue
             for repo in (res.get("items") or [])[:8]:
                 full_name = str(repo.get("full_name") or "").strip()
                 default_branch = str(repo.get("default_branch") or "main").strip()
@@ -536,8 +575,8 @@ def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]
                         for m_u in URL_RE.findall(txt_f):
                             cleaned = clean_url(m_u)
                             if cleaned and not is_excluded_url(cleaned):
-                                parsed = urllib.parse.urlparse(cleaned)
-                                if parsed.scheme in ("http", "https") and parsed.netloc:
+                                parsed = safe_urlparse(cleaned)
+                                if parsed and parsed.scheme in ("http", "https") and parsed.netloc:
                                     if any(h in cleaned.lower() for h in STREAM_PATH_HINTS):
                                         endpoints.add(cleaned)
                                     elif any(k in parsed.netloc.lower() for k in ("tv", "ott", "live", "bd", "stream")):
@@ -561,8 +600,8 @@ def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]
 
 def classify_discovery_url(url: str, sample_bytes: bytes = b"", headers: Optional[Dict[str, str]] = None) -> str:
     cleaned = (url or "").strip()
-    parsed = urllib.parse.urlparse(cleaned)
-    path_low = parsed.path.lower()
+    parsed = safe_urlparse(cleaned)
+    path_low = parsed.path.lower() if parsed else ""
     ctype = (headers or {}).get("content-type", "").lower()
     txt = sample_bytes.decode("utf-8", errors="ignore") if sample_bytes else ""
     low_txt = txt.lstrip().lower()
@@ -655,7 +694,7 @@ def build_typed_discovery_buckets(
         data, hdrs, final_u = samples.get(u, (b"", {}, u))
         kind = classify_discovery_url(final_u or u, sample_bytes=data, headers=hdrs)
         target_u = final_u or u
-        if target_u not in bucket_seen[kind]:
+        if safe_urlparse(target_u) and target_u not in bucket_seen[kind]:
             bucket_seen[kind].add(target_u)
             buckets[kind].append(target_u)
 
@@ -663,12 +702,12 @@ def build_typed_discovery_buckets(
 
 
 def _infer_channel_name_from_url(url: str, fallback_prefix: str = "Channel") -> str:
-    parsed = urllib.parse.urlparse(url)
-    stem = Path(parsed.path).stem
+    parsed = safe_urlparse(url)
+    stem = Path(parsed.path).stem if parsed else ""
     cleaned = re.sub(r"[_-]+", " ", stem).strip()
     if cleaned and cleaned.lower() not in ("index", "playlist", "master", "live", "stream", "chunklist"):
         return cleaned.title()
-    host_parts = (parsed.hostname or fallback_prefix).split(".")
+    host_parts = ((parsed.hostname or fallback_prefix) if parsed else fallback_prefix).split(".")
     host_label = host_parts[0] if host_parts else fallback_prefix
     return f"{fallback_prefix} ({host_label})"
 
@@ -844,7 +883,9 @@ def run_discovery() -> Dict[str, Any]:
     log(f"Crawling {len(seeds)} ranked OTT portals, hidden paths, APIs & feeds...")
 
     discovered_pool: List[str] = []
-    discovered_api_routes: List[str] = list(existing.get("discovered_api_routes") or [])
+    discovered_api_routes: List[str] = [
+        u for u in (existing.get("discovered_api_routes") or []) if isinstance(u, str) and safe_urlparse(u)
+    ]
     seen_pool: Set[str] = set()
     seen_apis: Set[str] = set(discovered_api_routes)
 
@@ -866,9 +907,10 @@ def run_discovery() -> Dict[str, Any]:
                     for cand in cands:
                         add_pool(cand)
                     for ap in apis:
-                        if ap not in seen_apis:
-                            seen_apis.add(ap)
-                            discovered_api_routes.append(ap)
+                        cleaned_ap = clean_url(ap)
+                        if cleaned_ap and cleaned_ap not in seen_apis:
+                            seen_apis.add(cleaned_ap)
+                            discovered_api_routes.append(cleaned_ap)
                 except Exception as exc:
                     log(f"Seed crawl error: {exc}")
 
