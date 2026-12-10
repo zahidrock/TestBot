@@ -139,17 +139,36 @@ def fetch_text(url, timeout=REQUEST_TIMEOUT):
     except Exception:
         return ""
 
+def _collect_json_strings(obj, out):
+    if isinstance(obj, str):
+        if obj.startswith(("http://", "https://")):
+            out.append(obj)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            _collect_json_strings(v, out)
+    elif isinstance(obj, list):
+        for item in obj:
+            _collect_json_strings(item, out)
+
 def extract_stream_urls(text):
     if not text:
         return []
+    raw_candidates = list(STREAM_URL_RE.findall(text))
+    stripped = text.strip()
+    if stripped.startswith(("{", "[")):
+        try:
+            parsed = json.loads(stripped)
+            _collect_json_strings(parsed, raw_candidates)
+        except Exception:
+            pass
     found = []
     seen = set()
-    for m in STREAM_URL_RE.findall(text):
+    for m in raw_candidates:
         u = m.strip().rstrip(".,;\")\']}> ")
         low = u.lower()
         if any(b in low for b in BLOCKED_DOMAINS):
             continue
-        if (".m3u8" in low or ".ts" in low or "/live/" in low or "/hls/" in low) and u not in seen:
+        if (".m3u8" in low or ".ts" in low or "/live/" in low or "/hls/" in low or "stream" in low) and u not in seen:
             seen.add(u)
             found.append(u)
     return found

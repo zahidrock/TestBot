@@ -543,10 +543,10 @@
   },
   "github:Mrbotrx/BD-OTT-PLAYLIST": {
     "active_hits": 0,
-    "total_checks": 12,
+    "total_checks": 18,
     "reliability": 0.0,
-    "priority_weight": 0.2,
-    "last_updated": 1796827564.0002635
+    "priority_weight": 0.05,
+    "last_updated": 1796862921.5724108
   },
   "github:tunnabri-ops/bdstreamhub-admin": {
     "active_hits": 0,
@@ -662,10 +662,10 @@
   },
   "github:4yck52py9g-bot/Nazrul-IPTV": {
     "active_hits": 0,
-    "total_checks": 24,
+    "total_checks": 30,
     "reliability": 0.0,
     "priority_weight": 0.0,
-    "last_updated": 1796835306.5353878
+    "last_updated": 1796862921.5724108
   },
   "upstream:i.mjh.nz": {
     "active_hits": 0,
@@ -1012,10 +1012,10 @@
   },
   "upstream:jmp2.uk": {
     "active_hits": 0,
-    "total_checks": 8,
+    "total_checks": 10,
     "reliability": 0.0,
-    "priority_weight": 0.3,
-    "last_updated": 1796829660.3857768
+    "priority_weight": 0.25,
+    "last_updated": 1796862921.5724108
   },
   "upstream:d10cyxntpn0bwm.cloudfront.net": {
     "active_hits": 1,
@@ -1040,24 +1040,24 @@
   },
   "github:iqbal8846/sports-iptv": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 12,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796835306.5353878
+    "priority_weight": 0.2,
+    "last_updated": 1796862921.5724108
   },
   "github:mdmehedi12/mehedi": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 12,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796835306.5353878
+    "priority_weight": 0.2,
+    "last_updated": 1796862921.5724108
   },
   "github:Sandoy1/tvh": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 12,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796835306.5353878
+    "priority_weight": 0.2,
+    "last_updated": 1796862921.5724108
   },
   "upstream:da86m1sqpm3o0.cloudfront.net": {
     "active_hits": 1,
@@ -1247,5 +1247,159 @@
     "reliability": 1.0,
     "priority_weight": 0.55,
     "last_updated": 1796835306.5353878
+  },
+  "github:sultanarabi161/filoox-bdix": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796862921.5724108
+  },
+  "github:abusaeeidx/IPTV-Scraper-Zilla": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796862921.5724108
+  },
+  "github:trufan-hub/rutube-auto": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796862921.5724108
+  },
+  "github:maaldeeb/my-iptv": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796862921.5724108
+  },
+  "github:ibstvofficial/Live-events": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796862921.5724108
+  },
+  "github:acab1981-netizen/my-iptv-list": {
+    "active_hits": 1,
+    "total_checks": 6,
+    "reliability": 0.166667,
+    "priority_weight": 0.4,
+    "last_updated": 1796862921.5724108
+  },
+  "github:vasil133767-afk/my-iptv": {
+    "active_hits": 1,
+    "total_checks": 6,
+    "reliability": 0.166667,
+    "priority_weight": 0.4,
+    "last_updated": 1796862921.5724108
+  },
+  "github:devxhasu/iptv-auto-playlist": {
+    "active_hits": 1,
+    "total_checks": 6,
+    "reliability": 0.166667,
+    "priority_weight": 0.4,
+    "last_updated": 1796862921.5724108
+  },
+  "github:deepuser1981/iptv-live": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:live-kto.akamaized.net": {
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 0.0,
+    "priority_weight": 0.475,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:cdn4.yayin.com.tr": {
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 0.0,
+    "priority_weight": 0.475,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:manatv.akamaized.net": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:cdn8.fntvchannel.com": {
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 0.0,
+    "priority_weight": 0.475,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:amg00627-amg00627c5-samsung-nz-2807.playouts.now.amagi.tv": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:kjhls.wns.live": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:cdn3.wowza.com": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:amg00426-lds-amg00426c17-samsung-gb-10157.playouts.now.amagi.tv": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:viewmedia7219.bozztv.com": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:live.kanshitv.co.uk": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:chlivemta1.akamaized.net": {
+    "active_hits": 0,
+    "total_checks": 2,
+    "reliability": 0.0,
+    "priority_weight": 0.45,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:5a0e89631aa14.streamlock.net": {
+    "active_hits": 1,
+    "total_checks": 1,
+    "reliability": 1.0,
+    "priority_weight": 0.525,
+    "last_updated": 1796862921.5724108
+  },
+  "upstream:ap02.iqplay.tv:8082": {
+    "active_hits": 0,
+    "total_checks": 1,
+    "reliability": 0.0,
+    "priority_weight": 0.475,
+    "last_updated": 1796862921.5724108
   }
 }
