@@ -1,14 +1,17 @@
 """
-Autonomous Multi-Platform OTT & Scraper Discovery Engine (V9.0)
+Autonomous Multi-Platform OTT & Scraper Discovery Engine (V9.1)
 ---------------------------------------------------------------
 - Keeps all existing sources (`aynaott`, `jagobd`, `iptv-org`, existing JSON buckets) intact.
+- Supports domain-specific HTTP header profiles (`domain_headers.json` + built-in OTT
+  Referer/Origin profiles) so protected OTT portals and stream APIs resolve cleanly.
+- Ranks discovery seeds using historical performance (`source_history.json`) so high-yield
+  sources are crawled first while keeping all older/lower-yield sources preserved.
 - Performs shallow (Depth-1) OTT portal crawling across Bangladeshi & regional OTT platforms
-  (`toffee`, `bioscope`, `bongobd`, `tsports`, `rabbitholebd`, `aynaott`, `jagobd`, etc.)
-  and extracts embedded script APIs, player configs, JSON endpoints, and direct streams.
+  (`toffee`, `bioscope`, `bongobd`, `tsports`, `rabbitholebd`, `aynaott`, `jagobd`, etc.).
 - Mines public open-source IPTV/OTT scraper repositories (via GitHub Search API & raw feeds)
-  for newly added domains, API routes, headers, and regex patterns (`mined_scraper_patterns.json`).
+  for newly added domains, API routes, and stream patterns (`mined_scraper_patterns.json`).
 - Outputs clean typed buckets (`playlists`, `direct_streams`, `json_api_streams`) plus
-  `imported_m3u` without losing direct TS or JSON API streams.
+  `discovered_imported.m3u` without losing direct TS or JSON API streams.
 """
 from __future__ import annotations
 
@@ -26,11 +29,13 @@ from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
 MINED_PATTERNS_JSON = Path(os.getenv("MINED_PATTERNS_JSON", "mined_scraper_patterns.json"))
+SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "source_history.json"))
+DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json"))
 IMPORTED_PLAYLIST_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
 
 MAX_WORKERS = max(4, min(20, int(os.getenv("DISCOVERY_WORKERS", "12"))))
 HTTP_TIMEOUT = max(3.0, min(20.0, float(os.getenv("DISCOVERY_TIMEOUT", "8.0"))))
-MAX_DISCOVERY_SEEDS = max(10, min(300, int(os.getenv("MAX_DISCOVERY_SEEDS", "100"))))
+MAX_DISCOVERY_SEEDS = max(10, min(350, int(os.getenv("MAX_DISCOVERY_SEEDS", "120"))))
 MAX_SUBPAGES_PER_DOMAIN = max(1, min(8, int(os.getenv("MAX_SUBPAGES_PER_DOMAIN", "4"))))
 
 UA = (
@@ -42,8 +47,17 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
+DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
+    "aynaott.com": {"Referer": "https://aynaott.com/", "Origin": "https://aynaott.com"},
+    "jagobd.com": {"Referer": "https://www.jagobd.com/", "Origin": "https://www.jagobd.com"},
+    "toffeelive.com": {"Referer": "https://toffeelive.com/", "Origin": "https://toffeelive.com"},
+    "bioscopelive.com": {"Referer": "https://www.bioscopelive.com/", "Origin": "https://www.bioscopelive.com"},
+    "bongobd.com": {"Referer": "https://bongobd.com/", "Origin": "https://bongobd.com"},
+    "tsports.com": {"Referer": "https://www.tsports.com/", "Origin": "https://www.tsports.com"},
+    "rabbitholebd.com": {"Referer": "https://www.rabbitholebd.com/", "Origin": "https://www.rabbitholebd.com"},
+}
+
 DEFAULT_SEED_DOMAINS_AND_FEEDS: List[str] = [
-    # Bangladeshi & Regional OTT Portals
     "https://aynaott.com",
     "https://www.aynaott.com",
     "https://jagobd.com",
@@ -53,7 +67,6 @@ DEFAULT_SEED_DOMAINS_AND_FEEDS: List[str] = [
     "https://bongobd.com",
     "https://www.tsports.com",
     "https://www.rabbitholebd.com",
-    # Public IPTV / Free-to-Air M3U & API Feeds
     "https://iptv-org.github.io/iptv/countries/bd.m3u",
     "https://iptv-org.github.io/iptv/countries/in.m3u",
     "https://iptv-org.github.io/iptv/languages/ben.m3u",
@@ -127,7 +140,7 @@ EXCLUDED_DOMAINS = (
 
 
 def log(msg: str) -> None:
-    print(f"[DiscoveryV9.0] {msg}", flush=True)
+    print(f"[DiscoveryV9.1] {msg}", flush=True)
 
 
 def load_json_dict(path: Path) -> Dict[str, Any]:
@@ -150,6 +163,44 @@ def atomic_write_text(path: Path, content: str) -> None:
 
 def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
     atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+
+
+def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
+    profiles: Dict[str, Dict[str, str]] = {k: dict(v) for k, v in DEFAULT_DOMAIN_HEADER_PROFILES.items()}
+    custom = load_json_dict(DOMAIN_HEADERS_JSON)
+    for dom, hdrs in custom.items():
+        if isinstance(hdrs, dict):
+            clean_dom = str(dom or "").strip().lower().lstrip(".")
+            if clean_dom:
+                base = profiles.get(clean_dom, {})
+                base.update({str(hk): str(hv) for hk, hv in hdrs.items() if hk and hv})
+                profiles[clean_dom] = base
+    if not DOMAIN_HEADERS_JSON.exists():
+        try:
+            atomic_write_json(DOMAIN_HEADERS_JSON, profiles)
+        except Exception:
+            pass
+    return profiles
+
+
+DOMAIN_HEADERS = load_domain_header_profiles()
+
+
+def get_headers_for_url(url: str, extra_headers: Optional[Dict[str, str]] = None) -> Dict[str, str]:
+    headers: Dict[str, str] = {
+        "User-Agent": UA,
+        "Accept": "*/*",
+        "Connection": "close",
+    }
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if host:
+        for dom_suffix, prof in DOMAIN_HEADERS.items():
+            if host == dom_suffix or host.endswith("." + dom_suffix):
+                headers.update(prof)
+                break
+    if extra_headers:
+        headers.update(extra_headers)
+    return headers
 
 
 def clean_url(raw_u: str, base_url: str = "") -> str:
@@ -189,13 +240,7 @@ def http_get_sample(
     timeout: float = HTTP_TIMEOUT,
     extra_headers: Optional[Dict[str, str]] = None,
 ) -> Tuple[int, Dict[str, str], bytes, str]:
-    headers = {
-        "User-Agent": UA,
-        "Accept": "*/*",
-        "Connection": "close",
-    }
-    if extra_headers:
-        headers.update(extra_headers)
+    headers = get_headers_for_url(url, extra_headers=extra_headers)
     try:
         req = urllib.request.Request(url, headers=headers, method="GET")
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
@@ -214,39 +259,49 @@ def http_get_sample(
 def collect_seed_targets(
     existing_data: Optional[Dict[str, Any]] = None,
     mined_patterns: Optional[Dict[str, Any]] = None,
+    history_data: Optional[Dict[str, Any]] = None,
 ) -> List[str]:
-    seeds: List[str] = []
+    candidates: List[str] = []
     seen: Set[str] = set()
 
-    def add_seed(raw: Any) -> None:
-        if len(seeds) >= MAX_DISCOVERY_SEEDS:
-            return
+    def add_cand(raw: Any) -> None:
         u = clean_url(str(raw or ""))
         if u and not is_excluded_url(u) and u not in seen:
             seen.add(u)
-            seeds.append(u)
+            candidates.append(u)
 
     env_seeds = os.getenv("DISCOVERY_EXTRA_SEEDS", "")
     for part in re.split(r"[,\n;]+", env_seeds):
-        add_seed(part)
+        add_cand(part)
 
     for s in DEFAULT_SEED_DOMAINS_AND_FEEDS:
-        add_seed(s)
+        add_cand(s)
 
     if isinstance(mined_patterns, dict):
         for dom in (mined_patterns.get("discovered_domains") or []):
-            add_seed(dom)
+            add_cand(dom)
         for ep in (mined_patterns.get("discovered_endpoints") or []):
-            add_seed(ep)
+            add_cand(ep)
 
     if isinstance(existing_data, dict):
         for key in ("playlists", "direct_streams", "json_api_streams", "all_bot_playlists", "all_upstream_sources"):
             items = existing_data.get(key)
             if isinstance(items, list):
-                for x in items[:30]:
-                    add_seed(x.get("url") if isinstance(x, dict) else x)
+                for x in items[:35]:
+                    add_cand(x.get("url") if isinstance(x, dict) else x)
 
-    return seeds
+    hist_sources = (history_data or {}).get("sources") if isinstance(history_data, dict) else {}
+    if not isinstance(hist_sources, dict):
+        hist_sources = {}
+
+    def seed_priority_key(u: str) -> Tuple[int, float]:
+        is_default = 1 if u in DEFAULT_SEED_DOMAINS_AND_FEEDS else 0
+        rec = hist_sources.get(u) if isinstance(hist_sources.get(u), dict) else {}
+        score = float(rec.get("trust_score", 50.0))
+        return (is_default, score)
+
+    ranked = sorted(candidates, key=seed_priority_key, reverse=True)
+    return ranked[:MAX_DISCOVERY_SEEDS]
 
 
 def _extract_candidates_from_text(txt: str, base_url: str, seed_host: str) -> Tuple[List[str], List[str]]:
@@ -307,10 +362,6 @@ def _extract_candidates_from_text(txt: str, base_url: str, seed_host: str) -> Tu
 
 
 def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str]]:
-    """
-    Scrapes an OTT portal or feed (Depth-0 + Depth-1 live/channel subpages)
-    and returns (candidate_urls, discovered_api_routes).
-    """
     found: List[str] = []
     api_routes: List[str] = []
     seen: Set[str] = set()
@@ -339,10 +390,14 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str]]:
     for c in cands:
         add_found(c)
 
-    # Shallow Depth-1 crawl on OTT channel/live pages when HTML portal is detected
     if "html" in ctype or "<html" in txt[:1024].lower():
         for sub in subpages[:MAX_SUBPAGES_PER_DOMAIN]:
-            st2, _, data2, final2 = http_get_sample(sub, max_bytes=524288, timeout=min(HTTP_TIMEOUT, 6.0))
+            st2, _, data2, final2 = http_get_sample(
+                sub,
+                max_bytes=524288,
+                timeout=min(HTTP_TIMEOUT, 6.0),
+                extra_headers={"Referer": base},
+            )
             if st2 in (200, 206) and data2:
                 txt2 = data2.decode("utf-8", errors="ignore")
                 cands2, _ = _extract_candidates_from_text(txt2, final2 or sub, seed_host)
@@ -353,11 +408,6 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str]]:
 
 
 def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """
-    Searches public GitHub repositories/code snippets for newly created IPTV/OTT
-    scraper scripts and extracts candidate OTT domains, API endpoints, and
-    stream URL patterns without discarding previously mined patterns.
-    """
     prev = existing_patterns if isinstance(existing_patterns, dict) else {}
     domains: Set[str] = set(prev.get("discovered_domains") or [])
     endpoints: Set[str] = set(prev.get("discovered_endpoints") or [])
@@ -384,7 +434,6 @@ def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]
                 if not full_name:
                     continue
                 repo_sources.add(full_name)
-                # Probe common playlist / scraper entrypoints inside discovered repos
                 for rel_file in ("playlist.m3u", "bd.m3u", "live.m3u", "scraper.py", "update.py", "main.py"):
                     raw_u = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/{rel_file}"
                     st_f, _, data_f, _ = http_get_sample(raw_u, max_bytes=262144, timeout=5.0)
@@ -415,12 +464,6 @@ def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]
 
 
 def classify_discovery_url(url: str, sample_bytes: bytes = b"", headers: Optional[Dict[str, str]] = None) -> str:
-    """
-    Classifies a URL into one of three distinct discovery categories:
-      - 'playlists': M3U / M3U8 playlist feeds
-      - 'direct_streams': direct TS (.ts), HLS manifest (.m3u8), DASH (.mpd), or live media streams
-      - 'json_api_streams': JSON / API endpoints
-    """
     cleaned = (url or "").strip()
     parsed = urllib.parse.urlparse(cleaned)
     path_low = parsed.path.lower()
@@ -474,10 +517,6 @@ def build_typed_discovery_buckets(
     existing_buckets: Optional[Dict[str, List[str]]] = None,
     probe_samples: bool = True,
 ) -> Dict[str, List[str]]:
-    """
-    Merges existing typed discovery buckets with newly discovered URLs and
-    partitions them into `playlists`, `direct_streams`, and `json_api_streams`.
-    """
     buckets: Dict[str, List[str]] = {
         "playlists": [],
         "direct_streams": [],
@@ -485,7 +524,6 @@ def build_typed_discovery_buckets(
     }
     bucket_seen: Dict[str, Set[str]] = {k: set() for k in buckets}
 
-    # Preserve all existing entries first so nothing is lost
     if isinstance(existing_buckets, dict):
         for k in ("playlists", "direct_streams", "json_api_streams"):
             for raw_old in (existing_buckets.get(k) or []):
@@ -507,7 +545,7 @@ def build_typed_discovery_buckets(
     samples: Dict[str, Tuple[bytes, Dict[str, str], str]] = {}
     if probe_samples and unique_urls:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-            fmap = {pool.submit(http_get_sample, u, 131072, HTTP_TIMEOUT): u for u in unique_urls[:220]}
+            fmap = {pool.submit(http_get_sample, u, 131072, HTTP_TIMEOUT): u for u in unique_urls[:240]}
             for fut in as_completed(fmap):
                 u = fmap[fut]
                 try:
@@ -703,10 +741,11 @@ def import_typed_discovery_into_main(
 def run_discovery() -> Dict[str, Any]:
     existing = load_json_dict(DISCOVERED_SOURCES_JSON)
     prev_mined = load_json_dict(MINED_PATTERNS_JSON)
+    history_data = load_json_dict(SOURCE_HISTORY_JSON)
     mined = mine_open_source_scraper_patterns(prev_mined)
 
-    seeds = collect_seed_targets(existing, mined)
-    log(f"Crawling {len(seeds)} OTT portals, APIs & feeds (preserving all previous sources)...")
+    seeds = collect_seed_targets(existing, mined, history_data)
+    log(f"Crawling {len(seeds)} ranked OTT portals, APIs & feeds (with domain header profiles)...")
 
     discovered_pool: List[str] = []
     discovered_api_routes: List[str] = list(existing.get("discovered_api_routes") or [])
