@@ -1,30 +1,24 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.7)
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.8)
 -------------------------------------------------------------
 - Aggregates all sources without dropping previous items:
     * `discovered_sources.json` (`playlists`, `direct_streams`, `json_api_streams`)
     * `synthesized_endpoints.json` & `synthesized_ott_scraper.py` (verified OTT/scraper streams)
     * Existing `playlist.last_good.m3u` carryover preservation
+- Enforces strict Stream Verification:
+    * Empty Response Detection
+    * Content-Type Validation
+    * Expired Stream Detection
+    * HLS Playlist Detection & Manifest Validation
+    * Valid TS Segment Detection (MPEG-TS sync & packet alignment)
 - Applies hierarchical category classification (`Bangladesh/*`, `India/*`, `English/*`,
-  `Sports`, `Kids & Cartoon`, `Informative`) so channels are cleanly separated by
-  region, language, and content type instead of dumping into a single bucket.
+  `Sports`, `Kids & Cartoon`, `Informative`).
 - Applies domain-specific HTTP header profiles (`domain_headers.json`) during GET requests.
 - Tracks four independent source health metrics (`feed_ok`, `extracted_urls`,
   `playable_streams`, `allowed_category_matches`) and updates long-term rolling
-  source trust scores in `source_history.json` so high-yield sources are prioritized
-  day by day.
-- Measures stream verification response latency (`latency_ms`) and persists measured
-  latencies inside `#EXTINF` (`tvg-latency`) so carryover/re-runs also preserve latency ranking.
-- Builds `custom_playlist.m3u` in clean mode:
-    * Places `custom_channels.txt` channels at the very top in exact user order.
-    * Matches channel names smartly across quality/region suffixes (`HD`, `BD`, `IN`, `TV`),
-      spelling variants (`Ekushy` / `Ekushey`, `Bangla Vision` / `Banglavision`, `Channel I` / `Channel 1`),
-      and `&` / `AND` differences.
-    * Picks the single fastest stream (lowest `latency_ms`) per matched custom channel
-      and per remaining channel, with zero duplicate URLs or backup links.
-    * Appends remaining playable channels from the master playlist below.
-- Enforces Network Failure Guard, HTTP 429 Guard, and Host-wide Failure Guard
-  via `RuntimeGuardState`.
+  source trust scores in `source_history.json`.
+- Builds `custom_playlist.m3u` in clean mode with lowest-latency stream selection,
+  zero duplicate URLs/backup links, and `custom_channels.txt` priority ordering.
 - Creates pre-update snapshots in `.pruner_snapshots/`, enforces
   `MIN_KEEP_RATIO = 0.85`, performs atomic writes, and promotes
   `playlist.last_good.m3u`.
@@ -100,7 +94,6 @@ DEFAULT_ALLOWED_CATEGORIES: Set[str] = {
     "sports",
     "kids & cartoon",
     "informative",
-    # Backward-compatible aliases
     "bangla",
     "bangladesh",
     "kolkata",
@@ -133,7 +126,7 @@ DEFAULT_CUSTOM_TOP_CHANNELS: List[str] = [
 ]
 
 URL_RE = re.compile(r"https?://[^\s'\"<>()\]]+", re.I)
-DRM_MARKERS = ("widevine", "playready", "sample-aes", "cenc:default_kid")
+DRM_MARKERS = ("widevine", "playready", "sample-aes", "cenc:default_kid", "keyformat=\"urn:uuid:")
 HTML_MARKERS = (
     "<!doctype html",
     "<html",
@@ -141,19 +134,46 @@ HTML_MARKERS = (
     "<body",
     "<form",
     "<input",
-    "access denied",
-    "unauthorized",
+    "<title>404",
+    "<title>403",
+    "<title>error",
+    "not found",
+    "page not found",
+    "404 not found",
+    "403 forbidden",
+    "502 bad gateway",
+    "503 service unavailable",
+)
+EXPIRED_MARKERS = (
     "token expired",
     "stream expired",
-    "login required",
+    "link expired",
+    "url expired",
+    "session expired",
+    "expired token",
+    "invalid token",
+    "access denied",
+    "unauthorized",
+    "forbidden",
+    "geo blocked",
+    "geoblocked",
+    "region locked",
     "sign in",
     "log in",
-    "404 not found",
+    "login required",
+)
+BLOCKED_CONTENT_TYPES = (
+    "text/html",
+    "application/xhtml+xml",
+    "application/json",
+    "text/json",
+    "text/xml",
+    "application/xml",
 )
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV3.7] {msg}", flush=True)
+    print(f"[AutoUpdateV3.8] {msg}", flush=True)
 
 
 def classify_hierarchical_category(
@@ -161,15 +181,6 @@ def classify_hierarchical_category(
     raw_group: str = "",
     stream_url: str = "",
 ) -> str:
-    """
-    Classifies a channel into a clean hierarchical category:
-      - Bangladesh / News, Bangladesh / Entertainment, Bangladesh / Movies, Bangladesh / Music
-      - India / Hindi Movies, India / Hindi Music, India / Entertainment, India / News
-      - English / Movies, English / Music, English / News, English / Entertainment
-      - Sports
-      - Kids & Cartoon
-      - Informative
-    """
     name_l = (channel_name or "").lower()
     grp_l = (raw_group or "").lower()
     url_l = (stream_url or "").lower()
@@ -178,7 +189,6 @@ def classify_hierarchical_category(
     def has_any(patterns: Tuple[str, ...]) -> bool:
         return any(re.search(p, blob) for p in patterns)
 
-    # 1. Standalone top-level categories
     kids_pats = (
         r"\bkids?\b", r"\bcartoon\b", r"\banime\b", r"\btoon\b", r"\bnick\b",
         r"\bdisney\b", r"\bpogo\b", r"\bcbeebies\b", r"\bboomerang\b",
@@ -205,7 +215,6 @@ def classify_hierarchical_category(
     if has_any(informative_pats):
         return "Informative"
 
-    # 2. Content sub-types
     movie_pats = (
         r"\bmovies?\b", r"\bcinema\b", r"\bfilm[s]?\b", r"\bbollywood\b",
         r"\bhollywood\b", r"\btollywood\b", r"\bflix\b", r"\btheatre\b", r"\btheater\b",
@@ -225,7 +234,6 @@ def classify_hierarchical_category(
     is_music = has_any(music_pats)
     is_news = has_any(news_pats)
 
-    # 3. Region & language detection
     bd_pats = (
         r"\bbangladesh\b", r"\bbd\b", r"\bbtv\b", r"\bntv\b", r"\brtv\b",
         r"\batn\b", r"\bchannel\s*i\b", r"\bchannel\s*24\b", r"\bnews\s*24\b",
@@ -279,7 +287,6 @@ def classify_hierarchical_category(
             return "India / Hindi Music"
         return "India / Entertainment"
 
-    # 4. English / International fallback
     if is_movie:
         return "English / Movies"
     if is_music:
@@ -478,16 +485,58 @@ def http_get(
         return 0, {}, b"", url
 
 
-def is_html_login_or_error(text: str, headers: Optional[Dict[str, str]] = None) -> bool:
-    ctype = (headers or {}).get("content-type", "").lower()
-    low = (text or "").lstrip().lower()
-    if "text/html" in ctype or "application/xhtml+xml" in ctype:
-        return True
-    if low.startswith(("<!doctype html", "<html", "<head", "<body", "<script")):
-        return True
-    if "<form" in low and ("login" in low or "password" in low or "sign in" in low):
-        return True
-    return any(tok in low[:2048] for tok in HTML_MARKERS)
+def is_empty_or_tiny_response(data: bytes, min_bytes: int = 16) -> bool:
+    return not data or len(data) < min_bytes or len(data.strip()) == 0
+
+
+def validate_content_type(
+    headers: Optional[Dict[str, str]],
+    body_text: str,
+    allow_manifest_or_segment: bool = True,
+) -> Tuple[bool, str]:
+    ctype = ((headers or {}).get("content-type") or "").split(";", 1)[0].strip().lower()
+    low_txt = (body_text or "").lstrip().lower()
+
+    if ctype in BLOCKED_CONTENT_TYPES:
+        return False, f"blocked_content_type:{ctype}"
+    if ctype.startswith("text/") and "#extm3u" not in low_txt and "<mpd" not in low_txt:
+        return False, f"text_content_type:{ctype}"
+    if allow_manifest_or_segment and (
+        low_txt.startswith(("<!doctype html", "<html", "<head", "<body", "<script", "<form"))
+        or any(tok in low_txt[:2048] for tok in HTML_MARKERS)
+    ):
+        return False, "html_error_or_login_page"
+    return True, "content_type_ok"
+
+
+def detect_expired_stream(url: str, body_text: str, headers: Optional[Dict[str, str]] = None) -> Tuple[bool, str]:
+    low_body = (body_text or "").lower()
+    low_url = (url or "").lower()
+    hdr_status = ((headers or {}).get("x-stream-status") or "").lower()
+
+    # Check explicit expiration/auth failure markers in small text/error payloads
+    if len(low_body) <= 16384 and "#extm3u" not in low_body and "<mpd" not in low_body:
+        for marker in EXPIRED_MARKERS:
+            if marker in low_body:
+                return True, f"expired_marker:{marker.replace(' ', '_')}"
+
+    if any(tok in hdr_status for tok in ("expired", "invalid", "revoked", "unauthorized")):
+        return True, "expired_header_status"
+
+    # Check explicit past UNIX epoch timestamps in query parameters if present
+    parsed = urllib.parse.urlparse(low_url)
+    qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=False)
+    now_epoch = int(time.time())
+    for key in ("exp", "expires", "expire", "e", "st", "endtime", "valid_until"):
+        vals = qs.get(key) or []
+        for v in vals:
+            v_clean = v.strip()
+            if v_clean.isdigit() and len(v_clean) in (10, 13):
+                ts_val = int(v_clean) // (1000 if len(v_clean) == 13 else 1)
+                if 1_500_000_000 <= ts_val < (now_epoch - 60):
+                    return True, f"expired_query_param:{key}"
+
+    return False, "not_expired"
 
 
 def has_drm(text: str) -> bool:
@@ -495,43 +544,83 @@ def has_drm(text: str) -> bool:
     return any(tok in low for tok in DRM_MARKERS)
 
 
-def is_mpeg_ts(data: bytes) -> bool:
-    if not data or len(data) < 16:
+def is_valid_mpeg_ts_segment(data: bytes) -> bool:
+    """
+    Validates MPEG Transport Stream (.ts) sync bytes (0x47) and 188-byte packet stride.
+    """
+    if not data or len(data) < 188:
         return False
-    if len(data) >= 188 * 2:
-        for off in range(min(len(data) - 188, 512)):
-            if data[off] == 0x47 and data[off + 188] == 0x47:
+    for start_off in range(min(len(data) - 188, 564)):
+        if data[start_off] == 0x47:
+            matched_packets = 1
+            pos = start_off + 188
+            while pos < len(data) and matched_packets < 5:
+                if data[pos] == 0x47:
+                    matched_packets += 1
+                    pos += 188
+                else:
+                    break
+            if matched_packets >= 2 or (len(data) < 376 and matched_packets == 1):
                 return True
-    return data[0] == 0x47
+    return False
 
 
-def is_valid_media_bytes(data: bytes) -> bool:
-    if not data or len(data) < 16:
-        return False
-    if is_mpeg_ts(data):
-        return True
+def is_valid_media_segment(data: bytes, headers: Optional[Dict[str, str]] = None) -> Tuple[bool, str]:
+    if is_empty_or_tiny_response(data, min_bytes=16):
+        return False, "empty_or_tiny_segment"
+
+    head_txt = data[:1024].lstrip().decode("utf-8", errors="ignore").lower()
+    is_exp, exp_rsn = detect_expired_stream("", head_txt, headers)
+    if is_exp:
+        return False, exp_rsn
+
+    if any(tok in head_txt for tok in HTML_MARKERS) or head_txt.startswith(("<!doctype html", "<html", "<head", "<body", "{", "<?xml")):
+        return False, "segment_is_html_or_text"
+    if has_drm(head_txt):
+        return False, "drm_protected"
+
+    if is_valid_mpeg_ts_segment(data):
+        return True, "valid_mpeg_ts_segment"
     if len(data) >= 8 and data[4:8] in (b"ftyp", b"styp", b"sidx", b"moof", b"moov", b"mdat", b"emsg"):
-        return True
+        return True, "valid_fmp4_segment"
     if len(data) >= 2 and data[0] == 0xFF and (data[1] & 0xF0) == 0xF0:
-        return True
+        return True, "valid_aac_adts_segment"
     if data[:3] == b"ID3" or data[:4] in (b"OggS", b"\x1a\x45\xdf\xa3"):
-        return True
-    head_txt = data[:512].lstrip().decode("utf-8", errors="ignore").lower()
-    if any(tok in head_txt for tok in HTML_MARKERS) or has_drm(head_txt):
-        return False
-    if head_txt.startswith(("<?xml", "{", "error", "404", "403")):
-        return False
-    return sum(1 for b in data[:512] if b >= 0x80 or b < 0x09) >= 8
+        return True, "valid_media_container"
+
+    non_ascii = sum(1 for b in data[:512] if b >= 0x80)
+    if non_ascii >= max(16, len(data[:512]) // 8):
+        return True, "valid_binary_media_chunk"
+
+    return False, "invalid_media_segment"
 
 
-def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[bool, str]:
-    low = (manifest_text or "").lower()
+def validate_hls_manifest(manifest_text: str) -> Tuple[bool, str]:
+    """
+    Validates HLS playlist structure and manifest tags.
+    """
+    if not manifest_text or not manifest_text.strip():
+        return False, "empty_hls_manifest"
+    low = manifest_text.lower()
     if "#extm3u" not in low:
-        return False, "not_hls"
+        return False, "missing_extm3u"
     if has_drm(low):
         return False, "drm_protected"
     if "#ext-x-endlist" in low and "#ext-x-media-sequence" not in low:
-        return False, "hls_vod"
+        return False, "hls_vod_not_live"
+
+    has_stream_tag = any(
+        tag in low for tag in ("#extinf:", "#ext-x-stream-inf:", "#ext-x-targetduration:", "#ext-x-media:")
+    )
+    if not has_stream_tag:
+        return False, "malformed_hls_manifest"
+    return True, "valid_hls_manifest"
+
+
+def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[bool, str]:
+    valid_manifest, m_reason = validate_hls_manifest(manifest_text)
+    if not valid_manifest:
+        return False, m_reason
 
     variants: List[str] = []
     segments: List[str] = []
@@ -565,33 +654,37 @@ def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[b
         next_is_variant = False
 
     for seg in segments[:3]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=16384, timeout=min(HTTP_TIMEOUT, 6.0), referer=manifest_url)
-        if st in (200, 206) and seg_bytes:
-            if not is_html_login_or_error(seg_bytes.decode("utf-8", errors="ignore"), hdrs):
-                if is_valid_media_bytes(seg_bytes):
-                    return True, "verified_hls_segment"
+        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, timeout=min(HTTP_TIMEOUT, 6.0), referer=manifest_url)
+        if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
+            ok_seg, seg_rsn = is_valid_media_segment(seg_bytes, hdrs)
+            if ok_seg:
+                return True, f"verified_hls_segment:{seg_rsn}"
 
     if depth < 2:
         for var in variants[:3]:
             st, hdrs, var_bytes, final_var = http_get(var, max_bytes=262144, timeout=HTTP_TIMEOUT, referer=manifest_url)
-            if st in (200, 206) and var_bytes:
+            if st in (200, 206) and not is_empty_or_tiny_response(var_bytes, min_bytes=16):
                 var_txt = var_bytes.decode("utf-8", errors="ignore")
-                if is_html_login_or_error(var_txt, hdrs) or has_drm(var_txt):
+                ct_ok, _ = validate_content_type(hdrs, var_txt, allow_manifest_or_segment=True)
+                is_exp, _ = detect_expired_stream(final_var or var, var_txt, hdrs)
+                if not ct_ok or is_exp or has_drm(var_txt):
                     continue
                 if "#extm3u" in var_txt.lower():
                     ok, rsn = verify_hls(var_txt, final_var or var, depth=depth + 1)
                     if ok:
                         return True, f"verified_hls_variant:{rsn}"
-                elif is_valid_media_bytes(var_bytes):
-                    return True, "verified_hls_variant_media"
+                else:
+                    ok_seg, seg_rsn = is_valid_media_segment(var_bytes, hdrs)
+                    if ok_seg:
+                        return True, f"verified_hls_variant_media:{seg_rsn}"
 
-    return False, "hls_segment_failed"
+    return False, "hls_no_playable_segment"
 
 
 def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
     low = (mpd_text or "").lower()
     if "<mpd" not in low:
-        return False, "not_dash"
+        return False, "invalid_dash_manifest"
     if has_drm(low):
         return False, "drm_protected"
     if 'type="static"' in low or "type='static'" in low:
@@ -626,11 +719,11 @@ def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
             break
 
     for seg in seg_urls[:3]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=16384, timeout=min(HTTP_TIMEOUT, 6.0), referer=mpd_url)
-        if st in (200, 206) and seg_bytes:
-            if not is_html_login_or_error(seg_bytes.decode("utf-8", errors="ignore"), hdrs):
-                if is_valid_media_bytes(seg_bytes):
-                    return True, "verified_dash_segment"
+        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, timeout=min(HTTP_TIMEOUT, 6.0), referer=mpd_url)
+        if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
+            ok_seg, _ = is_valid_media_segment(seg_bytes, hdrs)
+            if ok_seg:
+                return True, "verified_dash_segment"
 
     return False, "dash_segment_failed"
 
@@ -641,35 +734,46 @@ def verify_stream_get(url: str) -> Tuple[bool, str, str, int]:
     """
     t0 = time.monotonic()
     st, hdrs, data, final_url = http_get(url, max_bytes=262144, timeout=HTTP_TIMEOUT)
-    if st not in (200, 206) or not data:
-        return False, "unknown", f"http_{st}" if st else "network_error", int((time.monotonic() - t0) * 1000)
+    latency_ms = int((time.monotonic() - t0) * 1000)
+
+    if st not in (200, 206):
+        return False, "unknown", f"http_{st}" if st else "network_error", latency_ms
+    if is_empty_or_tiny_response(data, min_bytes=16):
+        return False, "unknown", "empty_response", latency_ms
 
     txt = data.decode("utf-8", errors="ignore")
-    if is_html_login_or_error(txt, hdrs):
-        return False, "unknown", "html_or_login_page", int((time.monotonic() - t0) * 1000)
-    if has_drm(txt):
-        return False, "unknown", "drm_protected", int((time.monotonic() - t0) * 1000)
+    is_exp, exp_rsn = detect_expired_stream(final_url or url, txt, hdrs)
+    if is_exp:
+        return False, "unknown", exp_rsn, latency_ms
 
     path_low = urllib.parse.urlparse(final_url or url).path.lower()
-    ctype_low = hdrs.get("content-type", "").lower()
+    ctype_low = (hdrs.get("content-type") or "").lower()
     low = txt.lower()
+
+    ct_ok, ct_rsn = validate_content_type(hdrs, txt, allow_manifest_or_segment=True)
+    if not ct_ok and "#extm3u" not in low and "<mpd" not in low:
+        return False, "unknown", ct_rsn, latency_ms
+
+    if has_drm(txt):
+        return False, "unknown", "drm_protected", latency_ms
 
     if "#extm3u" in low or path_low.endswith(".m3u8") or "mpegurl" in ctype_low:
         ok, rsn = verify_hls(txt, final_url or url)
-        return ok, "hls", rsn, int((time.monotonic() - t0) * 1000)
+        return ok, "hls", rsn, latency_ms
 
     if "<mpd" in low or path_low.endswith(".mpd") or "dash+xml" in ctype_low:
         ok, rsn = verify_dash(txt, final_url or url)
-        return ok, "dash", rsn, int((time.monotonic() - t0) * 1000)
+        return ok, "dash", rsn, latency_ms
 
-    if is_mpeg_ts(data) or path_low.endswith(".ts"):
-        ok = is_mpeg_ts(data)
-        return ok, "ts", "verified_mpeg_ts" if ok else "invalid_ts_sync", int((time.monotonic() - t0) * 1000)
+    if path_low.endswith(".ts") or is_valid_mpeg_ts_segment(data):
+        ok = is_valid_mpeg_ts_segment(data)
+        return ok, "ts", "verified_mpeg_ts" if ok else "invalid_ts_segment", latency_ms
 
-    if is_valid_media_bytes(data):
-        return True, "media", "verified_media_stream", int((time.monotonic() - t0) * 1000)
+    ok_seg, seg_rsn = is_valid_media_segment(data, hdrs)
+    if ok_seg:
+        return True, "media", seg_rsn, latency_ms
 
-    return False, "unknown", "unverified_payload", int((time.monotonic() - t0) * 1000)
+    return False, "unknown", "unverified_payload", latency_ms
 
 
 def _infer_name(url: str, fallback: str = "Channel") -> str:
@@ -684,10 +788,13 @@ def _infer_name(url: str, fallback: str = "Channel") -> str:
 
 def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple[bool, List[Dict[str, str]]]:
     st, hdrs, data, final_url = http_get(feed_url, max_bytes=2_000_000, timeout=HTTP_TIMEOUT)
-    if st not in (200, 206) or not data:
+    if st not in (200, 206) or is_empty_or_tiny_response(data, min_bytes=7):
         return False, []
     txt = data.decode("utf-8", errors="ignore")
-    if is_html_login_or_error(txt, hdrs) or has_drm(txt):
+    if "#extm3u" not in txt.lower():
+        return False, []
+    is_exp, _ = detect_expired_stream(final_url or feed_url, txt, hdrs)
+    if is_exp or has_drm(txt):
         return False, []
 
     items: List[Dict[str, str]] = []
@@ -741,10 +848,11 @@ def _extract_json_stream_items(obj: Any, base_url: str, out: List[Tuple[str, str
 
 def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tuple[bool, List[Dict[str, str]]]:
     st, hdrs, data, final_url = http_get(api_url, max_bytes=2_000_000, timeout=HTTP_TIMEOUT)
-    if st not in (200, 206) or not data:
+    if st not in (200, 206) or is_empty_or_tiny_response(data, min_bytes=2):
         return False, []
     txt = data.decode("utf-8", errors="ignore")
-    if is_html_login_or_error(txt, hdrs):
+    is_exp, _ = detect_expired_stream(final_url or api_url, txt, hdrs)
+    if is_exp:
         return False, []
 
     raw_hits: List[Tuple[str, str, str]] = []
@@ -1011,10 +1119,6 @@ def normalize_channel_key(name: str) -> str:
 
 
 def normalize_core_channel_key(name: str) -> str:
-    """
-    Strips quality/region/TV suffixes only for flexible channel matching
-    while preserving core identity words like 'bangla', 'vision', 'jalsha', 'max', 'gold'.
-    """
     s = normalize_channel_key(name)
     s = re.sub(r"\b(hd|fhd|uhd|4k|sd|hevc|h264|h265|live|bd|in|bengali|tv|channel)\b", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
@@ -1196,13 +1300,6 @@ def build_custom_priority_playlist(
     dedup_by_name: bool = True,
     latency_lookup: Optional[Dict[str, int]] = None,
 ) -> Dict[str, int]:
-    """
-    Builds a clean `custom_playlist.m3u` where:
-      1. Channels from `custom_channels.txt` appear first in exact user order.
-      2. For each custom channel, only the single fastest stream (lowest `latency_ms`)
-         is chosen, with zero duplicate URLs or backup links.
-      3. Remaining master channels follow below (also one fastest link per unique channel/URL).
-    """
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
     entries_sorted = sorted(entries, key=lambda c: int(c.get("latency_ms", 999999)))
     priority_names = load_custom_top_channels(custom_top_names)
