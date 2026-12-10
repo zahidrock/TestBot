@@ -1,6 +1,6 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.9)
--------------------------------------------------------------
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.10)
+--------------------------------------------------------------
 Separates Discovery from Verification via an explicit 8-stage pipeline:
   1. DISCOVERED
   2. URL VALIDATION
@@ -11,8 +11,11 @@ Separates Discovery from Verification via an explicit 8-stage pipeline:
   7. CATEGORY CLASSIFICATION
   8. APPROVED CHANNEL
 
-Only streams that pass every verification gate become APPROVED CHANNELs and enter
-`playlist.m3u`, `playlist.last_good.m3u`, and `custom_playlist.m3u`.
+Includes Discovery Failure Management & Source Recovery Tracking:
+  - States: `temporary_failure`, `retry_pending`, `permanent_failure`, `healthy`
+  - Exponential backoff retry schedule (`next_retry_at`) and periodic recovery probes
+  - Tracks `recovery_count`, `last_recovered_at`, and `recovery_stats` in
+    `source_failure_state.json` and `source_health.json`
 """
 from __future__ import annotations
 
@@ -35,6 +38,7 @@ DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_
 SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpoints.json"))
 SOURCE_HEALTH_JSON = Path(os.getenv("SOURCE_HEALTH_JSON", "source_health.json"))
 SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "source_history.json"))
+FAILURE_STATE_JSON = Path(os.getenv("SOURCE_FAILURE_STATE_JSON", "source_failure_state.json"))
 DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json"))
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
@@ -49,6 +53,28 @@ MAX_WORKERS = max(4, min(24, int(os.getenv("UPDATE_WORKERS", "12"))))
 MAX_VERIFY_STREAMS = max(20, min(3000, int(os.getenv("MAX_VERIFY_STREAMS", "700"))))
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
+
+# Failure & Retry Schedule config
+STATE_TEMPORARY = "temporary_failure"
+STATE_PERMANENT = "permanent_failure"
+STATE_RETRY_PENDING = "retry_pending"
+STATE_HEALTHY = "healthy"
+
+TEMP_RETRY_BACKOFF_SEC: Tuple[int, ...] = (
+    15 * 60,       # 15 mins
+    60 * 60,       # 1 hour
+    6 * 60 * 60,   # 6 hours
+    24 * 60 * 60,  # 24 hours
+    72 * 60 * 60,  # 72 hours
+)
+MAX_TEMP_FAILURES_BEFORE_PERMANENT = max(
+    2, int(os.getenv("MAX_TEMP_FAILURES_BEFORE_PERMANENT", "5"))
+)
+PERMANENT_RECOVERY_PROBE_INTERVAL_SEC = max(
+    3600, int(os.getenv("PERMANENT_RECOVERY_PROBE_INTERVAL_SEC", str(7 * 24 * 3600)))
+)
+MAX_RETRY_PENDING_PER_RUN = max(10, int(os.getenv("MAX_RETRY_PENDING_PER_RUN", "250")))
+MAX_RECOVERY_PROBES_PER_RUN = max(1, int(os.getenv("MAX_RECOVERY_PROBES_PER_RUN", "25")))
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -156,7 +182,7 @@ NON_MEDIA_EXTENSIONS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV3.9] {msg}", flush=True)
+    print(f"[AutoUpdateV3.10] {msg}", flush=True)
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -197,24 +223,6 @@ def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
 DOMAIN_HEADERS = load_domain_header_profiles()
 
 
-def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, str]:
-    headers: Dict[str, str] = {
-        "User-Agent": USER_AGENT,
-        "Accept": "*/*",
-        "Connection": "close",
-    }
-    parsed = safe_urlparse(url)
-    host = (parsed.hostname or "").lower() if parsed else ""
-    if host:
-        for dom_suffix, prof in DOMAIN_HEADERS.items():
-            if host == dom_suffix or host.endswith("." + dom_suffix):
-                headers.update(prof)
-                break
-    if referer and "Referer" not in headers:
-        headers["Referer"] = referer
-    return headers
-
-
 def _has_control_or_binary_chars(s: str) -> bool:
     return any(ord(ch) < 32 or ord(ch) == 127 for ch in s)
 
@@ -232,6 +240,24 @@ def safe_urlparse(url: str) -> Optional[urllib.parse.ParseResult]:
         return parsed
     except Exception:
         return None
+
+
+def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, str]:
+    headers: Dict[str, str] = {
+        "User-Agent": USER_AGENT,
+        "Accept": "*/*",
+        "Connection": "close",
+    }
+    parsed = safe_urlparse(url)
+    host = (parsed.hostname or "").lower() if parsed else ""
+    if host:
+        for dom_suffix, prof in DOMAIN_HEADERS.items():
+            if host == dom_suffix or host.endswith("." + dom_suffix):
+                headers.update(prof)
+                break
+    if referer and "Referer" not in headers:
+        headers["Referer"] = referer
+    return headers
 
 
 def clean_url(raw_u: str, base_url: str = "") -> str:
@@ -257,6 +283,256 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
     if not parsed or parsed.scheme not in ("http", "https") or not parsed.netloc:
         return ""
     return resolved
+
+
+# =====================================================================
+# DISCOVERY FAILURE MANAGEMENT & SOURCE RECOVERY TRACKING
+# =====================================================================
+def load_failure_state(path: Path = FAILURE_STATE_JSON) -> Dict[str, Any]:
+    data = load_json_dict(path)
+    if isinstance(data.get("sources"), dict):
+        data.setdefault(
+            "recovery_stats",
+            {
+                "total_recoveries": 0,
+                "recovered_from_temporary": 0,
+                "recovered_from_permanent": 0,
+                "last_recovery_at": 0,
+                "last_recovered_source": "",
+            },
+        )
+        return data
+    return {
+        "updated_at": 0,
+        "recovery_stats": {
+            "total_recoveries": 0,
+            "recovered_from_temporary": 0,
+            "recovered_from_permanent": 0,
+            "last_recovery_at": 0,
+            "last_recovered_source": "",
+        },
+        "sources": {},
+    }
+
+
+def _compute_retry_delay_sec(consecutive_failures: int, reason: str) -> int:
+    low_r = (reason or "").lower()
+    if "429" in low_r or "rate" in low_r:
+        return 30 * 60
+    idx = min(max(0, consecutive_failures - 1), len(TEMP_RETRY_BACKOFF_SEC) - 1)
+    return TEMP_RETRY_BACKOFF_SEC[idx]
+
+
+def _classify_failure_state(consecutive_failures: int, reason: str) -> str:
+    low_r = (reason or "").lower()
+    if consecutive_failures >= MAX_TEMP_FAILURES_BEFORE_PERMANENT:
+        return STATE_PERMANENT
+    if any(tok in low_r for tok in ("404", "410", "invalid_url", "malformed", "non_media_extension")):
+        if consecutive_failures >= 2:
+            return STATE_PERMANENT
+    return STATE_TEMPORARY
+
+
+def record_source_failure_outcome(
+    state_data: Dict[str, Any],
+    source_url: str,
+    succeeded: bool,
+    reason: str = "",
+    now_ts: Optional[int] = None,
+) -> Dict[str, Any]:
+    src = (source_url or "").strip()
+    if not src:
+        return {}
+
+    ts = int(now_ts if now_ts is not None else time.time())
+    sources_map: Dict[str, Dict[str, Any]] = state_data.setdefault("sources", {})
+    rec_stats: Dict[str, Any] = state_data.setdefault(
+        "recovery_stats",
+        {
+            "total_recoveries": 0,
+            "recovered_from_temporary": 0,
+            "recovered_from_permanent": 0,
+            "last_recovery_at": 0,
+            "last_recovered_source": "",
+        },
+    )
+
+    prev = sources_map.get(src) if isinstance(sources_map.get(src), dict) else {}
+    prev_state = str(prev.get("state") or STATE_HEALTHY)
+    prev_consec = int(prev.get("consecutive_failures", 0))
+    prev_total_fails = int(prev.get("total_failures", 0))
+    prev_rec_count = int(prev.get("recovery_count", 0))
+
+    if succeeded:
+        was_failed = prev_state in (STATE_TEMPORARY, STATE_PERMANENT, STATE_RETRY_PENDING) and prev_consec > 0
+        if was_failed:
+            prev_rec_count += 1
+            rec_stats["total_recoveries"] = int(rec_stats.get("total_recoveries", 0)) + 1
+            if prev_state == STATE_PERMANENT:
+                rec_stats["recovered_from_permanent"] = int(rec_stats.get("recovered_from_permanent", 0)) + 1
+            else:
+                rec_stats["recovered_from_temporary"] = int(rec_stats.get("recovered_from_temporary", 0)) + 1
+            rec_stats["last_recovery_at"] = ts
+            rec_stats["last_recovered_source"] = src
+
+        updated = {
+            "state": STATE_HEALTHY,
+            "recovered_from": prev_state if was_failed else prev.get("recovered_from", ""),
+            "consecutive_failures": 0,
+            "total_failures": prev_total_fails,
+            "last_reason": reason or "ok",
+            "next_retry_at": 0,
+            "retry_delay_sec": 0,
+            "last_checked_at": ts,
+            "last_success_at": ts,
+            "recovery_count": prev_rec_count,
+            "last_recovered_at": ts if was_failed else int(prev.get("last_recovered_at", 0)),
+        }
+        sources_map[src] = updated
+        return updated
+
+    consec = prev_consec + 1
+    total_fails = prev_total_fails + 1
+    clean_rsn = (reason or "source_failed").strip()
+    f_state = _classify_failure_state(consec, clean_rsn)
+    delay_sec = (
+        PERMANENT_RECOVERY_PROBE_INTERVAL_SEC
+        if f_state == STATE_PERMANENT
+        else _compute_retry_delay_sec(consec, clean_rsn)
+    )
+
+    updated = {
+        "state": f_state,
+        "recovered_from": prev.get("recovered_from", ""),
+        "consecutive_failures": consec,
+        "total_failures": total_fails,
+        "last_reason": clean_rsn,
+        "next_retry_at": ts + delay_sec,
+        "retry_delay_sec": delay_sec,
+        "last_checked_at": ts,
+        "last_success_at": int(prev.get("last_success_at", 0)),
+        "recovery_count": prev_rec_count,
+        "last_recovered_at": int(prev.get("last_recovered_at", 0)),
+    }
+    sources_map[src] = updated
+    return updated
+
+
+def partition_sources_by_schedule(
+    candidate_sources: Iterable[str],
+    state_data: Dict[str, Any],
+    now_ts: Optional[int] = None,
+) -> Dict[str, Any]:
+    ts = int(now_ts if now_ts is not None else time.time())
+    sources_map: Dict[str, Dict[str, Any]] = state_data.get("sources") or {}
+
+    fresh_or_healthy: List[str] = []
+    due_retries: List[Tuple[int, str]] = []
+    deferred_temp: List[str] = []
+    due_probes: List[Tuple[int, str]] = []
+    skipped_perm: List[str] = []
+
+    seen: Set[str] = set()
+    for raw_u in candidate_sources:
+        u = (raw_u or "").strip()
+        if not u or u in seen:
+            continue
+        seen.add(u)
+
+        rec = sources_map.get(u)
+        if not isinstance(rec, dict):
+            fresh_or_healthy.append(u)
+            continue
+
+        st = str(rec.get("state") or STATE_HEALTHY)
+        next_retry = int(rec.get("next_retry_at", 0))
+
+        if st == STATE_HEALTHY:
+            fresh_or_healthy.append(u)
+        elif st == STATE_PERMANENT:
+            if next_retry <= ts:
+                due_probes.append((next_retry, u))
+            else:
+                skipped_perm.append(u)
+        else:
+            if next_retry <= ts:
+                due_retries.append((next_retry, u))
+            else:
+                deferred_temp.append(u)
+
+    due_retries.sort(key=lambda pair: pair[0])
+    due_probes.sort(key=lambda pair: pair[0])
+
+    retry_pending_batch = [u for _, u in due_retries[:MAX_RETRY_PENDING_PER_RUN]]
+    overflow_retries = [u for _, u in due_retries[MAX_RETRY_PENDING_PER_RUN:]]
+
+    recovery_probe_batch = [u for _, u in due_probes[:MAX_RECOVERY_PROBES_PER_RUN]]
+    overflow_probes = [u for _, u in due_probes[MAX_RECOVERY_PROBES_PER_RUN:]]
+
+    active_sources: List[str] = []
+    seen_active: Set[str] = set()
+    for u in fresh_or_healthy + retry_pending_batch + recovery_probe_batch:
+        if u not in seen_active:
+            seen_active.add(u)
+            active_sources.append(u)
+
+    return {
+        "active_sources": active_sources,
+        "retry_pending": retry_pending_batch,
+        "recovery_probes": recovery_probe_batch,
+        "deferred_temporary": deferred_temp + overflow_retries,
+        "skipped_permanent": skipped_perm + overflow_probes,
+    }
+
+
+def summarize_failure_state(state_data: Dict[str, Any], now_ts: Optional[int] = None) -> Dict[str, Any]:
+    ts = int(now_ts if now_ts is not None else time.time())
+    sources_map: Dict[str, Dict[str, Any]] = state_data.get("sources") or {}
+
+    counts = {
+        STATE_HEALTHY: 0,
+        STATE_TEMPORARY: 0,
+        STATE_RETRY_PENDING: 0,
+        STATE_PERMANENT: 0,
+        "total_failed": 0,
+    }
+    reason_counts: Dict[str, int] = {}
+
+    for _, rec in sources_map.items():
+        if not isinstance(rec, dict):
+            continue
+        st = str(rec.get("state") or STATE_HEALTHY)
+        next_retry = int(rec.get("next_retry_at", 0))
+        rsn = str(rec.get("last_reason") or "unknown")
+
+        if st == STATE_HEALTHY:
+            counts[STATE_HEALTHY] += 1
+        elif st == STATE_PERMANENT:
+            counts[STATE_PERMANENT] += 1
+            counts["total_failed"] += 1
+            reason_counts[rsn] = reason_counts.get(rsn, 0) + 1
+        else:
+            counts["total_failed"] += 1
+            reason_counts[rsn] = reason_counts.get(rsn, 0) + 1
+            if next_retry <= ts:
+                counts[STATE_RETRY_PENDING] += 1
+            else:
+                counts[STATE_TEMPORARY] += 1
+
+    return {
+        "updated_at": ts,
+        "counts": counts,
+        "recovery_stats": dict(state_data.get("recovery_stats") or {}),
+        "top_failure_reasons": dict(sorted(reason_counts.items(), key=lambda x: x[1], reverse=True)[:15]),
+    }
+
+
+def save_failure_state(state_data: Dict[str, Any], path: Path = FAILURE_STATE_JSON, now_ts: Optional[int] = None) -> Dict[str, Any]:
+    ts = int(now_ts if now_ts is not None else time.time())
+    state_data["updated_at"] = ts
+    state_data["summary"] = summarize_failure_state(state_data, now_ts=ts)
+    atomic_write_json(path, state_data)
+    return state_data
 
 
 @dataclass
@@ -827,12 +1103,6 @@ def classify_hierarchical_category(
 # UNIFIED 8-STAGE VERIFICATION & APPROVAL RUNNER PER CANDIDATE
 # =====================================================================
 def evaluate_candidate_pipeline(item: Dict[str, str]) -> Tuple[bool, Optional[Dict[str, Any]], str]:
-    """
-    Executes:
-      DISCOVERED -> URL VALIDATION -> ACCESSIBILITY CHECK -> STREAM TYPE DETECTION
-      -> PLAYABILITY CHECK -> CHANNEL IDENTIFICATION -> CATEGORY CLASSIFICATION -> APPROVED CHANNEL
-    Returns (approved, approved_channel_dict, reject_or_approve_stage_reason).
-    """
     raw_url = item.get("url", "")
     url_ok, valid_url, url_rsn = stage_url_validation(raw_url)
     if not url_ok:
@@ -865,16 +1135,20 @@ def evaluate_candidate_pipeline(item: Dict[str, str]) -> Tuple[bool, Optional[Di
     return True, approved_channel, f"approved:{play_rsn}"
 
 
-def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple[bool, List[Dict[str, str]]]:
+def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple[bool, List[Dict[str, str]], str]:
     st, hdrs, data, final_url = http_get(feed_url, max_bytes=2_000_000, timeout=HTTP_TIMEOUT)
-    if st not in (200, 206) or is_empty_or_tiny_response(data, min_bytes=7):
-        return False, []
+    if st not in (200, 206):
+        return False, [], f"http_{st}" if st else "network_error"
+    if is_empty_or_tiny_response(data, min_bytes=7):
+        return False, [], "empty_feed"
     txt = data.decode("utf-8", errors="ignore")
     if "#extm3u" not in txt.lower():
-        return False, []
-    is_exp, _ = detect_expired_stream(final_url or feed_url, txt, hdrs)
-    if is_exp or has_drm(txt):
-        return False, []
+        return False, [], "not_m3u_playlist"
+    is_exp, exp_rsn = detect_expired_stream(final_url or feed_url, txt, hdrs)
+    if is_exp:
+        return False, [], exp_rsn
+    if has_drm(txt):
+        return False, [], "drm_protected"
 
     items: List[Dict[str, str]] = []
     pending_name = ""
@@ -903,7 +1177,7 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
             })
             pending_name = ""
             pending_group = default_group
-    return True, items
+    return True, items, "feed_ok"
 
 
 def _extract_json_stream_items(obj: Any, base_url: str, out: List[Tuple[str, str, str]]) -> None:
@@ -924,14 +1198,16 @@ def _extract_json_stream_items(obj: Any, base_url: str, out: List[Tuple[str, str
                 _extract_json_stream_items(val, base_url, out)
 
 
-def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tuple[bool, List[Dict[str, str]]]:
+def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tuple[bool, List[Dict[str, str]], str]:
     st, hdrs, data, final_url = http_get(api_url, max_bytes=2_000_000, timeout=HTTP_TIMEOUT)
-    if st not in (200, 206) or is_empty_or_tiny_response(data, min_bytes=2):
-        return False, []
+    if st not in (200, 206):
+        return False, [], f"http_{st}" if st else "network_error"
+    if is_empty_or_tiny_response(data, min_bytes=2):
+        return False, [], "empty_json_api"
     txt = data.decode("utf-8", errors="ignore")
-    is_exp, _ = detect_expired_stream(final_url or api_url, txt, hdrs)
+    is_exp, exp_rsn = detect_expired_stream(final_url or api_url, txt, hdrs)
     if is_exp:
-        return False, []
+        return False, [], exp_rsn
 
     raw_hits: List[Tuple[str, str, str]] = []
     try:
@@ -955,11 +1231,12 @@ def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tupl
                 "source_url": api_url,
                 "source_type": "json_api_stream",
             })
-    return True, items
+    return True, items, "json_api_ok"
 
 
 def update_long_term_source_history(
     current_metrics: Dict[str, Dict[str, Any]],
+    failure_state: Dict[str, Any],
     now_ts: int,
 ) -> Dict[str, Any]:
     prev_hist = load_json_dict(SOURCE_HISTORY_JSON)
@@ -968,6 +1245,8 @@ def update_long_term_source_history(
         for k, v in prev_hist["sources"].items():
             if isinstance(v, dict):
                 hist_sources[k] = dict(v)
+
+    f_sources = failure_state.get("sources") if isinstance(failure_state.get("sources"), dict) else {}
 
     for src_u, m in current_metrics.items():
         old = hist_sources.get(src_u, {})
@@ -978,10 +1257,13 @@ def update_long_term_source_history(
 
         playable_now = int(m.get("playable_streams", 0))
         feed_ok_now = bool(m.get("feed_ok", False))
+        f_rec = f_sources.get(src_u) if isinstance(f_sources.get(src_u), dict) else {}
+        rec_count = int(f_rec.get("recovery_count", old.get("recovery_count", 0)))
+
         if playable_now > 0:
-            delta = min(20.0, 4.0 + playable_now * 0.5)
+            delta = min(22.0, 5.0 + playable_now * 0.5)
         elif feed_ok_now:
-            delta = -1.5
+            delta = -1.0
         else:
             delta = -5.0
 
@@ -993,6 +1275,8 @@ def update_long_term_source_history(
             "total_playable": total_playable,
             "last_playable": playable_now,
             "last_feed_ok": feed_ok_now,
+            "failure_state": str(f_rec.get("state") or STATE_HEALTHY),
+            "recovery_count": rec_count,
             "trust_score": new_trust,
             "last_seen": now_ts,
         }
@@ -1007,13 +1291,15 @@ def update_long_term_source_history(
 
 
 # =====================================================================
-# STAGE 1: DISCOVERED INGESTION
+# STAGE 1: DISCOVERED INGESTION (WITH RETRY SCHEDULE FILTERING)
 # =====================================================================
 def ingest_discovered_candidates(
     discovery_data: Dict[str, Any],
     synth_data: Dict[str, Any],
     history_data: Dict[str, Any],
-) -> Tuple[List[Dict[str, str]], Dict[str, Dict[str, Any]]]:
+    failure_state: Dict[str, Any],
+    now_ts: int,
+) -> Tuple[List[Dict[str, str]], Dict[str, Dict[str, Any]], Dict[str, Any]]:
     hist_sources = history_data.get("sources") if isinstance(history_data, dict) else {}
     if not isinstance(hist_sources, dict):
         hist_sources = {}
@@ -1022,21 +1308,32 @@ def ingest_discovered_candidates(
         rec = hist_sources.get(u)
         return float(rec.get("trust_score", 50.0)) if isinstance(rec, dict) else 50.0
 
-    playlists = sorted(
+    raw_playlists = sorted(
         {clean_url(str(u)) for u in (discovery_data.get("playlists") or []) if clean_url(str(u))},
         key=src_trust,
         reverse=True,
     )
-    direct_streams = sorted(
+    raw_direct = sorted(
         {clean_url(str(u)) for u in (discovery_data.get("direct_streams") or []) if clean_url(str(u))},
         key=src_trust,
         reverse=True,
     )
-    json_api_streams = sorted(
+    raw_json_apis = sorted(
         {clean_url(str(u)) for u in (discovery_data.get("json_api_streams") or []) if clean_url(str(u))},
         key=src_trust,
         reverse=True,
     )
+
+    sched_pl = partition_sources_by_schedule(raw_playlists, failure_state, now_ts=now_ts)
+    sched_dir = partition_sources_by_schedule(raw_direct, failure_state, now_ts=now_ts)
+    sched_api = partition_sources_by_schedule(raw_json_apis, failure_state, now_ts=now_ts)
+
+    schedule_summary = {
+        "retry_pending_due": len(sched_pl["retry_pending"]) + len(sched_dir["retry_pending"]) + len(sched_api["retry_pending"]),
+        "permanent_recovery_probes": len(sched_pl["recovery_probes"]) + len(sched_dir["recovery_probes"]) + len(sched_api["recovery_probes"]),
+        "deferred_temporary": len(sched_pl["deferred_temporary"]) + len(sched_dir["deferred_temporary"]) + len(sched_api["deferred_temporary"]),
+        "skipped_permanent": len(sched_pl["skipped_permanent"]) + len(sched_dir["skipped_permanent"]) + len(sched_api["skipped_permanent"]),
+    }
 
     source_metrics: Dict[str, Dict[str, Any]] = {}
     discovered_candidates: List[Dict[str, str]] = []
@@ -1048,11 +1345,12 @@ def ingest_discovered_candidates(
             seen_urls.add(u)
             discovered_candidates.append(item)
 
-    for p_url in playlists[:70]:
-        ok, p_items = _parse_m3u_feed_items(p_url, default_group="Bangla")
+    for p_url in sched_pl["active_sources"][:70]:
+        ok, p_items, feed_rsn = _parse_m3u_feed_items(p_url, default_group="Bangla")
         source_metrics[p_url] = {
             "source_type": "playlist",
             "feed_ok": ok,
+            "feed_reason": feed_rsn,
             "extracted_urls": len(p_items),
             "playable_streams": 0,
             "allowed_category_matches": 0,
@@ -1060,10 +1358,11 @@ def ingest_discovered_candidates(
         for it in p_items:
             add_discovered(it)
 
-    for d_url in direct_streams:
+    for d_url in sched_dir["active_sources"]:
         source_metrics[d_url] = {
             "source_type": "direct_stream",
             "feed_ok": True,
+            "feed_reason": "direct_stream_seed",
             "extracted_urls": 1,
             "playable_streams": 0,
             "allowed_category_matches": 0,
@@ -1076,11 +1375,12 @@ def ingest_discovered_candidates(
             "source_type": "direct_stream",
         })
 
-    for j_url in json_api_streams[:70]:
-        ok, j_items = _parse_json_api_items(j_url, default_group="JSON API")
+    for j_url in sched_api["active_sources"][:70]:
+        ok, j_items, api_rsn = _parse_json_api_items(j_url, default_group="JSON API")
         source_metrics[j_url] = {
             "source_type": "json_api_stream",
             "feed_ok": ok,
+            "feed_reason": api_rsn,
             "extracted_urls": len(j_items),
             "playable_streams": 0,
             "allowed_category_matches": 0,
@@ -1101,6 +1401,7 @@ def ingest_discovered_candidates(
                 {
                     "source_type": "synthesized_ott",
                     "feed_ok": True,
+                    "feed_reason": "synthesized_ott_ok",
                     "extracted_urls": len(v_streams),
                     "playable_streams": 0,
                     "allowed_category_matches": 0,
@@ -1129,7 +1430,7 @@ def ingest_discovered_candidates(
             })
 
     discovered_candidates.sort(key=lambda it: src_trust(it.get("source_url", "")), reverse=True)
-    return discovered_candidates, source_metrics
+    return discovered_candidates, source_metrics, schedule_summary
 
 
 def is_allowed_category(group_name: str, allowed_categories: Set[str]) -> bool:
@@ -1461,9 +1762,13 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     discovery_data = load_json_dict(DISCOVERED_SOURCES_JSON)
     synth_data = load_json_dict(SYNTH_ENDPOINTS_JSON)
     history_data = load_json_dict(SOURCE_HISTORY_JSON)
+    failure_state = load_failure_state(FAILURE_STATE_JSON)
+    prev_total_recoveries = int((failure_state.get("recovery_stats") or {}).get("total_recoveries", 0))
 
-    # Stage 1: DISCOVERED
-    discovered_candidates, source_health = ingest_discovered_candidates(discovery_data, synth_data, history_data)
+    # Stage 1: DISCOVERED (filtered by Retry Schedule)
+    discovered_candidates, source_health, schedule_summary = ingest_discovered_candidates(
+        discovery_data, synth_data, history_data, failure_state, now_ts
+    )
     probe_slice = discovered_candidates[:MAX_VERIFY_STREAMS]
 
     # Stages 2 -> 8: URL VALIDATION -> ACCESSIBILITY -> STREAM TYPE -> PLAYABILITY -> ID -> CATEGORY -> APPROVED
@@ -1511,12 +1816,33 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             if src_u in source_health:
                 source_health[src_u]["allowed_category_matches"] += 1
 
+    # Update Failure States & Source Recovery Tracking
+    for src_u, m in source_health.items():
+        if src_u == str(LAST_GOOD_PLAYLIST_M3U):
+            continue
+        src_ok = bool(m.get("feed_ok", False)) or int(m.get("playable_streams", 0)) > 0
+        src_rsn = str(m.get("feed_reason") or ("playable_streams_found" if src_ok else "no_playable_streams"))
+        f_rec = record_source_failure_outcome(failure_state, src_u, succeeded=src_ok, reason=src_rsn, now_ts=now_ts)
+        m["failure_state"] = f_rec.get("state", STATE_HEALTHY)
+        m["recovery_count"] = int(f_rec.get("recovery_count", 0))
+
+    saved_failure_state = save_failure_state(failure_state, FAILURE_STATE_JSON, now_ts=now_ts)
+    f_counts = (saved_failure_state.get("summary") or {}).get("counts") or {}
+    rec_stats = saved_failure_state.get("recovery_stats") or {}
+    recovered_this_run = max(0, int(rec_stats.get("total_recoveries", 0)) - prev_total_recoveries)
+
     log(
         f"Pipeline Funnel -> discovered={len(discovered_candidates)}, evaluated={len(probe_slice)}, "
         f"approved={len(approved_channels)}, rejected={len(probe_slice) - len(approved_channels)}"
     )
+    log(
+        f"Failure Mgmt -> retry_pending={f_counts.get(STATE_RETRY_PENDING, 0)}, "
+        f"temporary={f_counts.get(STATE_TEMPORARY, 0)}, permanent={f_counts.get(STATE_PERMANENT, 0)}, "
+        f"deferred={schedule_summary['deferred_temporary']}, skipped_perm={schedule_summary['skipped_permanent']}, "
+        f"recovered_this_run={recovered_this_run} (total_recoveries={rec_stats.get('total_recoveries', 0)})"
+    )
 
-    update_long_term_source_history(source_health, now_ts)
+    update_long_term_source_history(source_health, saved_failure_state, now_ts)
 
     health_report = {
         "updated_at": now_ts,
@@ -1525,6 +1851,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             "rate_limit_hits": GUARD.rate_limit_hits,
             "blocked_hosts": sorted(GUARD.blocked_hosts),
         },
+        "failure_management": saved_failure_state.get("summary") or {},
         "summary": {
             "discovered_candidates": len(discovered_candidates),
             "candidates_evaluated": len(probe_slice),
