@@ -21,6 +21,19 @@ env:
   SYNTH_FRESH_ONLY: "1"
   SYNTH_MAX_AGE_SECONDS: "7200"
   DEEP_REPO_SCAN_CAP: "25"
+  DISCOVERY_WORKERS: "14"
+  DISCOVERY_TIMEOUT: "8.0"
+  MAX_DISCOVERY_SEEDS: "180"
+  MAX_SUBPAGES_PER_DOMAIN: "6"
+  MAX_HIDDEN_PATH_PROBES_PER_HOST: "6"
+  SYNTH_PROBE_TIMEOUT: "7.0"
+  SYNTH_PROBE_WORKERS: "12"
+  SYNTH_MAX_CANDIDATES: "180"
+  SYNTH_STREAMS_PER_EP: "6"
+  HTTP_TIMEOUT: "8.0"
+  UPDATE_WORKERS: "12"
+  MAX_VERIFY_STREAMS: "700"
+  MIN_KEEP_RATIO: "0.85"
 
 jobs:
   update-iptv:
@@ -77,9 +90,13 @@ jobs:
         with:
           path: |
             .cache_runtime/
+            .pruner_snapshots/
             stream_history.json
             discovery_engine_state.json
             source_health.json
+            source_history.json
+            domain_headers.json
+            mined_scraper_patterns.json
             sleeping_sources.json
             dead_retry_state.json
             check_checkpoint.json
@@ -90,6 +107,8 @@ jobs:
             etag_cache.json
             discovered_channels.json
             discovered_sources.json
+            discovered_playlist.m3u
+            discovered_imported.m3u
             validation_queue.json
             dead_channels_backup.json
             discovery_channels_db.json
@@ -97,6 +116,11 @@ jobs:
             channel_identity_registry.json
             dashboard_summary.json
             source_rr_queue.json
+            playlist.last_good.m3u
+            custom_playlist.m3u
+            custom_channels.json
+            synthesized_endpoints.json
+            synthesized_ott_scraper.py
             synthesized_channels.m3u
             synthesized_channels.json
             synthesized_channels_meta.json
@@ -117,7 +141,27 @@ jobs:
         id: backup
         run: |
           mkdir -p .backup_tmp
-          for f in playlist.m3u playlist_clean.m3u discovered_playlist.m3u discovered_channels.json discovered_sources.json dead_channels_backup.json synthesized_channels.m3u synthesized_channels.json synthesized_channels_meta.json dashboard_summary.json README.md; do
+          for f in \
+            playlist.m3u \
+            playlist_clean.m3u \
+            playlist.last_good.m3u \
+            custom_playlist.m3u \
+            discovered_playlist.m3u \
+            discovered_imported.m3u \
+            discovered_channels.json \
+            discovered_sources.json \
+            mined_scraper_patterns.json \
+            source_health.json \
+            source_history.json \
+            domain_headers.json \
+            dead_channels_backup.json \
+            synthesized_endpoints.json \
+            synthesized_ott_scraper.py \
+            synthesized_channels.m3u \
+            synthesized_channels.json \
+            synthesized_channels_meta.json \
+            dashboard_summary.json \
+            README.md; do
             if [ -f "$f" ]; then
               cp -p "$f" ".backup_tmp/$f"
               echo "[Backup] Saved $f"
@@ -132,8 +176,11 @@ jobs:
             python discover_sources.py || echo "[Warn] discover_sources.py exited non-zero; continuing with existing sources."
           fi
           python script_analyzer_builder.py
+          if [ -f synthesized_ott_scraper.py ]; then
+            python synthesized_ott_scraper.py || true
+          fi
           if [ -f synthesized_channel_scraper.py ]; then
-            python synthesized_channel_scraper.py
+            python synthesized_channel_scraper.py || true
           fi
 
       - name: Run TestBot V2 Main Engine
@@ -164,10 +211,19 @@ jobs:
           backup_targets = [
               "playlist.m3u",
               "playlist_clean.m3u",
+              "playlist.last_good.m3u",
+              "custom_playlist.m3u",
               "discovered_playlist.m3u",
+              "discovered_imported.m3u",
               "discovered_channels.json",
               "discovered_sources.json",
+              "mined_scraper_patterns.json",
+              "source_health.json",
+              "source_history.json",
+              "domain_headers.json",
               "dead_channels_backup.json",
+              "synthesized_endpoints.json",
+              "synthesized_ott_scraper.py",
               "synthesized_channels.m3u",
               "synthesized_channels.json",
               "synthesized_channels_meta.json",
@@ -175,7 +231,7 @@ jobs:
               "README.md",
           ]
 
-          def is_valid_playlist(p: Path) -> bool:
+          def is_valid_playlist(p: Path, min_entries: int = 5) -> bool:
               if not p.exists() or p.stat().st_size < 100:
                   return False
               content = p.read_text(encoding="utf-8", errors="ignore")
@@ -183,8 +239,8 @@ jobs:
               if not lines or not lines[0].startswith("#EXTM3U"):
                   return False
               extinf_cnt = sum(1 for ln in lines if ln.startswith("#EXTINF"))
-              url_cnt = sum(1 for ln in lines if ln.startswith(("http://", "https://")))
-              return extinf_cnt >= 5 and url_cnt >= 5
+              url_cnt = sum(1 for ln in lines if ln.startswith(("http://", "https://", "rtmp://", "rtsp://")))
+              return extinf_cnt >= min_entries and url_cnt >= min_entries
 
           def rollback_from_backup():
               print("[ROLLBACK] Playlist integrity check failed! Restoring pre-run backups...")
@@ -202,34 +258,32 @@ jobs:
 
           st_primary = staging_dir / "playlist.m3u"
           shutil.copy2(primary_pl, st_primary)
-          if not is_valid_playlist(st_primary):
+          if not is_valid_playlist(st_primary, min_entries=5):
               print("[ERROR] Generated playlist.m3u failed integrity verification!")
               rollback_from_backup()
               sys.exit(1)
-
-          clean_pl = Path("playlist_clean.m3u")
-          has_clean = False
-          if clean_pl.exists():
-              st_clean = staging_dir / "playlist_clean.m3u"
-              shutil.copy2(clean_pl, st_clean)
-              if not is_valid_playlist(st_clean):
-                  print("[ERROR] Generated playlist_clean.m3u failed integrity verification!")
-                  rollback_from_backup()
-                  sys.exit(1)
-              has_clean = True
-          else:
-              print("[INFO] playlist_clean.m3u not generated in this run; proceeding with verified playlist.m3u.")
 
           tmp_target = Path(".playlist.m3u.atomic.tmp")
           shutil.copy2(st_primary, tmp_target)
           os.replace(tmp_target, primary_pl)
           print("[ATOMIC-UPDATE] playlist.m3u verified and atomically updated.")
 
-          if has_clean:
-              tmp_clean = Path(".playlist_clean.m3u.atomic.tmp")
-              shutil.copy2(staging_dir / "playlist_clean.m3u", tmp_clean)
-              os.replace(tmp_clean, clean_pl)
-              print("[ATOMIC-UPDATE] playlist_clean.m3u verified and atomically updated.")
+          for optional_pl in ("playlist_clean.m3u", "custom_playlist.m3u", "playlist.last_good.m3u"):
+              pl_path = Path(optional_pl)
+              if pl_path.exists():
+                  st_opt = staging_dir / optional_pl
+                  shutil.copy2(pl_path, st_opt)
+                  min_req = 1 if optional_pl == "custom_playlist.m3u" else 5
+                  if not is_valid_playlist(st_opt, min_entries=min_req):
+                      print(f"[ERROR] Generated {optional_pl} failed integrity verification!")
+                      rollback_from_backup()
+                      sys.exit(1)
+                  tmp_opt = Path(f".{optional_pl}.atomic.tmp")
+                  shutil.copy2(st_opt, tmp_opt)
+                  os.replace(tmp_opt, pl_path)
+                  print(f"[ATOMIC-UPDATE] {optional_pl} verified and atomically updated.")
+              else:
+                  print(f"[INFO] {optional_pl} not present in this run.")
           EOF
 
       - name: Cleanup Temporary Backup & Staging Files
@@ -245,7 +299,17 @@ jobs:
 
           rm -rf .backup_tmp .staging_tmp .*.atomic.tmp
 
-          for target in playlist.m3u playlist_clean.m3u discovered_playlist.m3u dashboard_summary.json README.md; do
+          for target in \
+            playlist.m3u \
+            playlist_clean.m3u \
+            playlist.last_good.m3u \
+            custom_playlist.m3u \
+            discovered_playlist.m3u \
+            discovered_imported.m3u \
+            source_history.json \
+            domain_headers.json \
+            dashboard_summary.json \
+            README.md; do
             if [ -f "$target" ]; then
               git add "$target"
             fi
