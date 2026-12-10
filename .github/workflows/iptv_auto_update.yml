@@ -37,6 +37,7 @@ env:
   MASTER_PLAYLIST_M3U: "playlist.m3u"
   LAST_GOOD_PLAYLIST_M3U: "playlist.last_good.m3u"
   CUSTOM_PLAYLIST_M3U: "custom_playlist.m3u"
+  UNMATCHED_SUGGESTIONS_TXT: "custom_unmatched_suggestions.txt"
   SNAPSHOT_DIR: ".pruner_snapshots"
 
 jobs:
@@ -141,6 +142,7 @@ jobs:
           path: |
             playlist.m3u
             custom_playlist.m3u
+            custom_unmatched_suggestions.txt
             playlist.last_good.m3u
             .pruner_snapshots/
             source_health.json
@@ -155,5 +157,6 @@ jobs:
 
       - name: Commit Updated Data & Playlists Without Deleting Old History
         run: |
+          git add -A
           python scripts/ci_guards.py safe-git-commit \
             --message "chore(iptv): automated discovery & playlist update [run ${{ github.run_id }}]"
