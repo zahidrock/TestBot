@@ -1,5 +1,5 @@
 """
-Script-Only Harvester & Autonomous Scraper Builder (V5.2 - API/OTT Priority)
+Script-Only Harvester & Autonomous Scraper Builder (V5.3 - Deep Repo Scan + Fair Rotation + Strict Stream Verification)
 """
 import hashlib
 import json
@@ -30,7 +30,8 @@ ENDPOINT_DB_PATH = Path("endpoint_intelligence_db.sqlite")
 TOTAL_SLOTS = 6
 MAX_HTTP_REQUESTS = max(20, min(500, int(os.getenv("SCRIPT_BUILDER_MAX_REQUESTS", "150"))))
 MAX_REPOS_PER_PLATFORM = max(1, min(12, int(os.getenv("SCRIPT_BUILDER_MAX_REPOS", "6"))))
-MAX_SCRIPTS_PER_RUN = max(1, min(40, int(os.getenv("SCRIPT_BUILDER_MAX_SCRIPTS", "18"))))
+MAX_SCRIPTS_PER_RUN = max(1, min(60, int(os.getenv("SCRIPT_BUILDER_MAX_SCRIPTS", "24"))))
+MAX_FILES_PER_REPO = max(2, min(20, int(os.getenv("SCRIPT_BUILDER_FILES_PER_REPO", "10"))))
 REQUEST_CACHE_FILE = Path("script_builder_http_cache.json")
 REQUEST_CACHE_TTL = max(3600, min(7 * 86400, int(os.getenv("SCRIPT_BUILDER_CACHE_TTL", "43200"))))
 REQUEST_LOCK = threading.Lock()
@@ -70,6 +71,12 @@ SCRIPT_QUERIES = [
     "bangladesh live tv m3u8",
     "somoy tv jamuna tv ekattor tv m3u8",
     "channel 24 independent tv rtv deepto tv m3u8",
+    "sports live tv api scraper python",
+    "hindi tv ott api python",
+    "english movies live tv api python",
+    "kids cartoon live tv api scraper",
+    "bangladesh tv channel api json",
+    "live music tv api scraper python",
 ]
 
 SCRIPT_FILENAMES = (
@@ -93,7 +100,8 @@ PLAYLIST_LIKE_SUFFIXES = (".m3u", ".m3u8", ".pls", ".xspf")
 API_OTT_HINTS = (
     "/api/", "/v1/", "/v2/", "/v3/", "json", "ott", "channel",
     "channels", "live", "stream", "streams", "m3u8", "xtream",
-    "ayna", "jago", "bdix", "bangla",
+    "ayna", "jago", "bdix", "bangla", "sport", "cricket",
+    "movie", "hindi", "english", "kids", "cartoon", "music",
 )
 
 def log(msg):
@@ -177,12 +185,16 @@ class EndpointDB:
             prev_score = float(row["score"]) if row and row["score"] is not None else 50.0
             prev_fails = int(row["consecutive_failures"]) if row and row["consecutive_failures"] is not None else 0
             revived = False
-            if verified_count > 0 or raw_count > 0:
-                new_score = min(100.0, prev_score + min(25.0, 5.0 + verified_count * 2.0 + raw_count * 0.5))
+            if verified_count > 0:
+                new_score = min(100.0, prev_score + min(25.0, 8.0 + verified_count * 3.0 + raw_count * 0.25))
                 new_status = "REVIVED" if was_dead else "ACTIVE"
                 if was_dead:
                     revived = True
                 cur.execute("UPDATE learned_endpoints SET content_hash = ?, status = ?, score = ?, last_raw_urls_count = ?, last_verified_count = ?, consecutive_failures = 0, last_checked_at = ?, last_alive_at = ? WHERE url = ?", (content_hash, new_status, new_score, raw_count, verified_count, now, now, url))
+            elif raw_count > 0:
+                new_score = max(5.0, prev_score - 3.0)
+                new_status = "ACTIVE" if prev_fails < 2 else "DEAD"
+                cur.execute("UPDATE learned_endpoints SET content_hash = ?, status = ?, score = ?, last_raw_urls_count = ?, last_verified_count = 0, consecutive_failures = consecutive_failures + 1, last_checked_at = ? WHERE url = ?", (content_hash, new_status, new_score, raw_count, now, url))
             else:
                 new_fails = prev_fails + 1
                 new_score = max(0.0, prev_score - 12.0)
@@ -203,7 +215,7 @@ class EndpointDB:
             cur = self.conn.cursor()
             cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints")
             total_src = int(cur.fetchone()["c"])
-            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status IN ('ACTIVE', 'REVIVED')")
+            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status IN ('ACTIVE', 'REVIVED') AND last_verified_count > 0")
             healthy_src = int(cur.fetchone()["c"])
             cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status = 'DEAD'")
             dead_src = int(cur.fetchone()["c"])
@@ -259,12 +271,25 @@ def extract_stream_urls(text):
             found.append(u)
     return found
 
-def probe_stream(url, timeout=5):
+def probe_stream(url, timeout=7):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA})
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": DEFAULT_UA, "Range": "bytes=0-1023", "Accept": "*/*"}
+        )
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-            head = resp.read(512).decode("utf-8", errors="ignore")
-            return resp.status in (200, 206) and ("#extm3u" in head.lower() or len(head) > 0)
+            if resp.status not in (200, 206):
+                return False
+            data = resp.read(1024)
+            head = data.decode("utf-8", errors="ignore").lstrip("\\ufeff\\r\\n\\t ").lower()
+            content_type = (resp.headers.get("Content-Type") or "").lower()
+            if "#extm3u" in head or "#ext-x-" in head:
+                return True
+            if "dash+xml" in content_type or "<mpd" in head:
+                return True
+            if data and data[0] == 0x47 and len(data) >= 188:
+                return True
+            return False
     except Exception:
         return False
 
@@ -367,7 +392,7 @@ class EndpointIntelligenceStore:
             cur = self.conn.cursor()
             cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints")
             total_sources = int(cur.fetchone()["c"])
-            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status IN ('ACTIVE', 'REVIVED')")
+            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status IN ('ACTIVE', 'REVIVED') AND last_verified_count > 0")
             healthy_sources = int(cur.fetchone()["c"])
             cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status = 'DEAD'")
             dead_sources = int(cur.fetchone()["c"])
@@ -425,13 +450,16 @@ def advance_and_save_slot_state(current_slot_idx):
     log(f"[SlotState] Completed slot {int(current_slot_idx) + 1}/{TOTAL_SLOTS}; next run will use slot {next_slot + 1}/{TOTAL_SLOTS}.")
 
 def slot_window(items, slot_idx, slots=TOTAL_SLOTS, window_size=3):
+    """Return a stable, balanced slice. Across all slots every item is visited once."""
     if not items:
         return []
     total = len(items)
-    if total <= window_size:
-        return list(items)
-    start = (slot_idx * max(1, total // slots)) % total
-    return [items[(start + i) % total] for i in range(window_size)]
+    slots = max(1, int(slots))
+    slot_idx = int(slot_idx) % slots
+    base, extra = divmod(total, slots)
+    start = slot_idx * base + min(slot_idx, extra)
+    count = base + (1 if slot_idx < extra else 0)
+    return list(items[start:start + count])
 
 def http_get_text(url, headers=None, timeout=12, max_bytes=1_200_000, pause_tracker=None):
     if not url:
@@ -494,14 +522,17 @@ def score_scraper_script(code_txt):
     low = code_txt.lower()
     if "#extm3u" in low and "def " not in low and "function " not in low:
         return 0
-    markers = ("def ", "function ", "requests", "urllib", "httpx", "aiohttp", "fetch(", "axios", "re.findall", "re.search", "beautifulsoup", "m3u8", "extinf", "extm3u", "json.loads")
+    markers = ("def ", "function ", "requests", "urllib", "httpx", "aiohttp", "fetch(", "axios",
+               "curl_cffi", "cloudscraper", "playwright", "selenium", "bs4", "beautifulsoup",
+               "re.findall", "re.search", "m3u8", "extinf", "extm3u", "json.loads", ".json()")
     if not any(m in low for m in markers):
         return 0
     score = 1
     for mk, pts in (
-        ("json.loads", 3), (".json()", 3), ("/api/", 3), ("ott", 3),
-        ("m3u8", 2), ("extinf", 2), ("channel", 2), ("bdix", 2),
-        ("bangla", 2), ("ayna", 3), ("jago", 3), ("xtream", 2),
+        ("json.loads", 3), (".json()", 3), ("/api/", 4), ("api/", 2), ("ott", 4),
+        ("m3u8", 3), ("extinf", 2), ("channel", 2), ("bdix", 3),
+        ("bangla", 2), ("ayna", 4), ("jago", 4), ("xtream", 3),
+        ("playwright", 2), ("cloudscraper", 2), ("curl_cffi", 2), ("graphql", 2),
     ):
         if mk in low:
             score += pts
@@ -517,22 +548,69 @@ def _probe_single_raw_url(repo_label, fname, raw_url, timeout=7):
         return {"repo": repo_label, "file": fname, "url": raw_url, "code": txt, "script_priority": sc_val}
     return None
 
+def _github_candidate_script_paths(full_name, branch, gh_pause=None):
+    """Discover likely scraper files anywhere in a repository tree."""
+    api_url = (
+        f"https://api.github.com/repos/{full_name}/git/trees/"
+        f"{urllib.parse.quote(branch, safe='')}?recursive=1"
+    )
+    raw = http_get_text(api_url, headers=GH_HEADERS, timeout=15, max_bytes=2_000_000,
+                        pause_tracker=gh_pause)
+    paths = []
+    if raw:
+        try:
+            payload = json.loads(raw)
+            for item in payload.get("tree", []):
+                if item.get("type") != "blob":
+                    continue
+                path = item.get("path", "")
+                low = path.lower()
+                basename = low.rsplit("/", 1)[-1]
+                if not low.endswith((".py", ".js")):
+                    continue
+                if any(part in low.split("/") for part in (".git", "node_modules", "venv", ".venv", "__pycache__")):
+                    continue
+                if basename in SCRIPT_FILENAMES or any(
+                    token in basename for token in ("scrap", "iptv", "stream", "channel", "harvest", "fetch")
+                ):
+                    paths.append(path)
+        except Exception:
+            pass
+
+    priority = {name.lower(): idx for idx, name in enumerate(SCRIPT_FILENAMES)}
+    paths.sort(key=lambda path: (
+        priority.get(path.rsplit("/", 1)[-1].lower(), 999),
+        path.count("/"),
+        path.lower()
+    ))
+    return paths[:MAX_FILES_PER_REPO]
+
+
 def fetch_github_script_from_repo(full_name, default_branch="main", gh_pause=None):
     if gh_pause and time.time() < gh_pause.get("until", 0.0):
         return []
-    br = default_branch or "main"
-    candidate_urls = [(fname, f"https://raw.githubusercontent.com/{full_name}/{br}/{fname}") for fname in SCRIPT_FILENAMES[:8] if not fname.lower().endswith(PLAYLIST_LIKE_SUFFIXES)]
+    branch = default_branch or "main"
+    candidate_paths = _github_candidate_script_paths(full_name, branch, gh_pause)
+    if not candidate_paths:
+        candidate_paths = list(SCRIPT_FILENAMES[:8])
+
     found = []
-    seen_u = set()
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        futs = {pool.submit(_probe_single_raw_url, full_name, fn, ru): (fn, ru) for fn, ru in candidate_urls}
-        for fut in as_completed(futs):
-            res = fut.result()
-            if res and res["url"] not in seen_u:
-                seen_u.add(res["url"])
-                found.append(res)
-                if len(found) >= 2:
-                    break
+    seen_urls = set()
+    for path in candidate_paths:
+        if REQUEST_STATS["network_requests"] >= MAX_HTTP_REQUESTS:
+            break
+        encoded_path = urllib.parse.quote(path, safe="/")
+        raw_url = f"https://raw.githubusercontent.com/{full_name}/{urllib.parse.quote(branch, safe='/')}/{encoded_path}"
+        txt = http_get_text(raw_url, headers={"User-Agent": UA}, timeout=10, max_bytes=1_000_000)
+        score = score_scraper_script(txt)
+        if score > 0 and raw_url not in seen_urls:
+            seen_urls.add(raw_url)
+            found.append({
+                "repo": full_name, "file": path, "url": raw_url,
+                "code": txt, "script_priority": score
+            })
+            if len(found) >= 3:
+                break
     return found
 
 def collect_scripts_from_github(slot_idx, gh_pause):
@@ -708,7 +786,7 @@ def main():
     try:
         slot_idx = get_current_slot_idx()
         gh_pause = {"until": 0.0, "streak": 0}
-        log(f"[ScriptBuilder V5.2 Slot {slot_idx + 1}/{TOTAL_SLOTS}] Collecting API/OTT-prioritized scraper scripts...")
+        log(f"[ScriptBuilder V5.3 Slot {slot_idx + 1}/{TOTAL_SLOTS}] Collecting API/OTT-prioritized scraper scripts...")
         gh_scripts = collect_scripts_from_github(slot_idx, gh_pause)
         alt_scripts = collect_scripts_from_gitlab_and_codeberg(slot_idx)
         disc_scripts = collect_scripts_from_discovered_repos(slot_idx, gh_pause)
@@ -743,12 +821,18 @@ def main():
             "learned_endpoints_count": len(merged_endpoints),
             "learned_endpoints": merged_endpoints,
             "scripts": final_scripts_meta,
+            "request_stats": dict(REQUEST_STATS),
+            "platform_collection_counts": {
+                "github": len(gh_scripts),
+                "gitlab_codeberg": len(alt_scripts),
+                "discovered_repositories": len(disc_scripts)
+            },
         }
         OUT_REPORT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
         Path("synthesized_channel_scraper_full.txt").write_text(synth_code, encoding="utf-8")
         advance_and_save_slot_state(slot_idx)
         total_ep = summary_counts["sources_discovered_total"]
-        log(f"[ScriptBuilder V5.2] Endpoints={total_ep} (+{newly_registered} new) | API/OTT={len(api_ott_endpoints)}")
+        log(f"[ScriptBuilder V5.3] Endpoints={total_ep} (+{newly_registered} new) | API/OTT={len(api_ott_endpoints)}")
     finally:
         store.close()
 
