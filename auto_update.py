@@ -8,9 +8,19 @@ Integrated Modules inside single file:
 5. Automatic Recovery System (Pre-run playlist snapshot backup, checkpoint pause/resume, automatic rollback on failure)
 6. Complete Monitoring Dashboard (dashboard_summary.json + README.md live status table)
 """
-import json, os, re, socket, ssl, sys, threading, time
+import base64
+import json
+import os
+import re
+import socket
+import ssl
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import Counter, defaultdict
-import urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -30,6 +40,7 @@ DEAD_CHANNELS_BACKUP = Path("Dead_channels_backup.m3u")
 CUSTOM_PLAYLIST_FILE = Path("custom_playlist.m3u")
 SYNTH_PLAYLIST_FILE = Path("synthesized_channels.m3u")
 SYNTH_META_FILE = Path("synthesized_channels.json")
+SYNTH_ALT_META_FILE = Path("synthesized_channels_meta.json")
 STREAM_HISTORY_FILE = Path("stream_history.json")
 DISCOVERY_STATE_FILE = Path("discovery_engine_state.json")
 DASHBOARD_JSON_FILE = Path("dashboard_summary.json")
@@ -38,6 +49,7 @@ PLAYLIST_BACKUP_SNAPSHOT = Path(".playlist_last_good.m3u")
 
 HISTORY_WINDOW_SECONDS = 86400  # 24-hour rolling availability window
 MAX_BACKUPS_PER_CHANNEL = 50
+MAX_DEAD_BACKUP_ENTRIES = 12000
 SYNTH_MAX_AGE_SECONDS = int(os.getenv("SYNTH_MAX_AGE_SECONDS", "7200"))
 SYNTH_EXPECTED_RUN_ID = os.getenv("SYNTH_RUN_ID", "").strip()
 SYNTH_FRESH_ONLY = os.getenv("SYNTH_FRESH_ONLY", "1").strip().lower() in ("1", "true", "yes")
@@ -49,7 +61,7 @@ WORKERS = INITIAL_WORKERS
 FEED_DISCOVERY_WORKERS = 65
 JAGOBD_WORKERS = 12
 PER_HOST_MAX_CONCURRENCY = 4
-CHECK_TIMEOUT = 5.0
+CHECK_TIMEOUT = 4.5
 MAX_MANIFEST_LATENCY = 2.8
 MIN_CHUNK_KBPS = 20.0
 MAX_LINKS_PER_CHANNEL = None
@@ -250,6 +262,10 @@ HOST_COOLDOWN_SECONDS = 900  # 15 mins temporary cool-down on repeated 401/403/4
 HOST_SEMAPHORES = {}
 HOST_SEM_LOCK = threading.Lock()
 
+DEAD_HOSTS = set()
+DEAD_HOST_LOCK = threading.Lock()
+HOST_FAIL_COUNTS = Counter()
+
 
 def get_memory_pressure_ratio():
     """Returns system memory usage ratio (0.0 to 1.0) on Linux runners to prevent OOM/network stalls."""
@@ -284,28 +300,30 @@ def get_host_semaphore(host):
 def is_host_in_cooldown(host):
     if not host:
         return False
-    if host in DEAD_HOSTS:
-        return True
-    until = HOST_TEMP_COOLDOWN.get(host, 0.0)
-    if until and time.time() < until:
-        return True
+    h = host.lower()
+    with DEAD_HOST_LOCK:
+        if h in DEAD_HOSTS:
+            return True
+    with HOST_COOLDOWN_LOCK:
+        until = HOST_TEMP_COOLDOWN.get(h, 0.0)
+        if until and time.time() < until:
+            return True
+        if until:
+            HOST_TEMP_COOLDOWN.pop(h, None)
     return False
 
 
 def record_host_issue(host, reason_str=""):
     if not host:
         return
+    h = host.lower()
     low_r = (reason_str or "").lower()
     if any(k in low_r for k in ("401", "403", "429", "timeout", "timed out")):
         with HOST_COOLDOWN_LOCK:
-            HOST_ISSUE_COUNTS[host] += 1
-            if HOST_ISSUE_COUNTS[host] >= 4:
-                HOST_TEMP_COOLDOWN[host] = time.time() + HOST_COOLDOWN_SECONDS
+            HOST_ISSUE_COUNTS[h] += 1
+            if HOST_ISSUE_COUNTS[h] >= 4:
+                HOST_TEMP_COOLDOWN[h] = time.time() + HOST_COOLDOWN_SECONDS
 
-
-DEAD_HOSTS = set()
-DEAD_HOST_LOCK = threading.Lock()
-HOST_FAIL_COUNTS = Counter()
 
 # ------------------------------------------------------------------ http
 STRICT_SSL = os.getenv("STRICT_SSL", "0").strip().lower() in ("1", "true", "yes")
@@ -316,8 +334,11 @@ if STRICT_SSL:
 else:
     SSL_CTX.check_hostname = False
     SSL_CTX.verify_mode = ssl.CERT_NONE
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/131.0.0.0 Safari/537.36")
+
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/131.0.0.0 Safari/537.36"
+)
 PAY_UAS = (
     UA,
     "Dalvik/2.1.0 (Linux; Android 11) ExoPlayerLib/2.18.7",
@@ -348,13 +369,15 @@ def is_synthesized_output_fresh():
     file_age = max(0.0, now_ts - SYNTH_PLAYLIST_FILE.stat().st_mtime)
 
     meta_obj = {}
-    if SYNTH_META_FILE.exists():
-        try:
-            parsed_meta = json.loads(SYNTH_META_FILE.read_text(encoding="utf-8", errors="ignore"))
-            if isinstance(parsed_meta, dict):
-                meta_obj = parsed_meta
-        except Exception:
-            meta_obj = {}
+    for mp in (SYNTH_META_FILE, SYNTH_ALT_META_FILE):
+        if mp.exists():
+            try:
+                parsed_meta = json.loads(mp.read_text(encoding="utf-8", errors="ignore"))
+                if isinstance(parsed_meta, dict):
+                    meta_obj = parsed_meta
+                    break
+            except Exception:
+                continue
 
     run_id_in_file = str(
         meta_obj.get("run_id")
@@ -478,7 +501,10 @@ def clean_display_name(raw_name):
         return "Unknown"
     if s.isupper() and len(s) > 4:
         s = s.title()
-        for acr in ("Tv", "Hd", "Bbc", "Cnn", "Atn", "Rtv", "Ntv", "Btv", "Gtv", "Dbc", "Satv", "Hbo", "Axn", "Tlc", "Mtv", "Ndtv", "Abp", "Zee", "Pbs", "Nasa", "Espn", "Nfl", "Ufc", "Wwe"):
+        for acr in (
+            "Tv", "Hd", "Bbc", "Cnn", "Atn", "Rtv", "Ntv", "Btv", "Gtv", "Dbc", "Satv",
+            "Hbo", "Axn", "Tlc", "Mtv", "Ndtv", "Abp", "Zee", "Pbs", "Nasa", "Espn", "Nfl", "Ufc", "Wwe"
+        ):
             s = re.sub(rf"\b{acr}\b", acr.upper(), s)
     return s or "Unknown"
 
@@ -634,12 +660,10 @@ def parse_m3u(text, source):
             opt = line.split(":", 1)[1].strip()
             if opt.lower().startswith("http-user-agent="):
                 val = opt.split("=", 1)[1].strip()
-                val = re.sub(r"^#EXTVLCOPT:http-user-agent=", "", val, flags=re.I)
-                vlc_ua = val
+                vlc_ua = re.sub(r"^#EXTVLCOPT:http-user-agent=", "", val, flags=re.I)
             elif opt.lower().startswith("http-referrer="):
                 val = opt.split("=", 1)[1].strip()
-                val = re.sub(r"^#EXTVLCOPT:http-referrer=", "", val, flags=re.I)
-                vlc_ref = val
+                vlc_ref = re.sub(r"^#EXTVLCOPT:http-referrer=", "", val, flags=re.I)
         elif meta and not line.startswith("#"):
             if re.match(r"^https?://", line):
                 if "|" in line:
@@ -719,7 +743,7 @@ def save_discovery_state(state):
         state["known_domains"] = list(dict.fromkeys(state.get("known_domains", [])))
         state["known_channel_keys"] = list(dict.fromkeys(state.get("known_channel_keys", [])))
         tmp_p = DISCOVERY_STATE_FILE.with_suffix(".tmp")
-        tmp_p.write_text(json.dumps(state), encoding="utf-8")
+        tmp_p.write_text(json.dumps(state, separators=(",", ":")), encoding="utf-8")
         tmp_p.replace(DISCOVERY_STATE_FILE)
     except Exception as e:
         log(f"[DiscoveryState] Save warning: {e}")
@@ -748,7 +772,10 @@ def discover_github_public_playlists(known_sources_set, state):
                 default_branch = (repo_item.get("default_branch") or "main").strip()
                 if not full_name:
                     continue
-                for fname in ("playlist.m3u", "playlist.m3u8", "index.m3u", "index.m3u8", "tv.m3u", "bd.m3u", "bangla.m3u", "in.m3u", "hindi.m3u", "sports.m3u"):
+                for fname in (
+                    "playlist.m3u", "playlist.m3u8", "index.m3u", "index.m3u8",
+                    "tv.m3u", "bd.m3u", "bangla.m3u", "in.m3u", "hindi.m3u", "sports.m3u"
+                ):
                     raw_cand = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/{fname}"
                     if raw_cand not in known_sources_set:
                         discovered_urls.append(raw_cand)
@@ -990,7 +1017,10 @@ def deep_scan_github_repositories(state, gh_pause=None, max_repos=DEEP_REPO_SCAN
         state["deep_repo_cursor"] = (cursor + max_repos) % total_c
 
     found_raw_urls = []
-    playlist_ext_re = re.compile(r"(?:playlist|channels?|live|tv|iptv|bd|bangla|hindi|sports?|movies?|kids?).*\.(?:m3u8?|json|txt)$", re.I)
+    playlist_ext_re = re.compile(
+        r"(?:playlist|channels?|live|tv|iptv|bd|bangla|hindi|sports?|movies?|kids?).*\.(?:m3u8?|json|txt)$",
+        re.I
+    )
 
     for full_name, br in selected:
         if gh_pause and time.time() < gh_pause.get("until", 0.0):
@@ -1038,6 +1068,12 @@ def deep_scan_github_repositories(state, gh_pause=None, max_repos=DEEP_REPO_SCAN
         repo_meta = {k: repo_meta[k] for k in keep_keys}
     state["repo_scan_meta"] = repo_meta
     return list(dict.fromkeys(found_raw_urls))
+
+
+def _atomic_write_json(target_path, payload):
+    tmp_p = target_path.with_suffix(".tmp")
+    tmp_p.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    tmp_p.replace(target_path)
 
 
 def save_v4_databases_and_identities(all_items, alive_channels, discovery_state):
@@ -1108,13 +1144,8 @@ def save_v4_databases_and_identities(all_items, alive_channels, discovery_state)
         kept = list(disc_db.keys())[-25000:]
         disc_db = {k: disc_db[k] for k in kept}
 
-    tmp_d = DISCOVERY_DB_FILE.with_suffix(".tmp")
-    tmp_d.write_text(json.dumps(disc_db, indent=2), encoding="utf-8")
-    tmp_d.replace(DISCOVERY_DB_FILE)
-
-    tmp_r = REGIONAL_DB_FILE.with_suffix(".tmp")
-    tmp_r.write_text(json.dumps(dict(regional_db), indent=2), encoding="utf-8")
-    tmp_r.replace(REGIONAL_DB_FILE)
+    _atomic_write_json(DISCOVERY_DB_FILE, disc_db)
+    _atomic_write_json(REGIONAL_DB_FILE, dict(regional_db))
 
     serialized_ids = {
         k: {
@@ -1126,9 +1157,7 @@ def save_v4_databases_and_identities(all_items, alive_channels, discovery_state)
         }
         for k, v in list(identity_map.items())[:8000]
     }
-    tmp_i = CHANNEL_IDENTITY_FILE.with_suffix(".tmp")
-    tmp_i.write_text(json.dumps(serialized_ids, indent=2), encoding="utf-8")
-    tmp_i.replace(CHANNEL_IDENTITY_FILE)
+    _atomic_write_json(CHANNEL_IDENTITY_FILE, serialized_ids)
 
 
 def archive_versioned_playlist_and_verify(alive_channels):
@@ -1178,8 +1207,10 @@ def scrape_aynaott():
         ok_any = False
         for page in range(1, 25):
             try:
-                raw_txt = http_get(f"{base}/api/v5/catalog/contents?type=live-tvs&per_page=100&page={page}",
-                                   headers=h, timeout=10)
+                raw_txt = http_get(
+                    f"{base}/api/v5/catalog/contents?type=live-tvs&per_page=100&page={page}",
+                    headers=h, timeout=10
+                )
                 data = json.loads(raw_txt)
             except Exception as e:
                 log(f"[AynaOTT] catalog page {page} error: {type(e).__name__}: {e}")
@@ -1368,7 +1399,6 @@ def extract_jagobd_streams_from_text(text_blob):
 
     for b64 in re.findall(r"[A-Za-z0-9+/=]{24,}", unescaped):
         try:
-            import base64
             dec = base64.b64decode(b64 + "===", validate=False).decode("utf-8", errors="ignore")
             for sub_u in re.findall(r"(?:https?:)?//[^\s\x27\"<>\`\\)]+?(?:\.m3u8|\.stream)(?:\?[^\s\x27\"<>\`\\)]*)?", dec, re.I):
                 found.append(sub_u.strip())
@@ -1616,8 +1646,9 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
         out = []
         src_label = detect_source_label(u)
         host = urllib.parse.urlparse(u).netloc.lower()
-        if host in DEAD_HOSTS:
-            return []
+        with DEAD_HOST_LOCK:
+            if host in DEAD_HOSTS:
+                return []
         try:
             txt = http_get(u, timeout=4, max_bytes=2_000_000)
             if "#EXTINF" in txt:
@@ -1626,7 +1657,12 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
                     for ch in chs:
                         ch["feed_url"] = u
                         sub_u = ch.get("url", "").split("|")[0].strip()
-                        if depth < 2 and (sub_u.lower().endswith((".m3u", ".m3u8")) or "playlist" in sub_u.lower() or "gist" in u.lower() or any(p in u.lower() for p in ("pastebin", "rentry", "dpaste", "paste.ee"))) and sub_u != u:
+                        if depth < 2 and (
+                            sub_u.lower().endswith((".m3u", ".m3u8"))
+                            or "playlist" in sub_u.lower()
+                            or "gist" in u.lower()
+                            or any(p in u.lower() for p in ("pastebin", "rentry", "dpaste", "paste.ee"))
+                        ) and sub_u != u:
                             with rec_lock:
                                 if len(recursive_discovered_feeds) < 150:
                                     recursive_discovered_feeds.add(sub_u)
@@ -1635,7 +1671,12 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
             links = re.findall(r'(https?://[^\s\' "<>]+?\.m3u8?(?:\?[^\s\' "<>]*)?)', txt, re.I)
             for lk in list(dict.fromkeys(links))[:40]:
                 clean_lk = clean_stream_url(lk)
-                if depth < 2 and (clean_lk.lower().endswith((".m3u", ".m3u8")) or "/raw/" in clean_lk.lower() or "gist" in u.lower() or any(p in u.lower() for p in ("pastebin", "rentry", "dpaste", "paste.ee"))):
+                if depth < 2 and (
+                    clean_lk.lower().endswith((".m3u", ".m3u8"))
+                    or "/raw/" in clean_lk.lower()
+                    or "gist" in u.lower()
+                    or any(p in u.lower() for p in ("pastebin", "rentry", "dpaste", "paste.ee"))
+                ):
                     with rec_lock:
                         if len(recursive_discovered_feeds) < 150:
                             recursive_discovered_feeds.add(clean_lk)
@@ -1858,7 +1899,7 @@ def is_valid_media_segment_bytes(data_bytes):
     return False
 
 
-def _download_and_verify_segment(seg_url, headers, timeout=3.0):
+def _download_and_verify_segment(seg_url, headers, timeout=2.5):
     if not seg_url or VOD_EXT_RE.search(seg_url):
         return False, 0.0
     try:
@@ -1867,7 +1908,7 @@ def _download_and_verify_segment(seg_url, headers, timeout=3.0):
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
             if r.status not in (200, 206):
                 return False, 0.0
-            seg_data = r.read(32768)
+            seg_data = r.read(24576)
             dt = max(time.time() - t0, 0.01)
             if not is_valid_media_segment_bytes(seg_data):
                 return False, 0.0
@@ -1879,7 +1920,7 @@ def _download_and_verify_segment(seg_url, headers, timeout=3.0):
         return False, 0.0
 
 
-def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
+def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=2.5):
     if not check_hls_key(m3u8_text, base_url, headers, timeout=2.0):
         return False, 0.0
 
@@ -1939,7 +1980,7 @@ def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=3.0):
     return False, 0.0
 
 
-def verify_deep_dash_and_speed(mpd_text, base_url, headers, timeout=3.0):
+def verify_deep_dash_and_speed(mpd_text, base_url, headers, timeout=2.5):
     """
     Resolves DASH BaseURL / SegmentTemplate into concrete segment URLs and verifies
     actual media segment download + throughput instead of trusting MPD XML tags alone.
@@ -1947,10 +1988,16 @@ def verify_deep_dash_and_speed(mpd_text, base_url, headers, timeout=3.0):
     if not mpd_text or "<mpd" not in mpd_text.lower():
         return False, 0.0
     low_mpd = mpd_text.lower()
-    if any(drm in low_mpd for drm in ("urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed", "urn:uuid:9a04f079-9840-4286-ab92-e65be0885f95", "widevine", "playready", "cenc:pssh")):
+    if any(
+        drm in low_mpd
+        for drm in (
+            "urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed",
+            "urn:uuid:9a04f079-9840-4286-ab92-e65be0885f95",
+            "widevine", "playready", "cenc:pssh"
+        )
+    ):
         return False, 0.0
 
-    # Extract top-level or adaptation/representation BaseURLs
     base_urls = [
         m.group(1).strip()
         for m in re.finditer(r"<baseurl[^>]*>\s*([^<\s]+)\s*</baseurl>", mpd_text, re.I)
@@ -1985,13 +2032,16 @@ def verify_deep_dash_and_speed(mpd_text, base_url, headers, timeout=3.0):
             if not tmpl:
                 continue
             seg_name = tmpl.replace("$RepresentationID$", rep_id)
-            seg_name = re.sub(r"\$Number(?:%0(\d+)d)?\$", lambda mm: f"{start_num:0{int(mm.group(1))}d}" if mm.group(1) else str(start_num), seg_name)
+            seg_name = re.sub(
+                r"\$Number(?:%0(\d+)d)?\$",
+                lambda mm: f"{start_num:0{int(mm.group(1))}d}" if mm.group(1) else str(start_num),
+                seg_name
+            )
             seg_name = seg_name.replace("$Time$", "0").replace("$Bandwidth$", "1000000")
             seg_full = urllib.parse.urljoin(resolved_base, seg_name)
             if seg_full not in candidate_seg_urls:
                 candidate_seg_urls.append(seg_full)
 
-    # Fallback: check direct segment/media URLs inside MPD if no SegmentTemplate matched
     if not candidate_seg_urls:
         for bu in base_urls:
             full_bu = urllib.parse.urljoin(base_url, bu)
@@ -2068,7 +2118,7 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
                 if any(v in ctype for v in ("video/mp4", "video/x-matroska", "video/avi", "video/webm")):
                     return False, 0, "direct movie file", ua, "", 0.0
 
-                raw = r.read(32768)
+                raw = r.read(24576)
                 lat = time.time() - t0
                 text_body = raw.decode("utf-8", errors="ignore")
                 low = text_body.strip().lower()
@@ -2088,8 +2138,10 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
                 if "#ext-x-endlist" in low:
                     return False, 0, "VOD m3u8 (ENDLIST)", ua, "", 0.0
 
-                if any(drm in low for drm in ("sample-aes", "widevine", "playready", "skd://",
-                                              "edef8ba9-79d6-4ace-a3c8-27dcd51d21ed")):
+                if any(
+                    drm in low
+                    for drm in ("sample-aes", "widevine", "playready", "skd://", "edef8ba9-79d6-4ace-a3c8-27dcd51d21ed")
+                ):
                     return False, 0, "DRM encrypted", ua, "", 0.0
 
                 if "#extm3u" in low and AUDIO_EXT_RE.search(low) and ".ts" not in low and "#ext-x-stream-inf" not in low:
@@ -2097,7 +2149,7 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
 
                 if "#extm3u" in low:
                     if any(tag in low for tag in ("#ext-x-stream-inf", "#extinf", "#ext-x-targetduration")):
-                        ok_seg, kbps = verify_deep_hls_and_speed(text_body, final_url, headers, timeout=3.0)
+                        ok_seg, kbps = verify_deep_hls_and_speed(text_body, final_url, headers, timeout=2.5)
                         if ok_seg:
                             stream_lang = detect_m3u8_audio_lang(text_body)
                             return True, lat, "ok", ua, stream_lang, kbps
@@ -2106,15 +2158,22 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
                     continue
 
                 if "<mpd" in low and "xmlns" in low:
-                    ok_dash, kbps_dash = verify_deep_dash_and_speed(text_body, final_url, headers, timeout=3.0)
+                    ok_dash, kbps_dash = verify_deep_dash_and_speed(text_body, final_url, headers, timeout=2.5)
                     if ok_dash:
                         return True, lat, "ok", ua, "", kbps_dash
                     return False, 0, "invalid/dead DASH segment", ua, "", 0.0
-                if raw and raw[0] == 0x47:
-                    return False, 0, "raw ts stream (not m3u8)", ua, "", 0.0
-                if ".ts" in final_url.lower():
-                    return False, 0, "raw ts stream (not m3u8)", ua, "", 0.0
-                reason = "not an m3u8/mpd live stream"
+
+                # Direct MPEG-TS stream check (valid TS sync bytes + throughput threshold)
+                if (raw and raw[0] == 0x47) or ".ts" in final_url.lower().split("?")[0]:
+                    if is_valid_media_segment_bytes(raw):
+                        dt_ts = max(lat, 0.01)
+                        kbps_ts = (len(raw) / 1024.0) / dt_ts
+                        if kbps_ts >= MIN_CHUNK_KBPS:
+                            return True, lat, "ok", ua, "", kbps_ts
+                        return False, lat, "slow direct TS stream", ua, "", 0.0
+                    return False, 0, "invalid direct TS stream", ua, "", 0.0
+
+                reason = "not an m3u8/mpd/ts live stream"
         except urllib.error.HTTPError as e:
             reason = f"HTTP {e.code}"
             record_host_issue(host, reason)
@@ -2143,15 +2202,17 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
     return False, 0, reason, UA, "", 0.0
 
 
-def save_checkpoint(channels, checked_feed_urls, started_at):
+def save_checkpoint(channels, checked_feed_urls, started_at, prev_urls=None, raw_pool_count=0):
     payload = {
         "created_at": started_at,
         "updated_at": time.time(),
         "checked_feed_urls": checked_feed_urls,
+        "prev_urls": sorted(prev_urls) if prev_urls else [],
+        "raw_pool_count": int(raw_pool_count or 0),
         "channels": channels,
     }
     tmp_path = CHECKPOINT_FILE.with_suffix(".tmp")
-    tmp_path.write_text(json.dumps(payload), encoding="utf-8")
+    tmp_path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     tmp_path.replace(CHECKPOINT_FILE)
 
 
@@ -2174,7 +2235,7 @@ def load_checkpoint():
         return None
 
 
-def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_created_at):
+def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_created_at, prev_urls=None, raw_pool_count=0):
     total = len(channels)
     already_done = sum(1 for c in channels if c.get("checked"))
     remaining = [c for c in channels if not c.get("checked")]
@@ -2224,7 +2285,13 @@ def check_all_with_resume(channels, checked_feed_urls, run_start_time, original_
             f"checked {done}/{total} | high-speed alive {alive_now} | "
             f"workers={prev_workers}->{current_workers} (congestion={congestion_rate:.1%})"
         )
-        save_checkpoint(channels, checked_feed_urls, original_created_at)
+        save_checkpoint(
+            channels,
+            checked_feed_urls,
+            original_created_at,
+            prev_urls=prev_urls,
+            raw_pool_count=raw_pool_count,
+        )
 
         if done < total and (time.time() - run_start_time >= MAX_RUNTIME_SECONDS):
             paused = True
@@ -2245,7 +2312,8 @@ NOISE = {
 SOURCE_RANK = {
     "AynaOTT": 0, "JagoBD": 1, "FAST-TV": 2, "IPTV-org": 3,
     "GitHub": 4, "GitLab": 5, "Codeberg": 6, "Bitbucket": 7, "HuggingFace": 8,
-    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11, "ExistingPlaylist": 12, "DeadBackupRetry": 13, "SynthesizedScraper": 14
+    "GitHub-Gist": 9, "WebPaste": 10, "OpenDir": 11, "ExistingPlaylist": 12,
+    "DeadBackupRetry": 13, "SynthesizedScraper": 14
 }
 
 CANONICAL_ALIASES = {
@@ -2482,8 +2550,10 @@ INFORMATIVE_RE = re.compile(
     re.I
 )
 
-KOLKATA_RE = re.compile(r"\b(jalsha movies|zee bangla cinema|colors bangla cinema|bangla cinema|"
-                        r"bangla movies?|bengali movies?|bengali cinema)\b", re.I)
+KOLKATA_RE = re.compile(
+    r"\b(jalsha movies|zee bangla cinema|colors bangla cinema|bangla cinema|"
+    r"bangla movies?|bengali movies?|bengali cinema)\b", re.I
+)
 
 HINDI_MOVIE_CH_RE = re.compile(
     r"\b(star gold|sony max|sony wah|zee cinema|zee classic|zee action|zee bollywood|zee anmol cinema|"
@@ -2731,12 +2801,12 @@ def update_source_health(checked_feed_urls, all_candidate_items):
                     sleeping_set.add(f_url)
                     newly_sleeping += 1
 
-    HEALTH_FILE.write_text(json.dumps(health_data, indent=2), encoding="utf-8")
-    SLEEPING_FILE.write_text(json.dumps({
+    _atomic_write_json(HEALTH_FILE, health_data)
+    _atomic_write_json(SLEEPING_FILE, {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
         "total_sleeping": len(sleeping_set),
         "sleeping_urls": sorted(sleeping_set)
-    }, indent=2), encoding="utf-8")
+    })
     log(f"[SourceHealth] {working_count} working feeds active | {newly_sleeping} moved to Sleeping Pool (Total sleeping: {len(sleeping_set)}).")
 
 
@@ -2795,8 +2865,10 @@ def write_playlist(channels, target_path=OUTPUT):
 
         tvg_id = clean_tvg_id(c.get("tvg_id", ""))
         lang_attr = f' tvg-language="{q(c.get("stream_lang") or c.get("lang") or "")}"' if (c.get("stream_lang") or c.get("lang")) else ""
-        lines.append(f'#EXTINF:-1 tvg-id="{q(tvg_id)}" tvg-name="{q(c["name"])}" '
-                     f'tvg-logo=""{lang_attr} group-title="{q(c["group"])}",{c["name"]}')
+        lines.append(
+            f'#EXTINF:-1 tvg-id="{q(tvg_id)}" tvg-name="{q(c["name"])}" '
+            f'tvg-logo=""{lang_attr} group-title="{q(c["group"])}",{c["name"]}'
+        )
         if ua:
             lines.append(f"#EXTVLCOPT:http-user-agent={ua}")
         if ref:
@@ -2872,9 +2944,7 @@ def load_dead_retry_state():
 
 
 def save_dead_retry_state(state_map):
-    tmp_p = DEAD_RETRY_STATE.with_suffix(".tmp")
-    tmp_p.write_text(json.dumps(state_map, indent=2), encoding="utf-8")
-    tmp_p.replace(DEAD_RETRY_STATE)
+    _atomic_write_json(DEAD_RETRY_STATE, state_map)
 
 
 def load_m3u_candidates_from_path(path, source_tag="ExistingPlaylist"):
@@ -3275,9 +3345,7 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
         if valid_chks:
             pruned_history[u] = {"checks": valid_chks}
 
-    tmp_h = STREAM_HISTORY_FILE.with_suffix(".tmp")
-    tmp_h.write_text(json.dumps(pruned_history), encoding="utf-8")
-    tmp_h.replace(STREAM_HISTORY_FILE)
+    _atomic_write_json(STREAM_HISTORY_FILE, pruned_history)
 
     grouped = defaultdict(list)
     for c in alive_channels:
@@ -3577,6 +3645,10 @@ def main():
         items = ckpt.get("channels", [])
         checked_feed_urls = ckpt.get("checked_feed_urls", [])
         original_created_at = ckpt.get("created_at", start_time)
+        ckpt_prev_urls = {clean_stream_url(u) for u in (ckpt.get("prev_urls") or []) if u}
+        if ckpt_prev_urls:
+            prev_urls |= ckpt_prev_urls
+        raw_pool_count = int(ckpt.get("raw_pool_count") or len(items))
     else:
         pool = []
         checked_feed_urls = []
@@ -3602,7 +3674,7 @@ def main():
 
         dead_retry_links = load_dead_backup_candidates()
         if dead_retry_links:
-            log(f"[Dead-Retry] Ager {DEAD_LINKS_BACKUP} theke {len(dead_retry_links)} ti dead link punoray check-pool e jukto kora holo.")
+            log(f"[Dead-Retry] Ager dead backup theke {len(dead_retry_links)} ti dead link punoray check-pool e jukto kora holo.")
             for dl in dead_retry_links:
                 dl["from_dead_recovery"] = True
             pool.extend(dead_retry_links)
@@ -3656,9 +3728,22 @@ def main():
         items.sort(key=lambda x: (not x.get("priority_missing", False), -regional_discovery_score(x)))
 
         log(f"Total unique BD/Bangla-Hindi/English/Informative/Kids candidate: {len(items)}")
-        save_checkpoint(items, checked_feed_urls, original_created_at)
+        save_checkpoint(
+            items,
+            checked_feed_urls,
+            original_created_at,
+            prev_urls=prev_urls,
+            raw_pool_count=raw_pool_count,
+        )
 
-    paused = check_all_with_resume(items, checked_feed_urls, start_time, original_created_at)
+    paused = check_all_with_resume(
+        items,
+        checked_feed_urls,
+        start_time,
+        original_created_at,
+        prev_urls=prev_urls,
+        raw_pool_count=raw_pool_count,
+    )
     if paused:
         done_cnt = sum(1 for c in items if c.get("checked"))
         alive_cnt = sum(1 for c in items if c.get("alive"))
@@ -3719,11 +3804,13 @@ def main():
     alive = update_multi_time_history_and_rank(items, alive, epg_channel_ids)
     log(f"[TestBot-V2-Rank] {before_rank} ti stream -> {len(alive)} ti Primary+Backup stream (24h stability + EPG + speed ranked).")
 
-    alive.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else 99,
-                              c["name"].lower(),
-                              round(c.get("latency", 99), 2),
-                              -c.get("kbps", 0),
-                              SOURCE_RANK.get(c["source"], 9)))
+    alive.sort(key=lambda c: (
+        GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else 99,
+        c["name"].lower(),
+        round(c.get("latency", 99), 2),
+        -c.get("kbps", 0),
+        SOURCE_RANK.get(c["source"], 9)
+    ))
 
     cnt = Counter(c["group"] for c in alive)
     log("Language & Category wise high-speed channel: " + ", ".join(f"{g}: {n}" for g, n in cnt.most_common()))
@@ -3735,7 +3822,13 @@ def main():
 
     dead_entries = []
     seen_dead = set()
-    permanently_dropped_count = 0
+
+    # Preserve prior dead backup entries that weren't re-checked in this run (bounded)
+    prior_dead_map = {}
+    for prev_dc in get_unified_dead_backup_candidates():
+        p_clean = clean_stream_url(prev_dc.get("url", "").split("|")[0].strip())
+        if p_clean and p_clean not in alive_clean_urls and p_clean not in prior_dead_map:
+            prior_dead_map[p_clean] = prev_dc
 
     for c in items:
         if not c.get("checked") or c.get("alive"):
@@ -3748,6 +3841,7 @@ def main():
         if grp not in ALLOWED_GROUPS:
             grp = "Unclassified" if c.get("priority_missing") else "Others"
         seen_dead.add(clean_u)
+        prior_dead_map.pop(clean_u, None)
 
         prev_fails = int(retry_state.get(clean_u, {}).get("fail_runs", 0) or 0)
         new_fails = prev_fails + 1
@@ -3771,20 +3865,26 @@ def main():
         if not is_garbage_channel_name(c_copy["name"]):
             dead_entries.append(c_copy)
 
+    # Append retained prior dead entries up to cap so historical retry pool is not wiped
+    for p_clean, p_item in prior_dead_map.items():
+        if len(dead_entries) >= MAX_DEAD_BACKUP_ENTRIES:
+            break
+        if p_clean not in seen_dead and not is_garbage_channel_name(p_item.get("name", "")):
+            seen_dead.add(p_clean)
+            dead_entries.append(p_item)
+
     valid_dead_urls = {clean_stream_url(d["url"].split("|")[0].strip()) for d in dead_entries}
     for k in list(retry_state.keys()):
         if k not in valid_dead_urls:
             retry_state.pop(k, None)
 
     save_dead_retry_state(retry_state)
-    if permanently_dropped_count:
-        log(f"[Dead-Expired] {permanently_dropped_count} ti expired/401/dead link permanently remove kora holo.")
 
     if dead_entries:
         dead_entries.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else 99, c["name"].lower()))
         write_playlist(dead_entries, DEAD_LINKS_BACKUP)
         write_playlist(dead_entries, DEAD_CHANNELS_BACKUP)
-        log(f"[Dead-Separated] {len(dead_entries)} ti dead/slow link {DEAD_LINKS_BACKUP} e alada kora holo (poroborti search e abar check hobe).")
+        log(f"[Dead-Separated] {len(dead_entries)} ti dead/slow link {DEAD_LINKS_BACKUP} e save kora holo (poroborti search e abar check hobe).")
     else:
         DEAD_LINKS_BACKUP.unlink(missing_ok=True)
 
