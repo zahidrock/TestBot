@@ -4,9 +4,9 @@ Integrated Modules inside single file:
 1. Deep Source Intelligence & Multi-Feed Harvester (AynaOTT, JagoBD, FAST/OTT, BDIX, IPTV-org, Discovered APIs/Feeds)
 2. Multi-Time Stream Validator (24-hour rolling check history across 3-5 runs to prevent false offline drops)
 3. EPG & Channel Intelligence (iptv-org channels.json + guides.json EPG matching, TVG-ID, language & name enrichment)
-4. Smart Channel Ranking (Availability + Speed + 24h Stability + Source Reliability -> Primary + top 3 Backups)
+4. Smart Channel Ranking (Availability + Speed + 24h Stability + Source Reliability -> Primary + Backups)
 5. Automatic Recovery System (Pre-run playlist snapshot backup, checkpoint pause/resume, automatic rollback on failure)
-6. Complete Monitoring Dashboard (dashboard_summary.json + README.md live status table)
+6. Complete Monitoring Dashboard (dashboard_summary.json + README.md live status table with accurate metrics)
 """
 import base64
 import json
@@ -72,12 +72,30 @@ MIN_CHUNK_KBPS = 20.0
 MAX_LINKS_PER_CHANNEL = None
 MIN_KEEP_RATIO = 0.80
 
-# Auto-pause cleanly before GitHub Actions workflow timeout (default 140 mins = 8400s)
-MAX_RUNTIME_SECONDS = int(os.getenv("MAX_RUNTIME_SECONDS", "8400"))
+# Auto-pause cleanly before GitHub Actions workflow timeout (default 120 mins = 7200s)
+MAX_RUNTIME_SECONDS = int(os.getenv("MAX_RUNTIME_SECONDS", "7200"))
 CHECKPOINT_MAX_AGE_SECONDS = 86400  # 24 hours
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 IPTV_BASE = "https://iptv-org.github.io/iptv"
+
+OFFICIAL_STREAM_DOMAINS = (
+    "btv.gov.bd",
+    "iptv-org.github.io",
+    "mjh.nz",
+    "apsattv.com",
+    "jagobd.com",
+    "aynaott.com",
+    "youtube.com",
+    "youtu.be",
+)
+
+OFFICIAL_STREAM_SOURCES = {
+    "AynaOTT",
+    "JagoBD",
+    "IPTV-org",
+    "FAST-TV",
+}
 
 COUNTRY_SOURCES = [
     ("Bangladesh",            f"{IPTV_BASE}/countries/bd.m3u"),
@@ -3276,7 +3294,7 @@ def apply_category_level_recovery(alive_channels, all_items):
 
 
 # ------------------------------------------------------------------ TestBot V2: Multi-Time Validator, Ranking, Recovery & Dashboard
-PREMIUM_BRAND_RE = re.compile(
+BRAND_NAME_MATCH_RE = re.compile(
     r"\b(hbo|star sports|sony ten|sony sports|ten sports|t sports|willow|eurosport|"
     r"bein sports|sky sports|tnt sports|fox sports|espn|dazn|star movies|star gold|"
     r"sony max|sony pix|zee cinema|zee bangla cinema|jalsha movies|colors cineplex|"
@@ -3284,6 +3302,24 @@ PREMIUM_BRAND_RE = re.compile(
     r"disney|nickelodeon|star plus|star jalsha|zee tv|zee bangla|sony sab|sony aath)\b",
     re.I,
 )
+
+
+def is_officially_identified_stream(stream_item, epg_channel_ids=None):
+    """
+    Identifies streams from official/authorized sources, domains, or EPG-registered channels
+    rather than relying solely on channel name brand matching.
+    """
+    src = str(stream_item.get("source") or "").strip()
+    if src in OFFICIAL_STREAM_SOURCES:
+        return True
+    raw_u = str(stream_item.get("url") or "").split("|", 1)[0].strip()
+    host = urllib.parse.urlparse(raw_u).netloc.lower().removeprefix("www.")
+    if host and any(host == d or host.endswith("." + d) for d in OFFICIAL_STREAM_DOMAINS):
+        return True
+    tid = clean_tvg_id(stream_item.get("tvg_id", "")).lower()
+    if tid and epg_channel_ids and (tid in epg_channel_ids or tid.split("@")[0] in epg_channel_ids):
+        return True
+    return False
 
 
 def create_playlist_snapshot():
@@ -3464,18 +3500,97 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
     return ranked_final
 
 
-def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_state=None, discovery_metrics=None, raw_pool_count=0, recovered_count=0):
+def update_monitoring_dashboard(
+    alive,
+    items,
+    prev_urls,
+    elapsed_sec,
+    discovery_state=None,
+    discovery_metrics=None,
+    raw_pool_count=0,
+    recovered_count=0,
+    epg_channel_ids=None,
+):
     if discovery_state is None:
         discovery_state = load_discovery_state()
     if discovery_metrics is None:
         discovery_metrics = {}
+    if epg_channel_ids is None:
+        epg_channel_ids = set()
+
+    # 1. Raw URLs Found
+    raw_urls_found = max(int(raw_pool_count or 0), len(items))
+
+    # 2. Unique URLs
+    unique_url_set = set()
+    for it in items:
+        fp = build_stream_identity_fingerprint(it.get("url", ""))
+        if fp:
+            unique_url_set.add(fp)
+    for ch in alive:
+        fp = build_stream_identity_fingerprint(ch.get("url", ""))
+        if fp:
+            unique_url_set.add(fp)
+    unique_urls_cnt = len(unique_url_set)
+
+    # 3. Unique Channel Identities
+    unique_identities = set()
+    for ch in alive:
+        base_nm = re.sub(r"\s*\(Backup\s*\d+\)$", "", ch.get("name", ""), flags=re.I).strip()
+        ck = norm(base_nm) or base_nm.lower()
+        if ck:
+            unique_identities.add(ck)
+    unique_channel_identities_cnt = len(unique_identities)
+
+    # 4. Successfully Verified Streams
+    verified_url_set = set()
+    for ch in alive:
+        fp = build_stream_identity_fingerprint(ch.get("url", ""))
+        if fp:
+            verified_url_set.add(fp)
+    for it in items:
+        if it.get("checked") and it.get("alive"):
+            fp = build_stream_identity_fingerprint(it.get("url", ""))
+            if fp:
+                verified_url_set.add(fp)
+    successfully_verified_streams_cnt = len(verified_url_set)
+
+    # 5. Officially Identified Streams (source/domain/EPG-backed, separate from brand-name regex)
+    officially_identified_set = set()
+    brand_regex_matched_set = set()
+    for ch in alive:
+        fp = build_stream_identity_fingerprint(ch.get("url", ""))
+        if not fp:
+            continue
+        if is_officially_identified_stream(ch, epg_channel_ids=epg_channel_ids):
+            officially_identified_set.add(fp)
+        if BRAND_NAME_MATCH_RE.search(ch.get("name", "")):
+            brand_regex_matched_set.add(fp)
+    officially_identified_streams_cnt = len(officially_identified_set)
+    brand_name_matched_streams_cnt = len(brand_regex_matched_set)
+
+    # 6. Failed/Dead Streams
+    failed_dead_set = set()
+    for it in items:
+        if it.get("checked") and not it.get("alive"):
+            fp = build_stream_identity_fingerprint(it.get("url", ""))
+            if fp and fp not in verified_url_set:
+                failed_dead_set.add(fp)
+    failed_dead_streams_cnt = len(failed_dead_set)
+
+    # 7. Backup Streams
+    backup_set = set()
+    for ch in alive:
+        if not ch.get("is_primary", True) or int(ch.get("backup_index") or 0) > 0:
+            fp = build_stream_identity_fingerprint(ch.get("url", ""))
+            if fp:
+                backup_set.add(fp)
+    backup_streams_cnt = len(backup_set)
 
     alive_urls = {clean_stream_url(c["url"].split("|")[0].strip()) for c in alive}
     newly_found = len(alive_urls - prev_urls)
-    offline_cnt = sum(1 for c in items if c.get("checked") and not c.get("alive"))
     primary_cnt = sum(1 for c in alive if c.get("is_primary", True))
     epg_cnt = sum(1 for c in alive if c.get("has_epg"))
-    prem_cnt = sum(1 for c in alive if PREMIUM_BRAND_RE.search(c.get("name", "")))
 
     today_utc = time.strftime("%Y-%m-%d", time.gmtime())
     daily_seen = discovery_state.get("daily_seen_tracker") or {}
@@ -3527,8 +3642,7 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
     actual_pl_count = OUTPUT.read_text(encoding="utf-8", errors="ignore").count("#EXTINF") if OUTPUT.exists() else len(alive)
     total_sources_disc = int(discovery_metrics.get("total_sources_discovered") or len(discovery_state.get("known_sources", [])))
     new_sources_today = int(discovery_metrics.get("new_sources_today", 0))
-    total_channels_found = max(raw_pool_count, len(items), actual_pl_count)
-    duplicate_channels_cnt = max(0, raw_pool_count - len(items))
+    deduped_urls_count = max(0, raw_urls_found - unique_urls_cnt)
 
     daily_hist = discovery_state.get("daily_history") or {}
     daily_hist[today_str] = {
@@ -3542,19 +3656,33 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
     discovery_state["daily_history"] = daily_hist
     save_discovery_state(discovery_state)
 
+    accurate_metrics = {
+        "raw_urls_found": raw_urls_found,
+        "unique_urls": unique_urls_cnt,
+        "unique_channel_identities": unique_channel_identities_cnt,
+        "successfully_verified_streams": successfully_verified_streams_cnt,
+        "officially_identified_streams": officially_identified_streams_cnt,
+        "failed_dead_streams": failed_dead_streams_cnt,
+        "backup_streams": backup_streams_cnt,
+    }
+
     discovery_summary = {
         "total_sources_discovered": total_sources_disc,
         "new_sources_today": new_sources_today,
         "new_domains_today": new_domains_today,
         "github_playlists_discovered": int(discovery_metrics.get("github_sources_found", 0)),
         "recursive_playlists_discovered": int(discovery_metrics.get("recursive_playlists_found", 0)),
-        "all_discovered_streams": int(discovery_metrics.get("all_discovered_total") or total_channels_found),
-        "backup_and_recovery_streams": int(discovery_metrics.get("backup_and_recovery_total") or offline_cnt),
-        "total_channels_found": total_channels_found,
+        "raw_urls_found": raw_urls_found,
+        "unique_urls": unique_urls_cnt,
+        "unique_channel_identities": unique_channel_identities_cnt,
+        "successfully_verified_streams": successfully_verified_streams_cnt,
+        "officially_identified_streams": officially_identified_streams_cnt,
+        "failed_dead_streams": failed_dead_streams_cnt,
+        "backup_streams": backup_streams_cnt,
+        "brand_name_regex_matches": brand_name_matched_streams_cnt,
+        "deduplicated_urls": deduped_urls_count,
         "new_channels_today": brand_new_channels_today,
-        "active_channels": actual_pl_count,
         "recovered_channels": recovered_count,
-        "duplicate_channels": duplicate_channels_cnt,
         "failed_sources": failed_sources_cnt,
     }
 
@@ -3562,12 +3690,19 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
         "updated_at": now_utc,
         "status": "SUCCESS",
         "runtime_seconds": elapsed_sec,
+        "metrics": accurate_metrics,
+        "raw_urls_found": raw_urls_found,
+        "unique_urls": unique_urls_cnt,
+        "unique_channel_identities": unique_channel_identities_cnt,
+        "successfully_verified_streams": successfully_verified_streams_cnt,
+        "officially_identified_streams": officially_identified_streams_cnt,
+        "failed_dead_streams": failed_dead_streams_cnt,
+        "backup_streams": backup_streams_cnt,
+        "brand_name_regex_matches": brand_name_matched_streams_cnt,
         "total_active_streams": actual_pl_count,
         "unique_primary_channels": primary_cnt,
         "newly_added_streams": newly_found,
-        "offline_filtered_streams": offline_cnt,
         "epg_matched_streams": epg_cnt,
-        "verified_public_premium_brand_streams": prem_cnt,
         "discovery_dashboard": discovery_summary,
         "category_breakdown": dict(cat_counts.most_common()),
         "source_breakdown": dict(top_sources.most_common()),
@@ -3579,22 +3714,29 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
         "<!-- TESTBOT_DASHBOARD_START -->\n"
         "## TestBot V2 Live Monitoring & Discovery Dashboard\n\n"
         f"- **Last Updated:** `{now_utc}`\n"
-        f"- **Total Active Streams (Primary + Backup):** `{actual_pl_count}`\n"
-        f"- **Unique Primary Channels:** `{primary_cnt}`\n"
-        f"- **Offline / Blocked / 401 Filtered:** `{offline_cnt}`\n"
-        f"- **EPG-Matched Streams:** `{epg_cnt}`\n"
-        f"- **Verified Public/FAST Premium-Brand Streams:** `{prem_cnt}`\n\n"
-        "### Discovery Engine Metrics\n"
+        f"- **Playlist Entries (Primary + Backup):** `{actual_pl_count:,}`\n"
+        f"- **Unique Primary Channels:** `{primary_cnt:,}`\n"
+        f"- **EPG-Matched Streams:** `{epg_cnt:,}`\n"
+        f"- **Brand-Name Regex Matches (Not Official Proof):** `{brand_name_matched_streams_cnt:,}`\n\n"
+        "### Accurate Pipeline Metrics\n"
+        "| Metric | Value |\n"
+        "| :--- | ---: |\n"
+        f"| Raw URLs Found | {raw_urls_found:,} |\n"
+        f"| Unique URLs | {unique_urls_cnt:,} |\n"
+        f"| Unique Channel Identities | {unique_channel_identities_cnt:,} |\n"
+        f"| Successfully Verified Streams | {successfully_verified_streams_cnt:,} |\n"
+        f"| Officially Identified Streams | {officially_identified_streams_cnt:,} |\n"
+        f"| Failed/Dead Streams | {failed_dead_streams_cnt:,} |\n"
+        f"| Backup Streams | {backup_streams_cnt:,} |\n\n"
+        "### Discovery & Source Intelligence\n"
         "| Metric | Value |\n"
         "| :--- | ---: |\n"
         f"| Total Sources Discovered | {total_sources_disc:,} |\n"
         f"| New Sources Today | {new_sources_today:,} |\n"
         f"| New Domains Discovered Today | {new_domains_today:,} |\n"
-        f"| Total Channels Found (Pool) | {total_channels_found:,} |\n"
         f"| New Channels Today | {brand_new_channels_today:,} |\n"
-        f"| Active Channels | {actual_pl_count:,} |\n"
         f"| Recovered Channels | {recovered_count:,} |\n"
-        f"| Duplicate Channels Filtered | {duplicate_channels_cnt:,} |\n"
+        f"| Deduplicated URLs | {deduped_urls_count:,} |\n"
         f"| Failed Sources (Sleeping/Dead) | {failed_sources_cnt:,} |\n\n"
         "### Category Breakdown\n"
         "| Category | Active Streams |\n"
@@ -3622,9 +3764,10 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
         log(f"[Dashboard] README update info: {e}")
 
     log(
-        f"[DiscoveryDashboard] Sources: {total_sources_disc} (+{new_sources_today} today) | "
-        f"Pool: {total_channels_found} | Active: {actual_pl_count} (+{brand_new_channels_today} new) | "
-        f"Recovered: {recovered_count} | Dupes: {duplicate_channels_cnt} | Failed Sources: {failed_sources_cnt}"
+        f"[DiscoveryDashboard] Raw: {raw_urls_found} | UniqueURLs: {unique_urls_cnt} | "
+        f"UniqueChannels: {unique_channel_identities_cnt} | Verified: {successfully_verified_streams_cnt} | "
+        f"Official: {officially_identified_streams_cnt} | Failed/Dead: {failed_dead_streams_cnt} | "
+        f"Backups: {backup_streams_cnt}"
     )
 
 
@@ -3945,6 +4088,7 @@ def main():
         discovery_metrics=discovery_metrics,
         raw_pool_count=raw_pool_count,
         recovered_count=recovered_count,
+        epg_channel_ids=epg_channel_ids,
     )
     save_v4_databases_and_identities(items, alive, discovery_state)
 
