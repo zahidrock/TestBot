@@ -1,19 +1,22 @@
 """
-Autonomous IPTV Auto-Update & Playlist Builder Engine (V2.0)
-- Loads discovered sources and feeds, parses M3U playlists, and verifies streams.
-- Keeps source health strictly separate from channel category/group filtering.
-- Tracks four distinct metrics per feed:
+Autonomous IPTV Auto-Update, Health Separation & Safe Recovery Engine (V3.0)
+- Loads discovered sources & RR queue endpoints, parses M3U feeds, and probes streams end-to-end.
+- Performs protocol-aware GET verification (HLS manifest + media segment, DASH MPD + segment,
+  MPEG-TS 0x47 sync signature) while rejecting HTML/login/error pages, empty payloads, and DRM.
+- Enforces Network Failure Guard, HTTP 429 Guard, and Host-wide Failure Guard so temporary
+  blocks or outages never wipe out valid channels.
+- Keeps Source Health strictly separate from Channel Category filtering via four independent metrics:
     1. feed_ok: whether fetching/parsing the feed succeeded
     2. extracted_urls: count of stream URLs found/extracted
     3. playable_streams: count of verified alive/playable streams
     4. allowed_category_matches: count of playable streams in allowed categories
-- Prevents healthy sources from entering the sleeping pool merely because their
-  playable channels fall outside ALLOWED_GROUPS.
-- Atomically writes output playlists and JSON state files.
+- Protects output playlists with pre-prune snapshots, MIN_KEEP_RATIO (0.85) validation,
+  atomic writes, and independent last-good backup promotion.
 """
 import json
 import os
 import re
+import shutil
 import ssl
 import threading
 import time
@@ -23,6 +26,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
@@ -31,8 +35,13 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
 SOURCE_HEALTH_JSON = Path(os.getenv("SOURCE_HEALTH_JSON", "source_health.json"))
 SLEEPING_SOURCES_JSON = Path(os.getenv("SLEEPING_SOURCES_JSON", "sleeping_sources.json"))
+
 OUTPUT_M3U = Path(os.getenv("AUTO_UPDATE_OUTPUT_M3U", "playlist.m3u"))
 MASTER_M3U = Path(os.getenv("AUTO_UPDATE_MASTER_M3U", "playlist_all.m3u"))
+BACKUP_M3U = Path(os.getenv("AUTO_UPDATE_BACKUP_M3U", "playlist.last_good.m3u"))
+MASTER_BACKUP_M3U = Path(os.getenv("AUTO_UPDATE_MASTER_BACKUP_M3U", "playlist_all.last_good.m3u"))
+SNAPSHOT_DIR = Path(os.getenv("AUTO_UPDATE_SNAPSHOT_DIR", ".pruner_snapshots"))
+MAX_SNAPSHOTS = max(3, min(30, int(os.getenv("AUTO_UPDATE_MAX_SNAPSHOTS", "10"))))
 
 DEFAULT_ALLOWED_GROUPS: Tuple[str, ...] = (
     "bangladesh",
@@ -47,8 +56,8 @@ DEFAULT_ALLOWED_GROUPS: Tuple[str, ...] = (
     "music",
 )
 
-MAX_FEEDS_PER_RUN = max(1, min(150, int(os.getenv("AUTO_UPDATE_MAX_FEEDS", "40"))))
-MAX_STREAM_PROBES = max(0, min(600, int(os.getenv("AUTO_UPDATE_MAX_PROBES", "180"))))
+MAX_FEEDS_PER_RUN = max(1, min(200, int(os.getenv("AUTO_UPDATE_MAX_FEEDS", "60"))))
+MAX_STREAM_PROBES = max(0, min(1000, int(os.getenv("AUTO_UPDATE_MAX_PROBES", "300"))))
 MAX_WORKERS = max(4, min(24, int(os.getenv("AUTO_UPDATE_WORKERS", "12"))))
 HTTP_TIMEOUT = max(3.0, min(20.0, float(os.getenv("AUTO_UPDATE_TIMEOUT", "7.0"))))
 MAX_SAMPLE_BYTES = max(16384, min(524288, int(os.getenv("AUTO_UPDATE_SAMPLE_BYTES", "131072"))))
@@ -56,6 +65,13 @@ MAX_SAMPLE_BYTES = max(16384, min(524288, int(os.getenv("AUTO_UPDATE_SAMPLE_BYTE
 MAX_FAIL_STRIKES = max(1, min(15, int(os.getenv("SOURCE_MAX_FAIL_STRIKES", "3"))))
 DEFAULT_SLEEP_SECONDS = max(60, int(os.getenv("SOURCE_SLEEP_SECONDS", "3600")))
 VERIFY_STREAMS = os.getenv("AUTO_UPDATE_VERIFY_STREAMS", "1").lower() in ("1", "true", "yes")
+
+# Playlist retention & runtime protection guards
+MIN_KEEP_RATIO = max(0.10, min(1.00, float(os.getenv("MIN_KEEP_RATIO", "0.85"))))
+MIN_VALID_STREAMS = max(1, int(os.getenv("AUTO_UPDATE_MIN_VALID_STREAMS", "5")))
+NETWORK_FAIL_ABORT_RATIO = max(0.20, min(0.95, float(os.getenv("AUTO_UPDATE_NET_FAIL_ABORT_RATIO", "0.45"))))
+HTTP_429_PAUSE_SECONDS = max(5.0, min(120.0, float(os.getenv("AUTO_UPDATE_429_PAUSE_SECONDS", "20.0"))))
+HOST_FAIL_THRESHOLD = max(2, min(20, int(os.getenv("AUTO_UPDATE_HOST_FAIL_THRESHOLD", "4"))))
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -96,6 +112,56 @@ _DRM_SIGNATURES = (
 )
 
 
+# ----------------------------- Guard State -------------------------------
+
+class RuntimeGuardState:
+    """Thread-safe guard against HTTP 429 rate limits, host-wide outages, and global network drops."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.host_pause_until: Dict[str, float] = {}
+        self.host_consecutive_net_fails: Dict[str, int] = defaultdict(int)
+        self.host_protected: Set[str] = set()
+        self.global_429_count: int = 0
+        self.total_checked: int = 0
+        self.network_errors: int = 0
+
+    def is_host_guarded(self, host: str) -> bool:
+        if not host:
+            return False
+        with self.lock:
+            if time.time() < self.host_pause_until.get(host, 0.0):
+                return True
+            return host in self.host_protected
+
+    def record_outcome(self, host: str, status: int, alive: bool, reason: str) -> None:
+        with self.lock:
+            self.total_checked += 1
+            if status == 429:
+                self.global_429_count += 1
+                if host:
+                    self.host_pause_until[host] = time.time() + HTTP_429_PAUSE_SECONDS
+                    self.host_protected.add(host)
+                return
+
+            if status == 0 or reason == "network_error":
+                self.network_errors += 1
+                if host:
+                    self.host_consecutive_net_fails[host] += 1
+                    if self.host_consecutive_net_fails[host] >= HOST_FAIL_THRESHOLD:
+                        self.host_protected.add(host)
+                return
+
+            if alive and host:
+                self.host_consecutive_net_fails[host] = 0
+
+    def network_failure_ratio(self) -> float:
+        with self.lock:
+            if self.total_checked <= 0:
+                return 0.0
+            return self.network_errors / float(self.total_checked)
+
+
 # ----------------------------- Utilities ---------------------------------
 
 def log(msg: str) -> None:
@@ -122,6 +188,15 @@ def atomic_write_text(path: Path, content: str) -> None:
 
 def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
     atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+
+
+def atomic_copy_file(src: Path, dst: Path) -> None:
+    if not src.exists():
+        raise FileNotFoundError(f"Source file missing for atomic copy: {src}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = dst.with_name(f".{dst.name}.tmp.{os.getpid()}")
+    shutil.copy2(src, tmp_path)
+    os.replace(tmp_path, dst)
 
 
 def normalize_group_name(group: Any) -> str:
@@ -461,39 +536,89 @@ def verify_dash_manifest(mpd_text: str, mpd_url: str, timeout: float = 6.0) -> T
     return False, "dash_no_playable_segment"
 
 
-def check_stream_playable(url: str, timeout: float = HTTP_TIMEOUT) -> Tuple[bool, str]:
+def check_stream_playable(
+    url: str,
+    guard: Optional[RuntimeGuardState] = None,
+    timeout: float = HTTP_TIMEOUT,
+) -> Dict[str, Any]:
+    """
+    Performs protocol-aware stream verification via GET with runtime guard integration:
+    - Returns {"alive": bool, "keep": bool, "reason": str, "status": int}
+    - `keep=True` when a stream is alive OR protected by a transient network/429 guard.
+    """
     cleaned = (url or "").strip()
     if not cleaned.startswith(("http://", "https://")):
-        return False, "invalid_url"
+        return {"alive": False, "keep": False, "reason": "invalid_url", "status": 0}
+
+    host = urllib.parse.urlparse(cleaned).netloc.lower()
+    if guard is not None and guard.is_host_guarded(host):
+        return {"alive": False, "keep": True, "reason": "host_guarded_skip", "status": 429}
 
     status, headers, payload, final_url = http_get_bytes(
         cleaned,
         max_bytes=MAX_SAMPLE_BYTES,
         timeout=timeout,
     )
+
+    if status == 429:
+        if guard is not None:
+            guard.record_outcome(host, 429, False, "http_429")
+        return {"alive": False, "keep": True, "reason": "http_429_rate_limited", "status": 429}
+
+    if status == 0:
+        if guard is not None:
+            guard.record_outcome(host, 0, False, "network_error")
+        return {"alive": False, "keep": True, "reason": "network_error", "status": 0}
+
     if status not in (200, 206) or not payload:
-        return False, f"http_{status}" if status else "network_error"
+        reason = f"http_{status}" if status not in (200, 206) else "empty_response"
+        if guard is not None:
+            guard.record_outcome(host, status, False, reason)
+        return {"alive": False, "keep": False, "reason": reason, "status": status}
 
     text_sample = payload.decode("utf-8", errors="ignore")
     low_sample = text_sample.lower()
 
     if looks_like_html_or_login(text_sample, headers):
-        return False, "html_or_login_page"
+        if guard is not None:
+            guard.record_outcome(host, status, False, "html_or_login_page")
+        return {"alive": False, "keep": False, "reason": "html_or_login_page", "status": status}
+
     if any(drm in low_sample for drm in _DRM_SIGNATURES):
-        return False, "drm_protected"
+        if guard is not None:
+            guard.record_outcome(host, status, False, "drm_protected")
+        return {"alive": False, "keep": False, "reason": "drm_protected", "status": status}
 
     path_lower = urllib.parse.urlparse(final_url or cleaned).path.lower()
     ctype_lower = headers.get("content-type", "").lower()
 
     if "#extm3u" in low_sample or path_lower.endswith(".m3u8") or "mpegurl" in ctype_lower:
-        return verify_hls_manifest(text_sample, final_url or cleaned, timeout=timeout, depth=0)
+        ok, reason = verify_hls_manifest(text_sample, final_url or cleaned, timeout=timeout, depth=0)
+        if guard is not None:
+            guard.record_outcome(host, status, ok, reason)
+        return {"alive": ok, "keep": ok, "reason": reason, "status": status}
+
     if "<mpd" in low_sample or path_lower.endswith(".mpd") or "dash+xml" in ctype_lower:
-        return verify_dash_manifest(text_sample, final_url or cleaned, timeout=timeout)
+        ok, reason = verify_dash_manifest(text_sample, final_url or cleaned, timeout=timeout)
+        if guard is not None:
+            guard.record_outcome(host, status, ok, reason)
+        return {"alive": ok, "keep": ok, "reason": reason, "status": status}
+
     if is_mpeg_ts_bytes(payload) or path_lower.endswith(".ts"):
-        return (True, "verified_mpeg_ts") if is_mpeg_ts_bytes(payload) else (False, "invalid_ts_signature")
+        ok = is_mpeg_ts_bytes(payload)
+        reason = "verified_mpeg_ts" if ok else "invalid_ts_signature"
+        if guard is not None:
+            guard.record_outcome(host, status, ok, reason)
+        return {"alive": ok, "keep": ok, "reason": reason, "status": status}
+
     if is_media_segment_bytes(payload):
-        return True, "verified_media_stream"
-    return False, "unverified_payload"
+        if guard is not None:
+            guard.record_outcome(host, status, True, "verified_media_stream")
+        return {"alive": True, "keep": True, "reason": "verified_media_stream", "status": status}
+
+    if guard is not None:
+        guard.record_outcome(host, status, False, "unverified_payload")
+    return {"alive": False, "keep": False, "reason": "unverified_payload", "status": status}
 
 
 # ------------------------ M3U Parsing & Formatting -----------------------
@@ -553,6 +678,7 @@ def parse_m3u_feed_channels(m3u_text: str, feed_url: str, default_group: str = "
             "extinf": extinf_line,
             "extra_tags": list(pending_extra_tags),
             "alive": False,
+            "keep": False,
             "verify_reason": "unverified",
         })
         pending_extinf = ""
@@ -590,6 +716,128 @@ def render_m3u_playlist(channels: Iterable[Dict[str, Any]], title: str = "Auto-U
         lines.append(url)
 
     return "\n".join(lines) + "\n"
+
+
+def count_m3u_streams(m3u_text: str) -> int:
+    if not m3u_text:
+        return 0
+    return sum(1 for ln in m3u_text.splitlines() if ln.strip().startswith(("http://", "https://")))
+
+
+def validate_playlist_text(
+    text: str,
+    baseline_count: Optional[int] = None,
+    min_keep_ratio: float = MIN_KEEP_RATIO,
+    min_entries: int = MIN_VALID_STREAMS,
+) -> Tuple[bool, str]:
+    if not text or not isinstance(text, str):
+        return False, "empty_playlist"
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    if not lines or not lines[0].upper().startswith("#EXTM3U"):
+        return False, "missing_extm3u_header"
+
+    urls = [ln for ln in lines if ln.startswith(("http://", "https://"))]
+    if len(urls) < max(1, int(min_entries)):
+        return False, f"too_few_streams({len(urls)}<{min_entries})"
+
+    if baseline_count is not None and baseline_count > 0 and min_keep_ratio > 0.0:
+        ratio = len(urls) / float(baseline_count)
+        if ratio < float(min_keep_ratio):
+            return False, f"keep_ratio_too_low({ratio:.3f}<{min_keep_ratio:.3f})"
+
+    return True, "ok"
+
+
+# ----------------------- Snapshot & Backup Lifecycle ---------------------
+
+def rotate_snapshots(snapshot_dir: Path, stem: str, max_keep: int = MAX_SNAPSHOTS) -> None:
+    if not snapshot_dir.exists():
+        return
+    snaps = sorted(
+        snapshot_dir.glob(f"{stem}.pre_update_*.m3u"),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    for old_snap in snaps[max_keep:]:
+        try:
+            old_snap.unlink()
+        except Exception:
+            pass
+
+
+def take_pre_update_snapshot(
+    target_m3u: Path,
+    snapshot_dir: Path,
+    last_good_backup: Path,
+) -> Tuple[Optional[Path], int]:
+    """
+    Captures an isolated snapshot of the existing playlist before writing any update.
+    Initializes last_good_backup only if it does not yet exist.
+    Returns (snapshot_path, existing_stream_count).
+    """
+    if not target_m3u.exists():
+        if last_good_backup.exists():
+            bk_text = last_good_backup.read_text(encoding="utf-8", errors="ignore")
+            return None, count_m3u_streams(bk_text)
+        return None, 0
+
+    existing_text = target_m3u.read_text(encoding="utf-8", errors="ignore")
+    existing_count = count_m3u_streams(existing_text)
+    ok, _ = validate_playlist_text(existing_text, min_entries=1)
+    if not ok:
+        if last_good_backup.exists():
+            bk_text = last_good_backup.read_text(encoding="utf-8", errors="ignore")
+            return None, count_m3u_streams(bk_text)
+        return None, 0
+
+    if not last_good_backup.exists():
+        atomic_write_text(last_good_backup, existing_text)
+
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    snap_path = snapshot_dir / f"{target_m3u.stem}.pre_update_{stamp}.m3u"
+    atomic_write_text(snap_path, existing_text)
+    rotate_snapshots(snapshot_dir, target_m3u.stem, MAX_SNAPSHOTS)
+    return snap_path, existing_count
+
+
+def commit_validated_playlist(
+    new_text: str,
+    target_m3u: Path,
+    last_good_backup: Path,
+    baseline_count: int,
+    min_keep_ratio: float = MIN_KEEP_RATIO,
+    min_entries: int = MIN_VALID_STREAMS,
+) -> Tuple[bool, str]:
+    """
+    Validates new playlist text against baseline stream count (MIN_KEEP_RATIO),
+    writes target_m3u atomically, re-verifies on disk, and promotes last_good_backup.
+    """
+    ok, reason = validate_playlist_text(
+        text=new_text,
+        baseline_count=baseline_count if baseline_count > 0 else None,
+        min_keep_ratio=min_keep_ratio,
+        min_entries=min_entries,
+    )
+    if not ok:
+        if not target_m3u.exists() and last_good_backup.exists():
+            atomic_copy_file(last_good_backup, target_m3u)
+        return False, reason
+
+    atomic_write_text(target_m3u, new_text)
+    disk_ok, disk_reason = validate_playlist_text(
+        text=target_m3u.read_text(encoding="utf-8", errors="ignore"),
+        baseline_count=baseline_count if baseline_count > 0 else None,
+        min_keep_ratio=min_keep_ratio,
+        min_entries=min_entries,
+    )
+    if not disk_ok:
+        if last_good_backup.exists():
+            atomic_copy_file(last_good_backup, target_m3u)
+        return False, f"disk_recheck_failed:{disk_reason}"
+
+    atomic_copy_file(target_m3u, last_good_backup)
+    return True, "ok"
 
 
 # ------------- Source Health & Category Separation Metrics --------------
@@ -649,8 +897,8 @@ def evaluate_feed_metrics(
             if str(ch.get("url") or ch.get("stream_url") or ch.get("link") or "").strip()
         )
 
-    # Source health depends on feed fetch success and extracted/playable stream availability—
-    # never on whether playable channels match ALLOWED_GROUPS.
+    # Source health depends strictly on feed fetch success and stream availability,
+    # never on whether playable streams match ALLOWED_GROUPS.
     source_healthy = bool(feed_fetch_ok) and (playable_count > 0 or extracted_count > 0)
 
     return {
@@ -819,7 +1067,7 @@ def filter_channels_by_category_and_playability(
         if not isinstance(ch, dict):
             continue
         counts["total_channels"] += 1
-        alive = is_channel_alive(ch, custom_alive_fn)
+        alive = is_channel_alive(ch, custom_alive_fn) or bool(ch.get("keep"))
         if alive:
             counts["playable_channels"] += 1
         else:
@@ -854,7 +1102,6 @@ def collect_candidate_feeds(discovered_data: Dict[str, Any], health_store: Dict[
                     seen.add(cleaned)
                     candidates.append(cleaned)
 
-    # Also include existing healthy/degraded feeds from health_store if discovered_sources is sparse
     sources_map = health_store.get("sources")
     if isinstance(sources_map, dict):
         for u in sources_map.keys():
@@ -896,8 +1143,16 @@ def run_auto_update() -> int:
     discovered_data = load_json_dict(DISCOVERED_SOURCES_JSON)
     health_store = load_json_dict(SOURCE_HEALTH_JSON)
 
+    # Step 1: Capture pre-update snapshots before modifying any playlist
+    out_snap, out_baseline_count = take_pre_update_snapshot(OUTPUT_M3U, SNAPSHOT_DIR, BACKUP_M3U)
+    master_snap, master_baseline_count = take_pre_update_snapshot(MASTER_M3U, SNAPSHOT_DIR, MASTER_BACKUP_M3U)
+    if out_snap:
+        log(f"[AutoUpdate] Pre-update snapshot saved: {out_snap} (baseline={out_baseline_count})")
+    if master_snap:
+        log(f"[AutoUpdate] Pre-update master snapshot saved: {master_snap} (baseline={master_baseline_count})")
+
     feeds_to_check = collect_candidate_feeds(discovered_data, health_store, now_ts=now)
-    log(f"[AutoUpdate V2.0] Evaluating {len(feeds_to_check)} active feeds...")
+    log(f"[AutoUpdate V3.0] Evaluating {len(feeds_to_check)} active feeds...")
 
     fetched_feeds: List[Tuple[str, bool, List[Dict[str, Any]], int]] = []
     if feeds_to_check:
@@ -909,7 +1164,6 @@ def run_auto_update() -> int:
                 except Exception as exc:
                     log(f"[AutoUpdate] Feed worker exception: {exc}")
 
-    # Probe playable streams across fetched channels
     all_channels: List[Dict[str, Any]] = []
     feed_channel_slices: List[Tuple[str, bool, List[Dict[str, Any]], int]] = []
     probe_targets: List[str] = []
@@ -924,37 +1178,51 @@ def run_auto_update() -> int:
                 seen_probe_urls.add(u)
                 probe_targets.append(u)
 
-    probe_map: Dict[str, Tuple[bool, str]] = {}
+    guard = RuntimeGuardState()
+    probe_map: Dict[str, Dict[str, Any]] = {}
+
     if VERIFY_STREAMS and probe_targets:
-        probe_lock = threading.Lock()
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-            fut_to_url = {pool.submit(check_stream_playable, u): u for u in probe_targets}
+            fut_to_url = {pool.submit(check_stream_playable, u, guard, HTTP_TIMEOUT): u for u in probe_targets}
             for fut in as_completed(fut_to_url):
                 u = fut_to_url[fut]
                 try:
-                    ok, reason = fut.result()
+                    probe_map[u] = fut.result()
                 except Exception as exc:
-                    ok, reason = False, f"error:{type(exc).__name__}"
-                with probe_lock:
-                    probe_map[u] = (ok, reason)
+                    probe_map[u] = {
+                        "alive": False,
+                        "keep": True,
+                        "reason": f"error:{type(exc).__name__}",
+                        "status": 0,
+                    }
+
+        net_fail_ratio = guard.network_failure_ratio()
+        if net_fail_ratio >= NETWORK_FAIL_ABORT_RATIO:
+            log(
+                f"[AutoUpdate] ABORTED playlist overwrite by Network Failure Guard "
+                f"(network error ratio {net_fail_ratio:.2%} >= {NETWORK_FAIL_ABORT_RATIO:.2%}). "
+                f"Existing playlists & backups preserved."
+            )
+            return 0
     elif not VERIFY_STREAMS:
         for ch in all_channels:
             ch["alive"] = True
+            ch["keep"] = True
             ch["verify_reason"] = "unverified_allowed"
 
     if VERIFY_STREAMS:
         for ch in all_channels:
             u = ch["url"]
             if u in probe_map:
-                ok, reason = probe_map[u]
-                ch["alive"] = ok
-                ch["verify_reason"] = reason
+                res = probe_map[u]
+                ch["alive"] = bool(res.get("alive"))
+                ch["keep"] = bool(res.get("keep"))
+                ch["verify_reason"] = str(res.get("reason") or "checked")
             else:
-                # Channels beyond probe cap remain unverified rather than marked dead
                 ch["alive"] = False
+                ch["keep"] = False
                 ch["verify_reason"] = "not_probed_in_cap"
 
-    # Update source health with separate metrics (never failing a source due to category filter)
     selected_for_filtered_playlist: List[Dict[str, Any]] = []
     all_playable_channels: List[Dict[str, Any]] = []
 
@@ -975,7 +1243,7 @@ def run_auto_update() -> int:
             f"| allowed_matches={m['allowed_category_matches']} | sleeping={outcome['sleeping']}"
         )
 
-        playable_in_feed = [ch for ch in channels if is_channel_alive(ch)]
+        playable_in_feed = [ch for ch in channels if is_channel_alive(ch) or bool(ch.get("keep"))]
         all_playable_channels.extend(playable_in_feed)
 
         kept_cat, _ = filter_channels_by_category_and_playability(
@@ -990,18 +1258,31 @@ def run_auto_update() -> int:
     atomic_write_json(SLEEPING_SOURCES_JSON, sleeping_snapshot)
 
     if selected_for_filtered_playlist:
-        atomic_write_text(
-            OUTPUT_M3U,
-            render_m3u_playlist(selected_for_filtered_playlist, title="Filtered Playable IPTV Playlist"),
+        filtered_text = render_m3u_playlist(selected_for_filtered_playlist, title="Filtered Playable IPTV Playlist")
+        ok_out, reason_out = commit_validated_playlist(
+            new_text=filtered_text,
+            target_m3u=OUTPUT_M3U,
+            last_good_backup=BACKUP_M3U,
+            baseline_count=out_baseline_count,
+            min_keep_ratio=MIN_KEEP_RATIO,
+            min_entries=MIN_VALID_STREAMS,
         )
+        log(f"[AutoUpdate] {OUTPUT_M3U} commit status: ok={ok_out} ({reason_out})")
+
     if all_playable_channels:
-        atomic_write_text(
-            MASTER_M3U,
-            render_m3u_playlist(all_playable_channels, title="All Playable IPTV Channels"),
+        master_text = render_m3u_playlist(all_playable_channels, title="All Playable IPTV Channels")
+        ok_mst, reason_mst = commit_validated_playlist(
+            new_text=master_text,
+            target_m3u=MASTER_M3U,
+            last_good_backup=MASTER_BACKUP_M3U,
+            baseline_count=master_baseline_count,
+            min_keep_ratio=MIN_KEEP_RATIO,
+            min_entries=MIN_VALID_STREAMS,
         )
+        log(f"[AutoUpdate] {MASTER_M3U} commit status: ok={ok_mst} ({reason_mst})")
 
     log(
-        f"[AutoUpdate V2.0] Done | Playable total: {len(all_playable_channels)} "
+        f"[AutoUpdate V3.0] Done | Playable total: {len(all_playable_channels)} "
         f"| Category-matched selected: {len(selected_for_filtered_playlist)} "
         f"| Sleeping sources: {sleeping_snapshot['sleeping_count']}"
     )
