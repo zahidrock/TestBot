@@ -1,5 +1,5 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.5)
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.6)
 -------------------------------------------------------------
 - Aggregates all sources without dropping previous items:
     * `discovered_sources.json` (`playlists`, `direct_streams`, `json_api_streams`)
@@ -10,13 +10,16 @@ TestBot Unified Auto-Update & Playlist Builder Engine (V3.5)
   `playable_streams`, `allowed_category_matches`) and updates long-term rolling
   source trust scores in `source_history.json` so high-yield sources are prioritized
   day by day.
-- Measures stream verification response latency (`latency_ms`) and ranks faster,
-  more reliable mirror streams higher in `playlist.m3u`.
+- Measures stream verification response latency (`latency_ms`) and persists measured
+  latencies inside `#EXTINF` (`tvg-latency`) so carryover/re-runs also preserve latency ranking.
 - Builds `custom_playlist.m3u` in clean mode:
     * Places `custom_channels.txt` channels at the very top in exact user order.
+    * Matches channel names smartly across quality/region suffixes (`HD`, `BD`, `IN`, `TV`),
+      spelling variants (`Ekushy` / `Ekushey`, `Bangla Vision` / `Banglavision`, `Channel I` / `Channel 1`),
+      and `&` / `AND` differences.
+    * Picks the single fastest stream (lowest `latency_ms`) per matched custom channel
+      and per remaining channel, with zero duplicate URLs or backup links.
     * Appends remaining playable channels from the master playlist below.
-    * Keeps only ONE single link per channel (lowest `latency_ms` / fastest ping) with
-      no duplicate URLs or backup links.
 - Enforces Network Failure Guard, HTTP 429 Guard, and Host-wide Failure Guard
   via `RuntimeGuardState`.
 - Creates pre-update snapshots in `.pruner_snapshots/`, enforces
@@ -96,9 +99,12 @@ DEFAULT_ALLOWED_CATEGORIES: Set[str] = {
 }
 
 DEFAULT_CUSTOM_TOP_CHANNELS: List[str] = [
-    "BTV",
-    "Somoy TV",
+    "Star Jalsha HD",
+    "Zee Bangla HD",
+    "Colors Bangla HD",
+    "Jalsha Movies HD",
     "Jamuna TV",
+    "Somoy TV",
     "Channel 24",
     "Ekattor TV",
     "NTV",
@@ -106,8 +112,6 @@ DEFAULT_CUSTOM_TOP_CHANNELS: List[str] = [
     "ATN Bangla",
     "Deepto TV",
     "T Sports",
-    "Star Jalsha",
-    "Zee Bangla",
 ]
 
 URL_RE = re.compile(r"https?://[^\s'\"<>()\]]+", re.I)
@@ -131,7 +135,7 @@ HTML_MARKERS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV3.5] {msg}", flush=True)
+    print(f"[AutoUpdateV3.6] {msg}", flush=True)
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -620,10 +624,6 @@ def update_long_term_source_history(
     current_metrics: Dict[str, Dict[str, Any]],
     now_ts: int,
 ) -> Dict[str, Any]:
-    """
-    Maintains rolling daily trust scores in `source_history.json` so reliable,
-    high-yield sources are prioritized in future runs without deleting any old source.
-    """
     prev_hist = load_json_dict(SOURCE_HISTORY_JSON)
     hist_sources: Dict[str, Dict[str, Any]] = {}
     if isinstance(prev_hist.get("sources"), dict):
@@ -840,17 +840,33 @@ def render_master_m3u(channels: Iterable[Dict[str, Any]]) -> str:
         name = str(ch.get("name") or "Channel").strip()
         group = str(ch.get("group") or "General").strip()
         kind = str(ch.get("kind") or "stream").strip()
-        lines.append(f'#EXTINF:-1 group-title="{group}" tvg-type="{kind}",{name}')
+        lat = int(ch.get("latency_ms", 999999))
+        lines.append(f'#EXTINF:-1 group-title="{group}" tvg-type="{kind}" tvg-latency="{lat}",{name}')
         lines.append(u)
     return "\n".join(lines) + "\n"
 
 
 def normalize_channel_key(name: str) -> str:
     s = str(name or "").strip().lower()
+    s = s.replace("&", " and ")
     s = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", s)
-    s = re.sub(r"\b(hd|fhd|uhd|4k|sd|hevc|h264|h265|live|bd|in|bengali|bangla)\b", " ", s)
     s = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def normalize_core_channel_key(name: str) -> str:
+    """
+    Strips quality/region/TV suffixes only for flexible channel matching
+    while preserving core identity words like 'bangla', 'vision', 'jalsha', 'max', 'gold'.
+    """
+    s = normalize_channel_key(name)
+    s = re.sub(r"\b(hd|fhd|uhd|4k|sd|hevc|h264|h265|live|bd|in|bengali|tv|channel)\b", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = s.replace("ekushy", "ekushey")
+    s = s.replace("bangla vision", "banglavision")
+    if s == "i":
+        s = "1"
+    return s
 
 
 def normalize_url_key(url: str) -> str:
@@ -896,13 +912,26 @@ def parse_m3u_to_channel_dicts(
 
         m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
         group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "General").strip()
+
         extinf = pending_extinf or f'#EXTINF:-1 group-title="{group}",{name}'
         norm_u = normalize_url_key(url)
-        lat_ms = int(lat_map.get(url, lat_map.get(norm_u, 999999)))
+
+        lat_ms = int(lat_map.get(url, lat_map.get(norm_u, -1)))
+        if lat_ms < 0:
+            m_lat = re.search(r'tvg-latency=(?:"(\d+)"|\'(\d+)\'|(\d+))', pending_extinf, re.I)
+            if m_lat:
+                raw_lat = m_lat.group(1) or m_lat.group(2) or m_lat.group(3) or "999999"
+                try:
+                    lat_ms = int(raw_lat)
+                except ValueError:
+                    lat_ms = 999999
+            else:
+                lat_ms = 999999
 
         items.append({
             "name": name,
             "norm_name": normalize_channel_key(name),
+            "core_name": normalize_core_channel_key(name),
             "group": group,
             "url": url,
             "norm_url": norm_u,
@@ -931,7 +960,8 @@ def load_custom_top_channels(
                     raw_names.append(cleaned)
         elif txt_path.exists():
             try:
-                for line in txt_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+                content = txt_path.read_text(encoding="utf-8-sig", errors="ignore")
+                for line in content.splitlines():
                     cleaned = line.strip()
                     if cleaned and not cleaned.startswith("#"):
                         raw_names.append(cleaned)
@@ -939,7 +969,7 @@ def load_custom_top_channels(
                 log(f"Failed loading {txt_path}: {exc}")
         elif json_path.exists():
             try:
-                data = json.loads(json_path.read_text(encoding="utf-8"))
+                data = json.loads(json_path.read_text(encoding="utf-8-sig"))
                 if isinstance(data, list):
                     for row in data:
                         nm = row.get("name") if isinstance(row, dict) else row
@@ -960,21 +990,34 @@ def load_custom_top_channels(
         raw_names = list(DEFAULT_CUSTOM_TOP_CHANNELS)
 
     ordered: List[str] = []
-    seen: Set[str] = set()
+    seen_exact: Set[str] = set()
     for nm in raw_names:
         k = normalize_channel_key(nm)
-        if k and k not in seen:
-            seen.add(k)
+        if k and k not in seen_exact:
+            seen_exact.add(k)
             ordered.append(nm)
     return ordered
 
 
-def _matches_priority_name(entry_norm: str, target_norm: str) -> bool:
-    if not entry_norm or not target_norm:
+def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
+    target_norm = normalize_channel_key(raw_target)
+    target_core = normalize_core_channel_key(raw_target)
+    entry_norm = entry.get("norm_name") or normalize_channel_key(entry.get("name", ""))
+    entry_core = entry.get("core_name") or normalize_core_channel_key(entry.get("name", ""))
+
+    if not entry_norm and not entry_core:
         return False
-    if entry_norm == target_norm:
+    if target_norm and (
+        entry_norm == target_norm
+        or re.search(rf"(?:^|\s){re.escape(target_norm)}(?:\s|$)", entry_norm)
+    ):
         return True
-    return bool(re.search(rf"(?:^|\s){re.escape(target_norm)}(?:\s|$)", entry_norm))
+    if target_core and (
+        entry_core == target_core
+        or re.search(rf"(?:^|\s){re.escape(target_core)}(?:\s|$)", entry_core)
+    ):
+        return True
+    return False
 
 
 def build_custom_priority_playlist(
@@ -987,9 +1030,9 @@ def build_custom_priority_playlist(
     """
     Builds a clean `custom_playlist.m3u` where:
       1. Channels from `custom_channels.txt` appear first in exact user order.
-      2. Remaining master channels follow below.
-      3. Only a SINGLE fastest stream (lowest `latency_ms` / ping) is kept per channel,
-         with zero duplicate URLs or backup links.
+      2. For each custom channel, only the single fastest stream (lowest `latency_ms`)
+         is chosen, with zero duplicate URLs or backup links.
+      3. Remaining master channels follow below (also one fastest link per unique channel/URL).
     """
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
     entries_sorted = sorted(entries, key=lambda c: int(c.get("latency_ms", 999999)))
@@ -1003,37 +1046,47 @@ def build_custom_priority_playlist(
     rest_added = 0
     skipped_dups = 0
 
-    def add_unique(ch: Dict[str, Any], is_top: bool) -> None:
-        nonlocal top_added, rest_added, skipped_dups
+    def _register_keys(ch: Dict[str, Any]) -> None:
         u_key = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
         n_key = ch.get("norm_name") or normalize_channel_key(ch.get("name", ""))
-        if not u_key or u_key in seen_urls:
-            skipped_dups += 1
-            return
-        if dedup_by_name and n_key and n_key in seen_names:
-            skipped_dups += 1
-            return
+        c_key = ch.get("core_name") or normalize_core_channel_key(ch.get("name", ""))
+        if u_key:
+            seen_urls.add(u_key)
+        for k in (n_key, c_key):
+            if k:
+                seen_names.add(k)
 
-        seen_urls.add(u_key)
-        if n_key:
-            seen_names.add(n_key)
-        final_channels.append(ch)
-        if is_top:
-            top_added += 1
-        else:
-            rest_added += 1
+    def _is_already_used(ch: Dict[str, Any]) -> bool:
+        u_key = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
+        n_key = ch.get("norm_name") or normalize_channel_key(ch.get("name", ""))
+        c_key = ch.get("core_name") or normalize_core_channel_key(ch.get("name", ""))
+        if not u_key or u_key in seen_urls:
+            return True
+        if dedup_by_name and ((n_key and n_key in seen_names) or (c_key and c_key in seen_names)):
+            return True
+        return False
 
     for raw_target in priority_names:
-        target_norm = normalize_channel_key(raw_target)
-        if not target_norm:
-            continue
-        for ch in entries_sorted:
-            ch_norm = ch.get("norm_name") or normalize_channel_key(ch.get("name", ""))
-            if _matches_priority_name(ch_norm, target_norm):
-                add_unique(ch, is_top=True)
+        matched_candidates = [
+            ch for ch in entries_sorted
+            if _matches_priority_name(ch, raw_target) and not _is_already_used(ch)
+        ]
+        if matched_candidates:
+            best_ch = min(matched_candidates, key=lambda c: int(c.get("latency_ms", 999999)))
+            _register_keys(best_ch)
+            final_channels.append(best_ch)
+            top_added += 1
+            for extra in matched_candidates:
+                if extra is not best_ch:
+                    skipped_dups += 1
 
     for ch in entries_sorted:
-        add_unique(ch, is_top=False)
+        if _is_already_used(ch):
+            skipped_dups += 1
+            continue
+        _register_keys(ch)
+        final_channels.append(ch)
+        rest_added += 1
 
     if final_channels:
         out_lines: List[str] = [header]
@@ -1052,7 +1105,7 @@ def build_custom_priority_playlist(
     }
     log(
         f"Clean Custom playlist -> {output_path}: total={stats['total']} "
-        f"(top_custom={top_added}, main_rest={rest_added}, dups_or_backups_skipped={skipped_dups})"
+        f"(top_custom={top_added}/{len(priority_names)}, main_rest={rest_added}, dups_or_backups_skipped={skipped_dups})"
     )
     return stats
 
