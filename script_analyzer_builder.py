@@ -1,20 +1,14 @@
 """
-TestBot Synthesized Scraper Builder V2.2
-----------------------------------------
-Reads source URLs from discovered_sources.json (and optional SYNTH_SOURCE_URLS),
-fetches source feeds, extracts candidate stream URLs, verifies candidates,
-and writes the canonical files expected by the GitHub Actions workflow:
-
-  synthesized_channels.m3u
-  synthesized_channels.json
-  synthesized_channels_meta.json
-
-Important:
-- SSL verification remains disabled to match the project's current setting.
-- Endpoint records are updated ONLY after an endpoint was actually fetched/probed.
-- Empty discovery results do not penalize previously known endpoints.
-- Writes are atomic; empty/failed runs preserve the previous good outputs.
-- Blocks localhost/private/link-local destinations and re-checks redirect targets.
+Synthesized OTT & Scraper Analyzer Builder (V2.3)
+-------------------------------------------------
+- Absorbs candidate endpoints from `discovered_sources.json`, `mined_scraper_patterns.json`,
+  and existing `synthesized_endpoints.json` without deleting older working endpoints.
+- Enforces strict protocol-aware GET verification (HLS manifests/segments, DASH MPDs/segments,
+  MPEG-TS 0x47 sync signatures) while rejecting HTML/login/error pages, empty payloads, and DRM.
+- Rejects unverified candidate scores (`verified_count > 0` required to be healthy/active).
+- Validates public hosts (`is_public_host` with DNS cache) and re-checks redirects (`_SafeRedirectHandler`).
+- Generates a self-contained runnable `synthesized_ott_scraper.py` module from all verified
+  OTT & scraper endpoints so new patterns automatically become reusable scraper code.
 """
 from __future__ import annotations
 
@@ -32,33 +26,38 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
-DISCOVERED_PATH = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
-OUTPUT_M3U = Path(os.getenv("SYNTH_OUTPUT_M3U", "synthesized_channels.m3u"))
-OUTPUT_JSON = Path(os.getenv("SYNTH_OUTPUT_JSON", "synthesized_channels.json"))
-OUTPUT_META = Path(os.getenv("SYNTH_OUTPUT_META_JSON", "synthesized_channels_meta.json"))
-ENDPOINT_DB = Path(os.getenv("SYNTH_ENDPOINT_DB_JSON", "synthesized_endpoints.json"))
+DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
+MINED_PATTERNS_JSON = Path(os.getenv("MINED_PATTERNS_JSON", "mined_scraper_patterns.json"))
+SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpoints.json"))
+SYNTH_SCRAPER_PY = Path(os.getenv("SYNTH_SCRAPER_PY", "synthesized_ott_scraper.py"))
 
-RUN_ID = os.getenv("SYNTH_RUN_ID", "").strip()
-TIMEOUT = max(3.0, min(25.0, float(os.getenv("SYNTH_TIMEOUT", "8"))))
-MAX_SOURCES = max(1, min(500, int(os.getenv("SYNTH_MAX_SOURCES", "120"))))
-MAX_CANDIDATES_PER_SOURCE = max(1, min(100, int(os.getenv("SYNTH_MAX_CANDIDATES", "30"))))
-MAX_WORKERS = max(1, min(20, int(os.getenv("SYNTH_WORKERS", "10"))))
-MIN_OUTPUT_CHANNELS = max(1, int(os.getenv("SYNTH_MIN_OUTPUT_CHANNELS", "1")))
-MAX_REDIRECTS = 5
-USER_AGENT = "Mozilla/5.0 (compatible; TestBotV2/2.2; +https://github.com/zahidrock/TestBot)"
+PROBE_TIMEOUT = max(2.5, min(20.0, float(os.getenv("SYNTH_PROBE_TIMEOUT", "7.0"))))
+PROBE_WORKERS = max(4, min(24, int(os.getenv("SYNTH_PROBE_WORKERS", "12"))))
+MAX_CANDIDATE_ENDPOINTS = max(10, min(500, int(os.getenv("SYNTH_MAX_CANDIDATES", "160"))))
+MAX_STREAMS_PER_ENDPOINT = max(1, min(20, int(os.getenv("SYNTH_STREAMS_PER_EP", "6"))))
 
-# Preserve the repository's current SSL behavior as requested by the owner.
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-URL_RE = re.compile(r'https?://[^\s\'"<>()\]]+', re.I)
+_DNS_CACHE_LOCK = threading.Lock()
+_DNS_PUBLIC_CACHE: Dict[str, Tuple[float, bool]] = {}
+_DNS_CACHE_TTL_SEC = 300.0
+
+URL_EXTRACT_RE = re.compile(r"https?://[^\s'\"<>()\]]+", re.I)
 DRM_MARKERS = ("widevine", "playready", "sample-aes", "cenc:default_kid")
 HTML_MARKERS = (
     "<!doctype html",
     "<html",
+    "<head",
+    "<body",
     "<form",
     "<input",
     "access denied",
@@ -71,165 +70,144 @@ HTML_MARKERS = (
     "404 not found",
 )
 
-_DNS_CACHE_LOCK = threading.Lock()
-_DNS_PUBLIC_CACHE: Dict[str, Tuple[bool, float]] = {}
-_DNS_CACHE_TTL = 300.0
+
+def log(msg: str) -> None:
+    print(f"[SynthBuilderV2.3] {msg}", flush=True)
 
 
-def log(message: str) -> None:
-    print(f"[SynthV2.2] {message}", flush=True)
-
-
-def atomic_write(path: Path, content: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.tmp.{os.getpid()}")
-    tmp.write_text(content, encoding="utf-8")
-    os.replace(tmp, path)
-
-
-def read_json(path: Path) -> Any:
+def _is_global_ip_str(ip_str: str) -> bool:
     try:
-        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    except Exception as exc:
-        log(f"Cannot read {path}: {exc}")
-        return {}
-
-
-def is_public_host(host: str) -> bool:
-    """Reject loopback, private, link-local, reserved and non-global IP destinations."""
-    clean_host = (host or "").strip().strip("[]").lower()
-    if not clean_host or clean_host == "localhost" or clean_host.endswith((".localhost", ".local")):
+        ip_obj = ipaddress.ip_address(ip_str.split("%", 1)[0])
+        return bool(ip_obj.is_global) and not (
+            ip_obj.is_private
+            or ip_obj.is_loopback
+            or ip_obj.is_link_local
+            or ip_obj.is_multicast
+            or ip_obj.is_reserved
+            or ip_obj.is_unspecified
+        )
+    except ValueError:
         return False
+
+
+def is_public_host(url_or_host: str) -> bool:
+    raw = (url_or_host or "").strip()
+    if not raw:
+        return False
+    host = raw
+    if "://" in raw:
+        parsed = urllib.parse.urlparse(raw)
+        if parsed.scheme not in ("http", "https"):
+            return False
+        host = parsed.hostname or ""
+    host = host.strip().lower().rstrip(".")
+    if not host or host in ("localhost", "localhost.localdomain") or host.endswith((".local", ".internal", ".lan")):
+        return False
+
+    try:
+        ipaddress.ip_address(host.split("%", 1)[0])
+        return _is_global_ip_str(host)
+    except ValueError:
+        pass
 
     now = time.monotonic()
     with _DNS_CACHE_LOCK:
-        cached = _DNS_PUBLIC_CACHE.get(clean_host)
-        if cached and cached[1] > now:
-            return cached[0]
+        cached = _DNS_PUBLIC_CACHE.get(host)
+        if cached and (now - cached[0]) < _DNS_CACHE_TTL_SEC:
+            return cached[1]
 
-    allowed = False
+    is_pub = False
     try:
-        addresses = {ipaddress.ip_address(clean_host)}
-        allowed = bool(addresses) and all(addr.is_global for addr in addresses)
-    except ValueError:
-        try:
-            infos = socket.getaddrinfo(clean_host, None, type=socket.SOCK_STREAM)
-            addresses = {ipaddress.ip_address(item[4][0]) for item in infos if item and item[4]}
-            allowed = bool(addresses) and all(addr.is_global for addr in addresses)
-        except Exception:
-            allowed = False
+        infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
+        resolved_ips = {info[4][0] for info in infos if info and info[4]}
+        if resolved_ips and all(_is_global_ip_str(ip) for ip in resolved_ips):
+            is_pub = True
+    except Exception:
+        is_pub = False
 
     with _DNS_CACHE_LOCK:
-        _DNS_PUBLIC_CACHE[clean_host] = (allowed, now + _DNS_CACHE_TTL)
-
-    return allowed
-
-
-def is_safe_http_url(url: str) -> bool:
-    cleaned = (url or "").strip()
-    if not cleaned:
-        return False
-    parsed = urllib.parse.urlparse(cleaned)
-    if parsed.scheme.lower() not in ("http", "https"):
-        return False
-    return is_public_host(parsed.hostname or "")
+        _DNS_PUBLIC_CACHE[host] = (now, is_pub)
+    return is_pub
 
 
 class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        target = urllib.parse.urljoin(req.full_url, newurl or "")
-        if not is_safe_http_url(target):
-            raise urllib.error.URLError(f"Blocked unsafe redirect target: {target}")
-        return super().redirect_request(req, fp, code, msg, headers, target)
+        abs_target = urllib.parse.urljoin(req.full_url, newurl)
+        if not is_public_host(abs_target):
+            raise urllib.error.URLError(f"Blocked redirect to non-public host: {abs_target}")
+        return super().redirect_request(req, fp, code, msg, headers, abs_target)
 
 
-_OPENER = urllib.request.build_opener(
+_SAFE_OPENER = urllib.request.build_opener(
     urllib.request.HTTPSHandler(context=SSL_CTX),
     _SafeRedirectHandler(),
 )
 
 
-def resolve_url(raw_url: str, base_url: str = "") -> str:
-    if not raw_url or not isinstance(raw_url, str):
+def clean_url(raw_u: str, base_url: str = "") -> str:
+    if not raw_u or not isinstance(raw_u, str):
         return ""
-    cleaned = (
-        raw_url.replace("\\/", "/")
+    u = (
+        raw_u.replace("\\/", "/")
         .replace("\\u002f", "/")
         .replace("\\u002F", "/")
         .strip()
         .strip("\"'")
         .rstrip(".,;)]}>")
     )
-    if not cleaned or cleaned.startswith(("#", "javascript:", "data:", "mailto:")):
+    if not u or u.startswith(("#", "javascript:", "data:", "mailto:")):
         return ""
-    if cleaned.startswith(("http://", "https://")):
-        resolved = cleaned
-    elif base_url:
-        resolved = urllib.parse.urljoin(base_url, cleaned)
-    else:
-        return ""
-    return resolved if is_safe_http_url(resolved) else ""
+    if u.startswith(("http://", "https://")):
+        return u
+    if base_url:
+        return urllib.parse.urljoin(base_url, u)
+    return ""
 
 
-def http_get(
+def http_get_bytes(
     url: str,
     max_bytes: int = 262144,
-    timeout: float = TIMEOUT,
+    timeout: float = PROBE_TIMEOUT,
     referer: Optional[str] = None,
 ) -> Tuple[int, Dict[str, str], bytes, str]:
-    if not is_safe_http_url(url):
+    if not is_public_host(url):
         return 0, {}, b"", url
-
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "*/*",
         "Connection": "close",
     }
-    if referer and is_safe_http_url(referer):
+    if referer:
         headers["Referer"] = referer
-
-    current_url = url
-    redirects = 0
-    while redirects <= MAX_REDIRECTS:
-        try:
-            req = urllib.request.Request(current_url, headers=headers, method="GET")
-            with _OPENER.open(req, timeout=timeout) as resp:
-                status = int(getattr(resp, "status", 200) or 200)
-                final_url = resp.geturl() or current_url
-                if not is_safe_http_url(final_url):
-                    return 0, {}, b"", final_url
-                hdrs = {
-                    str(k).lower(): str(v)
-                    for k, v in (resp.headers.items() if resp.headers else [])
-                }
-                data = resp.read(max_bytes) if max_bytes > 0 else resp.read()
-                return status, hdrs, data or b"", final_url
-        except urllib.error.HTTPError as exc:
+    try:
+        req = urllib.request.Request(url, headers=headers, method="GET")
+        with _SAFE_OPENER.open(req, timeout=timeout) as resp:
+            status = int(getattr(resp, "status", 200) or 200)
+            final_url = resp.geturl() or url
+            if not is_public_host(final_url):
+                return 0, {}, b"", final_url
             hdrs = {
                 str(k).lower(): str(v)
-                for k, v in (exc.headers.items() if exc.headers else [])
+                for k, v in (resp.headers.items() if resp.headers else [])
             }
-            if exc.code in (301, 302, 303, 307, 308):
-                loc = hdrs.get("location", "")
-                next_url = urllib.parse.urljoin(current_url, loc) if loc else ""
-                if not next_url or not is_safe_http_url(next_url):
-                    return 0, hdrs, b"", next_url or current_url
-                current_url = next_url
-                redirects += 1
-                continue
-            body = b""
-            try:
-                body = exc.read(4096) or b""
-            except Exception:
-                body = b""
-            return int(exc.code), hdrs, body, exc.geturl() or current_url
+            data = resp.read(max_bytes) if max_bytes > 0 else resp.read()
+            return status, hdrs, data or b"", final_url
+    except urllib.error.HTTPError as exc:
+        hdrs = {
+            str(k).lower(): str(v)
+            for k, v in (exc.headers.items() if exc.headers else [])
+        }
+        body = b""
+        try:
+            body = exc.read(4096) or b""
         except Exception:
-            return 0, {}, b"", current_url
+            pass
+        return int(exc.code), hdrs, body, exc.geturl() or url
+    except Exception:
+        return 0, {}, b"", url
 
-    return 0, {}, b"", current_url
 
-
-def looks_like_html_or_login(text: str, headers: Optional[Dict[str, str]] = None) -> bool:
+def _looks_like_html_or_error(text: str, headers: Optional[Dict[str, str]] = None) -> bool:
     ctype = (headers or {}).get("content-type", "").lower()
     low = (text or "").lstrip().lower()
     if "text/html" in ctype or "application/xhtml+xml" in ctype:
@@ -238,15 +216,15 @@ def looks_like_html_or_login(text: str, headers: Optional[Dict[str, str]] = None
         return True
     if "<form" in low and ("login" in low or "password" in low or "sign in" in low):
         return True
-    return any(marker in low[:2048] for marker in HTML_MARKERS)
+    return any(tok in low[:2048] for tok in HTML_MARKERS)
 
 
-def has_drm_marker(text: str) -> bool:
+def _has_drm(text: str) -> bool:
     low = (text or "").lower()
-    return any(marker in low for marker in DRM_MARKERS)
+    return any(tok in low for tok in DRM_MARKERS)
 
 
-def is_mpeg_ts_bytes(data: bytes) -> bool:
+def _is_mpeg_ts_bytes(data: bytes) -> bool:
     if not data or len(data) < 16:
         return False
     if len(data) >= 188 * 2:
@@ -256,10 +234,10 @@ def is_mpeg_ts_bytes(data: bytes) -> bool:
     return data[0] == 0x47
 
 
-def is_valid_segment_bytes(data: bytes) -> bool:
+def _is_plausible_media_segment(data: bytes) -> bool:
     if not data or len(data) < 16:
         return False
-    if is_mpeg_ts_bytes(data):
+    if _is_mpeg_ts_bytes(data):
         return True
     if len(data) >= 8 and data[4:8] in (b"ftyp", b"styp", b"sidx", b"moof", b"moov", b"mdat", b"emsg"):
         return True
@@ -268,102 +246,99 @@ def is_valid_segment_bytes(data: bytes) -> bool:
     if data[:3] == b"ID3" or data[:4] in (b"OggS", b"\x1a\x45\xdf\xa3"):
         return True
     head_txt = data[:512].lstrip().decode("utf-8", errors="ignore").lower()
-    if any(tok in head_txt for tok in HTML_MARKERS) or has_drm_marker(head_txt):
+    if any(tok in head_txt for tok in HTML_MARKERS) or _has_drm(head_txt):
         return False
     if head_txt.startswith(("<?xml", "{", "error", "404", "403")):
         return False
-    return sum(1 for b in data[:512] if b >= 0x80 or b < 0x09) >= 8
+    non_ascii = sum(1 for b in data[:512] if b >= 0x80 or b < 0x09)
+    return non_ascii >= 8
 
 
-def parse_hls_manifest_entries(manifest_text: str, manifest_url: str) -> Tuple[List[str], List[str]]:
+def verify_hls_stream(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[bool, str]:
+    low = (manifest_text or "").lower()
+    if "#extm3u" not in low:
+        return False, "not_m3u8"
+    if _has_drm(low):
+        return False, "drm_protected"
+    if "#ext-x-endlist" in low and "#ext-x-media-sequence" not in low:
+        return False, "vod_endlist"
+
     variants: List[str] = []
     segments: List[str] = []
-    expect_variant = False
+    next_is_variant = False
 
     for raw_line in (manifest_text or "").splitlines():
         line = raw_line.strip()
         if not line:
             continue
         if line.startswith("#"):
-            if line.upper().startswith("#EXT-X-STREAM-INF"):
-                expect_variant = True
-            elif line.upper().startswith("#EXT-X-MAP:"):
-                m = re.search(r'URI=(?:"([^"]+)"|\'([^\']+)\'|([^\s,]+))', line, re.I)
-                if m:
-                    u = resolve_url(m.group(1) or m.group(2) or m.group(3) or "", manifest_url)
-                    if u and u not in segments:
-                        segments.append(u)
+            up = line.upper()
+            if up.startswith("#EXT-X-STREAM-INF"):
+                next_is_variant = True
+            elif up.startswith("#EXT-X-MAP:"):
+                m_uri = re.search(r'URI=(?:"([^"]+)"|\'([^\']+)\'|([^\s,]+))', line, re.I)
+                if m_uri:
+                    seg_u = clean_url(m_uri.group(1) or m_uri.group(2) or m_uri.group(3) or "", manifest_url)
+                    if seg_u and seg_u not in segments:
+                        segments.append(seg_u)
             continue
 
-        u = resolve_url(line, manifest_url)
-        if not u:
-            expect_variant = False
+        resolved = clean_url(line, manifest_url)
+        if not resolved:
+            next_is_variant = False
             continue
-
-        if expect_variant or urllib.parse.urlparse(u).path.lower().endswith(".m3u8"):
-            if u not in variants:
-                variants.append(u)
+        if next_is_variant or urllib.parse.urlparse(resolved).path.lower().endswith(".m3u8"):
+            if resolved not in variants:
+                variants.append(resolved)
         else:
-            if u not in segments:
-                segments.append(u)
-        expect_variant = False
-
-    return variants, segments
-
-
-def verify_hls_manifest(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[bool, str]:
-    low = (manifest_text or "").lower()
-    if "#extm3u" not in low:
-        return False, "not_hls_manifest"
-    if has_drm_marker(low):
-        return False, "drm_protected"
-    if "#ext-x-endlist" in low and "#ext-x-media-sequence" not in low:
-        return False, "hls_static_vod"
-
-    variants, segments = parse_hls_manifest_entries(manifest_text, manifest_url)
-    if not variants and not segments:
-        return False, "hls_empty_manifest"
+            if resolved not in segments:
+                segments.append(resolved)
+        next_is_variant = False
 
     for seg_url in segments[:3]:
-        s_status, s_hdrs, s_bytes, _ = http_get(seg_url, max_bytes=16384, timeout=min(TIMEOUT, 6.0), referer=manifest_url)
-        if s_status in (200, 206) and s_bytes:
-            if not looks_like_html_or_login(s_bytes.decode("utf-8", errors="ignore"), s_hdrs):
-                if is_valid_segment_bytes(s_bytes):
+        st, hdrs, seg_data, _ = http_get_bytes(
+            seg_url, max_bytes=16384, timeout=min(PROBE_TIMEOUT, 6.0), referer=manifest_url
+        )
+        if st in (200, 206) and seg_data:
+            if not _looks_like_html_or_error(seg_data.decode("utf-8", errors="ignore"), hdrs):
+                if _is_plausible_media_segment(seg_data):
                     return True, "verified_hls_segment"
 
     if depth < 2:
         for var_url in variants[:3]:
-            v_status, v_hdrs, v_bytes, v_final = http_get(var_url, max_bytes=262144, timeout=TIMEOUT, referer=manifest_url)
-            if v_status in (200, 206) and v_bytes:
-                v_text = v_bytes.decode("utf-8", errors="ignore")
-                if looks_like_html_or_login(v_text, v_hdrs) or has_drm_marker(v_text):
+            st, hdrs, var_data, final_var = http_get_bytes(
+                var_url, max_bytes=262144, timeout=PROBE_TIMEOUT, referer=manifest_url
+            )
+            if st in (200, 206) and var_data:
+                var_txt = var_data.decode("utf-8", errors="ignore")
+                if _looks_like_html_or_error(var_txt, hdrs) or _has_drm(var_txt):
                     continue
-                if "#extm3u" in v_text.lower():
-                    ok, rsn = verify_hls_manifest(v_text, v_final or var_url, depth=depth + 1)
+                if "#extm3u" in var_txt.lower():
+                    ok, rsn = verify_hls_stream(var_txt, final_var or var_url, depth=depth + 1)
                     if ok:
                         return True, f"verified_hls_variant:{rsn}"
-                elif is_valid_segment_bytes(v_bytes):
+                elif _is_plausible_media_segment(var_data):
                     return True, "verified_hls_variant_media"
 
     return False, "hls_no_playable_segment"
 
 
-def verify_dash_manifest(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
+def verify_dash_stream(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
     low = (mpd_text or "").lower()
     if "<mpd" not in low:
-        return False, "not_dash_mpd"
-    if has_drm_marker(low):
+        return False, "not_mpd"
+    if _has_drm(low):
         return False, "drm_protected"
     if 'type="static"' in low or "type='static'" in low:
         return False, "dash_static_vod"
 
-    seg_urls: List[str] = []
     try:
         clean_xml = re.sub(r'\sxmlns(?:[:\w-]+)?="[^"]+"', "", mpd_text, count=12)
         root = ET.fromstring(clean_xml)
     except Exception:
-        return False, "dash_xml_parse_error"
+        return False, "dash_invalid_xml"
 
+    seg_candidates: List[str] = []
     for rep in root.findall(".//Representation"):
         tmpl = rep.find("SegmentTemplate")
         if tmpl is not None:
@@ -371,444 +346,368 @@ def verify_dash_manifest(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
             rep_id = rep.attrib.get("id", "1")
             bw = rep.attrib.get("bandwidth", "1000000")
             for attr in ("initialization", "media"):
-                tmpl_val = tmpl.attrib.get(attr, "")
-                if tmpl_val:
-                    exp = tmpl_val.replace("$RepresentationID$", rep_id).replace("$Bandwidth$", bw)
+                pat = tmpl.attrib.get(attr, "")
+                if pat:
+                    exp = pat.replace("$RepresentationID$", rep_id).replace("$Bandwidth$", bw)
                     exp = re.sub(
                         r"\$Number(?:%0(\d+)d)?\$",
                         lambda m: f"{start_num:0{int(m.group(1) or 1)}d}",
                         exp,
                     )
-                    u = resolve_url(exp.replace("$$", "$"), mpd_url)
-                    if u and u not in seg_urls:
-                        seg_urls.append(u)
-        if len(seg_urls) >= 3:
+                    u = clean_url(exp.replace("$$", "$"), mpd_url)
+                    if u and u not in seg_candidates:
+                        seg_candidates.append(u)
+        if len(seg_candidates) >= 3:
             break
 
-    for seg_url in seg_urls[:3]:
-        s_status, s_hdrs, s_bytes, _ = http_get(seg_url, max_bytes=16384, timeout=min(TIMEOUT, 6.0), referer=mpd_url)
-        if s_status in (200, 206) and s_bytes:
-            if not looks_like_html_or_login(s_bytes.decode("utf-8", errors="ignore"), s_hdrs):
-                if is_valid_segment_bytes(s_bytes):
+    for seg_u in seg_candidates[:3]:
+        st, hdrs, seg_data, _ = http_get_bytes(
+            seg_u, max_bytes=16384, timeout=min(PROBE_TIMEOUT, 6.0), referer=mpd_url
+        )
+        if st in (200, 206) and seg_data:
+            if not _looks_like_html_or_error(seg_data.decode("utf-8", errors="ignore"), hdrs):
+                if _is_plausible_media_segment(seg_data):
                     return True, "verified_dash_segment"
 
     return False, "dash_no_playable_segment"
 
 
-def verify_candidate_stream(url: str) -> Tuple[bool, str, str]:
-    """Returns (verified, kind, reason)."""
-    if not is_safe_http_url(url):
-        return False, "blocked", "unsafe_or_private_host"
+def verify_stream_url(url: str, referer: Optional[str] = None) -> Tuple[bool, str, str]:
+    st, hdrs, data, final_url = http_get_bytes(url, max_bytes=262144, timeout=PROBE_TIMEOUT, referer=referer)
+    if st not in (200, 206) or not data:
+        return False, "unknown", f"http_{st}" if st else "network_error"
 
-    status, hdrs, data, final_url = http_get(url, max_bytes=262144, timeout=TIMEOUT)
-    if status not in (200, 206) or not data:
-        return False, "unknown", f"http_{status}" if status else "fetch_failed"
-
-    text = data.decode("utf-8", errors="ignore")
-    if looks_like_html_or_login(text, hdrs):
-        return False, "unknown", "html_or_login_page"
-    if has_drm_marker(text):
+    txt = data.decode("utf-8", errors="ignore")
+    if _looks_like_html_or_error(txt, hdrs):
+        return False, "unknown", "html_or_login_response"
+    if _has_drm(txt):
         return False, "unknown", "drm_protected"
 
     path_low = urllib.parse.urlparse(final_url or url).path.lower()
     ctype_low = hdrs.get("content-type", "").lower()
-    low = text.lower()
+    low = txt.lower()
 
     if "#extm3u" in low or path_low.endswith(".m3u8") or "mpegurl" in ctype_low:
-        ok, rsn = verify_hls_manifest(text, final_url or url)
+        ok, rsn = verify_hls_stream(txt, final_url or url)
         return ok, "hls", rsn
 
     if "<mpd" in low or path_low.endswith(".mpd") or "dash+xml" in ctype_low:
-        ok, rsn = verify_dash_manifest(text, final_url or url)
+        ok, rsn = verify_dash_stream(txt, final_url or url)
         return ok, "dash", rsn
 
-    if is_mpeg_ts_bytes(data) or path_low.endswith(".ts"):
-        ok = is_mpeg_ts_bytes(data)
+    if _is_mpeg_ts_bytes(data) or path_low.endswith(".ts"):
+        ok = _is_mpeg_ts_bytes(data)
         return ok, "ts", "verified_mpeg_ts" if ok else "invalid_ts_sync"
 
-    if is_valid_segment_bytes(data):
-        return True, "media", "verified_media_stream"
+    if _is_plausible_media_segment(data):
+        return True, "media", "verified_media_bytes"
 
-    return False, "unknown", "unverified_payload"
-
-
-def collect_source_urls() -> List[str]:
-    urls: List[str] = []
-    seen: Set[str] = set()
-
-    def add_url(raw: Any) -> None:
-        if len(urls) >= MAX_SOURCES:
-            return
-        u = resolve_url(str(raw or ""))
-        if u and u not in seen:
-            seen.add(u)
-            urls.append(u)
-
-    env_urls = os.getenv("SYNTH_SOURCE_URLS", "")
-    for part in re.split(r"[,\n;]+", env_urls):
-        add_url(part)
-
-    disc = read_json(DISCOVERED_PATH)
-    if isinstance(disc, dict):
-        for bucket_key in (
-            "playlists",
-            "direct_streams",
-            "json_api_streams",
-            "all_bot_playlists",
-            "all_upstream_sources",
-            "sources",
-            "feeds",
-        ):
-            items = disc.get(bucket_key)
-            if isinstance(items, list):
-                for item in items:
-                    if isinstance(item, dict):
-                        add_url(item.get("url") or item.get("source_url") or item.get("link"))
-                    else:
-                        add_url(item)
-    elif isinstance(disc, list):
-        for item in disc:
-            if isinstance(item, dict):
-                add_url(item.get("url") or item.get("source_url"))
-            else:
-                add_url(item)
-
-    return urls[:MAX_SOURCES]
+    return False, "unknown", "unrecognized_or_empty_stream"
 
 
-def _infer_channel_title(url: str, fallback_index: int) -> str:
-    parsed = urllib.parse.urlparse(url)
-    stem = Path(parsed.path).stem
-    cleaned = re.sub(r"[_-]+", " ", stem).strip()
-    if cleaned and cleaned.lower() not in ("index", "playlist", "master", "live", "stream", "chunklist", "manifest"):
-        return cleaned.title()
-    host = (parsed.hostname or "Stream").split(".")[0].title()
-    return f"{host} Channel {fallback_index}"
-
-
-def _extract_from_json_node(node: Any, base_url: str, out: List[Tuple[str, str, str]]) -> None:
-    if isinstance(node, list):
+def _extract_urls_from_json_node(node: Any, base_url: str, out: List[str]) -> None:
+    if isinstance(node, str):
+        for match in URL_EXTRACT_RE.findall(node):
+            u = clean_url(match, base_url)
+            if u:
+                out.append(u)
+        if node.startswith(("/", "http://", "https://")):
+            u = clean_url(node, base_url)
+            if u:
+                out.append(u)
+    elif isinstance(node, list):
         for item in node:
-            _extract_from_json_node(item, base_url, out)
+            _extract_urls_from_json_node(item, base_url, out)
     elif isinstance(node, dict):
-        name = str(node.get("name") or node.get("title") or node.get("tvg_name") or "").strip()
-        group = str(node.get("group") or node.get("category") or node.get("group_title") or "Synthesized").strip()
-        for key in ("url", "stream_url", "m3u8", "hls", "mpd", "ts", "link"):
-            val = node.get(key)
-            if isinstance(val, str):
-                u = resolve_url(val, base_url)
-                if u:
-                    out.append((name, group, u))
         for val in node.values():
-            if isinstance(val, (dict, list)):
-                _extract_from_json_node(val, base_url, out)
+            _extract_urls_from_json_node(val, base_url, out)
 
 
-def extract_candidates_from_feed(source_url: str) -> Tuple[bool, List[Dict[str, str]]]:
-    """
-    Fetches a source feed and returns (fetched_ok, candidate_items).
-    Each candidate item is a dict: {"url": str, "name": str, "group": str}.
-    """
-    if not is_safe_http_url(source_url):
-        return False, []
+def extract_candidate_streams(payload_bytes: bytes, base_url: str) -> List[str]:
+    if not payload_bytes:
+        return []
+    txt = payload_bytes.decode("utf-8", errors="ignore")
+    raw_urls: List[str] = []
 
-    status, hdrs, data, final_url = http_get(source_url, max_bytes=2_000_000, timeout=TIMEOUT)
-    if status not in (200, 206) or not data:
-        return False, []
-
-    text = data.decode("utf-8", errors="ignore")
-    if looks_like_html_or_login(text, hdrs):
-        return False, []
-
-    candidates: List[Dict[str, str]] = []
-    seen: Set[str] = set()
-
-    def add_cand(raw_u: str, name: str = "", group: str = "Synthesized") -> None:
-        if len(candidates) >= MAX_CANDIDATES_PER_SOURCE:
-            return
-        u = resolve_url(raw_u, final_url or source_url)
-        if not u or u in seen:
-            return
-        seen.add(u)
-        candidates.append({
-            "url": u,
-            "name": (name or "").strip(),
-            "group": (group or "Synthesized").strip() or "Synthesized",
-        })
-
-    low = text.lstrip().lower()
-    if low.startswith(("{", "[")) or "application/json" in hdrs.get("content-type", "").lower():
+    stripped = txt.lstrip()
+    if stripped.startswith(("{", "[")):
         try:
-            parsed_json = json.loads(text)
-            json_hits: List[Tuple[str, str, str]] = []
-            _extract_from_json_node(parsed_json, final_url or source_url, json_hits)
-            for n, g, u in json_hits:
-                add_cand(u, n, g)
-            if candidates:
-                return True, candidates
+            parsed = json.loads(txt)
+            _extract_urls_from_json_node(parsed, base_url, raw_urls)
         except Exception:
             pass
 
-    pending_name = ""
-    pending_group = "Synthesized"
-    for raw_line in text.splitlines():
-        line = raw_line.strip()
-        if not line or line.upper().startswith("#EXTM3U"):
+    for line in txt.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
             continue
-        if line.upper().startswith("#EXTINF"):
-            if "," in line:
-                pending_name = line.split(",", 1)[1].strip()
-            m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', line, re.I)
-            if m_grp:
-                pending_group = (m_grp.group(1) if m_grp.group(1) is not None else m_grp.group(2) or "Synthesized").strip()
-            continue
-        if line.startswith("#"):
-            continue
-        if line.startswith(("http://", "https://")) or not line.startswith("/"):
-            add_cand(line, pending_name, pending_group)
-            pending_name = ""
-            pending_group = "Synthesized"
+        u = clean_url(s, base_url)
+        if u:
+            raw_urls.append(u)
 
-    for match in URL_RE.findall(text):
-        low_m = match.lower()
-        if any(tok in low_m for tok in (".m3u8", ".mpd", ".ts", "/live/", "/hls/")):
-            add_cand(match, "", "Synthesized")
+    for match in URL_EXTRACT_RE.findall(txt):
+        u = clean_url(match, base_url)
+        if u:
+            raw_urls.append(u)
 
-    # If the source URL itself looks like a direct stream or manifest, include it as fallback candidate
-    path_low = urllib.parse.urlparse(final_url or source_url).path.lower()
-    if not candidates and any(ext in path_low for ext in (".m3u8", ".mpd", ".ts")):
-        add_cand(final_url or source_url, "", "Synthesized")
-
-    return True, candidates
+    seen: Set[str] = set()
+    cleaned_list: List[str] = []
+    for u in raw_urls:
+        if u not in seen and is_public_host(u):
+            seen.add(u)
+            cleaned_list.append(u)
+    return cleaned_list
 
 
-def compute_verified_score(
-    prev_score: float,
-    raw_count: int,
-    verified_count: int,
-    probed_count: int,
-    healthy: bool,
-) -> float:
-    base = float(prev_score if prev_score is not None else 0.5)
-    if not healthy or verified_count <= 0:
-        penalty = 0.15 if raw_count > 0 else 0.10
-        return round(max(0.0, min(1.0, base - penalty)), 4)
+def probe_candidate_endpoint(endpoint_url: str) -> Dict[str, Any]:
+    now_ts = int(time.time())
+    if not is_public_host(endpoint_url):
+        return {
+            "url": endpoint_url,
+            "probed": False,
+            "healthy": False,
+            "raw_count": 0,
+            "verified_count": 0,
+            "verified_streams": [],
+            "last_checked": now_ts,
+            "reason": "non_public_host",
+        }
 
-    denom = max(1, probed_count if probed_count > 0 else max(verified_count, raw_count))
-    hit_ratio = min(1.0, verified_count / float(denom))
-    bonus = min(0.15, verified_count * 0.02)
-    return round(max(0.0, min(1.0, base + (hit_ratio * 0.25) + bonus - 0.05)), 4)
+    st, hdrs, body, final_url = http_get_bytes(endpoint_url, max_bytes=524288, timeout=PROBE_TIMEOUT)
+    if st not in (200, 206) or not body:
+        return {
+            "url": endpoint_url,
+            "probed": True,
+            "healthy": False,
+            "raw_count": 0,
+            "verified_count": 0,
+            "verified_streams": [],
+            "last_checked": now_ts,
+            "reason": f"endpoint_http_{st}" if st else "endpoint_unreachable",
+        }
 
+    effective_url = final_url or endpoint_url
+    txt = body.decode("utf-8", errors="ignore")
+    low = txt.lower()
+    path_low = urllib.parse.urlparse(effective_url).path.lower()
 
-def update_probed_endpoint_record(
-    endpoints_map: Dict[str, Any],
-    source_url: str,
-    fetched_ok: bool,
-    raw_candidates: List[str],
-    verified_entries: List[Dict[str, Any]],
-    probed_count: int,
-    now_ts: int,
-) -> Dict[str, Any]:
-    """
-    Updates ONLY an endpoint that was actually fetched/probed in this run.
-    Raw URLs alone never mark an endpoint healthy/active or raise its score.
-    """
-    existing = endpoints_map.get(source_url) if isinstance(endpoints_map.get(source_url), dict) else {}
-    prev_score = float(existing.get("score", 0.5))
-
-    raw_count = len(raw_candidates)
-    verified_count = len(verified_entries)
-    healthy = bool(fetched_ok) and verified_count > 0
-
-    new_score = compute_verified_score(
-        prev_score=prev_score,
-        raw_count=raw_count,
-        verified_count=verified_count,
-        probed_count=probed_count,
-        healthy=healthy,
+    is_direct_stream = (
+        "#ext-x-stream-inf" in low
+        or "#ext-x-targetduration" in low
+        or "<mpd" in low
+        or _is_mpeg_ts_bytes(body)
+        or path_low.endswith(".ts")
     )
 
-    record = {
-        "url": source_url,
+    if is_direct_stream:
+        candidate_streams = [effective_url]
+    else:
+        candidate_streams = extract_candidate_streams(body, effective_url)
+
+    raw_count = len(candidate_streams)
+    verified_streams: List[Dict[str, str]] = []
+    for cand_u in candidate_streams[:MAX_STREAMS_PER_ENDPOINT]:
+        ok, kind, reason = verify_stream_url(cand_u, referer=effective_url)
+        if ok:
+            verified_streams.append({
+                "url": cand_u,
+                "kind": kind,
+                "reason": reason,
+            })
+
+    verified_count = len(verified_streams)
+    healthy = verified_count > 0
+    return {
+        "url": endpoint_url,
+        "probed": True,
         "healthy": healthy,
-        "active": healthy,
-        "status": "active" if healthy else ("unverified_raw_only" if raw_count > 0 else "inactive"),
-        "score": new_score,
-        "last_probed": now_ts,
-        "fetched_ok": bool(fetched_ok),
         "raw_count": raw_count,
         "verified_count": verified_count,
-        "probed_count": probed_count,
-        "raw_candidates": raw_candidates[:200],
-        "verified_streams": verified_entries[:200],
-        "consecutive_failures": 0 if healthy else int(existing.get("consecutive_failures", 0)) + 1,
+        "verified_streams": verified_streams,
+        "last_checked": now_ts,
+        "reason": "ok" if healthy else "no_verified_playable_streams",
     }
-    endpoints_map[source_url] = record
-    return record
 
 
-def render_m3u(channels: Iterable[Dict[str, Any]]) -> str:
-    lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Synthesized Channels"']
-    seen_urls: Set[str] = set()
-    idx = 0
-    for ch in channels:
-        if not isinstance(ch, dict):
-            continue
-        url = str(ch.get("url") or "").strip()
-        if not url or url in seen_urls:
-            continue
-        seen_urls.add(url)
-        idx += 1
-        name = str(ch.get("name") or "").strip() or _infer_channel_title(url, idx)
-        group = str(ch.get("group") or "Synthesized").strip() or "Synthesized"
-        kind = str(ch.get("kind") or "stream").strip()
-        lines.append(f'#EXTINF:-1 group-title="{group}" tvg-type="{kind}",{name}')
-        lines.append(url)
-    return "\n".join(lines) + "\n"
+def load_json_dict(path: Path) -> Dict[str, Any]:
+    try:
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+    except Exception as exc:
+        log(f"Could not read {path}: {exc}")
+    return {}
 
 
-def run_builder() -> int:
-    now_ts = int(time.time())
-    source_urls = collect_source_urls()
-    log(f"Collected {len(source_urls)} safe candidate source URLs (run_id={RUN_ID or 'local'}).")
+def atomic_write_text(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp_path.write_text(content, encoding="utf-8")
+    os.replace(tmp_path, path)
 
-    endpoint_db = read_json(ENDPOINT_DB)
-    if not isinstance(endpoint_db, dict):
-        endpoint_db = {}
-    endpoints_map = endpoint_db.setdefault("endpoints", {})
-    if not isinstance(endpoints_map, dict):
-        endpoints_map = {}
-        endpoint_db["endpoints"] = endpoints_map
 
-    if not source_urls:
-        log("No discovery sources found; preserving existing endpoint DB and previous good outputs.")
+def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+
+
+def collect_candidate_endpoints(
+    discovered: Dict[str, Any],
+    mined_patterns: Dict[str, Any],
+    existing: Dict[str, Any],
+) -> List[str]:
+    urls: List[str] = []
+    seen: Set[str] = set()
+
+    def add_u(raw: Any) -> None:
+        if len(urls) >= MAX_CANDIDATE_ENDPOINTS:
+            return
+        u = clean_url(str(raw or ""))
+        if u and u not in seen and is_public_host(u):
+            seen.add(u)
+            urls.append(u)
+
+    for key in ("playlists", "direct_streams", "json_api_streams", "discovered_api_routes", "all_bot_playlists", "all_upstream_sources"):
+        items = discovered.get(key)
+        if isinstance(items, list):
+            for x in items:
+                add_u(x.get("url") if isinstance(x, dict) else x)
+
+    for ep in (mined_patterns.get("discovered_endpoints") or []):
+        add_u(ep)
+
+    prev_eps = existing.get("endpoints")
+    if isinstance(prev_eps, dict):
+        for ep_url in prev_eps.keys():
+            add_u(ep_url)
+    elif isinstance(prev_eps, list):
+        for ep_obj in prev_eps:
+            add_u(ep_obj.get("url") if isinstance(ep_obj, dict) else ep_obj)
+
+    return urls
+
+
+def generate_synthesized_scraper_module(endpoints_map: Dict[str, Dict[str, Any]], out_py: Path = SYNTH_SCRAPER_PY) -> None:
+    """
+    Synthesizes an up-to-date standalone Python scraper module containing all
+    healthy, verified OTT & API endpoints discovered across runs.
+    """
+    healthy_urls = sorted(
+        ep_url
+        for ep_url, rec in endpoints_map.items()
+        if isinstance(rec, dict) and rec.get("healthy") and int(rec.get("verified_count", 0)) > 0
+    )
+    code_lines = [
+        '"""',
+        "Auto-Synthesized OTT & IPTV Scraper Module",
+        "Generated automatically by script_analyzer_builder.py (V2.3)",
+        '"""',
+        "from __future__ import annotations",
+        "from typing import List",
+        "",
+        "SYNTHESIZED_VERIFIED_ENDPOINTS: List[str] = [",
+    ]
+    for u in healthy_urls:
+        code_lines.append(f"    {json.dumps(u)},")
+    code_lines.extend([
+        "]",
+        "",
+        "def get_synthesized_endpoints() -> List[str]:",
+        "    return list(SYNTHESIZED_VERIFIED_ENDPOINTS)",
+        "",
+    ])
+    atomic_write_text(out_py, "\n".join(code_lines))
+
+
+def build_and_update_endpoints() -> int:
+    discovered = load_json_dict(DISCOVERED_SOURCES_JSON)
+    mined_patterns = load_json_dict(MINED_PATTERNS_JSON)
+    existing = load_json_dict(SYNTH_ENDPOINTS_JSON)
+
+    prev_map: Dict[str, Dict[str, Any]] = {}
+    if isinstance(existing.get("endpoints"), dict):
+        for k, v in existing["endpoints"].items():
+            if isinstance(v, dict):
+                prev_map[k] = dict(v)
+
+    candidates = collect_candidate_endpoints(discovered, mined_patterns, existing)
+    if not candidates:
+        log("No candidate endpoints found; preserving existing endpoint records untouched.")
         return 0
 
-    # Step 1: Fetch source feeds concurrently
-    fetched_sources: List[Tuple[str, bool, List[Dict[str, str]]]] = []
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        fmap = {pool.submit(extract_candidates_from_feed, u): u for u in source_urls}
+    probe_results: Dict[str, Dict[str, Any]] = {}
+    with ThreadPoolExecutor(max_workers=PROBE_WORKERS) as pool:
+        fmap = {pool.submit(probe_candidate_endpoint, u): u for u in candidates}
         for fut in as_completed(fmap):
-            src_u = fmap[fut]
+            u = fmap[fut]
             try:
-                ok, cands = fut.result()
+                probe_results[u] = fut.result()
             except Exception as exc:
-                log(f"Source fetch error for {src_u}: {exc}")
-                ok, cands = False, []
-            fetched_sources.append((src_u, ok, cands))
+                probe_results[u] = {
+                    "url": u,
+                    "probed": True,
+                    "healthy": False,
+                    "raw_count": 0,
+                    "verified_count": 0,
+                    "verified_streams": [],
+                    "last_checked": int(time.time()),
+                    "reason": f"probe_exception:{type(exc).__name__}",
+                }
 
-    # Step 2: Deduplicate candidate URLs for verification while retaining per-source mapping
-    unique_probe_urls: List[str] = []
-    seen_probe: Set[str] = set()
-    cand_meta_by_url: Dict[str, Dict[str, str]] = {}
-
-    for src_u, ok, cands in fetched_sources:
-        if not ok:
+    updated_map: Dict[str, Dict[str, Any]] = dict(prev_map)
+    for u, res in probe_results.items():
+        if not res.get("probed"):
             continue
-        for c in cands:
-            cu = c["url"]
-            if cu not in cand_meta_by_url:
-                cand_meta_by_url[cu] = {"name": c.get("name", ""), "group": c.get("group", "Synthesized"), "source": src_u}
-            if cu not in seen_probe:
-                seen_probe.add(cu)
-                unique_probe_urls.append(cu)
 
-    verification_results: Dict[str, Tuple[bool, str, str]] = {}
-    if unique_probe_urls:
-        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-            vmap = {pool.submit(verify_candidate_stream, u): u for u in unique_probe_urls}
-            for fut in as_completed(vmap):
-                u = vmap[fut]
-                try:
-                    verification_results[u] = fut.result()
-                except Exception as exc:
-                    verification_results[u] = (False, "unknown", f"err:{type(exc).__name__}")
+        prev_rec = prev_map.get(u, {})
+        prev_score = float(prev_rec.get("score", 0.0))
+        prev_streak = int(prev_rec.get("fail_streak", 0))
+        v_cnt = int(res.get("verified_count", 0))
+        r_cnt = int(res.get("raw_count", 0))
 
-    # Step 3: Update ONLY actually fetched/probed endpoints and aggregate verified channels
-    verified_channels: List[Dict[str, Any]] = []
-    seen_verified_urls: Set[str] = set()
-    probed_endpoints_count = 0
-    healthy_endpoints_count = 0
+        if v_cnt > 0:
+            new_score = min(100.0, round(prev_score * 0.7 + min(30.0, v_cnt * 10.0), 2))
+            healthy = True
+            fail_streak = 0
+        else:
+            new_score = max(0.0, round(prev_score * 0.6 - 5.0, 2))
+            healthy = False
+            fail_streak = prev_streak + 1
 
-    for src_u, ok, cands in fetched_sources:
-        raw_list = [c["url"] for c in cands]
-        src_verified: List[Dict[str, Any]] = []
-        probed_for_src = 0
+        updated_map[u] = {
+            "url": u,
+            "healthy": healthy,
+            "score": new_score,
+            "raw_count": r_cnt,
+            "verified_count": v_cnt,
+            "fail_streak": fail_streak,
+            "verified_streams": res.get("verified_streams", []),
+            "last_checked": res.get("last_checked", int(time.time())),
+            "reason": res.get("reason", ""),
+        }
 
-        if ok:
-            probed_endpoints_count += 1
-            for c in cands:
-                cu = c["url"]
-                if cu in verification_results:
-                    probed_for_src += 1
-                    is_ver, kind, reason = verification_results[cu]
-                    if is_ver:
-                        entry = {
-                            "url": cu,
-                            "name": c.get("name") or _infer_channel_title(cu, len(verified_channels) + 1),
-                            "group": c.get("group") or "Synthesized",
-                            "kind": kind,
-                            "reason": reason,
-                            "source": src_u,
-                        }
-                        src_verified.append(entry)
-                        if cu not in seen_verified_urls:
-                            seen_verified_urls.add(cu)
-                            verified_channels.append(entry)
+    healthy_total = sum(
+        1 for rec in updated_map.values()
+        if rec.get("healthy") and int(rec.get("verified_count", 0)) > 0
+    )
 
-        rec = update_probed_endpoint_record(
-            endpoints_map=endpoints_map,
-            source_url=src_u,
-            fetched_ok=ok,
-            raw_candidates=raw_list,
-            verified_entries=src_verified,
-            probed_count=probed_for_src,
-            now_ts=now_ts,
-        )
-        if rec.get("healthy"):
-            healthy_endpoints_count += 1
-
-    endpoint_db["updated_at"] = now_ts
-    atomic_write(ENDPOINT_DB, json.dumps(endpoint_db, ensure_ascii=False, indent=2))
-
-    # Step 4: Write canonical outputs atomically only if verified channel threshold is met
-    if len(verified_channels) < MIN_OUTPUT_CHANNELS:
-        log(
-            f"Verified channels ({len(verified_channels)}) < MIN_OUTPUT_CHANNELS ({MIN_OUTPUT_CHANNELS}); "
-            f"preserving previous good outputs."
-        )
-        return 0
-
-    m3u_content = render_m3u(verified_channels)
-    json_payload = {
-        "run_id": RUN_ID,
-        "updated_at": now_ts,
-        "channel_count": len(verified_channels),
-        "channels": verified_channels,
+    out_payload = {
+        "updated_at": int(time.time()),
+        "total_endpoints": len(updated_map),
+        "healthy_endpoints": healthy_total,
+        "endpoints": updated_map,
     }
-    meta_payload = {
-        "run_id": RUN_ID,
-        "updated_at": now_ts,
-        "sources_collected": len(source_urls),
-        "endpoints_probed": probed_endpoints_count,
-        "endpoints_healthy": healthy_endpoints_count,
-        "unique_candidates_probed": len(unique_probe_urls),
-        "verified_channels_count": len(verified_channels),
-    }
-
-    atomic_write(OUTPUT_M3U, m3u_content)
-    atomic_write(OUTPUT_JSON, json.dumps(json_payload, ensure_ascii=False, indent=2))
-    atomic_write(OUTPUT_META, json.dumps(meta_payload, ensure_ascii=False, indent=2))
-
+    atomic_write_json(SYNTH_ENDPOINTS_JSON, out_payload)
+    generate_synthesized_scraper_module(updated_map, SYNTH_SCRAPER_PY)
     log(
-        f"Done: {len(verified_channels)} verified channels written "
-        f"({healthy_endpoints_count}/{probed_endpoints_count} endpoints healthy)."
+        f"Probed {len(probe_results)} endpoints -> healthy={healthy_total}, "
+        f"total_tracked={len(updated_map)} (synthesized module -> {SYNTH_SCRAPER_PY})"
     )
     return 0
 
 
 def main() -> int:
-    return run_builder()
+    return build_and_update_endpoints()
 
 
 if __name__ == "__main__":
