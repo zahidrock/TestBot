@@ -47,6 +47,11 @@ DASHBOARD_JSON_FILE = Path("dashboard_summary.json")
 README_FILE = Path("README.md")
 PLAYLIST_BACKUP_SNAPSHOT = Path(".playlist_last_good.m3u")
 
+CACHE_DIR = Path(".cache_runtime")
+VALIDATION_QUEUE_FILE = CACHE_DIR / "validation_queue.json"
+GITHUB_ETAG_CACHE_FILE = CACHE_DIR / "github_etag_cache.json"
+ETAG_CACHE_FILE = CACHE_DIR / "etag_cache.json"
+
 HISTORY_WINDOW_SECONDS = 86400  # 24-hour rolling availability window
 MAX_BACKUPS_PER_CHANNEL = 50
 MAX_DEAD_BACKUP_ENTRIES = 12000
@@ -354,6 +359,13 @@ def http_get(url, headers=None, timeout=6, max_bytes=1_500_000):
     req = urllib.request.Request(url, headers=headers or HEADERS)
     with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
         return r.read(max_bytes).decode("utf-8", errors="ignore")
+
+
+def _atomic_write_json(target_path, payload):
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_p = target_path.with_suffix(".tmp")
+    tmp_p.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    tmp_p.replace(target_path)
 
 
 # ------------------------------------------------------------------ Freshness & Run Guard for Synthesized Scraper Output
@@ -728,23 +740,51 @@ def load_discovery_state():
         if isinstance(data, dict):
             for k, v in default_state.items():
                 data.setdefault(k, list(v) if isinstance(v, list) else (dict(v) if isinstance(v, dict) else v))
-            return data
+            return prune_learning_state(data)
     except Exception:
         pass
     return default_state
 
 
+def prune_learning_state(discovery_state):
+    """Keeps long-term source & channel learning bounded so state files stay fast and compact."""
+    if not isinstance(discovery_state, dict):
+        return discovery_state
+    for list_key, cap in (
+        ("known_sources", 4000),
+        ("known_playlists", 2500),
+        ("known_endpoints", 1500),
+        ("known_repositories", 600),
+        ("known_domains", 2000),
+        ("known_channel_keys", 8000),
+    ):
+        vals = discovery_state.get(list_key)
+        if isinstance(vals, list) and len(vals) > cap:
+            discovery_state[list_key] = vals[-cap:]
+
+    all_disc = discovery_state.get("all_discovered_streams")
+    if isinstance(all_disc, dict) and len(all_disc) > 8000:
+        kept_keys = list(all_disc.keys())[-8000:]
+        discovery_state["all_discovered_streams"] = {k: all_disc[k] for k in kept_keys}
+
+    repo_meta = discovery_state.get("repo_scan_meta")
+    if isinstance(repo_meta, dict) and len(repo_meta) > 500:
+        keep_keys = list(repo_meta.keys())[-500:]
+        discovery_state["repo_scan_meta"] = {k: repo_meta[k] for k in keep_keys}
+
+    return discovery_state
+
+
 def save_discovery_state(state):
     try:
+        prune_learning_state(state)
         state["known_repositories"] = list(dict.fromkeys(state.get("known_repositories", [])))
         state["known_playlists"] = list(dict.fromkeys(state.get("known_playlists", [])))
         state["known_endpoints"] = list(dict.fromkeys(state.get("known_endpoints", [])))
         state["known_sources"] = list(dict.fromkeys(state.get("known_sources", [])))
         state["known_domains"] = list(dict.fromkeys(state.get("known_domains", [])))
         state["known_channel_keys"] = list(dict.fromkeys(state.get("known_channel_keys", [])))
-        tmp_p = DISCOVERY_STATE_FILE.with_suffix(".tmp")
-        tmp_p.write_text(json.dumps(state, separators=(",", ":")), encoding="utf-8")
-        tmp_p.replace(DISCOVERY_STATE_FILE)
+        _atomic_write_json(DISCOVERY_STATE_FILE, state)
     except Exception as e:
         log(f"[DiscoveryState] Save warning: {e}")
 
@@ -847,8 +887,8 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             "last_checked": now_str,
         }
 
-    if len(prev_discovered) > 15000:
-        kept_keys = list(prev_discovered.keys())[-15000:]
+    if len(prev_discovered) > 8000:
+        kept_keys = list(prev_discovered.keys())[-8000:]
         prev_discovered = {k: prev_discovered[k] for k in kept_keys}
 
     discovery_state["all_discovered_streams"] = prev_discovered
@@ -917,7 +957,7 @@ def build_two_phase_database_and_backups(items, alive_channels, discovery_state)
             ],
         }
 
-    discovery_state["backup_and_recovery"] = backup_and_recovery_list
+    discovery_state["backup_and_recovery"] = backup_and_recovery_list[:5000]
     save_discovery_state(discovery_state)
 
     return {
@@ -964,7 +1004,7 @@ def extract_ayna_stream_url(payload):
 DISCOVERY_DB_FILE = Path("discovery_channels_db.json")
 REGIONAL_DB_FILE = Path("regional_channels_db.json")
 CHANNEL_IDENTITY_FILE = Path("channel_identity_registry.json")
-VERSIONED_PLAYLISTS_DIR = Path("playlist_versions")
+VERSIONED_PLAYLISTS_DIR = CACHE_DIR / "playlist_versions"
 DEEP_REPO_SCAN_CAP = int(os.getenv("DEEP_REPO_SCAN_CAP", "25"))
 
 
@@ -1070,12 +1110,6 @@ def deep_scan_github_repositories(state, gh_pause=None, max_repos=DEEP_REPO_SCAN
     return list(dict.fromkeys(found_raw_urls))
 
 
-def _atomic_write_json(target_path, payload):
-    tmp_p = target_path.with_suffix(".tmp")
-    tmp_p.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
-    tmp_p.replace(target_path)
-
-
 def save_v4_databases_and_identities(all_items, alive_channels, discovery_state):
     now_str = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
     alive_set = {build_stream_identity_fingerprint(c.get("url", "")) for c in alive_channels if c.get("url")}
@@ -1108,40 +1142,38 @@ def save_v4_databases_and_identities(all_items, alive_channels, discovery_state)
         nm = clean_display_name(item.get("name") or "Unknown")
         ck = norm(nm) or nm.lower()
 
-        disc_db[fp] = {
-            "name": nm,
-            "canonical_key": ck,
-            "group": grp,
-            "source": item.get("source") or "Unknown",
-            "status": "ACTIVE" if is_act else "OFFLINE",
-            "validation_state": status_tag,
-            "last_seen": now_str if is_act else (disc_db.get(fp, {}).get("last_seen") or now_str),
-            "updated_at": now_str,
-        }
+        if is_act or grp in ("Bangladesh", "Bangla (India)", "Kolkata Movies", "Bangla Music", "Hindi Movies", "Sports"):
+            disc_db[fp] = {
+                "n": nm,
+                "k": ck,
+                "g": grp,
+                "s": item.get("source") or "Unknown",
+                "st": "A" if is_act else "O",
+                "vs": status_tag,
+                "ls": now_str if is_act else (disc_db.get(fp, {}).get("ls") or disc_db.get(fp, {}).get("last_seen") or now_str),
+            }
 
-        if len(regional_db[grp]) < 1500:
+        if is_act and len(regional_db[grp]) < 600:
             regional_db[grp].append({
-                "name": nm,
-                "url": item.get("url", ""),
-                "source": item.get("source") or "Unknown",
-                "status": "ACTIVE" if is_act else "OFFLINE",
+                "n": nm,
+                "u": item.get("url", ""),
+                "s": item.get("source") or "Unknown",
             })
 
-        if ck:
+        if ck and is_act:
             id_rec = identity_map[ck]
             if not id_rec["canonical_name"] or len(nm) > len(id_rec["canonical_name"]):
                 id_rec["canonical_name"] = nm
             id_rec["aliases"].add(item.get("name") or nm)
             id_rec["groups"].add(grp)
-            if len(id_rec["streams"]) < 30:
+            if len(id_rec["streams"]) < 10:
                 id_rec["streams"].append({
-                    "url": item.get("url", ""),
-                    "source": item.get("source") or "Unknown",
-                    "status": "ACTIVE" if is_act else "OFFLINE",
+                    "u": item.get("url", ""),
+                    "s": item.get("source") or "Unknown",
                 })
 
-    if len(disc_db) > 25000:
-        kept = list(disc_db.keys())[-25000:]
+    if len(disc_db) > 8000:
+        kept = list(disc_db.keys())[-8000:]
         disc_db = {k: disc_db[k] for k in kept}
 
     _atomic_write_json(DISCOVERY_DB_FILE, disc_db)
@@ -1149,13 +1181,12 @@ def save_v4_databases_and_identities(all_items, alive_channels, discovery_state)
 
     serialized_ids = {
         k: {
-            "canonical_name": v["canonical_name"],
-            "aliases": sorted(v["aliases"])[:15],
+            "name": v["canonical_name"],
+            "aliases": sorted(v["aliases"])[:8],
             "groups": sorted(v["groups"]),
-            "streams_count": len(v["streams"]),
             "streams": v["streams"],
         }
-        for k, v in list(identity_map.items())[:8000]
+        for k, v in list(identity_map.items())[:3500]
     }
     _atomic_write_json(CHANNEL_IDENTITY_FILE, serialized_ids)
 
@@ -1172,7 +1203,7 @@ def archive_versioned_playlist_and_verify(alive_channels):
         snap_p = VERSIONED_PLAYLISTS_DIR / f"playlist_{stamp}.m3u"
         snap_p.write_text(txt, encoding="utf-8")
         old_snaps = sorted(VERSIONED_PLAYLISTS_DIR.glob("playlist_*.m3u"))
-        for old_f in old_snaps[:-7]:
+        for old_f in old_snaps[:-5]:
             old_f.unlink(missing_ok=True)
     except Exception:
         pass
@@ -1748,10 +1779,12 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
     new_sources_today = len(all_discovered_now - known_sources_set)
     updated_known_sources = list(known_sources_set | all_discovered_now)
     discovery_state["known_sources"] = updated_known_sources
-    discovery_metrics["total_sources_discovered"] = len(updated_known_sources)
-    discovery_metrics["total_repositories_tracked"] = len(known_repos_set)
-    discovery_metrics["total_playlists_tracked"] = len(known_playlists_set)
-    discovery_metrics["total_endpoints_tracked"] = len(known_endpoints_set)
+    prune_learning_state(discovery_state)
+
+    discovery_metrics["total_sources_discovered"] = len(discovery_state["known_sources"])
+    discovery_metrics["total_repositories_tracked"] = len(discovery_state["known_repositories"])
+    discovery_metrics["total_playlists_tracked"] = len(discovery_state["known_playlists"])
+    discovery_metrics["total_endpoints_tracked"] = len(discovery_state["known_endpoints"])
     discovery_metrics["new_sources_today"] = new_sources_today
     discovery_metrics["github_sources_found"] = len(gh_new_feeds)
     discovery_metrics["recursive_playlists_found"] = len(new_rec_urls)
@@ -1884,16 +1917,13 @@ def is_valid_media_segment_bytes(data_bytes):
     head = data_bytes[:32].lstrip()
     if head.startswith((b"<", b"{", b"[", b"#EXTM3U")):
         return False
-    # 1) MPEG-TS sync byte (0x47 every 188 bytes)
     if data_bytes[0] == 0x47:
         if len(data_bytes) >= 377 and data_bytes[188] == 0x47 and data_bytes[376] == 0x47:
             return True
         if data_bytes[:2048].count(0x47) >= 8:
             return True
-    # 2) ISO BMFF / fMP4 boxes (`ftyp`, `moof`, `styp`, `mdat`, `sidx`)
     if any(box in data_bytes[:512] for box in (b"ftyp", b"moof", b"styp", b"mdat", b"sidx")):
         return True
-    # 3) Raw ADTS AAC audio/video segment sync word (0xFF 0xF0..0xF9) or ID3 tag before AAC/TS
     if data_bytes[:3] == b"ID3" or (data_bytes[0] == 0xFF and (data_bytes[1] & 0xF0) == 0xF0):
         return True
     return False
@@ -1981,10 +2011,6 @@ def verify_deep_hls_and_speed(m3u8_text, base_url, headers, timeout=2.5):
 
 
 def verify_deep_dash_and_speed(mpd_text, base_url, headers, timeout=2.5):
-    """
-    Resolves DASH BaseURL / SegmentTemplate into concrete segment URLs and verifies
-    actual media segment download + throughput instead of trusting MPD XML tags alone.
-    """
     if not mpd_text or "<mpd" not in mpd_text.lower():
         return False, 0.0
     low_mpd = mpd_text.lower()
@@ -2163,7 +2189,6 @@ def _check_stream_inner(raw_url, timeout=CHECK_TIMEOUT):
                         return True, lat, "ok", ua, "", kbps_dash
                     return False, 0, "invalid/dead DASH segment", ua, "", 0.0
 
-                # Direct MPEG-TS stream check (valid TS sync bytes + throughput threshold)
                 if (raw and raw[0] == 0x47) or ".ts" in final_url.lower().split("?")[0]:
                     if is_valid_media_segment_bytes(raw):
                         dt_ts = max(lat, 0.01)
@@ -2211,9 +2236,7 @@ def save_checkpoint(channels, checked_feed_urls, started_at, prev_urls=None, raw
         "raw_pool_count": int(raw_pool_count or 0),
         "channels": channels,
     }
-    tmp_path = CHECKPOINT_FILE.with_suffix(".tmp")
-    tmp_path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
-    tmp_path.replace(CHECKPOINT_FILE)
+    _atomic_write_json(CHECKPOINT_FILE, payload)
 
 
 def load_checkpoint():
@@ -2801,11 +2824,15 @@ def update_source_health(checked_feed_urls, all_candidate_items):
                     sleeping_set.add(f_url)
                     newly_sleeping += 1
 
+    if len(health_data) > 6000:
+        kept_h = list(health_data.keys())[-6000:]
+        health_data = {k: health_data[k] for k in kept_h}
+
     _atomic_write_json(HEALTH_FILE, health_data)
     _atomic_write_json(SLEEPING_FILE, {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
         "total_sleeping": len(sleeping_set),
-        "sleeping_urls": sorted(sleeping_set)
+        "sleeping_urls": sorted(sleeping_set)[-4000:]
     })
     log(f"[SourceHealth] {working_count} working feeds active | {newly_sleeping} moved to Sleeping Pool (Total sleeping: {len(sleeping_set)}).")
 
@@ -3333,7 +3360,7 @@ def update_multi_time_history_and_rank(items, alive_channels, epg_channel_ids):
             "lat": round(float(c.get("latency") or 0.0), 3),
             "kbps": round(float(c.get("kbps") or 0.0), 1),
         })
-        rec["checks"] = checks[-8:]
+        rec["checks"] = checks[-6:]
         history[clean_u] = rec
 
     pruned_history = {}
@@ -3480,7 +3507,7 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
     today_ch_rec["sources"] = sorted(today_src_set)
     daily_seen[today_utc] = today_ch_rec
 
-    for old_d in sorted(daily_seen.keys())[:-30]:
+    for old_d in sorted(daily_seen.keys())[:-14]:
         daily_seen.pop(old_d, None)
     discovery_state["daily_seen_tracker"] = daily_seen
 
@@ -3510,7 +3537,7 @@ def update_monitoring_dashboard(alive, items, prev_urls, elapsed_sec, discovery_
         "active_channels": actual_pl_count,
         "recovered_channels": recovered_count,
     }
-    for old_day in sorted(daily_hist.keys())[:-30]:
+    for old_day in sorted(daily_hist.keys())[:-14]:
         daily_hist.pop(old_day, None)
     discovery_state["daily_history"] = daily_hist
     save_discovery_state(discovery_state)
@@ -3607,6 +3634,10 @@ def ensure_repo_gitignore():
         "*.tmp",
         "__pycache__/",
         "*.pyc",
+        ".cache_runtime/",
+        "validation_queue.json",
+        "github_etag_cache.json",
+        "etag_cache.json",
         "check_checkpoint.json",
         "analyzed_scripts_report.json",
         "synthesized_channels.json",
@@ -3679,7 +3710,6 @@ def main():
                 dl["from_dead_recovery"] = True
             pool.extend(dead_retry_links)
 
-        # Scraper is invoked once in Workflow; Main Engine only consumes verified fresh output
         if is_synthesized_output_fresh():
             synth_links = load_m3u_candidates_from_path(SYNTH_PLAYLIST_FILE, source_tag="SynthesizedScraper")
             if synth_links:
@@ -3823,7 +3853,6 @@ def main():
     dead_entries = []
     seen_dead = set()
 
-    # Preserve prior dead backup entries that weren't re-checked in this run (bounded)
     prior_dead_map = {}
     for prev_dc in get_unified_dead_backup_candidates():
         p_clean = clean_stream_url(prev_dc.get("url", "").split("|")[0].strip())
@@ -3865,7 +3894,6 @@ def main():
         if not is_garbage_channel_name(c_copy["name"]):
             dead_entries.append(c_copy)
 
-    # Append retained prior dead entries up to cap so historical retry pool is not wiped
     for p_clean, p_item in prior_dead_map.items():
         if len(dead_entries) >= MAX_DEAD_BACKUP_ENTRIES:
             break
@@ -3888,7 +3916,6 @@ def main():
     else:
         DEAD_LINKS_BACKUP.unlink(missing_ok=True)
 
-    # Keep snapshot until after category recovery, playlist write, dashboard, and final verification
     alive = apply_category_level_recovery(alive, items)
     write_playlist(alive, OUTPUT)
     sync_custom_playlist_and_missing(alive, items, id_to_name)
@@ -3926,7 +3953,6 @@ def main():
         restore_playlist_snapshot()
         return 1
 
-    # Snapshot removed only after all outputs and final verification pass
     cleanup_playlist_snapshot()
     log(f"{OUTPUT} e {len(alive)} ta high-speed channel ebong {SOURCE_REPORT} save hoise (Total time: {elapsed // 60}m {elapsed % 60}s)")
     return 0
