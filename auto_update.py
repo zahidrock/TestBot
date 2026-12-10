@@ -1,6 +1,10 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.1)
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.2)
 -------------------------------------------------------------
+- Aggregates all sources without dropping previous items:
+    * `discovered_sources.json` (`playlists`, `direct_streams`, `json_api_streams`)
+    * `synthesized_endpoints.json` & `synthesized_ott_scraper.py` (verified OTT/scraper streams)
+    * Existing `playlist.last_good.m3u` fallback preservation
 - Tracks four independent source health metrics:
     1. feed_ok
     2. extracted_urls
@@ -11,14 +15,11 @@ TestBot Unified Auto-Update & Playlist Builder Engine (V3.1)
   HTML/login/error pages, empty payloads, and DRM streams.
 - Enforces Network Failure Guard, HTTP 429 Guard, and Host-wide Failure Guard
   via `RuntimeGuardState`.
-- Imports typed discovery buckets (`playlists`, `direct_streams`,
-  `json_api_streams`) cleanly without losing direct TS or JSON API streams.
 - Creates pre-update snapshots in `.pruner_snapshots/`, enforces
   `MIN_KEEP_RATIO = 0.85`, performs atomic writes, and promotes
   `playlist.last_good.m3u`.
-- Builds a custom priority deduplicated playlist (`custom_playlist.m3u`) with
-  user-specified custom channel names at the top in exact priority order,
-  followed by remaining unique channels from the main playlist.
+- Builds `custom_playlist.m3u` with user-specified custom channel names at the top
+  in exact priority order and deduplicates the rest of the playlist.
 """
 from __future__ import annotations
 
@@ -38,6 +39,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
+SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpoints.json"))
 SOURCE_HEALTH_JSON = Path(os.getenv("SOURCE_HEALTH_JSON", "source_health.json"))
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
@@ -48,7 +50,7 @@ SNAPSHOT_DIR = Path(os.getenv("SNAPSHOT_DIR", ".pruner_snapshots"))
 MIN_KEEP_RATIO = float(os.getenv("MIN_KEEP_RATIO", "0.85"))
 HTTP_TIMEOUT = max(3.0, min(25.0, float(os.getenv("HTTP_TIMEOUT", "8.0"))))
 MAX_WORKERS = max(4, min(24, int(os.getenv("UPDATE_WORKERS", "12"))))
-MAX_VERIFY_STREAMS = max(10, min(2000, int(os.getenv("MAX_VERIFY_STREAMS", "400"))))
+MAX_VERIFY_STREAMS = max(20, min(3000, int(os.getenv("MAX_VERIFY_STREAMS", "600"))))
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
 
@@ -75,6 +77,7 @@ DEFAULT_ALLOWED_CATEGORIES: Set[str] = {
     "general",
     "direct ts",
     "json api",
+    "ott",
 }
 
 DEFAULT_CUSTOM_TOP_CHANNELS: List[str] = [
@@ -113,7 +116,7 @@ HTML_MARKERS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdate] {msg}", flush=True)
+    print(f"[AutoUpdateV3.2] {msg}", flush=True)
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -160,10 +163,6 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
 
 @dataclass
 class RuntimeGuardState:
-    """
-    Tracks runtime network failures, HTTP 429 rate-limit cooldowns,
-    and host-wide consecutive failure guards.
-    """
     lock: threading.Lock = field(default_factory=threading.Lock)
     network_failures: int = 0
     rate_limit_hits: int = 0
@@ -440,10 +439,6 @@ def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
 
 
 def verify_stream_get(url: str) -> Tuple[bool, str, str]:
-    """
-    Protocol-aware GET verification for HLS, DASH, MPEG-TS, and media streams.
-    Rejects empty payloads, HTML/login/error pages, and DRM streams.
-    """
     st, hdrs, data, final_url = http_get(url, max_bytes=262144, timeout=HTTP_TIMEOUT)
     if st not in (200, 206) or not data:
         return False, "unknown", f"http_{st}" if st else "network_error"
@@ -529,9 +524,9 @@ def _extract_json_stream_items(obj: Any, base_url: str, out: List[Tuple[str, str
         for item in obj:
             _extract_json_stream_items(item, base_url, out)
     elif isinstance(obj, dict):
-        name = str(obj.get("name") or obj.get("title") or obj.get("tvg_name") or "").strip()
+        name = str(obj.get("name") or obj.get("title") or obj.get("tvg_name") or obj.get("channel_name") or "").strip()
         group = str(obj.get("group") or obj.get("category") or obj.get("group_title") or "JSON API").strip()
-        for key in ("url", "stream_url", "m3u8", "hls", "mpd", "ts", "link"):
+        for key in ("url", "stream_url", "m3u8", "hls", "mpd", "ts", "link", "play_url"):
             val = obj.get(key)
             if isinstance(val, str):
                 u = clean_url(val, base_url)
@@ -575,12 +570,14 @@ def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tupl
     return True, items
 
 
-def ingest_typed_discovery(discovery_data: Dict[str, Any]) -> Tuple[List[Dict[str, str]], Dict[str, Dict[str, Any]]]:
+def ingest_all_sources(
+    discovery_data: Dict[str, Any],
+    synth_data: Dict[str, Any],
+) -> Tuple[List[Dict[str, str]], Dict[str, Dict[str, Any]]]:
     """
-    Imports `playlists`, `direct_streams`, and `json_api_streams` separately so
-    direct TS and JSON API streams are converted into channel candidates rather
-    than misparsed as playlist feeds.
-    Tracks `feed_ok` and `extracted_urls` independently per source.
+    Combines typed discovery sources (`playlists`, `direct_streams`, `json_api_streams`),
+    synthesized OTT/scraper verified endpoints, and previous last-good entries so
+    no existing or newly discovered stream is lost.
     """
     playlists = [clean_url(str(u)) for u in (discovery_data.get("playlists") or []) if clean_url(str(u))]
     direct_streams = [clean_url(str(u)) for u in (discovery_data.get("direct_streams") or []) if clean_url(str(u))]
@@ -596,7 +593,7 @@ def ingest_typed_discovery(discovery_data: Dict[str, Any]) -> Tuple[List[Dict[st
             seen_urls.add(u)
             all_candidates.append(item)
 
-    for p_url in playlists[:50]:
+    for p_url in playlists[:60]:
         ok, p_items = _parse_m3u_feed_items(p_url, default_group="Bangla")
         source_metrics[p_url] = {
             "source_type": "playlist",
@@ -625,7 +622,7 @@ def ingest_typed_discovery(discovery_data: Dict[str, Any]) -> Tuple[List[Dict[st
         }
         add_candidate(d_item)
 
-    for j_url in json_api_streams[:50]:
+    for j_url in json_api_streams[:60]:
         ok, j_items = _parse_json_api_items(j_url, default_group="JSON API")
         source_metrics[j_url] = {
             "source_type": "json_api_stream",
@@ -636,6 +633,48 @@ def ingest_typed_discovery(discovery_data: Dict[str, Any]) -> Tuple[List[Dict[st
         }
         for it in j_items:
             add_candidate(it)
+
+    # Also ingest verified streams from synthesized OTT/scraper endpoints
+    endpoints_map = synth_data.get("endpoints") if isinstance(synth_data, dict) else {}
+    if isinstance(endpoints_map, dict):
+        for ep_url, rec in endpoints_map.items():
+            if not isinstance(rec, dict):
+                continue
+            v_streams = rec.get("verified_streams") or []
+            if not isinstance(v_streams, list) or not v_streams:
+                continue
+            source_metrics.setdefault(
+                ep_url,
+                {
+                    "source_type": "synthesized_ott",
+                    "feed_ok": True,
+                    "extracted_urls": len(v_streams),
+                    "playable_streams": 0,
+                    "allowed_category_matches": 0,
+                },
+            )
+            for vs in v_streams:
+                su = clean_url(str(vs.get("url") if isinstance(vs, dict) else vs))
+                if su:
+                    add_candidate({
+                        "name": _infer_name(su, "OTT"),
+                        "group": "OTT",
+                        "url": su,
+                        "source_url": ep_url,
+                        "source_type": "synthesized_ott",
+                    })
+
+    # Preserve previously working streams from last_good playlist so nothing valid vanishes
+    if LAST_GOOD_PLAYLIST_M3U.exists():
+        _, prev_entries = parse_m3u_to_channel_dicts(LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
+        for pe in prev_entries:
+            add_candidate({
+                "name": pe.get("name") or _infer_name(pe["url"], "Channel"),
+                "group": pe.get("group") or "General",
+                "url": pe["url"],
+                "source_url": str(LAST_GOOD_PLAYLIST_M3U),
+                "source_type": "last_good_carryover",
+            })
 
     return all_candidates, source_metrics
 
@@ -657,7 +696,6 @@ def create_pre_update_snapshot(target_m3u: Path, snapshot_dir: Path = SNAPSHOT_D
         stamp = time.strftime("%Y%m%d_%H%M%S", time.gmtime())
         snap_path = snapshot_dir / f"{target_m3u.stem}_{stamp}_{os.getpid()}{target_m3u.suffix}"
         snap_path.write_text(target_m3u.read_text(encoding="utf-8", errors="ignore"), encoding="utf-8")
-        # Keep latest 15 snapshots to conserve disk space
         snaps = sorted(snapshot_dir.glob(f"{target_m3u.stem}_*{target_m3u.suffix}"))
         for old_snap in snaps[:-15]:
             try:
@@ -690,9 +728,6 @@ def render_master_m3u(channels: Iterable[Dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-# ---------------------------------------------------------------------------
-# Custom Priority Deduplicated Playlist Builder (Integrated into auto_update.py)
-# ---------------------------------------------------------------------------
 def normalize_channel_key(name: str) -> str:
     s = str(name or "").strip().lower()
     s = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", s)
@@ -814,10 +849,6 @@ def build_custom_priority_playlist(
     output_path: Path = CUSTOM_PLAYLIST_M3U,
     dedup_by_name: bool = False,
 ) -> Dict[str, int]:
-    """
-    Places custom channel names at the top in exact priority order, removes
-    duplicates, and appends remaining unique channels from the main playlist.
-    """
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text)
     priority_names = load_custom_top_channels(custom_top_names)
 
@@ -849,7 +880,6 @@ def build_custom_priority_playlist(
         else:
             rest_added += 1
 
-    # Step 1: Add custom channels at the top in exact priority order
     for raw_target in priority_names:
         target_norm = normalize_channel_key(raw_target)
         if not target_norm:
@@ -859,14 +889,15 @@ def build_custom_priority_playlist(
             if _matches_priority_name(ch_norm, target_norm):
                 add_unique(ch, is_top=True)
 
-    # Step 2: Add remaining unique channels from the main playlist
     for ch in entries:
         add_unique(ch, is_top=False)
 
     if final_channels:
         out_lines: List[str] = [header]
         for ch in final_channels:
-            out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
+            out_lines.append(
+                str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}')
+            )
             out_lines.append(str(ch["url"]))
         atomic_write_text(output_path, "\n".join(out_lines) + "\n")
 
@@ -883,13 +914,11 @@ def build_custom_priority_playlist(
     return stats
 
 
-# ---------------------------------------------------------------------------
-# Main Update Pipeline
-# ---------------------------------------------------------------------------
 def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     now_ts = int(time.time())
     discovery_data = load_json_dict(DISCOVERED_SOURCES_JSON)
-    candidates, source_health = ingest_typed_discovery(discovery_data)
+    synth_data = load_json_dict(SYNTH_ENDPOINTS_JSON)
+    candidates, source_health = ingest_all_sources(discovery_data, synth_data)
 
     probe_slice = candidates[:MAX_VERIFY_STREAMS]
     verified_results: Dict[str, Tuple[bool, str, str]] = {}
@@ -951,20 +980,26 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     }
     atomic_write_json(SOURCE_HEALTH_JSON, health_report)
 
-    # Create pre-update snapshot before writing master playlist
     create_pre_update_snapshot(MASTER_PLAYLIST_M3U, SNAPSHOT_DIR)
 
     active_channels = allowed_channels if allowed_channels else playable_channels
     new_m3u_text = render_master_m3u(active_channels)
     new_count = _count_m3u_entries(new_m3u_text)
 
-    prev_count = _count_m3u_entries(MASTER_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore")) if MASTER_PLAYLIST_M3U.exists() else 0
+    prev_count = (
+        _count_m3u_entries(MASTER_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
+        if MASTER_PLAYLIST_M3U.exists()
+        else 0
+    )
     keep_ratio = (new_count / float(prev_count)) if prev_count > 0 else 1.0
 
     if new_count > 0 and (prev_count == 0 or keep_ratio >= MIN_KEEP_RATIO):
         atomic_write_text(MASTER_PLAYLIST_M3U, new_m3u_text)
         atomic_write_text(LAST_GOOD_PLAYLIST_M3U, new_m3u_text)
-        log(f"Updated {MASTER_PLAYLIST_M3U} ({new_count} channels, keep_ratio={keep_ratio:.2f}) and promoted {LAST_GOOD_PLAYLIST_M3U}.")
+        log(
+            f"Updated {MASTER_PLAYLIST_M3U} ({new_count} channels, keep_ratio={keep_ratio:.2f}) "
+            f"and promoted {LAST_GOOD_PLAYLIST_M3U}."
+        )
         effective_m3u_text = new_m3u_text
     else:
         log(
@@ -979,7 +1014,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         else:
             effective_m3u_text = new_m3u_text
 
-    # Build custom priority deduplicated playlist at the end of auto-update
     build_custom_priority_playlist(
         base_m3u_text=effective_m3u_text,
         custom_top_names=custom_top_names,
