@@ -25,6 +25,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import difflib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -48,6 +49,7 @@ LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last
 CUSTOM_PLAYLIST_M3U = Path(os.getenv("CUSTOM_PLAYLIST_M3U", "custom_playlist.m3u"))
 CUSTOM_CHANNELS_TXT = Path(os.getenv("CUSTOM_CHANNELS_TXT", "custom_channels.txt"))
 CUSTOM_CHANNELS_JSON = Path(os.getenv("CUSTOM_CHANNELS_JSON", "custom_channels.json"))
+UNMATCHED_SUGGESTIONS_TXT = Path(os.getenv("UNMATCHED_SUGGESTIONS_TXT", "custom_unmatched_suggestions.txt"))
 SNAPSHOT_DIR = Path(os.getenv("SNAPSHOT_DIR", ".pruner_snapshots"))
 
 # Guardrails & Tuning
@@ -2016,15 +2018,16 @@ def render_master_m3u(
     prio_list = load_custom_top_channels(priority_names)
     prio_rank_map: Dict[str, int] = {}
     for idx, pname in enumerate(prio_list):
-        p_can, _, _ = resolve_canonical_channel(pname)
-        if p_can and p_can not in prio_rank_map:
-            prio_rank_map[p_can] = idx
+        p_norm = normalize_channel_key(pname)
+        if p_norm and p_norm not in prio_rank_map:
+            prio_rank_map[p_norm] = idx
 
     def canonical_sort_key(ck: str) -> Tuple[int, int, int, float, str]:
         variants = grouped_by_canonical[ck]
         best = variants[0]
-        is_user_top = 0 if ck in prio_rank_map else 1
-        user_idx = prio_rank_map.get(ck, 99999)
+        best_norm = normalize_channel_key(best.get("name", ""))
+        is_user_top = 0 if best_norm in prio_rank_map else 1
+        user_idx = prio_rank_map.get(best_norm, 99999)
         cat_idx = _category_priority_index(best["group"])
         best_score = -float(best.get("rank_score", 0.0))
         return (is_user_top, user_idx, cat_idx, best_score, best["name"].lower())
@@ -2221,23 +2224,74 @@ def load_custom_top_channels(
 
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
     target_norm = normalize_channel_key(raw_target)
-    target_core = normalize_core_channel_key(raw_target)
     entry_norm = entry.get("norm_name") or normalize_channel_key(entry.get("name", ""))
-    entry_core = entry.get("core_name") or normalize_core_channel_key(entry.get("name", ""))
 
-    if not entry_norm and not entry_core:
+    if not target_norm or not entry_norm:
         return False
-    if target_norm and (
-        entry_norm == target_norm
-        or re.search(rf"(?:^|\s){re.escape(target_norm)}(?:\s|$)", entry_norm)
-    ):
-        return True
-    if target_core and (
-        entry_core == target_core
-        or re.search(rf"(?:^|\s){re.escape(target_core)}(?:\s|$)", entry_core)
-    ):
-        return True
-    return False
+
+    return target_norm == entry_norm
+
+
+def find_near_match_suggestions(
+    raw_target: str,
+    entries: Iterable[Dict[str, Any]],
+    limit: int = 5,
+    min_ratio: float = 0.55,
+) -> List[Tuple[str, float]]:
+    target_norm = normalize_channel_key(raw_target)
+    if not target_norm:
+        return []
+
+    target_tokens = {t for t in target_norm.split() if len(t) >= 2}
+    scored_candidates: Dict[str, Tuple[str, float]] = {}
+
+    for ch in entries:
+        actual_name = str(ch.get("name") or "").strip()
+        cand_norm = ch.get("norm_name") or normalize_channel_key(actual_name)
+        if not actual_name or not cand_norm or cand_norm == target_norm:
+            continue
+
+        seq_ratio = difflib.SequenceMatcher(None, target_norm, cand_norm).ratio()
+        cand_tokens = {t for t in cand_norm.split() if len(t) >= 2}
+        token_overlap = (
+            len(target_tokens & cand_tokens) / float(len(target_tokens))
+            if target_tokens
+            else 0.0
+        )
+
+        combined_score = round((seq_ratio * 0.65) + (token_overlap * 0.35), 3)
+        if combined_score >= min_ratio or (target_tokens and (target_tokens & cand_tokens)):
+            prev = scored_candidates.get(actual_name)
+            if not prev or combined_score > prev[1]:
+                scored_candidates[actual_name] = (actual_name, combined_score)
+
+    ranked = sorted(scored_candidates.values(), key=lambda x: (-x[1], x[0].lower()))
+    return ranked[:limit]
+
+
+def write_unmatched_suggestions_report(
+    unmatched_items: List[Tuple[str, List[Tuple[str, float]]]],
+    output_path: Path = UNMATCHED_SUGGESTIONS_TXT,
+) -> None:
+    lines: List[str] = [
+        "=== CUSTOM LIST UNMATCHED NAMES & NEARBY SUGGESTIONS ===",
+        f"Total unmatched custom names: {len(unmatched_items)}",
+        "",
+    ]
+
+    if not unmatched_items:
+        lines.append("All custom names matched exact entries in the playlist.")
+    else:
+        for idx, (target_name, suggestions) in enumerate(unmatched_items, start=1):
+            lines.append(f"{idx}. Custom Name Not Found (Exact): {target_name}")
+            if suggestions:
+                for s_name, score in suggestions:
+                    lines.append(f"   -> Possible Match: {s_name} (similarity: {score:.2f})")
+            else:
+                lines.append("   -> Possible Match: None found")
+            lines.append("")
+
+    atomic_write_text(output_path, "\n".join(lines).rstrip() + "\n")
 
 
 def build_custom_priority_playlist(
@@ -2262,6 +2316,8 @@ def build_custom_priority_playlist(
     rest_added = 0
     skipped_dups = 0
 
+    unmatched_report: List[Tuple[str, List[Tuple[str, float]]]] = []
+
     def _register_keys(ch: Dict[str, Any]) -> None:
         u_key = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
         n_key = ch.get("norm_name") or normalize_channel_key(ch.get("name", ""))
@@ -2272,12 +2328,16 @@ def build_custom_priority_playlist(
             if k:
                 seen_names.add(k)
 
-    def _is_already_used(ch: Dict[str, Any]) -> bool:
+    def _is_already_used(ch: Dict[str, Any], strict_exact_only: bool = False) -> bool:
         u_key = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
         n_key = ch.get("norm_name") or normalize_channel_key(ch.get("name", ""))
         c_key = ch.get("core_name") or normalize_core_channel_key(ch.get("name", ""))
         if not u_key or u_key in seen_urls:
             return True
+        if strict_exact_only:
+            if dedup_by_name and n_key and n_key in seen_names:
+                return True
+            return False
         if dedup_by_name and ((n_key and n_key in seen_names) or (c_key and c_key in seen_names)):
             return True
         return False
@@ -2285,7 +2345,7 @@ def build_custom_priority_playlist(
     for raw_target in priority_names:
         matched_candidates = [
             ch for ch in entries_sorted
-            if _matches_priority_name(ch, raw_target) and not _is_already_used(ch)
+            if _matches_priority_name(ch, raw_target) and not _is_already_used(ch, strict_exact_only=True)
         ]
         if matched_candidates:
             best_ch = min(
@@ -2298,6 +2358,11 @@ def build_custom_priority_playlist(
             for extra in matched_candidates:
                 if extra is not best_ch:
                     skipped_dups += 1
+        else:
+            suggestions = find_near_match_suggestions(raw_target, entries_sorted, limit=5)
+            unmatched_report.append((raw_target, suggestions))
+
+    write_unmatched_suggestions_report(unmatched_report, UNMATCHED_SUGGESTIONS_TXT)
 
     rest_candidates = sorted(
         entries_sorted,
