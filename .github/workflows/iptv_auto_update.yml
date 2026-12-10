@@ -1,375 +1,167 @@
-name: TestBot V2 Autonomous IPTV Pipeline
+name: IPTV Discovery & Playlist Update
 
 on:
   schedule:
-    - cron: "0 */4 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode: full, discover-only, or update-only"
+        required: false
+        default: "full"
+        type: choice
+        options:
+          - full
+          - discover-only
+          - update-only
 
 permissions:
   contents: write
 
 concurrency:
-  group: testbot-v2-pipeline-${{ github.ref }}
+  group: iptv-pipeline-${{ github.ref }}
   cancel-in-progress: false
 
 env:
-  PYTHONUNBUFFERED: "1"
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  MAX_RUNTIME_SECONDS: "7200"
-  STRICT_SSL: "0"
-  SYNTH_RUN_ID: "${{ github.run_id }}_${{ github.run_attempt }}"
-  SYNTH_FRESH_ONLY: "1"
-  SYNTH_MAX_AGE_SECONDS: "7200"
-  DEEP_REPO_SCAN_CAP: "25"
-  DISCOVERY_WORKERS: "14"
-  DISCOVERY_TIMEOUT: "8.0"
-  MAX_DISCOVERY_SEEDS: "180"
-  MAX_SUBPAGES_PER_DOMAIN: "6"
-  MAX_HIDDEN_PATH_PROBES_PER_HOST: "6"
-  SYNTH_PROBE_TIMEOUT: "7.0"
-  SYNTH_PROBE_WORKERS: "12"
-  SYNTH_MAX_CANDIDATES: "180"
-  SYNTH_STREAMS_PER_EP: "6"
-  HTTP_TIMEOUT: "8.0"
-  UPDATE_WORKERS: "12"
-  MAX_VERIFY_STREAMS: "700"
-  MIN_KEEP_RATIO: "0.85"
+  PYTHONUTF8: "1"
+  DISCOVERED_SOURCES_JSON: "discovered_sources.json"
+  SYNTH_ENDPOINTS_JSON: "synthesized_endpoints.json"
+  SOURCE_HEALTH_JSON: "source_health.json"
+  SOURCE_HISTORY_JSON: "source_history.json"
+  SOURCE_INTELLIGENCE_JSON: "source_intelligence.json"
+  SOURCE_FAILURE_STATE_JSON: "source_failure_state.json"
+  CHANNEL_RECOVERY_QUEUE_JSON: "channel_recovery_queue.json"
+  PERFORMANCE_HISTORY_JSON: "performance_history.json"
+  PERFORMANCE_DASHBOARD_JSON: "performance_dashboard.json"
+  PERFORMANCE_DASHBOARD_MD: "dashboard.md"
+  MASTER_PLAYLIST_M3U: "playlist.m3u"
+  LAST_GOOD_PLAYLIST_M3U: "playlist.last_good.m3u"
+  CUSTOM_PLAYLIST_M3U: "custom_playlist.m3u"
+  SNAPSHOT_DIR: ".pruner_snapshots"
 
 jobs:
-  update-iptv:
+  discover:
+    name: 1. Source Discovery
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-
+    if: ${{ github.event.inputs.mode != 'update-only' }}
+    concurrency:
+      group: iptv-pipeline-${{ github.ref }}
+      cancel-in-progress: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
-      - name: Check GitHub API Rate Limit Before Run
+      - name: Install minimal dependencies
         run: |
-          python - << 'EOF'
-          import json
-          import os
-          import time
-          import urllib.request
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-          token = os.getenv("GITHUB_TOKEN", "").strip()
-          headers = {
-              "User-Agent": "TestBot-V2-Pipeline",
-              "Accept": "application/vnd.github+json",
-          }
-          if token:
-              headers["Authorization"] = f"Bearer {token}"
+      - name: Check GitHub API Rate Limit & Run Discovery
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/ci_guards.py check-rate-limit --min-core 25 --min-search 5
+          if [ -f discover_sources.py ]; then
+            python scripts/ci_guards.py retry --attempts 3 --base-delay 10 -- python discover_sources.py
+          else
+            echo "discover_sources.py not found; keeping existing discovered_sources.json"
+          fi
 
-          req = urllib.request.Request("https://api.github.com/rate_limit", headers=headers)
-          try:
-              with urllib.request.urlopen(req, timeout=10) as r:
-                  data = json.loads(r.read().decode("utf-8", errors="ignore"))
-                  core = data.get("resources", {}).get("core", {})
-                  search = data.get("resources", {}).get("search", {})
-                  print(f"[RateLimit] Core Remaining: {core.get('remaining')}/{core.get('limit')}")
-                  print(f"[RateLimit] Search Remaining: {search.get('remaining')}/{search.get('limit')}")
-                  rem = core.get("remaining")
-                  rst = core.get("reset", 0)
-                  if isinstance(rem, int) and rem < 150 and rst > int(time.time()):
-                      wait_sec = min(rst - int(time.time()) + 5, 120)
-                      print(f"[RateLimit] Low core quota -> sleeping {wait_sec}s...")
-                      time.sleep(wait_sec)
-          except Exception as e:
-              print(f"[RateLimit] Pre-check skipped: {e}")
-          EOF
-
-      - name: Restore Runtime State & Stream History Cache
-        uses: actions/cache@v4
+      - name: Upload Discovery State Artifact
+        uses: actions/upload-artifact@v4
         with:
+          name: iptv-discovery-state-${{ github.run_id }}
           path: |
-            .cache_runtime/
+            discovered_sources.json
+            synthesized_endpoints.json
+            source_failure_state.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  update_playlist:
+    name: 2. Playlist Verification & Update
+    runs-on: ubuntu-latest
+    needs: discover
+    if: >-
+      always() &&
+      (needs.discover.result == 'success' || needs.discover.result == 'skipped') &&
+      github.event.inputs.mode != 'discover-only'
+    concurrency:
+      group: iptv-pipeline-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout repository (latest state)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install minimal dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Download Discovery State Artifact (if available)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: iptv-discovery-state-${{ github.run_id }}
+          path: .
+
+      - name: Create Mandatory Backup Before Replacing Playlist
+        run: |
+          python scripts/ci_guards.py ensure-backup \
+            --playlist playlist.m3u \
+            --last-good playlist.last_good.m3u \
+            --snapshot-dir .pruner_snapshots
+
+      - name: Check GitHub API Rate Limit & Run Playlist Engine
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/ci_guards.py check-rate-limit --min-core 25 --min-search 5
+          python scripts/ci_guards.py retry --attempts 3 --base-delay 10 -- python auto_update.py
+
+      - name: Verify Backup Integrity & Sync Last-Good
+        run: |
+          python scripts/ci_guards.py verify-playlist-backup \
+            --playlist playlist.m3u \
+            --last-good playlist.last_good.m3u \
+            --snapshot-dir .pruner_snapshots
+
+      - name: Upload Playlist & Intelligence Backups Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iptv-playlist-backups-${{ github.run_id }}
+          path: |
+            playlist.m3u
+            custom_playlist.m3u
+            playlist.last_good.m3u
             .pruner_snapshots/
-            stream_history.json
-            discovery_engine_state.json
             source_health.json
             source_history.json
-            domain_headers.json
-            mined_scraper_patterns.json
-            sleeping_sources.json
-            dead_retry_state.json
-            check_checkpoint.json
-            analyzed_scripts_report.json
-            discovery_search_slot_state.json
-            script_builder_slot_state.json
-            search_slot_state.json
-            etag_cache.json
-            discovered_channels.json
-            discovered_sources.json
-            discovered_playlist.m3u
-            discovered_imported.m3u
-            validation_queue.json
-            dead_channels_backup.json
-            discovery_channels_db.json
-            regional_channels_db.json
-            channel_identity_registry.json
-            dashboard_summary.json
-            source_rr_queue.json
-            playlist.last_good.m3u
-            custom_playlist.m3u
-            custom_channels.json
-            synthesized_endpoints.json
-            synthesized_ott_scraper.py
-            synthesized_channels.m3u
-            synthesized_channels.json
-            synthesized_channels_meta.json
-            endpoint_intelligence_db.sqlite
-            script_builder_http_cache.json
-          key: testbot-v2-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            testbot-v2-state-${{ github.ref_name }}-
-            testbot-v2-state-
+            source_intelligence.json
+            source_failure_state.json
+            channel_recovery_queue.json
+            performance_dashboard.json
+            dashboard.md
+          retention-days: 30
+          if-no-files-found: ignore
 
-      - name: Verify Required Scripts & Python Syntax (compileall)
+      - name: Commit Updated Data & Playlists Without Deleting Old History
         run: |
-          test -f auto_update.py
-          test -f script_analyzer_builder.py
-          python -m compileall -q .
-
-      - name: Create Pre-Run Backup of Playlists & State Files
-        id: backup
-        run: |
-          mkdir -p .backup_tmp
-          for f in \
-            playlist.m3u \
-            playlist_clean.m3u \
-            playlist.last_good.m3u \
-            custom_playlist.m3u \
-            discovered_playlist.m3u \
-            discovered_imported.m3u \
-            discovered_channels.json \
-            discovered_sources.json \
-            mined_scraper_patterns.json \
-            source_health.json \
-            source_history.json \
-            domain_headers.json \
-            dead_channels_backup.json \
-            synthesized_endpoints.json \
-            synthesized_ott_scraper.py \
-            synthesized_channels.m3u \
-            synthesized_channels.json \
-            synthesized_channels_meta.json \
-            dashboard_summary.json \
-            README.md; do
-            if [ -f "$f" ]; then
-              cp -p "$f" ".backup_tmp/$f"
-              echo "[Backup] Saved $f"
-            fi
-          done
-
-      - name: Run Source Discovery, Script Builder & Synthesized Collector
-        run: |
-          set -e
-          rm -f synthesized_channels.m3u synthesized_channels.json synthesized_channels_meta.json
-          if [ -f discover_sources.py ]; then
-            python discover_sources.py || echo "[Warn] discover_sources.py exited non-zero; continuing with existing sources."
-          fi
-          python script_analyzer_builder.py
-          if [ -f synthesized_ott_scraper.py ]; then
-            python synthesized_ott_scraper.py || true
-          fi
-          if [ -f synthesized_channel_scraper.py ]; then
-            python synthesized_channel_scraper.py || true
-          fi
-
-      - name: Run TestBot V2 Main Engine
-        run: |
-          set -e
-          python auto_update.py
-
-      - name: Run Playlist Prune / Recovery (if present)
-        run: |
-          set -e
-          if [ -f prune_playlist.py ]; then
-            python prune_playlist.py
-          fi
-
-      - name: Stage & Atomically Validate Playlists (Rollback on Failure)
-        id: atomic_playlists
-        run: |
-          python - << 'EOF'
-          import os
-          import shutil
-          import sys
-          from pathlib import Path
-
-          backup_dir = Path(".backup_tmp")
-          staging_dir = Path(".staging_tmp")
-          staging_dir.mkdir(parents=True, exist_ok=True)
-
-          backup_targets = [
-              "playlist.m3u",
-              "playlist_clean.m3u",
-              "playlist.last_good.m3u",
-              "custom_playlist.m3u",
-              "discovered_playlist.m3u",
-              "discovered_imported.m3u",
-              "discovered_channels.json",
-              "discovered_sources.json",
-              "mined_scraper_patterns.json",
-              "source_health.json",
-              "source_history.json",
-              "domain_headers.json",
-              "dead_channels_backup.json",
-              "synthesized_endpoints.json",
-              "synthesized_ott_scraper.py",
-              "synthesized_channels.m3u",
-              "synthesized_channels.json",
-              "synthesized_channels_meta.json",
-              "dashboard_summary.json",
-              "README.md",
-          ]
-
-          def is_valid_playlist(p: Path, min_entries: int = 5) -> bool:
-              if not p.exists() or p.stat().st_size < 100:
-                  return False
-              content = p.read_text(encoding="utf-8", errors="ignore")
-              lines = [ln.strip() for ln in content.splitlines() if ln.strip()]
-              if not lines or not lines[0].startswith("#EXTM3U"):
-                  return False
-              extinf_cnt = sum(1 for ln in lines if ln.startswith("#EXTINF"))
-              url_cnt = sum(1 for ln in lines if ln.startswith(("http://", "https://", "rtmp://", "rtsp://")))
-              return extinf_cnt >= min_entries and url_cnt >= min_entries
-
-          def rollback_from_backup():
-              print("[ROLLBACK] Playlist integrity check failed! Restoring pre-run backups...")
-              for name in backup_targets:
-                  src = backup_dir / name
-                  if src.exists():
-                      shutil.copy2(src, Path(name))
-                      print(f"[ROLLBACK] Restored {name}")
-
-          primary_pl = Path("playlist.m3u")
-          if not primary_pl.exists():
-              print("[ERROR] Primary playlist.m3u not found after pipeline run!")
-              rollback_from_backup()
-              sys.exit(1)
-
-          st_primary = staging_dir / "playlist.m3u"
-          shutil.copy2(primary_pl, st_primary)
-          if not is_valid_playlist(st_primary, min_entries=5):
-              print("[ERROR] Generated playlist.m3u failed integrity verification!")
-              rollback_from_backup()
-              sys.exit(1)
-
-          tmp_target = Path(".playlist.m3u.atomic.tmp")
-          shutil.copy2(st_primary, tmp_target)
-          os.replace(tmp_target, primary_pl)
-          print("[ATOMIC-UPDATE] playlist.m3u verified and atomically updated.")
-
-          for optional_pl in ("playlist_clean.m3u", "custom_playlist.m3u", "playlist.last_good.m3u"):
-              pl_path = Path(optional_pl)
-              if pl_path.exists():
-                  st_opt = staging_dir / optional_pl
-                  shutil.copy2(pl_path, st_opt)
-                  min_req = 1 if optional_pl == "custom_playlist.m3u" else 5
-                  if not is_valid_playlist(st_opt, min_entries=min_req):
-                      print(f"[ERROR] Generated {optional_pl} failed integrity verification!")
-                      rollback_from_backup()
-                      sys.exit(1)
-                  tmp_opt = Path(f".{optional_pl}.atomic.tmp")
-                  shutil.copy2(st_opt, tmp_opt)
-                  os.replace(tmp_opt, pl_path)
-                  print(f"[ATOMIC-UPDATE] {optional_pl} verified and atomically updated.")
-              else:
-                  print(f"[INFO] {optional_pl} not present in this run.")
-          EOF
-
-      - name: Cleanup Temporary Backup & Staging Files
-        if: always()
-        run: |
-          rm -rf .backup_tmp .staging_tmp .*.atomic.tmp
-
-      - name: Verify & Push Clean Production Outputs
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          rm -rf .backup_tmp .staging_tmp .*.atomic.tmp
-
-          for target in \
-            playlist.m3u \
-            playlist_clean.m3u \
-            playlist.last_good.m3u \
-            custom_playlist.m3u \
-            discovered_playlist.m3u \
-            discovered_imported.m3u \
-            source_history.json \
-            domain_headers.json \
-            dashboard_summary.json \
-            README.md; do
-            if [ -f "$target" ]; then
-              git add "$target"
-            fi
-          done
-
-          if git diff --staged --quiet; then
-            echo "[Git] No production playlist/report changes detected to commit."
-            exit 0
-          fi
-
-          git commit -m "chore(testbot-v2): atomic update of verified IPTV playlist [skip ci]"
-
-          branch_name="${{ github.ref_name }}"
-          [ -z "$branch_name" ] && branch_name="main"
-
-          pushed=0
-          for attempt in 1 2 3; do
-            if git push origin "HEAD:${branch_name}"; then
-              echo "[Git] Successfully pushed on attempt ${attempt}."
-              pushed=1
-              break
-            fi
-
-            echo "[Git] Push conflict on attempt ${attempt}; fetching & rebasing..."
-            git fetch origin "${branch_name}"
-
-            if git pull --rebase --autostash origin "${branch_name}"; then
-              continue
-            fi
-
-            echo "[Git] Rebase conflict detected! Preferring current pipeline output (--ours)..."
-            conflicted_files=$(git diff --name-only --diff-filter=U || true)
-            if [ -n "$conflicted_files" ]; then
-              for cf in $conflicted_files; do
-                echo "[Git] Resolving conflict on: $cf"
-                if [ -f "$cf" ]; then
-                  git checkout --ours "$cf" 2>/dev/null || true
-                  git add "$cf" 2>/dev/null || true
-                else
-                  git rm -f "$cf" 2>/dev/null || true
-                fi
-              done
-            fi
-
-            if ! git rebase --continue; then
-              echo "[Git] Could not continue rebase cleanly; aborting rebase."
-              git rebase --abort || true
-              exit 1
-            fi
-          done
-
-          if [ "$pushed" -ne 1 ]; then
-            echo "[ERROR] Failed to push after 3 attempts!"
-            exit 1
-          fi
-
-          local_head="$(git rev-parse HEAD)"
-          remote_head="$(git ls-remote origin "refs/heads/${branch_name}" | awk '{print $1}')"
-          if [ -z "$remote_head" ] || [ "$local_head" != "$remote_head" ]; then
-            echo "[ERROR] Push verification mismatch! Local HEAD: ${local_head}, Remote HEAD: ${remote_head}"
-            exit 1
-          fi
-          echo "[Git] Verified remote HEAD matches ${local_head}."
+          python scripts/ci_guards.py safe-git-commit \
+            --message "chore(iptv): automated discovery & playlist update [run ${{ github.run_id }}]"
