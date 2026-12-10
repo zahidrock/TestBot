@@ -96,14 +96,6 @@ https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8
 #EXTINF:-1 tvg-id="BijoyTV.bd" tvg-name="Bijoy TV (Backup 1)" tvg-logo="" group-title="Bangladesh",Bijoy TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://drk6xq0vhn.gpcdn.net/hls/bijoy_tv.m3u8
-#EXTINF:-1 tvg-id="BoishakhiTV.bd" tvg-name="Boishakhi TV" tvg-logo="" group-title="Bangladesh",Boishakhi TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://www.jagobd.com/
-https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/boishakhitv-org.stream/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="BoishakhiTV.bd" tvg-name="Boishakhi TV (Backup 1)" tvg-logo="" group-title="Bangladesh",Boishakhi TV (Backup 1)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://www.jagobd.com/
-https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/boishakhitv-org.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="aynaott-boishakhi-tv" tvg-name="Boishakhi TV (Backup 2)" tvg-logo="" group-title="Bangladesh",Boishakhi TV (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
@@ -175,9 +167,6 @@ https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8
-#EXTINF:-1 tvg-id="DTVUSA.us@SD" tvg-name="Denton Television" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Denton Television
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.dtvusa.com/dtv/index.m3u8
 #EXTINF:-1 tvg-id="aynaott-desh-tv" tvg-name="Desh TV (Backup 3)" tvg-logo="" group-title="Bangladesh",Desh TV (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
@@ -201,9 +190,6 @@ http://deshitv.deshitv24.net/live/myStream/playlist.m3u8
 #EXTINF:-1 tvg-id="DiscoveryKids.au" tvg-name="Discovery Kids" tvg-logo="" group-title="Bangladesh",Discovery Kids
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://181.78.49.113:9999/play/a06a/index.m3u8
-#EXTINF:-1 tvg-id="custom.doyeltv" tvg-name="Doyel TV" tvg-logo="" group-title="Bangladesh",Doyel TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://3d46w.doyeltv.com/memfs/aa3aa6f7-ec12-41a2-8183-a891e157bbf8.m3u8
 #EXTINF:-1 tvg-id="aynaott-drama-24" tvg-name="Drama 24" tvg-logo="" group-title="Bangladesh",Drama 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
@@ -348,9 +334,6 @@ https://tvsen1.aynaott.com/bB3A5dyq/index.m3u8
 #EXTINF:-1 tvg-id="IslamicTV.bd" tvg-name="Islamic TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Islamic TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://drk6xq0vhn.gpcdn.net/hls/islamic_tv.m3u8
-#EXTINF:-1 tvg-id="JATV.bd" tvg-name="Ja TV" tvg-logo="" group-title="Bangladesh",Ja TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://dish.porosh.com.bd/hls/jtvnews.m3u8
 #EXTINF:-1 tvg-id="JamunaTV.bd" tvg-name="Jamuna TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh",Jamuna TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://drk6xq0vhn.gpcdn.net/hls/jamuna_tv.m3u8
@@ -556,10 +539,6 @@ https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF9
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://web.aynaott.com/
 https://tvsen6.aynaott.com/rtv/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="SATV.bd" tvg-name="SA TV (Backup 1)" tvg-logo="" tvg-language="ben" group-title="Bangladesh",SA TV (Backup 1)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://www.jagobd.com/
-http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/satvoff5666.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="SATV.bd" tvg-name="SA TV (Backup 3)" tvg-logo="" group-title="Bangladesh",SA TV (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://nkafmbewiff.gpcdn.net/tile_3/master.m3u8
@@ -673,12 +652,6 @@ http://103.16.24.4:8083/12.m3u8
 #EXTINF:-1 tvg-id="ColorsBangla.in" tvg-name="Colors Bangla (Backup 1)" tvg-logo="" group-title="Bangla (India)",Colors Bangla (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://mag.diamondtv.one:80/live/unur/rtdVDBNG2z/25088.m3u8
-#EXTINF:-1 tvg-id="COLORS.BANGLA.in" tvg-name="Colors Bangla (Backup 3)" tvg-logo="" tvg-language="ben" group-title="Bangla (India)",Colors Bangla (Backup 3)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/367/master.m3u8
-#EXTINF:-1 tvg-id="COLORS.BANGLA.HD.in" tvg-name="Colors Bangla (Backup 4)" tvg-logo="" tvg-language="eng" group-title="Bangla (India)",Colors Bangla (Backup 4)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/344/master.m3u8
 #EXTINF:-1 tvg-id="CTVNAKDPlus.in" tvg-name="CTVN AKD Plus" tvg-logo="" group-title="Bangla (India)",CTVN AKD Plus
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://live.legitpro.co.in/ctvnakdplus/index.m3u8
@@ -706,9 +679,6 @@ https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/in
 #EXTINF:-1 tvg-id="DDTripura.in@SD" tvg-name="DD Tripura (Backup 2)" tvg-logo="" group-title="Bangla (India)",DD Tripura (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8
-#EXTINF:-1 tvg-id="DeenTV.uk" tvg-name="Deen TV" tvg-logo="" tvg-language="ben" group-title="Bangla (India)",Deen TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://app.ncare.live/live-orgin/deentv.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="DeenTV.uk" tvg-name="Deen TV (Backup 1)" tvg-logo="" tvg-language="ben" group-title="Bangla (India)",Deen TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cd198.anystream.uk:9092/iqapp/d33ntv/playlist.m3u8
@@ -748,9 +718,6 @@ https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/jalsh
 #EXTINF:-1 tvg-id="JhankarTV.ca" tvg-name="Jhankar TV" tvg-logo="" tvg-language="ben" group-title="Bangla (India)",Jhankar TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://dbcanada.sonarbanglatv.com/jhankartv/jtv/index.m3u8
-#EXTINF:-1 tvg-id="KhushbooBangla.in@SD" tvg-name="Khushboo Bangla" tvg-logo="" tvg-language="eng" group-title="Bangla (India)",Khushboo Bangla
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.pishow.tv/ott/live/1473/master.m3u8
 #EXTINF:-1 tvg-id="KhushbooBangla.in" tvg-name="Khushboo Bangla (Backup 1)" tvg-logo="" tvg-language="ben" group-title="Bangla (India)",Khushboo Bangla (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://fta.ektv.in/live/375/master.m3u8
@@ -913,9 +880,6 @@ https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b19
 #EXTINF:-1 tvg-id="StarJalsha.in" tvg-name="Star Jalsha (Backup 2)" tvg-logo="" group-title="Bangla (India)",Star Jalsha (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="STAR.JALSHA.in" tvg-name="Star Jalsha (Backup 3)" tvg-logo="" tvg-language="eng" group-title="Bangla (India)",Star Jalsha (Backup 3)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1301/master.m3u8
 #EXTINF:-1 tvg-id="custom.sun-bangla-k1d4w" tvg-name="Sun Bangla" tvg-logo="" group-title="Bangla (India)",Sun Bangla
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://27.124.71.27/Sun_Bangla/tracks-v1a1/mono.m3u8
@@ -1032,9 +996,6 @@ https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/chun
 #EXTINF:-1 tvg-id="adaptive-streams-colorscineplexuk" tvg-name="Colors Cineplex (Backup 2)" tvg-logo="" group-title="Hindi Movies",Colors Cineplex (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://raw.githubusercontent.com/amazeyourself/adaptive-streams/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8
-#EXTINF:-1 tvg-id="COLORS.CINEPLEX.SUPERHITS.in" tvg-name="Colors Cineplex Superhits" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Colors Cineplex Superhits
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/293/master.m3u8
 #EXTINF:-1 tvg-id="Goldmines.in" tvg-name="Goldmines" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Goldmines
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cdn.pishow.tv/ott/live/1459/master.m3u8
@@ -1113,9 +1074,6 @@ https://cdn.pishow.tv/ott/live/1474/master.m3u8
 #EXTINF:-1 tvg-id="ManoranjanPrime.in" tvg-name="Manoranjan Prime (Backup 3)" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",Manoranjan Prime (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://fta.ektv.in/live/345/master.m3u8
-#EXTINF:-1 tvg-id="ManoranjanTV.in" tvg-name="Manoranjan TV" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Manoranjan TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.pishow.tv/ott/live/1013/master.m3u8
 #EXTINF:-1 tvg-id="ManoranjanTV.in@SD" tvg-name="Manoranjan TV (Backup 1)" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",Manoranjan TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://fta.ektv.in/live/23/master.m3u8
@@ -1164,24 +1122,9 @@ https://drk6xq0vhn.gpcdn.net/hls/sony_max_2_h2gn8bv4sk6tp9m.m3u8
 #EXTINF:-1 tvg-id="StarGold.in" tvg-name="Star Gold" tvg-logo="" group-title="Hindi Movies",Star Gold
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://bostv.one:8080/6426606/7375565/85208.m3u8
-#EXTINF:-1 tvg-id="STAR.GOLD.HD.in" tvg-name="Star Gold (Backup 1)" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",Star Gold (Backup 1)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1169/master.m3u8
-#EXTINF:-1 tvg-id="STAR.GOLD.in" tvg-name="Star Gold (Backup 2)" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Star Gold (Backup 2)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1019/master.m3u8
 #EXTINF:-1 tvg-id="StarGoldSelect.in" tvg-name="Star Gold Select" tvg-logo="" group-title="Hindi Movies",Star Gold Select
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://bostv.one:8080/6426606/7375565/85209.m3u8
-#EXTINF:-1 tvg-id="Star.Gold.Select.HD.in" tvg-name="Star Gold Select (Backup 1)" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Star Gold Select (Backup 1)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1181/master.m3u8
-#EXTINF:-1 tvg-id="STAR.GOLD.SELECT.in" tvg-name="Star Gold Select (Backup 2)" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Star Gold Select (Backup 2)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1309/master.m3u8
-#EXTINF:-1 tvg-id="STAR.GOLD.THRILLS.in" tvg-name="Star Gold Thrills" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",Star Gold Thrills
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1021/master.m3u8
 #EXTINF:-1 tvg-id="TheMovieClub.in@HD" tvg-name="The Movie Club" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",The Movie Club
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://d2tiq0lnb179mp.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-gp7rpz72nscfl/TMC_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf&pb_type=pb-gp7rpz72nscfl_cloudfront
@@ -1206,24 +1149,15 @@ http://107.167.16.138/zeeaction/index.m3u8?token=test
 #EXTINF:-1 tvg-id="ZeeAction.in" tvg-name="Zee Action (Backup 2)" tvg-logo="" tvg-language="hin" group-title="Hindi Movies",Zee Action (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://drk6xq0vhn.gpcdn.net/hls/zee_action_y1kb7mn3xd8vr5w.m3u8
-#EXTINF:-1 tvg-id="ZEE.Bollywood.in" tvg-name="Zee Bollywood" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Zee Bollywood
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1541/master.m3u8
 #EXTINF:-1 tvg-id="ZeeCinema.in" tvg-name="Zee Cinema (Backup 1)" tvg-logo="" group-title="Hindi Movies",Zee Cinema (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://bostv.one:8080/6426606/7375565/85212.m3u8
-#EXTINF:-1 tvg-id="ZEE.CINEMA.in" tvg-name="Zee Cinema (Backup 2)" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Zee Cinema (Backup 2)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1544/master.m3u8
 #EXTINF:-1 tvg-id="zee_cinema_hd" tvg-name="Zee Cinema (Backup 3)" tvg-logo="" group-title="Hindi Movies",Zee Cinema (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://drk6xq0vhn.gpcdn.net/hls/zee_cinema_hd_t4tm1xp7lv5fd9z.m3u8
 #EXTINF:-1 tvg-id="Zee.Cinema.my" tvg-name="Zee Cinema HD • MY" tvg-logo="" group-title="Hindi Movies",Zee Cinema HD • MY
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://da86m1sqpm3o0.cloudfront.net/230822/zeecinemaapachd.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="ZEE.CLASSIC.in" tvg-name="Zee Classic" tvg-logo="" tvg-language="eng" group-title="Hindi Movies",Zee Classic
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1547/master.m3u8
 #EXTINF:-1 tvg-id="7SMusic.in" tvg-name="7S Music" tvg-logo="" group-title="Hindi Music",7S Music
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://mumbai-edge.smartplaytv.in/7SMusic/index.m3u8
@@ -1491,9 +1425,6 @@ https://server.livelegitpro.in:9899/anbnews/anbnews/index.m3u8
 #EXTINF:-1 tvg-id="and_tv" tvg-name="And TV" tvg-logo="" tvg-language="hin" group-title="India",And TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://drk6xq0vhn.gpcdn.net/hls/and_tv_hd_s6vz2lp9tw5nm3k.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Andaaz" tvg-logo="" tvg-language="hin" group-title="India",Andaaz
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/87be69c52a1b8701734394bd43d784635d8c188641e55fef279fca48d0aa1eff/2/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="AngelTV.in" tvg-name="Angel TV" tvg-logo="" group-title="India",Angel TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://janya-digimix.akamaized.net/vglive-sk-999451/chinese/ngrp:angelchinese_all/playlist.m3u8
@@ -1713,9 +1644,6 @@ https://d3s0ximcru5bdx.cloudfront.net/CHHORII_2021-Full-Mezz_UHD-hi-IN-R1-173407
 #EXTINF:-1 tvg-id="" tvg-name="Cine Friki (IN) Geo" tvg-logo="" group-title="India",Cine Friki (IN) Geo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg00711-zylo-amg00711c1-xiaomi-in-1317.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinefriki-xiaomiin/playlist.m3u8
-#EXTINF:-1 tvg-id="CitiChannelOnline.in@SD" tvg-name="Citi Channel Online" tvg-logo="" tvg-language="und" group-title="India",Citi Channel Online
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://cloud.logichost.in:1935/live/citi/playlist.m3u8
 #EXTINF:-1 tvg-id="CityChannelHD.in" tvg-name="City Channel HD" tvg-logo="" group-title="India",City Channel HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://live.skystream.in/live/citytv2924/index.m3u8
@@ -1911,9 +1839,6 @@ https://d1msejlow1t3l4.cloudfront.net/fta/subhartitv/playlist.m3u8
 #EXTINF:-1 tvg-id="DiceMedia.in" tvg-name="Dice Media" tvg-logo="" tvg-language="hin" group-title="India",Dice Media
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://live.balajibroadband.com:3500/live/3533.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Dil_Hai_Tumhara" tvg-logo="" tvg-language="hin" group-title="India",Dil_Hai_Tumhara
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/a0e779d3e5acbec83f1abd077c162ffda7111b67e5a0d9818973826169481bb6/1/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="DishaTV.in" tvg-name="Disha TV" tvg-logo="" group-title="India",Disha TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://d1msejlow1t3l4.cloudfront.net/fta/dishatv/playlist.m3u8
@@ -2112,9 +2037,6 @@ https://mumt04.tangotv.in/m18aqlK4HINDIKHABAR/index.m3u8
 #EXTINF:-1 tvg-id="HinduDharmam.in" tvg-name="Hindu Dharmam" tvg-logo="" group-title="India",Hindu Dharmam
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://mumt01.tangotv.in/O5aw8Zn3HINDUDHARMAM/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Hindustan_Ki_Kasam" tvg-logo="" tvg-language="hin" group-title="India",Hindustan_Ki_Kasam
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/0404add690a76490d58811057f45c005/2/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="HNN24x7.in" tvg-name="HNN 24x7" tvg-logo="" group-title="India",HNN 24x7
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://ott.livelegitpro.in:9899/hnnnews/hnnnews/index.m3u8
@@ -2586,9 +2508,6 @@ https://legitpro.co.in/nsc9/index.m3u8
 #EXTINF:-1 tvg-id="OdishaTV.in" tvg-name="Odisha TV" tvg-logo="" group-title="India",Odisha TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://livetv.tarangplus.in/otv-origin/live/playlist.m3u8
-#EXTINF:-1 tvg-id="OdishaTV.in" tvg-name="Odisha TV (Backup 2)" tvg-logo="" group-title="India",Odisha TV (Backup 2)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://streams.tangotv.in/OTVLIVE24X7/ORIGIN/index.m3u8
 #EXTINF:-1 tvg-id="OmShanti.in@SD" tvg-name="Om Shanti" tvg-logo="" tvg-language="hin" group-title="India",Om Shanti
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://webcastcdnbkwsu.b-cdn.net/live/godlywood_1/index.m3u8
@@ -2904,9 +2823,6 @@ https://ott.livelegitpro.in/sudarshannews/sudarshannews/tracks-v1/index.fmp4.m3u
 #EXTINF:-1 tvg-id="SudarshanNews.in" tvg-name="Sudarshan News (Backup 4)" tvg-logo="" group-title="India",Sudarshan News (Backup 4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://streams.tangotv.in/SUDARSHANNEWS/ORIGIN/index.m3u8
-#EXTINF:-1 tvg-id="Sun.Neo.in" tvg-name="Sun Neo" tvg-logo="" tvg-language="hin" group-title="India",Sun Neo
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1485/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Superfine Films" tvg-logo="" tvg-language="hin" group-title="India",Superfine Films
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://live.balajibroadband.com:3500/live/3345.m3u8
@@ -2955,9 +2871,6 @@ https://unmute.akamaized.net/unmute/index.m3u8
 #EXTINF:-1 tvg-id="TheVoiceTV.in" tvg-name="The Voice TV" tvg-logo="" group-title="India",The Voice TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://legitpro.co.in/thevoicetv/thevoicetv/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="The_Legend_Of_Bhagat_Singh" tvg-logo="" tvg-language="hin" group-title="India",The_Legend_Of_Bhagat_Singh
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/ede0f6f983d06ce3692ea72408e624f27e9716b57577bfdbe0435370e349b75d/3/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="TimesNowNavbharat.in" tvg-name="Times Now Navbharat" tvg-logo="" group-title="India",Times Now Navbharat
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/TimesNowNavbharat.m3u8
@@ -3066,9 +2979,6 @@ https://villagetv.applelive.in/villagetv/villagetv/index.m3u8
 #EXTINF:-1 tvg-id="VillageTV.in" tvg-name="Village TV (Backup 2)" tvg-logo="" group-title="India",Village TV (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://live.villagetv.net/villagetv/hd/index.m3u8
-#EXTINF:-1 tvg-id="Vision.in@SD" tvg-name="Vision" tvg-logo="" group-title="India",Vision
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://103.85.204.205:1935/VISIONMEDIA/live/playlist.m3u8
 #EXTINF:-1 tvg-id="VisionBeast.in" tvg-name="Vision Beast" tvg-logo="" group-title="India",Vision Beast
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://a-edge.bliscdn.com/Visionbeats/tracks-v1a1/mono.m3u8
@@ -3195,9 +3105,6 @@ https://zee5.cdn.runn.tv/zfast/stream/zeesfl/playlist.m3u8
 #EXTINF:-1 tvg-id="ZeeTV.in@SD" tvg-name="Zee TV (Backup 1)" tvg-logo="" tvg-language="hin" group-title="India",Zee TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://d47ddb99.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1kZV9aZWVUVkhEVUtHZXJtYW55X0hMUw/playlist.m3u8
-#EXTINF:-1 tvg-id="ZeeTV.in" tvg-name="Zee TV (Backup 4)" tvg-logo="" group-title="India",Zee TV (Backup 4)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://41.205.93.154/ZEE-TV/index.m3u8
 #EXTINF:-1 tvg-id="ZeeUttarPradeshUttarakhand.in" tvg-name="Zee Uttar Pradesh/Uttarakhand" tvg-logo="" group-title="India",Zee Uttar Pradesh/Uttarakhand
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://duw35ict5q7th.cloudfront.net/index_3.m3u8
@@ -3393,9 +3300,6 @@ https://d5ts03kapml2e.cloudfront.net/CuriosityMotores.m3u8
 #EXTINF:-1 tvg-id="AM283518" tvg-name="Curiosity NOW" tvg-logo="" group-title="Informative",Curiosity NOW
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg00170-amg00170c1-tclideo-na-3327.playouts.now.amagi.tv/playlist/amg00170-curiositystreamllcfast-curiositynow-tclideona/playlist.m3u8?ap=1&app_bundle=REPLACE_ME&app_name=REPLACE_ME&app_store_url=REPLACE_ME&brand_name=TCL&cb=1796666443&channel_name=Curiosity+Now&coppa=0&device%5Bdid%5D=REPLACE_ME&device%5Bdnt%5D=REPLACE_ME&device_make=REPLACE_ME&device_model=REPLACE_ME&gdpr=0&gdpr_consent=0&gender=REPLACE_ME&genre=REPLACE_ME&ic=IAB1-7%2CIAB5%2CIAB15%2CIAB20&ifa_type=REPLACEME&mute=0&network_name=TCL&placement=1&schain=REPLACE_ME&skip=0&url=REPLACE_ME&us_privacy=1YN-
-#EXTINF:-1 tvg-id="" tvg-name="Curiosity NOW EN" tvg-logo="" group-title="Informative",Curiosity NOW EN
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8
 #EXTINF:-1 tvg-id="DE2400001DK" tvg-name="DDR TV-Archiv" tvg-logo="" group-title="Informative",DDR TV-Archiv
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://playout.pegasus.funkechannels.de/api/v1/platforms/019fcd98-a710-7649-840b-7a5fac9dd2b3/platformChannels/01a13ef7-324a-7dca-b5ef-f08136233fa7/master.m3u8?country=de
@@ -3684,10 +3588,6 @@ https://d1vx4007e1im6x.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 #EXTINF:-1 tvg-id="" tvg-name="Military Heroes" tvg-logo="" group-title="Informative",Military Heroes
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg00276-amg00276c5-vizio-us-4059.playouts.now.amagi.tv/playlist/amg00276-aetelevisionnetworksfast-militaryheroes-vizious/playlist.m3u8?did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&dnt=%7bDNT%7d&coppa=%7bCOPPA%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&skip=%7bSKIPPABLE%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDI4NzUyMjkwMX0
-#EXTINF:-1 tvg-id="Military.History.Channel.us2" tvg-name="Military History" tvg-logo="" group-title="Informative",Military History
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=http://bhoomtv.org/
-https://frndly.keralive.workers.dev/v1/manifest/840a24ccd7c75076211d060179b3ad0c64fdc6ca/militaryhistory_live_nr/b5743b11-8438-4785-9975-0ad41f09c0cd/1.m3u8
 #EXTINF:-1 tvg-id="DEBA1500009ZY" tvg-name="Moconomy" tvg-logo="" group-title="Informative",Moconomy
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://playout.pegasus.funkechannels.de/api/v1/platforms/019fcd98-a710-7649-840b-7a5fac9dd2b3/platformChannels/01a0f6a8-b251-7118-9904-1447fdfcd3b0/master.m3u8?country=de
@@ -3730,9 +3630,6 @@ https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-8t1fwm0w9ukwo.m3u8?ads.ssai_
 #EXTINF:-1 tvg-id="" tvg-name="Naija Gold Reels" tvg-logo="" group-title="Informative",Naija Gold Reels
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://streams2.sofast.tv/WiseM3U8_11/sofast/cleanhls/master.m3u8
-#EXTINF:-1 tvg-id="NASATV.us" tvg-name="NASA TV" tvg-logo="" tvg-language="eng" group-title="Informative",NASA TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://ee119c17e6ed643893ff6ae377fe0693.7wzuvg.channel-assembly.mediatailor.us-east-1.amazonaws.com/v1/channel/NASAPrime/NASAPlus.m3u8
 #EXTINF:-1 tvg-id="NASATVISSViews.us" tvg-name="NASA TV ISS Views" tvg-logo="" group-title="Informative",NASA TV ISS Views
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cloud.858it-cast.workers.dev/iss.m3u8
@@ -3925,9 +3822,6 @@ https://s13host4.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60
 #EXTINF:-1 tvg-id="LN_C34083CA-9A5E-4ED4-AB94-61145D1E3496" tvg-name="Skull Bound TV" tvg-logo="" group-title="Informative",Skull Bound TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://s8host2.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config10/d/4ED8XTE593KMEMESRFIH/hls3/now,-1m/m.m3u8?ads.ic=IAB1-7&ads.provider=Carbon%20TV&ads.rating=TVPG&ads.vast_id=SCA100&ads.channel_name=Skull%20Bound%20TV&ads.content_genre=Adventure%2CSports%2CTravel&ads.content_series=Alaska%20Moose%20Quest%20Part%201&width=1920&app_version=0.0.0&ccpa_us_privacy=1YNY&device_devicetype=desktop_web&height=1080&ip_addr=187.14.239.54&page_url=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ua=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.cdnhost=s8host2.localnow.api.cms.amdvids.com&ads.playbackid=C34083CA-9A5E-4ED4-AB94-61145D1E3496&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=C34083CA-9A5E-4ED4-AB94-61145D1E3496&ads.n4=content_name&ads.v4=Skull%20Bound%20TV&ads.n21=channel_brand_id&ads.v21=AMDB013376&ads.n22=dnt&ads.v22=&ads.n23=did&ads.v23=&ads.n24=content_provider&ads.v24=skull-bound-tv&ads.n25=content_custom_1_param&ads.v25=C34083CA-9A5E-4ED4-AB94-61145D1E3496&ads.n26=w&ads.v26=1920&ads.n27=url&ads.v27=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n28=channel_title&ads.v28=Skull%20Bound%20TV&ads.n29=ip&ads.v29=187.14.239.54&ads.n30=channel_company_id&ads.v30=AMDP500264&ads.n31=cust_devicename&ads.v31=desktop_web&ads.n32=pos&ads.v32=midroll&ads.n33=content_type&ads.v33=channel&ads.n34=channel_ext_id&ads.v34=&ads.n35=channel_language&ads.v35=en&ads.n36=app_name&ads.v36=&ads.n37=ifa_type&ads.v37=&ads.n38=content_custom_2_param&ads.v38=AMDB013376&ads.n39=channel_name&ads.v39=Skull%20Bound%20TV&ads.n40=device_model&ads.v40=&ads.n41=ua&ads.v41=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n42=channel_corp&ads.v42=SotalCloud%20INC&ads.n43=gpp&ads.v43=&ads.n44=app_bundle&ads.v44=&ads.n45=content_custom_3_param&ads.v45=channel&ads.n46=channel_id&ads.v46=C34083CA-9A5E-4ED4-AB94-61145D1E3496&ads.n47=us_privacy&ads.v47=1NYY&ads.n48=app_store_url&ads.v48=&ads.n49=content_producer_name&ads.v49=SotalCloud%20INC&ads.n50=channel_rating&ads.v50=TV-PG&ads.n51=gpp_sid&ads.v51=&ads.n52=channel_genre&ads.v52=Nature&ads.n53=content_livestream&ads.v53=1&ads.n54=network_name&ads.v54=skull-bound-tv&ads.n55=device_type&ads.v55=&ads.n56=h&ads.v56=1080&ads.n57=device_make&ads.v57=&ads.n58=app_version&ads.v58=0.0.0
-#EXTINF:-1 tvg-id="sony.bbc.earth.hd" tvg-name="Sony BBC BBC Earth HD" tvg-logo="" tvg-language="eng" group-title="Informative",Sony BBC BBC Earth HD
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/339/master.m3u8
 #EXTINF:-1 tvg-id="DE8000012L" tvg-name="Space" tvg-logo="" group-title="Informative",Space
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-qsyz19bu1tcb8.m3u8?ads.ssai_vendor=SSSLIVE&ads.service_id=DE8000012L
@@ -4276,9 +4170,6 @@ https://s1.iptv-24.net/1007/index.m3u8
 #EXTINF:-1 tvg-id="Boomerang.us@SD" tvg-name="Boomerang" tvg-logo="" tvg-language="und" group-title="Kids & Animation",Boomerang
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://23.237.104.106:8080/USA_BOOMERANG/index.m3u8
-#EXTINF:-1 tvg-id="Boomerang.au" tvg-name="Boomerang (Backup 2)" tvg-logo="" tvg-language="und" group-title="Kids & Animation",Boomerang (Backup 2)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://41.205.93.154/BOOMERANG/index.m3u8
 #EXTINF:-1 tvg-id="BotflixKids.us" tvg-name="Botflix Kids" tvg-logo="" tvg-language="eng" group-title="Kids & Animation",Botflix Kids
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://hls.botflix.tv/kids/index.m3u8
@@ -4404,9 +4295,6 @@ http://88.212.7.14/live/disney_channel_hun/index.m3u8
 #EXTINF:-1 tvg-id="DisneyChannelEMEA.uk" tvg-name="Disney Channel EMEA" tvg-logo="" tvg-language="eng" group-title="Kids & Animation",Disney Channel EMEA
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://5.57.74.130/Disney/index.m3u8
-#EXTINF:-1 tvg-id="Disney.International.HD.in" tvg-name="Disney International HD English" tvg-logo="" tvg-language="eng" group-title="Kids & Animation",Disney International HD English
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1628/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Disney Jr-Ixp" tvg-logo="" group-title="Kids & Animation",Disney Jr-Ixp
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://138.59.177.78:9999/play/a00o/index.m3u8
@@ -4455,9 +4343,6 @@ https://ebsonairios.ebs.co.kr/groundwavetablet500k/tablet500k/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="El Príncipe del Rap" tvg-logo="" group-title="Kids & Animation",El Príncipe del Rap
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Mobile Safari/537.36
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/357.m3u8
-#EXTINF:-1 tvg-id="EpicKids.in@SD" tvg-name="Epic Kids" tvg-logo="" tvg-language="hin" group-title="Kids & Animation",Epic Kids
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/309/master.m3u8
 #EXTINF:-1 tvg-id="EpicKids.in" tvg-name="Epic Kids (Backup 1)" tvg-logo="" group-title="Kids & Animation",Epic Kids (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8
@@ -4470,9 +4355,6 @@ https://jansonmedia-kidstv-1-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="eSportsMaxTV.ve@SD" tvg-name="eSports Max TV" tvg-logo="" group-title="Kids & Animation",eSports Max TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cdnlive.klicgo.net/esportsmax/live/playlist_dvr.m3u8
-#EXTINF:-1 tvg-id="ts1340" tvg-name="ETV Bal Bharat" tvg-logo="" tvg-language="ben" group-title="Kids & Animation",ETV Bal Bharat
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/204/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Extrema TV Kids" tvg-logo="" group-title="Kids & Animation",Extrema TV Kids
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://627bb251f23c7.streamlock.net:444/ExtremaKids/ExtremaKids/chunklist_w2080807848.m3u8
@@ -4970,9 +4852,6 @@ https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da6
 #EXTINF:-1 tvg-id="SonyYay.in" tvg-name="Sony Yay! (Backup 2)" tvg-logo="" group-title="Kids & Animation",Sony Yay! (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://zindisorani.zaroktv.com.tr/hls/stream.m3u8
-#EXTINF:-1 tvg-id="Sony.yay.in" tvg-name="Sony Yay! Hindi" tvg-logo="" tvg-language="eng" group-title="Kids & Animation",Sony Yay! Hindi
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/325/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Space Toon Tr" tvg-logo="" tvg-language="eng" group-title="Kids & Animation",Space Toon Tr
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://live-tr-next.spacetoongo.com/ST_TR_NEXT/hls/h7qefeiwfbjn1.m3u8
@@ -5213,9 +5092,6 @@ https://18f2fbf906cb473e8adbe37026e7e27f.mediatailor.us-east-1.amazonaws.com/v1/
 #EXTINF:-1 tvg-id="" tvg-name="Amc Ua" tvg-logo="" group-title="English Movies",Amc Ua
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/4248/stream.m3u8
-#EXTINF:-1 tvg-id="ZEE.ANMOL.CINEMA.in" tvg-name="Anmol Cinema" tvg-logo="" tvg-language="eng" group-title="English Movies",Anmol Cinema
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1535/master.m3u8
 #EXTINF:-1 tvg-id="ARTFLIXMovieClassics.us@SD" tvg-name="ARTFLIX Movie Classics" tvg-logo="" tvg-language="eng" group-title="English Movies",ARTFLIX Movie Classics
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amogonetworx-artflix-1-nl.samsung.wurl.tv/playlist.m3u8
@@ -5330,13 +5206,6 @@ https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae04
 #EXTINF:-1 tvg-id="HallmarkMoviesMore.us" tvg-name="Hallmark Movies & More (Backup 3)" tvg-logo="" tvg-language="eng" group-title="English Movies",Hallmark Movies & More (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://pb-clwlfvkqpn19r.akamaized.net/Hallmark_Movies_&_More.m3u8
-#EXTINF:-1 tvg-id="HallmarkMystery.us@East" tvg-name="Hallmark Mystery" tvg-logo="" group-title="English Movies",Hallmark Mystery
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://41.205.93.154/HALLMARK/index.m3u8
-#EXTINF:-1 tvg-id="HBO.br" tvg-name="HBO" tvg-logo="" group-title="English Movies",HBO
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
-#EXTVLCOPT:http-referrer=https://cool-tv.net/
-https://thor1.syndula001.cfd/h1/usergendx172s9rnd.m3u8
 #EXTINF:-1 tvg-id="custom.hbo2" tvg-name="HBO 2" tvg-logo="" tvg-language="eng" group-title="English Movies",HBO 2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://45.228.234.30:16000/play/a009/index.m3u8
@@ -5514,10 +5383,6 @@ https://fd18f1cadd404894a31a3362c5f319bd.mediatailor.us-east-1.amazonaws.com/v1/
 #EXTINF:-1 tvg-id="" tvg-name="Sci-Fi Rakuten" tvg-logo="" group-title="English Movies",Sci-Fi Rakuten
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg00609-amg00609c5-rakuten-uk-3764.playouts.now.amagi.tv/master.m3u8
-#EXTINF:-1 tvg-id="Showtime.us" tvg-name="Showtime" tvg-logo="" group-title="English Movies",Showtime
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
-#EXTVLCOPT:http-referrer=https://cool-tv.net/
-https://thor1.syndula001.cfd/schi1/usergendxn430rnd.m3u8
 #EXTINF:-1 tvg-id="ShowtimeFamilyZone.us" tvg-name="Showtime Family Zone" tvg-logo="" tvg-language="eng" group-title="English Movies",Showtime Family Zone
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/index.m3u8
@@ -5557,21 +5422,12 @@ https://61fc4f1a40a342daa23f92141853b7b4.mediatailor.us-east-1.amazonaws.com/v1/
 #EXTINF:-1 tvg-id="" tvg-name="Sphere by Lionsgate¸" tvg-logo="" group-title="English Movies",Sphere by Lionsgate¸
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-ID/sphere_by_lionsgate_8d6be540.m3u8
-#EXTINF:-1 tvg-id="JALSHA.MOVIES.HD.in" tvg-name="Star Jhalsha Movies HD" tvg-logo="" tvg-language="eng" group-title="English Movies",Star Jhalsha Movies HD
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1335/master.m3u8
 #EXTINF:-1 tvg-id="6966c2e1-b5be-4a97-aaa2-634857e5b7b4" tvg-name="Star Movies" tvg-logo="" group-title="English Movies",Star Movies
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/chunklist_b2628000.m3u8
 #EXTINF:-1 tvg-id="StarMovies.in" tvg-name="Star Movies (Backup 1)" tvg-logo="" group-title="English Movies",Star Movies (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://c0.cdn.trinity-tv.net/stream/nh9u54a7sfnc2hwzxr2zwykwkqm43bgyyzsm68ybbbnjei8kytwcgs3zm5gnw5c6efa5gr3fadzqe686w8gj2eaehrj89wvujvqza3kez78dtknwbbmnqf79yygmqqg7e9pnc3i3bpywjkiqrwke94yf.m3u8
-#EXTINF:-1 tvg-id="STAR.MOVIES.HD.in" tvg-name="Star Movies (Backup 2)" tvg-logo="" tvg-language="eng" group-title="English Movies",Star Movies (Backup 2)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1209/master.m3u8
-#EXTINF:-1 tvg-id="star.utsav.movies" tvg-name="Star Utsav Movies" tvg-logo="" tvg-language="eng" group-title="English Movies",Star Utsav Movies
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1023/master.m3u8
 #EXTINF:-1 tvg-id="Starz.us@West" tvg-name="Starz" tvg-logo="" tvg-language="und" group-title="English Movies",Starz
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8
@@ -5611,15 +5467,9 @@ https://cdn.whiplash.cc/whiplash-cinema/index.m3u8
 #EXTINF:-1 tvg-id="678aa104680721c77c506746" tvg-name="☆ The Walking Dead by AMC (vᴘɴ )" tvg-logo="" group-title="English Movies",☆ The Walking Dead by AMC (vᴘɴ )
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg01822-amc-amg01822c1-lg-br-8375.playouts.now.amagi.tv/playlist/amg01822-amcnetworkslatinamericallcfast-thewalkingdeadbyamcbr-lgbr/playlist.m3u8
-#EXTINF:-1 tvg-id="and.PICTURES.in" tvg-name="&pictures" tvg-logo="" tvg-language="eng" group-title="English Entertainment",&pictures
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1579/master.m3u8
 #EXTINF:-1 tvg-id="and.TV.us2" tvg-name="&TV HD • Uk" tvg-logo="" group-title="English Entertainment",&TV HD • Uk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://285abc3a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQW5kVFZfSExT/playlist.m3u8
-#EXTINF:-1 tvg-id="and.xplor" tvg-name="&Xplor HD" tvg-logo="" tvg-language="eng" group-title="English Entertainment",&Xplor HD
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1580/master.m3u8
 #EXTINF:-1 tvg-id="6a1610bebdf296985fd95603-63eecb32ac23d1ee072087cb" tvg-name="123Go!" tvg-logo="" group-title="English Entertainment",123Go!
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-63eecb32ac23d1ee072087cb/?X-Plex-Token=z-DQLtECWF7M-CHxeckw
@@ -5828,9 +5678,6 @@ https://amg26268-amg26268c5-freelivesports-emea-8263.playouts.now.amagi.tv/playl
 #EXTINF:-1 tvg-id="AbsoluteRealitybyWETV.us" tvg-name="Absolute Reality by WE TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Absolute Reality by WE TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="and.tv.hd" tvg-name="Abu Surra TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Abu Surra TV
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1574/master.m3u8
 #EXTINF:-1 tvg-id="ACCDigitalNetwork.us" tvg-name="ACC Digital Network" tvg-logo="" tvg-language="eng" group-title="English Entertainment",ACC Digital Network
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://d53csymoczzde.cloudfront.net/ACC_Digital_Network.m3u8
@@ -6224,9 +6071,6 @@ https://live-anandtv.anandmedia.net/anandtvapp/anandtv/index.m3u8
 #EXTINF:-1 tvg-id="premiumtv.usa.ancient_aliens" tvg-name="Ancient Aliens" tvg-logo="" group-title="English Entertainment",Ancient Aliens
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://4c4558f5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQW5jaWVudEFsaWVuc19ITFM/playlist.m3u8?ads.wurl_channel=1852&ads.wurl_name=AncientAliens&ads.coppa=0&ads.psid=%7bADID%7d&ads.targetopt=%7bTARGETOPT%7d&ads.us_privacy=%7bUSPRIVACY%7d&ads.ifa_type=%7bIFATYPE%7d&ads.lmt=%7bLMT%7d&ads.app_bundle=%7bAPP_BUNDLE%7d&ads.app_name=%7bAPP_NAME%7d&ads.app_store_url=%7bAPP_STORE_URL%7d&ads.url=%7bDOMAIN%7d&ads.w=%7bWIDTH%7d&ads.h=%7bHEIGHT%7d&ads.device_make=%7bDEVICE_MAKE%7d&ads.vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&ads.vizdartoken=eyJhdWQiOiI5OCIsIndmcGNpZCI6NDk5NjE0MjEyOX0
-#EXTINF:-1 tvg-id="AngelTV.in" tvg-name="Angel TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Angel TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.pishow.tv/ott/live/453/master.m3u8
 #EXTINF:-1 tvg-id="AngelTVAfrica.in" tvg-name="Angel TV Africa" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Angel TV Africa
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://janya-digimix2.akamaized.net/africa/ngrp:angelafrica_all/playlist.m3u8
@@ -6254,9 +6098,6 @@ https://cdn.pishow.tv/ott/live/993/master.m3u8
 #EXTINF:-1 tvg-id="AnjanTV.in" tvg-name="Anjan TV (Backup 1)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Anjan TV (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://fta.ektv.in/live/20/master.m3u8
-#EXTINF:-1 tvg-id="ZEE.ANMOL.in" tvg-name="Anmol TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Anmol TV
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1534/master.m3u8
 #EXTINF:-1 tvg-id="AntiquesRoadTrip.us" tvg-name="Antiques Road Trip (Backup 1)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Antiques Road Trip (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg02333-pbs-amg02333c5-samsung-nz-2440.playouts.now.amagi.tv/PBSD-AntiquesRoadTripSF-samsung/playlist.m3u8
@@ -6721,10 +6562,6 @@ https://5ed325193d4e1.streamlock.net:444/LiveTV/BTVHD/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Beatpapo" tvg-logo="" group-title="English Entertainment",Beatpapo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://Stmv1.samcast.com.br/beatpapo/beatpapo/playlist.m3u8
-#EXTINF:-1 tvg-id="BeritaRTM.my" tvg-name="Berita RTM" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Berita RTM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://rtm-player.glueapi.io/
-https://d25tgymtnqzu8s.cloudfront.net/smil:berita/playlist.m3u8?id=5
 #EXTINF:-1 tvg-id="BestActionTV.intl" tvg-name="Best Action TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Best Action TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/9a4a5412-ca99-48d3-9013-d1811b95b9d2/manifest.m3u8
@@ -8046,9 +7883,6 @@ https://amg01529-defiancetv-defiancemedia-glewed-tre8x.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="6ee63b23-4b38-4840-810e-b13a2c35f84c" tvg-name="Delaware" tvg-logo="" group-title="English Entertainment",Delaware
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://video.deldot.gov/live/WTMC1380.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="ibtv.us" tvg-name="Denton Television" tvg-logo="" group-title="English Entertainment",Denton Television
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.dtvusa.com/dtv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="DerTV.uk@SD" tvg-name="Der TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Der TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://stream.berosat.live/hls/der-tv/der-tv.m3u8
@@ -8425,12 +8259,6 @@ https://estrellatv-roku.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="EstrellaTV.us" tvg-name="Estrella TV (Backup 9)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Estrella TV (Backup 9)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://estrellatv-glewed.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="Eurochannel.uk@SD" tvg-name="Eurochannel" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Eurochannel
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-http://45.186.240.164:9000/stream/54/index.m3u8
-#EXTINF:-1 tvg-id="Eurochannel.uk" tvg-name="Eurochannel (Backup 1)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Eurochannel (Backup 1)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://45.186.240.164:9000/stream/54/index.m3u8
 #EXTINF:-1 tvg-id="643054b1fc3be59477853717-60089d90f682a3002c348299" tvg-name="Euronews" tvg-logo="" group-title="English Entertainment",Euronews
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://epg.provider.plex.tv/library/parts/643054b1fc3be59477853717-60089d90f682a3002c348299/?X-Plex-Token=fh-sZQrCNqyEw7SARndx
@@ -8796,9 +8624,6 @@ https://amg00488-foxdigital-fox13seattlekcpq-vizious-a31ok.amagi.tv/playlist/amg
 #EXTINF:-1 tvg-id="Fox.us" tvg-name="Fox (Backup 2)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Fox (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg01438-amg01438c10-vizio-us-10896.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="Fox.us" tvg-name="Fox (Backup 20)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Fox (Backup 20)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://amg00488-foxdigital-amg00488c2-vizio-us-898.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox10ksazphoenix-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="Fox.us" tvg-name="Fox (Backup 3)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Fox (Backup 3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg01438-amg01438c37-vizio-us-10912.playouts.now.amagi.tv/playlist.m3u8
@@ -9181,9 +9006,6 @@ https://d2icntm6fhxrry.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 #EXTINF:-1 tvg-id="" tvg-name="Good Idea TV (GTV) - USA Thai (Estados Unidos da América)" tvg-logo="" group-title="English Entertainment",Good Idea TV (GTV) - USA Thai (Estados Unidos da América)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://stream1.ai-net.net:1935/gtv1/_definst_/smil:gtv.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="GoodNewsTV.in" tvg-name="GoodNews TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",GoodNews TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://cdn.pishow.tv/ott/live/1413/master.m3u8
 #EXTINF:-1 tvg-id="GospelTruthTV.us" tvg-name="Gospel Truth TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Gospel Truth TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://na.linear.zype.com/bf94f9f4-383c-40e0-9d49-279a4f33ab8d/f29b8836-d990-4c8d-b421-192a8f43edc4-zype/manifest.m3u8
@@ -9436,9 +9258,6 @@ http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/37.m3u8
 #EXTINF:-1 tvg-id="auto.history.geo" tvg-name="History-Geo" tvg-logo="" group-title="English Entertainment",History-Geo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://csm-e-nineext2au-eb.bln1.yospace.com/csm/extlive/nnaprd01,prod-fast-channels-history2-nsa.m3u8
-#EXTINF:-1 tvg-id="HLN.us" tvg-name="HLN" tvg-logo="" tvg-language="eng" group-title="English Entertainment",HLN
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://23.237.104.106:8080/USA_HLN/index.m3u8
 #EXTINF:-1 tvg-id="HMIPROMZNEWS.us" tvg-name="HMI PROMZ NEWS" tvg-logo="" tvg-language="eng" group-title="English Entertainment",HMI PROMZ NEWS
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://video1.getstreamhosting.com:1936/8326/8326/playlist.m3u8
@@ -9621,12 +9440,6 @@ https://streaming.onnethn.com/HTV/playlist.m3u8
 #EXTINF:-1 tvg-id="HudaTV.eg" tvg-name="Huda TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Huda TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Hum-Kisi-Se-Kam-Nahin" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Hum-Kisi-Se-Kam-Nahin
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/79b9249b00bfb62134d636ee8e40b8b0d356a22c2e2608e338bdaac32e76f76e/2/hls/h264_high.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Humko_Tumse_Pyar_Hai" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Humko_Tumse_Pyar_Hai
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/2f6bf7d45abd7a58a927a43b8822987239663a2d00a943718f783d1dfcaea308/2/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="Hungry.us" tvg-name="Hungry" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Hungry
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://dos35knl8v49a.cloudfront.net/v1/food/samsungheadend_us/latest/main/hls/playlist.m3u8
@@ -9705,9 +9518,6 @@ https://tv.ihypnosis.org.uk/live/index.m3u8
 #EXTINF:-1 tvg-id="IIPCTV.ca" tvg-name="IIPC TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",IIPC TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://rpn.bozztv.com/dvrfl03/iipctv/index.m3u8
-#EXTINF:-1 tvg-id="IIPCTV.ca" tvg-name="IIPC TV (Backup 2)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",IIPC TV (Backup 2)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://uni10rtmp.tulix.tv/iipctv/iipctv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="ImpactNetwork.us" tvg-name="Impact Network" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Impact Network
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://edge1.lifestreamcdn.com/live/impactroku1/index.m3u8
@@ -10080,9 +9890,6 @@ https://s10host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60
 #EXTINF:-1 tvg-id="KungFuPlus.intl" tvg-name="Kung Fu+" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Kung Fu+
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/06862a07-6a92-4b4d-abc3-5fea131713b5/manifest.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Kunwara" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Kunwara
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/f962d396af125802abbb82832af18b7344485cde1d6cbf094dec420e10c319bf/2/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="KVTNDT251.us" tvg-name="KVTN-DT 25.1" tvg-logo="" tvg-language="eng" group-title="English Entertainment",KVTN-DT 25.1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://jk3lzkn4lw79-hls-live.5centscdn.com/VTN2/bcaafe9ad8d42834b08e762ac58596b8.sdp/playlist.m3u8
@@ -10146,9 +9953,6 @@ https://amg02393-awpg-amg02393c9-samsung-fr-5245.playouts.now.amagi.tv/playlist/
 #EXTINF:-1 tvg-id="" tvg-name="Leadstory News (AU) Geo" tvg-logo="" group-title="English Entertainment",Leadstory News (AU) Geo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg02703-leadstory-amg02703c16-lg-au-3151.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Legendary Amazons (English Dubbed)" tvg-logo="" group-title="English Entertainment",Legendary Amazons (English Dubbed)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/7cea93a5d128db7ce83703c361dea021/1/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="Legislative Assembly of Ontario" tvg-name="Legislative Assembly of Ontario" tvg-logo="" group-title="English Entertainment",Legislative Assembly of Ontario
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://origin-http-delivery.isilive.ca/live/_definst_/ontla/house-en/playlist.m3u8
@@ -10236,9 +10040,6 @@ https://vid.hls.protv.ro/liveibu5/liveibu5_highw/index.m3u8?1
 #EXTINF:-1 tvg-id="LIVExLIVE.us@SD" tvg-name="LIVExLIVE" tvg-logo="" tvg-language="eng" group-title="English Entertainment",LIVExLIVE
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://livestream.liveone.com/lc1/p1.m3u8
-#EXTINF:-1 tvg-id="LLBNHisWord.us" tvg-name="LLBN His Word" tvg-logo="" tvg-language="eng" group-title="English Entertainment",LLBN His Word
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://brightstar-hisword-pull-secure.akamaized.net/brightstarhisword/stream.m3u8
 #EXTINF:-1 tvg-id="LN24SA.za" tvg-name="LN24SA" tvg-logo="" tvg-language="eng" group-title="English Entertainment",LN24SA
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cdnstack.internetmultimediaonline.org/ln24/ln24.stream/playlist.m3u8
@@ -10914,9 +10715,6 @@ https://6b88cde9.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 #EXTINF:-1 tvg-id="" tvg-name="Los Heat TV | US" tvg-logo="" group-title="English Entertainment",Los Heat TV | US
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://mdstrm.com/video/631f6f0fe4eba7082bc551ad.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="" tvg-name="Love Birds (English)" tvg-logo="" group-title="English Entertainment",Love Birds (English)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/5d29994ac18529a7ca9340902680ec38/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="LoveNature.ca" tvg-name="Love Nature (Backup 1)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Love Nature (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://bamus-klowdtv.amagi.tv/playlist.m3u8
@@ -10975,9 +10773,6 @@ https://connection3-ent-nz.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="MaEzerSemayTV.us" tvg-name="MaEzer Semay TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",MaEzer Semay TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://vdo6.instainternet.com:3950/live/uzbtmfpnlive.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Magadheera" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Magadheera
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/e1d9d4d4a7118a19f4af359db7c021e9/2/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="MagellanTVNow.us" tvg-name="MagellanTV Now" tvg-logo="" tvg-language="eng" group-title="English Entertainment",MagellanTV Now
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://pb-5evqkeieu3o6d.akamaized.net/Magellan_TV_Now.m3u8
@@ -11256,9 +11051,6 @@ https://cdnbarinas.tvzamora.com/mtv/index.m3u8
 #EXTINF:-1 tvg-id="MTVLatinAmerica.us" tvg-name="MTV Latin America (Backup 2)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",MTV Latin America (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://streaming.onnethn.com/MTV/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Mujhse_Shadi_Karogi" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Mujhse_Shadi_Karogi
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/7cc2de2950de1d31317f6e2c18c0a635f2e5e06025b17b9138f9e93332ab0b4c/4/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="premiumtv.canada.murdoch_mysteries" tvg-name="Murdoch Mysteries" tvg-logo="" group-title="English Entertainment",Murdoch Mysteries
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg00654-itv-amg00654c45-vizio-us-10993.playouts.now.amagi.tv/playlist/amg00654-itvstudiosfast-murdochmysteries-vizious/playlist.m3u8?app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&dnt=%7bDNT%7d&did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&coppa=%7bCOPPA%7d&skip=%7bSKIPPABLE%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDczOTM5NjU0M30
@@ -11634,10 +11426,6 @@ https://pb-we3ltka9xobj6.akamaized.net/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="NFL·Cbs" tvg-logo="" group-title="English Entertainment",NFL·Cbs
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://85.237.89.160:9590/usa-s/CBS/index.m3u8
-#EXTINF:-1 tvg-id="NHK 综合 (NHK综合 官方日语)" tvg-name="NHK Educational TV" tvg-logo="" group-title="English Entertainment",NHK Educational TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
-#EXTVLCOPT:http-referrer=https://mov3.co/
-https://nhk4.mov3.co/hls/nhk.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="NHK General TV JOJG-DTV" tvg-logo="" group-title="English Entertainment",NHK General TV JOJG-DTV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://tv-stream-test.daydreamer-json.cc/fe8bf835820fb530467f75a9cb761504/master.m3u8
@@ -11869,10 +11657,6 @@ https://5d12bc59c4748.streamlock.net/redirect/ocnbroadcasting.com/ocnbroadcastin
 #EXTINF:-1 tvg-id="OdishaTV.in" tvg-name="Odisha TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Odisha TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cdn.pishow.tv/ott/live/1600/master.m3u8
-#EXTINF:-1 tvg-id="Okey.my" tvg-name="Okey" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Okey
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://rtm-player.glueapi.io/
-https://d25tgymtnqzu8s.cloudfront.net/smil:okey/playlist.m3u8?id=3
 #EXTINF:-1 tvg-id="" tvg-name="Old West TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Old West TV
 #EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 9; S905X Build/PPR1.180610.011
 https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/bf60136255a54bf2893be4b07d65cf8b/playlist.m3u8?device_model=LiveTV-OPEN-MARKET&app_version=2.31.00_11429b2_250909&network_name=tinykernel&app_domain=tcl.com&app_cat=IAB1-22&dnt=1&TDID=LiveTV-OPEN-MARKET&gdpr=0&app_name=LiveTV&device_make=&coppa=0&app_bundle=com.tcl.livetv&app_store_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.tcl.livetv&us_privacy=1---&GdprConsent=&ifa_type=aaid&did=b3f9d1a6-728c-4e5b-9a4d-f1c2b3a4e5f6
@@ -12320,9 +12104,6 @@ https://hls.rahenejat.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="RainbowRuby.us" tvg-name="Rainbow Ruby" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Rainbow Ruby
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://dt9mwqwe98q7o.cloudfront.net/master.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Raju-Ban-Gaya-Gentleman" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Raju-Ban-Gaya-Gentleman
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/6fbe9914c6404e341b0ca570c64314bc/4/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="RallyTV.us@SD" tvg-name="Rally TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Rally TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8
@@ -12500,9 +12281,6 @@ https://wurlrifftrax.global.transmit.live/hls/68222b9cbe836edbe6f39e74/playlist.
 #EXTINF:-1 tvg-id="RightNowTV.us" tvg-name="Right Now TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Right Now TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://2-fss-1.streamhoster.com/pl_154/amlst:205448-2145652/rightnowtv.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Rishtey" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Rishtey
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/ddfe793559002a3ef14eaffc1251a47f353704f83fc69af51f7855bcb9c275a6/2/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Ritlive" tvg-logo="" group-title="English Entertainment",Ritlive
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://acesso.ecast.site:3648/live/ritlive.m3u8
@@ -12656,9 +12434,6 @@ https://watch.sardius.media/channels/Ea867F3e1F56B06/site_8D363D13Eb/live.m3u8
 #EXTINF:-1 tvg-id="SBNTVInternational.us" tvg-name="SBN TV International" tvg-logo="" tvg-language="eng" group-title="English Entertainment",SBN TV International
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://watch.sardius.media/channels/Ea867F3e1F56B06/site_09a4778E89/live.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Sbtmutum" tvg-logo="" group-title="English Entertainment",Sbtmutum
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8
 #EXTINF:-1 tvg-id="SCCurrents.us" tvg-name="SC Currents" tvg-logo="" tvg-language="eng" group-title="English Entertainment",SC Currents
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://reflect-communitytv.cablecast.tv/live-5/live/stream-3/live.m3u8
@@ -12767,9 +12542,6 @@ https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/5268ee9185d
 #EXTINF:-1 tvg-id="" tvg-name="Smart Healthy Green Living (AU) Geo" tvg-logo="" group-title="English Entertainment",Smart Healthy Green Living (AU) Geo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg16109-shgliving-amg16109c1-lg-au-2093.playouts.now.amagi.tv/playlist/amg16109-shglivingnetwork-smarthealthygreenliving-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="SmartLifeStyleTV.us" tvg-name="Smart LifeStyle TV" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Smart LifeStyle TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://brightstar-sls-pull-secure.akamaized.net/brightstarsls/stream.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Smil:Tvmana English.Smil" tvg-logo="" group-title="English Entertainment",Smil:Tvmana English.Smil
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://w1.manasat.com/tvmana-english/smil:tvmana-english.smil/playlist.m3u8
@@ -12797,15 +12569,9 @@ https://cdnbarinas.tvzamora.com/sony/index.m3u8
 #EXTINF:-1 tvg-id="Sony.Cine.us" tvg-name="Sony Cine" tvg-logo="" group-title="English Entertainment",Sony Cine
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://a-cdn.klowdtv.com/live1/cine_720p/chunks.m3u8
-#EXTINF:-1 tvg-id="set" tvg-name="Sony Entertainment Television" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Sony Entertainment Television
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/282/master.m3u8
 #EXTINF:-1 tvg-id="SonyMoviesLatinAmerica.us" tvg-name="Sony Movies Latin America" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Sony Movies Latin America
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cdnbarinas.tvzamora.com/sonymovies/index.m3u8
-#EXTINF:-1 tvg-id="sony.sab" tvg-name="Sony SAB" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Sony SAB
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/285/master.m3u8
 #EXTINF:-1 tvg-id="SpaceLivepoweredbysen.uk" tvg-name="Space Live powered by sen" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Space Live powered by sen
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://linear-1224.frequency.stream/dist/lg-uk/1224/hls/master/playlist.m3u8
@@ -12872,9 +12638,6 @@ https://cdnbarinas.tvzamora.com/starchannel/index.m3u8
 #EXTINF:-1 tvg-id="StarChannelLatinAmerica.us" tvg-name="Star Channel Latin America (Backup 2)" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Star Channel Latin America (Backup 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/51.m3u8
-#EXTINF:-1 tvg-id="STAR.UTSAV.in" tvg-name="Star Utsav" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Star Utsav
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1045/master.m3u8
 #EXTINF:-1 tvg-id="StarWorldMiddleEast.ae" tvg-name="Star World Middle East" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Star World Middle East
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://85.237.89.159:3342/ar-s/STAR-World-HD/index.m3u8
@@ -13307,9 +13070,6 @@ https://dash3.antik.sk/live/test_cgtn_arb_tizen/playlist.m3u8
 #EXTINF:-1 tvg-id="TeveVidaNetwork.us" tvg-name="Teve Vida Network" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Teve Vida Network
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://5bf8041cb3fed.streamlock.net/Tevevida/Tevevida/.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Texas-Chainsaw" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Texas-Chainsaw
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/5711146add3c46a824fc8e0f3103eea241ec46ce97187e5f86f97c77a4d54670/1/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="That's ROCK" tvg-logo="" tvg-language="eng" group-title="English Entertainment",That's ROCK
 #EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 9; S905X Build/PPR1.180610.011
 https://amg01076-lightning-amg01076c3-tcl-us-2445.playouts.now.amagi.tv/playlist/amg01076-lightning-now90s-tclus/playlist.m3u8?device_model=LiveTV-OPEN-MARKET&app_version=2.31.00_11429b2_250909&network_name=tinykernel&app_domain=tcl.com&app_cat=IAB1-22&dnt=1&TDID=LiveTV-OPEN-MARKET&gdpr=0&app_name=LiveTV&device_make=&coppa=0&app_bundle=com.tcl.livetv&app_store_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.tcl.livetv&us_privacy=1---&GdprConsent=&ifa_type=aaid&did=b3f9d1a6-728c-4e5b-9a4d-f1c2b3a4e5f6
@@ -14319,9 +14079,6 @@ https://stmv.webtvninjas.com.br/webtvni1/webtvni1/playlist.m3u8
 #EXTINF:-1 tvg-id="WeedsNurseJackie.us" tvg-name="Weeds & Nurse Jackie" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Weeds & Nurse Jackie
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg00353-amg00353c38-vizio-us-10595.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Welcome" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Welcome
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://d3sgzbosmwirao.cloudfront.net/video/49d6b5d72b0190414b1de362cd3cbe810b2aceb645d9c69e9be7f4802172bd4d/2/hls/h264_high.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Welcome Home (US) Geo" tvg-logo="" group-title="English Entertainment",Welcome Home (US) Geo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://amg00136-wbd-amg00136c9-lg-us-1935.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-warnerbrostvwelcomehome-lgus/playlist.m3u8
@@ -14580,9 +14337,6 @@ https://536ec699.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3
 #EXTINF:-1 tvg-id="ZeeUPUK.in" tvg-name="Zee UP UK" tvg-logo="" group-title="English Entertainment",Zee UP UK
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/ZMCL/ZeeUPUttarakhand.m3u8
-#EXTINF:-1 tvg-id="ts382" tvg-name="Zee Zest" tvg-logo="" tvg-language="eng" group-title="English Entertainment",Zee Zest
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1569/master.m3u8
 #EXTINF:-1 tvg-id="ZenLIFEbyStingray.ca@HD" tvg-name="ZenLIFE by Stingray" tvg-logo="" tvg-language="eng" group-title="English Entertainment",ZenLIFE by Stingray
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://lotus.stingray.com/manifest/zenlife-zen001-montreal/samsungtvplus/master.m3u8
@@ -14625,9 +14379,6 @@ https://cdn.pishow.tv/ott/live/1257/master.m3u8
 #EXTINF:-1 tvg-id="CaliforniaMusicChannel.us" tvg-name="California Music Channel (Backup 1)" tvg-logo="" tvg-language="eng" group-title="English Music",California Music Channel (Backup 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cmc-cmctv-cineverse.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="CMCUSACountryMusicChannel.us@SD" tvg-name="CMC-USA Country Music Channel" tvg-logo="" group-title="English Music",CMC-USA Country Music Channel
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hwlive.streamingmediahosting.com/14215-live/0_obd393sh/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="DELUXE MUSIC English" tvg-logo="" group-title="English Music",DELUXE MUSIC English
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8
@@ -15601,15 +15352,6 @@ https://wurl120sports.global.transmit.live/hls/679a907dce42a042c23ace37/v1/stadi
 #EXTINF:-1 tvg-id="StarSports.cn" tvg-name="Star Sports" tvg-logo="" group-title="Sports",Star Sports
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://starsportshindiii.pages.dev/index.m3u8
-#EXTINF:-1 tvg-id="STAR.SPORTS.2.in" tvg-name="Star Sports (Backup 1)" tvg-logo="" tvg-language="eng" group-title="Sports",Star Sports (Backup 1)
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1079/master.m3u8
-#EXTINF:-1 tvg-id="Star.Sports.Khel.in" tvg-name="Star Sports Khel" tvg-logo="" tvg-language="hin" group-title="Sports",Star Sports Khel
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/287/master.m3u8
-#EXTINF:-1 tvg-id="STAR.SPORTS.SELECT.2.in" tvg-name="Star Sports Select" tvg-logo="" tvg-language="eng" group-title="Sports",Star Sports Select
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)
-http://cdn.pishow.tv/live/1315/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Stingray Soccer Anthems [FHD]" tvg-logo="" group-title="Sports",Stingray Soccer Anthems [FHD]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://lotus.stingray.com/manifest/ose-347ads-montreal/samsungtvplus/master.m3u8
@@ -15702,10 +15444,6 @@ https://c9c2f259.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW
 #EXTINF:-1 tvg-id="" tvg-name="Tour Spot TV" tvg-logo="" group-title="Sports",Tour Spot TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://fox.hostlagarto.com:8081/toursporttv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="TR:Tivibu Sport HD" tvg-logo="" group-title="Sports",TR:Tivibu Sport HD
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://mahsunsports53.xyz/
-https://andro.evrenesoglu255.click/checklist/androstreamlivets.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Trace Sport" tvg-logo="" group-title="Sports",Trace Sport
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
@@ -15922,9 +15660,6 @@ https://live.yourtime.tv/hls/stream.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Ziggo Sport HD NL" tvg-logo="" group-title="Sports",Ziggo Sport HD NL
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/2560/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="ช่อง Soccer Channel" tvg-logo="" group-title="Sports",ช่อง Soccer Channel
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-http://202.80.222.20/cdn/iptv/Tvod/001/channel2000144/1024.m3u8
 #EXTINF:-1 tvg-id="premiumtv.international.desimpedidos" tvg-name="☆ Desimpedidos" tvg-logo="" group-title="Sports",☆ Desimpedidos
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cc-vvkv6xjfc6w5v.akamaized.net/ogc/desi/desi.m3u8
@@ -16031,7 +15766,3 @@ http://88.212.7.14/live/prime/index.m3u8
 #EXTINF:-1 tvg-id="RTV.at" tvg-name="RTV" tvg-logo="" group-title="Unclassified",RTV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 http://iptv.rtv-ooe.at/stream.m3u8
-#EXTINF:-1 tvg-id="SATV.tv" tvg-name="Sa TV HD" tvg-logo="" group-title="Unclassified",Sa TV HD
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; Android 11) ExoPlayerLib/2.18.7
-#EXTVLCOPT:http-referrer=https://www.jagobd.com/
-http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/satvoff5666.stream/playlist.m3u8
