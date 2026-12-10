@@ -1,5 +1,5 @@
 """
-TestBot V4 (Full Phase 1–5 + 7-Source Deep Discovery & Mandatory Per-Stream Verification Gate)
+TestBot V4 (Bug-Fixed Full Pipeline + 7-Source Deep Discovery + Mandatory Stream Verification)
 Integrated Modules inside single file:
 1. 7-Channel Deep Source Discovery Engine:
    - IPTV Repository & Fork Discovery
@@ -10,13 +10,15 @@ Integrated Modules inside single file:
    - OTT Website Metadata/API Resolver (AynaOTT, JagoBD, OTT APIs)
    - Git History & Commit Diff Playlist/Stream Extractor
 2. Mandatory Per-Stream Verification Gate (Source != Stream: every candidate stream is individually probed & segment-verified)
-3. Multi-Time Stream Validator (24-hour rolling check history across 3-5 runs to prevent false offline drops)
-4. EPG & Channel Intelligence (iptv-org channels.json + guides.json EPG matching, TVG-ID, language & name enrichment)
-5. Smart Channel Ranking (Availability + Speed + 24h Stability + Source Reliability -> Primary + Backups)
-6. Automatic Recovery System (Pre-run playlist snapshot backup, checkpoint pause/resume, automatic rollback on failure)
-7. Complete Monitoring Dashboard (dashboard_summary.json + README.md live status table with 7 accurate metrics)
+3. Synthesized Scraper Run-ID & Unix Timestamp Sync Guard
+4. Multi-Time Stream Validator (24-hour rolling check history across 3-5 runs to prevent false offline drops)
+5. EPG & Channel Intelligence (iptv-org channels.json + guides.json EPG matching, TVG-ID, language & name enrichment)
+6. Smart Channel Ranking (Availability + Speed + 24h Stability + Source Reliability -> Primary + Backups)
+7. Automatic Recovery System (Pre-run playlist snapshot backup, checkpoint pause/resume, automatic rollback on failure)
+8. Complete Monitoring Dashboard (dashboard_summary.json + README.md live status table with 7 accurate metrics)
 """
 import base64
+from datetime import datetime
 import json
 import os
 import re
@@ -46,9 +48,9 @@ MISSING_CUSTOM_FILE = Path("missing_custom.txt")
 CUSTOM_CHANNELS_FILE = Path("custom_channels.txt")
 DEAD_CHANNELS_BACKUP = Path("Dead_channels_backup.m3u")
 CUSTOM_PLAYLIST_FILE = Path("custom_playlist.m3u")
-SYNTH_PLAYLIST_FILE = Path("synthesized_channels.m3u")
-SYNTH_META_FILE = Path("synthesized_channels.json")
-SYNTH_ALT_META_FILE = Path("synthesized_channels_meta.json")
+SYNTH_PLAYLIST_FILE = Path(os.getenv("SYNTH_PLAYLIST_FILE", "synthesized_channels.m3u"))
+SYNTH_META_FILE = Path(os.getenv("SYNTH_META_FILE", "synthesized_channels.json"))
+SYNTH_ALT_META_FILE = Path(os.getenv("SYNTH_ALT_META_FILE", "synthesized_channels_meta.json"))
 STREAM_HISTORY_FILE = Path("stream_history.json")
 DISCOVERY_STATE_FILE = Path("discovery_engine_state.json")
 DASHBOARD_JSON_FILE = Path("dashboard_summary.json")
@@ -432,6 +434,24 @@ def _atomic_write_json(target_path, payload):
 
 
 # ------------------------------------------------------------------ Freshness & Run Guard for Synthesized Scraper Output
+def _parse_unix_timestamp(raw_ts):
+    if raw_ts is None or raw_ts == "":
+        return None
+    try:
+        val = float(raw_ts)
+        if val > 0:
+            return val
+    except (TypeError, ValueError):
+        pass
+    if isinstance(raw_ts, str):
+        try:
+            iso_s = raw_ts.strip().replace("Z", "+00:00")
+            return datetime.fromisoformat(iso_s).timestamp()
+        except Exception:
+            return None
+    return None
+
+
 def is_synthesized_output_fresh():
     if not SYNTH_PLAYLIST_FILE.exists() or SYNTH_PLAYLIST_FILE.stat().st_size == 0:
         return False
@@ -452,33 +472,35 @@ def is_synthesized_output_fresh():
 
     run_id_in_file = str(
         meta_obj.get("run_id")
+        or meta_obj.get("synth_run_id")
         or meta_obj.get("session_id")
         or ""
     ).strip()
 
-    if not run_id_in_file:
-        head_txt = SYNTH_PLAYLIST_FILE.read_text(encoding="utf-8", errors="ignore")[:1024]
-        m_rid = re.search(r"#\s*EXT-X-RUN-ID\s*:\s*([^\r\n]+)", head_txt, re.I)
-        if m_rid:
-            run_id_in_file = m_rid.group(1).strip()
+    head_txt = SYNTH_PLAYLIST_FILE.read_text(encoding="utf-8", errors="ignore")[:1024]
+    m_rid = re.search(r"#\s*EXT-X-RUN-ID\s*:\s*([^\r\n]+)", head_txt, re.I)
+    m3u_run_id = m_rid.group(1).strip() if m_rid else ""
+
+    if run_id_in_file and m3u_run_id and run_id_in_file != m3u_run_id:
+        log(
+            f"[Synth-Guard] Rejected {SYNTH_PLAYLIST_FILE}: metadata run_id ('{run_id_in_file}') "
+            f"!= M3U EXT-X-RUN-ID ('{m3u_run_id}')."
+        )
+        return False
+
+    effective_run_id = run_id_in_file or m3u_run_id
 
     if SYNTH_EXPECTED_RUN_ID:
-        if run_id_in_file != SYNTH_EXPECTED_RUN_ID:
+        if effective_run_id != SYNTH_EXPECTED_RUN_ID:
             log(
                 f"[Synth-Guard] Rejected {SYNTH_PLAYLIST_FILE}: run_id mismatch "
-                f"(got='{run_id_in_file or 'missing'}', expected='{SYNTH_EXPECTED_RUN_ID}')."
+                f"(got='{effective_run_id or 'missing'}', expected='{SYNTH_EXPECTED_RUN_ID}')."
             )
             return False
 
     gen_ts_raw = meta_obj.get("generated_ts") or meta_obj.get("timestamp_unix") or meta_obj.get("created_at")
-    effective_age = file_age
-    if gen_ts_raw is not None:
-        try:
-            gen_ts = float(gen_ts_raw)
-            if gen_ts > 0:
-                effective_age = max(0.0, now_ts - gen_ts)
-        except (TypeError, ValueError):
-            pass
+    gen_ts = _parse_unix_timestamp(gen_ts_raw)
+    effective_age = max(0.0, now_ts - gen_ts) if gen_ts is not None else file_age
 
     if effective_age > SYNTH_MAX_AGE_SECONDS:
         log(
@@ -487,7 +509,7 @@ def is_synthesized_output_fresh():
         )
         return False
 
-    if SYNTH_FRESH_ONLY and not run_id_in_file and gen_ts_raw is None and file_age > 900:
+    if SYNTH_FRESH_ONLY and not effective_run_id and gen_ts is None and file_age > 900:
         log(
             f"[Synth-Guard] Rejected {SYNTH_PLAYLIST_FILE}: no run_id/generated_ts metadata "
             f"and file age is {int(file_age)}s (SYNTH_FRESH_ONLY=1)."
@@ -1980,10 +2002,7 @@ def scrape_discovered_and_global_feeds(checked_feed_urls, discovery_state=None, 
                     with rec_lock:
                         if len(recursive_discovered_feeds) < 150:
                             recursive_discovered_feeds.add(clean_lk)
-                    sub_chs = fetch_any_feed(clean_lk, depth=1)
-                    if sub_chs:
-                        out.extend(sub_chs)
-                        continue
+                    continue
                 ch_name = extract_name_from_url(clean_lk)
                 if ch_name:
                     out.append({
@@ -3255,7 +3274,7 @@ def load_m3u_candidates_from_path(path, source_tag="ExistingPlaylist"):
     vlc_ua, vlc_ref = "", ""
     for raw_line in text.splitlines():
         line = raw_line.strip()
-        if not line or line == "#EXTM3U":
+        if not line or line == "#EXTM3U" or line.startswith("#EXT-X-"):
             continue
         if line.startswith("#EXTINF"):
             def attr(k):
