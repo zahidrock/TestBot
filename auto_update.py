@@ -1,25 +1,22 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.2)
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.3)
 -------------------------------------------------------------
 - Aggregates all sources without dropping previous items:
     * `discovered_sources.json` (`playlists`, `direct_streams`, `json_api_streams`)
     * `synthesized_endpoints.json` & `synthesized_ott_scraper.py` (verified OTT/scraper streams)
-    * Existing `playlist.last_good.m3u` fallback preservation
-- Tracks four independent source health metrics:
-    1. feed_ok
-    2. extracted_urls
-    3. playable_streams
-    4. allowed_category_matches
-- Verifies streams via protocol-aware HTTP GET (HLS manifests/segments,
-  DASH MPD/segments, MPEG-TS 0x47 sync signatures) while filtering out
-  HTML/login/error pages, empty payloads, and DRM streams.
+    * Existing `playlist.last_good.m3u` carryover preservation
+- Applies domain-specific HTTP header profiles (`domain_headers.json`) during GET requests.
+- Tracks four independent source health metrics (`feed_ok`, `extracted_urls`,
+  `playable_streams`, `allowed_category_matches`) and updates long-term rolling
+  source trust scores in `source_history.json` so high-yield sources are prioritized
+  day by day.
+- Measures stream verification response latency (`latency_ms`) and ranks faster,
+  more reliable mirror streams higher in both `playlist.m3u` and `custom_playlist.m3u`.
 - Enforces Network Failure Guard, HTTP 429 Guard, and Host-wide Failure Guard
   via `RuntimeGuardState`.
 - Creates pre-update snapshots in `.pruner_snapshots/`, enforces
   `MIN_KEEP_RATIO = 0.85`, performs atomic writes, and promotes
   `playlist.last_good.m3u`.
-- Builds `custom_playlist.m3u` with user-specified custom channel names at the top
-  in exact priority order and deduplicates the rest of the playlist.
 """
 from __future__ import annotations
 
@@ -41,6 +38,8 @@ from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
 SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpoints.json"))
 SOURCE_HEALTH_JSON = Path(os.getenv("SOURCE_HEALTH_JSON", "source_health.json"))
+SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "source_history.json"))
+DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json"))
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
 CUSTOM_PLAYLIST_M3U = Path(os.getenv("CUSTOM_PLAYLIST_M3U", "custom_playlist.m3u"))
@@ -50,7 +49,7 @@ SNAPSHOT_DIR = Path(os.getenv("SNAPSHOT_DIR", ".pruner_snapshots"))
 MIN_KEEP_RATIO = float(os.getenv("MIN_KEEP_RATIO", "0.85"))
 HTTP_TIMEOUT = max(3.0, min(25.0, float(os.getenv("HTTP_TIMEOUT", "8.0"))))
 MAX_WORKERS = max(4, min(24, int(os.getenv("UPDATE_WORKERS", "12"))))
-MAX_VERIFY_STREAMS = max(20, min(3000, int(os.getenv("MAX_VERIFY_STREAMS", "600"))))
+MAX_VERIFY_STREAMS = max(20, min(3000, int(os.getenv("MAX_VERIFY_STREAMS", "700"))))
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
 
@@ -58,6 +57,16 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+
+DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
+    "aynaott.com": {"Referer": "https://aynaott.com/", "Origin": "https://aynaott.com"},
+    "jagobd.com": {"Referer": "https://www.jagobd.com/", "Origin": "https://www.jagobd.com"},
+    "toffeelive.com": {"Referer": "https://toffeelive.com/", "Origin": "https://toffeelive.com"},
+    "bioscopelive.com": {"Referer": "https://www.bioscopelive.com/", "Origin": "https://www.bioscopelive.com"},
+    "bongobd.com": {"Referer": "https://bongobd.com/", "Origin": "https://bongobd.com"},
+    "tsports.com": {"Referer": "https://www.tsports.com/", "Origin": "https://www.tsports.com"},
+    "rabbitholebd.com": {"Referer": "https://www.rabbitholebd.com/", "Origin": "https://www.rabbitholebd.com"},
+}
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -116,7 +125,7 @@ HTML_MARKERS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV3.2] {msg}", flush=True)
+    print(f"[AutoUpdateV3.3] {msg}", flush=True)
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -139,6 +148,39 @@ def load_json_dict(path: Path) -> Dict[str, Any]:
     except Exception as exc:
         log(f"Failed reading {path}: {exc}")
     return {}
+
+
+def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
+    profiles: Dict[str, Dict[str, str]] = {k: dict(v) for k, v in DEFAULT_DOMAIN_HEADER_PROFILES.items()}
+    custom = load_json_dict(DOMAIN_HEADERS_JSON)
+    for dom, hdrs in custom.items():
+        if isinstance(hdrs, dict):
+            clean_dom = str(dom or "").strip().lower().lstrip(".")
+            if clean_dom:
+                base = profiles.get(clean_dom, {})
+                base.update({str(hk): str(hv) for hk, hv in hdrs.items() if hk and hv})
+                profiles[clean_dom] = base
+    return profiles
+
+
+DOMAIN_HEADERS = load_domain_header_profiles()
+
+
+def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, str]:
+    headers: Dict[str, str] = {
+        "User-Agent": USER_AGENT,
+        "Accept": "*/*",
+        "Connection": "close",
+    }
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if host:
+        for dom_suffix, prof in DOMAIN_HEADERS.items():
+            if host == dom_suffix or host.endswith("." + dom_suffix):
+                headers.update(prof)
+                break
+    if referer and "Referer" not in headers:
+        headers["Referer"] = referer
+    return headers
 
 
 def clean_url(raw_u: str, base_url: str = "") -> str:
@@ -237,13 +279,7 @@ def http_get(
         return 0, {}, b"", url
 
     GUARD.wait_if_rate_limited()
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "*/*",
-        "Connection": "close",
-    }
-    if referer:
-        headers["Referer"] = referer
+    headers = get_headers_for_url(url, referer=referer)
 
     try:
         req = urllib.request.Request(url, headers=headers, method="GET")
@@ -438,16 +474,20 @@ def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
     return False, "dash_segment_failed"
 
 
-def verify_stream_get(url: str) -> Tuple[bool, str, str]:
+def verify_stream_get(url: str) -> Tuple[bool, str, str, int]:
+    """
+    Returns (is_playable, kind, reason, latency_ms).
+    """
+    t0 = time.monotonic()
     st, hdrs, data, final_url = http_get(url, max_bytes=262144, timeout=HTTP_TIMEOUT)
     if st not in (200, 206) or not data:
-        return False, "unknown", f"http_{st}" if st else "network_error"
+        return False, "unknown", f"http_{st}" if st else "network_error", int((time.monotonic() - t0) * 1000)
 
     txt = data.decode("utf-8", errors="ignore")
     if is_html_login_or_error(txt, hdrs):
-        return False, "unknown", "html_or_login_page"
+        return False, "unknown", "html_or_login_page", int((time.monotonic() - t0) * 1000)
     if has_drm(txt):
-        return False, "unknown", "drm_protected"
+        return False, "unknown", "drm_protected", int((time.monotonic() - t0) * 1000)
 
     path_low = urllib.parse.urlparse(final_url or url).path.lower()
     ctype_low = hdrs.get("content-type", "").lower()
@@ -455,20 +495,20 @@ def verify_stream_get(url: str) -> Tuple[bool, str, str]:
 
     if "#extm3u" in low or path_low.endswith(".m3u8") or "mpegurl" in ctype_low:
         ok, rsn = verify_hls(txt, final_url or url)
-        return ok, "hls", rsn
+        return ok, "hls", rsn, int((time.monotonic() - t0) * 1000)
 
     if "<mpd" in low or path_low.endswith(".mpd") or "dash+xml" in ctype_low:
         ok, rsn = verify_dash(txt, final_url or url)
-        return ok, "dash", rsn
+        return ok, "dash", rsn, int((time.monotonic() - t0) * 1000)
 
     if is_mpeg_ts(data) or path_low.endswith(".ts"):
         ok = is_mpeg_ts(data)
-        return ok, "ts", "verified_mpeg_ts" if ok else "invalid_ts_sync"
+        return ok, "ts", "verified_mpeg_ts" if ok else "invalid_ts_sync", int((time.monotonic() - t0) * 1000)
 
     if is_valid_media_bytes(data):
-        return True, "media", "verified_media_stream"
+        return True, "media", "verified_media_stream", int((time.monotonic() - t0) * 1000)
 
-    return False, "unknown", "unverified_payload"
+    return False, "unknown", "unverified_payload", int((time.monotonic() - t0) * 1000)
 
 
 def _infer_name(url: str, fallback: str = "Channel") -> str:
@@ -570,18 +610,86 @@ def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tupl
     return True, items
 
 
+def update_long_term_source_history(
+    current_metrics: Dict[str, Dict[str, Any]],
+    now_ts: int,
+) -> Dict[str, Any]:
+    """
+    Maintains rolling daily trust scores in `source_history.json` so reliable,
+    high-yield sources are prioritized in future runs without deleting any old source.
+    """
+    prev_hist = load_json_dict(SOURCE_HISTORY_JSON)
+    hist_sources: Dict[str, Dict[str, Any]] = {}
+    if isinstance(prev_hist.get("sources"), dict):
+        for k, v in prev_hist["sources"].items():
+            if isinstance(v, dict):
+                hist_sources[k] = dict(v)
+
+    for src_u, m in current_metrics.items():
+        old = hist_sources.get(src_u, {})
+        runs = int(old.get("runs", 0)) + 1
+        total_playable = int(old.get("total_playable", 0)) + int(m.get("playable_streams", 0))
+        total_extracted = int(old.get("total_extracted", 0)) + int(m.get("extracted_urls", 0))
+        prev_trust = float(old.get("trust_score", 50.0))
+
+        playable_now = int(m.get("playable_streams", 0))
+        feed_ok_now = bool(m.get("feed_ok", False))
+        if playable_now > 0:
+            delta = min(20.0, 4.0 + playable_now * 0.5)
+        elif feed_ok_now:
+            delta = -1.5
+        else:
+            delta = -5.0
+
+        new_trust = round(max(5.0, min(100.0, prev_trust * 0.85 + (prev_trust + delta) * 0.15)), 2)
+        hist_sources[src_u] = {
+            "source_type": m.get("source_type", old.get("source_type", "unknown")),
+            "runs": runs,
+            "total_extracted": total_extracted,
+            "total_playable": total_playable,
+            "last_playable": playable_now,
+            "last_feed_ok": feed_ok_now,
+            "trust_score": new_trust,
+            "last_seen": now_ts,
+        }
+
+    out = {
+        "updated_at": now_ts,
+        "total_tracked_sources": len(hist_sources),
+        "sources": hist_sources,
+    }
+    atomic_write_json(SOURCE_HISTORY_JSON, out)
+    return out
+
+
 def ingest_all_sources(
     discovery_data: Dict[str, Any],
     synth_data: Dict[str, Any],
+    history_data: Dict[str, Any],
 ) -> Tuple[List[Dict[str, str]], Dict[str, Dict[str, Any]]]:
-    """
-    Combines typed discovery sources (`playlists`, `direct_streams`, `json_api_streams`),
-    synthesized OTT/scraper verified endpoints, and previous last-good entries so
-    no existing or newly discovered stream is lost.
-    """
-    playlists = [clean_url(str(u)) for u in (discovery_data.get("playlists") or []) if clean_url(str(u))]
-    direct_streams = [clean_url(str(u)) for u in (discovery_data.get("direct_streams") or []) if clean_url(str(u))]
-    json_api_streams = [clean_url(str(u)) for u in (discovery_data.get("json_api_streams") or []) if clean_url(str(u))]
+    hist_sources = history_data.get("sources") if isinstance(history_data, dict) else {}
+    if not isinstance(hist_sources, dict):
+        hist_sources = {}
+
+    def src_trust(u: str) -> float:
+        rec = hist_sources.get(u)
+        return float(rec.get("trust_score", 50.0)) if isinstance(rec, dict) else 50.0
+
+    playlists = sorted(
+        {clean_url(str(u)) for u in (discovery_data.get("playlists") or []) if clean_url(str(u))},
+        key=src_trust,
+        reverse=True,
+    )
+    direct_streams = sorted(
+        {clean_url(str(u)) for u in (discovery_data.get("direct_streams") or []) if clean_url(str(u))},
+        key=src_trust,
+        reverse=True,
+    )
+    json_api_streams = sorted(
+        {clean_url(str(u)) for u in (discovery_data.get("json_api_streams") or []) if clean_url(str(u))},
+        key=src_trust,
+        reverse=True,
+    )
 
     source_metrics: Dict[str, Dict[str, Any]] = {}
     all_candidates: List[Dict[str, str]] = []
@@ -593,7 +701,7 @@ def ingest_all_sources(
             seen_urls.add(u)
             all_candidates.append(item)
 
-    for p_url in playlists[:60]:
+    for p_url in playlists[:70]:
         ok, p_items = _parse_m3u_feed_items(p_url, default_group="Bangla")
         source_metrics[p_url] = {
             "source_type": "playlist",
@@ -622,7 +730,7 @@ def ingest_all_sources(
         }
         add_candidate(d_item)
 
-    for j_url in json_api_streams[:60]:
+    for j_url in json_api_streams[:70]:
         ok, j_items = _parse_json_api_items(j_url, default_group="JSON API")
         source_metrics[j_url] = {
             "source_type": "json_api_stream",
@@ -634,7 +742,6 @@ def ingest_all_sources(
         for it in j_items:
             add_candidate(it)
 
-    # Also ingest verified streams from synthesized OTT/scraper endpoints
     endpoints_map = synth_data.get("endpoints") if isinstance(synth_data, dict) else {}
     if isinstance(endpoints_map, dict):
         for ep_url, rec in endpoints_map.items():
@@ -664,7 +771,6 @@ def ingest_all_sources(
                         "source_type": "synthesized_ott",
                     })
 
-    # Preserve previously working streams from last_good playlist so nothing valid vanishes
     if LAST_GOOD_PLAYLIST_M3U.exists():
         _, prev_entries = parse_m3u_to_channel_dicts(LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
         for pe in prev_entries:
@@ -676,6 +782,7 @@ def ingest_all_sources(
                 "source_type": "last_good_carryover",
             })
 
+    all_candidates.sort(key=lambda it: src_trust(it.get("source_url", "")), reverse=True)
     return all_candidates, source_metrics
 
 
@@ -715,7 +822,12 @@ def _count_m3u_entries(m3u_text: str) -> int:
 def render_master_m3u(channels: Iterable[Dict[str, Any]]) -> str:
     lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"']
     seen: Set[str] = set()
-    for ch in (channels or []):
+    # Sort faster streams first within the same channel group
+    ordered = sorted(
+        list(channels or []),
+        key=lambda c: int(c.get("latency_ms", 999999)),
+    )
+    for ch in ordered:
         u = str(ch.get("url") or "").strip()
         if not u or u in seen:
             continue
@@ -918,10 +1030,11 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     now_ts = int(time.time())
     discovery_data = load_json_dict(DISCOVERED_SOURCES_JSON)
     synth_data = load_json_dict(SYNTH_ENDPOINTS_JSON)
-    candidates, source_health = ingest_all_sources(discovery_data, synth_data)
+    history_data = load_json_dict(SOURCE_HISTORY_JSON)
+    candidates, source_health = ingest_all_sources(discovery_data, synth_data, history_data)
 
     probe_slice = candidates[:MAX_VERIFY_STREAMS]
-    verified_results: Dict[str, Tuple[bool, str, str]] = {}
+    verified_results: Dict[str, Tuple[bool, str, str, int]] = {}
 
     if probe_slice:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
@@ -931,7 +1044,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
                 try:
                     verified_results[u] = fut.result()
                 except Exception as exc:
-                    verified_results[u] = (False, "unknown", f"err:{type(exc).__name__}")
+                    verified_results[u] = (False, "unknown", f"err:{type(exc).__name__}", 999999)
 
     playable_channels: List[Dict[str, Any]] = []
     allowed_channels: List[Dict[str, Any]] = []
@@ -940,7 +1053,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     for item in probe_slice:
         u = item["url"]
         src_u = item.get("source_url", "")
-        is_ok, kind, reason = verified_results.get(u, (False, "unknown", "not_probed"))
+        is_ok, kind, reason, latency_ms = verified_results.get(u, (False, "unknown", "not_probed", 999999))
         if not is_ok or u in seen_playable:
             continue
         seen_playable.add(u)
@@ -951,6 +1064,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             "url": u,
             "kind": kind,
             "reason": reason,
+            "latency_ms": latency_ms,
             "source_url": src_u,
         }
         playable_channels.append(ch_obj)
@@ -962,6 +1076,8 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             allowed_channels.append(ch_obj)
             if src_u in source_health:
                 source_health[src_u]["allowed_category_matches"] += 1
+
+    update_long_term_source_history(source_health, now_ts)
 
     health_report = {
         "updated_at": now_ts,
