@@ -8,9 +8,6 @@ on:
 permissions:
   contents: write
 
-# Prevent overlapping workflow runs:
-# cancel-in-progress: false ensures an active run is never aborted mid-execution
-# and queued runs wait cleanly without colliding.
 concurrency:
   group: testbot-v2-pipeline-${{ github.ref }}
   cancel-in-progress: false
@@ -20,6 +17,7 @@ env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   MAX_RUNTIME_SECONDS: "7200"
   STRICT_SSL: "0"
+  SYNTH_RUN_ID: "${{ github.run_id }}_${{ github.run_attempt }}"
   SYNTH_FRESH_ONLY: "1"
   SYNTH_MAX_AGE_SECONDS: "7200"
   DEEP_REPO_SCAN_CAP: "25"
@@ -33,7 +31,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -74,7 +72,7 @@ jobs:
               print(f"[RateLimit] Pre-check skipped: {e}")
           EOF
 
-      - name: Restore Runtime State & 24h Stream History Cache
+      - name: Restore Runtime State & Stream History Cache
         uses: actions/cache@v4
         with:
           path: |
@@ -99,9 +97,14 @@ jobs:
             channel_identity_registry.json
             dashboard_summary.json
             source_rr_queue.json
-          key: testbot-v2-state-${{ github.run_id }}-${{ github.run_attempt }}
+            synthesized_channels.m3u
+            synthesized_channels.json
+            synthesized_channels_meta.json
+            endpoint_intelligence_db.sqlite
+            script_builder_http_cache.json
+          key: testbot-v2-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            testbot-v2-state-${{ github.run_id }}-
+            testbot-v2-state-${{ github.ref_name }}-
             testbot-v2-state-
 
       - name: Verify Required Scripts & Python Syntax (compileall)
@@ -114,7 +117,7 @@ jobs:
         id: backup
         run: |
           mkdir -p .backup_tmp
-          for f in playlist.m3u playlist_clean.m3u discovered_playlist.m3u discovered_channels.json discovered_sources.json dead_channels_backup.json synthesized_channels.m3u synthesized_channels.json dashboard_summary.json README.md; do
+          for f in playlist.m3u playlist_clean.m3u discovered_playlist.m3u discovered_channels.json discovered_sources.json dead_channels_backup.json synthesized_channels.m3u synthesized_channels.json synthesized_channels_meta.json dashboard_summary.json README.md; do
             if [ -f "$f" ]; then
               cp -p "$f" ".backup_tmp/$f"
               echo "[Backup] Saved $f"
@@ -122,11 +125,9 @@ jobs:
           done
 
       - name: Run Source Discovery, Script Builder & Synthesized Collector
-        env:
-          SYNTH_RUN_ID: "${{ github.run_id }}_${{ github.run_attempt }}"
         run: |
           set -e
-          rm -f synthesized_channels.m3u synthesized_channels.json
+          rm -f synthesized_channels.m3u synthesized_channels.json synthesized_channels_meta.json
           if [ -f discover_sources.py ]; then
             python discover_sources.py || echo "[Warn] discover_sources.py exited non-zero; continuing with existing sources."
           fi
@@ -136,8 +137,6 @@ jobs:
           fi
 
       - name: Run TestBot V2 Main Engine
-        env:
-          SYNTH_RUN_ID: "${{ github.run_id }}_${{ github.run_attempt }}"
         run: |
           set -e
           python auto_update.py
@@ -169,6 +168,9 @@ jobs:
               "discovered_channels.json",
               "discovered_sources.json",
               "dead_channels_backup.json",
+              "synthesized_channels.m3u",
+              "synthesized_channels.json",
+              "synthesized_channels_meta.json",
               "dashboard_summary.json",
               "README.md",
           ]
@@ -241,16 +243,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Remove temporary/backup artifacts before staging
           rm -rf .backup_tmp .staging_tmp .*.atomic.tmp
 
-          git add -A
+          for target in playlist.m3u playlist_clean.m3u discovered_playlist.m3u dashboard_summary.json README.md; do
+            if [ -f "$target" ]; then
+              git add "$target"
+            fi
+          done
+
           if git diff --staged --quiet; then
-            echo "[Git] No changes detected to commit."
+            echo "[Git] No production playlist/report changes detected to commit."
             exit 0
           fi
 
-          git commit -m "chore(testbot-v2): atomic update of verified IPTV playlist & discovery state [skip ci]"
+          git commit -m "chore(testbot-v2): atomic update of verified IPTV playlist [skip ci]"
 
           branch_name="${{ github.ref_name }}"
           [ -z "$branch_name" ] && branch_name="main"
@@ -296,7 +302,6 @@ jobs:
             exit 1
           fi
 
-          # Verify pushed commit matches local HEAD
           local_head="$(git rev-parse HEAD)"
           remote_head="$(git ls-remote origin "refs/heads/${branch_name}" | awk '{print $1}')"
           if [ -z "$remote_head" ] || [ "$local_head" != "$remote_head" ]; then
