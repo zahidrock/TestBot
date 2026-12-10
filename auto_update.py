@@ -1,5 +1,5 @@
 """
-TestBot Unified Auto-Update & Playlist Builder Engine (V3.4)
+TestBot Unified Auto-Update & Playlist Builder Engine (V3.5)
 -------------------------------------------------------------
 - Aggregates all sources without dropping previous items:
     * `discovered_sources.json` (`playlists`, `direct_streams`, `json_api_streams`)
@@ -11,14 +11,17 @@ TestBot Unified Auto-Update & Playlist Builder Engine (V3.4)
   source trust scores in `source_history.json` so high-yield sources are prioritized
   day by day.
 - Measures stream verification response latency (`latency_ms`) and ranks faster,
-  more reliable mirror streams higher in both `playlist.m3u` and `custom_playlist.m3u`.
+  more reliable mirror streams higher in `playlist.m3u`.
+- Builds `custom_playlist.m3u` in clean mode:
+    * Places `custom_channels.txt` channels at the very top in exact user order.
+    * Appends remaining playable channels from the master playlist below.
+    * Keeps only ONE single link per channel (lowest `latency_ms` / fastest ping) with
+      no duplicate URLs or backup links.
 - Enforces Network Failure Guard, HTTP 429 Guard, and Host-wide Failure Guard
   via `RuntimeGuardState`.
 - Creates pre-update snapshots in `.pruner_snapshots/`, enforces
   `MIN_KEEP_RATIO = 0.85`, performs atomic writes, and promotes
   `playlist.last_good.m3u`.
-- Supports `custom_channels.txt` (one channel name per line) with fallback to
-  `CUSTOM_TOP_CHANNELS`, `custom_channels.json`, and `DEFAULT_CUSTOM_TOP_CHANNELS`.
 """
 from __future__ import annotations
 
@@ -128,7 +131,7 @@ HTML_MARKERS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV3.4] {msg}", flush=True)
+    print(f"[AutoUpdateV3.5] {msg}", flush=True)
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -825,7 +828,6 @@ def _count_m3u_entries(m3u_text: str) -> int:
 def render_master_m3u(channels: Iterable[Dict[str, Any]]) -> str:
     lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"']
     seen: Set[str] = set()
-    # Sort faster streams first within the same channel group
     ordered = sorted(
         list(channels or []),
         key=lambda c: int(c.get("latency_ms", 999999)),
@@ -860,10 +862,14 @@ def normalize_url_key(url: str) -> str:
     return urllib.parse.urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), path, "", parsed.query, ""))
 
 
-def parse_m3u_to_channel_dicts(m3u_text: str) -> Tuple[str, List[Dict[str, Any]]]:
+def parse_m3u_to_channel_dicts(
+    m3u_text: str,
+    latency_lookup: Optional[Dict[str, int]] = None,
+) -> Tuple[str, List[Dict[str, Any]]]:
     header = '#EXTM3U url-tvg="" x-tvg-url=""'
     items: List[Dict[str, Any]] = []
     pending_extinf = ""
+    lat_map = latency_lookup or {}
 
     for raw_line in (m3u_text or "").splitlines():
         line = raw_line.strip()
@@ -891,14 +897,17 @@ def parse_m3u_to_channel_dicts(m3u_text: str) -> Tuple[str, List[Dict[str, Any]]
         m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
         group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "General").strip()
         extinf = pending_extinf or f'#EXTINF:-1 group-title="{group}",{name}'
+        norm_u = normalize_url_key(url)
+        lat_ms = int(lat_map.get(url, lat_map.get(norm_u, 999999)))
 
         items.append({
             "name": name,
             "norm_name": normalize_channel_key(name),
             "group": group,
             "url": url,
-            "norm_url": normalize_url_key(url),
+            "norm_url": norm_u,
             "extinf": extinf,
+            "latency_ms": lat_ms,
         })
         pending_extinf = ""
 
@@ -972,9 +981,18 @@ def build_custom_priority_playlist(
     base_m3u_text: str,
     custom_top_names: Optional[Iterable[str]] = None,
     output_path: Path = CUSTOM_PLAYLIST_M3U,
-    dedup_by_name: bool = False,
+    dedup_by_name: bool = True,
+    latency_lookup: Optional[Dict[str, int]] = None,
 ) -> Dict[str, int]:
-    header, entries = parse_m3u_to_channel_dicts(base_m3u_text)
+    """
+    Builds a clean `custom_playlist.m3u` where:
+      1. Channels from `custom_channels.txt` appear first in exact user order.
+      2. Remaining master channels follow below.
+      3. Only a SINGLE fastest stream (lowest `latency_ms` / ping) is kept per channel,
+         with zero duplicate URLs or backup links.
+    """
+    header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
+    entries_sorted = sorted(entries, key=lambda c: int(c.get("latency_ms", 999999)))
     priority_names = load_custom_top_channels(custom_top_names)
 
     seen_urls: Set[str] = set()
@@ -1009,12 +1027,12 @@ def build_custom_priority_playlist(
         target_norm = normalize_channel_key(raw_target)
         if not target_norm:
             continue
-        for ch in entries:
+        for ch in entries_sorted:
             ch_norm = ch.get("norm_name") or normalize_channel_key(ch.get("name", ""))
             if _matches_priority_name(ch_norm, target_norm):
                 add_unique(ch, is_top=True)
 
-    for ch in entries:
+    for ch in entries_sorted:
         add_unique(ch, is_top=False)
 
     if final_channels:
@@ -1033,8 +1051,8 @@ def build_custom_priority_playlist(
         "duplicates_skipped": skipped_dups,
     }
     log(
-        f"Custom playlist -> {output_path}: total={stats['total']} "
-        f"(top_custom={top_added}, main_rest={rest_added}, dups_skipped={skipped_dups})"
+        f"Clean Custom playlist -> {output_path}: total={stats['total']} "
+        f"(top_custom={top_added}, main_rest={rest_added}, dups_or_backups_skipped={skipped_dups})"
     )
     return stats
 
@@ -1062,6 +1080,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     playable_channels: List[Dict[str, Any]] = []
     allowed_channels: List[Dict[str, Any]] = []
     seen_playable: Set[str] = set()
+    latency_lookup: Dict[str, int] = {}
 
     for item in probe_slice:
         u = item["url"]
@@ -1070,6 +1089,8 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         if not is_ok or u in seen_playable:
             continue
         seen_playable.add(u)
+        latency_lookup[u] = int(latency_ms)
+        latency_lookup[normalize_url_key(u)] = int(latency_ms)
 
         ch_obj = {
             "name": item.get("name") or _infer_name(u, "Channel"),
@@ -1147,6 +1168,8 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         base_m3u_text=effective_m3u_text,
         custom_top_names=custom_top_names,
         output_path=CUSTOM_PLAYLIST_M3U,
+        dedup_by_name=True,
+        latency_lookup=latency_lookup,
     )
     return 0
 
