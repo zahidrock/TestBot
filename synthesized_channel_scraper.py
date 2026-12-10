@@ -15,6 +15,7 @@ from pathlib import Path
 
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 LEARNED_SCRAPE_ENDPOINTS = [
+  "https://en.wikipedia.org/wiki/Base64#Variants_summary_table",
   "https://webtv.nettv.com.np/",
   "https://webtv.nettv.com.np",
   "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
@@ -91,12 +92,16 @@ class EndpointDB:
             prev_score = float(row["score"]) if row and row["score"] is not None else 50.0
             prev_fails = int(row["consecutive_failures"]) if row and row["consecutive_failures"] is not None else 0
             revived = False
-            if verified_count > 0 or raw_count > 0:
-                new_score = min(100.0, prev_score + min(25.0, 5.0 + verified_count * 2.0 + raw_count * 0.5))
+            if verified_count > 0:
+                new_score = min(100.0, prev_score + min(25.0, 8.0 + verified_count * 3.0 + raw_count * 0.25))
                 new_status = "REVIVED" if was_dead else "ACTIVE"
                 if was_dead:
                     revived = True
                 cur.execute("UPDATE learned_endpoints SET content_hash = ?, status = ?, score = ?, last_raw_urls_count = ?, last_verified_count = ?, consecutive_failures = 0, last_checked_at = ?, last_alive_at = ? WHERE url = ?", (content_hash, new_status, new_score, raw_count, verified_count, now, now, url))
+            elif raw_count > 0:
+                new_score = max(5.0, prev_score - 3.0)
+                new_status = "ACTIVE" if prev_fails < 2 else "DEAD"
+                cur.execute("UPDATE learned_endpoints SET content_hash = ?, status = ?, score = ?, last_raw_urls_count = ?, last_verified_count = 0, consecutive_failures = consecutive_failures + 1, last_checked_at = ? WHERE url = ?", (content_hash, new_status, new_score, raw_count, now, url))
             else:
                 new_fails = prev_fails + 1
                 new_score = max(0.0, prev_score - 12.0)
@@ -117,7 +122,7 @@ class EndpointDB:
             cur = self.conn.cursor()
             cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints")
             total_src = int(cur.fetchone()["c"])
-            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status IN ('ACTIVE', 'REVIVED')")
+            cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status IN ('ACTIVE', 'REVIVED') AND last_verified_count > 0")
             healthy_src = int(cur.fetchone()["c"])
             cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints WHERE status = 'DEAD'")
             dead_src = int(cur.fetchone()["c"])
@@ -173,12 +178,25 @@ def extract_stream_urls(text):
             found.append(u)
     return found
 
-def probe_stream(url, timeout=5):
+def probe_stream(url, timeout=7):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA})
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": DEFAULT_UA, "Range": "bytes=0-1023", "Accept": "*/*"}
+        )
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-            head = resp.read(512).decode("utf-8", errors="ignore")
-            return resp.status in (200, 206) and ("#extm3u" in head.lower() or len(head) > 0)
+            if resp.status not in (200, 206):
+                return False
+            data = resp.read(1024)
+            head = data.decode("utf-8", errors="ignore").lstrip("\ufeff\r\n\t ").lower()
+            content_type = (resp.headers.get("Content-Type") or "").lower()
+            if "#extm3u" in head or "#ext-x-" in head:
+                return True
+            if "dash+xml" in content_type or "<mpd" in head:
+                return True
+            if data and data[0] == 0x47 and len(data) >= 188:
+                return True
+            return False
     except Exception:
         return False
 

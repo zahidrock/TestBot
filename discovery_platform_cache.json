@@ -28,5 +28,19 @@
   "gitlab:iptv playlist auto update": {
     "updated_at": 1796862903.2006361,
     "items": []
+  },
+  "gitlab:m3u8 aggregator github": {
+    "updated_at": 1796870926.52279,
+    "items": []
+  },
+  "gitlab:free iptv m3u playlist": {
+    "updated_at": 1796870926.8691287,
+    "items": [
+      {
+        "full_name": "iptv-free/Free-IPTV-Playlist-M3u",
+        "branch": "main",
+        "stars": 0
+      }
+    ]
   }
 }

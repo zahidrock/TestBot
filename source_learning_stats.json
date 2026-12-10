@@ -529,10 +529,10 @@
   },
   "github:Mrbotrx/BDXI_KB": {
     "active_hits": 0,
-    "total_checks": 12,
+    "total_checks": 18,
     "reliability": 0.0,
-    "priority_weight": 0.2,
-    "last_updated": 1796829660.3857768
+    "priority_weight": 0.05,
+    "last_updated": 1796870932.5023985
   },
   "github:amazeyourself/m3u": {
     "active_hits": 0,
@@ -543,45 +543,45 @@
   },
   "github:Mrbotrx/BD-OTT-PLAYLIST": {
     "active_hits": 0,
-    "total_checks": 18,
+    "total_checks": 24,
     "reliability": 0.0,
-    "priority_weight": 0.05,
-    "last_updated": 1796862921.5724108
+    "priority_weight": 0.0,
+    "last_updated": 1796870932.5023985
   },
   "github:tunnabri-ops/bdstreamhub-admin": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 12,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796812857.6110795
+    "priority_weight": 0.2,
+    "last_updated": 1796870932.5023985
   },
   "github:saeidrahmanbd/BDIX-IPTV": {
     "active_hits": 2,
-    "total_checks": 20,
-    "reliability": 0.1,
-    "priority_weight": 0.1,
-    "last_updated": 1796835306.5353878
+    "total_checks": 26,
+    "reliability": 0.076923,
+    "priority_weight": 0.076923,
+    "last_updated": 1796870932.5023985
   },
   "github:abusaeeidx/Mrgify-BDIX-IPTV": {
     "active_hits": 1,
-    "total_checks": 6,
-    "reliability": 0.166667,
-    "priority_weight": 0.4,
-    "last_updated": 1796812857.6110795
+    "total_checks": 12,
+    "reliability": 0.083333,
+    "priority_weight": 0.25,
+    "last_updated": 1796870932.5023985
   },
   "github:time2shine/Rokon-IPTV": {
-    "active_hits": 3,
-    "total_checks": 18,
+    "active_hits": 4,
+    "total_checks": 24,
     "reliability": 0.166667,
-    "priority_weight": 0.2,
-    "last_updated": 1796829660.3857768
+    "priority_weight": 0.166667,
+    "last_updated": 1796870932.5023985
   },
   "github:tunnabri-ops/BDIX-IPTV": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 10,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796812857.6110795
+    "priority_weight": 0.25,
+    "last_updated": 1796870932.5023985
   },
   "github:justjibon/NAZ-IPTV": {
     "active_hits": 0,
@@ -689,11 +689,11 @@
     "last_updated": 1796812857.6110795
   },
   "github:Free-TV/IPTV": {
-    "active_hits": 1,
-    "total_checks": 1,
-    "reliability": 1.0,
-    "priority_weight": 0.525,
-    "last_updated": 1796812857.6110795
+    "active_hits": 2,
+    "total_checks": 7,
+    "reliability": 0.285714,
+    "priority_weight": 0.425,
+    "last_updated": 1796870932.5023985
   },
   "github:Tahliluzzaman/Sportiva-bangladeshi-iptv": {
     "active_hits": 0,
@@ -984,10 +984,10 @@
   },
   "github:CCSH/IPTV": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 12,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796829660.3857768
+    "priority_weight": 0.2,
+    "last_updated": 1796870932.5023985
   },
   "github:ngrch/iptv": {
     "active_hits": 0,
@@ -1040,10 +1040,10 @@
   },
   "github:iqbal8846/sports-iptv": {
     "active_hits": 0,
-    "total_checks": 12,
+    "total_checks": 18,
     "reliability": 0.0,
-    "priority_weight": 0.2,
-    "last_updated": 1796862921.5724108
+    "priority_weight": 0.05,
+    "last_updated": 1796870932.5023985
   },
   "github:mdmehedi12/mehedi": {
     "active_hits": 0,
@@ -1250,10 +1250,10 @@
   },
   "github:sultanarabi161/filoox-bdix": {
     "active_hits": 0,
-    "total_checks": 6,
+    "total_checks": 12,
     "reliability": 0.0,
-    "priority_weight": 0.35,
-    "last_updated": 1796862921.5724108
+    "priority_weight": 0.2,
+    "last_updated": 1796870932.5023985
   },
   "github:abusaeeidx/IPTV-Scraper-Zilla": {
     "active_hits": 0,
@@ -1401,5 +1401,47 @@
     "reliability": 0.0,
     "priority_weight": 0.475,
     "last_updated": 1796862921.5724108
+  },
+  "gitlab:iptv-free/Free-IPTV-Playlist-M3u": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796870932.5023985
+  },
+  "github:DuckKota/iptv": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796870932.5023985
+  },
+  "github:quiblo-iptv/quiblo-app": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796870932.5023985
+  },
+  "github:domknez/haze": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796870932.5023985
+  },
+  "github:BlagovestKirilov/StreamVault": {
+    "active_hits": 0,
+    "total_checks": 6,
+    "reliability": 0.0,
+    "priority_weight": 0.35,
+    "last_updated": 1796870932.5023985
+  },
+  "github:IMAN-Py/open-tv-atlas": {
+    "active_hits": 1,
+    "total_checks": 6,
+    "reliability": 0.166667,
+    "priority_weight": 0.4,
+    "last_updated": 1796870932.5023985
   }
 }
