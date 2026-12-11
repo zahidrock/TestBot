@@ -1,5 +1,5 @@
 === CUSTOM LIST UNMATCHED NAMES & NEARBY SUGGESTIONS ===
-Total unmatched custom names: 14
+Total unmatched custom names: 13
 
 1. Custom Name Not Found (Exact): Star Jalsha Movies
    -> Possible Match: Star Jalsha (similarity: 0.73)
@@ -29,14 +29,7 @@ Total unmatched custom names: 14
    -> Possible Match: Joy TV (similarity: 0.64)
    -> Possible Match: Joy TV (Backup 1) (similarity: 0.64)
 
-5. Custom Name Not Found (Exact): Prime TV
-   -> Possible Match: Prime (similarity: 0.68)
-   -> Possible Match: Prime (Backup 1) (similarity: 0.68)
-   -> Possible Match: Parliament TV (similarity: 0.67)
-   -> Possible Match: Bride TV (similarity: 0.66)
-   -> Possible Match: Pixel TV (similarity: 0.66)
-
-6. Custom Name Not Found (Exact): Nagorik TV
+5. Custom Name Not Found (Exact): Nagorik TV
    -> Fallback Link: https://box.bbaria.net/Nagorik_TV/tracks-v1a1/mono.m3u8 [shown_in_custom_playlist]
    -> Possible Match: Nagara TV (similarity: 0.65)
    -> Possible Match: Noor TV (similarity: 0.63)
@@ -44,52 +37,52 @@ Total unmatched custom names: 14
    -> Possible Match: Zarin TV (similarity: 0.61)
    -> Possible Match: Synagogue TV (similarity: 0.59)
 
-7. Custom Name Not Found (Exact): Channel 24
+6. Custom Name Not Found (Exact): Channel 24
    -> Possible Match: Channel I (similarity: 0.72)
    -> Possible Match: Channel I (Backup 2) (similarity: 0.72)
    -> Possible Match: Channel I (Backup 4) (similarity: 0.72)
    -> Possible Match: Channel S (Backup 1) (similarity: 0.72)
    -> Possible Match: Channel S (Backup 2) (similarity: 0.72)
 
-8. Custom Name Not Found (Exact): ATN News
+7. Custom Name Not Found (Exact): ATN News
    -> Possible Match: ANB News (similarity: 0.74)
    -> Possible Match: ANB News (Backup 2) (similarity: 0.74)
    -> Possible Match: ANB News (Backup 3) (similarity: 0.74)
    -> Possible Match: ANB News (Backup 4) (similarity: 0.74)
    -> Possible Match: TNP News (similarity: 0.74)
 
-9. Custom Name Not Found (Exact): Jago News 24
+8. Custom Name Not Found (Exact): Jago News 24
    -> Possible Match: News 24 (similarity: 0.71)
    -> Possible Match: News 24 (Backup 2) (similarity: 0.71)
    -> Possible Match: News 24 (Backup 5) (similarity: 0.71)
    -> Possible Match: FOX News 2 (similarity: 0.59)
    -> Possible Match: 24 News (similarity: 0.57)
 
-10. Custom Name Not Found (Exact): Channel 1
+9. Custom Name Not Found (Exact): Channel 1
    -> Possible Match: Channel I (similarity: 0.93)
    -> Possible Match: Channel I (Backup 2) (similarity: 0.93)
    -> Possible Match: Channel I (Backup 4) (similarity: 0.93)
    -> Possible Match: Channel S (Backup 1) (similarity: 0.93)
    -> Possible Match: Channel S (Backup 2) (similarity: 0.93)
 
-11. Custom Name Not Found (Exact): News21
+10. Custom Name Not Found (Exact): News21
    -> Possible Match: None found
 
-12. Custom Name Not Found (Exact): Channel 9
+11. Custom Name Not Found (Exact): Channel 9
    -> Possible Match: Channel I (similarity: 0.93)
    -> Possible Match: Channel I (Backup 2) (similarity: 0.93)
    -> Possible Match: Channel I (Backup 4) (similarity: 0.93)
    -> Possible Match: Channel S (Backup 1) (similarity: 0.93)
    -> Possible Match: Channel S (Backup 2) (similarity: 0.93)
 
-13. Custom Name Not Found (Exact): Star Gold Thrills
+12. Custom Name Not Found (Exact): Star Gold Thrills
    -> Possible Match: Star Gold (similarity: 0.68)
    -> Possible Match: Star Gold Select (similarity: 0.67)
    -> Possible Match: Naija Gold Reels (similarity: 0.51)
    -> Possible Match: Star Movies (similarity: 0.49)
    -> Possible Match: Star Movies (Backup 1) (similarity: 0.49)
 
-14. Custom Name Not Found (Exact): Nick Sonic
+13. Custom Name Not Found (Exact): Nick Sonic
    -> Possible Match: Nick Jr. (similarity: 0.56)
    -> Possible Match: Nick Jr CEE (similarity: 0.55)
    -> Possible Match: Nick Jr. Latin America (similarity: 0.51)

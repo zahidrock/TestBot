@@ -44,12 +44,12 @@
 
 <!-- DISCOVERY_STATS_START -->
 ### Discovery Status & Channel Summary
-- **Last Updated (UTC):** 2026-12-11 08:57:38 UTC
+- **Last Updated (UTC):** 2026-12-11 10:53:06 UTC
 - **Seeds Scraped:** 180
-- **Candidates Found:** 19743
-- **Playlists Discovered:** 116369
-- **Direct Streams:** 4257
-- **JSON API Streams:** 1404
+- **Candidates Found:** 18910
+- **Playlists Discovered:** 121413
+- **Direct Streams:** 4341
+- **JSON API Streams:** 1434
 - **API Routes:** 400
-- **Imported M3U Entries (`discovered_imported.m3u`):** 17663
+- **Imported M3U Entries (`discovered_imported.m3u`):** 17614
 <!-- DISCOVERY_STATS_END -->
