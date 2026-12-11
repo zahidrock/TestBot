@@ -2052,10 +2052,11 @@ def render_master_m3u(
             lat = int(ch.get("latency_ms", 999999))
             qual = str(ch.get("quality") or "STD").strip()
             rscore = float(ch.get("rank_score", 0.0))
+            src_tag = str(ch.get("source_url") or ch.get("url") or "").strip().replace('"', "")
             lines.append(
                 f'#EXTINF:-1 group-title="{ch["group"]}" tvg-id="{can_key}" '
                 f'tvg-quality="{qual}" tvg-role="{role}" tvg-type="{kind}" '
-                f'tvg-score="{rscore:.1f}" tvg-latency="{lat}",{ch["name"]}'
+                f'tvg-score="{rscore:.1f}" tvg-latency="{lat}" tvg-source="{src_tag}",{ch["name"]}'
             )
             lines.append(ch["url"])
 
@@ -2156,6 +2157,8 @@ def parse_m3u_to_channel_dicts(
         else:
             extinf = f'#EXTINF:-1 group-title="{group}" tvg-quality="{qual}",{name}'
 
+        m_src = re.search(r'tvg-source=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
+        parsed_src_url = (m_src.group(1) if m_src and m_src.group(1) is not None else (m_src.group(2) if m_src else "")).strip()
         items.append({
             "name": name,
             "canonical_key": can_key,
@@ -2165,6 +2168,7 @@ def parse_m3u_to_channel_dicts(
             "group": group,
             "url": url,
             "norm_url": norm_u,
+            "source_url": parsed_src_url or url,
             "extinf": extinf,
             "latency_ms": lat_ms,
             "rank_score": rank_score,
@@ -2300,6 +2304,34 @@ def load_custom_top_channels(
     json_path: Path = CUSTOM_CHANNELS_JSON,
 ) -> List[str]:
     return [spec["name"] for spec in load_custom_channel_specs(explicit_names, txt_path, json_path)]
+
+
+
+CUSTOM_SOURCE_PRIORITY_TIERS: Tuple[Tuple[str, ...], ...] = (
+    ("aynaott", "ayna ott", "ayna"),
+    ("jagobd", "jago bd", "jago"),
+    ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp"),
+)
+
+
+def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
+    """
+    Returns priority tier for custom channel link selection:
+      0 -> Ayna OTT sources
+      1 -> JagoBD sources
+      2 -> GP CDN sources
+      3 -> Any other valid source
+    """
+    blob = " ".join([
+        str(entry.get("source_url") or ""),
+        str(entry.get("url") or ""),
+        str(entry.get("source_type") or ""),
+        str(entry.get("extinf") or ""),
+    ]).lower()
+    for tier_idx, tokens in enumerate(CUSTOM_SOURCE_PRIORITY_TIERS):
+        if any(tok in blob for tok in tokens):
+            return tier_idx
+    return len(CUSTOM_SOURCE_PRIORITY_TIERS)
 
 
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
@@ -2440,9 +2472,15 @@ def build_custom_priority_playlist(
             if _matches_priority_name(ch, raw_target) and not _is_already_used(ch, strict_exact_only=True)
         ]
         if matched_candidates:
+            # Tier order: Ayna OTT (0) -> JagoBD (1) -> GP CDN (2) -> Other sources (3)
+            # Within the same tier, pick highest rank_score and lowest latency_ms
             best_ch = min(
                 matched_candidates,
-                key=lambda c: (-float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999))),
+                key=lambda c: (
+                    _custom_source_priority_tier(c),
+                    -float(c.get("rank_score", 50.0)),
+                    int(c.get("latency_ms", 999999)),
+                ),
             )
             _register_keys(best_ch)
             final_channels.append(best_ch)
