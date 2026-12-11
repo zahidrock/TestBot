@@ -80,6 +80,7 @@ jobs:
             discovered_sources.json
             synthesized_endpoints.json
             source_failure_state.json
+            README.md
           retention-days: 7
           if-no-files-found: ignore
 
@@ -116,10 +117,7 @@ jobs:
 
       - name: Create Mandatory Backup Before Replacing Playlist
         run: |
-          python scripts/ci_guards.py ensure-backup \
-            --playlist playlist.m3u \
-            --last-good playlist.last_good.m3u \
-            --snapshot-dir .pruner_snapshots
+          python scripts/ci_guards.py ensure-backup             --playlist playlist.m3u             --last-good playlist.last_good.m3u             --snapshot-dir .pruner_snapshots
 
       - name: Check GitHub API Rate Limit & Run Playlist Engine
         env:
@@ -130,10 +128,7 @@ jobs:
 
       - name: Verify Backup Integrity & Sync Last-Good
         run: |
-          python scripts/ci_guards.py verify-playlist-backup \
-            --playlist playlist.m3u \
-            --last-good playlist.last_good.m3u \
-            --snapshot-dir .pruner_snapshots
+          python scripts/ci_guards.py verify-playlist-backup             --playlist playlist.m3u             --last-good playlist.last_good.m3u             --snapshot-dir .pruner_snapshots
 
       - name: Upload Playlist & Intelligence Backups Artifact
         uses: actions/upload-artifact@v4
@@ -152,11 +147,11 @@ jobs:
             channel_recovery_queue.json
             performance_dashboard.json
             dashboard.md
+            README.md
           retention-days: 30
           if-no-files-found: ignore
 
       - name: Commit Updated Data & Playlists Without Deleting Old History
         run: |
           git add -A
-          python scripts/ci_guards.py safe-git-commit \
-            --message "chore(iptv): automated discovery & playlist update [run ${{ github.run_id }}]"
+          python scripts/ci_guards.py safe-git-commit             --message "chore(iptv): automated discovery & playlist update [run ${{ github.run_id }}]"
