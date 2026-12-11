@@ -515,16 +515,218 @@ def classify_hierarchical_category(
     return "English / Entertainment"
 
 
+# =====================================================================
+# INTELLIGENT MULTI-SIGNAL CATEGORY DETECTION
+# =====================================================================
+COUNTRY_HINT_TO_REGION: Dict[str, str] = {
+    "bd": "Bangladesh",
+    "bgd": "Bangladesh",
+    "bangladesh": "Bangladesh",
+    "dhaka": "Bangladesh",
+    "in": "India",
+    "ind": "India",
+    "india": "India",
+    "kolkata": "India",
+    "mumbai": "India",
+    "delhi": "India",
+    "uk": "English",
+    "gb": "English",
+    "us": "English",
+    "usa": "English",
+    "ca": "English",
+    "au": "English",
+}
+
+
+def _extract_extinf_metadata(extinf_line: str) -> Dict[str, str]:
+    line = str(extinf_line or "")
+    meta: Dict[str, str] = {
+        "tvg_id": "",
+        "tvg_name": "",
+        "tvg_language": "",
+        "tvg_country": "",
+        "group_title": "",
+    }
+    patterns = {
+        "tvg_id": r'tvg-id=(?:"([^"]*)"|\'([^\']*)\')',
+        "tvg_name": r'tvg-name=(?:"([^"]*)"|\'([^\']*)\')',
+        "tvg_language": r'tvg-language=(?:"([^"]*)"|\'([^\']*)\')',
+        "tvg_country": r'tvg-country=(?:"([^"]*)"|\'([^\']*)\')',
+        "group_title": r'group-title=(?:"([^"]*)"|\'([^\']*)\')',
+    }
+    for key, pat in patterns.items():
+        m = re.search(pat, line, re.I)
+        if m:
+            val = m.group(1) if m.group(1) is not None else (m.group(2) or "")
+            meta[key] = str(val).strip()
+    return meta
+
+
+def _load_historical_identity_categories() -> Dict[str, str]:
+    hist_map: Dict[str, str] = {}
+    for p in (LAST_GOOD_PLAYLIST_M3U, MASTER_PLAYLIST_M3U):
+        try:
+            if p and p.exists():
+                txt = p.read_text(encoding="utf-8", errors="ignore")
+                pending_grp = ""
+                pending_tvg_id = ""
+                for raw_l in txt.splitlines():
+                    ln = raw_l.strip()
+                    if not ln:
+                        continue
+                    if ln.upper().startswith("#EXTINF"):
+                        m_g = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', ln, re.I)
+                        pending_grp = ((m_g.group(1) if m_g and m_g.group(1) is not None else (m_g.group(2) if m_g else "")) or "").strip()
+                        m_id = re.search(r'tvg-id=(?:"([^"]*)"|\'([^\']*)\')', ln, re.I)
+                        pending_tvg_id = ((m_id.group(1) if m_id and m_id.group(1) is not None else (m_id.group(2) if m_id else "")) or "").strip()
+                        after_c = ln.rsplit(",", 1)[1].strip() if "," in ln else ""
+                        if pending_grp:
+                            for candidate in (pending_tvg_id, after_c):
+                                ck, _, auth_c = resolve_canonical_channel(candidate, "")
+                                if ck and ck not in hist_map:
+                                    hist_map[ck] = auth_c or pending_grp
+                    elif not ln.startswith("#"):
+                        ck, _, auth_c = resolve_canonical_channel(pending_tvg_id, ln)
+                        if ck and pending_grp and ck not in hist_map:
+                            hist_map[ck] = auth_c or pending_grp
+                        pending_grp = ""
+                        pending_tvg_id = ""
+        except Exception:
+            pass
+
+    perf_hist = load_json_dict(PERFORMANCE_HISTORY_JSON)
+    runs = perf_hist.get("runs") if isinstance(perf_hist.get("runs"), list) else []
+    for r in reversed(runs[-20:]):
+        if isinstance(r, dict):
+            cat_hints = r.get("category_by_canonical")
+            if isinstance(cat_hints, dict):
+                for ck, grp in cat_hints.items():
+                    if ck and grp and str(ck) not in hist_map:
+                        hist_map[str(ck)] = str(grp)
+    return hist_map
+
+
+HISTORICAL_CATEGORY_CACHE: Dict[str, str] = _load_historical_identity_categories()
+
+
+def detect_intelligent_category(
+    channel_name: str,
+    epg_name: str = "",
+    language: str = "",
+    country: str = "",
+    original_source_category: str = "",
+    stream_url: str = "",
+    historical_category: str = "",
+) -> Tuple[str, Dict[str, Any]]:
+    """
+    Combines 6 signals to determine category with fewer misclassifications:
+      1. Channel Name
+      2. EPG Name (`tvg-name` / `tvg-id`)
+      3. Language (`tvg-language` or inferred from text/script)
+      4. Country (`tvg-country` or inferred from text/URL)
+      5. Original Source Category (`group-title`)
+      6. Historical Identity (canonical registry + prior known identity category)
+    """
+    can_key, can_display, auth_cat = resolve_canonical_channel(channel_name or epg_name, stream_url)
+    if not auth_cat and epg_name:
+        _, _, ep_auth = resolve_canonical_channel(epg_name, stream_url)
+        if ep_auth:
+            auth_cat = ep_auth
+
+    hist_cat = str(historical_category or "").strip() or HISTORICAL_CATEGORY_CACHE.get(can_key, "")
+    if auth_cat:
+        return auth_cat, {
+            "canonical_key": can_key,
+            "source": "canonical_registry",
+            "historical_used": bool(hist_cat),
+        }
+
+    lang_norm = re.sub(r"[^a-z0-9]+", " ", str(language or "").strip().lower()).strip()
+    ctry_norm = re.sub(r"[^a-z0-9]+", " ", str(country or "").strip().lower()).strip()
+    orig_grp = str(original_source_category or "").strip()
+    epg_clean = str(epg_name or "").strip()
+    name_clean = str(channel_name or "").strip()
+
+    combined_text = f"{name_clean} {epg_clean} {orig_grp} {lang_norm} {ctry_norm}"
+    has_bengali_script = bool(re.search(r"[\u0980-\u09ff]", combined_text))
+    if not lang_norm:
+        if has_bengali_script or any(w in combined_text.lower().split() for w in ("bangla", "bengali", "bn")):
+            lang_norm = "bangla"
+        elif any(w in combined_text.lower().split() for w in ("hindi", "hin")):
+            lang_norm = "hindi"
+        elif re.search(r"[a-z]", combined_text.lower()):
+            lang_norm = "english"
+
+    inferred_country = ""
+    for tok in ctry_norm.split():
+        if tok in COUNTRY_HINT_TO_REGION:
+            inferred_country = COUNTRY_HINT_TO_REGION[tok]
+            break
+
+    cat_from_name = classify_hierarchical_category(name_clean or epg_clean, orig_grp, stream_url)
+    cat_from_epg = classify_hierarchical_category(epg_clean, orig_grp, stream_url) if epg_clean else cat_from_name
+
+    chosen = cat_from_name
+    if cat_from_name == "English / Entertainment" and cat_from_epg != "English / Entertainment":
+        chosen = cat_from_epg
+
+    genre_suffix = "Entertainment"
+    for g_label in ("News", "Movies", "Music", "Entertainment"):
+        if chosen.endswith(f"/ {g_label}"):
+            genre_suffix = g_label
+            break
+    if chosen in ("Kids & Cartoon", "Sports", "Informative"):
+        genre_suffix = ""
+
+    if genre_suffix:
+        region_prefix = ""
+        if inferred_country == "Bangladesh" or lang_norm in ("bn", "ben", "bangla", "bengali"):
+            region_prefix = "Bangladesh"
+        elif inferred_country == "India" or lang_norm in ("hi", "hin", "hindi"):
+            region_prefix = "India"
+        elif inferred_country == "English" or lang_norm in ("en", "eng", "english"):
+            region_prefix = "English"
+
+        if region_prefix:
+            if region_prefix == "India" and genre_suffix in ("Movies", "Music"):
+                chosen = f"India / Hindi {genre_suffix}"
+            else:
+                chosen = f"{region_prefix} / {genre_suffix}"
+
+    if chosen == "English / Entertainment" and hist_cat:
+        chosen = hist_cat
+
+    return chosen, {
+        "canonical_key": can_key,
+        "epg_used": bool(epg_clean),
+        "language": lang_norm,
+        "country": inferred_country or ctry_norm,
+        "historical_used": bool(hist_cat and chosen == hist_cat),
+    }
+
+
 def auto_correct_channel_category(
     channel_name: str,
     raw_group: str,
     stream_url: str,
+    epg_name: str = "",
+    language: str = "",
+    country: str = "",
+    historical_category: str = "",
 ) -> Tuple[str, bool]:
     """
-    D. Automatic Category Correction:
-    Detects mismatched raw group-title and returns (corrected_category, was_corrected).
+    D. Automatic Category Correction using multi-signal Intelligent Category Detection:
+    Channel Name, EPG Name, Language, Country, Original Source Category, Historical Identity.
     """
-    corrected = classify_hierarchical_category(channel_name, raw_group, stream_url)
+    corrected, _ = detect_intelligent_category(
+        channel_name=channel_name,
+        epg_name=epg_name,
+        language=language,
+        country=country,
+        original_source_category=raw_group,
+        stream_url=stream_url,
+        historical_category=historical_category,
+    )
     raw_norm = re.sub(r"\s+", " ", str(raw_group or "").strip().lower())
     corr_norm = corrected.lower()
     was_corrected = bool(raw_norm) and (raw_norm != corr_norm)
@@ -1597,7 +1799,14 @@ def evaluate_candidate_pipeline(
         return False, None, f"stage_playability:{play_rsn}"
 
     channel_name, canonical_key, quality_tag = stage_channel_identification(item.get("name", ""), final_url)
-    channel_group, cat_corrected = auto_correct_channel_category(channel_name, item.get("group", ""), final_url)
+    channel_group, cat_corrected = auto_correct_channel_category(
+        channel_name,
+        item.get("group", ""),
+        final_url,
+        epg_name=item.get("epg_name", ""),
+        language=item.get("language", ""),
+        country=item.get("country", ""),
+    )
 
     approved_channel = {
         "name": channel_name,
@@ -1639,11 +1848,13 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
     items: List[Dict[str, str]] = []
     pending_name = ""
     pending_group = default_group
+    pending_extinf = ""
     for raw_line in txt.splitlines():
         line = raw_line.strip()
         if not line or line.upper().startswith("#EXTM3U"):
             continue
         if line.upper().startswith("#EXTINF"):
+            pending_extinf = line
             pending_name = ""
             pending_group = default_group
             if "," in line:
@@ -1662,8 +1873,13 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
             continue
         u = clean_url(line, final_url or feed_url)
         if u:
+            ext_meta = _extract_extinf_metadata(pending_extinf) if "pending_extinf" in locals() else {}
+            epg_val = ext_meta.get("tvg_name") or ext_meta.get("tvg_id") or ""
             items.append({
                 "name": pending_name,
+                "epg_name": epg_val,
+                "language": ext_meta.get("tvg_language", ""),
+                "country": ext_meta.get("tvg_country", ""),
                 "group": pending_group or default_group,
                 "url": u,
                 "source_url": feed_url,
@@ -2126,7 +2342,15 @@ def parse_m3u_to_channel_dicts(
 
         m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
         raw_group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "").strip()
-        group, _ = auto_correct_channel_category(name, raw_group, url)
+        ext_meta = _extract_extinf_metadata(pending_extinf)
+        group, _ = auto_correct_channel_category(
+            name,
+            raw_group,
+            url,
+            epg_name=ext_meta.get("tvg_name") or ext_meta.get("tvg_id") or "",
+            language=ext_meta.get("tvg_language", ""),
+            country=ext_meta.get("tvg_country", ""),
+        )
 
         norm_u = normalize_url_key(url)
         lat_ms = int(lat_map.get(url, lat_map.get(norm_u, -1)))
@@ -2351,25 +2575,47 @@ def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
     return len(ALL_BD_OTT_SOURCE_TIERS)
 
 
+def _is_bd_ott_or_bd_channel(entry: Dict[str, Any]) -> bool:
+    if _all_bd_ott_source_tier(entry) < len(ALL_BD_OTT_SOURCE_TIERS):
+        return True
+    grp = str(entry.get("group") or "").strip().lower()
+    if grp.startswith("bangladesh"):
+        return True
+    ck = str(entry.get("canonical_key") or entry.get("core_name") or "").strip().lower()
+    if ck in CHANNEL_CANONICAL_REGISTRY:
+        _, _, auth_cat = CHANNEL_CANONICAL_REGISTRY[ck]
+        if auth_cat and auth_cat.lower().startswith("bangladesh"):
+            return True
+    return False
+
+
 def build_all_bd_ott_playlist(
     base_m3u_text: str,
     output_path: Path = ALL_BD_OTT_PLAYLIST_M3U,
     dedup_by_name: bool = True,
     latency_lookup: Optional[Dict[str, int]] = None,
+    extra_m3u_texts: Optional[Iterable[str]] = None,
 ) -> Dict[str, int]:
     """
-    Builds a dedicated playlist containing channels collected from all Bangladeshi
+    Builds a dedicated playlist containing channels collected from Bangladeshi
     OTT/CDN sources (AynaOTT, JagoBD, GPCDN, Toffee, Bioscope, BongoBD,
-    T Sports, RabbitholeBD), ordered by source priority tier, category order,
-    rank_score, and latency_ms.
+    T Sports, RabbitholeBD) plus BD channels, ordered by source priority tier,
+    category order, rank_score, and latency_ms. Always writes the M3U file
+    even if 0 entries match so the artifact is never missing.
     """
-    header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
+    header, entries = parse_m3u_to_channel_dicts(base_m3u_text or "", latency_lookup=latency_lookup)
+    for extra_txt in (extra_m3u_texts or []):
+        if extra_txt:
+            _, extra_entries = parse_m3u_to_channel_dicts(extra_txt, latency_lookup=latency_lookup)
+            entries.extend(extra_entries)
 
     tier_entries: List[Tuple[int, Dict[str, Any]]] = []
     for ch in entries:
         tier = _all_bd_ott_source_tier(ch)
         if tier < len(ALL_BD_OTT_SOURCE_TIERS):
             tier_entries.append((tier, ch))
+        elif _is_bd_ott_or_bd_channel(ch):
+            tier_entries.append((len(ALL_BD_OTT_SOURCE_TIERS), ch))
 
     tier_entries.sort(
         key=lambda pair: (
@@ -2911,12 +3157,16 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         latency_lookup=latency_lookup,
     )
 
+    raw_approved_m3u = render_master_m3u(approved_channels, priority_names=custom_top_names)
     build_all_bd_ott_playlist(
         base_m3u_text=effective_m3u_text,
         output_path=ALL_BD_OTT_PLAYLIST_M3U,
         dedup_by_name=True,
         latency_lookup=latency_lookup,
+        extra_m3u_texts=[new_m3u_text, raw_approved_m3u],
     )
+    if not ALL_BD_OTT_PLAYLIST_M3U.exists():
+        atomic_write_text(ALL_BD_OTT_PLAYLIST_M3U, '#EXTM3U url-tvg="" x-tvg-url="" playlist-name="BD All OTT Playlist"\n')
     return 0
 
 
