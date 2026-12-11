@@ -72,6 +72,21 @@ jobs:
             echo "discover_sources.py not found; keeping existing discovered_sources.json"
           fi
 
+      - name: Build & Run Generated Scraper (Script_analyzer_builder.py)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f Script_analyzer_builder.py ]; then
+            python scripts/ci_guards.py retry --attempts 2 --base-delay 5 -- python Script_analyzer_builder.py
+          elif [ -f script_analyzer_builder.py ]; then
+            python scripts/ci_guards.py retry --attempts 2 --base-delay 5 -- python script_analyzer_builder.py
+          else
+            echo "Script_analyzer_builder.py not found; skipping scraper generation"
+          fi
+          if [ -f synthesized_ott_scraper.py ]; then
+            python scripts/ci_guards.py retry --attempts 2 --base-delay 5 -- python synthesized_ott_scraper.py
+          fi
+
       - name: Upload Discovery State Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -79,6 +94,7 @@ jobs:
           path: |
             discovered_sources.json
             synthesized_endpoints.json
+            synthesized_ott_scraper.py
             source_failure_state.json
             README.md
           retention-days: 7
