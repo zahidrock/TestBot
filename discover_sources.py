@@ -893,6 +893,14 @@ GENERIC_STREAM_TOKENS = {
 
 def _infer_channel_name_from_url(url: str, fallback_prefix: str = "Channel") -> str:
     parsed = safe_urlparse(url)
+    if parsed and parsed.query:
+        qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=False)
+        for qk in ("channel", "ch", "name", "title", "stream", "id", "slug"):
+            vals = qs.get(qk)
+            if vals and vals[0]:
+                q_clean = re.sub(r"[_-]+", " ", str(vals[0])).strip()
+                if q_clean and q_clean.lower() not in GENERIC_STREAM_TOKENS and not q_clean.isdigit() and len(q_clean) <= 50:
+                    return q_clean.title()
     parts = [p for p in (parsed.path or "").split("/") if p] if parsed else []
     for seg in reversed(parts):
         stem = Path(seg).stem
@@ -911,7 +919,8 @@ def _extract_name_from_extinf(extinf_line: str, stream_url: str) -> str:
         return fallback
     comma_name = ""
     if "," in extinf_line:
-        comma_name = html.unescape(extinf_line.split(",", 1)[1]).strip()
+        # Use rsplit so commas inside quoted attributes like group-title="News, BD" do not truncate name
+        comma_name = html.unescape(extinf_line.rsplit(",", 1)[1]).strip()
     m_tvg = re.search(r'tvg-name=(?:"([^"]*)"|\'([^\']*)\')', extinf_line, re.I)
     tvg_name = ""
     if m_tvg:
