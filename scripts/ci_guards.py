@@ -170,9 +170,14 @@ def safe_git_commit(message: str) -> int:
     candidates = [
         "playlist.m3u",
         "custom_playlist.m3u",
+        "custom_unmatched_suggestions.txt",
         "playlist.last_good.m3u",
+        "discovered_imported.m3u",
         "discovered_sources.json",
         "synthesized_endpoints.json",
+        "synthesized_ott_scraper.json",
+        "synthesized_ott_scraper.m3u",
+        "synthesized_ott_scraper.py",
         "source_health.json",
         "source_history.json",
         "source_intelligence.json",
@@ -181,6 +186,7 @@ def safe_git_commit(message: str) -> int:
         "performance_history.json",
         "performance_dashboard.json",
         "dashboard.md",
+        "README.md",
         ".pruner_snapshots",
     ]
     existing_paths = [p for p in candidates if Path(p).exists()]
@@ -199,11 +205,27 @@ def safe_git_commit(message: str) -> int:
         return 0
 
     push_proc = subprocess.run(["git", "push"], check=False)
-    if push_proc.returncode != 0:
-        log("git push failed (possibly concurrent push); pull --rebase and retry once.")
-        subprocess.run(["git", "pull", "--rebase", "--autostash"], check=False)
-        subprocess.run(["git", "push"], check=False)
-    return 0
+    if push_proc.returncode == 0:
+        return 0
+
+    log("git push failed (possibly concurrent push); pulling --rebase and retrying...")
+    for attempt in range(1, 4):
+        pull_proc = subprocess.run(["git", "pull", "--rebase", "--autostash"], check=False)
+        if pull_proc.returncode != 0:
+            log(f"git pull --rebase attempt {attempt}/3 exited with {pull_proc.returncode}.")
+        retry_push = subprocess.run(["git", "push"], check=False)
+        if retry_push.returncode == 0:
+            log(f"git push succeeded on retry attempt {attempt}/3.")
+            return 0
+        if attempt < 3:
+            sleep_sec = 5.0 * attempt
+            log(f"git push attempt {attempt}/3 failed (exit {retry_push.returncode}); retrying in {sleep_sec:.1f}s...")
+            time.sleep(sleep_sec)
+        else:
+            log(f"ERROR: git push failed after retries (exit {retry_push.returncode}).")
+            return retry_push.returncode if retry_push.returncode != 0 else 1
+
+    return 1
 
 
 def main() -> int:
