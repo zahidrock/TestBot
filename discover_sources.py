@@ -1,22 +1,21 @@
 r"""
-Autonomous Multi-Platform OTT & Scraper Discovery Engine (V9.3)
+Autonomous Multi-Platform OTT & Scraper Discovery Engine (V9.4)
 ---------------------------------------------------------------
-- Keeps all existing sources (`aynaott`, `jagobd`, `iptv-org`, existing JSON buckets,
+- Keeps all existing public sources (`iptv-org`, existing JSON buckets,
   `mined_scraper_patterns.json`, `source_history.json`, `domain_headers.json`) intact.
-- Hunts hidden streams & endpoints embedded inside:
-    * Escaped JSON/JS strings (`\/`, `\u002f`, HTML entities) and Base64 blobs
-    * HTML `<video>`, `<source>`, `<iframe>`, `<script>`, and `data-*` attributes
-    * Common hidden OTT/API/HLS/DASH probe paths on discovered OTT domains
-    * GitHub repositories & code search results (when `GITHUB_TOKEN` is present)
-- Safely guards against malformed IPv6 URLs, binary/control characters, and truncated
-  JSON payloads without throwing `SyntaxWarning` or `ValueError`.
+- Properly repairs and parses malformed/truncated JSON payloads (fixing unterminated
+  strings and trailing commas) instead of skipping or hiding parse warnings.
+- Properly sanitizes and normalizes IPv6 URLs (wrapping bare IPv6 hosts in `[...]`
+  and stripping stray brackets from IPv4/domain hosts) before URL parsing and HTTP
+  requests so `Invalid IPv6 URL` exceptions are prevented at the root.
 - Outputs clean typed buckets (`playlists`, `direct_streams`, `json_api_streams`) plus
-  `discovered_imported.m3u` without losing direct TS or JSON API streams.
+  `discovered_imported.m3u`.
 """
 from __future__ import annotations
 
 import base64
 import html
+import ipaddress
 import json
 import os
 import re
@@ -200,32 +199,179 @@ EXCLUDED_DOMAINS = (
 
 
 def log(msg: str) -> None:
-    print(f"[DiscoveryV9.3] {msg}", flush=True)
+    print(f"[DiscoveryV9.4] {msg}", flush=True)
 
 
 def _has_control_or_binary_chars(s: str) -> bool:
     return any(ord(ch) < 32 or ord(ch) == 127 for ch in s)
 
 
+def normalize_ipv6_url(raw_url: str) -> str:
+    """
+    Repairs malformed IPv6 URLs before urllib.parse touches them:
+    - Wraps bare IPv6 hosts in `[...]` (e.g. `http://2400:cb00::1:8080/live` -> `http://[2400:cb00::1]:8080/live`)
+    - Fixes missing closing `]` in `[2400:cb00::1/live` -> `[2400:cb00::1]/live`
+    - Removes stray `[` or `]` around non-IPv6 hostnames/IPv4 addresses
+    """
+    u = (raw_url or "").strip()
+    if not u or _has_control_or_binary_chars(u):
+        return ""
+    m = re.match(r"^(https?://)([^/?#]+)(.*)$", u, re.I)
+    if not m:
+        return u
+    scheme, authority, rest = m.group(1), m.group(2), m.group(3)
+
+    userinfo = ""
+    hostport = authority
+    if "@" in authority:
+        userinfo, hostport = authority.rsplit("@", 1)
+        userinfo += "@"
+
+    # Case 1: Already bracketed (or partially bracketed)
+    if "[" in hostport or "]" in hostport:
+        inner = hostport.lstrip("[")
+        port_part = ""
+        if "]" in inner:
+            addr_cand, after_bracket = inner.split("]", 1)
+            if after_bracket.startswith(":") and after_bracket[1:].isdigit():
+                port_part = after_bracket
+        else:
+            # Missing closing bracket: split off trailing :port if present and valid IPv6
+            if ":" in inner:
+                head, tail = inner.rsplit(":", 1)
+                if tail.isdigit():
+                    try:
+                        ipaddress.IPv6Address(head.split("%")[0])
+                        addr_cand = head
+                        port_part = ":" + tail
+                    except ValueError:
+                        addr_cand = inner
+                else:
+                    addr_cand = inner
+            else:
+                addr_cand = inner
+
+        zone_stripped = addr_cand.split("%")[0]
+        try:
+            ipaddress.IPv6Address(zone_stripped)
+            return f"{scheme}{userinfo}[{addr_cand}]{port_part}{rest}"
+        except ValueError:
+            # Not a valid IPv6 inside brackets; strip stray brackets and validate normally
+            cleaned_hp = hostport.replace("[", "").replace("]", "")
+            return f"{scheme}{userinfo}{cleaned_hp}{rest}"
+
+    # Case 2: Unbracketed hostport containing multiple colons (bare IPv6)
+    if hostport.count(":") >= 2:
+        # Try with trailing :port first, then full string as IPv6
+        head, tail = hostport.rsplit(":", 1)
+        if tail.isdigit():
+            try:
+                ipaddress.IPv6Address(head.split("%")[0])
+                return f"{scheme}{userinfo}[{head}]:{tail}{rest}"
+            except ValueError:
+                pass
+        try:
+            ipaddress.IPv6Address(hostport.split("%")[0])
+            return f"{scheme}{userinfo}[{hostport}]{rest}"
+        except ValueError:
+            return ""
+
+    return f"{scheme}{userinfo}{hostport}{rest}"
+
+
 def safe_urlparse(url: str) -> Optional[urllib.parse.ParseResult]:
-    raw = (url or "").strip()
-    if not raw or _has_control_or_binary_chars(raw):
-        return None
-    if "[" in raw and "]" not in raw:
+    normalized = normalize_ipv6_url(url)
+    if not normalized or _has_control_or_binary_chars(normalized):
         return None
     try:
-        parsed = urllib.parse.urlparse(raw)
-        _ = parsed.hostname
+        parsed = urllib.parse.urlparse(normalized)
+        host = parsed.hostname
         _ = parsed.port
+        if not host:
+            return None
         return parsed
     except Exception:
+        return None
+
+
+def parse_json_lenient(raw_text: str) -> Optional[Any]:
+    """
+    Parses JSON payloads, repairing truncated strings, unclosed brackets/braces,
+    and trailing commas rather than failing with 'Unterminated string'.
+    """
+    if not raw_text or not isinstance(raw_text, str):
+        return None
+    txt = raw_text.lstrip("\ufeff \t\r\n")
+    if not txt:
+        return None
+
+    # 1. Fast path: standard JSON
+    try:
+        return json.loads(txt)
+    except json.JSONDecodeError:
+        pass
+
+    # 2. Repair truncated JSON by walking string/container state
+    in_string = False
+    escape_next = False
+    stack: List[str] = []
+    last_safe_idx = 0
+
+    for idx, ch in enumerate(txt):
+        if in_string:
+            if escape_next:
+                escape_next = False
+            elif ch == "\\":
+                escape_next = True
+            elif ch == '"':
+                in_string = False
+                if not stack:
+                    last_safe_idx = idx + 1
+        else:
+            if ch == '"':
+                in_string = True
+            elif ch == "{":
+                stack.append("}")
+            elif ch == "[":
+                stack.append("]")
+            elif ch in ("}", "]"):
+                if stack and stack[-1] == ch:
+                    stack.pop()
+                    if not stack:
+                        last_safe_idx = idx + 1
+
+    # If a complete top-level JSON object/array appeared before trailing garbage, parse up to there
+    if last_safe_idx > 0:
+        try:
+            return json.loads(txt[:last_safe_idx])
+        except json.JSONDecodeError:
+            pass
+
+    # Otherwise close any open string, strip trailing dangling key/comma, and close open containers
+    repaired = txt
+    if escape_next:
+        repaired = repaired[:-1]
+    if in_string:
+        repaired += '"'
+
+    # Remove trailing incomplete key-value pair or trailing comma before closing containers
+    repaired = re.sub(r',\s*"[^"]*"\s*:\s*$', "", repaired)
+    repaired = re.sub(r',\s*"[^"]*"\s*$', "", repaired)
+    repaired = re.sub(r",\s*$", "", repaired)
+
+    if stack:
+        repaired += "".join(reversed(stack))
+
+    try:
+        return json.loads(repaired)
+    except json.JSONDecodeError:
         return None
 
 
 def load_json_dict(path: Path) -> Dict[str, Any]:
     try:
         if path.exists():
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = parse_json_lenient(path.read_text(encoding="utf-8", errors="ignore"))
             if isinstance(data, dict):
                 return data
     except Exception as exc:
@@ -301,16 +447,22 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
     if not u or _has_control_or_binary_chars(u) or u.startswith(("#", "javascript:", "data:", "mailto:")):
         return ""
     if u.startswith(("http://", "https://")):
-        resolved = u
-    elif base_url and safe_urlparse(base_url):
-        resolved = urllib.parse.urljoin(base_url, u)
+        resolved = normalize_ipv6_url(u)
+    elif base_url:
+        norm_base = normalize_ipv6_url(base_url)
+        if not norm_base or not safe_urlparse(norm_base):
+            return ""
+        try:
+            resolved = normalize_ipv6_url(urllib.parse.urljoin(norm_base, u))
+        except Exception:
+            return ""
     else:
         return ""
 
     parsed = safe_urlparse(resolved)
     if not parsed or parsed.scheme not in ("http", "https") or not parsed.netloc:
         return ""
-    return resolved
+    return parsed.geturl()
 
 
 def is_excluded_url(url: str) -> bool:
@@ -333,22 +485,25 @@ def http_get_sample(
     timeout: float = HTTP_TIMEOUT,
     extra_headers: Optional[Dict[str, str]] = None,
 ) -> Tuple[int, Dict[str, str], bytes, str]:
-    if not safe_urlparse(url):
-        return 0, {}, b"", url
-    headers = get_headers_for_url(url, extra_headers=extra_headers)
+    parsed = safe_urlparse(url)
+    if not parsed:
+        return 0, {}, b"", ""
+    target_url = parsed.geturl()
+    headers = get_headers_for_url(target_url, extra_headers=extra_headers)
     try:
-        req = urllib.request.Request(url, headers=headers, method="GET")
+        req = urllib.request.Request(target_url, headers=headers, method="GET")
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
             status = int(getattr(resp, "status", 200) or 200)
-            final_url = resp.geturl() or url
+            final_url = clean_url(resp.geturl() or target_url) or target_url
             hdrs = {str(k).lower(): str(v) for k, v in (resp.headers.items() if resp.headers else [])}
             data = resp.read(max_bytes) if max_bytes > 0 else resp.read()
             return status, hdrs, data or b"", final_url
     except urllib.error.HTTPError as exc:
         hdrs = {str(k).lower(): str(v) for k, v in (exc.headers.items() if exc.headers else [])}
-        return int(exc.code), hdrs, b"", exc.geturl() or url
+        err_url = clean_url(exc.geturl() or target_url) or target_url
+        return int(exc.code), hdrs, b"", err_url
     except Exception:
-        return 0, {}, b"", url
+        return 0, {}, b"", target_url
 
 
 def _decode_hidden_base64_urls(txt: str, base_url: str) -> List[str]:
@@ -508,7 +663,7 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str]]:
     if st not in (200, 206) or not data:
         return found, api_routes
 
-    base = final_url or seed_url
+    base = clean_url(final_url or seed_url) or seed_url
     add_found(base)
     ctype = hdrs.get("content-type", "").lower()
     txt = data.decode("utf-8", errors="ignore")
@@ -569,41 +724,43 @@ def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]
             "https://api.github.com/search/repositories"
             f"?q={urllib.parse.quote(q)}&sort=updated&order=desc&per_page=10"
         )
-        st, _, data, _ = http_get_sample(api_u, max_bytes=262144, timeout=6.0, extra_headers=gh_headers)
+        # Fetch full search response (no byte truncation that could cut JSON mid-string)
+        st, _, data, _ = http_get_sample(api_u, max_bytes=0, timeout=8.0, extra_headers=gh_headers)
         if st != 200 or not data:
             continue
-        try:
-            res = json.loads(data.decode("utf-8", errors="ignore"))
-            if not isinstance(res, dict):
+
+        res = parse_json_lenient(data.decode("utf-8", errors="ignore"))
+        if not isinstance(res, dict):
+            continue
+
+        for repo in (res.get("items") or [])[:8]:
+            if not isinstance(repo, dict):
                 continue
-            for repo in (res.get("items") or [])[:8]:
-                full_name = str(repo.get("full_name") or "").strip()
-                default_branch = str(repo.get("default_branch") or "main").strip()
-                if not full_name:
-                    continue
-                repo_sources.add(full_name)
-                for rel_file in GITHUB_REPO_FILES:
-                    raw_u = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/{rel_file}"
-                    st_f, _, data_f, _ = http_get_sample(raw_u, max_bytes=262144, timeout=5.0)
-                    if st_f == 200 and data_f:
-                        txt_f = data_f.decode("utf-8", errors="ignore")
-                        if rel_file.endswith((".m3u", ".m3u8")) and "#extm3u" in txt_f.lower():
-                            endpoints.add(raw_u)
-                        for m_u in URL_RE.findall(txt_f):
-                            cleaned = clean_url(m_u)
-                            if cleaned and not is_excluded_url(cleaned):
-                                parsed = safe_urlparse(cleaned)
-                                if parsed and parsed.scheme in ("http", "https") and parsed.netloc:
-                                    if any(h in cleaned.lower() for h in STREAM_PATH_HINTS):
-                                        endpoints.add(cleaned)
-                                    elif any(k in parsed.netloc.lower() for k in ("tv", "ott", "live", "bd", "stream")):
-                                        domains.add(f"{parsed.scheme}://{parsed.netloc}")
-                        for esc_u in ESCAPED_URL_RE.findall(txt_f):
-                            cleaned_e = clean_url(esc_u)
-                            if cleaned_e and not is_excluded_url(cleaned_e) and any(h in cleaned_e.lower() for h in STREAM_PATH_HINTS):
-                                endpoints.add(cleaned_e)
-        except Exception as exc:
-            log(f"GitHub scraper miner parse warning: {exc}")
+            full_name = str(repo.get("full_name") or "").strip()
+            default_branch = str(repo.get("default_branch") or "main").strip()
+            if not full_name:
+                continue
+            repo_sources.add(full_name)
+            for rel_file in GITHUB_REPO_FILES:
+                raw_u = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/{rel_file}"
+                st_f, _, data_f, _ = http_get_sample(raw_u, max_bytes=262144, timeout=5.0)
+                if st_f == 200 and data_f:
+                    txt_f = data_f.decode("utf-8", errors="ignore")
+                    if rel_file.endswith((".m3u", ".m3u8")) and "#extm3u" in txt_f.lower():
+                        endpoints.add(raw_u)
+                    for m_u in URL_RE.findall(txt_f):
+                        cleaned = clean_url(m_u)
+                        if cleaned and not is_excluded_url(cleaned):
+                            parsed = safe_urlparse(cleaned)
+                            if parsed and parsed.scheme in ("http", "https") and parsed.netloc:
+                                if any(h in cleaned.lower() for h in STREAM_PATH_HINTS):
+                                    endpoints.add(cleaned)
+                                elif any(k in parsed.netloc.lower() for k in ("tv", "ott", "live", "bd", "stream")):
+                                    domains.add(f"{parsed.scheme}://{parsed.netloc}")
+                    for esc_u in ESCAPED_URL_RE.findall(txt_f):
+                        cleaned_e = clean_url(esc_u)
+                        if cleaned_e and not is_excluded_url(cleaned_e) and any(h in cleaned_e.lower() for h in STREAM_PATH_HINTS):
+                            endpoints.add(cleaned_e)
 
     mined = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
@@ -629,12 +786,8 @@ def classify_discovery_url(url: str, sample_bytes: bytes = b"", headers: Optiona
         or "application/json" in ctype
         or low_txt.startswith(("{", "["))
     ):
-        try:
-            if low_txt.startswith(("{", "[")):
-                json.loads(txt)
-                return "json_api_streams"
-        except Exception:
-            pass
+        if low_txt.startswith(("{", "[")) and parse_json_lenient(txt) is not None:
+            return "json_api_streams"
         if path_low.endswith((".json", ".api")) or "/api/" in path_low or "application/json" in ctype:
             return "json_api_streams"
 
@@ -710,8 +863,8 @@ def build_typed_discovery_buckets(
     for u in unique_urls:
         data, hdrs, final_u = samples.get(u, (b"", {}, u))
         kind = classify_discovery_url(final_u or u, sample_bytes=data, headers=hdrs)
-        target_u = final_u or u
-        if safe_urlparse(target_u) and target_u not in bucket_seen[kind]:
+        target_u = clean_url(final_u or u)
+        if target_u and target_u not in bucket_seen[kind]:
             bucket_seen[kind].add(target_u)
             buckets[kind].append(target_u)
 
@@ -802,10 +955,10 @@ def parse_json_api_to_entries(api_url: str, default_group: str = "JSON API") -> 
         return []
     txt = data.decode("utf-8", errors="ignore")
     extracted: List[Tuple[str, str, str]] = []
-    try:
-        parsed = json.loads(txt)
+    parsed = parse_json_lenient(txt)
+    if parsed is not None:
         _extract_streams_from_json_obj(parsed, final_url or api_url, extracted)
-    except Exception:
+    else:
         for m in URL_RE.findall(txt):
             u = clean_url(m, final_url or api_url)
             if u and any(ext in u.lower() for ext in (".m3u8", ".mpd", ".ts")):
@@ -919,6 +1072,7 @@ def run_discovery() -> Dict[str, Any]:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             fmap = {pool.submit(scrape_ott_portal_or_feed, s): s for s in seeds}
             for fut in as_completed(fmap):
+                seed_u = fmap[fut]
                 try:
                     cands, apis = fut.result()
                     for cand in cands:
@@ -929,7 +1083,7 @@ def run_discovery() -> Dict[str, Any]:
                             seen_apis.add(cleaned_ap)
                             discovered_api_routes.append(cleaned_ap)
                 except Exception as exc:
-                    log(f"Seed crawl error: {exc}")
+                    log(f"Seed crawl error ({seed_u}): {exc}")
 
     buckets = build_typed_discovery_buckets(discovered_pool, existing_buckets=existing, probe_samples=True)
     payload = {
