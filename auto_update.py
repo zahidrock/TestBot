@@ -160,7 +160,6 @@ CHANNEL_CANONICAL_REGISTRY: Dict[str, Tuple[str, str, str]] = {
     "rtv": ("rtv", "RTV", "Bangladesh / Entertainment"),
     "atn bangla": ("atn bangla", "ATN Bangla", "Bangladesh / Entertainment"),
     "channel i": ("channel i", "Channel i", "Bangladesh / Entertainment"),
-    "channel 1": ("channel i", "Channel i", "Bangladesh / Entertainment"),
     "banglavision": ("banglavision", "Banglavision", "Bangladesh / Entertainment"),
     "bangla vision": ("banglavision", "Banglavision", "Bangladesh / Entertainment"),
     "maasranga": ("maasranga", "Maasranga TV", "Bangladesh / Entertainment"),
@@ -354,6 +353,7 @@ def detect_stream_quality(name: str = "", url: str = "") -> str:
 def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str, str, Optional[str]]:
     """
     Returns (canonical_key, canonical_display_name, authoritative_category_or_None).
+    Uses exact core_key / alias matching so distinct channels are never cross-merged.
     """
     base = str(raw_name or "").strip()
     if not base or base.lower() in ("unknown", "unnamed", "channel", "live", "stream", "playlist", "index"):
@@ -375,9 +375,9 @@ def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str,
     if core_key in CHANNEL_CANONICAL_REGISTRY:
         return CHANNEL_CANONICAL_REGISTRY[core_key]
 
-    for alias_k, mapped in CHANNEL_CANONICAL_REGISTRY.items():
-        if core_key == alias_k or (len(alias_k) >= 4 and re.search(rf"\b{re.escape(alias_k)}\b", core_key)):
-            return mapped
+    raw_norm = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", base.lower())).strip()
+    if raw_norm in CHANNEL_CANONICAL_REGISTRY:
+        return CHANNEL_CANONICAL_REGISTRY[raw_norm]
 
     if not core_key:
         fallback_clean = re.sub(r"\s+", " ", base).strip()
@@ -1643,11 +1643,19 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
         if not line or line.upper().startswith("#EXTM3U"):
             continue
         if line.upper().startswith("#EXTINF"):
+            pending_name = ""
+            pending_group = default_group
             if "," in line:
-                pending_name = line.split(",", 1)[1].strip()
+                pending_name = line.rsplit(",", 1)[1].strip()
+            if not pending_name:
+                m_tvg = re.search(r'tvg-name=(?:"([^"]*)"|\'([^\']*)\')', line, re.I)
+                if m_tvg:
+                    pending_name = (m_tvg.group(1) if m_tvg.group(1) is not None else m_tvg.group(2) or "").strip()
             m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', line, re.I)
             if m_grp:
-                pending_group = (m_grp.group(1) if m_grp.group(1) is not None else m_grp.group(2) or default_group).strip()
+                g_val = (m_grp.group(1) if m_grp.group(1) is not None else m_grp.group(2) or "").strip()
+                if g_val:
+                    pending_group = g_val
             continue
         if line.startswith("#"):
             continue
@@ -2111,7 +2119,7 @@ def parse_m3u_to_channel_dicts(
 
         m_tvg = re.search(r'tvg-name=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
         tvg_name = (m_tvg.group(1) if m_tvg and m_tvg.group(1) is not None else (m_tvg.group(2) if m_tvg else "")).strip()
-        after_comma = pending_extinf.split(",", 1)[1].strip() if "," in pending_extinf else ""
+        after_comma = pending_extinf.rsplit(",", 1)[1].strip() if "," in pending_extinf else ""
         name, can_key, qual = stage_channel_identification(tvg_name or after_comma, url)
 
         m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
@@ -2296,12 +2304,18 @@ def load_custom_top_channels(
 
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
     target_norm = normalize_channel_key(raw_target)
+    target_core = normalize_core_channel_key(raw_target)
     entry_norm = entry.get("norm_name") or normalize_channel_key(entry.get("name", ""))
+    entry_core = entry.get("core_name") or normalize_core_channel_key(entry.get("name", ""))
 
     if not target_norm or not entry_norm:
         return False
 
-    return target_norm == entry_norm
+    if target_norm == entry_norm:
+        return True
+    if target_core and entry_core and target_core == entry_core:
+        return True
+    return False
 
 
 def find_near_match_suggestions(
