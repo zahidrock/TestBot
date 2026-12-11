@@ -708,21 +708,35 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str]]:
     return found, api_routes
 
 
+def is_low_quota_mode() -> bool:
+    val = str(os.getenv("GH_API_LOW_QUOTA", "") or "").strip().lower()
+    return val in ("1", "true", "yes", "on")
+
+
 def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     prev = existing_patterns if isinstance(existing_patterns, dict) else {}
     domains: Set[str] = set(prev.get("discovered_domains") or [])
     endpoints: Set[str] = set(prev.get("discovered_endpoints") or [])
     repo_sources: Set[str] = set(prev.get("mined_repos") or [])
 
+    low_quota = is_low_quota_mode()
+    if low_quota:
+        log("GH_API_LOW_QUOTA active: throttling GitHub Search queries and repo file probes.")
+
+    queries = GITHUB_SCRAPER_QUERIES[:2] if low_quota else GITHUB_SCRAPER_QUERIES
+    per_page = 5 if low_quota else 10
+    repo_limit = 3 if low_quota else 8
+    file_limit = 5 if low_quota else len(GITHUB_REPO_FILES)
+
     gh_headers = {"Accept": "application/vnd.github+json"}
     gh_token = os.getenv("GITHUB_TOKEN", "").strip()
     if gh_token:
         gh_headers["Authorization"] = f"Bearer {gh_token}"
 
-    for q in GITHUB_SCRAPER_QUERIES:
+    for q in queries:
         api_u = (
             "https://api.github.com/search/repositories"
-            f"?q={urllib.parse.quote(q)}&sort=updated&order=desc&per_page=10"
+            f"?q={urllib.parse.quote(q)}&sort=updated&order=desc&per_page={per_page}"
         )
         # Fetch full search response (no byte truncation that could cut JSON mid-string)
         st, _, data, _ = http_get_sample(api_u, max_bytes=0, timeout=8.0, extra_headers=gh_headers)
@@ -733,7 +747,7 @@ def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]
         if not isinstance(res, dict):
             continue
 
-        for repo in (res.get("items") or [])[:8]:
+        for repo in (res.get("items") or [])[:repo_limit]:
             if not isinstance(repo, dict):
                 continue
             full_name = str(repo.get("full_name") or "").strip()
@@ -741,7 +755,7 @@ def mine_open_source_scraper_patterns(existing_patterns: Optional[Dict[str, Any]
             if not full_name:
                 continue
             repo_sources.add(full_name)
-            for rel_file in GITHUB_REPO_FILES:
+            for rel_file in GITHUB_REPO_FILES[:file_limit]:
                 raw_u = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/{rel_file}"
                 st_f, _, data_f, _ = http_get_sample(raw_u, max_bytes=262144, timeout=5.0)
                 if st_f == 200 and data_f:
@@ -1114,7 +1128,11 @@ def run_discovery() -> Dict[str, Any]:
     history_data = load_json_dict(SOURCE_HISTORY_JSON)
     mined = mine_open_source_scraper_patterns(prev_mined)
 
+    if is_low_quota_mode():
+        log("Low quota mode enabled (GH_API_LOW_QUOTA): keeping discovery light.")
     seeds = collect_seed_targets(existing, mined, history_data)
+    if is_low_quota_mode():
+        seeds = seeds[: min(len(seeds), 60)]
     log(f"Crawling {len(seeds)} ranked OTT portals, hidden paths, APIs & feeds...")
 
     discovered_pool: List[str] = []
