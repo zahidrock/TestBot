@@ -47,6 +47,7 @@ DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
 CUSTOM_PLAYLIST_M3U = Path(os.getenv("CUSTOM_PLAYLIST_M3U", "custom_playlist.m3u"))
+ALL_BD_OTT_PLAYLIST_M3U = Path(os.getenv("ALL_BD_OTT_PLAYLIST_M3U", "bd_all_ott_playlist.m3u"))
 CUSTOM_CHANNELS_TXT = Path(os.getenv("CUSTOM_CHANNELS_TXT", "custom_channels.txt"))
 CUSTOM_CHANNELS_JSON = Path(os.getenv("CUSTOM_CHANNELS_JSON", "custom_channels.json"))
 UNMATCHED_SUGGESTIONS_TXT = Path(os.getenv("UNMATCHED_SUGGESTIONS_TXT", "custom_unmatched_suggestions.txt"))
@@ -2313,6 +2314,122 @@ CUSTOM_SOURCE_PRIORITY_TIERS: Tuple[Tuple[str, ...], ...] = (
     ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp"),
 )
 
+ALL_BD_OTT_SOURCE_TIERS: Tuple[Tuple[str, ...], ...] = (
+    ("aynaott", "ayna ott", "ayna"),
+    ("jagobd", "jago bd", "jago"),
+    ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp"),
+    ("toffeelive", "toffee"),
+    ("bioscopelive", "bioscope"),
+    ("bongobd", "bongo"),
+    ("tsports", "t sports", "t-sports"),
+    ("rabbitholebd", "rabbithole", "rabbit hole"),
+)
+
+
+def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
+    """
+    Returns priority tier for all Bangladeshi OTT/CDN sources:
+      0 -> AynaOTT
+      1 -> JagoBD
+      2 -> GPCDN
+      3 -> Toffee
+      4 -> Bioscope
+      5 -> BongoBD
+      6 -> T Sports
+      7 -> RabbitholeBD
+      8 -> Not a recognized BD OTT/CDN source
+    """
+    blob = " ".join([
+        str(entry.get("source_url") or ""),
+        str(entry.get("url") or ""),
+        str(entry.get("source_type") or ""),
+        str(entry.get("extinf") or ""),
+    ]).lower()
+    for tier_idx, tokens in enumerate(ALL_BD_OTT_SOURCE_TIERS):
+        if any(tok in blob for tok in tokens):
+            return tier_idx
+    return len(ALL_BD_OTT_SOURCE_TIERS)
+
+
+def build_all_bd_ott_playlist(
+    base_m3u_text: str,
+    output_path: Path = ALL_BD_OTT_PLAYLIST_M3U,
+    dedup_by_name: bool = True,
+    latency_lookup: Optional[Dict[str, int]] = None,
+) -> Dict[str, int]:
+    """
+    Builds a dedicated playlist containing channels collected from all Bangladeshi
+    OTT/CDN sources (AynaOTT, JagoBD, GPCDN, Toffee, Bioscope, BongoBD,
+    T Sports, RabbitholeBD), ordered by source priority tier, category order,
+    rank_score, and latency_ms.
+    """
+    header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
+
+    tier_entries: List[Tuple[int, Dict[str, Any]]] = []
+    for ch in entries:
+        tier = _all_bd_ott_source_tier(ch)
+        if tier < len(ALL_BD_OTT_SOURCE_TIERS):
+            tier_entries.append((tier, ch))
+
+    tier_entries.sort(
+        key=lambda pair: (
+            pair[0],
+            _category_priority_index(pair[1].get("group", "")),
+            -float(pair[1].get("rank_score", 50.0)),
+            int(pair[1].get("latency_ms", 999999)),
+        )
+    )
+
+    seen_urls: Set[str] = set()
+    seen_names: Set[str] = set()
+    selected: List[Dict[str, Any]] = []
+    tier_counts: Dict[int, int] = {i: 0 for i in range(len(ALL_BD_OTT_SOURCE_TIERS))}
+
+    for tier, ch in tier_entries:
+        u_key = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
+        n_key = ch.get("norm_name") or normalize_channel_key(ch.get("name", ""))
+        c_key = ch.get("core_name") or normalize_core_channel_key(ch.get("name", ""))
+        if not u_key or u_key in seen_urls:
+            continue
+        if dedup_by_name and ((n_key and n_key in seen_names) or (c_key and c_key in seen_names)):
+            continue
+
+        seen_urls.add(u_key)
+        if n_key:
+            seen_names.add(n_key)
+        if c_key:
+            seen_names.add(c_key)
+
+        selected.append(ch)
+        tier_counts[tier] = tier_counts.get(tier, 0) + 1
+
+    out_lines: List[str] = [header]
+    for ch in selected:
+        out_lines.append(
+            str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}')
+        )
+        out_lines.append(str(ch["url"]))
+
+    atomic_write_text(output_path, "\n".join(out_lines) + "\n")
+    stats = {
+        "total": len(selected),
+        "aynaott": tier_counts.get(0, 0),
+        "jagobd": tier_counts.get(1, 0),
+        "gpcdn": tier_counts.get(2, 0),
+        "toffee": tier_counts.get(3, 0),
+        "bioscope": tier_counts.get(4, 0),
+        "bongo": tier_counts.get(5, 0),
+        "tsports": tier_counts.get(6, 0),
+        "rabbithole": tier_counts.get(7, 0),
+    }
+    log(
+        f"All BD OTT playlist -> {output_path}: total={stats['total']} "
+        f"(aynaott={stats['aynaott']}, jagobd={stats['jagobd']}, gpcdn={stats['gpcdn']}, "
+        f"toffee={stats['toffee']}, bioscope={stats['bioscope']}, bongo={stats['bongo']}, "
+        f"tsports={stats['tsports']}, rabbithole={stats['rabbithole']})"
+    )
+    return stats
+
 
 def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
     """
@@ -2332,6 +2449,8 @@ def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
         if any(tok in blob for tok in tokens):
             return tier_idx
     return len(CUSTOM_SOURCE_PRIORITY_TIERS)
+
+
 
 
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
@@ -2788,6 +2907,13 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         base_m3u_text=effective_m3u_text,
         custom_top_names=custom_top_names,
         output_path=CUSTOM_PLAYLIST_M3U,
+        dedup_by_name=True,
+        latency_lookup=latency_lookup,
+    )
+
+    build_all_bd_ott_playlist(
+        base_m3u_text=effective_m3u_text,
+        output_path=ALL_BD_OTT_PLAYLIST_M3U,
         dedup_by_name=True,
         latency_lookup=latency_lookup,
     )
