@@ -93,7 +93,10 @@ jobs:
           name: iptv-discovery-state-${{ github.run_id }}
           path: |
             discovered_sources.json
+            discovered_imported.m3u
             synthesized_endpoints.json
+            synthesized_ott_scraper.json
+            synthesized_ott_scraper.m3u
             synthesized_ott_scraper.py
             source_failure_state.json
             README.md
@@ -155,6 +158,11 @@ jobs:
             custom_playlist.m3u
             custom_unmatched_suggestions.txt
             playlist.last_good.m3u
+            discovered_imported.m3u
+            synthesized_endpoints.json
+            synthesized_ott_scraper.json
+            synthesized_ott_scraper.m3u
+            synthesized_ott_scraper.py
             .pruner_snapshots/
             source_health.json
             source_history.json
