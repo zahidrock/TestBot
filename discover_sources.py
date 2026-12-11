@@ -1043,6 +1043,71 @@ def import_typed_discovery_into_main(
     return summary
 
 
+
+README_STATS_START = "<!-- DISCOVERY_STATS_START -->"
+README_STATS_END = "<!-- DISCOVERY_STATS_END -->"
+
+
+def _count_m3u_entries(m3u_path: Path) -> int:
+    try:
+        if not m3u_path.exists():
+            return 0
+        lines = m3u_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+        return sum(1 for line in lines if line.strip().upper().startswith("#EXTINF"))
+    except Exception:
+        return 0
+
+
+def update_readme_stats(
+    readme_path: Path = Path("README.md"),
+    discovered_json_path: Path = DISCOVERED_SOURCES_JSON,
+    imported_m3u_path: Path = IMPORTED_PLAYLIST_M3U,
+) -> bool:
+    data = load_json_dict(discovered_json_path)
+    updated_at = str(data.get("updated_at") or "Unknown").strip()
+    seeds_scraped = int(data.get("seeds_scraped") or 0)
+    candidates_found = int(data.get("candidates_found") or 0)
+    playlists_cnt = len(data.get("playlists") or [])
+    direct_cnt = len(data.get("direct_streams") or [])
+    json_api_cnt = len(data.get("json_api_streams") or [])
+    api_routes_cnt = len(data.get("discovered_api_routes") or [])
+    m3u_entries_cnt = _count_m3u_entries(imported_m3u_path)
+
+    nl = chr(10)
+    block_lines = [
+        README_STATS_START,
+        "### Discovery Status & Channel Summary",
+        f"- **Last Updated (UTC):** {updated_at}",
+        f"- **Seeds Scraped:** {seeds_scraped}",
+        f"- **Candidates Found:** {candidates_found}",
+        f"- **Playlists Discovered:** {playlists_cnt}",
+        f"- **Direct Streams:** {direct_cnt}",
+        f"- **JSON API Streams:** {json_api_cnt}",
+        f"- **API Routes:** {api_routes_cnt}",
+        f"- **Imported M3U Entries (`discovered_imported.m3u`):** {m3u_entries_cnt}",
+        README_STATS_END,
+    ]
+    stats_block = nl.join(block_lines)
+
+    if readme_path.exists():
+        existing_text = readme_path.read_text(encoding="utf-8", errors="ignore")
+    else:
+        existing_text = "# IPTV Discovery & Playlist Automation" + nl + nl
+
+    pattern = re.compile(rf"{re.escape(README_STATS_START)}.*?{re.escape(README_STATS_END)}", re.DOTALL)
+    if pattern.search(existing_text):
+        new_text = pattern.sub(stats_block, existing_text, count=1)
+    else:
+        sep = (nl + nl) if existing_text and not existing_text.endswith(nl) else (nl if existing_text else "")
+        new_text = f"{existing_text}{sep}{stats_block}" + nl
+
+    if new_text == existing_text and readme_path.exists():
+        return False
+
+    atomic_write_text(readme_path, new_text)
+    return True
+
+
 def run_discovery() -> Dict[str, Any]:
     existing = load_json_dict(DISCOVERED_SOURCES_JSON)
     prev_mined = load_json_dict(MINED_PATTERNS_JSON)
@@ -1099,6 +1164,10 @@ def run_discovery() -> Dict[str, Any]:
     }
     atomic_write_json(DISCOVERED_SOURCES_JSON, payload)
     import_typed_discovery_into_main(payload, IMPORTED_PLAYLIST_M3U)
+    try:
+        update_readme_stats()
+    except Exception as exc:
+        log(f"README stats update error: {exc}")
     log(
         f"Discovered -> playlists={len(buckets['playlists'])}, "
         f"direct_streams={len(buckets['direct_streams'])}, "
