@@ -73,6 +73,12 @@ DEFAULT_SEED_DOMAINS_AND_FEEDS: List[str] = [
     "https://iptv-org.github.io/iptv/countries/bd.m3u",
     "https://iptv-org.github.io/iptv/countries/in.m3u",
     "https://iptv-org.github.io/iptv/languages/ben.m3u",
+    "https://iptv-org.github.io/iptv/languages/hin.m3u",
+    "https://iptv-org.github.io/iptv/languages/eng.m3u",
+    "https://iptv-org.github.io/iptv/categories/news.m3u",
+    "https://iptv-org.github.io/iptv/categories/sports.m3u",
+    "https://iptv-org.github.io/iptv/categories/movies.m3u",
+    "https://iptv-org.github.io/iptv/categories/kids.m3u",
     "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u",
     "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
     "https://iptv-org.github.io/api/streams.json",
@@ -83,15 +89,26 @@ GITHUB_SCRAPER_QUERIES: List[str] = [
     "bd live tv m3u8 python",
     "jagobd aynaott toffee m3u8",
     "bangladesh live tv playlist m3u",
+    "bengali tv m3u8",
+    "kolkata bangla live m3u",
+    "free iptv sports m3u8",
 ]
 
 GITHUB_REPO_FILES: Tuple[str, ...] = (
     "playlist.m3u",
     "playlist.m3u8",
     "tv.m3u",
+    "tv.m3u8",
     "bd.m3u",
     "bd.m3u8",
+    "bangla.m3u",
+    "bangla.m3u8",
+    "kolkata.m3u",
+    "sports.m3u",
+    "sports.m3u8",
+    "news.m3u",
     "live.m3u",
+    "channels.m3u",
     "channels.json",
     "streams.json",
     "scraper.py",
@@ -767,7 +784,7 @@ def _extract_streams_from_json_obj(obj: Any, base_url: str, out: List[Tuple[str,
     elif isinstance(obj, dict):
         name = str(obj.get("name") or obj.get("title") or obj.get("tvg_name") or obj.get("channel_name") or "").strip()
         group = str(obj.get("group") or obj.get("category") or obj.get("group_title") or "JSON API").strip()
-        for key in ("url", "stream_url", "m3u8", "hls", "mpd", "ts", "link", "play_url"):
+        for key in ("url", "stream_url", "m3u8", "hls", "mpd", "ts", "link", "play_url", "hls_url", "manifest"):
             val = obj.get(key)
             if isinstance(val, str):
                 u = clean_url(val, base_url)
