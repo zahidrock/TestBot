@@ -1,0 +1,2989 @@
+{
+  "updated_at": 1796971038,
+  "total_endpoints": 180,
+  "healthy_endpoints": 167,
+  "endpoints": {
+    "https://mediaserver.abnvideos.com/streams/abnsat.m3u8": {
+      "url": "https://mediaserver.abnvideos.com/streams/abnsat.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://mediaserver.abnvideos.com/streams/abnsat.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8": {
+      "url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist.m3u8": {
+      "url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8": {
+      "url": "https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-60dafb9a0df1ba000758d37b.m3u8": {
+      "url": "https://jmp2.uk/plu-60dafb9a0df1ba000758d37b.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/60dafb9a0df1ba000758d37b/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1ZDdiYTNmZS1mNGYwLTExZjEtYWNkMC1mZWRiYWM1Njc5NTEiLCJjbGllbnRJUCI6Ijg4LjI2LjI0MS4yNDgiLCJjaXR5IjoiRWl2aXNzYSIsInBvc3RhbENvZGUiOiIwNzgwMCIsImNvdW50cnkiOiJFUyIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiRVMiLCJkZXZpY2VMYXQiOjM4LjkwOTk5OTg0NzQxMjExLCJkZXZpY2VMb24iOjEuNDE5OTk5OTU3MDg0NjU1OCwicHJlZmVycmVkTGFuZ3VhZ2UiOiJlbiIsImRldmljZVR5cGUiOiJ3ZWIiLCJkZXZpY2VWZXJzaW9uIjoiMTIyLjAuMCIsImRldmljZU1ha2UiOiJjaHJvbWUiLCJkZXZpY2VNb2RlbCI6IndlYiIsImFwcE5hbWUiOiJ3ZWIiLCJhcHBWZXJzaW9uIjoiOS4yMC4wLTg5MjU4MjkwMjY0ODM4NTE1ZTI2NGY1YjA1MWI3YzE2MDJhNTg0ODIiLCJjbGllbnRJRCI6ImZhMzQ1YzcwLWJmZWQtNDk1ZC05Mzc5LTMwYThmMjFhNDRiMCIsImNtQXVkaWVuY2VJRCI6IiIsImlzQ2xpZW50RE5UIjpmYWxzZSwidXNlcklEIjoiIiwibG9nTGV2ZWwiOiJERUZBVUxUIiwidGltZVpvbmUiOiJFdXJvcGUvTWFkcmlkIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6ImZhMzQ1YzcwLWJmZWQtNDk1ZC05Mzc5LTMwYThmMjFhNDRiMCIsImZ3VmNJRDJDb3BwYSI6ImZhMzQ1YzcwLWJmZWQtNDk1ZC05Mzc5LTMwYThmMjFhNDRiMCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiZmEzNDVjNzAtYmZlZC00OTVkLTkzNzktMzBhOGYyMWE0NGIwIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwOSwxMDAyMSwxMDAyMywxMDAyNSwxMDAwMCwxMDAxMywxMDAxNCwxMDAxNiwxMDAxNSwxMDAyMCwxMDAyMiJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5Njk0NDg2MjI5MCwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOkVTOlptRXpORFZqTnpBdFltWmxaQzAwT1RWa0xUa3pOemt0TXpCaE9HWXlNV0UwTkdJdyIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcwMzEyNjIsImlhdCI6MTc5Njk0NDg2MiwianRpIjoiNDUxYTJhNjMtMzQ5ZS00YTVjLWJiYWUtOTY2MDQ4YWQ3YjBlIn0.I4g_0VJVH0RQQEhyImMXc2YlllnRibPesEcI_j4iIBw&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-6578843432c1b300089a9a98.m3u8": {
+      "url": "https://jmp2.uk/plu-6578843432c1b300089a9a98.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6578843432c1b300089a9a98/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIzYWI2ZjY5Ni1mNGQ3LTExZjEtOTQ1NC1mZTUwMzk3NGU2NmUiLCJjbGllbnRJUCI6Ijc4LjI2LjM4LjEwMyIsImNpdHkiOiJWYWFnIiwicG9zdGFsQ29kZSI6IjgyODkiLCJjb3VudHJ5IjoiTk8iLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6Ik5PIiwiZGV2aWNlTGF0Ijo2Ny4xMjk5OTcyNTM0MTc5NywiZGV2aWNlTG9uIjoxNC4wNjAwMDA0MTk2MTY3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiYWZlNjg3Y2EtNTAwNy00MmNkLTg1YjEtMTFjNDczNDNjY2QyIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Pc2xvIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6ImFmZTY4N2NhLTUwMDctNDJjZC04NWIxLTExYzQ3MzQzY2NkMiIsImZ3VmNJRDJDb3BwYSI6ImFmZTY4N2NhLTUwMDctNDJjZC04NWIxLTExYzQ3MzQzY2NkMiIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiYWZlNjg3Y2EtNTAwNy00MmNkLTg1YjEtMTFjNDczNDNjY2QyIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwMCwxMDAxMywxMDAxNCwxMDAxNiwxMDAxNSwxMDAyMCwxMDAyMSwxMDAyMiwxMDAwOSwxMDAyMywxMDAyNSJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5NjkzNDA2NjU0MSwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOk5POllXWmxOamczWTJFdE5UQXdOeTAwTW1Oa0xUZzFZakV0TVRGak5EY3pORE5qWTJReSIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcwMjA0NjYsImlhdCI6MTc5NjkzNDA2NiwianRpIjoiMDcxZDQwMmEtMDVjMi00MmZlLThhNzgtY2I0NjZlN2MzZTAxIn0.6Wm8TltJXyO1GEfj0EVtY0sd7idDpafX_1Gus3DZtYE&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-65d87fa0f7f0af0008b2358b.m3u8": {
+      "url": "https://jmp2.uk/plu-65d87fa0f7f0af0008b2358b.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/65d87fa0f7f0af0008b2358b/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJhZTU5YmIxNS1mNTA5LTExZjEtYjVhOC0zZTAzODIzOGJmNWMiLCJjbGllbnRJUCI6Ijc4LjI2LjM4LjEwMyIsImNpdHkiOiJWYWFnIiwicG9zdGFsQ29kZSI6IjgyODkiLCJjb3VudHJ5IjoiTk8iLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6Ik5PIiwiZGV2aWNlTGF0Ijo2Ny4xMjk5OTcyNTM0MTc5NywiZGV2aWNlTG9uIjoxNC4wNjAwMDA0MTk2MTY3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiZDk5YjE2OWItODg2Yi00ODFhLWJhMzgtZjJmZGNhMGJhZWI2IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Pc2xvIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6ImQ5OWIxNjliLTg4NmItNDgxYS1iYTM4LWYyZmRjYTBiYWViNiIsImZ3VmNJRDJDb3BwYSI6ImQ5OWIxNjliLTg4NmItNDgxYS1iYTM4LWYyZmRjYTBiYWViNiIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiZDk5YjE2OWItODg2Yi00ODFhLWJhMzgtZjJmZGNhMGJhZWI2IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAyNSwxMDAwOSwxMDAxMywxMDAxNiwxMDAxNSwxMDAyMCwxMDAyMiwxMDAyMywxMDAwMCwxMDAxNCwxMDAyMSJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5Njk1NTczNTM4MiwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOk5POlpEazVZakUyT1dJdE9EZzJZaTAwT0RGaExXSmhNemd0WmpKbVpHTmhNR0poWldJMiIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcwNDIxMzUsImlhdCI6MTc5Njk1NTczNSwianRpIjoiMzg2ZjVhOTctMjFiZi00MTU0LTgyMWEtMTY0OGYzOTcxZmE4In0.axfQGlXhGil-V-hUKF4WjnmigJYDh8CFxdvGEjWnzyw&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-654a4ab92c1d330008657ae5.m3u8": {
+      "url": "https://jmp2.uk/plu-654a4ab92c1d330008657ae5.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/654a4ab92c1d330008657ae5/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIwMzY2YzAzZS1mNGYxLTExZjEtOWMzYi01MjE1M2E0YjQ3YWYiLCJjbGllbnRJUCI6IjE5Mi4zNi4yNy43IiwiY2l0eSI6IkNvcGVuaGFnZW4iLCJwb3N0YWxDb2RlIjoiMTA1MCIsImNvdW50cnkiOiJESyIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiREsiLCJkZXZpY2VMYXQiOjU1LjY4MDAwMDMwNTE3NTc4LCJkZXZpY2VMb24iOjEyLjU5MDAwMDE1MjU4Nzg5LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiNGE2MWI1NGEtNjEzNi00MWUwLTkzZmUtMjAzN2FmMWYwODA0IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Db3BlbmhhZ2VuIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjRhNjFiNTRhLTYxMzYtNDFlMC05M2ZlLTIwMzdhZjFmMDgwNCIsImZ3VmNJRDJDb3BwYSI6IjRhNjFiNTRhLTYxMzYtNDFlMC05M2ZlLTIwMzdhZjFmMDgwNCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiNGE2MWI1NGEtNjEzNi00MWUwLTkzZmUtMjAzN2FmMWYwODA0IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwMCwxMDAxMywxMDAxNCwxMDAyMCwxMDAyMSwxMDAyMiwxMDAyNSwxMDAwOSwxMDAxNiwxMDAxNSwxMDAyMyJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5Njk0NTE0MDY1NSwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOkRLOk5HRTJNV0kxTkdFdE5qRXpOaTAwTVdVd0xUa3pabVV0TWpBek4yRm1NV1l3T0RBMCIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcwMzE1NDAsImlhdCI6MTc5Njk0NTE0MCwianRpIjoiZmRmODQyMDMtOGU4Yy00NTY2LWJmNjQtNzI5YjVlZDFiNjkwIn0.Ir5U-kuqZdHUuqsGBO8jH05vxsjKPcV8BrpMkqWpQ1Y&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-691b023a7613e09a8b209539.m3u8": {
+      "url": "https://jmp2.uk/plu-691b023a7613e09a8b209539.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/691b023a7613e09a8b209539/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1ZWE3YzQ5Ny1mNGYwLTExZjEtOWRmNy02NmU5NjRmNWZiNWYiLCJjbGllbnRJUCI6IjE5Mi4yMDYuMTUxLjEzMSIsImNpdHkiOiJUb3JvbnRvIiwicG9zdGFsQ29kZSI6Im01diAwczgiLCJjb3VudHJ5IjoiQ0EiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkNBIiwiZGV2aWNlTGF0Ijo0My42NTAwMDE1MjU4Nzg5MDYsImRldmljZUxvbiI6LTc5LjM3OTk5NzI1MzQxNzk3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiY2I1YWYxMWMtNDhiYS00ODhjLTk0YjgtY2I0OTQwNjQzM2YxIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvVG9yb250byIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6ImNiNWFmMTFjLTQ4YmEtNDg4Yy05NGI4LWNiNDk0MDY0MzNmMSIsImZ3VmNJRDJDb3BwYSI6ImNiNWFmMTFjLTQ4YmEtNDg4Yy05NGI4LWNiNDk0MDY0MzNmMSIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiY2I1YWYxMWMtNDhiYS00ODhjLTk0YjgtY2I0OTQwNjQzM2YxIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiMTA0NSwxMDM1LDEwMTUiLCJfZndfM1BfVUlEIjoiSURMOkFsTXU5NDVqUGJrZHZkZkw0N2hKa2M0VGJqekpGZG9mN2JvX1A1MWl4V05IclRZTFdYeHJUV1otUUdDazVwd3Zkdlp6UFZMU1NXTUIxcEh4Zi0xVUZ0UjBuaktqUlhadEdKczB0bzBUbi15TlMzQjJadHJhZjUxNFR4czR4b3pKaHBpMkR0R1A1VTJZb2ptVkNmcnpQenlFX3RrLTZYazQwTzBmVUJHTVB6Z0gySlJmdTZpM0VJWXZyVTFrYm9Eb3dLOEJDeEFOS21ibURKSHpiWHRMZW00V2Q3ck1peHIwdHJ2aGFmNG5Td1NXX1VjMGlpMjlHcmdaR2NrZnhHZy1XcUVRVVVsLThVV21WNFpHTFBFa2dDTGhjZ2JISDhUTnVqZG5WOUY0d1dONy1Cb0dfRWczekttd25tZHV2VEdjQW5NSFdiWmU5ZGNGalFCOFRJNjgzUngxODNKOU9qelpJVjh3QlVQekVRLGNvbm5lY3RpZDowTUtJeEdTSkF2SktHM2Z4WmRoVHZobjZta1lWVlNoOTVkTEtOSVV2YWxGT3FsQW1iVTlxVmduRnJjRGVEWnVGWHRfT01sT2hwWlFXZEQ3V0tHbHRtUSxVSUQyOkE0QUFBRkVRWlhHNWFCTUs3UGMzMldJSU4ySlctWDhjSFBQT3dSYjRaUk1ldWZDRlRYS3BNNG5RN3BsOTkwd1BTc3FfbHltZER4MHVPRjhLN25RSXhrRU42N19MQzgyZEFUTHlUWk9FWWlCcXEyejBZMzd2LXNaVlpYUkVKZVU0NG9YVjBiQ0NVZ0dvcTV1MEdfZ09tZEtGZ1VocjBwUDZHX3dObU9SUWZMMUJveUx0blplUlhuTXh0TXdEYktaTHJqZHozQWxCYlhPOVFfcWo3elN5aDBnSDFBIiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDA5In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk2OTQ0ODY0MjU3LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6Q0E6WTJJMVlXWXhNV010TkRoaVlTMDBPRGhqTFRrMFlqZ3RZMkkwT1RRd05qUXpNMll4IiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzAzMTI2NCwiaWF0IjoxNzk2OTQ0ODY0LCJqdGkiOiI2MDFmZWU2Yy04ZjY0LTRiMDItOWI0NS00YzU0MTZiNDQyMTgifQ.lC2VFZSK5NTknvMWJndFrFz61j5ZgC4Jd3W5Axtq2jM&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-69dd5d7bfcb9bf5e3063cb16.m3u8": {
+      "url": "https://jmp2.uk/plu-69dd5d7bfcb9bf5e3063cb16.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/69dd5d7bfcb9bf5e3063cb16/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJiZGZhNmJkNi1mNGQ2LTExZjEtYjcxZi01NmY5NDE2NzcwMTUiLCJjbGllbnRJUCI6IjE5Mi4yMDYuMTUxLjEzMSIsImNpdHkiOiJUb3JvbnRvIiwicG9zdGFsQ29kZSI6Im01diAwczgiLCJjb3VudHJ5IjoiQ0EiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkNBIiwiZGV2aWNlTGF0Ijo0My42NTAwMDE1MjU4Nzg5MDYsImRldmljZUxvbiI6LTc5LjM3OTk5NzI1MzQxNzk3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiOWZiN2VlYmUtZjM5Mi00YmZhLTkyMDgtNGFiOTY0Yjc1Y2Q0IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvVG9yb250byIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjlmYjdlZWJlLWYzOTItNGJmYS05MjA4LTRhYjk2NGI3NWNkNCIsImZ3VmNJRDJDb3BwYSI6IjlmYjdlZWJlLWYzOTItNGJmYS05MjA4LTRhYjk2NGI3NWNkNCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiOWZiN2VlYmUtZjM5Mi00YmZhLTkyMDgtNGFiOTY0Yjc1Y2Q0IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiMTA0NSwxMDM1LDEwMTUiLCJfZndfM1BfVUlEIjoiSURMOkFsTXU5NDVqUGJrZHZkZkw0N2hKa2M0VGJqekpGZG9mN2JvX1A1MWl4V05IclRZTFdYeHJUV1otUUdDazVwd3Zkdlp6UFZMU1NXTUIxcEh4Zi0xVUZ0UjBuaktqUlhadEdKczB0bzBUbi15TlMzQjJadHJhZjUxNFR4czR4b3pKaHBpMkR0R1A1VTJZb2ptVkNmcnpQenlFX3RrLTZYazQwTzBmVUJHTVB6Z0gySlJmdTZpM0VJWXZyVTFrYm9Eb3dLOEJDeEFOS21ibURKSHpiWHRMZW00V2Q3ck1peHIwdHJ2aGFmNG5Td1NXX1VjMGlpMjlHcmdaR2NrZnhHZy1XcUVRVVVsLThVV21WNFpHTFBFa2dDTGhjZ2JISDhUTnVqZG5WOUY0d1dONy1Cb0dfRWczekttd25tZHV2VEdjQW5NSFdiWmU5ZGNGalFCOFRJNjgzUngxODNKOU9qelpJVjh3QlVQekVRLGNvbm5lY3RpZDowTUtJeEdTSkF2SktHM2Z4WmRoVHZobjZta1lWVlNoOTVkTEtOSVV2YWxGT3FsQW1iVTlxVmduRnJjRGVEWnVGWHRfT01sT2hwWlFXZEQ3V0tHbHRtUSxVSUQyOkE0QUFBRkVRWlhHNWFCTUs3UGMzMldJSU4ySlctWDhjSFBQT3dSYjRaUk1ldWZDRlRYS3BNNG5RN3BsOTkwd1BTc3FfbHltZER4MHVPRjhLN25RSXhrRU42N19MQzgyZEFUTHlUWk9FWWlCcXEyejBZMzd2LXNaVlpYUkVKZVU0NG9YVjBiQ0NVZ0dvcTV1MEdfZ09tZEtGZ1VocjBwUDZHX3dObU9SUWZMMUJveUx0blplUlhuTXh0TXdEYktaTHJqZHozQWxCYlhPOVFfcWo3elN5aDBnSDFBIiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDA5In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk2OTMzODU3MjY4LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6Q0E6T1daaU4yVmxZbVV0WmpNNU1pMDBZbVpoTFRreU1EZ3ROR0ZpT1RZMFlqYzFZMlEwIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzAyMDI1NywiaWF0IjoxNzk2OTMzODU3LCJqdGkiOiJlNDlmNDNlNS02NGMyLTQyOTctOGZmOC0wNDRhNGE4NmRkZDIifQ.94FW_CHE0SjpLUyPCFhvHPY4Wg7EObYsFcucT-iesxs&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-65d87a908145cb0008265c6d.m3u8": {
+      "url": "https://jmp2.uk/plu-65d87a908145cb0008265c6d.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/65d87a908145cb0008265c6d/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJjZDEwMGY0OC1mNTA5LTExZjEtODg0NC03ZWYyY2IwNDdmZWIiLCJjbGllbnRJUCI6IjE5Mi4zNi4yNy43IiwiY2l0eSI6IkNvcGVuaGFnZW4iLCJwb3N0YWxDb2RlIjoiMTA1MCIsImNvdW50cnkiOiJESyIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiREsiLCJkZXZpY2VMYXQiOjU1LjY4MDAwMDMwNTE3NTc4LCJkZXZpY2VMb24iOjEyLjU5MDAwMDE1MjU4Nzg5LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiMDdjN2E3MzAtYjc3My00ZWY2LWI4ZjQtNmQ4MjgwMDY4NDUxIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Db3BlbmhhZ2VuIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjA3YzdhNzMwLWI3NzMtNGVmNi1iOGY0LTZkODI4MDA2ODQ1MSIsImZ3VmNJRDJDb3BwYSI6IjA3YzdhNzMwLWI3NzMtNGVmNi1iOGY0LTZkODI4MDA2ODQ1MSIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiMDdjN2E3MzAtYjc3My00ZWY2LWI4ZjQtNmQ4MjgwMDY4NDUxIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwOSwxMDAxNCwxMDAyMSwxMDAyMiwxMDAyMywxMDAyNSwxMDAxMywxMDAxNiwxMDAxNSwxMDAyMCwxMDAwMCJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5Njk1NTc4NjkwOCwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOkRLOk1EZGpOMkUzTXpBdFlqYzNNeTAwWldZMkxXSTRaalF0Tm1RNE1qZ3dNRFk0TkRVeCIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcwNDIxODcsImlhdCI6MTc5Njk1NTc4NywianRpIjoiYTU5YmY0NDUtNDgwMy00YmI0LTkxNDItMTMwYjVkYjZjZmMzIn0.IR3pof7ssL1IssLIEYzhJg5X34dPeuIl7Hw7G2RQCb8&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-642abea1283aa4000805bb5b.m3u8": {
+      "url": "https://jmp2.uk/plu-642abea1283aa4000805bb5b.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/642abea1283aa4000805bb5b/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJlMTU5MTM5ZC1mNGQ2LTExZjEtODU1NC02NjMwMGE2NDVhMTIiLCJjbGllbnRJUCI6IjIxNy45NC4xODQuNjYiLCJjaXR5IjoiRHJhZ2UiLCJwb3N0YWxDb2RlIjoiMjE0MjMiLCJjb3VudHJ5IjoiREUiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkRFIiwiZGV2aWNlTGF0Ijo1My4zNjAwMDA2MTAzNTE1NiwiZGV2aWNlTG9uIjoxMC4yMjAwMDAyNjcwMjg4MDksInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiI5ODE0MzA4Ny00Y2Q0LTQwMDEtOTE3Zi1lYjllYzg3NDljMWMiLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiRXVyb3BlL0JlcmxpbiIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyQWRTZXNzaW9uRXZlbnQiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyRGFzaE5nIjp7ImppdFBhY2siOiJyZXBhY2tKaXQsZGVjcnlwdCJ9LCJzdGl0Y2hlckhsc05nIjp7ImRlbXV4ZWRBdWRpbyI6ImppdCJ9LCJzdGl0Y2hlckhsc05nVmxsIjp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckhsc05nVm9kIjp7ImVuYWJsZWQiOnRydWV9fSwiZm1zUGFyYW1zIjp7ImZ3VmNJRDIiOiI5ODE0MzA4Ny00Y2Q0LTQwMDEtOTE3Zi1lYjllYzg3NDljMWMiLCJmd1ZjSUQyQ29wcGEiOiI5ODE0MzA4Ny00Y2Q0LTQwMDEtOTE3Zi1lYjllYzg3NDljMWMiLCJjdXN0b21QYXJhbXMiOnsiZm1zX2xpdmVyYW1wX2lkbCI6IiIsImZtc19lbWFpbGhhc2giOiIiLCJmbXNfc3Vic2NyaWJlcmlkIjoiIiwiZm1zX2lmYSI6IiIsImZtc19pZGZ2IjoiIiwiZm1zX3VzZXJpZCI6Ijk4MTQzMDg3LTRjZDQtNDAwMS05MTdmLWViOWVjODc0OWMxYyIsImZtc192Y2lkMnR5cGUiOiJ1c2VyaWQiLCJmbXNfcmFtcF9pZCI6IiIsImZtc19oaF9yYW1wX2lkIjoiIiwiZm1zX2JpZGlkdHlwZSI6IiIsIl9md18zUF9VSUQiOiIiLCJmbXNfcnVsZWlkIjoiMTAwMTMsMTAwMTYsMTAwMjEsMTAwMDksMTAwMTQsMTAwMTUsMTAwMjAsMTAwMjIsMTAwMjMsMTAwMjUsMTAwMDAifX0sInNlc3Npb25TdGFydFRpbWUiOjE3OTY5MzM5MTY2MDgsImlzcyI6ImJvb3QucGx1dG8udHYiLCJzdWIiOiJwcmk6djE6cGx1dG86ZGV2aWNlczpERTpPVGd4TkRNd09EY3ROR05rTkMwME1EQXhMVGt4TjJZdFpXSTVaV000TnpRNVl6RmoiLCJhdWQiOiIqLnBsdXRvLnR2IiwiZXhwIjoxNzk3MDIwMzE3LCJpYXQiOjE3OTY5MzM5MTcsImp0aSI6ImVjMjRlMzJmLWI5OTQtNGEyNy1iY2NiLTE3YmFmMjZhOTNlZSJ9.P6v5_BtA70DA4z-jVMbAXjdCKhpkbWpFkAOwTITwSlw&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-655ca7405812e80008883d4e.m3u8": {
+      "url": "https://jmp2.uk/plu-655ca7405812e80008883d4e.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/655ca7405812e80008883d4e/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJjZjczMTVjNi1mNTA5LTExZjEtOWU1MS1jZWVjMGE0MTFiMmUiLCJjbGllbnRJUCI6IjE5Mi4zNi4yNy43IiwiY2l0eSI6IkNvcGVuaGFnZW4iLCJwb3N0YWxDb2RlIjoiMTA1MCIsImNvdW50cnkiOiJESyIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiREsiLCJkZXZpY2VMYXQiOjU1LjY4MDAwMDMwNTE3NTc4LCJkZXZpY2VMb24iOjEyLjU5MDAwMDE1MjU4Nzg5LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiZjlkYjllOWQtMmE1MS00ZjdhLThhZmEtMGY5OTA5OWRjODZkIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Db3BlbmhhZ2VuIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6ImY5ZGI5ZTlkLTJhNTEtNGY3YS04YWZhLTBmOTkwOTlkYzg2ZCIsImZ3VmNJRDJDb3BwYSI6ImY5ZGI5ZTlkLTJhNTEtNGY3YS04YWZhLTBmOTkwOTlkYzg2ZCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiZjlkYjllOWQtMmE1MS00ZjdhLThhZmEtMGY5OTA5OWRjODZkIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwOSwxMDAxMywxMDAxNCwxMDAxNiwxMDAxNSwxMDAyMSwxMDAwMCwxMDAyMCwxMDAyMiwxMDAyMywxMDAyNSJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5Njk1NTc5MDkxMywiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOkRLOlpqbGtZamxsT1dRdE1tRTFNUzAwWmpkaExUaGhabUV0TUdZNU9UQTVPV1JqT0RaayIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcwNDIxOTAsImlhdCI6MTc5Njk1NTc5MCwianRpIjoiYjJjZjBhMjktNmQ4Yi00MWFjLTk0YzUtYWRhMDA1MGYyYTE5In0.2oobMogFqGDdboBU4dssZgvqu9ihHbjLC2DlLjaR1SA&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-69a164f76c0414a7ec68de54.m3u8": {
+      "url": "https://jmp2.uk/plu-69a164f76c0414a7ec68de54.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/69a164f76c0414a7ec68de54/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1NDdjYzBjZS1mNTIzLTExZjEtOWMzYi01MjE1M2E0YjQ3YWYiLCJjbGllbnRJUCI6IjE4NS42LjguMiIsImNpdHkiOiJTdG9ja2hvbG0iLCJwb3N0YWxDb2RlIjoiMTExIDQ0IiwiY291bnRyeSI6IlNFIiwiZG1hIjowLCJhY3RpdmVSZWdpb24iOiJTRSIsImRldmljZUxhdCI6NTkuMzMwMDAxODMxMDU0NjksImRldmljZUxvbiI6MTguMDY5OTk5Njk0ODI0MjIsInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiIyZjE2MjRjNC01NmQ1LTQ1ZTItOTM5MS0yOGFjZWY0MzVlODUiLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiRXVyb3BlL1N0b2NraG9sbSIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyQWRTZXNzaW9uRXZlbnQiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyRGFzaE5nIjp7ImppdFBhY2siOiJyZXBhY2tKaXQsZGVjcnlwdCJ9LCJzdGl0Y2hlckhsc05nIjp7ImRlbXV4ZWRBdWRpbyI6ImppdCJ9LCJzdGl0Y2hlckhsc05nVmxsIjp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckhsc05nVm9kIjp7ImVuYWJsZWQiOnRydWV9fSwiZm1zUGFyYW1zIjp7ImZ3VmNJRDIiOiIyZjE2MjRjNC01NmQ1LTQ1ZTItOTM5MS0yOGFjZWY0MzVlODUiLCJmd1ZjSUQyQ29wcGEiOiIyZjE2MjRjNC01NmQ1LTQ1ZTItOTM5MS0yOGFjZWY0MzVlODUiLCJjdXN0b21QYXJhbXMiOnsiZm1zX2xpdmVyYW1wX2lkbCI6IiIsImZtc19lbWFpbGhhc2giOiIiLCJmbXNfc3Vic2NyaWJlcmlkIjoiIiwiZm1zX2lmYSI6IiIsImZtc19pZGZ2IjoiIiwiZm1zX3VzZXJpZCI6IjJmMTYyNGM0LTU2ZDUtNDVlMi05MzkxLTI4YWNlZjQzNWU4NSIsImZtc192Y2lkMnR5cGUiOiJ1c2VyaWQiLCJmbXNfcmFtcF9pZCI6IiIsImZtc19oaF9yYW1wX2lkIjoiIiwiZm1zX2JpZGlkdHlwZSI6IiIsIl9md18zUF9VSUQiOiIiLCJmbXNfcnVsZWlkIjoiMTAwMjMsMTAwMDksMTAwMTMsMTAwMTYsMTAwMTUsMTAwMjIsMTAwMjUsMTAwMDAsMTAwMTQsMTAwMjAsMTAwMjEifX0sInNlc3Npb25TdGFydFRpbWUiOjE3OTY5NjY3NTE1MzEsImlzcyI6ImJvb3QucGx1dG8udHYiLCJzdWIiOiJwcmk6djE6cGx1dG86ZGV2aWNlczpTRTpNbVl4TmpJMFl6UXROVFprTlMwME5XVXlMVGt6T1RFdE1qaGhZMlZtTkRNMVpUZzEiLCJhdWQiOiIqLnBsdXRvLnR2IiwiZXhwIjoxNzk3MDUzMTUxLCJpYXQiOjE3OTY5NjY3NTEsImp0aSI6IjgwODU2YTkwLWU0YjgtNGI2OS1iN2E1LTg1MjlkMGE1NmNjNSJ9.UFHZrY-Z8H054xjEYBJaYuHeHELzrcWCdXzHboLkgUs&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971014,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-5dbfedccc563080009b60f4a.m3u8": {
+      "url": "https://jmp2.uk/plu-5dbfedccc563080009b60f4a.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/5dbfedccc563080009b60f4a/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJhMTcxYzk1Ny1mNTIyLTExZjEtYTk3NC02NmIxMWYzN2EzNTMiLCJjbGllbnRJUCI6Ijg0LjE3LjUwLjE3MyIsImNpdHkiOiJMb25kb24iLCJwb3N0YWxDb2RlIjoiZWMybiAzYXIiLCJjb3VudHJ5IjoiR0IiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkdCIiwiZGV2aWNlTGF0Ijo1MS41MDk5OTgzMjE1MzMyLCJkZXZpY2VMb24iOi0wLjA3OTk5OTk5ODIxMTg2MDY2LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiN2VmYTdhZmQtMDI4Ni00NmM2LTg0NTEtNjVlYzZhYmQ2YTM0IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Mb25kb24iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckFkU2Vzc2lvbkV2ZW50Ijp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiN2VmYTdhZmQtMDI4Ni00NmM2LTg0NTEtNjVlYzZhYmQ2YTM0IiwiZndWY0lEMkNvcHBhIjoiN2VmYTdhZmQtMDI4Ni00NmM2LTg0NTEtNjVlYzZhYmQ2YTM0IiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiI3ZWZhN2FmZC0wMjg2LTQ2YzYtODQ1MS02NWVjNmFiZDZhMzQiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDEzLDEwMDE0LDEwMDE2LDEwMDE1LDEwMDIyLDEwMDA5LDEwMDIwLDEwMDIxLDEwMDIzLDEwMDI1In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk2OTY2NDUxMTQ3LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6R0I6TjJWbVlUZGhabVF0TURJNE5pMDBObU0yTFRnME5URXROalZsWXpaaFltUTJZVE0wIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzA1Mjg1MSwiaWF0IjoxNzk2OTY2NDUxLCJqdGkiOiJiYjUwZjVhNi00YWRhLTQwOTMtYjgyOC02NDBkZDhlOGY5YzAifQ.1RG_SL6BgG2bAetIJaP2d-XJcLoQfeZUzntUDkSlxNA&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971015,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-6514346fa76507000887d441.m3u8": {
+      "url": "https://jmp2.uk/plu-6514346fa76507000887d441.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6514346fa76507000887d441/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1ZGJlN2IzYi1mNGYwLTExZjEtOThhYS0zYTVjYzE3ZjA5NTEiLCJjbGllbnRJUCI6Ijg0LjE3LjUwLjE3MyIsImNpdHkiOiJMb25kb24iLCJwb3N0YWxDb2RlIjoiZWMybiAzYXIiLCJjb3VudHJ5IjoiR0IiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkdCIiwiZGV2aWNlTGF0Ijo1MS41MDk5OTgzMjE1MzMyLCJkZXZpY2VMb24iOi0wLjA3OTk5OTk5ODIxMTg2MDY2LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiODk3MzU2ZDgtYTA4YS00OTkxLWJkMzYtMjFhZDMwOTA0OTE0IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Mb25kb24iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckFkU2Vzc2lvbkV2ZW50Ijp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiODk3MzU2ZDgtYTA4YS00OTkxLWJkMzYtMjFhZDMwOTA0OTE0IiwiZndWY0lEMkNvcHBhIjoiODk3MzU2ZDgtYTA4YS00OTkxLWJkMzYtMjFhZDMwOTA0OTE0IiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiI4OTczNTZkOC1hMDhhLTQ5OTEtYmQzNi0yMWFkMzA5MDQ5MTQiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDEzLDEwMDE0LDEwMDE1LDEwMDIwLDEwMDI1LDEwMDA5LDEwMDE2LDEwMDIxLDEwMDIyLDEwMDIzIn19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk2OTQ0ODYyNzI4LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6R0I6T0RrM016VTJaRGd0WVRBNFlTMDBPVGt4TFdKa016WXRNakZoWkRNd09UQTBPVEUwIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzAzMTI2MiwiaWF0IjoxNzk2OTQ0ODYyLCJqdGkiOiI4M2U5NWQ1NC02MTU4LTQwZDctOGIxNC05YzA3ODgwNmU2ZTYifQ.33IoIhiUcNYwtAi8L_N4Q38JUUDgORIOA-LxIfeOzf0&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971015,
+      "reason": "ok"
+    },
+    "https://d1dclv062w81ra.cloudfront.net/playlist.m3u8": {
+      "url": "https://d1dclv062w81ra.cloudfront.net/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://d1dclv062w81ra.cloudfront.net/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://37ed58e7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/playlist.m3u8": {
+      "url": "https://37ed58e7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://37ed58e7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-6759eeb1bd523200083b4f29.m3u8": {
+      "url": "https://jmp2.uk/plu-6759eeb1bd523200083b4f29.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6759eeb1bd523200083b4f29/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI4N2IxMTQ1MS1mNGYwLTExZjEtOTgwOC05NjJmZmU3ZTExYjEiLCJjbGllbnRJUCI6IjE3Ny4xOTIuMjU1LjM4IiwiY2l0eSI6IlJpbyBEZSBKYW5laXJvIiwicG9zdGFsQ29kZSI6IjIxNTQ1LTI3MCIsImNvdW50cnkiOiJCUiIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiQlIiLCJkZXZpY2VMYXQiOi0yMi44NDAwMDAxNTI1ODc4OSwiZGV2aWNlTG9uIjotNDMuMzQwMDAwMTUyNTg3ODksInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiJiMzRjOTdkZS1jNWVmLTQxZTUtYjc0My1jY2Y5OTY4OTJkMDkiLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiQW1lcmljYS9TYW9fUGF1bG8iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckFkU2Vzc2lvbkV2ZW50Ijp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiYjM0Yzk3ZGUtYzVlZi00MWU1LWI3NDMtY2NmOTk2ODkyZDA5IiwiZndWY0lEMkNvcHBhIjoiYjM0Yzk3ZGUtYzVlZi00MWU1LWI3NDMtY2NmOTk2ODkyZDA5IiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiJiMzRjOTdkZS1jNWVmLTQxZTUtYjc0My1jY2Y5OTY4OTJkMDkiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDEzLDEwMDE2LDEwMDE1LDEwMDIyLDEwMDA5LDEwMDE0LDEwMDIwLDEwMDIxLDEwMDIzLDEwMDAwIn19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk2OTQ0OTMzMTA1LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6QlI6WWpNMFl6azNaR1V0WXpWbFppMDBNV1UxTFdJM05ETXRZMk5tT1RrMk9Ea3laREE1IiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzAzMTMzMywiaWF0IjoxNzk2OTQ0OTMzLCJqdGkiOiI5ZmQ1MWY5Yi04MGI3LTRiNTMtYmNhYS02NjJmY2ViZjViNWEifQ.hJXgWJpscKkAMki75geoy4Z3a5jUHhwt4iZ7cph_eF8&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-65790cda6e4f6a0008768764.m3u8": {
+      "url": "https://jmp2.uk/plu-65790cda6e4f6a0008768764.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/65790cda6e4f6a0008768764/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIyOTJlNDlmNy1mNTA5LTExZjEtYTk0Yi0yNjA5ODMyOGUzMGYiLCJjbGllbnRJUCI6IjE4NS4yMzYuMjAwLjE3MiIsImNpdHkiOiJMb3MgQW5nZWxlcyIsInBvc3RhbENvZGUiOiI5MDAxMSIsImNvdW50cnkiOiJVUyIsImRtYSI6ODAzLCJhY3RpdmVSZWdpb24iOiJVUyIsImRldmljZUxhdCI6MzQuMDA5OTk4MzIxNTMzMiwiZGV2aWNlTG9uIjotMTE4LjI2MDAwMjEzNjIzMDQ3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiNTM0YzAxZDMtZDVkZS00YTUxLTgyMWYtNjU4NGQzYjE1Y2JkIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvTG9zX0FuZ2VsZXMiLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7ImFkTG9hZCI6eyJjb2hvcnQiOiIifSwibXVsdGlBdWRpbyI6eyJlbmFibGVkIjp0cnVlfSwibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjUzNGMwMWQzLWQ1ZGUtNGE1MS04MjFmLTY1ODRkM2IxNWNiZCIsImZ3VmNJRDJDb3BwYSI6IjUzNGMwMWQzLWQ1ZGUtNGE1MS04MjFmLTY1ODRkM2IxNWNiZCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiNTM0YzAxZDMtZDVkZS00YTUxLTgyMWYtNjU4NGQzYjE1Y2JkIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwMCwxMDAwOSJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5Njk1NTUxMTk2MCwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOlVTOk5UTTBZekF4WkRNdFpEVmtaUzAwWVRVeExUZ3lNV1l0TmpVNE5HUXpZakUxWTJKayIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcwNDE5MTIsImlhdCI6MTc5Njk1NTUxMiwianRpIjoiNGJmZmQ1ODEtMzQwZi00ODgzLWI1YzItMjlhZWY3ZDVjM2VlIn0.8JKlR9-Pt1KqEl_DFyAhthZVKLJzOPE7AbcOi4grujg&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://mcncdndigital.com/WorldPunjabiTV/livestream/playlist.m3u8": {
+      "url": "https://mcncdndigital.com/WorldPunjabiTV/livestream/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://mcncdndigital.com/WorldPunjabiTV/livestream/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-68bb162bb3900870ec364cbe.m3u8": {
+      "url": "https://jmp2.uk/plu-68bb162bb3900870ec364cbe.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/68bb162bb3900870ec364cbe/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIyN2E1NGNhZS1mNTA5LTExZjEtOWRmNy02NmU5NjRmNWZiNWYiLCJjbGllbnRJUCI6IjE4NS4yMzYuMjAwLjE3MiIsImNpdHkiOiJMb3MgQW5nZWxlcyIsInBvc3RhbENvZGUiOiI5MDAxMSIsImNvdW50cnkiOiJVUyIsImRtYSI6ODAzLCJhY3RpdmVSZWdpb24iOiJVUyIsImRldmljZUxhdCI6MzQuMDA5OTk4MzIxNTMzMiwiZGV2aWNlTG9uIjotMTE4LjI2MDAwMjEzNjIzMDQ3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiN2EwODY5NGItODZmNi00YjFhLTllNjUtNTY1YzNhNDE0NDQ3IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvTG9zX0FuZ2VsZXMiLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7ImFkTG9hZCI6eyJjb2hvcnQiOiIifSwibXVsdGlBdWRpbyI6eyJlbmFibGVkIjp0cnVlfSwibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjdhMDg2OTRiLTg2ZjYtNGIxYS05ZTY1LTU2NWMzYTQxNDQ0NyIsImZ3VmNJRDJDb3BwYSI6IjdhMDg2OTRiLTg2ZjYtNGIxYS05ZTY1LTU2NWMzYTQxNDQ0NyIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiN2EwODY5NGItODZmNi00YjFhLTllNjUtNTY1YzNhNDE0NDQ3IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwMCwxMDAwOSJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5Njk1NTUwOTM4NSwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOlVTOk4yRXdPRFk1TkdJdE9EWm1OaTAwWWpGaExUbGxOalV0TlRZMVl6TmhOREUwTkRRMyIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcwNDE5MDksImlhdCI6MTc5Njk1NTUwOSwianRpIjoiZDE5NDU1ZDgtNGZmMy00NmZiLWI5MTMtNTc3OWQ1MTQyMDlkIn0.SbGlJUxFatrpdGSj1439aJBTAN0aT03B9U3vVUlrDek&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971015,
+      "reason": "ok"
+    },
+    "https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8": {
+      "url": "https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-6850408053d981d1fdb01696.m3u8": {
+      "url": "https://jmp2.uk/plu-6850408053d981d1fdb01696.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6850408053d981d1fdb01696/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJiYjhmYTk1Mi1mNGQ2LTExZjEtODQxZS1mMjNhMjZiMTFkNmMiLCJjbGllbnRJUCI6Ijg0LjE3LjUwLjE3MyIsImNpdHkiOiJMb25kb24iLCJwb3N0YWxDb2RlIjoiZWMybiAzYXIiLCJjb3VudHJ5IjoiR0IiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkdCIiwiZGV2aWNlTGF0Ijo1MS41MDk5OTgzMjE1MzMyLCJkZXZpY2VMb24iOi0wLjA3OTk5OTk5ODIxMTg2MDY2LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiNTE0NmZmZDMtMDgzMS00NWRkLThmZTktNDU0MGFhNjc2ZDhiIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Mb25kb24iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiNTE0NmZmZDMtMDgzMS00NWRkLThmZTktNDU0MGFhNjc2ZDhiIiwiZndWY0lEMkNvcHBhIjoiNTE0NmZmZDMtMDgzMS00NWRkLThmZTktNDU0MGFhNjc2ZDhiIiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiI1MTQ2ZmZkMy0wODMxLTQ1ZGQtOGZlOS00NTQwYWE2NzZkOGIiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDE2LDEwMDIwLDEwMDIxLDEwMDIyLDEwMDIzLDEwMDAwLDEwMDE1LDEwMDI1LDEwMDA5LDEwMDEzLDEwMDE0In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk2OTMzODUzMjEyLCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6R0I6TlRFME5tWm1aRE10TURnek1TMDBOV1JrTFRobVpUa3RORFUwTUdGaE5qYzJaRGhpIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzAyMDI1MywiaWF0IjoxNzk2OTMzODUzLCJqdGkiOiIzOTU4MDc5Zi0xY2Y1LTRiY2ItOWM3Zi05ZjNkYzI1YWQ3MDgifQ.NY4YFnCZDy1brGNAmSQRBI0Uq7_1SqiFhGFoUN4U46I&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971015,
+      "reason": "ok"
+    },
+    "https://origin.dpsgo.com/ssai/event/f4TrySe8SoiGF8Lu3EIq1g/master.m3u8": {
+      "url": "https://origin.dpsgo.com/ssai/event/f4TrySe8SoiGF8Lu3EIq1g/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/8cd69b95-db38-49f6-900e-8f40affd1f54:ATL/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "http://88.212.15.50/live/test_black/playlist.m3u8": {
+      "url": "http://88.212.15.50/live/test_black/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://88.212.15.50/live/test_black/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist.m3u8": {
+      "url": "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://samsungau-rialtosamsungaustralia-al2rg.amagi.tv/playlist/samsungau-rialtosamsungaustralia/playlist.m3u8": {
+      "url": "https://samsungau-rialtosamsungaustralia-al2rg.amagi.tv/playlist/samsungau-rialtosamsungaustralia/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://samsungau-rialtosamsungaustralia-al2rg.amagi.tv/playlist/samsungau-rialtosamsungaustralia/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "http://88.212.7.14/live/travel_xp/index.m3u8": {
+      "url": "http://88.212.7.14/live/travel_xp/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://88.212.7.14/live/travel_xp/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01415-waterbearnetwor-waterbear-samsungnl/playlist.m3u8": {
+      "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01415-waterbearnetwor-waterbear-samsungnl/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01415-waterbearnetwor-waterbear-samsungnl-dkx60.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsungnl/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index.m3u8": {
+      "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8": {
+      "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971017,
+      "reason": "endpoint_http_404"
+    },
+    "https://dash2.antik.sk/live/1plus1_marathon/playlist.m3u8": {
+      "url": "https://dash2.antik.sk/live/1plus1_marathon/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://dash2.antik.sk/live/1plus1_marathon/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971017,
+      "reason": "ok"
+    },
+    "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8": {
+      "url": "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971017,
+      "reason": "ok"
+    },
+    "https://jmp2.uk/plu-686e7499e0ecf0e0cc25dbe3.m3u8": {
+      "url": "https://jmp2.uk/plu-686e7499e0ecf0e0cc25dbe3.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/686e7499e0ecf0e0cc25dbe3/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjY0NWRkZTNhLWUwZWQtNGU2Yy1hYmJiLWRiMmQzOWY3ODU5MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJjNGFjMzk1NS1mNGYwLTExZjEtYTAzZC0yYWUyOGI5MTkyOTgiLCJjbGllbnRJUCI6IjE3Ni4zMS44NC4yNDkiLCJjaXR5IjoiUm91YmFpeCIsInBvc3RhbENvZGUiOiI1OTEwMCIsImNvdW50cnkiOiJGUiIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiRlIiLCJkZXZpY2VMYXQiOjUwLjY4OTk5ODYyNjcwODk4NCwiZGV2aWNlTG9uIjozLjE4MDAwMDA2Njc1NzIwMiwicHJlZmVycmVkTGFuZ3VhZ2UiOiJlbiIsImRldmljZVR5cGUiOiJ3ZWIiLCJkZXZpY2VWZXJzaW9uIjoiMTIyLjAuMCIsImRldmljZU1ha2UiOiJjaHJvbWUiLCJkZXZpY2VNb2RlbCI6IndlYiIsImFwcE5hbWUiOiJ3ZWIiLCJhcHBWZXJzaW9uIjoiOS4yMC4wLTg5MjU4MjkwMjY0ODM4NTE1ZTI2NGY1YjA1MWI3YzE2MDJhNTg0ODIiLCJjbGllbnRJRCI6IjM3YzMyODMxLWQ4MGQtNDI5Ny1hM2JjLWUwOTgyZDJhY2IyYiIsImNtQXVkaWVuY2VJRCI6IiIsImlzQ2xpZW50RE5UIjpmYWxzZSwidXNlcklEIjoiIiwibG9nTGV2ZWwiOiJERUZBVUxUIiwidGltZVpvbmUiOiJFdXJvcGUvUGFyaXMiLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiMzdjMzI4MzEtZDgwZC00Mjk3LWEzYmMtZTA5ODJkMmFjYjJiIiwiZndWY0lEMkNvcHBhIjoiMzdjMzI4MzEtZDgwZC00Mjk3LWEzYmMtZTA5ODJkMmFjYjJiIiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiIzN2MzMjgzMS1kODBkLTQyOTctYTNiYy1lMDk4MmQyYWNiMmIiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDI1LDEwMDEzLDEwMDE1LDEwMDIxLDEwMDIyLDEwMDIzLDEwMDAwLDEwMDA5LDEwMDE0LDEwMDE2LDEwMDIwIn19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk2OTQ1MDM1NDE0LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6RlI6TXpkak16STRNekV0WkRnd1pDMDBNamszTFdFelltTXRaVEE1T0RKa01tRmpZakppIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzAzMTQzNSwiaWF0IjoxNzk2OTQ1MDM1LCJqdGkiOiIyMWM4YTkyNC03YzZjLTQxZjAtYmRmNS0yNzIwYTgyYzM5MTEifQ.-tBIrbR3pX6LSDfqN575c3uuooFZTPguy6uaRe3bkGo&includeExtendedEvents=true",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971017,
+      "reason": "ok"
+    },
+    "https://livetv.tarangplus.in/alankar-origin/live/playlist.m3u8": {
+      "url": "https://livetv.tarangplus.in/alankar-origin/live/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://livetv.tarangplus.in/alankar-origin/live/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8": {
+      "url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971016,
+      "reason": "ok"
+    },
+    "https://yuppnimrestreammum.akamaized.net/181224/smil:aradanatv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b": {
+      "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:aradanatv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:aradanatv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971017,
+      "reason": "ok"
+    },
+    "https://cdn.pishow.tv/ott/live/993/master.m3u8": {
+      "url": "https://cdn.pishow.tv/ott/live/993/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://cdn.pishow.tv/ott/live/993/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971017,
+      "reason": "ok"
+    },
+    "https://cdn.pishow.tv/ott/live/227/master.m3u8": {
+      "url": "https://cdn.pishow.tv/ott/live/227/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://cdn.pishow.tv/ott/live/227/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971017,
+      "reason": "ok"
+    },
+    "https://cdn.pishow.tv/ott/live/234/master.m3u8": {
+      "url": "https://cdn.pishow.tv/ott/live/234/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://cdn.pishow.tv/ott/live/234/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971017,
+      "reason": "ok"
+    },
+    "https://cdn.pishow.tv/ott/live/969/master.m3u8": {
+      "url": "https://cdn.pishow.tv/ott/live/969/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://cdn.pishow.tv/ott/live/969/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971017,
+      "reason": "ok"
+    },
+    "https://live.skystream.in/live/vbcthdpza/index.m3u8": {
+      "url": "https://live.skystream.in/live/vbcthdpza/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://live.skystream.in/live/vbcthdpza/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971019,
+      "reason": "ok"
+    },
+    "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/7c8ab820-a4ad-4c48-b326-2d7bc6639cef/index.m3u8": {
+      "url": "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/7c8ab820-a4ad-4c48-b326-2d7bc6639cef/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/7c8ab820-a4ad-4c48-b326-2d7bc6639cef/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971018,
+      "reason": "ok"
+    },
+    "https://fta.ektv.in/live/700/master.m3u8": {
+      "url": "https://fta.ektv.in/live/700/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://fta.ektv.in/live/700/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971018,
+      "reason": "ok"
+    },
+    "https://mumbai-edge.smartplaytv.in/AdhyatmTV/index.m3u8": {
+      "url": "https://mumbai-edge.smartplaytv.in/AdhyatmTV/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://mumbai-edge.smartplaytv.in/AdhyatmTV/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971018,
+      "reason": "ok"
+    },
+    "https://d2gvyg6lvauoko.cloudfront.net/230226/studiooneplus/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b": {
+      "url": "https://d2gvyg6lvauoko.cloudfront.net/230226/studiooneplus/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://d2gvyg6lvauoko.cloudfront.net/230226/studiooneplus/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971021,
+      "reason": "ok"
+    },
+    "https://server.thelegitpro.in/kalingatv/kalingatv/index.m3u8": {
+      "url": "https://server.thelegitpro.in/kalingatv/kalingatv/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://server.thelegitpro.in/kalingatv/kalingatv/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971018,
+      "reason": "ok"
+    },
+    "https://stream.ottlive.co.in/aryatvtamil/index.m3u8": {
+      "url": "https://stream.ottlive.co.in/aryatvtamil/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://stream.ottlive.co.in/aryatvtamil/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971018,
+      "reason": "ok"
+    },
+    "http://173.225.32.123/Cozi-2358/index.m3u8": {
+      "url": "http://173.225.32.123/Cozi-2358/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://173.225.32.123/Cozi-2358/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971022,
+      "reason": "ok"
+    },
+    "https://livelegitpro.in/hls2/newstime/index.m3u8": {
+      "url": "https://livelegitpro.in/hls2/newstime/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://livelegitpro.in/hls2/newstime/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971018,
+      "reason": "ok"
+    },
+    "https://samitaorigin.tangotv.in/SINDHTV/SAMITAORIGIN/index.m3u8": {
+      "url": "https://samitaorigin.tangotv.in/SINDHTV/SAMITAORIGIN/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://samitaorigin.tangotv.in/SINDHTV/SAMITAORIGIN/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971019,
+      "reason": "ok"
+    },
+    "http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8": {
+      "url": "http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971022,
+      "reason": "ok"
+    },
+    "https://fta.ektv.in/live/577/master.m3u8": {
+      "url": "https://fta.ektv.in/live/577/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://fta.ektv.in/live/577/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971020,
+      "reason": "ok"
+    },
+    "http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8": {
+      "url": "http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971023,
+      "reason": "ok"
+    },
+    "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8": {
+      "url": "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971023,
+      "reason": "ok"
+    },
+    "https://mumt06.tangotv.in/qYyB8fXVREPUBLICBHARAT/index.m3u8": {
+      "url": "https://mumt06.tangotv.in/qYyB8fXVREPUBLICBHARAT/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://mumt06.tangotv.in/qYyB8fXVREPUBLICBHARAT/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971020,
+      "reason": "ok"
+    },
+    "http://181.78.12.119:16123/play/ch55/index.m3u8": {
+      "url": "http://181.78.12.119:16123/play/ch55/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://181.78.12.119:16123/play/ch55/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971023,
+      "reason": "ok"
+    },
+    "https://mumbai-edge.smartplaytv.in/AnjaliTV/index.m3u8": {
+      "url": "https://mumbai-edge.smartplaytv.in/AnjaliTV/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://mumbai-edge.smartplaytv.in/AnjaliTV/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971020,
+      "reason": "ok"
+    },
+    "http://45.228.234.30:16000/play/a00y/index.m3u8": {
+      "url": "http://45.228.234.30:16000/play/a00y/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://45.228.234.30:16000/play/a00y/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971023,
+      "reason": "ok"
+    },
+    "https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8": {
+      "url": "https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971020,
+      "reason": "ok"
+    },
+    "https://streams.tangotv.in/REPUBLICBHARAT/ORIGIN/index.m3u8": {
+      "url": "https://streams.tangotv.in/REPUBLICBHARAT/ORIGIN/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://streams.tangotv.in/REPUBLICBHARAT/ORIGIN/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971021,
+      "reason": "ok"
+    },
+    "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#fb:M3U_World_4K": {
+      "url": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#fb:M3U_World_4K",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#fb:M3U_World_4K",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971023,
+      "reason": "ok"
+    },
+    "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8": {
+      "url": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971023,
+      "reason": "ok"
+    },
+    "https://streams.tangotv.in/SHEMAROOTV/ORIGIN/index.m3u8": {
+      "url": "https://streams.tangotv.in/SHEMAROOTV/ORIGIN/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://streams.tangotv.in/SHEMAROOTV/ORIGIN/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971021,
+      "reason": "ok"
+    },
+    "http://cdn.live247stream.com/atvusa/tv/playlist.m3u8": {
+      "url": "http://cdn.live247stream.com/atvusa/tv/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://cdn.live247stream.com/atvusa/tv/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8": {
+      "url": "http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "http://115.187.41.216:8080/hls/amardigital/index.m3u8#fb:M3U_World_4K": {
+      "url": "http://115.187.41.216:8080/hls/amardigital/index.m3u8#fb:M3U_World_4K",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://115.187.41.216:8080/hls/amardigital/index.m3u8#fb:M3U_World_4K",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971022,
+      "reason": "ok"
+    },
+    "https://mumt04.tangotv.in/m18aqlK4SVBCTELUGU/index.m3u8": {
+      "url": "https://mumt04.tangotv.in/m18aqlK4SVBCTELUGU/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://mumt04.tangotv.in/m18aqlK4SVBCTELUGU/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971021,
+      "reason": "ok"
+    },
+    "http://team-tv.co:81/milan/index.m3u8": {
+      "url": "http://team-tv.co:81/milan/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://team-tv.co:81/milan/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "https://183.giatvcdn.com/giatvplayout7/giatv-212178/playlist.m3u8": {
+      "url": "https://183.giatvcdn.com/giatvplayout7/giatv-212178/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://183.giatvcdn.com/giatvplayout7/giatv-212178/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971025,
+      "reason": "ok"
+    },
+    "https://183.giatvcdn.com/giatvplayout7/giatv-212241/playlist.m3u8": {
+      "url": "https://183.giatvcdn.com/giatvplayout7/giatv-212241/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://183.giatvcdn.com/giatvplayout7/giatv-212241/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971025,
+      "reason": "ok"
+    },
+    "http://27.124.71.27/beIN_Sports_1/index.m3u8": {
+      "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971023,
+      "reason": "ok"
+    },
+    "http://stream.mediawork.cz/retrotv//retrotvHQ1/playlist.m3u8": {
+      "url": "http://stream.mediawork.cz/retrotv//retrotvHQ1/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://stream.mediawork.cz/retrotv//retrotvHQ1/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8": {
+      "url": "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971022,
+      "reason": "ok"
+    },
+    "https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8": {
+      "url": "https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971026,
+      "reason": "ok"
+    },
+    "http://live.playmax.live/matribhumi/index.m3u8": {
+      "url": "http://live.playmax.live/matribhumi/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://live.playmax.live/matribhumi/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "https://amg01412-xiaomiasia-zeenews-xiaomi-nkeug.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-zeenews-xiaomi/playlist.m3u8": {
+      "url": "https://amg01412-xiaomiasia-zeenews-xiaomi-nkeug.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-zeenews-xiaomi/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01412-xiaomiasia-zeenews-xiaomi-nkeug.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-zeenews-xiaomi/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8": {
+      "url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8": {
+      "url": "https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971026,
+      "reason": "ok"
+    },
+    "https://stream.ottlive.co.in/rplusgold/index.m3u8": {
+      "url": "https://stream.ottlive.co.in/rplusgold/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://stream.ottlive.co.in/rplusgold/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "https://amg00841-aenetworksukane-mysterytv-samsunguk-mggb7.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-mysterytv-samsunguk/playlist.m3u8": {
+      "url": "https://amg00841-aenetworksukane-mysterytv-samsunguk-mggb7.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-mysterytv-samsunguk/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg00841-aenetworksukane-mysterytv-samsunguk-mggb7.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-mysterytv-samsunguk/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971027,
+      "reason": "ok"
+    },
+    "https://amg00841-amg00841c7-rakuten-uk-2820.playouts.now.amagi.tv/playlist/amg00841-aeemeafast-historyhuntersrakuten-rakutenuk/playlist.m3u8": {
+      "url": "https://amg00841-amg00841c7-rakuten-uk-2820.playouts.now.amagi.tv/playlist/amg00841-aeemeafast-historyhuntersrakuten-rakutenuk/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg00841-amg00841c7-rakuten-uk-2820.playouts.now.amagi.tv/playlist/amg00841-aeemeafast-historyhuntersrakuten-rakutenuk/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971027,
+      "reason": "ok"
+    },
+    "http://27.124.71.27/Movies_Now/index.m3u8": {
+      "url": "http://27.124.71.27/Movies_Now/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://27.124.71.27/Movies_Now/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971025,
+      "reason": "ok"
+    },
+    "https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00966-anthem-tnawrestling-freelivesportsemea/playlist.m3u8": {
+      "url": "https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00966-anthem-tnawrestling-freelivesportsemea/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00966-anthem-tnawrestling-freelivesportsemea/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971027,
+      "reason": "ok"
+    },
+    "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8": {
+      "url": "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971027,
+      "reason": "ok"
+    },
+    "https://amg00841-aenetworksukane-worldwartv-samsunguk-fiod1.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-worldwartv-samsunguk/playlist.m3u8": {
+      "url": "https://amg00841-aenetworksukane-worldwartv-samsunguk-fiod1.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-worldwartv-samsunguk/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg00841-aenetworksukane-worldwartv-samsunguk-fiod1.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-worldwartv-samsunguk/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971027,
+      "reason": "ok"
+    },
+    "https://amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-distrotvus/playlist.m3u8": {
+      "url": "https://amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-distrotvus/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-distrotvus/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8": {
+      "url": "https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8": {
+      "url": "https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://cdn.pishow.tv/ott/live/1473/master.m3u8": {
+      "url": "https://cdn.pishow.tv/ott/live/1473/master.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://cdn.pishow.tv/ott/live/1473/master.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971025,
+      "reason": "ok"
+    },
+    "https://amg01412-xiaomiasia-abpananda-xiaomi-lzyzw.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-abpananda-xiaomi/playlist.m3u8": {
+      "url": "https://amg01412-xiaomiasia-abpananda-xiaomi-lzyzw.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-abpananda-xiaomi/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01412-xiaomiasia-abpananda-xiaomi-lzyzw.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-abpananda-xiaomi/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971025,
+      "reason": "ok"
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/playlist/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8": {
+      "url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/playlist/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/playlist/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlist.m3u8": {
+      "url": "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://amg01412-xiaomiasia-abpnews-xiaomi-szg3x.amagi.tv/ts-eu-w1-n2/playlist/amg01412-xiaomiasia-abpnews-xiaomi/playlist.m3u8": {
+      "url": "https://amg01412-xiaomiasia-abpnews-xiaomi-szg3x.amagi.tv/ts-eu-w1-n2/playlist/amg01412-xiaomiasia-abpnews-xiaomi/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01412-xiaomiasia-abpnews-xiaomi-szg3x.amagi.tv/ts-eu-w1-n2/playlist/amg01412-xiaomiasia-abpnews-xiaomi/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/playlist/amg01329-otterainc-toongoggles-samsungau/playlist.m3u8": {
+      "url": "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/playlist/amg01329-otterainc-toongoggles-samsungau/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/playlist/amg01329-otterainc-toongoggles-samsungau/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://amg00312-amg00312c30-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c30-amgplt0022/playlist.m3u8": {
+      "url": "https://amg00312-amg00312c30-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c30-amgplt0022/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg00312-amg00312c30-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c30-amgplt0022/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "https://amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv/playlist/amg01412-xiaomiasia-sagamusicharyanvi-xiaomi/playlist.m3u8": {
+      "url": "https://amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv/playlist/amg01412-xiaomiasia-sagamusicharyanvi-xiaomi/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv/playlist/amg01412-xiaomiasia-sagamusicharyanvi-xiaomi/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://amg01444-tennischannelth-tennischannelnl-samsungnl-x3dq1.amagi.tv/playlist/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8": {
+      "url": "https://amg01444-tennischannelth-tennischannelnl-samsungnl-x3dq1.amagi.tv/playlist/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01444-tennischannelth-tennischannelnl-samsungnl-x3dq1.amagi.tv/playlist/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "https://amg01412-xiaomiasia-yrfmusic-xiaomi-1rmk2.amagi.tv/playlist/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8": {
+      "url": "https://amg01412-xiaomiasia-yrfmusic-xiaomi-1rmk2.amagi.tv/playlist/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01412-xiaomiasia-yrfmusic-xiaomi-1rmk2.amagi.tv/playlist/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971028,
+      "reason": "ok"
+    },
+    "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8": {
+      "url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "http://1204786.3285434280.growthtry.com/live/YqXTywueEV/damp2purchase/20622.ts?token=ShJcU0BbQQNHAAJeAFFXX1tWCQdUVlxVBFBWUgEGVwEFVgADAVAGAVcbGBpEF0dcWF1vWQIXXlMBVFAFSUZGQVRCa1tXEVkbVAsEDABbAxsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcKDlcECRscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdbUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdVVwFaUgJHSBFHRFlQEAkRBw9dCVUNAVMHDwhTAlFQVlNWVVBbUVMGVQMGVA0CVQdBRA==": {
+      "url": "http://1204786.3285434280.growthtry.com/live/YqXTywueEV/damp2purchase/20622.ts?token=ShJcU0BbQQNHAAJeAFFXX1tWCQdUVlxVBFBWUgEGVwEFVgADAVAGAVcbGBpEF0dcWF1vWQIXXlMBVFAFSUZGQVRCa1tXEVkbVAsEDABbAxsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcKDlcECRscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdbUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdVVwFaUgJHSBFHRFlQEAkRBw9dCVUNAVMHDwhTAlFQVlNWVVBbUVMGVQMGVA0CVQdBRA==",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971029,
+      "reason": "endpoint_http_403"
+    },
+    "https://amg01076-amg01076c16-samsung-gb-4793.playouts.now.amagi.tv/playlist/amg01076-lightning-kcvideogameseng-samsunggb/playlist.m3u8": {
+      "url": "https://amg01076-amg01076c16-samsung-gb-4793.playouts.now.amagi.tv/playlist/amg01076-lightning-kcvideogameseng-samsunggb/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01076-amg01076c16-samsung-gb-4793.playouts.now.amagi.tv/playlist/amg01076-lightning-kcvideogameseng-samsunggb/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8": {
+      "url": "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971026,
+      "reason": "ok"
+    },
+    "https://livingindiaottlive.akamaized.net/livingindia/index.m3u8": {
+      "url": "https://livingindiaottlive.akamaized.net/livingindia/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://livingindiaottlive.akamaized.net/livingindia/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "https://amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv/playlist/amg01412-xiaomiasia-zeebusiness-xiaomi/playlist.m3u8": {
+      "url": "https://amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv/playlist/amg01412-xiaomiasia-zeebusiness-xiaomi/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv/playlist/amg01412-xiaomiasia-zeebusiness-xiaomi/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/playlist/amg01448-samsungin-tv9bangla-samsungin/playlist.m3u8": {
+      "url": "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/playlist/amg01448-samsungin-tv9bangla-samsungin/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/playlist/amg01448-samsungin-tv9bangla-samsungin/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "https://server.zillarbarta.com/zbbhakti/index.m3u8": {
+      "url": "https://server.zillarbarta.com/zbbhakti/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://server.zillarbarta.com/zbbhakti/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971025,
+      "reason": "ok"
+    },
+    "https://server.zillarbarta.com/zbcatun/video.m3u8": {
+      "url": "https://server.zillarbarta.com/zbcatun/video.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://server.zillarbarta.com/zbcatun/video.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971026,
+      "reason": "ok"
+    },
+    "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWwZdBgZTXAkFCVVeV1EHBVZVVFVWCgRSVVELAgAGClAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdaWhVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFWVgxdDgcMVQJWAV8EAwJSDAcFVFtUBl0CAApSBw1XAxEe": {
+      "url": "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWwZdBgZTXAkFCVVeV1EHBVZVVFVWCgRSVVELAgAGClAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdaWhVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFWVgxdDgcMVQJWAV8EAwJSDAcFVFtUBl0CAApSBw1XAxEe",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWwZdBgZTXAkFCVVeV1EHBVZVVFVWCgRSVVELAgAGClAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdaWhVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFWVgxdDgcMVQJWAV8EAwJSDAcFVFtUBl0CAApSBw1XAxEe",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "https://stream.ottlive.co.in/aajkikhabar/index.m3u8": {
+      "url": "https://stream.ottlive.co.in/aajkikhabar/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://stream.ottlive.co.in/aajkikhabar/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971024,
+      "reason": "ok"
+    },
+    "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHW1AJU1EECQpWCAVWUwYFBlRRVVxXAFcJUgMACwtRXVEbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQEHClJcBAUBAV8JBlRTBAJXCVABAlxWBwsCUlIAAwBWGxg=": {
+      "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHW1AJU1EECQpWCAVWUwYFBlRRVVxXAFcJUgMACwtRXVEbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQEHClJcBAUBAV8JBlRTBAJXCVABAlxWBwsCUlIAAwBWGxg=",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHW1AJU1EECQpWCAVWUwYFBlRRVVxXAFcJUgMACwtRXVEbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQEHClJcBAUBAV8JBlRTBAJXCVABAlxWBwsCUlIAAwBWGxg=",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHWlVeVAIEDV0IAgdQV1xQAQdVBQRQV1MCBgEBAwFVCFYbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQ1SW1AOVVVQAAsCUwZfDAAAAFIDUwNTBQsJVQwBCgdVGxg=": {
+      "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHWlVeVAIEDV0IAgdQV1xQAQdVBQRQV1MCBgEBAwFVCFYbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQ1SW1AOVVVQAAsCUwZfDAAAAFIDUwNTBQsJVQwBCgdVGxg=",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHWlVeVAIEDV0IAgdQV1xQAQdVBQRQV1MCBgEBAwFVCFYbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQ1SW1AOVVVQAAsCUwZfDAAAAFIDUwNTBQsJVQwBCgdVGxg=",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "http://hz1.teleport.cc/HLS/SD0.ts": {
+      "url": "http://hz1.teleport.cc/HLS/SD0.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://hz1.teleport.cc/HLS/SD0.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971030,
+      "reason": "ok"
+    },
+    "https://edge15.vedge.infomaniak.com/livecast/tvm3/playlist.m3u8": {
+      "url": "https://edge15.vedge.infomaniak.com/livecast/tvm3/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://edge15.vedge.infomaniak.com/livecast/tvm3/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971029,
+      "reason": "ok"
+    },
+    "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284645.ts": {
+      "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284645.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284645.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971030,
+      "reason": "ok"
+    },
+    "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284915.ts": {
+      "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284915.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284915.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971030,
+      "reason": "ok"
+    },
+    "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284363.ts": {
+      "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284363.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867284363.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971030,
+      "reason": "ok"
+    },
+    "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867285187.ts": {
+      "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867285187.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8867285187.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971030,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460252000_412751.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460252000_412751.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971031,
+      "reason": "endpoint_http_404"
+    },
+    "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWgFcDgAADg4FUgNTVlUCU1IBA1cHUAUIVgRXUVdbWwAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcCBgIYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwZSUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFSBlgEClZbUlJUCw5TUQhSA1cDVwFVB1BQCgJTBwVRAxEe": {
+      "url": "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWgFcDgAADg4FUgNTVlUCU1IBA1cHUAUIVgRXUVdbWwAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcCBgIYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwZSUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFSBlgEClZbUlJUCw5TUQhSA1cDVwFVB1BQCgJTBwVRAxEe",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWgFcDgAADg4FUgNTVlUCU1IBA1cHUAUIVgRXUVdbWwAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcCBgIYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwZSUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFSBlgEClZbUlJUCw5TUQhSA1cDVwFVB1BQCgJTBwVRAxEe",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971030,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460264000_412753.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460264000_412753.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971031,
+      "reason": "endpoint_http_404"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00183.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00183.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00183.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "http://1716770.3464203307.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/144.ts?token=ShJcU0BbQQNHWAJeUwBTWAoABwkFV1QCUAFaAQZRUQsCCQwFBlBRD1IbGBpEF0dcWF1vWQIXXlAFVk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwVRVAQBHRJEW1cRWRtQAQMABlUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0ZyX1BKW1wdUAxURxUWWl4XR1hNVRIKRAdUWQhAThUGC0ZcRUJNEAkRNmpHFRZdTxdQV0pZX15ED0YVQkBOFQwXbEBUQ0BAVlIOXBcbDhoHQRkbVFFIbwVaCg9UARZeCgpAEAsSBRAfEQ5WC1BAV0U8RVBdEgoSVwZSVwhWVRVJRkZHWFQWCBEHAg9VCQMBVVdXWAkDVghWVAIFAwFTU1wCVVEEAgYLChEe": {
+      "url": "http://1716770.3464203307.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/144.ts?token=ShJcU0BbQQNHWAJeUwBTWAoABwkFV1QCUAFaAQZRUQsCCQwFBlBRD1IbGBpEF0dcWF1vWQIXXlAFVk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwVRVAQBHRJEW1cRWRtQAQMABlUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0ZyX1BKW1wdUAxURxUWWl4XR1hNVRIKRAdUWQhAThUGC0ZcRUJNEAkRNmpHFRZdTxdQV0pZX15ED0YVQkBOFQwXbEBUQ0BAVlIOXBcbDhoHQRkbVFFIbwVaCg9UARZeCgpAEAsSBRAfEQ5WC1BAV0U8RVBdEgoSVwZSVwhWVRVJRkZHWFQWCBEHAg9VCQMBVVdXWAkDVghWVAIFAwFTU1wCVVEEAgYLChEe",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3464203307.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/144.ts?token=ShJcU0BbQQNHWAJeUwBTWAoABwkFV1QCUAFaAQZRUQsCCQwFBlBRD1IbGBpEF0dcWF1vWQIXXlAFVk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwVRVAQBHRJEW1cRWRtQAQMABlUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0ZyX1BKW1wdUAxURxUWWl4XR1hNVRIKRAdUWQhAThUGC0ZcRUJNEAkRNmpHFRZdTxdQV0pZX15ED0YVQkBOFQwXbEBUQ0BAVlIOXBcbDhoHQRkbVFFIbwVaCg9UARZeCgpAEAsSBRAfEQ5WC1BAV0U8RVBdEgoSVwZSVwhWVRVJRkZHWFQWCBEHAg9VCQMBVVdXWAkDVghWVAIFAwFTU1wCVVEEAgYLChEe",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971031,
+      "reason": "ok"
+    },
+    "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWgFcDgAADg4FUgNTVlUCU1IBA1cHUAUIVgRXUVdbWwAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcCBgIYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwZSUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFSBlgEClZbUlJUCw5TUQhSA1cDVwFVB1BQCgJTBwVRAxEe#`2C;d$H": {
+      "url": "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWgFcDgAADg4FUgNTVlUCU1IBA1cHUAUIVgRXUVdbWwAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcCBgIYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwZSUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFSBlgEClZbUlJUCw5TUQhSA1cDVwFVB1BQCgJTBwVRAxEe#`2C;d$H",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWgFcDgAADg4FUgNTVlUCU1IBA1cHUAUIVgRXUVdbWwAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcCBgIYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwZSUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFSBlgEClZbUlJUCw5TUQhSA1cDVwFVB1BQCgJTBwVRAxEe#`2C;d$H",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971031,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460246000_412750.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460246000_412750.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971031,
+      "reason": "endpoint_http_404"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00185.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00185.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00185.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460258000_412752.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460258000_412752.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971031,
+      "reason": "endpoint_http_404"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00186.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00186.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00186.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00187.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00187.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00187.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00189.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00189.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00189.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00188.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00188.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00188.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00190.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00190.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00190.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00191.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00191.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00191.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00184.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00184.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00184.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00192.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00192.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00192.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00188.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00188.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00188.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00187.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00187.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00187.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460300000_412759.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460300000_412759.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971032,
+      "reason": "endpoint_http_404"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00186.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00186.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00186.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00190.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00190.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00190.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460276000_412755.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460276000_412755.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971031,
+      "reason": "endpoint_http_404"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00192.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00192.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00192.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00191.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00191.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00191.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00193.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00193.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00193.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "http://1204786.3285434280.growthtry.com/live/YqXTywueEV/damp2purchase/20622.ts?token=ShJcU0BbQQNHAAJZU1QACg5SAgFfBwdTAwdaAgQBAAtQBQYEBFUCWlEbGBpEF0dcWF1vWQIXXlMBVFAFSUZGQVRCa1tXEVkbVAsEDABbAxsVEkRZC1BGWwBVWwFcUQsAAQUYEENaBxtfGwcKDlcECRscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHxZV0BcQAxfERl1QkIRUBsVElJZEkcFFVRAWBVXUwICExwWUVxGDU0XQBYCFTZmGxUSVUgSUAoSWA0MFV9GR0ETHBZbQGwRXBZNRl1WDlBLGwoSAEQZRgxQGj1UCgpdV1JEXV1dQEEDRwgWFBUOWldQRF9COUUNBRNYQAZTVAsCBBIYEEZGCl1HAxYMB1MHCVsDUQdWBwVVAVMGVgZUBQBUB1EFUVdVWgRfAxpK": {
+      "url": "http://1204786.3285434280.growthtry.com/live/YqXTywueEV/damp2purchase/20622.ts?token=ShJcU0BbQQNHAAJZU1QACg5SAgFfBwdTAwdaAgQBAAtQBQYEBFUCWlEbGBpEF0dcWF1vWQIXXlMBVFAFSUZGQVRCa1tXEVkbVAsEDABbAxsVEkRZC1BGWwBVWwFcUQsAAQUYEENaBxtfGwcKDlcECRscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHxZV0BcQAxfERl1QkIRUBsVElJZEkcFFVRAWBVXUwICExwWUVxGDU0XQBYCFTZmGxUSVUgSUAoSWA0MFV9GR0ETHBZbQGwRXBZNRl1WDlBLGwoSAEQZRgxQGj1UCgpdV1JEXV1dQEEDRwgWFBUOWldQRF9COUUNBRNYQAZTVAsCBBIYEEZGCl1HAxYMB1MHCVsDUQdWBwVVAVMGVgZUBQBUB1EFUVdVWgRfAxpK",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971032,
+      "reason": "endpoint_http_403"
+    },
+    "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8": {
+      "url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8": {
+      "url": "https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460288000_412757.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460288000_412757.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971032,
+      "reason": "endpoint_http_404"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460294000_412758.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460294000_412758.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971032,
+      "reason": "endpoint_http_404"
+    },
+    "http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43#K3NDC": {
+      "url": "http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43#K3NDC",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43#K3NDC",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53136000_90442.ts": {
+      "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53136000_90442.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53136000_90442.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971033,
+      "reason": "ok"
+    },
+    "http://1204786.3285434280.growthtry.com/live/YqXTywueEV/damp2purchase/20622.ts?token=ShJcU0BbQQNHWAxaBQINAFhRU1EHAAJSCFdQUVFRUAZVCVJQVQVSDlUbGBpEF0dcWF1vWQIXXlMBVFAFSUZGQVRCa1tXEVkbVAsEDABbAxsVEkRZC1BGWwBVWwFcUQsDBgcYEENaBxtfGwcKDlcECRscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHxZV0BcQAxfERl1QkIRUBsVElJZEkcFFVRAWBVXUgoBExwWUVxGDU0XQBYCFTZmGxUSVUgSUAoSWA0MFV9GR0ETHBZbQGwRXBZNRl1WDlBLGwoSAEQZRgxQGj1UCgpdV1JEXV1dQEEDRwgWFBUOWldQRF9COUUNBRNYQAZTVAsCBBIYEEZGCl1HAxYOAgYAX1pWVAZRAFECUgNbVVQCAlYJVFYHBABRXQMODRpK": {
+      "url": "http://1204786.3285434280.growthtry.com/live/YqXTywueEV/damp2purchase/20622.ts?token=ShJcU0BbQQNHWAxaBQINAFhRU1EHAAJSCFdQUVFRUAZVCVJQVQVSDlUbGBpEF0dcWF1vWQIXXlMBVFAFSUZGQVRCa1tXEVkbVAsEDABbAxsVEkRZC1BGWwBVWwFcUQsDBgcYEENaBxtfGwcKDlcECRscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHxZV0BcQAxfERl1QkIRUBsVElJZEkcFFVRAWBVXUgoBExwWUVxGDU0XQBYCFTZmGxUSVUgSUAoSWA0MFV9GR0ETHBZbQGwRXBZNRl1WDlBLGwoSAEQZRgxQGj1UCgpdV1JEXV1dQEEDRwgWFBUOWldQRF9COUUNBRNYQAZTVAsCBBIYEEZGCl1HAxYOAgYAX1pWVAZRAFECUgNbVVQCAlYJVFYHBABRXQMODRpK",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971033,
+      "reason": "endpoint_http_403"
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53142000_90443.ts": {
+      "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53142000_90443.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53142000_90443.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971033,
+      "reason": "ok"
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53160000_90446.ts": {
+      "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53160000_90446.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53160000_90446.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971033,
+      "reason": "ok"
+    },
+    "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHDwUBD1VUCFwGVFJQDF1TUlIHVlNUUFMAVlZTBVFTD1YbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAwABHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADBRIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aDgcHCw9SAwIHAlVYBwYAAVFUBANSVQMBVQQGXFVfAVsVHg==": {
+      "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHDwUBD1VUCFwGVFJQDF1TUlIHVlNUUFMAVlZTBVFTD1YbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAwABHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADBRIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aDgcHCw9SAwIHAlVYBwYAAVFUBANSVQMBVQQGXFVfAVsVHg==",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHDwUBD1VUCFwGVFJQDF1TUlIHVlNUUFMAVlZTBVFTD1YbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAwABHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADBRIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aDgcHCw9SAwIHAlVYBwYAAVFUBANSVQMBVQQGXFVfAVsVHg==",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/index.m3u8": {
+      "url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8": {
+      "url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00390.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00390.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00390.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53190000_90451.ts": {
+      "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53190000_90451.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_53190000_90451.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00392.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00392.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00392.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00391.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00391.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00391.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00396.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00396.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/1200-00396.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHCVAPAQZTAA5RVAZVBFBQBVFRVlVXV1MEBVZWUAdRCQAbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAwABHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADBRIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aAVFTXFxVCQkDBgZXU1IDAFJUAQsJUgQFUVIACFEBBQoVHg==": {
+      "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHCVAPAQZTAA5RVAZVBFBQBVFRVlVXV1MEBVZWUAdRCQAbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAwABHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADBRIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aAVFTXFxVCQkDBgZXU1IDAFJUAQsJUgQFUVIACFEBBQoVHg==",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHCVAPAQZTAA5RVAZVBFBQBVFRVlVXV1MEBVZWUAdRCQAbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAwABHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADBRIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aAVFTXFxVCQkDBgZXU1IDAFJUAQsJUgQFUVIACFEBBQoVHg==",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00389.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00389.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00389.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00390.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00390.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00390.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00391.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00391.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00391.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00393.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00393.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00393.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00396.ts": {
+      "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00396.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00396.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8869620591.ts": {
+      "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8869620591.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8869620591.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971033,
+      "reason": "ok"
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19032000_84748.ts": {
+      "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19032000_84748.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19032000_84748.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19050000_84751.ts": {
+      "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19050000_84751.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19050000_84751.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19062000_84753.ts": {
+      "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19062000_84753.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_19062000_84753.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2494392000_418474.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2494392000_418474.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2494392000_418474.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "http://1716770.3464203307.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/144.ts?token=ShJcU0BbQQNHCw0JUlQBXVgJUQJXBQEEBVoEUldQUlRQCQ1QUFcADgYbGBpEF0dcWF1vWQIXXlAFVk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwJdVQQKHRJEW1cRWRtQAQMABlUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0Z+W1JCW0FcVRcZJENBSlJBGRtbWURCB0EBQwtAUAVTVBEeE1NbR11HEUBHAxZtZEEZG1xIRFUIRg0OX0BYFREXER4TWUdtQVYQTRdcVVVSERcDGwASHERYBRluAQ1ZCwFQRlhfWkERCUEIRxUWVVgNXE1WQm9AD1FGWxNTUQFTXQcFExwWR0ZaBxtfG1ZdAwYNWgEFAAdQBFNSVVdXAF1RUAoBUlZRBQZQCQFcFkU=": {
+      "url": "http://1716770.3464203307.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/144.ts?token=ShJcU0BbQQNHCw0JUlQBXVgJUQJXBQEEBVoEUldQUlRQCQ1QUFcADgYbGBpEF0dcWF1vWQIXXlAFVk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwJdVQQKHRJEW1cRWRtQAQMABlUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0Z+W1JCW0FcVRcZJENBSlJBGRtbWURCB0EBQwtAUAVTVBEeE1NbR11HEUBHAxZtZEEZG1xIRFUIRg0OX0BYFREXER4TWUdtQVYQTRdcVVVSERcDGwASHERYBRluAQ1ZCwFQRlhfWkERCUEIRxUWVVgNXE1WQm9AD1FGWxNTUQFTXQcFExwWR0ZaBxtfG1ZdAwYNWgEFAAdQBFNSVVdXAF1RUAoBUlZRBQZQCQFcFkU=",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3464203307.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/144.ts?token=ShJcU0BbQQNHCw0JUlQBXVgJUQJXBQEEBVoEUldQUlRQCQ1QUFcADgYbGBpEF0dcWF1vWQIXXlAFVk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwJdVQQKHRJEW1cRWRtQAQMABlUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0Z+W1JCW0FcVRcZJENBSlJBGRtbWURCB0EBQwtAUAVTVBEeE1NbR11HEUBHAxZtZEEZG1xIRFUIRg0OX0BYFREXER4TWUdtQVYQTRdcVVVSERcDGwASHERYBRluAQ1ZCwFQRlhfWkERCUEIRxUWVVgNXE1WQm9AD1FGWxNTUQFTXQcFExwWR0ZaBxtfG1ZdAwYNWgEFAAdQBFNSVVdXAF1RUAoBUlZRBQZQCQFcFkU=",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971033,
+      "reason": "ok"
+    },
+    "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHCVAIUVMECwgIUVQDAVBRU1YAD11TUQZTVVVRBgsACVYbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAAcMHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADAhIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aAVoNWlxVBQBeBlFVAVpRD1AAAFADBQMKVlIHXAEMBQgVHg==": {
+      "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHCVAIUVMECwgIUVQDAVBRU1YAD11TUQZTVVVRBgsACVYbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAAcMHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADAhIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aAVoNWlxVBQBeBlFVAVpRD1AAAFADBQMKVlIHXAEMBQgVHg==",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHCVAIUVMECwgIUVQDAVBRU1YAD11TUQZTVVVRBgsACVYbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQYKAAcMHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwADAhIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aAVoNWlxVBQBeBlFVAVpRD1AAAFADBQMKVlIHXAEMBQgVHg==",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971033,
+      "reason": "ok"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460282000_412756.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2460282000_412756.ts",
+      "healthy": false,
+      "score": 0.0,
+      "raw_count": 0,
+      "verified_count": 0,
+      "fail_streak": 1,
+      "verified_streams": [],
+      "last_checked": 1796971032,
+      "reason": "endpoint_http_404"
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2494356000_418468.ts": {
+      "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2494356000_418468.ts",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_2494356000_418468.ts",
+          "kind": "ts",
+          "reason": "verified_mpeg_ts"
+        }
+      ],
+      "last_checked": 1796971034,
+      "reason": "ok"
+    },
+    "https://av.hellasnet.tv/rst/alf/index.m3u8": {
+      "url": "https://av.hellasnet.tv/rst/alf/index.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://av.hellasnet.tv/rst/alf/index.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971032,
+      "reason": "ok"
+    },
+    "https://5dd3981940faa.streamlock.net/thikanatv/thikanatv/playlist.m3u8": {
+      "url": "https://5dd3981940faa.streamlock.net/thikanatv/thikanatv/playlist.m3u8",
+      "healthy": true,
+      "score": 10.0,
+      "raw_count": 1,
+      "verified_count": 1,
+      "fail_streak": 0,
+      "verified_streams": [
+        {
+          "url": "https://5dd3981940faa.streamlock.net/thikanatv/thikanatv/playlist.m3u8",
+          "kind": "hls",
+          "reason": "verified_hls_variant:verified_hls_segment"
+        }
+      ],
+      "last_checked": 1796971033,
+      "reason": "ok"
+    }
+  }
+}
