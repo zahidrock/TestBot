@@ -885,15 +885,42 @@ def build_typed_discovery_buckets(
     return buckets
 
 
+GENERIC_STREAM_TOKENS = {
+    "index", "playlist", "master", "live", "stream", "chunklist",
+    "output", "video", "audio", "hls", "dash", "manifest", "channel", "channels",
+}
+
+
 def _infer_channel_name_from_url(url: str, fallback_prefix: str = "Channel") -> str:
     parsed = safe_urlparse(url)
-    stem = Path(parsed.path).stem if parsed else ""
-    cleaned = re.sub(r"[_-]+", " ", stem).strip()
-    if cleaned and cleaned.lower() not in ("index", "playlist", "master", "live", "stream", "chunklist"):
-        return cleaned.title()
+    parts = [p for p in (parsed.path or "").split("/") if p] if parsed else []
+    for seg in reversed(parts):
+        stem = Path(seg).stem
+        cleaned = re.sub(r"[_-]+", " ", stem).strip()
+        cleaned = re.sub(r"^(?:mono|low|med|mid|high|hd|fhd|sd|1080p|720p|480p|360p|240p)\b", "", cleaned, flags=re.I).strip()
+        if cleaned and cleaned.lower() not in GENERIC_STREAM_TOKENS and not cleaned.isdigit():
+            return cleaned.title()
     host_parts = ((parsed.hostname or fallback_prefix) if parsed else fallback_prefix).split(".")
     host_label = host_parts[0] if host_parts else fallback_prefix
     return f"{fallback_prefix} ({host_label})"
+
+
+def _extract_name_from_extinf(extinf_line: str, stream_url: str) -> str:
+    fallback = _infer_channel_name_from_url(stream_url, "Playlist")
+    if not extinf_line:
+        return fallback
+    comma_name = ""
+    if "," in extinf_line:
+        comma_name = html.unescape(extinf_line.split(",", 1)[1]).strip()
+    m_tvg = re.search(r'tvg-name=(?:"([^"]*)"|\'([^\']*)\')', extinf_line, re.I)
+    tvg_name = ""
+    if m_tvg:
+        tvg_name = html.unescape((m_tvg.group(1) if m_tvg.group(1) is not None else m_tvg.group(2) or "")).strip()
+    if comma_name and comma_name.lower() not in GENERIC_STREAM_TOKENS:
+        return comma_name
+    if tvg_name and tvg_name.lower() not in GENERIC_STREAM_TOKENS:
+        return tvg_name
+    return comma_name or tvg_name or fallback
 
 
 def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla") -> List[Dict[str, str]]:
@@ -903,32 +930,34 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
     txt = data.decode("utf-8", errors="ignore")
     entries: List[Dict[str, str]] = []
     pending_extinf = ""
+    pending_group = default_group
     for raw_line in txt.splitlines():
         line = raw_line.strip()
         if not line or line.upper().startswith("#EXTM3U"):
             continue
         if line.upper().startswith("#EXTINF"):
             pending_extinf = line
+            pending_group = default_group
+            m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', line, re.I)
+            if m_grp:
+                g_val = html.unescape((m_grp.group(1) if m_grp.group(1) is not None else m_grp.group(2) or "")).strip()
+                if g_val:
+                    pending_group = g_val
             continue
         if line.startswith("#"):
             continue
         stream_u = clean_url(line, final_url or feed_url)
         if stream_u:
-            name = _infer_channel_name_from_url(stream_u, "Playlist")
-            grp = default_group
-            if "," in pending_extinf:
-                name = pending_extinf.split(",", 1)[1].strip() or name
-            m_grp = re.search(r'group-title="([^"]*)"', pending_extinf, re.I)
-            if m_grp and m_grp.group(1).strip():
-                grp = m_grp.group(1).strip()
+            name = _extract_name_from_extinf(pending_extinf, stream_u)
             entries.append({
                 "name": name,
-                "group": grp,
+                "group": pending_group or default_group,
                 "url": stream_u,
                 "source_type": "playlist",
                 "source_url": feed_url,
             })
             pending_extinf = ""
+            pending_group = default_group
     return entries
 
 
@@ -944,23 +973,43 @@ def convert_direct_stream_to_entry(stream_url: str, default_group: str = "Direct
     }
 
 
-def _extract_streams_from_json_obj(obj: Any, base_url: str, out: List[Tuple[str, str, str]]) -> None:
+def _extract_streams_from_json_obj(
+    obj: Any,
+    base_url: str,
+    out: List[Tuple[str, str, str]],
+    inherited_group: str = "JSON API",
+) -> None:
     if isinstance(obj, list):
         for item in obj:
-            _extract_streams_from_json_obj(item, base_url, out)
+            _extract_streams_from_json_obj(item, base_url, out, inherited_group=inherited_group)
     elif isinstance(obj, dict):
-        name = str(obj.get("name") or obj.get("title") or obj.get("tvg_name") or obj.get("channel_name") or "").strip()
-        group = str(obj.get("group") or obj.get("category") or obj.get("group_title") or "JSON API").strip()
-        for key in ("url", "stream_url", "m3u8", "hls", "mpd", "ts", "link", "play_url", "hls_url", "manifest"):
+        own_name = str(
+            obj.get("name")
+            or obj.get("title")
+            or obj.get("tvg_name")
+            or obj.get("channel_name")
+            or ""
+        ).strip()
+        own_group = str(
+            obj.get("group")
+            or obj.get("category")
+            or obj.get("group_title")
+            or inherited_group
+            or "JSON API"
+        ).strip()
+        stream_keys = ("url", "stream_url", "m3u8", "hls", "mpd", "ts", "link", "play_url", "hls_url", "manifest")
+        for key in stream_keys:
             val = obj.get(key)
             if isinstance(val, str):
                 u = clean_url(val, base_url)
                 if u:
-                    ch_name = name or _infer_channel_name_from_url(u, "API Stream")
-                    out.append((ch_name, group, u))
-        for val in obj.values():
+                    ch_name = own_name or _infer_channel_name_from_url(u, "API Stream")
+                    out.append((ch_name, own_group, u))
+        for key, val in obj.items():
+            if key in stream_keys:
+                continue
             if isinstance(val, (dict, list)):
-                _extract_streams_from_json_obj(val, base_url, out)
+                _extract_streams_from_json_obj(val, base_url, out, inherited_group=own_group)
 
 
 def parse_json_api_to_entries(api_url: str, default_group: str = "JSON API") -> List[Dict[str, str]]:
