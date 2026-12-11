@@ -66,6 +66,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/ci_guards.py check-rate-limit --min-core 25 --min-search 5
+          if [ -n "${GITHUB_ENV:-}" ] && [ -f "$GITHUB_ENV" ] && grep -q "^GH_API_LOW_QUOTA=" "$GITHUB_ENV"; then
+            set -a
+            . "$GITHUB_ENV"
+            set +a
+          fi
           if [ -f discover_sources.py ]; then
             python scripts/ci_guards.py retry --attempts 3 --base-delay 10 -- python discover_sources.py
           else
