@@ -47,7 +47,7 @@ DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
 CUSTOM_PLAYLIST_M3U = Path(os.getenv("CUSTOM_PLAYLIST_M3U", "custom_playlist.m3u"))
-ALL_BD_OTT_PLAYLIST_M3U = Path(os.getenv("ALL_BD_OTT_PLAYLIST_M3U", "bd_all_ott_playlist.m3u"))
+ALL_BD_OTT_PLAYLIST_M3U = Path(os.getenv("ALL_BD_OTT_PLAYLIST_M3U", "bd_all_ott_playlist.m3u")).resolve()
 CUSTOM_CHANNELS_TXT = Path(os.getenv("CUSTOM_CHANNELS_TXT", "custom_channels.txt"))
 CUSTOM_CHANNELS_JSON = Path(os.getenv("CUSTOM_CHANNELS_JSON", "custom_channels.json"))
 UNMATCHED_SUGGESTIONS_TXT = Path(os.getenv("UNMATCHED_SUGGESTIONS_TXT", "custom_unmatched_suggestions.txt"))
@@ -2539,20 +2539,21 @@ CUSTOM_SOURCE_PRIORITY_TIERS: Tuple[Tuple[str, ...], ...] = (
 )
 
 ALL_BD_OTT_SOURCE_TIERS: Tuple[Tuple[str, ...], ...] = (
-    ("aynaott", "ayna ott", "ayna"),
-    ("jagobd", "jago bd", "jago"),
-    ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp"),
-    ("toffeelive", "toffee"),
-    ("bioscopelive", "bioscope"),
-    ("bongobd", "bongo"),
-    ("tsports", "t sports", "t-sports"),
-    ("rabbitholebd", "rabbithole", "rabbit hole"),
+    ("aynaott", "ayna ott", "ayna-ott", "ayna.tv", "ayna/", "ayna_"),
+    ("jagobd", "jago bd", "jago-bd", "jagobd.com", "jago.tv", "jago/"),
+    ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp/", "gp_"),
+    ("toffeelive", "toffee-live", "toffee.live", "toffeelive.com", "toffee"),
+    ("bioscopelive", "bioscope-live", "bioscopelive.com", "bioscope"),
+    ("bongobd", "bongo-bd", "bongobd.com", "bongo.tv", "bongo"),
+    ("tsports", "t sports", "t-sports", "tsports.com", "tsportsbd"),
+    ("rabbitholebd", "rabbithole", "rabbit hole", "rabbit-hole", "rabbitholebd.com"),
+    ("bd ott", "bd-ott", "bdott", "bdotts", "bd_ott", "bd-cdn", "bdcdn", "bdflix", "bd-live", "bdlive", "bd-tv", "bd tv"),
 )
 
 
 def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
     """
-    Returns priority tier for all Bangladeshi OTT/CDN sources:
+    Returns priority tier for Bangladeshi OTT/CDN sources:
       0 -> AynaOTT
       1 -> JagoBD
       2 -> GPCDN
@@ -2561,32 +2562,21 @@ def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
       5 -> BongoBD
       6 -> T Sports
       7 -> RabbitholeBD
-      8 -> Not a recognized BD OTT/CDN source
+      8 -> Other BD OTT / BD CDN sources
+      9 -> Not a recognized BD OTT/CDN source
     """
     blob = " ".join([
         str(entry.get("source_url") or ""),
         str(entry.get("url") or ""),
         str(entry.get("source_type") or ""),
+        str(entry.get("group") or ""),
+        str(entry.get("name") or ""),
         str(entry.get("extinf") or ""),
     ]).lower()
     for tier_idx, tokens in enumerate(ALL_BD_OTT_SOURCE_TIERS):
         if any(tok in blob for tok in tokens):
             return tier_idx
     return len(ALL_BD_OTT_SOURCE_TIERS)
-
-
-def _is_bd_ott_or_bd_channel(entry: Dict[str, Any]) -> bool:
-    if _all_bd_ott_source_tier(entry) < len(ALL_BD_OTT_SOURCE_TIERS):
-        return True
-    grp = str(entry.get("group") or "").strip().lower()
-    if grp.startswith("bangladesh"):
-        return True
-    ck = str(entry.get("canonical_key") or entry.get("core_name") or "").strip().lower()
-    if ck in CHANNEL_CANONICAL_REGISTRY:
-        _, _, auth_cat = CHANNEL_CANONICAL_REGISTRY[ck]
-        if auth_cat and auth_cat.lower().startswith("bangladesh"):
-            return True
-    return False
 
 
 def build_all_bd_ott_playlist(
@@ -2597,11 +2587,11 @@ def build_all_bd_ott_playlist(
     extra_m3u_texts: Optional[Iterable[str]] = None,
 ) -> Dict[str, int]:
     """
-    Builds a dedicated playlist containing channels collected from Bangladeshi
-    OTT/CDN sources (AynaOTT, JagoBD, GPCDN, Toffee, Bioscope, BongoBD,
-    T Sports, RabbitholeBD) plus BD channels, ordered by source priority tier,
-    category order, rank_score, and latency_ms. Always writes the M3U file
-    even if 0 entries match so the artifact is never missing.
+    Builds a dedicated playlist containing channels collected strictly from
+    Bangladeshi OTT/CDN sources (AynaOTT, JagoBD, GPCDN, Toffee, Bioscope,
+    BongoBD, T Sports, RabbitholeBD, and other BD OTT/CDN feeds), ordered by
+    source priority tier, category order, rank_score, and latency_ms.
+    Always writes the M3U file even if 0 entries match so the artifact is never missing.
     """
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text or "", latency_lookup=latency_lookup)
     for extra_txt in (extra_m3u_texts or []):
@@ -2614,8 +2604,6 @@ def build_all_bd_ott_playlist(
         tier = _all_bd_ott_source_tier(ch)
         if tier < len(ALL_BD_OTT_SOURCE_TIERS):
             tier_entries.append((tier, ch))
-        elif _is_bd_ott_or_bd_channel(ch):
-            tier_entries.append((len(ALL_BD_OTT_SOURCE_TIERS), ch))
 
     tier_entries.sort(
         key=lambda pair: (
@@ -2656,7 +2644,13 @@ def build_all_bd_ott_playlist(
         )
         out_lines.append(str(ch["url"]))
 
-    atomic_write_text(output_path, "\n".join(out_lines) + "\n")
+    final_m3u_content = "\n".join(out_lines) + "\n"
+    target_out = Path(output_path).resolve()
+    target_out.parent.mkdir(parents=True, exist_ok=True)
+    target_out.write_text(final_m3u_content, encoding="utf-8")
+    if target_out != ALL_BD_OTT_PLAYLIST_M3U:
+        ALL_BD_OTT_PLAYLIST_M3U.parent.mkdir(parents=True, exist_ok=True)
+        ALL_BD_OTT_PLAYLIST_M3U.write_text(final_m3u_content, encoding="utf-8")
     stats = {
         "total": len(selected),
         "aynaott": tier_counts.get(0, 0),
@@ -2667,12 +2661,13 @@ def build_all_bd_ott_playlist(
         "bongo": tier_counts.get(5, 0),
         "tsports": tier_counts.get(6, 0),
         "rabbithole": tier_counts.get(7, 0),
+        "other_bd_ott": tier_counts.get(8, 0),
     }
     log(
         f"All BD OTT playlist -> {output_path}: total={stats['total']} "
         f"(aynaott={stats['aynaott']}, jagobd={stats['jagobd']}, gpcdn={stats['gpcdn']}, "
         f"toffee={stats['toffee']}, bioscope={stats['bioscope']}, bongo={stats['bongo']}, "
-        f"tsports={stats['tsports']}, rabbithole={stats['rabbithole']})"
+        f"tsports={stats['tsports']}, rabbithole={stats['rabbithole']}, other_bd_ott={stats['other_bd_ott']})"
     )
     return stats
 
@@ -3163,10 +3158,13 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         output_path=ALL_BD_OTT_PLAYLIST_M3U,
         dedup_by_name=True,
         latency_lookup=latency_lookup,
-        extra_m3u_texts=[new_m3u_text, raw_approved_m3u],
+        extra_m3u_texts=[new_m3u_text, raw_approved_m3u, prev_m3u_text],
     )
     if not ALL_BD_OTT_PLAYLIST_M3U.exists():
-        atomic_write_text(ALL_BD_OTT_PLAYLIST_M3U, '#EXTM3U url-tvg="" x-tvg-url="" playlist-name="BD All OTT Playlist"\n')
+        ALL_BD_OTT_PLAYLIST_M3U.write_text(
+            '#EXTM3U url-tvg="" x-tvg-url="" playlist-name="BD All OTT Playlist"\n',
+            encoding="utf-8",
+        )
     return 0
 
 
