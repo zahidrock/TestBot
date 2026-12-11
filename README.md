@@ -41,3 +41,15 @@
 | Bangla Music | 18 |
 | Kolkata Movies | 1 |
 <!-- TESTBOT_DASHBOARD_END -->
+
+<!-- DISCOVERY_STATS_START -->
+### Discovery Status & Channel Summary
+- **Last Updated (UTC):** 2026-12-11 05:26:17 UTC
+- **Seeds Scraped:** 180
+- **Candidates Found:** 21671
+- **Playlists Discovered:** 103757
+- **Direct Streams:** 4076
+- **JSON API Streams:** 638
+- **API Routes:** 400
+- **Imported M3U Entries (`discovered_imported.m3u`):** 17398
+<!-- DISCOVERY_STATS_END -->

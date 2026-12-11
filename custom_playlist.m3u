@@ -15,8 +15,8 @@ https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8
 https://tvsen5.aynaott.com/somoytv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="aynaott-ekattor-tv" tvg-name="Ekattor TV (Backup 1)" tvg-logo="" group-title="Bangladesh / News",Ekattor TV (Backup 1)
 https://tvsen6.aynaott.com/EWDrV5Qskaeryhajhjhjh/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-dbc-news" tvg-name="DBC News (Backup 2)" tvg-logo="" group-title="Bangladesh / News",DBC News (Backup 2)
-https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8
+#EXTINF:-1 tvg-id="DBCNews.bd" tvg-name="DBC News" tvg-logo="" tvg-language="ben" group-title="Bangladesh / News",DBC News
+https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/dbcnews.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="IndependentTV.bd" tvg-name="Independent TV" tvg-logo="" group-title="Bangladesh / News",Independent TV
 https://drk6xq0vhn.gpcdn.net/hls/independent_tv.m3u8
 #EXTINF:-1 tvg-id="aynaott-deepto-tv" tvg-name="Deepto TV" tvg-logo="" group-title="Bangladesh / Entertainment",Deepto TV
@@ -33,10 +33,10 @@ https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF9
 https://tvsen6.aynaott.com/ryFkXfhmcgjfhfhfnf/index.m3u8
 #EXTINF:-1 tvg-id="EkhonTV.bd" tvg-name="Ekhon TV (Backup 1)" tvg-logo="" tvg-language="und" group-title="Bangladesh / Entertainment",Ekhon TV (Backup 1)
 https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="SATV.bd" tvg-name="SA TV (Backup 3)" tvg-logo="" group-title="Bangladesh / Entertainment",SA TV (Backup 3)
-https://nkafmbewiff.gpcdn.net/tile_3/master.m3u8
-#EXTINF:-1 tvg-id="GlobalNews.us" tvg-name="Global TV (Backup 1)" tvg-logo="" tvg-language="eng" group-title="Bangladesh / Entertainment",Global TV (Backup 1)
-https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/master.m3u8
+#EXTINF:-1 tvg-id="aynaott-sa-tv" tvg-name="Sa TV (Backup 4)" tvg-logo="" group-title="Bangladesh / Entertainment",Sa TV (Backup 4)
+https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8
+#EXTINF:-1 tvg-id="GlobalNews.us" tvg-name="Global TV (Backup 2)" tvg-logo="" tvg-language="eng" group-title="Bangladesh / Entertainment",Global TV (Backup 2)
+https://live.corusdigitaldev.com/groupb/live/3062d0e3-ed4c-4f47-8482-95648250f4b8/live.isml/.m3u8
 #EXTINF:-1 tvg-id="aynaott-atn-bangla" tvg-name="ATN Bangla (Backup 6)" tvg-logo="" group-title="Bangladesh / Entertainment",ATN Bangla (Backup 6)
 https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8
 #EXTINF:-1 tvg-id="MohonaTV.bd" tvg-name="Mohona TV (Backup 1)" tvg-logo="" group-title="Bangladesh / Entertainment",Mohona TV (Backup 1)
@@ -57,8 +57,8 @@ https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8
 https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Sananda TV" tvg-logo="" group-title="India / Entertainment",Sananda TV
 http://27.124.71.27/Zee_Bangla/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="Rajdhani TV" tvg-name="Rajdhani TV" tvg-logo="" group-title="Bangladesh / Entertainment",Rajdhani TV
-http://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Rajdhani TV (Backup 2)" tvg-logo="" group-title="Bangladesh / Entertainment",Rajdhani TV (Backup 2)
+https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/rajdhani_tv_b121cdd9.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Deshi TV" tvg-logo="" group-title="Bangladesh / Entertainment",Deshi TV
 https://deshitv.deshitv24.net/live/myStream/playlist.m3u8
 #EXTINF:-1 tvg-id="EkusheyTV.bd" tvg-name="Ekushey TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Ekushey TV
@@ -119,74 +119,102 @@ https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccda
 https://drk6xq0vhn.gpcdn.net/hls/euro_news.m3u8
 #EXTINF:-1 tvg-id="News24.in" tvg-name="News 24" tvg-logo="" group-title="Bangladesh / News",News 24
 https://fta.ektv.in/live/95/95_0.m3u8
-#EXTINF:-1 tvg-id="ATVUSA.us@SD" tvg-name="Andorra TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Andorra TV
-http://cdn.live247stream.com/atvusa/tv/playlist.m3u8
+#EXTINF:-1 tvg-id="aynaott-wild-tv" tvg-name="Wild TV" tvg-logo="" group-title="Bangladesh / Entertainment",Wild TV
+https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8
 #EXTINF:-1 tvg-id="NTV-IN" tvg-name="National TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",National TV
 https://2-fss-1.streamhoster.com/pl_122/201748-1431018-1/chunklist.m3u8
-#EXTINF:-1 tvg-id="aynaott-abn" tvg-name="ABN" tvg-logo="" group-title="Bangladesh / Entertainment",ABN
-https://mediaserver.abnvideos.com/streams/abnurdu.m3u8
-#EXTINF:-1 tvg-id="ChannelS.bd" tvg-name="Channel S (Backup 5)" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Channel S (Backup 5)
-https://app.ncare.live/live-orgin/channels.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Deshe Bideshe" tvg-logo="" group-title="Bangladesh / Entertainment",Deshe Bideshe
-https://dbcanada.sonarbanglatv.com/deshebideshe/dbtv/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-ntv-europe" tvg-name="NTV Europe (Backup 1)" tvg-logo="" group-title="Bangladesh / Entertainment",NTV Europe (Backup 1)
-https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="AzanTV.ca" tvg-name="Azan TV" tvg-logo="" group-title="Bangladesh / Entertainment",Azan TV
-https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8
-#EXTINF:-1 tvg-id="custom.bdix.nrb-hd" tvg-name="NRB" tvg-logo="" tvg-language="und" group-title="Bangladesh / Entertainment",NRB
-https://app.ncare.live/live-orgin/nrb-eu.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="aynaott-oan" tvg-name="OAN" tvg-logo="" group-title="Bangladesh / Entertainment",OAN
+https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8
+#EXTINF:-1 tvg-id="aynaott-adventure-earth" tvg-name="Adventure Earth" tvg-logo="" group-title="Bangladesh / Entertainment",Adventure Earth
+https://autentic-adventure-earth-1-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="aynaott-weather-spy" tvg-name="WeatherSpy" tvg-logo="" group-title="Bangladesh / Entertainment",WeatherSpy
+https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="ProbashiTV.bd" tvg-name="Probashi TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Probashi TV
+http://158.69.24.53:8080/probashi_tv/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="ATVUSA.us@SD" tvg-name="Andorra TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Andorra TV
+http://cdn.live247stream.com/atvusa/tv/playlist.m3u8
+#EXTINF:-1 tvg-id="Prime.hu" tvg-name="Prime" tvg-logo="" group-title="Bangladesh / Entertainment",Prime
+http://primeasia.selfip.net/Samsung/index.m3u8
 #EXTINF:-1 tvg-id="IONTV.uk@SD" tvg-name="Ion TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Ion TV
 https://app.ncare.live/live-orgin/iontvuk.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="aynaott-fifa" tvg-name="FIFA+" tvg-logo="" group-title="Bangladesh / Entertainment",FIFA+
-https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="aynaott-accu-weather" tvg-name="Accu Weather" tvg-logo="" group-title="Bangladesh / Entertainment",Accu Weather
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8
+#EXTINF:-1 tvg-id="ChannelS.bd" tvg-name="Channel S (Backup 1)" tvg-logo="" group-title="Bangladesh / Entertainment",Channel S (Backup 1)
+https://app.ncare.live/live-orgin/channels.stream/live-orgin/channels.stream/chunks.m3u8
 #EXTINF:-1 tvg-id="CBNTVUSA.bd" tvg-name="CBN" tvg-logo="" group-title="Bangladesh / Entertainment",CBN
 https://live.cbntvusa.net/hls/cbntv/index.m3u8
+#EXTINF:-1 tvg-id="aynaott-ntv-europe" tvg-name="NTV Europe (Backup 1)" tvg-logo="" group-title="Bangladesh / Entertainment",NTV Europe (Backup 1)
+https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="custom.bdix.nrb-hd" tvg-name="NRB" tvg-logo="" tvg-language="und" group-title="Bangladesh / Entertainment",NRB
+https://app.ncare.live/live-orgin/nrb-eu.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="aynaott-fifa" tvg-name="FIFA+" tvg-logo="" group-title="Bangladesh / Entertainment",FIFA+
+https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="aynaott-abn" tvg-name="ABN" tvg-logo="" group-title="Bangladesh / Entertainment",ABN
+https://mediaserver.abnvideos.com/streams/abnurdu.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Peace TV Bangla" tvg-logo="" group-title="Bangladesh / Entertainment",Peace TV Bangla
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_1.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Deshe Bideshe" tvg-logo="" group-title="Bangladesh / Entertainment",Deshe Bideshe
+https://dbcanada.sonarbanglatv.com/deshebideshe/dbtv/index.m3u8
+#EXTINF:-1 tvg-id="AzanTV.ca" tvg-name="Azan TV" tvg-logo="" group-title="Bangladesh / Entertainment",Azan TV
+https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8
 #EXTINF:-1 tvg-id="Channel1.bd" tvg-name="1 KBR" tvg-logo="" group-title="Bangladesh / Entertainment",1 KBR
 http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel1bd.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="CommunityTV.us@SD" tvg-name="Community TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Community TV
 https://cdn.streamcast.xyz/ctvusa/index.fmp4.m3u8
-#EXTINF:-1 tvg-id="aynaott-adventure-earth" tvg-name="Adventure Earth" tvg-logo="" group-title="Bangladesh / Entertainment",Adventure Earth
-https://autentic-adventure-earth-1-eu.rakuten.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Peace TV Bangla" tvg-logo="" group-title="Bangladesh / Entertainment",Peace TV Bangla
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_1.m3u8
-#EXTINF:-1 tvg-id="ATNBanglaUK.uk" tvg-name="ATN Bangla UK" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",ATN Bangla UK
-https://app.ncare.live/live-orgin/atnbanglauk-off.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="AmarBanglaDigital.in" tvg-name="Amar Bangla Digital" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Amar Bangla Digital
 https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/amardigital.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="MatribhumiTV.bd@HD" tvg-name="Matribhumi TV (Backup 2)" tvg-logo="" group-title="Bangladesh / Entertainment",Matribhumi TV (Backup 2)
-http://live.playmax.live/matribhumi/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-accu-weather" tvg-name="Accu Weather" tvg-logo="" group-title="Bangladesh / Entertainment",Accu Weather
-https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8
-#EXTINF:-1 tvg-id="aynaott-oan" tvg-name="OAN" tvg-logo="" group-title="Bangladesh / Entertainment",OAN
-https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8
-#EXTINF:-1 tvg-id="ChannelEurope.uk" tvg-name="Channel Europe" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Channel Europe
-https://stream.channeleuropetvboxlondon.co.uk/live/channeleurope/chunklist_w572284654.m3u8
+#EXTINF:-1 tvg-id="aynaott-world-war-tv" tvg-name="World War TV" tvg-logo="" group-title="Bangladesh / Entertainment",World War TV
+https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="ATNBanglaUK.uk" tvg-name="ATN Bangla UK (Backup 4)" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",ATN Bangla UK (Backup 4)
+https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="MatribhumiTV.bd" tvg-name="Matribhumi TV" tvg-logo="" group-title="Bangladesh / Entertainment",Matribhumi TV
+http://27.124.71.27/T-Sports/index.m3u8
 #EXTINF:-1 tvg-id="aynaott-islam-tv" tvg-name="Islam TV" tvg-logo="" group-title="Bangladesh / Entertainment",Islam TV
 https://tvsen1.aynaott.com/bB3A5dyq/index.m3u8
+#EXTINF:-1 tvg-id="aynaott-rds-social-tv" tvg-name="RDS Social TV" tvg-logo="" group-title="Bangladesh / Entertainment",RDS Social TV
+https://stream.rdstv.radio/out/v1/ec85f72b87f04555aa41d616d5be41dc/index.m3u8
+#EXTINF:-1 tvg-id="ChannelEurope.uk" tvg-name="Channel Europe" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Channel Europe
+https://stream.channeleuropetvboxlondon.co.uk/live/channeleurope/chunklist_w572284654.m3u8
 #EXTINF:-1 tvg-id="Local.bdctv.br" tvg-name="Bdc TV" tvg-logo="" group-title="Bangladesh / Entertainment",Bdc TV
 https://video01.brascast.com/bdctv/bdctv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="C y G TV | CL" tvg-logo="" group-title="Bangladesh / Entertainment",C y G TV | CL
-https://stream.cygtv.cl/live/cygtv/playlist.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="aynaott-independent-tv" tvg-name="KBSV 23.1" tvg-logo="" group-title="Bangladesh / Entertainment",KBSV 23.1
-https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8
 #EXTINF:-1 tvg-id="GSeriesDrama.bd" tvg-name="G Series Drama" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",G Series Drama
 https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="aynaott-drama-24" tvg-name="Drama 24" tvg-logo="" group-title="Bangladesh / Entertainment",Drama 24
-https://vods2.aynaott.com/gseriesDrama/index.m3u8
+#EXTINF:-1 tvg-id="aynaott-independent-tv" tvg-name="KBSV 23.1" tvg-logo="" group-title="Bangladesh / Entertainment",KBSV 23.1
+https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8
 #EXTINF:-1 tvg-id="aynaott-channel-9" tvg-name="9 Volna" tvg-logo="" group-title="Bangladesh / Entertainment",9 Volna
 https://tvsen6.aynaott.com/kajlsd57jnzxyo/index.m3u8
+#EXTINF:-1 tvg-id="aynaott-drama-24" tvg-name="Drama 24" tvg-logo="" group-title="Bangladesh / Entertainment",Drama 24
+https://vods2.aynaott.com/gseriesDrama/index.m3u8
 #EXTINF:-1 tvg-id="aynaott-iqra-bangla" tvg-name="Iqra Bangla" tvg-logo="" group-title="Bangladesh / Entertainment",Iqra Bangla
 https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8
-#EXTINF:-1 tvg-id="lotus_macau" tvg-name="Lotus Macau" tvg-logo="" group-title="Bangladesh / Entertainment",Lotus Macau
-https://drk6xq0vhn.gpcdn.net/hls/lotus_macau_hd.m3u8
-#EXTINF:-1 tvg-id="IslamicTV.bd" tvg-name="Islamic TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Islamic TV
-https://drk6xq0vhn.gpcdn.net/hls/islamic_tv.m3u8
+#EXTINF:-1 tvg-id="SRK.bd" tvg-name="SRK" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",SRK
+https://srktv.net/srktvhls/cdnlive_srktv.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="C y G TV | CL" tvg-logo="" group-title="Bangladesh / Entertainment",C y G TV | CL
+https://stream.cygtv.cl/live/cygtv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="sony_entertainmaint_sd" tvg-name="Sony Entertainmaint SD" tvg-logo="" group-title="Bangladesh / Entertainment",Sony Entertainmaint SD
+https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8
 #EXTINF:-1 tvg-id="id_hd" tvg-name="ID" tvg-logo="" group-title="Bangladesh / Entertainment",ID
 https://drk6xq0vhn.gpcdn.net/hls/id_hd.m3u8
+#EXTINF:-1 tvg-id="tlc_hd" tvg-name="Television Locale du Choletais" tvg-logo="" group-title="Bangladesh / Entertainment",Television Locale du Choletais
+https://drk6xq0vhn.gpcdn.net/hls/tlc_hd.m3u8
+#EXTINF:-1 tvg-id="tv5_monde" tvg-name="TV5 Monde" tvg-logo="" group-title="Bangladesh / Entertainment",TV5 Monde
+https://drk6xq0vhn.gpcdn.net/hls/tv5_monde.m3u8
+#EXTINF:-1 tvg-id="rtr_planeta" tvg-name="RTR-Planeta" tvg-logo="" group-title="Bangladesh / Entertainment",RTR-Planeta
+https://drk6xq0vhn.gpcdn.net/hls/rtr_planeta.m3u8
+#EXTINF:-1 tvg-id="turbo_india" tvg-name="Turbo" tvg-logo="" group-title="Bangladesh / Entertainment",Turbo
+https://drk6xq0vhn.gpcdn.net/hls/discovery_turbo.m3u8
+#EXTINF:-1 tvg-id="lotus_macau" tvg-name="Lotus Macau" tvg-logo="" group-title="Bangladesh / Entertainment",Lotus Macau
+https://drk6xq0vhn.gpcdn.net/hls/lotus_macau_hd.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Program Promo" tvg-logo="" tvg-language="eng" group-title="Bangladesh / Entertainment",Program Promo
+https://7lsc33jopp.gpcdn.net/bpk-tv/1720/output/index.m3u8
+#EXTINF:-1 tvg-id="IslamicTV.bd" tvg-name="Islamic TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Islamic TV
+https://drk6xq0vhn.gpcdn.net/hls/islamic_tv.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Manifest" tvg-logo="" tvg-language="eng" group-title="Bangladesh / Entertainment",Manifest
 https://vhx9nfhlsy.gpcdn.net/transcoded/2025/07/13/1052221/1/3/1835/manifest.m3u8
 #EXTINF:-1 tvg-id="BTVNational.bd" tvg-name="BTV National" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",BTV National
 https://nkafmbewiff.gpcdn.net/tile_2/master.m3u8
+#EXTINF:-1 tvg-id="aynaott-power-turk" tvg-name="Power Turk" tvg-logo="" group-title="Bangladesh / Entertainment",Power Turk
+https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="AnandaTV.bd@SD" tvg-name="Ananda TV" tvg-logo="" group-title="Bangladesh / Entertainment",Ananda TV
 https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="GTVHD.bd" tvg-name="Georgetown TV" tvg-logo="" group-title="Bangladesh / Entertainment",Georgetown TV
@@ -195,36 +223,8 @@ https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxI
 https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8
 #EXTINF:-1 tvg-id="NANTV.bd@SD" tvg-name="NAN TV" tvg-logo="" group-title="Bangladesh / Entertainment",NAN TV
 https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/nantv.stream/live-orgin/nantv.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="aynaott-power-turk" tvg-name="Power Turk" tvg-logo="" group-title="Bangladesh / Entertainment",Power Turk
-https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="Prime.hu" tvg-name="Prime" tvg-logo="" group-title="Bangladesh / Entertainment",Prime
-http://primeasia.selfip.net/Samsung/index.m3u8
-#EXTINF:-1 tvg-id="ProbashiTV.bd" tvg-name="Probashi TV" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",Probashi TV
-http://158.69.24.53:8080/probashi_tv/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Program Promo" tvg-logo="" tvg-language="eng" group-title="Bangladesh / Entertainment",Program Promo
-https://7lsc33jopp.gpcdn.net/bpk-tv/1720/output/index.m3u8
-#EXTINF:-1 tvg-id="aynaott-rds-social-tv" tvg-name="RDS Social TV" tvg-logo="" group-title="Bangladesh / Entertainment",RDS Social TV
-https://stream.rdstv.radio/out/v1/ec85f72b87f04555aa41d616d5be41dc/index.m3u8
-#EXTINF:-1 tvg-id="rtr_planeta" tvg-name="RTR-Planeta" tvg-logo="" group-title="Bangladesh / Entertainment",RTR-Planeta
-https://drk6xq0vhn.gpcdn.net/hls/rtr_planeta.m3u8
-#EXTINF:-1 tvg-id="sony_entertainmaint_sd" tvg-name="Sony Entertainmaint SD" tvg-logo="" group-title="Bangladesh / Entertainment",Sony Entertainmaint SD
-https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8
-#EXTINF:-1 tvg-id="SRK.bd" tvg-name="SRK" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",SRK
-https://srktv.net/srktvhls/cdnlive_srktv.m3u8
 #EXTINF:-1 tvg-id="TBN24.us" tvg-name="TBN24" tvg-logo="" tvg-language="ben" group-title="Bangladesh / Entertainment",TBN24
 http://cdn01.palki.tv/live/TBN24-M/index.m3u8
-#EXTINF:-1 tvg-id="tlc_hd" tvg-name="Television Locale du Choletais" tvg-logo="" group-title="Bangladesh / Entertainment",Television Locale du Choletais
-https://drk6xq0vhn.gpcdn.net/hls/tlc_hd.m3u8
-#EXTINF:-1 tvg-id="turbo_india" tvg-name="Turbo" tvg-logo="" group-title="Bangladesh / Entertainment",Turbo
-https://drk6xq0vhn.gpcdn.net/hls/discovery_turbo.m3u8
-#EXTINF:-1 tvg-id="tv5_monde" tvg-name="TV5 Monde" tvg-logo="" group-title="Bangladesh / Entertainment",TV5 Monde
-https://drk6xq0vhn.gpcdn.net/hls/tv5_monde.m3u8
-#EXTINF:-1 tvg-id="aynaott-weather-spy" tvg-name="WeatherSpy" tvg-logo="" group-title="Bangladesh / Entertainment",WeatherSpy
-https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="aynaott-wild-tv" tvg-name="Wild TV" tvg-logo="" group-title="Bangladesh / Entertainment",Wild TV
-https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8
-#EXTINF:-1 tvg-id="aynaott-world-war-tv" tvg-name="World War TV" tvg-logo="" group-title="Bangladesh / Entertainment",World War TV
-https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="A&E Alaska State Troopers" tvg-logo="" group-title="Bangladesh / Entertainment",A&E Alaska State Troopers
 https://bdddaddb.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQWxhc2thU3RhdGVUcm9vcGVyc19ITFM/playlist.m3u8?ads.wurl_channel=2181&ads.wurl_name=AlaskaStateTroopers&ads.coppa=0&ads.psid=%7bADID%7d&ads.targetopt=%7bTARGETOPT%7d&ads.us_privacy=%7bUSPRIVACY%7d&ads.ifa_type=%7bIFATYPE%7d&ads.lmt=%7bLMT%7d&ads.app_bundle=%7bAPP_BUNDLE%7d&ads.app_name=%7bAPP_NAME%7d&ads.app_store_url=%7bAPP_STORE_URL%7d&ads.url=%7bDOMAIN%7d&ads.w=%7bWIDTH%7d&ads.h=%7bHEIGHT%7d&ads.device_make=%7bDEVICE_MAKE%7d&ads.vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&ads.vizdartoken=eyJhdWQiOiI5OCIsIndmcGNpZCI6NDk4OTk2MzIwNn0
 #EXTINF:-1 tvg-id="FailArmy.us" tvg-name="FailArmy" tvg-logo="" tvg-language="eng" group-title="Bangladesh / Entertainment",FailArmy
@@ -445,52 +445,52 @@ https://tgn.bozztv.com/watc57/watc57-harmony/watc57-harmony/index.m3u8
 https://mcncdndigital.com/balleballetv/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="CoziTV.us@SD" tvg-name="Cozi TV" tvg-logo="" tvg-language="eng" group-title="India / Entertainment",Cozi TV
 http://173.225.32.123/Cozi-2358/index.m3u8
-#EXTINF:-1 tvg-id="AasthaInternational.in@SD" tvg-name="Aastha International" tvg-logo="" group-title="India / Entertainment",Aastha International
-https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="MiMusicaSalsa.us" tvg-name="Mi Musica Salsa" tvg-logo="" tvg-language="eng" group-title="India / Entertainment",Mi Musica Salsa
 http://181.78.12.119:16123/play/ch55/index.m3u8
-#EXTINF:-1 tvg-id="JantantraTV.in" tvg-name="Jantantra TV" tvg-logo="" group-title="India / Entertainment",Jantantra TV
-https://d1msejlow1t3l4.cloudfront.net/fta/jantantratv/playlist.m3u8
-#EXTINF:-1 tvg-id="JanTV.in@SD" tvg-name="Jan TV" tvg-logo="" tvg-language="hin" group-title="India / Entertainment",Jan TV
-https://d1msejlow1t3l4.cloudfront.net/fta/jantv/playlist.m3u8
 #EXTINF:-1 tvg-id="Insync.in" tvg-name="Insync" tvg-logo="" tvg-language="hin" group-title="India / Entertainment",Insync
 https://d1msejlow1t3l4.cloudfront.net/fta/insync/playlist.m3u8
-#EXTINF:-1 tvg-id="ZEEBUSINESS" tvg-name="Zee Business (Backup 5)" tvg-logo="" group-title="India / Entertainment",Zee Business (Backup 5)
-https://amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv/playlist/amg01412-xiaomiasia-zeebusiness-xiaomi/playlist.m3u8
+#EXTINF:-1 tvg-id="JanTV.in@SD" tvg-name="Jan TV" tvg-logo="" tvg-language="hin" group-title="India / Entertainment",Jan TV
+https://d1msejlow1t3l4.cloudfront.net/fta/jantv/playlist.m3u8
 #EXTINF:-1 tvg-id="IndiaVoice.in" tvg-name="India Voice" tvg-logo="" group-title="India / Entertainment",India Voice
 https://d1msejlow1t3l4.cloudfront.net/fta/indiavoice/playlist.m3u8
+#EXTINF:-1 tvg-id="JantantraTV.in" tvg-name="Jantantra TV" tvg-logo="" group-title="India / Entertainment",Jantantra TV
+https://d1msejlow1t3l4.cloudfront.net/fta/jantantratv/playlist.m3u8
 #EXTINF:-1 tvg-id="IBC24.in" tvg-name="IBC 24" tvg-logo="" group-title="India / Entertainment",IBC 24
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/0bfbd0b9de7f4407949202296560c0fe/index.m3u8
-#EXTINF:-1 tvg-id="RPlusGold.in" tvg-name="R Plus Gold (Backup 1)" tvg-logo="" group-title="India / Entertainment",R Plus Gold (Backup 1)
-https://stream.ottlive.co.in/rplusgold/index.m3u8
-#EXTINF:-1 tvg-id="IndiaDailyLive.in" tvg-name="India Daily Live" tvg-logo="" group-title="India / Entertainment",India Daily Live
-https://indiadaily.ottlive.co.in/indiadailylive/index.m3u8
-#EXTINF:-1 tvg-id="AaryaaTV.in" tvg-name="Aaryaa TV" tvg-logo="" tvg-language="hin" group-title="India / Entertainment",Aaryaa TV
-https://stream.ottlive.co.in/aryatvtamil/index.m3u8
-#EXTINF:-1 tvg-id="HareKrsnaTV.in" tvg-name="Hare Krsna TV (Backup 3)" tvg-logo="" group-title="India / Entertainment",Hare Krsna TV (Backup 3)
-https://de3osy3rc63bo.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hktv/HKTV/HKWebApp/playlist.m3u8
-#EXTINF:-1 tvg-id="HareKrsnaPravachan.in" tvg-name="Hare Krsna Pravachan" tvg-logo="" group-title="India / Entertainment",Hare Krsna Pravachan
-https://dcn72a38509t.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkpravachan/HKTV/HKPravachan/playlist.m3u8
-#EXTINF:-1 tvg-id="EpicCrimes.in@SD" tvg-name="Epic Crimes" tvg-logo="" tvg-language="hin" group-title="India / Entertainment",Epic Crimes
-https://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8
-#EXTINF:-1 tvg-id="Gyandarshan.in" tvg-name="Gyandarshan" tvg-logo="" group-title="India / Entertainment",Gyandarshan
-https://mumt05.tangotv.in/87NeALx2GYANDARSHAN/index.m3u8
-#EXTINF:-1 tvg-id="IshwarBhaktiTV.in" tvg-name="Ishwar Bhakti TV" tvg-logo="" group-title="India / Entertainment",Ishwar Bhakti TV
-https://mumt05.tangotv.in/87NeALx2ISHWARBHAKTI/index.m3u8
-#EXTINF:-1 tvg-id="ZBBhakti.in@HD" tvg-name="ZB Bhakti" tvg-logo="" group-title="India / Entertainment",ZB Bhakti
-https://server.zillarbarta.com/zbbhakti/index.m3u8
-#EXTINF:-1 tvg-id="AajKiKhabar.in" tvg-name="Aaj Ki Khabar (Backup 2)" tvg-logo="" group-title="India / Entertainment",Aaj Ki Khabar (Backup 2)
-https://stream.ottlive.co.in/aajkikhabar/index.m3u8
-#EXTINF:-1 tvg-id="AamarBangla.in" tvg-name="Aamar Bangla" tvg-logo="" tvg-language="ben" group-title="India / Entertainment",Aamar Bangla
-http://115.187.41.216:8080/hls/amarbangla/index.m3u8
+#EXTINF:-1 tvg-id="AasthaInternational.in@SD" tvg-name="Aastha International" tvg-logo="" group-title="India / Entertainment",Aastha International
+https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="ZEEBUSINESS" tvg-name="Zee Business (Backup 5)" tvg-logo="" group-title="India / Entertainment",Zee Business (Backup 5)
+https://amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv/playlist/amg01412-xiaomiasia-zeebusiness-xiaomi/playlist.m3u8
 #EXTINF:-1 tvg-id="BanglaJago.in" tvg-name="Bangla Jago" tvg-logo="" group-title="India / Entertainment",Bangla Jago
 http://banglajagotv.livebox.co.in:80/banglajagohls/24x7.m3u8
+#EXTINF:-1 tvg-id="AaryaaTV.in" tvg-name="Aaryaa TV" tvg-logo="" tvg-language="hin" group-title="India / Entertainment",Aaryaa TV
+https://stream.ottlive.co.in/aryatvtamil/index.m3u8
+#EXTINF:-1 tvg-id="IndiaDailyLive.in" tvg-name="India Daily Live" tvg-logo="" group-title="India / Entertainment",India Daily Live
+https://indiadaily.ottlive.co.in/indiadailylive/index.m3u8
+#EXTINF:-1 tvg-id="RPlusGold.in" tvg-name="R Plus Gold (Backup 1)" tvg-logo="" group-title="India / Entertainment",R Plus Gold (Backup 1)
+https://stream.ottlive.co.in/rplusgold/index.m3u8
+#EXTINF:-1 tvg-id="AajKiKhabar.in" tvg-name="Aaj Ki Khabar (Backup 2)" tvg-logo="" group-title="India / Entertainment",Aaj Ki Khabar (Backup 2)
+https://stream.ottlive.co.in/aajkikhabar/index.m3u8
 #EXTINF:-1 tvg-id="BanglaPlus.in" tvg-name="Bangla Plus (Backup 5)" tvg-logo="" tvg-language="ben" group-title="India / Entertainment",Bangla Plus (Backup 5)
 https://live-stream.utkalbongo.com/hls/livebanglatvstream.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Baraza Indian Bangla TV" tvg-logo="" group-title="India / Entertainment",Baraza Indian Bangla TV
-https://rtmp.streams.ovh:1936/barazarelax/barazazararelax/barazarelax/playlist.m3u8
+#EXTINF:-1 tvg-id="HareKrsnaPravachan.in" tvg-name="Hare Krsna Pravachan" tvg-logo="" group-title="India / Entertainment",Hare Krsna Pravachan
+https://dcn72a38509t.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkpravachan/HKTV/HKPravachan/playlist.m3u8
+#EXTINF:-1 tvg-id="AamarBangla.in" tvg-name="Aamar Bangla" tvg-logo="" tvg-language="ben" group-title="India / Entertainment",Aamar Bangla
+http://115.187.41.216:8080/hls/amarbangla/index.m3u8
+#EXTINF:-1 tvg-id="HareKrsnaTV.in" tvg-name="Hare Krsna TV (Backup 3)" tvg-logo="" group-title="India / Entertainment",Hare Krsna TV (Backup 3)
+https://de3osy3rc63bo.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hktv/HKTV/HKWebApp/playlist.m3u8
+#EXTINF:-1 tvg-id="EpicCrimes.in@SD" tvg-name="Epic Crimes" tvg-logo="" tvg-language="hin" group-title="India / Entertainment",Epic Crimes
+https://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8
+#EXTINF:-1 tvg-id="IshwarBhaktiTV.in" tvg-name="Ishwar Bhakti TV" tvg-logo="" group-title="India / Entertainment",Ishwar Bhakti TV
+https://mumt05.tangotv.in/87NeALx2ISHWARBHAKTI/index.m3u8
+#EXTINF:-1 tvg-id="Gyandarshan.in" tvg-name="Gyandarshan" tvg-logo="" group-title="India / Entertainment",Gyandarshan
+https://mumt05.tangotv.in/87NeALx2GYANDARSHAN/index.m3u8
 #EXTINF:-1 tvg-id="BHI Channel" tvg-name="BHI Channel" tvg-logo="" group-title="India / Entertainment",BHI Channel
 https://server.livelegitpro.in/bhichannel/bhichannel/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="ZBBhakti.in@HD" tvg-name="ZB Bhakti" tvg-logo="" group-title="India / Entertainment",ZB Bhakti
+https://server.zillarbarta.com/zbbhakti/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Baraza Indian Bangla TV" tvg-logo="" group-title="India / Entertainment",Baraza Indian Bangla TV
+https://rtmp.streams.ovh:1936/barazarelax/barazazararelax/barazarelax/playlist.m3u8
 #EXTINF:-1 tvg-id="CineJomjomat.in" tvg-name="Cine Jomjomat" tvg-logo="" tvg-language="ben" group-title="India / Entertainment",Cine Jomjomat
 http://live.balajibroadband.com:3500/live/3518.m3u8
 #EXTINF:-1 tvg-id="CTVNAKDPlus.in" tvg-name="CTVN AKD Plus" tvg-logo="" group-title="India / Entertainment",CTVN AKD Plus
@@ -1559,16 +1559,16 @@ http://168.196.127.137:6001/play/a03k/index.m3u8
 https://amg01412-xiaomiasia-abpnews-xiaomi-szg3x.amagi.tv/ts-eu-w1-n2/playlist/amg01412-xiaomiasia-abpnews-xiaomi/playlist.m3u8
 #EXTINF:-1 tvg-id="GoodNewsToday.in" tvg-name="Good News Today" tvg-logo="" group-title="India / News",Good News Today
 https://d2lk5u59tns74c.cloudfront.net/out/v1/75f3183e143240a29fbddd502a6a3f8d/index.m3u8
-#EXTINF:-1 tvg-id="IndiaNewsHaryana.in" tvg-name="India News Haryana" tvg-logo="" tvg-language="eng" group-title="India / News",India News Haryana
-https://fta.ektv.in/live/590/master.m3u8
-#EXTINF:-1 tvg-id="IndiaTVSpeedNews.in" tvg-name="India TV Speed News" tvg-logo="" group-title="India / News",India TV Speed News
-https://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8
-#EXTINF:-1 tvg-id="ABPAnanda.in" tvg-name="ABP Ananda" tvg-logo="" tvg-language="eng" group-title="India / News",ABP Ananda
-https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ananda-livetv/master.m3u8
-#EXTINF:-1 tvg-id="AKDCalcuttaNews.in" tvg-name="AKD Calcutta News" tvg-logo="" group-title="India / News",AKD Calcutta News
-https://live.legitpro.co.in/cnnnews/index.m3u8
 #EXTINF:-1 tvg-id="CalcuttaNews" tvg-name="Calcutta News" tvg-logo="" group-title="India / News",Calcutta News
 https://d1msejlow1t3l4.cloudfront.net/fta/calcuttanews/playlist.m3u8
+#EXTINF:-1 tvg-id="ABPAnanda.in" tvg-name="ABP Ananda (Backup 2)" tvg-logo="" group-title="India / News",ABP Ananda (Backup 2)
+https://amg01412-xiaomiasia-abpananda-xiaomi-lzyzw.amagi.tv/playlist/amg01412-xiaomiasia-abpananda-xiaomi/playlist.m3u8
+#EXTINF:-1 tvg-id="IndiaTVSpeedNews.in" tvg-name="India TV Speed News" tvg-logo="" group-title="India / News",India TV Speed News
+https://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8
+#EXTINF:-1 tvg-id="IndiaNewsHaryana.in" tvg-name="India News Haryana" tvg-logo="" tvg-language="eng" group-title="India / News",India News Haryana
+https://fta.ektv.in/live/590/master.m3u8
+#EXTINF:-1 tvg-id="AKDCalcuttaNews.in" tvg-name="AKD Calcutta News" tvg-logo="" group-title="India / News",AKD Calcutta News
+https://live.legitpro.co.in/cnnnews/index.m3u8
 #EXTINF:-1 tvg-id="HighNews.in" tvg-name="High News" tvg-logo="" group-title="India / News",High News
 http://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE.m3u8
 #EXTINF:-1 tvg-id="NewsLiveBangla.in@SD" tvg-name="News Live Bangla" tvg-logo="" tvg-language="eng" group-title="India / News",News Live Bangla
@@ -2491,12 +2491,12 @@ https://crtvg-infantil-schlive.flumotion.cloud/crtvglive/smil:channel5PRG.smil/p
 https://newidco-newkid-1-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="WillowSports.us" tvg-name="Willow Sports (Backup 4)" tvg-logo="" group-title="Sports",Willow Sports (Backup 4)
 https://amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-distrotvus/playlist.m3u8
-#EXTINF:-1 tvg-id="ESPN.us" tvg-name="ESPN" tvg-logo="" tvg-language="eng" group-title="Sports",ESPN
-http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Bein Sport Xtra ñ" tvg-logo="" group-title="Sports",Bein Sport Xtra ñ
-https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Tennis Channel" tvg-logo="" group-title="Sports",Tennis Channel
 https://amg01444-tennischannelth-tennischannelnl-samsungnl-x3dq1.amagi.tv/playlist/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Bein Sport Xtra ñ" tvg-logo="" group-title="Sports",Bein Sport Xtra ñ
+https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="ESPN.us" tvg-name="ESPN" tvg-logo="" tvg-language="eng" group-title="Sports",ESPN
+http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Milan TV" tvg-logo="" group-title="Sports",Milan TV
 http://team-tv.co:81/milan/index.m3u8
 #EXTINF:-1 tvg-id="CBSSportsGolazoNetwork.us" tvg-name="CBS Sports Golazo Network" tvg-logo="" tvg-language="eng" group-title="Sports",CBS Sports Golazo Network
@@ -3641,16 +3641,16 @@ https://fta.ektv.in/live/734/master.m3u8
 https://s6host2.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config8/playlist.m3u8?ads.cdnhost=s6host2.localnow.api.cms.amdvids.com&ads.playbackid=D50949AB-01FD-428C-ABEB-82671B72CF8F&ads.n1=rule_id&ads.v1=E7BB7BA1-D932-4E65-BD9F-93731E6E87C5-1744054592&ads.n3=qp_content_id&ads.v3=D50949AB-01FD-428C-ABEB-82671B72CF8F&ads.n4=content_name&ads.v4=EPG%20%7C%20WFTS%20Tampa%2C%20FL&ads.n21=ifa_type&ads.v21=&ads.n22=ip&ads.v22=195.179.200.80&ads.n23=gpp&ads.v23=&ads.n24=ua&ads.v24=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n25=w&ads.v25=1920&ads.n26=device_make&ads.v26=&ads.n27=url&ads.v27=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n28=cust_devicename&ads.v28=desktop_web&ads.n29=channel_corp&ads.v29=Scripps%20Media%20INC&ads.n30=content_type&ads.v30=channel&ads.n31=content_provider&ads.v31=scripps_wfts&ads.n32=channel_name&ads.v32=EPG%20%20WFTS%20Tampa%2C%20FL&ads.n33=content_producer_name&ads.v33=Scripps%20Media%20INC&ads.n34=channel_ext_id&ads.v34=61fad74ee238cf09f3490712&ads.n35=app_version&ads.v35=0.0.0&ads.n36=network_name&ads.v36=scripps_wfts&ads.n37=channel_title&ads.v37=EPG%20%20WFTS%20Tampa%2C%20FL&ads.n38=channel_rating&ads.v38=TV-PG&ads.n39=device_model&ads.v39=&ads.n40=channel_brand_id&ads.v40=AMDB012108&ads.n41=channel_id&ads.v41=D50949AB-01FD-428C-ABEB-82671B72CF8F&ads.n42=content_custom_2_param&ads.v42=AMDB012108&ads.n43=app_store_url&ads.v43=&ads.n44=channel_language&ads.v44=en&ads.n45=device_type&ads.v45=&ads.n46=content_custom_1_param&ads.v46=D50949AB-01FD-428C-ABEB-82671B72CF8F&ads.n47=channel_genre&ads.v47=News&ads.n48=dnt&ads.v48=&ads.n49=h&ads.v49=1080&ads.n50=us_privacy&ads.v50=1YNY&ads.n51=did&ads.v51=&ads.n52=channel_company_id&ads.v52=AMDP500135&ads.n53=content_livestream&ads.v53=1&ads.n54=app_name&ads.v54=&ads.n55=pos&ads.v55=midroll&ads.n56=gpp_sid&ads.v56=&ads.n57=content_custom_3_param&ads.v57=channel&ads.n58=app_bundle&ads.v58=
 #EXTINF:-1 tvg-id="" tvg-name="ช่อง BBC Impossible" tvg-logo="" group-title="English / News",ช่อง BBC Impossible
 https://bbc-impossible-1-us.xumo.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="DiyaTV.us" tvg-name="Diya TV" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Diya TV
-https://stream.diyatvinc.com/diya.m3u8
 #EXTINF:-1 tvg-id="TraceLatina.us" tvg-name="Trace Latina" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Trace Latina
 https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8
-#EXTINF:-1 tvg-id="Survivor.us" tvg-name="Survivor" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Survivor
-http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8
-#EXTINF:-1 tvg-id="custom.fueltv" tvg-name="Fuel TV (Backup 1)" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Fuel TV (Backup 1)
-https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8
 #EXTINF:-1 tvg-id="GameShowNetwork.us@East" tvg-name="Game Show Network" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Game Show Network
 https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8
+#EXTINF:-1 tvg-id="Survivor.us" tvg-name="Survivor" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Survivor
+http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8
+#EXTINF:-1 tvg-id="DiyaTV.us" tvg-name="Diya TV" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Diya TV
+https://stream.diyatvinc.com/diya.m3u8
+#EXTINF:-1 tvg-id="custom.fueltv" tvg-name="Fuel TV (Backup 1)" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Fuel TV (Backup 1)
+https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8
 #EXTINF:-1 tvg-id="JinvaniChannel.in" tvg-name="Jinvani Channel" tvg-logo="" tvg-language="eng" group-title="English / Entertainment",Jinvani Channel
 https://cdn.pishow.tv/ott/live/989/master.m3u8
 #EXTINF:-1 tvg-id="WU687342" tvg-name="Air & Space" tvg-logo="" group-title="English / Entertainment",Air & Space
