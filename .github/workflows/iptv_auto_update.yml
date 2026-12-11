@@ -182,5 +182,47 @@ jobs:
 
       - name: Commit Updated Data & Playlists Without Deleting Old History
         run: |
+          set -euo pipefail
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           git add -A
-          python scripts/ci_guards.py safe-git-commit             --message "chore(iptv): automated discovery & playlist update [run ${{ github.run_id }}]"
+
+          if ! python scripts/ci_guards.py safe-git-commit \
+            --message "chore(iptv): automated discovery & playlist update [run ${{ github.run_id }}]"; then
+            echo "::error::safe-git-commit failed during commit/push."
+            exit 1
+          fi
+
+          # Verify no unpushed local commits remain (guards against silent push failure in helper script)
+          BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+          git fetch origin "$BRANCH" || true
+          UNPUSHED_COUNT="$(git rev-list --count "origin/${BRANCH}..HEAD" 2>/dev/null || echo "0")"
+
+          if [ "${UNPUSHED_COUNT}" -gt 0 ]; then
+            echo "::warning::Detected ${UNPUSHED_COUNT} unpushed commit(s) after safe-git-commit. Retrying push explicitly..."
+            PUSH_OK=0
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin "$BRANCH" || true
+              if git push origin "HEAD:${BRANCH}"; then
+                PUSH_OK=1
+                break
+              fi
+              echo "Explicit git push attempt ${attempt}/3 failed; waiting before retry..."
+              sleep $((attempt * 5))
+            done
+
+            if [ "${PUSH_OK}" -ne 1 ]; then
+              echo "::error::Git push failed after all retries! Failing workflow so push failure is not hidden."
+              exit 1
+            fi
+          fi
+
+          # Final verification that remote HEAD matches local HEAD
+          git fetch origin "$BRANCH"
+          LOCAL_SHA="$(git rev-parse HEAD)"
+          REMOTE_SHA="$(git rev-parse "origin/${BRANCH}")"
+          if [ "${LOCAL_SHA}" != "${REMOTE_SHA}" ]; then
+            echo "::error::Remote branch (${REMOTE_SHA}) does not match local commit (${LOCAL_SHA})."
+            exit 1
+          fi
+          echo "Verified: commit ${LOCAL_SHA} successfully pushed to origin/${BRANCH}."
