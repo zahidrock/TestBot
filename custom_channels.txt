@@ -10,9 +10,9 @@ Gazi TV
 Nagorik TV | https://box.bbaria.net/Nagorik_TV/tracks-v1a1/mono.m3u8
 Jamuna TV
 Somoy News TV
-Channel 24
+Channel 24 | https://tvsen6.aynaott.com/YrVDF8gujkdh/index.m3u8
 Ekattor TV
-ATN News
+ATN News | https://tvsen6.aynaott.com/da6WMXAk/index.m3u8
 DBC News
 Independent TV
 Deepto TV
@@ -37,7 +37,7 @@ Bangla TV
 Bijoy TV
 Sananda TV
 RAJDHANI TV
-News21
+News 21
 Deshi TV
 Channel 9
 Ekushey TV
