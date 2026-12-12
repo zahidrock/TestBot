@@ -37,6 +37,16 @@ DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json
 ROTATION_STATE_JSON = Path(os.getenv("SOURCE_ROTATION_STATE_JSON", "source_rotation_state.json"))
 REGRESSION_REPORT_JSON = Path(os.getenv("REGRESSION_REPORT_JSON", "regression_report.json"))
 
+# Process exit codes (GitHub Actions treats any non-zero code as a failed step)
+EXIT_OK = 0
+EXIT_REGRESSION_FAILED = 2
+
+# Comma separated regression checks that only warn instead of failing the run
+# (default: empty -> every check is a hard failure).
+REGRESSION_SOFT_CHECKS: Set[str] = {
+    c.strip() for c in os.getenv("REGRESSION_SOFT_CHECKS", "").split(",") if c.strip()
+}
+
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
 CUSTOM_PLAYLIST_M3U = Path(os.getenv("CUSTOM_PLAYLIST_M3U", "custom_playlist.m3u"))
@@ -274,6 +284,13 @@ def atomic_write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
     tmp_path.write_text(content, encoding="utf-8")
+    os.replace(tmp_path, path)
+
+
+def atomic_write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp_path.write_bytes(data)
     os.replace(tmp_path, path)
 
 
@@ -3260,7 +3277,11 @@ def render_master_m3u(
     priority_names: Optional[Iterable[str]] = None,
 ) -> str:
     lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"']
-    seen_urls: Set[str] = set()
+    # Duplicates are detected on the *normalized* URL key (same function the
+    # regression suite uses), not on the raw string.
+    seen_url_keys: Set[str] = set()
+    dropped_duplicate = 0
+    dropped_invalid = 0
     grouped_by_canonical: Dict[str, List[Dict[str, Any]]] = {}
 
     approved_sorted = sorted(
@@ -3270,9 +3291,17 @@ def render_master_m3u(
 
     for ch in approved_sorted:
         u = str(ch.get("url") or "").strip()
-        if not u or u in seen_urls:
+        if not u:
             continue
-        seen_urls.add(u)
+        ok_u, _, _ = stage_url_validation(u)
+        if not ok_u:
+            dropped_invalid += 1
+            continue
+        u_key = normalize_url_key(u)
+        if u_key in seen_url_keys:
+            dropped_duplicate += 1
+            continue
+        seen_url_keys.add(u_key)
 
         raw_name = str(ch.get("name") or "").strip()
         disp_name, can_key, qual, _ = stage_channel_identification(raw_name, u, group_title=str(ch.get("group") or ""))
@@ -3283,6 +3312,15 @@ def render_master_m3u(
             u,
             historical_category=hist_cat,
         )
+        # Registry channels always carry their registry category. The parser later
+        # re-derives the canonical key from the tvg-id we write below, so mirror
+        # that lookup here to keep the written playlist self-consistent.
+        _, parsed_ck, _, _ = stage_channel_identification(
+            disp_name, u, extinf_meta={"tvg_id": can_key}, group_title=group
+        )
+        reg_entry = CHANNEL_CANONICAL_REGISTRY.get(parsed_ck) or CHANNEL_CANONICAL_REGISTRY.get(can_key)
+        if reg_entry:
+            group = reg_entry[2]
 
         enriched = dict(ch)
         enriched["name"] = disp_name
@@ -3329,6 +3367,11 @@ def render_master_m3u(
             )
             lines.append(ch["url"])
 
+    if dropped_duplicate or dropped_invalid:
+        log(
+            f"render_master_m3u -> dropped {dropped_duplicate} duplicate URL(s) and "
+            f"{dropped_invalid} invalid URL(s) before writing."
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -3450,6 +3493,7 @@ def parse_m3u_to_channel_dicts(
             "norm_name": normalize_channel_key(name),
             "core_name": can_key or normalize_core_channel_key(name),
             "group": group,
+            "raw_group": raw_grp,
             "url": url,
             "norm_url": norm_u,
             "source_url": parsed_src_url or url,
@@ -3983,16 +4027,90 @@ def evaluate_smart_rollback_guard(
 # =====================================================================
 # L. AUTOMATED REGRESSION TESTING
 # =====================================================================
+PUBLISHED_PLAYLIST_PATHS: Tuple[Path, ...] = (
+    MASTER_PLAYLIST_M3U,
+    LAST_GOOD_PLAYLIST_M3U,
+    CUSTOM_PLAYLIST_M3U,
+    ALL_BD_OTT_PLAYLIST_M3U,
+)
+
+
+def capture_published_state() -> Dict[Path, Optional[bytes]]:
+    """Immutable in-memory copy of every published playlist (None = file did not exist)."""
+    state: Dict[Path, Optional[bytes]] = {}
+    for p in PUBLISHED_PLAYLIST_PATHS:
+        try:
+            state[p] = p.read_bytes() if p.exists() else None
+        except Exception as exc:
+            # Unreadable file: leave it out so we never overwrite/delete it on restore.
+            log(f"Could not capture {p} for rollback: {exc}")
+    return state
+
+
+def restore_published_state(state: Dict[Path, Optional[bytes]]) -> None:
+    for p, data in state.items():
+        try:
+            if data is None:
+                if p.exists():
+                    p.unlink()
+            else:
+                atomic_write_bytes(p, data)
+        except Exception as exc:
+            log(f"Rollback of {p} failed: {exc}")
+
+
+def emit_ci_status(passed: bool, report: Dict[str, Any]) -> None:
+    """Surface the regression result to GitHub Actions (annotation, output, step summary)."""
+    checks = report.get("checks") or {}
+    hard_failed = [n for n, c in checks.items() if not c.get("ok") and not c.get("soft")]
+    soft_failed = [n for n, c in checks.items() if not c.get("ok") and c.get("soft")]
+    if report.get("error"):
+        hard_failed.append(str(report["error"]))
+
+    if not passed:
+        print(f"::error title=Playlist regression failed::{', '.join(hard_failed) or 'unknown'}", flush=True)
+    for n in soft_failed:
+        print(f"::warning title=Regression warning::{n} failed (soft check)", flush=True)
+
+    gh_out = os.getenv("GITHUB_OUTPUT")
+    if gh_out:
+        try:
+            with open(gh_out, "a", encoding="utf-8") as fh:
+                fh.write(f"regression_passed={'true' if passed else 'false'}\n")
+        except Exception as exc:
+            log(f"Could not write GITHUB_OUTPUT: {exc}")
+
+    gh_sum = os.getenv("GITHUB_STEP_SUMMARY")
+    if gh_sum:
+        try:
+            rows = ["| Check | Result |", "|---|---|"]
+            for n, c in checks.items():
+                state = "PASS" if c.get("ok") else ("WARN (soft)" if c.get("soft") else "FAIL")
+                rows.append(f"| {n} | {state} |")
+            with open(gh_sum, "a", encoding="utf-8") as fh:
+                fh.write("### Playlist regression: " + ("PASSED" if passed else "FAILED") + "\n\n")
+                fh.write("\n".join(rows) + "\n")
+        except Exception as exc:
+            log(f"Could not write GITHUB_STEP_SUMMARY: {exc}")
+
+
 def run_automated_regression_tests(
     master_path: Path = MASTER_PLAYLIST_M3U,
     last_good_path: Path = LAST_GOOD_PLAYLIST_M3U,
     custom_path: Path = CUSTOM_PLAYLIST_M3U,
     bd_ott_path: Path = ALL_BD_OTT_PLAYLIST_M3U,
+    allow_missing_last_good: bool = False,
 ) -> Tuple[bool, Dict[str, Any]]:
+    """Validate the freshly generated playlists.
+
+    last_good is only promoted AFTER these checks pass, so on the very first run
+    (or after a manual cleanup) it legitimately does not exist yet. Pass
+    allow_missing_last_good=True for that case.
+    """
     report: Dict[str, Any] = {"passed": True, "checks": {}}
 
     if not master_path.exists():
-        res = {"passed": False, "error": "master_playlist_missing"}
+        res = {"passed": False, "error": "master_playlist_missing", "checks": {}}
         atomic_write_json(REGRESSION_REPORT_JSON, res)
         return False, res
 
@@ -4009,45 +4127,66 @@ def run_automated_regression_tests(
 
     seen_u: Set[str] = set()
     dup_urls = 0
+    dup_samples: List[str] = []
     for ch in entries:
         uk = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
         if uk in seen_u:
             dup_urls += 1
+            if len(dup_samples) < 5:
+                dup_samples.append(str(ch.get("url", ""))[:160])
         seen_u.add(uk)
-    dup_ok = dup_urls == 0
-    report["checks"]["duplicate_detection"] = {"ok": dup_ok, "duplicate_urls": dup_urls}
+    report["checks"]["duplicate_detection"] = {
+        "ok": dup_urls == 0,
+        "duplicate_urls": dup_urls,
+        "samples": dup_samples,
+    }
 
+    # Compare the category exactly as written in the playlist file (raw_group),
+    # not a value re-derived while parsing.
     cat_mismatches: List[str] = []
     for ch in entries:
         ck = str(ch.get("canonical_key") or "")
         if ck in CHANNEL_CANONICAL_REGISTRY:
             expected_cat = CHANNEL_CANONICAL_REGISTRY[ck][2]
-            if str(ch.get("group") or "") != expected_cat:
-                cat_mismatches.append(f"{ck}: got={ch.get('group')}, expected={expected_cat}")
-    cat_ok = len(cat_mismatches) == 0
-    report["checks"]["category_accuracy"] = {"ok": cat_ok, "mismatches": cat_mismatches[:10]}
+            written_cat = str(ch.get("raw_group") or ch.get("group") or "")
+            if written_cat != expected_cat:
+                cat_mismatches.append(f"{ck}: got={written_cat}, expected={expected_cat}")
+    report["checks"]["category_accuracy"] = {
+        "ok": len(cat_mismatches) == 0,
+        "mismatch_count": len(cat_mismatches),
+        "mismatches": cat_mismatches[:10],
+    }
 
-    insecure_urls: List[str] = []
+    invalid_urls: List[str] = []
     for ch in entries:
         u = str(ch.get("url") or "")
         ok_u, _, rsn = stage_url_validation(u)
         if not ok_u:
-            insecure_urls.append(f"{u} ({rsn})")
-    sec_ok = len(insecure_urls) == 0
-    report["checks"]["url_security"] = {"ok": sec_ok, "insecure_count": len(insecure_urls)}
+            invalid_urls.append(f"{u} ({rsn})")
+    report["checks"]["url_security"] = {
+        "ok": len(invalid_urls) == 0,
+        "insecure_count": len(invalid_urls),
+        "samples": invalid_urls[:10],
+    }
 
-    backup_exists = last_good_path.exists() and _count_m3u_entries(last_good_path.read_text(encoding="utf-8", errors="ignore")) > 0
+    last_good_ready = (
+        last_good_path.exists()
+        and _count_m3u_entries(last_good_path.read_text(encoding="utf-8", errors="ignore")) > 0
+    )
     custom_exists = custom_path.exists()
     bd_ott_exists = bd_ott_path.exists()
-    backup_ok = backup_exists and custom_exists and bd_ott_exists
+    backup_ok = (last_good_ready or allow_missing_last_good) and custom_exists and bd_ott_exists
     report["checks"]["backup_recovery"] = {
         "ok": backup_ok,
-        "last_good_ready": backup_exists,
+        "last_good_ready": last_good_ready,
+        "last_good_bootstrap_allowed": bool(allow_missing_last_good and not last_good_ready),
         "custom_playlist_ready": custom_exists,
         "bd_ott_playlist_ready": bd_ott_exists,
     }
 
-    report["passed"] = all(c["ok"] for c in report["checks"].values())
+    for name, check in report["checks"].items():
+        check["soft"] = name in REGRESSION_SOFT_CHECKS
+    report["passed"] = all(c["ok"] or c["soft"] for c in report["checks"].values())
     atomic_write_json(REGRESSION_REPORT_JSON, report)
     return report["passed"], report
 
@@ -4059,6 +4198,13 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     history_data = load_json_dict(SOURCE_HISTORY_JSON)
     stream_stats = history_data.get("streams") if isinstance(history_data.get("streams"), dict) else {}
     failure_state = load_failure_state(FAILURE_STATE_JSON)
+
+    # Immutable pre-run backup of every published playlist. Nothing below may
+    # leave a half-updated or failing playlist behind: on regression failure (or
+    # an unexpected exception) this exact state is restored.
+    pre_run_state = capture_published_state()
+    _lg_bytes = pre_run_state.get(LAST_GOOD_PLAYLIST_M3U)
+    had_last_good = bool(_lg_bytes) and _count_m3u_entries(_lg_bytes.decode("utf-8", errors="ignore")) > 0
 
     prev_m3u_text = (
         LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore")
@@ -4229,65 +4375,80 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     atomic_write_json(SOURCE_HEALTH_JSON, health_report)
 
     create_pre_update_snapshot(MASTER_PLAYLIST_M3U, SNAPSHOT_DIR)
+    create_pre_update_snapshot(LAST_GOOD_PLAYLIST_M3U, SNAPSHOT_DIR)
 
     new_m3u_text = render_master_m3u(final_approved, priority_names=custom_top_names)
     guard_ok, guard_metrics = evaluate_smart_rollback_guard(prev_m3u_text, new_m3u_text)
 
-    if guard_ok:
-        atomic_write_text(MASTER_PLAYLIST_M3U, new_m3u_text)
-        atomic_write_text(LAST_GOOD_PLAYLIST_M3U, new_m3u_text)
-        log(
-            f"Updated {MASTER_PLAYLIST_M3U} ({guard_metrics['new_count']} entries, "
-            f"count_ratio={guard_metrics['count_ratio']}, id_ratio={guard_metrics['identity_retention_ratio']}, "
-            f"cat_ratio={guard_metrics['category_retention_ratio']})."
-        )
-        effective_m3u_text = new_m3u_text
-    else:
-        log(f"Smart Rollback triggered: {guard_metrics}. Restoring {LAST_GOOD_PLAYLIST_M3U}.")
-        if prev_m3u_text:
-            effective_m3u_text = prev_m3u_text
-            atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
-        else:
+    try:
+        if guard_ok:
+            atomic_write_text(MASTER_PLAYLIST_M3U, new_m3u_text)
+            # NOTE: LAST_GOOD_PLAYLIST_M3U is NOT touched here. It is promoted only
+            # after the regression suite passes (see below).
+            log(
+                f"Candidate {MASTER_PLAYLIST_M3U} written ({guard_metrics.get('new_count', 0)} entries, "
+                f"count_ratio={guard_metrics.get('count_ratio', 'n/a')}, "
+                f"id_ratio={guard_metrics.get('identity_retention_ratio', 'n/a')}, "
+                f"cat_ratio={guard_metrics.get('category_retention_ratio', 'n/a')}); awaiting regression tests."
+            )
             effective_m3u_text = new_m3u_text
+        else:
+            log(f"Smart Rollback triggered: {guard_metrics}. Keeping previous known-good playlist.")
+            if prev_m3u_text:
+                effective_m3u_text = prev_m3u_text
+                atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
+            else:
+                effective_m3u_text = new_m3u_text
 
-    build_custom_priority_playlist(
-        base_m3u_text=effective_m3u_text,
-        custom_top_names=custom_top_names,
-        output_path=CUSTOM_PLAYLIST_M3U,
-        dedup_by_name=True,
-        latency_lookup=latency_lookup,
-    )
-
-    raw_approved_m3u = render_master_m3u(approved_channels, priority_names=custom_top_names)
-    build_all_bd_ott_playlist(
-        base_m3u_text=effective_m3u_text,
-        output_path=ALL_BD_OTT_PLAYLIST_M3U,
-        dedup_by_name=True,
-        latency_lookup=latency_lookup,
-        extra_m3u_texts=[new_m3u_text, raw_approved_m3u, prev_m3u_text],
-    )
-    if not ALL_BD_OTT_PLAYLIST_M3U.exists():
-        ALL_BD_OTT_PLAYLIST_M3U.write_text(
-            '#EXTM3U url-tvg="" x-tvg-url="" playlist-name="BD All OTT Playlist"\n',
-            encoding="utf-8",
+        build_custom_priority_playlist(
+            base_m3u_text=effective_m3u_text,
+            custom_top_names=custom_top_names,
+            output_path=CUSTOM_PLAYLIST_M3U,
+            dedup_by_name=True,
+            latency_lookup=latency_lookup,
         )
 
-    reg_ok, reg_report = run_automated_regression_tests(
-        master_path=MASTER_PLAYLIST_M3U,
-        last_good_path=LAST_GOOD_PLAYLIST_M3U,
-        custom_path=CUSTOM_PLAYLIST_M3U,
-        bd_ott_path=ALL_BD_OTT_PLAYLIST_M3U,
-    )
-    if not reg_ok:
-        log(f"Regression test failed -> {reg_report}. Restoring {LAST_GOOD_PLAYLIST_M3U}.")
-        if LAST_GOOD_PLAYLIST_M3U.exists():
-            restored = LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore")
-            if restored.strip():
-                atomic_write_text(MASTER_PLAYLIST_M3U, restored)
-    else:
-        log("Automated regression tests passed (all checks OK).")
+        raw_approved_m3u = render_master_m3u(approved_channels, priority_names=custom_top_names)
+        build_all_bd_ott_playlist(
+            base_m3u_text=effective_m3u_text,
+            output_path=ALL_BD_OTT_PLAYLIST_M3U,
+            dedup_by_name=True,
+            latency_lookup=latency_lookup,
+            extra_m3u_texts=[new_m3u_text, raw_approved_m3u, prev_m3u_text],
+        )
+        if not ALL_BD_OTT_PLAYLIST_M3U.exists():
+            ALL_BD_OTT_PLAYLIST_M3U.write_text(
+                '#EXTM3U url-tvg="" x-tvg-url="" playlist-name="BD All OTT Playlist"\n',
+                encoding="utf-8",
+            )
 
-    return 0
+        reg_ok, reg_report = run_automated_regression_tests(
+            master_path=MASTER_PLAYLIST_M3U,
+            last_good_path=LAST_GOOD_PLAYLIST_M3U,
+            custom_path=CUSTOM_PLAYLIST_M3U,
+            bd_ott_path=ALL_BD_OTT_PLAYLIST_M3U,
+            allow_missing_last_good=not had_last_good,
+        )
+    except Exception:
+        log("Unexpected error while publishing playlists -> restoring pre-run state.")
+        restore_published_state(pre_run_state)
+        raise
+
+    if not reg_ok:
+        log(f"Regression test FAILED -> {reg_report}")
+        log("Restoring pre-run playlists (master, last_good, custom, bd_ott) from the immutable backup.")
+        restore_published_state(pre_run_state)
+        emit_ci_status(False, reg_report)
+        return EXIT_REGRESSION_FAILED
+
+    # Regression passed: only now is the new master promoted to last_good.
+    atomic_write_text(
+        LAST_GOOD_PLAYLIST_M3U,
+        MASTER_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"),
+    )
+    log(f"Automated regression tests passed. {LAST_GOOD_PLAYLIST_M3U} promoted.")
+    emit_ci_status(True, reg_report)
+    return EXIT_OK
 
 
 def main() -> int:
