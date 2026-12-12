@@ -205,6 +205,13 @@ jobs:
           path: discovery_state_bundle.tar.gz
           retention-days: 2
 
+      - name: Clean discovery temp files before commit
+        env:
+          RUN_UPDATE: ${{ steps.plan.outputs.run_update }}
+        if: env.RUN_UPDATE != 'true'
+        run: |
+          rm -rf .state_transfer_stage discovery_state_bundle.tar.gz __pycache__
+
       - name: Commit discovery state updates if changed
         env:
           RUN_UPDATE: ${{ steps.plan.outputs.run_update }}
@@ -220,7 +227,14 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(discovery): rotate sources and update discovery state [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              echo "Push attempt $attempt failed; rebasing and retrying..."
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+              sleep 2
+            done
           else
             echo "No discovery state changes to commit."
           fi
@@ -326,6 +340,7 @@ jobs:
           PY
 
       - name: Run batched stream verification and playlist update
+        id: bot
         env:
           MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '400' }}
           UPDATE_WORKERS: "12"
@@ -344,6 +359,16 @@ jobs:
           FAIR_PROBE_NEW_RESERVE_RATIO: "0.20"
         run: |
           python auto_update.py
+          python - <<'PY'
+          from pathlib import Path
+
+          p = Path("playlist.m3u")
+          count = sum(
+              1 for line in p.read_text(encoding="utf-8", errors="ignore").splitlines()
+              if line.strip().startswith("#EXTINF")
+          )
+          print(f"Verified playlist entries after auto_update.py: {count}")
+          PY
 
       - name: Verify playlist backup and rollback on failure
         run: |
@@ -380,15 +405,47 @@ jobs:
           shutil.rmtree(Path(".ci_backup"), ignore_errors=True)
           PY
 
+      - name: Clean temp files before commit
+        if: steps.bot.outcome == 'success'
+        run: |
+          rm -rf .state_transfer_stage .artifact_in .artifact_extracted .ci_backup discovery_state_bundle.tar.gz __pycache__
+
       - name: Commit updated playlists, dashboard, and learning state
+        if: steps.bot.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -f \
+            playlist.m3u \
+            playlist.last_good.m3u \
+            custom_playlist.m3u \
+            bd_all_ott_playlist.m3u \
+            discovered_sources.json \
+            discovered_imported.m3u \
+            mined_scraper_patterns.json \
+            domain_headers.json \
+            synthesized_endpoints.json \
+            source_rotation_state.json \
+            source_failure_state.json \
+            source_history.json \
+            source_intelligence.json \
+            channel_recovery_queue.json \
+            performance_history.json \
+            performance_dashboard.json \
+            dashboard.md \
+            README.md || true
+          git add -f *.db *.sqlite *.sqlite3 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(iptv): update verified playlists, dashboard, and learning state [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              echo "Push attempt $attempt failed; rebasing and retrying..."
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+              sleep 2
+            done
           else
             echo "No changes detected after verification."
           fi
