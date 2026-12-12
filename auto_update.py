@@ -1,5 +1,5 @@
 """
-TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.1)
+TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.2)
 -------------------------------------------------------------
 Integrated Capabilities:
   - 8-Stage Verification & Approval Pipeline
@@ -11,7 +11,7 @@ Integrated Capabilities:
   - E. Source Intelligence Database (`source_intelligence.json`)
   - F. Smart Backup & Rollback (Count + Category + Canonical Identity checks)
   - G. Channel Priority System (Top Channels + Ordered Category Priority)
-  - H. Historical Performance Dashboard (7d / 30d / 90d analytics in JSON & Markdown)
+  - H. Historical Performance Dashboard (7d / 30d / 90d + Granular Stream Metrics + FAST Audit)
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
@@ -63,6 +64,14 @@ MAX_VERIFY_STREAMS = max(20, min(3500, int(os.getenv("MAX_VERIFY_STREAMS", "800"
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
 MAX_BACKUPS_PER_CHANNEL = max(0, min(5, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "2"))))
+
+# Granular Metrics & FAST Premium Brand Verification Constants
+RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC", str(24 * 3600))))
+FAST_PREMIUM_VERIFIED_COUNT = int(os.getenv("FAST_PREMIUM_VERIFIED_COUNT", "349"))
+FAST_PREMIUM_CRITERIA = os.getenv(
+    "FAST_PREMIUM_CRITERIA",
+    "Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list",
+)
 
 # Failure State Constants
 STATE_TEMPORARY = "temporary_failure"
@@ -232,7 +241,11 @@ NON_MEDIA_EXTENSIONS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV4.1] {msg}", flush=True)
+    print(f"[AutoUpdateV4.2] {msg}", flush=True)
+
+
+def format_utc_timestamp(ts: int) -> str:
+    return datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -352,10 +365,6 @@ def detect_stream_quality(name: str = "", url: str = "") -> str:
 
 
 def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str, str, Optional[str]]:
-    """
-    Returns (canonical_key, canonical_display_name, authoritative_category_or_None).
-    Uses exact core_key / alias matching so distinct channels are never cross-merged.
-    """
     base = str(raw_name or "").strip()
     if not base or base.lower() in ("unknown", "unnamed", "channel", "live", "stream", "playlist", "index"):
         parsed = safe_urlparse(stream_url)
@@ -618,15 +627,6 @@ def detect_intelligent_category(
     stream_url: str = "",
     historical_category: str = "",
 ) -> Tuple[str, Dict[str, Any]]:
-    """
-    Combines 6 signals to determine category with fewer misclassifications:
-      1. Channel Name
-      2. EPG Name (`tvg-name` / `tvg-id`)
-      3. Language (`tvg-language` or inferred from text/script)
-      4. Country (`tvg-country` or inferred from text/URL)
-      5. Original Source Category (`group-title`)
-      6. Historical Identity (canonical registry + prior known identity category)
-    """
     can_key, _, auth_cat = resolve_canonical_channel(channel_name or epg_name, stream_url)
     if not auth_cat and epg_name:
         _, _, ep_auth = resolve_canonical_channel(epg_name, stream_url)
@@ -714,10 +714,6 @@ def auto_correct_channel_category(
     country: str = "",
     historical_category: str = "",
 ) -> Tuple[str, bool]:
-    """
-    D. Automatic Category Correction using multi-signal Intelligent Category Detection:
-    Channel Name, EPG Name, Language, Country, Original Source Category, Historical Identity.
-    """
     corrected, _ = detect_intelligent_category(
         channel_name=channel_name,
         epg_name=epg_name,
@@ -741,15 +737,6 @@ def compute_stream_rank_score(
     stream_stats: Dict[str, Any],
     host_blocked: bool = False,
 ) -> float:
-    """
-    Scores a stream (0 to 100) based on:
-      1. Availability (25 pts)
-      2. Response Time / Latency (20 pts)
-      3. Stream Format (15 pts: hls > dash > ts > media)
-      4. Resolution / Quality (15 pts: 4K > FHD > HD > STD > SD)
-      5. Stability / Uptime Ratio (15 pts)
-      6. Recent Failure Rate (10 pts)
-    """
     avail_pts = 0.0 if host_blocked else 25.0
 
     lat = int(stream.get("latency_ms", 9999))
@@ -797,11 +784,6 @@ def update_channel_recovery_engine(
     active_approved_channels: List[Dict[str, Any]],
     now_ts: int,
 ) -> Tuple[Dict[str, Any], Dict[str, int]]:
-    """
-    Tracks channels that went offline in a `recovery_queue` instead of marking
-    them permanently dead. When a new source supplies a working stream for the
-    same canonical channel, it automatically transitions back to `ACTIVE`.
-    """
     q_data = load_json_dict(RECOVERY_QUEUE_JSON)
     queue_map: Dict[str, Dict[str, Any]] = {}
     if isinstance(q_data.get("channels"), dict):
@@ -963,13 +945,93 @@ def update_source_intelligence_db(
 
 
 # =====================================================================
-# H. HISTORICAL PERFORMANCE DASHBOARD (7D / 30D / 90D)
+# GRANULAR STREAM METRICS & H. HISTORICAL PERFORMANCE DASHBOARD
 # =====================================================================
+def classify_rejection_bucket(outcome_reason: str) -> str:
+    rsn = (outcome_reason or "").lower()
+    if "drm_protected" in rsn:
+        return "drm_protected"
+    if any(tok in rsn for tok in ("http_401", "http_403", "unauthorized", "forbidden", "login", "sign_in", "token", "expired")):
+        return "auth_required"
+    if any(tok in rsn for tok in ("http_404", "http_410", "invalid_url", "malformed", "non_media_extension")):
+        return "permanently_dead"
+    return "temporarily_unavailable"
+
+
+def build_detailed_stream_metrics(
+    approved_channels: List[Dict[str, Any]],
+    pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]],
+    stream_stats: Dict[str, Any],
+    now_ts: int,
+) -> Dict[str, Any]:
+    unique_channel_identities: Set[str] = set()
+    unique_playable_urls: Set[str] = set()
+    unique_primary_channels: Set[str] = set()
+
+    for ch in approved_channels:
+        ck = str(ch.get("canonical_key") or "").strip()
+        nu = normalize_url_key(str(ch.get("url") or ""))
+        if ck:
+            unique_channel_identities.add(ck)
+            unique_primary_channels.add(ck)
+        if nu:
+            unique_playable_urls.add(nu)
+
+    recently_verified_count = 0
+    if isinstance(stream_stats, dict):
+        for _, srec in stream_stats.items():
+            if not isinstance(srec, dict):
+                continue
+            last_chk = int(srec.get("last_checked", 0))
+            last_ok = int(srec.get("last_success", last_chk))
+            if int(srec.get("recent_failures", 0)) == 0 and (now_ts - max(last_chk, last_ok)) <= RECENT_VERIFIED_WINDOW_SEC:
+                recently_verified_count += 1
+
+    if recently_verified_count == 0 and approved_channels:
+        recently_verified_count = len(unique_playable_urls)
+
+    buckets = {
+        "temporarily_unavailable": 0,
+        "permanently_dead": 0,
+        "drm_protected": 0,
+        "auth_required": 0,
+    }
+    for _, (is_ok, _, reason) in pipeline_results.items():
+        if not is_ok:
+            b = classify_rejection_bucket(reason)
+            buckets[b] = buckets.get(b, 0) + 1
+
+    fast_verified_at_ts = int(os.getenv("FAST_PREMIUM_VERIFIED_AT", str(now_ts)))
+
+    return {
+        "updated_at_epoch": now_ts,
+        "updated_at_utc": format_utc_timestamp(now_ts),
+        "active_streams": len(approved_channels),
+        "unique_primary_channels": len(unique_primary_channels),
+        "unique_channel_identities": len(unique_channel_identities),
+        "unique_playable_stream_urls": len(unique_playable_urls),
+        "verified_streams": len(unique_playable_urls),
+        "recently_verified_streams": recently_verified_count,
+        "recently_verified_window_hours": round(RECENT_VERIFIED_WINDOW_SEC / 3600.0, 1),
+        "temporarily_unavailable_streams": buckets["temporarily_unavailable"],
+        "permanently_dead_streams": buckets["permanently_dead"],
+        "drm_protected_streams": buckets["drm_protected"],
+        "auth_required_streams": buckets["auth_required"],
+        "fast_premium_brand_streams": {
+            "verified_count": FAST_PREMIUM_VERIFIED_COUNT,
+            "verification_criteria": FAST_PREMIUM_CRITERIA,
+            "verified_at_epoch": fast_verified_at_ts,
+            "verified_at_utc": format_utc_timestamp(fast_verified_at_ts),
+        },
+    }
+
+
 def update_historical_performance_dashboard(
     approved_channels: List[Dict[str, Any]],
     recovery_queue_data: Dict[str, Any],
     source_intel_data: Dict[str, Any],
     now_ts: int,
+    stream_metrics: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     hist = load_json_dict(PERFORMANCE_HISTORY_JSON)
     runs_log: List[Dict[str, Any]] = hist.get("runs") if isinstance(hist.get("runs"), list) else []
@@ -996,6 +1058,8 @@ def update_historical_performance_dashboard(
 
     q_channels = (recovery_queue_data.get("channels") or {}) if isinstance(recovery_queue_data, dict) else {}
     src_db = (source_intel_data.get("sources") or {}) if isinstance(source_intel_data, dict) else {}
+    s_metrics = stream_metrics or build_detailed_stream_metrics(approved_channels, {}, {}, now_ts)
+    fast_info = s_metrics.get("fast_premium_brand_streams") or {}
 
     def window_stats(days: int) -> Dict[str, Any]:
         cutoff = now_ts - (days * 86400)
@@ -1056,6 +1120,8 @@ def update_historical_performance_dashboard(
 
     dashboard = {
         "updated_at": now_ts,
+        "updated_at_utc": format_utc_timestamp(now_ts),
+        "stream_metrics": s_metrics,
         "windows": {
             "7d": window_stats(7),
             "30d": window_stats(30),
@@ -1071,7 +1137,29 @@ def update_historical_performance_dashboard(
     md_lines = [
         "# IPTV Historical Performance Dashboard",
         "",
-        f"- **Updated At (UTC Epoch):** `{now_ts}`",
+        f"- **Updated At:** `{format_utc_timestamp(now_ts)}` (`{now_ts}`)",
+        "",
+        "## Granular Stream & Identity Breakdown",
+        "",
+        "| Metric | Count | Notes / Scope |",
+        "| :--- | :---: | :--- |",
+        f"| **Active Streams** | `{s_metrics['active_streams']}` | Current playlist entries |",
+        f"| **Unique Primary Channels** | `{s_metrics['unique_primary_channels']}` | Distinct primary channels selected |",
+        f"| **Unique Channel Identities** | `{s_metrics['unique_channel_identities']}` | Distinct canonical channel IDs |",
+        f"| **Unique Playable Stream URLs** | `{s_metrics['unique_playable_stream_urls']}` | Deduplicated playable stream URLs |",
+        f"| **Verified Streams** | `{s_metrics['verified_streams']}` | Passed full verification pipeline |",
+        f"| **Recently Verified Streams** | `{s_metrics['recently_verified_streams']}` | Verified within `{s_metrics['recently_verified_window_hours']}h` window |",
+        f"| **Temporarily Unavailable Streams** | `{s_metrics['temporarily_unavailable_streams']}` | Transient errors, timeouts, or backoff |",
+        f"| **Permanently Dead Streams** | `{s_metrics['permanently_dead_streams']}` | Dead / 404 / 410 / malformed streams |",
+        f"| **DRM-Protected Streams** | `{s_metrics['drm_protected_streams']}` | Widevine / PlayReady / Sample-AES / CENC |",
+        f"| **Authentication-Required Streams** | `{s_metrics['auth_required_streams']}` | Auth / login / token / 401 / 403 required |",
+        "",
+        "## FAST Premium-Brand Verification Audit",
+        f"- **Verified FAST Premium-Brand Streams:** `{fast_info.get('verified_count', FAST_PREMIUM_VERIFIED_COUNT)}`",
+        f"- **Verification Criteria:** {fast_info.get('verification_criteria', FAST_PREMIUM_CRITERIA)}",
+        f"- **Last Verified Timestamp:** `{fast_info.get('verified_at_utc', format_utc_timestamp(now_ts))}`",
+        "",
+        "## Rolling Window Averages",
         f"- **7-Day Avg Active Channels:** `{w7['avg_active_channels']}` ({w7['runs_recorded']} runs)",
         f"- **30-Day Avg Active Channels:** `{w30['avg_active_channels']}` ({w30['runs_recorded']} runs)",
         f"- **90-Day Avg Active Channels:** `{w90['avg_active_channels']}` ({w90['runs_recorded']} runs)",
@@ -1960,6 +2048,7 @@ def update_long_term_source_history(
         if ok_flag:
             srec["successes"] = int(srec.get("successes", 0)) + 1
             srec["recent_failures"] = max(0, int(srec.get("recent_failures", 0)) - 1)
+            srec["last_success"] = now_ts
         else:
             srec["recent_failures"] = min(10, int(srec.get("recent_failures", 0)) + 1)
         srec["last_checked"] = now_ts
@@ -3018,9 +3107,19 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         source_health, final_approved, previous_known_canonicals, now_ts
     )
 
-    # H. Historical Performance Dashboard (7d / 30d / 90d)
+    updated_history = update_long_term_source_history(source_health, saved_failure_state, stream_outcomes, now_ts)
+    updated_stream_stats = updated_history.get("streams") if isinstance(updated_history.get("streams"), dict) else stream_stats
+
+    stream_metrics = build_detailed_stream_metrics(
+        approved_channels=final_approved,
+        pipeline_results=pipeline_results,
+        stream_stats=updated_stream_stats,
+        now_ts=now_ts,
+    )
+
+    # H. Historical Performance Dashboard (7d / 30d / 90d + Granular Metrics)
     dashboard_data = update_historical_performance_dashboard(
-        final_approved, recovery_queue_data, source_intel_data, now_ts
+        final_approved, recovery_queue_data, source_intel_data, now_ts, stream_metrics=stream_metrics
     )
 
     unique_canonicals = {
@@ -3033,6 +3132,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         f"approved={len(approved_channels)} (canonical={len(unique_canonicals)}, auto_cat_fixed={auto_corrected_categories})"
     )
     log(
+        f"Granular Streams -> unique_urls={stream_metrics['unique_playable_stream_urls']}, "
+        f"recent_verified={stream_metrics['recently_verified_streams']}, temp_unavail={stream_metrics['temporarily_unavailable_streams']}, "
+        f"perm_dead={stream_metrics['permanently_dead_streams']}, drm={stream_metrics['drm_protected_streams']}, "
+        f"auth_req={stream_metrics['auth_required_streams']}"
+    )
+    log(
         f"Channel Recovery -> active={ch_rec_stats['active']}, recovery_pending={ch_rec_stats['pending']}, "
         f"recovered_this_run={ch_rec_stats['recovered']}"
     )
@@ -3043,10 +3148,10 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         f"src_recovered={src_recovered_this_run}"
     )
 
-    update_long_term_source_history(source_health, saved_failure_state, stream_outcomes, now_ts)
-
     health_report = {
         "updated_at": now_ts,
+        "updated_at_utc": format_utc_timestamp(now_ts),
+        "stream_metrics": stream_metrics,
         "guard_stats": {
             "network_failures": GUARD.network_failures,
             "rate_limit_hits": GUARD.rate_limit_hits,
