@@ -30,6 +30,7 @@ SOURCE_INTELLIGENCE_JSON = Path(os.getenv("SOURCE_INTELLIGENCE_JSON", "source_in
 CHANNEL_INTELLIGENCE_JSON = Path(os.getenv("CHANNEL_INTELLIGENCE_JSON", "channel_intelligence.json"))
 FAILURE_STATE_JSON = Path(os.getenv("SOURCE_FAILURE_STATE_JSON", "source_failure_state.json"))
 RECOVERY_QUEUE_JSON = Path(os.getenv("CHANNEL_RECOVERY_QUEUE_JSON", "channel_recovery_queue.json"))
+DISCOVERED_IMPORTED_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
 PERFORMANCE_HISTORY_JSON = Path(os.getenv("PERFORMANCE_HISTORY_JSON", "performance_history.json"))
 PERFORMANCE_DASHBOARD_JSON = Path(os.getenv("PERFORMANCE_DASHBOARD_JSON", "performance_dashboard.json"))
 PERFORMANCE_DASHBOARD_MD = Path(os.getenv("PERFORMANCE_DASHBOARD_MD", "dashboard.md"))
@@ -3186,6 +3187,38 @@ def ingest_discovered_candidates(
                         "source_url": ep_url,
                         "source_type": "synthesized_ott",
                     })
+
+    if DISCOVERED_IMPORTED_M3U.exists():
+        try:
+            imported_text = DISCOVERED_IMPORTED_M3U.read_text(encoding="utf-8", errors="ignore")
+            _, imported_entries = parse_m3u_to_channel_dicts(imported_text)
+            imported_source_key = str(DISCOVERED_IMPORTED_M3U)
+            source_metrics.setdefault(
+                imported_source_key,
+                {
+                    "source_type": "discovered_imported",
+                    "feed_ok": bool(imported_entries),
+                    "feed_reason": "discovered_imported_m3u_ok" if imported_entries else "empty_discovered_imported_m3u",
+                    "extracted_urls": len(imported_entries),
+                    "playable_streams": 0,
+                    "allowed_category_matches": 0,
+                },
+            )
+            for ie in imported_entries:
+                src_u = str(ie.get("source_url") or "").strip()
+                if not src_u or src_u == ie.get("url"):
+                    src_u = imported_source_key
+                add_discovered({
+                    "name": ie.get("name") or "",
+                    "tvg_id": ie.get("canonical_key") or "",
+                    "epg_name": ie.get("name") or "",
+                    "group": ie.get("group") or "General",
+                    "url": ie["url"],
+                    "source_url": src_u,
+                    "source_type": "discovered_imported",
+                })
+        except Exception as exc:
+            log(f"Failed ingesting {DISCOVERED_IMPORTED_M3U}: {exc}")
 
     if LAST_GOOD_PLAYLIST_M3U.exists():
         _, prev_entries = parse_m3u_to_channel_dicts(LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
