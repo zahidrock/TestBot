@@ -1,5 +1,5 @@
 """
-TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.0)
+TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.1)
 -------------------------------------------------------------
 Integrated Capabilities:
   - 8-Stage Verification & Approval Pipeline
@@ -7,7 +7,7 @@ Integrated Capabilities:
   - A. Intelligent Channel Discovery (Canonical Identity + Quality + Backups)
   - B. Channel Recovery Engine (`channel_recovery_queue.json`)
   - C. Smart Stream Ranking (Availability, Latency, Format, Resolution, Stability, Failure Rate)
-  - D. Automatic Category Correction
+  - D. Automatic Category Correction (6-Signal Multi-Signal Detection + Historical Cache)
   - E. Source Intelligence Database (`source_intelligence.json`)
   - F. Smart Backup & Rollback (Count + Category + Canonical Identity checks)
   - G. Channel Priority System (Top Channels + Ordered Category Priority)
@@ -15,6 +15,7 @@ Integrated Capabilities:
 """
 from __future__ import annotations
 
+import difflib
 import json
 import os
 import re
@@ -25,7 +26,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-import difflib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -232,7 +232,7 @@ NON_MEDIA_EXTENSIONS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV4.0] {msg}", flush=True)
+    print(f"[AutoUpdateV4.1] {msg}", flush=True)
 
 
 def atomic_write_text(path: Path, content: str) -> None:
@@ -627,7 +627,7 @@ def detect_intelligent_category(
       5. Original Source Category (`group-title`)
       6. Historical Identity (canonical registry + prior known identity category)
     """
-    can_key, can_display, auth_cat = resolve_canonical_channel(channel_name or epg_name, stream_url)
+    can_key, _, auth_cat = resolve_canonical_channel(channel_name or epg_name, stream_url)
     if not auth_cat and epg_name:
         _, _, ep_auth = resolve_canonical_channel(epg_name, stream_url)
         if ep_auth:
@@ -750,10 +750,8 @@ def compute_stream_rank_score(
       5. Stability / Uptime Ratio (15 pts)
       6. Recent Failure Rate (10 pts)
     """
-    # 1. Availability (25 pts)
     avail_pts = 0.0 if host_blocked else 25.0
 
-    # 2. Response Time (20 pts)
     lat = int(stream.get("latency_ms", 9999))
     if lat <= 400:
         lat_pts = 20.0
@@ -766,17 +764,14 @@ def compute_stream_rank_score(
     else:
         lat_pts = 3.0
 
-    # 3. Stream Format (15 pts)
     kind = str(stream.get("kind") or "media").lower()
     format_map = {"hls": 15.0, "dash": 13.0, "ts": 11.0, "media": 8.0}
     fmt_pts = format_map.get(kind, 7.0)
 
-    # 4. Resolution (15 pts)
     qual = str(stream.get("quality") or "STD").upper()
     qual_map = {"4K": 15.0, "FHD": 14.0, "HD": 12.0, "STD": 8.0, "SD": 6.0}
     res_pts = qual_map.get(qual, 8.0)
 
-    # 5. Stability & 6. Recent Failure Rate (15 + 10 = 25 pts)
     rec = stream_stats.get(stream.get("url", "")) if isinstance(stream_stats, dict) else None
     if isinstance(rec, dict) and int(rec.get("checks", 0)) > 0:
         checks = max(1, int(rec.get("checks", 1)))
@@ -829,7 +824,6 @@ def update_channel_recovery_engine(
     recovered_now = 0
     queued_now = 0
 
-    # 1. Recover any queued or previously dead channels now found active
     for ck, ch in active_by_key.items():
         prev_rec = queue_map.get(ck)
         if prev_rec and prev_rec.get("status") == "RECOVERY_PENDING":
@@ -860,7 +854,6 @@ def update_channel_recovery_engine(
                 "last_seen_active": now_ts,
             }
 
-    # 2. Place any previously active channel that went offline into RECOVERY_PENDING
     for ck, prev_ch in prev_by_key.items():
         if ck in active_by_key:
             continue
@@ -912,15 +905,6 @@ def update_source_intelligence_db(
     previous_known_canonicals: Set[str],
     now_ts: int,
 ) -> Dict[str, Any]:
-    """
-    Tracks per source:
-      - Total channels contributed
-      - Active channels count
-      - Dead channels count
-      - Newly discovered canonical channels count
-      - Active duration in days (`active_days`)
-      - Last successful timestamp (`last_success_at`)
-    """
     db = load_json_dict(SOURCE_INTELLIGENCE_JSON)
     sources_db: Dict[str, Dict[str, Any]] = {}
     if isinstance(db.get("sources"), dict):
@@ -990,14 +974,19 @@ def update_historical_performance_dashboard(
     hist = load_json_dict(PERFORMANCE_HISTORY_JSON)
     runs_log: List[Dict[str, Any]] = hist.get("runs") if isinstance(hist.get("runs"), list) else []
 
-    active_keys = sorted({
-        str(c.get("canonical_key"))
-        for c in approved_channels
-        if c.get("canonical_key")
-    })
+    cat_by_canonical: Dict[str, str] = {}
+    for ch in approved_channels:
+        ck = str(ch.get("canonical_key") or "").strip()
+        grp = str(ch.get("group") or "").strip()
+        if ck and grp and ck not in cat_by_canonical:
+            cat_by_canonical[ck] = grp
+            HISTORICAL_CATEGORY_CACHE[ck] = grp
+
+    active_keys = sorted(cat_by_canonical.keys())
     runs_log.append({
         "ts": now_ts,
         "active_canonicals": active_keys,
+        "category_by_canonical": cat_by_canonical,
         "approved_streams": len(approved_channels),
     })
 
@@ -1076,7 +1065,6 @@ def update_historical_performance_dashboard(
     }
     atomic_write_json(PERFORMANCE_DASHBOARD_JSON, dashboard)
 
-    # Render human-readable Markdown summary
     w7 = dashboard["windows"]["7d"]
     w30 = dashboard["windows"]["30d"]
     w90 = dashboard["windows"]["90d"]
@@ -1799,6 +1787,7 @@ def evaluate_candidate_pipeline(
         return False, None, f"stage_playability:{play_rsn}"
 
     channel_name, canonical_key, quality_tag = stage_channel_identification(item.get("name", ""), final_url)
+    hist_cat = HISTORICAL_CATEGORY_CACHE.get(canonical_key, "")
     channel_group, cat_corrected = auto_correct_channel_category(
         channel_name,
         item.get("group", ""),
@@ -1806,6 +1795,7 @@ def evaluate_candidate_pipeline(
         epg_name=item.get("epg_name", ""),
         language=item.get("language", ""),
         country=item.get("country", ""),
+        historical_category=hist_cat,
     )
 
     approved_channel = {
@@ -1873,7 +1863,7 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
             continue
         u = clean_url(line, final_url or feed_url)
         if u:
-            ext_meta = _extract_extinf_metadata(pending_extinf) if "pending_extinf" in locals() else {}
+            ext_meta = _extract_extinf_metadata(pending_extinf)
             epg_val = ext_meta.get("tvg_name") or ext_meta.get("tvg_id") or ""
             items.append({
                 "name": pending_name,
@@ -1885,8 +1875,9 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
                 "source_url": feed_url,
                 "source_type": "playlist",
             })
-            pending_name = ""
-            pending_group = default_group
+        pending_name = ""
+        pending_group = default_group
+        pending_extinf = ""
     return True, items, "feed_ok"
 
 
@@ -2207,12 +2198,6 @@ def render_master_m3u(
     channels: Iterable[Dict[str, Any]],
     priority_names: Optional[Iterable[str]] = None,
 ) -> str:
-    """
-    Renders `playlist.m3u` using:
-      - C. Smart Stream Ranking (highest `rank_score` first, then lowest latency)
-      - G. Channel Priority System (top user channels first, then ordered category priority)
-      - A. Canonical Channel Grouping with Primary + Backup streams
-    """
     lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"']
     seen_urls: Set[str] = set()
     grouped_by_canonical: Dict[str, List[Dict[str, Any]]] = {}
@@ -2230,7 +2215,13 @@ def render_master_m3u(
 
         raw_name = str(ch.get("name") or "").strip()
         disp_name, can_key, qual = stage_channel_identification(raw_name, u)
-        group, _ = auto_correct_channel_category(disp_name, str(ch.get("group") or ""), u)
+        hist_cat = HISTORICAL_CATEGORY_CACHE.get(can_key, "")
+        group, _ = auto_correct_channel_category(
+            disp_name,
+            str(ch.get("group") or ""),
+            u,
+            historical_category=hist_cat,
+        )
 
         enriched = dict(ch)
         enriched["name"] = disp_name
@@ -2343,6 +2334,7 @@ def parse_m3u_to_channel_dicts(
         m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
         raw_group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "").strip()
         ext_meta = _extract_extinf_metadata(pending_extinf)
+        hist_cat = HISTORICAL_CATEGORY_CACHE.get(can_key, "")
         group, _ = auto_correct_channel_category(
             name,
             raw_group,
@@ -2350,6 +2342,7 @@ def parse_m3u_to_channel_dicts(
             epg_name=ext_meta.get("tvg_name") or ext_meta.get("tvg_id") or "",
             language=ext_meta.get("tvg_language", ""),
             country=ext_meta.get("tvg_country", ""),
+            historical_category=hist_cat,
         )
 
         norm_u = normalize_url_key(url)
@@ -2404,16 +2397,10 @@ def parse_m3u_to_channel_dicts(
 
 
 def parse_custom_channel_spec(raw_line: str) -> Tuple[str, str]:
-    """
-    Parses a custom channel entry which may contain an optional fallback stream URL.
-    Supported separators: ` | `, ` -> `, or `, https://` / `, http://`.
-    Returns (channel_name, fallback_url).
-    """
     line = str(raw_line or "").strip()
     if not line or line.startswith("#"):
         return "", ""
 
-    # Check explicit delimiters like ` | ` or ` -> `
     for sep in (" | ", " -> "):
         if sep in line:
             left, right = line.split(sep, 1)
@@ -2422,7 +2409,6 @@ def parse_custom_channel_spec(raw_line: str) -> Tuple[str, str]:
             if url_part:
                 return name_part, url_part
 
-    # Check comma followed by http(s)://
     m_comma = re.match(r"^(.*?),\s*(https?://\S+)\s*$", line, re.I)
     if m_comma:
         name_part = m_comma.group(1).strip()
@@ -2430,7 +2416,6 @@ def parse_custom_channel_spec(raw_line: str) -> Tuple[str, str]:
         if url_part:
             return name_part, url_part
 
-    # Check trailing http(s):// separated by whitespace
     m_space = re.match(r"^(.*?)\s+(https?://\S+)\s*$", line, re.I)
     if m_space:
         name_part = m_space.group(1).strip()
@@ -2446,10 +2431,6 @@ def load_custom_channel_specs(
     txt_path: Path = CUSTOM_CHANNELS_TXT,
     json_path: Path = CUSTOM_CHANNELS_JSON,
 ) -> List[Dict[str, str]]:
-    """
-    Loads custom channel entries as dicts: `{"name": ..., "fallback_url": ...}`.
-    Preserves order and deduplicates by normalized channel name while retaining fallback_url if provided.
-    """
     raw_entries: List[Tuple[str, str]] = []
 
     if explicit_names is not None:
@@ -2531,7 +2512,6 @@ def load_custom_top_channels(
     return [spec["name"] for spec in load_custom_channel_specs(explicit_names, txt_path, json_path)]
 
 
-
 CUSTOM_SOURCE_PRIORITY_TIERS: Tuple[Tuple[str, ...], ...] = (
     ("aynaott", "ayna ott", "ayna"),
     ("jagobd", "jago bd", "jago"),
@@ -2552,19 +2532,6 @@ ALL_BD_OTT_SOURCE_TIERS: Tuple[Tuple[str, ...], ...] = (
 
 
 def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
-    """
-    Returns priority tier for Bangladeshi OTT/CDN sources:
-      0 -> AynaOTT
-      1 -> JagoBD
-      2 -> GPCDN
-      3 -> Toffee
-      4 -> Bioscope
-      5 -> BongoBD
-      6 -> T Sports
-      7 -> RabbitholeBD
-      8 -> Other BD OTT / BD CDN sources
-      9 -> Not a recognized BD OTT/CDN source
-    """
     blob = " ".join([
         str(entry.get("source_url") or ""),
         str(entry.get("url") or ""),
@@ -2586,13 +2553,6 @@ def build_all_bd_ott_playlist(
     latency_lookup: Optional[Dict[str, int]] = None,
     extra_m3u_texts: Optional[Iterable[str]] = None,
 ) -> Dict[str, int]:
-    """
-    Builds a dedicated playlist containing channels collected strictly from
-    Bangladeshi OTT/CDN sources (AynaOTT, JagoBD, GPCDN, Toffee, Bioscope,
-    BongoBD, T Sports, RabbitholeBD, and other BD OTT/CDN feeds), ordered by
-    source priority tier, category order, rank_score, and latency_ms.
-    Always writes the M3U file even if 0 entries match so the artifact is never missing.
-    """
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text or "", latency_lookup=latency_lookup)
     for extra_txt in (extra_m3u_texts or []):
         if extra_txt:
@@ -2673,13 +2633,6 @@ def build_all_bd_ott_playlist(
 
 
 def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
-    """
-    Returns priority tier for custom channel link selection:
-      0 -> Ayna OTT sources
-      1 -> JagoBD sources
-      2 -> GP CDN sources
-      3 -> Any other valid source
-    """
     blob = " ".join([
         str(entry.get("source_url") or ""),
         str(entry.get("url") or ""),
@@ -2692,8 +2645,6 @@ def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
     return len(CUSTOM_SOURCE_PRIORITY_TIERS)
 
 
-
-
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
     target_norm = normalize_channel_key(raw_target)
     target_core = normalize_core_channel_key(raw_target)
@@ -2702,7 +2653,6 @@ def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
 
     if not target_norm or not entry_norm:
         return False
-
     if target_norm == entry_norm:
         return True
     if target_core and entry_core and target_core == entry_core:
@@ -2832,8 +2782,6 @@ def build_custom_priority_playlist(
             if _matches_priority_name(ch, raw_target) and not _is_already_used(ch, strict_exact_only=True)
         ]
         if matched_candidates:
-            # Tier order: Ayna OTT (0) -> JagoBD (1) -> GP CDN (2) -> Other sources (3)
-            # Within the same tier, pick highest rank_score and lowest latency_ms
             best_ch = min(
                 matched_candidates,
                 key=lambda c: (
@@ -2857,7 +2805,12 @@ def build_custom_priority_playlist(
                 fb_core_n = normalize_core_channel_key(raw_target)
                 if fb_norm_u and fb_norm_u not in seen_urls:
                     _, fb_can_key, fb_qual = stage_channel_identification(raw_target, fallback_url)
-                    fb_group, _ = auto_correct_channel_category(raw_target, "Custom Fallback", fallback_url)
+                    fb_group, _ = auto_correct_channel_category(
+                        raw_target,
+                        "Custom Fallback",
+                        fallback_url,
+                        historical_category=HISTORICAL_CATEGORY_CACHE.get(fb_can_key, ""),
+                    )
                     fb_entry: Dict[str, Any] = {
                         "name": raw_target,
                         "canonical_key": fb_can_key,
@@ -2908,8 +2861,8 @@ def build_custom_priority_playlist(
         "top_custom": top_added,
         "main_rest": rest_added,
         "duplicates_skipped": skipped_dups,
+        "fallback_used": fallback_added,
     }
-    stats["fallback_used"] = fallback_added
     log(
         f"Clean Custom playlist -> {output_path}: total={stats['total']} "
         f"(top_custom={top_added}/{len(priority_names)}, fallback_used={fallback_added}, "
@@ -2925,12 +2878,6 @@ def evaluate_smart_rollback_guard(
     prev_m3u_text: str,
     new_m3u_text: str,
 ) -> Tuple[bool, Dict[str, Any]]:
-    """
-    Validates new playlist against previous good playlist across three axes:
-      1. Total entry count ratio (`MIN_KEEP_RATIO`)
-      2. Canonical channel identity retention (`MIN_IDENTITY_KEEP_RATIO`)
-      3. Category coverage retention (`MIN_CATEGORY_KEEP_RATIO`)
-    """
     _, prev_items = parse_m3u_to_channel_dicts(prev_m3u_text)
     _, new_items = parse_m3u_to_channel_dicts(new_m3u_text)
 
@@ -3107,6 +3054,14 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         },
         "failure_management": saved_failure_state.get("summary") or {},
         "channel_recovery": ch_rec_stats,
+        "dashboard_windows": {
+            k: {
+                "runs_recorded": v.get("runs_recorded", 0),
+                "avg_active_channels": v.get("avg_active_channels", 0.0),
+            }
+            for k, v in (dashboard_data.get("windows") or {}).items()
+            if isinstance(v, dict)
+        },
         "summary": {
             "discovered_candidates": len(discovered_candidates),
             "candidates_evaluated": len(probe_slice),
