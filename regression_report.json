@@ -1,0 +1,30 @@
+{
+  "passed": false,
+  "checks": {
+    "playlist_integrity": {
+      "ok": true,
+      "has_extm3u_header": true,
+      "total_entries": 5155
+    },
+    "duplicate_detection": {
+      "ok": false,
+      "duplicate_urls": 66
+    },
+    "category_accuracy": {
+      "ok": false,
+      "mismatches": [
+        "zee bangla: got=Bangladesh / Entertainment, expected=India / Entertainment"
+      ]
+    },
+    "url_security": {
+      "ok": false,
+      "insecure_count": 3
+    },
+    "backup_recovery": {
+      "ok": true,
+      "last_good_ready": true,
+      "custom_playlist_ready": true,
+      "bd_ott_playlist_ready": true
+    }
+  }
+}

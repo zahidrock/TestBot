@@ -1,0 +1,4724 @@
+{
+  "updated_at": 1797058076,
+  "updated_at_utc": "2026-12-12 06:47:56 UTC",
+  "summary": {
+    "unique_channel_identities": 155,
+    "active_channel_identities": 155,
+    "raw_verified_urls_grouped": 275,
+    "dedup_compression_ratio": 1.77
+  },
+  "channels": {
+    "0": {
+      "canonical_key": "0",
+      "channel_name": "0",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "0",
+      "status": "ACTIVE",
+      "primary_url": "https://37ed58e7.wurl.com/manifest/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/c1548b02-475c-44a6-9943-fb1d5802f64d/0.m3u8",
+      "backup_urls": [
+        "https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/96cbb825-61af-40ab-8293-a1e6f27fc1fc/0.m3u8",
+        "https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/7c8ab820-a4ad-4c48-b326-2d7bc6639cef/8bf21bf5b99a22f3267ef45b420fdd86/0.m3u8"
+      ],
+      "total_urls_found_this_run": 3,
+      "source_domains": [
+        "37ed58e7.wurl.com",
+        "ads.its-newid.net",
+        "dm5q5evajzvnz.cloudfront.net",
+        "vglivessai.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 3
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "1": {
+      "canonical_key": "1",
+      "channel_name": "1",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "1",
+      "status": "ACTIVE",
+      "primary_url": "https://37ed58e7.wurl.com/manifest/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/c1548b02-475c-44a6-9943-fb1d5802f64d/1.m3u8",
+      "backup_urls": [
+        "https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/96cbb825-61af-40ab-8293-a1e6f27fc1fc/1.m3u8"
+      ],
+      "total_urls_found_this_run": 2,
+      "source_domains": [
+        "37ed58e7.wurl.com",
+        "ads.its-newid.net",
+        "dm5q5evajzvnz.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 2
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "145": {
+      "canonical_key": "145",
+      "channel_name": "145",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "145",
+      "status": "ACTIVE",
+      "primary_url": "https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d1j2u714xk898n.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "146 audio 198800 eng iv 3 196800 video iv 3 1067600": {
+      "canonical_key": "146 audio 198800 eng iv 3 196800 video iv 3 1067600",
+      "channel_name": "146 Audio 198800 Eng Iv 3 196800 Video Iv 3 1067600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "146.audio.198800.eng.iv.3.196800.video.iv.3.1067600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec02-pop1-hlc.tv360.vn/bpk-token/nupaybpmva5alxmru57gyhqmavwr4daf/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=1067600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec02-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "146 audio 198800 eng iv 3 196800 video iv 3 1884800": {
+      "canonical_key": "146 audio 198800 eng iv 3 196800 video iv 3 1884800",
+      "channel_name": "146 Audio 198800 Eng Iv 3 196800 Video Iv 3 1884800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "146.audio.198800.eng.iv.3.196800.video.iv.3.1884800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec02-pop1-hlc.tv360.vn/bpk-token/nupaybpmva5alxmru57gyhqmavwr4daf/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=1884800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec02-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "146 audio 198800 eng iv 3 196800 video iv 3 3417600": {
+      "canonical_key": "146 audio 198800 eng iv 3 196800 video iv 3 3417600",
+      "channel_name": "146 Audio 198800 Eng Iv 3 196800 Video Iv 3 3417600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "146.audio.198800.eng.iv.3.196800.video.iv.3.3417600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec02-pop1-hlc.tv360.vn/bpk-token/nupaybpmva5alxmru57gyhqmavwr4daf/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=3417600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec02-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "146 audio 198800 eng iv 3 196800 video iv 3 5256400": {
+      "canonical_key": "146 audio 198800 eng iv 3 196800 video iv 3 5256400",
+      "channel_name": "146 Audio 198800 Eng Iv 3 196800 Video Iv 3 5256400",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "146.audio.198800.eng.iv.3.196800.video.iv.3.5256400",
+      "status": "ACTIVE",
+      "primary_url": "https://ec02-pop1-hlc.tv360.vn/bpk-token/nupaybpmva5alxmru57gyhqmavwr4daf/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=5256400.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec02-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "1473 1": {
+      "canonical_key": "1473 1",
+      "channel_name": "1473 1",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "1473.1",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1473/1473_1.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "1473 2": {
+      "canonical_key": "1473 2",
+      "channel_name": "1473 2",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "1473.2",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1473/1473_2.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "158 audio 198800 eng iv 4 196800 video iv 4 1067600": {
+      "canonical_key": "158 audio 198800 eng iv 4 196800 video iv 4 1067600",
+      "channel_name": "158 Audio 198800 Eng Iv 4 196800 Video Iv 4 1067600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "158.audio.198800.eng.iv.4.196800.video.iv.4.1067600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec05-pop1-hlc.tv360.vn/bpk-token/6emoohcyv3irztusjrt7aghhdtyrrzy4/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=1067600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec05-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "158 audio 198800 eng iv 4 196800 video iv 4 1884800": {
+      "canonical_key": "158 audio 198800 eng iv 4 196800 video iv 4 1884800",
+      "channel_name": "158 Audio 198800 Eng Iv 4 196800 Video Iv 4 1884800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "158.audio.198800.eng.iv.4.196800.video.iv.4.1884800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec05-pop1-hlc.tv360.vn/bpk-token/6emoohcyv3irztusjrt7aghhdtyrrzy4/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=1884800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec05-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "158 audio 198800 eng iv 4 196800 video iv 4 3417600": {
+      "canonical_key": "158 audio 198800 eng iv 4 196800 video iv 4 3417600",
+      "channel_name": "158 Audio 198800 Eng Iv 4 196800 Video Iv 4 3417600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "158.audio.198800.eng.iv.4.196800.video.iv.4.3417600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec05-pop1-hlc.tv360.vn/bpk-token/6emoohcyv3irztusjrt7aghhdtyrrzy4/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=3417600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec05-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "158 audio 198800 eng iv 4 196800 video iv 4 5256400": {
+      "canonical_key": "158 audio 198800 eng iv 4 196800 video iv 4 5256400",
+      "channel_name": "158 Audio 198800 Eng Iv 4 196800 Video Iv 4 5256400",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "158.audio.198800.eng.iv.4.196800.video.iv.4.5256400",
+      "status": "ACTIVE",
+      "primary_url": "https://ec05-pop1-hlc.tv360.vn/bpk-token/6emoohcyv3irztusjrt7aghhdtyrrzy4/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=5256400.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec05-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "166 audio 214835 und 214800 video 1064800": {
+      "canonical_key": "166 audio 214835 und 214800 video 1064800",
+      "channel_name": "166 Audio 214835 Und 214800 Video 1064800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "166.audio.214835.und.214800.video.1064800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec04-pop1-hlc.tv360.vn/bpk-token/pnh4osts7dyuuu66nqyxut6hjj5u7r2k/bpk-tv/166/output/166-audio_214835_und=214800-video=1064800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec04-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "166 audio 214835 und 214800 video 1882000": {
+      "canonical_key": "166 audio 214835 und 214800 video 1882000",
+      "channel_name": "166 Audio 214835 Und 214800 Video 1882000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "166.audio.214835.und.214800.video.1882000",
+      "status": "ACTIVE",
+      "primary_url": "https://ec04-pop1-hlc.tv360.vn/bpk-token/pnh4osts7dyuuu66nqyxut6hjj5u7r2k/bpk-tv/166/output/166-audio_214835_und=214800-video=1882000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec04-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "166 audio 214835 und 214800 video 3414800": {
+      "canonical_key": "166 audio 214835 und 214800 video 3414800",
+      "channel_name": "166 Audio 214835 Und 214800 Video 3414800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "166.audio.214835.und.214800.video.3414800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec04-pop1-hlc.tv360.vn/bpk-token/pnh4osts7dyuuu66nqyxut6hjj5u7r2k/bpk-tv/166/output/166-audio_214835_und=214800-video=3414800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec04-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "1708767": {
+      "canonical_key": "1708767",
+      "channel_name": "1708767",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "1708767",
+      "status": "ACTIVE",
+      "primary_url": "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/5179d6e5-8231-4b66-bf7e-b2c72cb21011:MRN2/variant/e9636fcc83b2a21b94fc9e738091aa8f/bandwidth/1708767.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "dai.google.com",
+        "origin.dpsgo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "2": {
+      "canonical_key": "2",
+      "channel_name": "2",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "2",
+      "status": "ACTIVE",
+      "primary_url": "https://37ed58e7.wurl.com/manifest/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/c1548b02-475c-44a6-9943-fb1d5802f64d/2.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "37ed58e7.wurl.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "227 1": {
+      "canonical_key": "227 1",
+      "channel_name": "227 1",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "227.1",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/227/227_1.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "227 2": {
+      "canonical_key": "227 2",
+      "channel_name": "227 2",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "227.2",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/227/227_2.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "234 audio 198800 eng iv 1 196800 video iv 1 1067600": {
+      "canonical_key": "234 audio 198800 eng iv 1 196800 video iv 1 1067600",
+      "channel_name": "234 Audio 198800 Eng Iv 1 196800 Video Iv 1 1067600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "234.audio.198800.eng.iv.1.196800.video.iv.1.1067600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec05-pop1-hlc.tv360.vn/bpk-token/2tl62mywmhnthjs2izenlv7ngpknp3jt/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1067600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec05-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "234 audio 198800 eng iv 1 196800 video iv 1 1884800": {
+      "canonical_key": "234 audio 198800 eng iv 1 196800 video iv 1 1884800",
+      "channel_name": "234 Audio 198800 Eng Iv 1 196800 Video Iv 1 1884800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "234.audio.198800.eng.iv.1.196800.video.iv.1.1884800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec05-pop1-hlc.tv360.vn/bpk-token/2tl62mywmhnthjs2izenlv7ngpknp3jt/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1884800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec05-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "234 audio 198800 eng iv 1 196800 video iv 1 3417600": {
+      "canonical_key": "234 audio 198800 eng iv 1 196800 video iv 1 3417600",
+      "channel_name": "234 Audio 198800 Eng Iv 1 196800 Video Iv 1 3417600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "234.audio.198800.eng.iv.1.196800.video.iv.1.3417600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec05-pop1-hlc.tv360.vn/bpk-token/2tl62mywmhnthjs2izenlv7ngpknp3jt/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=3417600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec05-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "234 audio 198800 eng iv 1 196800 video iv 1 5256400": {
+      "canonical_key": "234 audio 198800 eng iv 1 196800 video iv 1 5256400",
+      "channel_name": "234 Audio 198800 Eng Iv 1 196800 Video Iv 1 5256400",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "234.audio.198800.eng.iv.1.196800.video.iv.1.5256400",
+      "status": "ACTIVE",
+      "primary_url": "https://ec05-pop1-hlc.tv360.vn/bpk-token/2tl62mywmhnthjs2izenlv7ngpknp3jt/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=5256400.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec05-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "24h main dvr": {
+      "canonical_key": "24h main dvr",
+      "channel_name": "24h Main Dvr",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "24h.main.dvr",
+      "status": "ACTIVE",
+      "primary_url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "rtvelivestream.rtve.es"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "24h main dvr 360": {
+      "canonical_key": "24h main dvr 360",
+      "channel_name": "24h Main Dvr 360",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "24h.main.dvr.360",
+      "status": "ACTIVE",
+      "primary_url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr_360.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "rtvelivestream.rtve.es"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "24h main dvr 576": {
+      "canonical_key": "24h main dvr 576",
+      "channel_name": "24h Main Dvr 576",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "24h.main.dvr.576",
+      "status": "ACTIVE",
+      "primary_url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr_576.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "rtvelivestream.rtve.es"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "24h main dvr 720": {
+      "canonical_key": "24h main dvr 720",
+      "channel_name": "24h Main Dvr 720",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "24h.main.dvr.720",
+      "status": "ACTIVE",
+      "primary_url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr_720.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "rtvelivestream.rtve.es"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "263 audio 198800 eng iv 2 196800 video iv 2 1067600": {
+      "canonical_key": "263 audio 198800 eng iv 2 196800 video iv 2 1067600",
+      "channel_name": "263 Audio 198800 Eng Iv 2 196800 Video Iv 2 1067600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "263.audio.198800.eng.iv.2.196800.video.iv.2.1067600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec04-pop1-hlc.tv360.vn/bpk-token/zt5t4o4vjqedxd36svam36z6hpgpwpr3/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=1067600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec04-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "263 audio 198800 eng iv 2 196800 video iv 2 1884800": {
+      "canonical_key": "263 audio 198800 eng iv 2 196800 video iv 2 1884800",
+      "channel_name": "263 Audio 198800 Eng Iv 2 196800 Video Iv 2 1884800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "263.audio.198800.eng.iv.2.196800.video.iv.2.1884800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec04-pop1-hlc.tv360.vn/bpk-token/zt5t4o4vjqedxd36svam36z6hpgpwpr3/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=1884800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec04-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "263 audio 198800 eng iv 2 196800 video iv 2 3417600": {
+      "canonical_key": "263 audio 198800 eng iv 2 196800 video iv 2 3417600",
+      "channel_name": "263 Audio 198800 Eng Iv 2 196800 Video Iv 2 3417600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "263.audio.198800.eng.iv.2.196800.video.iv.2.3417600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec04-pop1-hlc.tv360.vn/bpk-token/zt5t4o4vjqedxd36svam36z6hpgpwpr3/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=3417600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec04-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "263 audio 198800 eng iv 2 196800 video iv 2 5256400": {
+      "canonical_key": "263 audio 198800 eng iv 2 196800 video iv 2 5256400",
+      "channel_name": "263 Audio 198800 Eng Iv 2 196800 Video Iv 2 5256400",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "263.audio.198800.eng.iv.2.196800.video.iv.2.5256400",
+      "status": "ACTIVE",
+      "primary_url": "https://ec04-pop1-hlc.tv360.vn/bpk-token/zt5t4o4vjqedxd36svam36z6hpgpwpr3/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=5256400.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec04-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "2797688": {
+      "canonical_key": "2797688",
+      "channel_name": "2797688",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "2797688",
+      "status": "ACTIVE",
+      "primary_url": "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/5179d6e5-8231-4b66-bf7e-b2c72cb21011:MRN2/variant/caed426a5910ba3b92d4f692e9bdb5c2/bandwidth/2797688.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "dai.google.com",
+        "origin.dpsgo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "3": {
+      "canonical_key": "3",
+      "channel_name": "3",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "3",
+      "status": "ACTIVE",
+      "primary_url": "https://37ed58e7.wurl.com/manifest/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/c1548b02-475c-44a6-9943-fb1d5802f64d/3.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "37ed58e7.wurl.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "346 audio 208000 eng iv 5 206000 video iv 5 1067600": {
+      "canonical_key": "346 audio 208000 eng iv 5 206000 video iv 5 1067600",
+      "channel_name": "346 Audio 208000 Eng Iv 5 206000 Video Iv 5 1067600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "346.audio.208000.eng.iv.5.206000.video.iv.5.1067600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec02-pop1-hlc.tv360.vn/bpk-token/blh2oufwpgiva62hbqvqxt5hkafm7j2q/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=1067600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec02-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "346 audio 208000 eng iv 5 206000 video iv 5 1884800": {
+      "canonical_key": "346 audio 208000 eng iv 5 206000 video iv 5 1884800",
+      "channel_name": "346 Audio 208000 Eng Iv 5 206000 Video Iv 5 1884800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "346.audio.208000.eng.iv.5.206000.video.iv.5.1884800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec02-pop1-hlc.tv360.vn/bpk-token/blh2oufwpgiva62hbqvqxt5hkafm7j2q/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=1884800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec02-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "346 audio 208000 eng iv 5 206000 video iv 5 3417600": {
+      "canonical_key": "346 audio 208000 eng iv 5 206000 video iv 5 3417600",
+      "channel_name": "346 Audio 208000 Eng Iv 5 206000 Video Iv 5 3417600",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "346.audio.208000.eng.iv.5.206000.video.iv.5.3417600",
+      "status": "ACTIVE",
+      "primary_url": "https://ec02-pop1-hlc.tv360.vn/bpk-token/blh2oufwpgiva62hbqvqxt5hkafm7j2q/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=3417600.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec02-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "346 audio 208000 eng iv 5 206000 video iv 5 5256400": {
+      "canonical_key": "346 audio 208000 eng iv 5 206000 video iv 5 5256400",
+      "channel_name": "346 Audio 208000 Eng Iv 5 206000 Video Iv 5 5256400",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "346.audio.208000.eng.iv.5.206000.video.iv.5.5256400",
+      "status": "ACTIVE",
+      "primary_url": "https://ec02-pop1-hlc.tv360.vn/bpk-token/blh2oufwpgiva62hbqvqxt5hkafm7j2q/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=5256400.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec02-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "352": {
+      "canonical_key": "352",
+      "channel_name": "352",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "352",
+      "status": "ACTIVE",
+      "primary_url": "https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cc-hqw8u5r1nshjc.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "4": {
+      "canonical_key": "4",
+      "channel_name": "4",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "4",
+      "status": "ACTIVE",
+      "primary_url": "https://37ed58e7.wurl.com/manifest/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/c1548b02-475c-44a6-9943-fb1d5802f64d/4.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "37ed58e7.wurl.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "423 audio 214835 eng iv 2 214800 video iv 2 1064800": {
+      "canonical_key": "423 audio 214835 eng iv 2 214800 video iv 2 1064800",
+      "channel_name": "423 Audio 214835 Eng Iv 2 214800 Video Iv 2 1064800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "423.audio.214835.eng.iv.2.214800.video.iv.2.1064800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec03-pop1-hlc.tv360.vn/bpk-token/6s74mvx4bdyfmkjunuw7lp6gk32l7rsw/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=1064800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec03-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "423 audio 214835 eng iv 2 214800 video iv 2 1882000": {
+      "canonical_key": "423 audio 214835 eng iv 2 214800 video iv 2 1882000",
+      "channel_name": "423 Audio 214835 Eng Iv 2 214800 Video Iv 2 1882000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "423.audio.214835.eng.iv.2.214800.video.iv.2.1882000",
+      "status": "ACTIVE",
+      "primary_url": "https://ec03-pop1-hlc.tv360.vn/bpk-token/6s74mvx4bdyfmkjunuw7lp6gk32l7rsw/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=1882000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec03-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "423 audio 214835 eng iv 2 214800 video iv 2 3414800": {
+      "canonical_key": "423 audio 214835 eng iv 2 214800 video iv 2 3414800",
+      "channel_name": "423 Audio 214835 Eng Iv 2 214800 Video Iv 2 3414800",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "423.audio.214835.eng.iv.2.214800.video.iv.2.3414800",
+      "status": "ACTIVE",
+      "primary_url": "https://ec03-pop1-hlc.tv360.vn/bpk-token/6s74mvx4bdyfmkjunuw7lp6gk32l7rsw/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=3414800.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec03-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "423 audio 214835 eng iv 2 214800 video iv 2 5254000": {
+      "canonical_key": "423 audio 214835 eng iv 2 214800 video iv 2 5254000",
+      "channel_name": "423 Audio 214835 Eng Iv 2 214800 Video Iv 2 5254000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "423.audio.214835.eng.iv.2.214800.video.iv.2.5254000",
+      "status": "ACTIVE",
+      "primary_url": "https://ec03-pop1-hlc.tv360.vn/bpk-token/6s74mvx4bdyfmkjunuw7lp6gk32l7rsw/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=5254000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ec03-pop1-hlc.tv360.vn",
+        "freem3u.xyz"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "485826": {
+      "canonical_key": "485826",
+      "channel_name": "485826",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "485826",
+      "status": "ACTIVE",
+      "primary_url": "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/5179d6e5-8231-4b66-bf7e-b2c72cb21011:MRN2/variant/b56b80c30d640bfc387e3d10910e3ae0/bandwidth/485826.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "dai.google.com",
+        "origin.dpsgo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "4941004": {
+      "canonical_key": "4941004",
+      "channel_name": "4941004",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "4941004",
+      "status": "ACTIVE",
+      "primary_url": "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/5179d6e5-8231-4b66-bf7e-b2c72cb21011:MRN2/variant/abc7c8d468ab86748487f3d13e54b77e/bandwidth/4941004.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "dai.google.com",
+        "origin.dpsgo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "969 1": {
+      "canonical_key": "969 1",
+      "channel_name": "969 1",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "969.1",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/969/969_1.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "969 2": {
+      "canonical_key": "969 2",
+      "channel_name": "969 2",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "969.2",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/969/969_2.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "993 1": {
+      "canonical_key": "993 1",
+      "channel_name": "993 1",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "993.1",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/993/993_1.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "993 2": {
+      "canonical_key": "993 2",
+      "channel_name": "993 2",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "993.2",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/993/993_2.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "9x jalwa": {
+      "canonical_key": "9x jalwa",
+      "channel_name": "9X Jalwa (Backup 3)",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Hindi",
+      "category": "India / Entertainment",
+      "epg_id": "9x.jalwa",
+      "status": "ACTIVE",
+      "primary_url": "https://fta.ektv.in/live/161/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "fta.ektv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "9x tashan": {
+      "canonical_key": "9x tashan",
+      "channel_name": "9X Tashan (Backup 2)",
+      "alternative_names": [
+        "9X Tashan (Backup 3)"
+      ],
+      "country": "INTL",
+      "language": "Hindi",
+      "category": "India / Entertainment",
+      "epg_id": "9x.tashan",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1613/master.m3u8",
+      "backup_urls": [
+        "https://fta.ektv.in/live/178/master.m3u8"
+      ],
+      "total_urls_found_this_run": 2,
+      "source_domains": [
+        "cdn.pishow.tv",
+        "fta.ektv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 2
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "9xm": {
+      "canonical_key": "9xm",
+      "channel_name": "9XM",
+      "alternative_names": [
+        "9XM (Backup 4)",
+        "9XM (Backup 5)",
+        "9XM (Backup 6)",
+        "9XM (Backup 3)"
+      ],
+      "country": "IN",
+      "language": "Hindi",
+      "category": "India / Hindi Music",
+      "epg_id": "9xm",
+      "status": "ACTIVE",
+      "primary_url": "https://wiselp.wiseplayout.com/9XM/HD1080/HD1080.m3u8",
+      "backup_urls": [
+        "http://103.175.73.12:8080/live/155/155_0.m3u8",
+        "https://fta.ektv.in/live/155/master.m3u8",
+        "https://streams.tangotv.in/9XM/ORIGIN/index.m3u8",
+        "https://cc-706183qeo55ez.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-706183qeo55ez/DIYC/PMSL/9X/9XMusic_IN/9XMusic_IN.m3u8"
+      ],
+      "total_urls_found_this_run": 5,
+      "source_domains": [
+        "103.175.73.12",
+        "cc-706183qeo55ez.akamaized.net",
+        "fta.ektv.in",
+        "streams.tangotv.in",
+        "wiselp.wiseplayout.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 5
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "aclco": {
+      "canonical_key": "aclco",
+      "channel_name": "Aclco",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "aclco",
+      "status": "ACTIVE",
+      "primary_url": "https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "bbb-aclco-victoryplus.otteravision.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "africanews fr avc1 2000000 6 mp4a 143200 fra 15": {
+      "canonical_key": "africanews fr avc1 2000000 6 mp4a 143200 fra 15",
+      "channel_name": "Africanews Fr Avc1 2000000 6 Mp4a 143200 Fra 15",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "africanews.fr.avc1.2000000.6.mp4a.143200.fra.15",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/africanews-fr-avc1_2000000=6-mp4a_143200_fra=15.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn-euronews.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "africanews fr avc1 250000 1 mp4a 143200 fra 15": {
+      "canonical_key": "africanews fr avc1 250000 1 mp4a 143200 fra 15",
+      "channel_name": "Africanews Fr Avc1 250000 1 Mp4a 143200 Fra 15",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "africanews.fr.avc1.250000.1.mp4a.143200.fra.15",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/africanews-fr-avc1_250000=1-mp4a_143200_fra=15.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn-euronews.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "africanews fr avc1 3300000 7 mp4a 143200 fra 15": {
+      "canonical_key": "africanews fr avc1 3300000 7 mp4a 143200 fra 15",
+      "channel_name": "Africanews Fr Avc1 3300000 7 Mp4a 143200 Fra 15",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "africanews.fr.avc1.3300000.7.mp4a.143200.fra.15",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/africanews-fr-avc1_3300000=7-mp4a_143200_fra=15.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn-euronews.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "africanews fr avc1 360000 3 mp4a 143200 fra 15": {
+      "canonical_key": "africanews fr avc1 360000 3 mp4a 143200 fra 15",
+      "channel_name": "Africanews Fr Avc1 360000 3 Mp4a 143200 Fra 15",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "africanews.fr.avc1.360000.3.mp4a.143200.fra.15",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/africanews-fr-avc1_360000=3-mp4a_143200_fra=15.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn-euronews.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "africanews fr avc1 480000 4 mp4a 143200 fra 15": {
+      "canonical_key": "africanews fr avc1 480000 4 mp4a 143200 fra 15",
+      "channel_name": "Africanews Fr Avc1 480000 4 Mp4a 143200 Fra 15",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "africanews.fr.avc1.480000.4.mp4a.143200.fra.15",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/africanews-fr-avc1_480000=4-mp4a_143200_fra=15.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn-euronews.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "africanews fr avc1 900000 5 mp4a 143200 fra 15": {
+      "canonical_key": "africanews fr avc1 900000 5 mp4a 143200 fra 15",
+      "channel_name": "Africanews Fr Avc1 900000 5 Mp4a 143200 Fra 15",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "africanews.fr.avc1.900000.5.mp4a.143200.fra.15",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/africanews-fr-avc1_900000=5-mp4a_143200_fra=15.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn-euronews.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "allo": {
+      "canonical_key": "allo",
+      "channel_name": "Allo",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "allo",
+      "status": "ACTIVE",
+      "primary_url": "https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d1yl6bf4hrzbr0.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "aspor": {
+      "canonical_key": "aspor",
+      "channel_name": "Aspor",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "aspor",
+      "status": "ACTIVE",
+      "primary_url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "rnttwmjcin.turknet.ercdn.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "atg kanal 15 02a rr": {
+      "canonical_key": "atg kanal 15 02a rr",
+      "channel_name": "Atg Kanal 15 02a Rr",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "atg.kanal.15.02a.rr",
+      "status": "ACTIVE",
+      "primary_url": "https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "kanal75xto-llhls.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "bein sports xtra espanol": {
+      "canonical_key": "bein sports xtra espanol",
+      "channel_name": "Bein Sports Xtra Espanol",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "Sports",
+      "epg_id": "bein.sports.xtra.espanol",
+      "status": "ACTIVE",
+      "primary_url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "dc1644a9jazgj.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "billi": {
+      "canonical_key": "billi",
+      "channel_name": "Billi",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "Sports",
+      "epg_id": "billi",
+      "status": "ACTIVE",
+      "primary_url": "https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "pb-wm04vonaerv0k.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "c1cd2ed0 3b2b 4c25 af98 a7fb0b1eb130": {
+      "canonical_key": "c1cd2ed0 3b2b 4c25 af98 a7fb0b1eb130",
+      "channel_name": "C1cd2ed0 3b2b 4c25 Af98 A7fb0b1eb130",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "c1cd2ed0.3b2b.4c25.af98.a7fb0b1eb130",
+      "status": "ACTIVE",
+      "primary_url": "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "restream.pdtvhd.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "chunklist b1000000": {
+      "canonical_key": "chunklist b1000000",
+      "channel_name": "Chunklist B1000000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "chunklist.b1000000",
+      "status": "ACTIVE",
+      "primary_url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/chunklist_b1000000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "janya-digimix.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "chunklist b1500000": {
+      "canonical_key": "chunklist b1500000",
+      "channel_name": "Chunklist B1500000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "chunklist.b1500000",
+      "status": "ACTIVE",
+      "primary_url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/chunklist_b1500000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "janya-digimix.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "chunklist b1928000": {
+      "canonical_key": "chunklist b1928000",
+      "channel_name": "Chunklist B1928000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "chunklist.b1928000",
+      "status": "ACTIVE",
+      "primary_url": "https://yuppnimrestreammum.akamaized.net/181224/smil:aradanatv.smil/hdntl=exp=1797144496~acl=%2f*~data=hdntl~hmac=825e428d05855fdc18075bca6502fdcac976b5ccdc3b0373235864025c73847b/chunklist_b1928000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "yuppnimrestreammum.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "chunklist b2000000": {
+      "canonical_key": "chunklist b2000000",
+      "channel_name": "Chunklist B2000000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "chunklist.b2000000",
+      "status": "ACTIVE",
+      "primary_url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/chunklist_b2000000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "janya-digimix.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "chunklist b400000": {
+      "canonical_key": "chunklist b400000",
+      "channel_name": "Chunklist B400000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "chunklist.b400000",
+      "status": "ACTIVE",
+      "primary_url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/chunklist_b400000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "janya-digimix.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "chunklist b664000": {
+      "canonical_key": "chunklist b664000",
+      "channel_name": "Chunklist B664000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "chunklist.b664000",
+      "status": "ACTIVE",
+      "primary_url": "https://yuppnimrestreammum.akamaized.net/181224/smil:aradanatv.smil/hdntl=exp=1797144496~acl=%2f*~data=hdntl~hmac=825e428d05855fdc18075bca6502fdcac976b5ccdc3b0373235864025c73847b/chunklist_b664000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "yuppnimrestreammum.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "chunks": {
+      "canonical_key": "chunks",
+      "channel_name": "Chunks",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "chunks",
+      "status": "ACTIVE",
+      "primary_url": "https://livetv.tarangplus.in/alankar-origin/live/alankar-origin/live_720p/chunks.m3u8",
+      "backup_urls": [
+        "https://a-cdn.herringnetwork.com/affiliate/awee/live/awee_1080p/chunks.m3u8",
+        "https://a-cdn.herringnetwork.com/affiliate/awee/live/awee_720p/chunks.m3u8",
+        "https://a-cdn.herringnetwork.com/affiliate/awee/live/awee_480p/chunks.m3u8",
+        "https://livetv.tarangplus.in/alankar-origin/live/alankar-origin/live_360p/chunks.m3u8",
+        "https://livetv.tarangplus.in/alankar-origin/live/alankar-origin/live_240p/chunks.m3u8"
+      ],
+      "total_urls_found_this_run": 6,
+      "source_domains": [
+        "a-cdn.herringnetwork.com",
+        "livetv.tarangplus.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 6
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "cinedios": {
+      "canonical_key": "cinedios",
+      "channel_name": "Cinedios",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "cinedios",
+      "status": "ACTIVE",
+      "primary_url": "https://canal.mediaserver.com.co/live/cinedios.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "canal.mediaserver.com.co"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "cinefriki es": {
+      "canonical_key": "cinefriki es",
+      "channel_name": "Cinefriki Es",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "cinefriki.es",
+      "status": "ACTIVE",
+      "primary_url": "https://d2mr4fu91mjx9m.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rb0tx75ojbc5u/CineFriki_ES.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d2mr4fu91mjx9m.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "cinewestern es": {
+      "canonical_key": "cinewestern es",
+      "channel_name": "Cinewestern Es",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "cinewestern.es",
+      "status": "ACTIVE",
+      "primary_url": "https://d2nq34q0i1r3la.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-awohw8g217ho8/CineWestern_ES.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d2nq34q0i1r3la.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "colors": {
+      "canonical_key": "colors",
+      "channel_name": "Colors Bangla (Backup 1)",
+      "alternative_names": [],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "colors",
+      "status": "ACTIVE",
+      "primary_url": "http://mag.diamondtv.one:80/live/unur/rtdVDBNG2z/25088.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "185.217.39.138",
+        "mag.diamondtv.one"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "colors bangla": {
+      "canonical_key": "colors bangla",
+      "channel_name": "Colors Bangla",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "Bengali",
+      "category": "India / Entertainment",
+      "epg_id": "colors.bangla",
+      "status": "ACTIVE",
+      "primary_url": "http://103.16.24.4:8083/12.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "103.16.24.4"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "dd": {
+      "canonical_key": "dd",
+      "channel_name": "DD Bangla",
+      "alternative_names": [
+        "DD Bangla (Backup 1)",
+        "DD Bangla (Backup 2)",
+        "DD Bangla (Backup 4)",
+        "DD Bangla (Backup 6)"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "dd",
+      "status": "ACTIVE",
+      "primary_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8",
+      "backup_urls": [
+        "https://iptvlive.ahmed-bd-org.workers.dev/dd-bangla-1/index.m3u8",
+        "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index.m3u8",
+        "http://103.175.73.12:8080/live/197/197_0.m3u8",
+        "https://fta.ektv.in/live/197/master.m3u8"
+      ],
+      "total_urls_found_this_run": 5,
+      "source_domains": [
+        "103.175.73.12",
+        "d3qs3d2rkhfqrt.cloudfront.net",
+        "fta.ektv.in",
+        "iptvlive.ahmed-bd-org.workers.dev"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 5
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "dhoom music": {
+      "canonical_key": "dhoom music",
+      "channel_name": "Dhoom Music",
+      "alternative_names": [
+        "Dhoom Music Bangla",
+        "Dhoom Music (Backup 2)",
+        "Dhoom Music Bangla (Backup 1)"
+      ],
+      "country": "BD",
+      "language": "English",
+      "category": "English / Music",
+      "epg_id": "dhoom.music",
+      "status": "ACTIVE",
+      "primary_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:dhoom.smil/playlist.m3u8",
+      "backup_urls": [
+        "http://103.175.73.12:8080/live/378/378_0.m3u8",
+        "https://fta.ektv.in/live/378/master.m3u8",
+        "https://mumt06.tangotv.in/qYyB8fXVDHOOMMUSIC/index.m3u8"
+      ],
+      "total_urls_found_this_run": 4,
+      "source_domains": [
+        "103.175.73.12",
+        "da86m1sqpm3o0.cloudfront.net",
+        "fta.ektv.in",
+        "mumt06.tangotv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 4
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "diemasport": {
+      "canonical_key": "diemasport",
+      "channel_name": "Diemasport",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "diemasport",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.bulgariatv.workers.dev/diemasport.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.bulgariatv.workers.dev"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "e2cb3629 c1a2 495b b43a 9eb386f04ed8": {
+      "canonical_key": "e2cb3629 c1a2 495b b43a 9eb386f04ed8",
+      "channel_name": "E2cb3629 C1a2 495b B43a 9eb386f04ed8",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "e2cb3629.c1a2.495b.b43a.9eb386f04ed8",
+      "status": "ACTIVE",
+      "primary_url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "webstream.multistream.it"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "enteer ten": {
+      "canonical_key": "enteer ten",
+      "channel_name": "Enteer Ten Bangla",
+      "alternative_names": [],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "enteer.ten",
+      "status": "ACTIVE",
+      "primary_url": "https://live-bangla.akamaized.net/liveabr/pub-iobanglakp3sff/live_240p/chunks.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "live-bangla.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "espntheocho": {
+      "canonical_key": "espntheocho",
+      "channel_name": "Espntheocho",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "Sports",
+      "epg_id": "espntheocho",
+      "status": "ACTIVE",
+      "primary_url": "https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d3b6q2ou5kp8ke.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "goldmines": {
+      "canonical_key": "goldmines",
+      "channel_name": "Goldmines",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Hindi",
+      "category": "India / Entertainment",
+      "epg_id": "goldmines",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1459/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "goldmines movies": {
+      "canonical_key": "goldmines movies",
+      "channel_name": "Goldmines Movies",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Hindi",
+      "category": "India / Entertainment",
+      "epg_id": "goldmines.movies",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1461/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "golf": {
+      "canonical_key": "golf",
+      "channel_name": "Golf",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "Sports",
+      "epg_id": "golf",
+      "status": "ACTIVE",
+      "primary_url": "https://30a-tv.com/feeds/vidaa/golf.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "30a-tv.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "high news": {
+      "canonical_key": "high news",
+      "channel_name": "High News",
+      "alternative_names": [
+        "High News (Backup 1)"
+      ],
+      "country": "BD",
+      "language": "English",
+      "category": "English / News",
+      "epg_id": "high.news",
+      "status": "ACTIVE",
+      "primary_url": "http://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE.m3u8",
+      "backup_urls": [
+        "https://highmedia.livebox.co.in/HIGHNEWShls/LIVE.m3u8"
+      ],
+      "total_urls_found_this_run": 2,
+      "source_domains": [
+        "highmedia.livebox.co.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 2
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "index": {
+      "canonical_key": "index",
+      "channel_name": "Index HD",
+      "alternative_names": [
+        "Index"
+      ],
+      "country": "IN",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "index",
+      "status": "ACTIVE",
+      "primary_url": "https://mcncdndigital.com/WorldPunjabiTV/livestream/720p/index.m3u8?s=815581614283f9d510d09f74",
+      "backup_urls": [
+        "https://mcncdndigital.com/WorldPunjabiTV/livestream/source/index.m3u8?s=815581614283f9d510d09f74",
+        "https://mcncdndigital.com/WorldPunjabiTV/livestream/504p/index.m3u8?s=815581614283f9d510d09f74",
+        "https://amg01415-waterbearnetwor-waterbear-samsungnl-dkx60.amagi.tv/ts-eu-w1-n2/playlist/amg01415-waterbearnetwor-waterbear-samsungnl/cb5735007971619098c83f78d2f34982847b3dcb0e6c886470af4a9765d97800dbe8ae84ae5b910c4c9e1fc061017d360439cd1dd56c49c1da63b820743c4b21fdcde00080dd0d0cb1df11292ca36265299a7369cc350f7bd2ec5a2f803ebe764c53cb017c593f88f258ae774cc59e0a957f39e8fc8b307b24455a9c5a43e6a64cb7ffb50b44d96df0b2011e90794dfa83439fd501b2d481598312807ef14694c0a5dfda11d0e4c159816f639f943a581facb33bfefc53bfce9f6d79af6529521b4694dbf99c601df68ac7c19a85a6916aed07c6c9048c6525b2039935e47aea39ec612f863f2368407b02c11b84bdc352a4651eb4b25b7f5c9c6bfeb0e0de7233bafe1d7b46ce62e2ef4a529fd0c40e8dcf1997f976cbe429550fc99f41948aa1c3c184cd1bcc6b9a9cb4af344c18375f429e0bf6d32dfa39cd74adf91623774450e2cf0693c88a08702a64aeb473f85f5bb5d280869f293ec96b1413a843d1490a61c97b3d2fb463a9d46c22d9663984333ce9517ad511abf67fa3d5ae8f6c0cbcd0c34de87cafe45aa0912c9d2d6d094ce3886f35236b72dfe96a084a09e04df6dcc7e4374440dbfec3facf442b455e33571f80f6e86091ed917a4bf6a0f09af3cc76778ae5a15d767ec4eadf30a1b597a88c/136/960x540_2428800/index.m3u8",
+        "https://samsungau-rialtosamsungaustralia-al2rg.amagi.tv/ts-eu-w1-n2/playlist/samsungau-rialtosamsungaustralia/cb5735007971619098c83f78d2f34982847b3dcb0e6c886470af4a9765d97800dbe8ae84ae5b910c4c9e1fc061017d360439cd1dd56c49c1da63b820743c4b21fdcde00080dd0d0cb1df11292ca36265299a7369cc350f7bd2ec5a2f803ebe764c53cb017c593f88f258ae774cc59e0a957f39e8fc8b307b24455a9c5a43e6a64cb7ffb458408968f3b3011e90794dfa83439fd501b2d2d35f83178424f1479490a2ddd44283e4c159816f639f943a581facb33bfefc53bfce9f6d79af6529521b4694dbf99c601df68ac7c19a85a6916aed07c6c9048c6525b2039935e47aea39ec612f863f2368407b02c11b84bdc352a4651eb4b25b7f5c9c6bfeb0e0de7233bafe1d7b46ce62e2ef4a529fd0c40e8dcf1997f976cbe429550fc99f41948aa1c3c184cd1bcc6b9a9cb4af344c18375f429e0bf6d32dfa39cd74adf91623774450e2cf0693c88a08702a64aeb473f85f5bb5d280869f293ec96b1413a843d1490a61c97b3d2fb463a9d46c22d9663984333ce9517ad511abf67fa3d5ae8f6c0cbcd0c34de87cafe45aa0912c9d2d6d094ce3886f35236b72dfe96a084a09e04df6dcc7e4374440dbfec3facf442b455e33571f80f6e86091ed917948f6a0f79af3cc763f24ffc403bfca619875bda3fc7e74eb/105/1280x720_3572800/index.m3u8",
+        "https://amg01415-waterbearnetwor-waterbear-samsungnl-dkx60.amagi.tv/ts-eu-w1-n2/playlist/amg01415-waterbearnetwor-waterbear-samsungnl/cb5735007971619098c83f78d2f34982847b3dcb0e6c886470af4a9765d97800dbe8ae84ae5b910c4c9e1fc061017d360439cd1dd56c49c1da63b820743c4b21fdcde00080dd0d0cb1df11292ca36265299a7369cc350f7bd2ec5a2f803ebe764c53cb017c593f88f258ae774cc59e0a957f39e8fc8b307b24455a9c5a43e6a64cb7ffb50b44d96df0b2011e90794dfa83439fd501b2d481598312807ef14694c0a5dfda11d0e4c159816f639f943a581facb33bfefc53bfce9f6d79af6529521b4694dbf99c601df68ac7c19a85a6916aed07c6c9048c6525b2039935e47aea39ec612f863f2368407b02c11b84bdc352a4651eb4b25b7f5c9c6bfeb0e0de7233bafe1d7b46ce62e2ef4a529fd0c40e8dcf1997f976cbe429550fc99f41948aa1c3c184cd1bcc6b9a9cb4af344c18375f429e0bf6d32dfa39cd74adf91623774450e2cf0693c88a08702a64aeb473f85f5bb5d280869f293ec96b1413a843d1490a61c97b3d2fb463a9d46c22d9663984333ce9517ad511abf67fa3d5ae8f6c0cbcd0c34de87cafe45aa0912c9d2d6d094ce3886f35236b72dfe96a084a09e04df6dcc7e4374440dbfec3facf442b455e33571f80f6e86091ed917a4bf6a0f09af3cc76778ae5a15d767ec4eadf30a1b597a88c/136/1280x720_3572800/index.m3u8"
+      ],
+      "total_urls_found_this_run": 17,
+      "source_domains": [
+        "amg01412-xiaomiasia-abpananda-xiaomi-lzyzw.amagi.tv",
+        "amg01412-xiaomiasia-zeenews-xiaomi-nkeug.amagi.tv",
+        "amg01415-waterbearnetwor-waterbear-samsungnl-dkx60.amagi.tv",
+        "cdn-ue1-prod.tsv2.amagi.tv",
+        "mcncdndigital.com",
+        "samsungau-rialtosamsungaustralia-al2rg.amagi.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 17
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "index 1": {
+      "canonical_key": "index 1",
+      "channel_name": "Index 1",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "index.1",
+      "status": "ACTIVE",
+      "primary_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index_1.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d2lk5u59tns74c.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "index 2": {
+      "canonical_key": "index 2",
+      "channel_name": "Index 2",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "index.2",
+      "status": "ACTIVE",
+      "primary_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index_2.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d2lk5u59tns74c.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "index 3": {
+      "canonical_key": "index 3",
+      "channel_name": "Index 3",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "index.3",
+      "status": "ACTIVE",
+      "primary_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index_3.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d2lk5u59tns74c.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "iqra": {
+      "canonical_key": "iqra",
+      "channel_name": "Iqra Bangla",
+      "alternative_names": [
+        "Iqra Bangla (Backup 1)"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "iqra",
+      "status": "ACTIVE",
+      "primary_url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/iqrabanglatvoffice.stream/live-orgin/iqrabanglatvoffice.stream/chunks.m3u8",
+      "backup_urls": [
+        "https://cd198.anystream.uk:9092/iqapp/iq53la/chunks.m3u8"
+      ],
+      "total_urls_found_this_run": 2,
+      "source_domains": [
+        "app.ncare.live",
+        "cd198.anystream.uk"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 2
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "islam": {
+      "canonical_key": "islam",
+      "channel_name": "Islam Channel Bangla",
+      "alternative_names": [],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "islam",
+      "status": "ACTIVE",
+      "primary_url": "https://live-islamtv-bangla.simplestreamcdn.com/out/v1/islamchannel/islamtv-bangla/hls-ts/index.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "live-islamtv-bangla.simplestreamcdn.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "khushboo": {
+      "canonical_key": "khushboo",
+      "channel_name": "Khushboo Bangla (Backup 1)",
+      "alternative_names": [
+        "Khushboo Bangla (Backup 3)"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "khushboo",
+      "status": "ACTIVE",
+      "primary_url": "https://fta.ektv.in/live/375/master.m3u8",
+      "backup_urls": [
+        "https://mumt01.tangotv.in/O5aw8Zn3KHUSHBOOTVBANGLA/index.m3u8"
+      ],
+      "total_urls_found_this_run": 2,
+      "source_domains": [
+        "fta.ektv.in",
+        "mumt01.tangotv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 2
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "kolkata": {
+      "canonical_key": "kolkata",
+      "channel_name": "Kolkata TV (Backup 2)",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "kolkata",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1511/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "maha movie": {
+      "canonical_key": "maha movie",
+      "channel_name": "Maha Movie (Backup 2)",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Hindi",
+      "category": "India / Entertainment",
+      "epg_id": "maha.movie",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/10007/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "manoranjan grand": {
+      "canonical_key": "manoranjan grand",
+      "channel_name": "Manoranjan Grand (Backup 2)",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Hindi",
+      "category": "India / Entertainment",
+      "epg_id": "manoranjan.grand",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1011/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "manoranjan prime": {
+      "canonical_key": "manoranjan prime",
+      "channel_name": "Manoranjan Prime (Backup 1)",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Hindi",
+      "category": "India / Entertainment",
+      "epg_id": "manoranjan.prime",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1474/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "master": {
+      "canonical_key": "master",
+      "channel_name": "Master",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "master",
+      "status": "ACTIVE",
+      "primary_url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_1080p.m3u8",
+      "backup_urls": [
+        "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_720p.m3u8",
+        "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_360p.m3u8"
+      ],
+      "total_urls_found_this_run": 3,
+      "source_domains": [
+        "abpmitv.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 3
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "master 216p": {
+      "canonical_key": "master 216p",
+      "channel_name": "Master 216p",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "master.216p",
+      "status": "ACTIVE",
+      "primary_url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_216p.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "abpmitv.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "master 504p": {
+      "canonical_key": "master 504p",
+      "channel_name": "Master 504p",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "master.504p",
+      "status": "ACTIVE",
+      "primary_url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_504p.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "abpmitv.akamaized.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "mon": {
+      "canonical_key": "mon",
+      "channel_name": "Mon Bangla",
+      "alternative_names": [
+        "MON TV Bangla (Backup 1)"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "mon",
+      "status": "ACTIVE",
+      "primary_url": "http://115.187.41.216:8080/hls/montvbangla/2_1/index.m3u8",
+      "backup_urls": [
+        "http://115.187.41.216:8080/hls/montvbangla/index.m3u8"
+      ],
+      "total_urls_found_this_run": 2,
+      "source_domains": [
+        "115.187.41.216"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 2
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "mono": {
+      "canonical_key": "mono",
+      "channel_name": "Mono",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "mono",
+      "status": "ACTIVE",
+      "primary_url": "https://stream.ottlive.co.in/rplusgold/tracks-v1a1/mono.m3u8",
+      "backup_urls": [
+        "https://mumbai-edge.smartplaytv.in/AdhyatmTV/tracks-v1a1/mono.m3u8",
+        "https://server.zillarbarta.com/zbcatun/tracks-v1a1/mono.m3u8",
+        "https://server.zillarbarta.com/zbbhakti/tracks-v1a1/mono.m3u8",
+        "https://stream.ottlive.co.in/aajkikhabar/tracks-v1a1/mono.m3u8",
+        "https://stream.ottlive.co.in/aryatvtamil/tracks-v1a1/mono.m3u8"
+      ],
+      "total_urls_found_this_run": 10,
+      "source_domains": [
+        "mumbai-edge.smartplaytv.in",
+        "server.zillarbarta.com",
+        "stream.ottlive.co.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 10
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "news": {
+      "canonical_key": "news",
+      "channel_name": "News Live Bangla (Backup 4)",
+      "alternative_names": [
+        "News Live Bangla (Backup 3)"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / News",
+      "epg_id": "news",
+      "status": "ACTIVE",
+      "primary_url": "https://mumt06.tangotv.in/qYyB8fXVINDRADHANU/index.m3u8",
+      "backup_urls": [
+        "https://mumt01.tangotv.in/O5aw8Zn3NEWSLIVEBANGLA/index.m3u8"
+      ],
+      "total_urls_found_this_run": 2,
+      "source_domains": [
+        "mumt01.tangotv.in",
+        "mumt06.tangotv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 2
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist": {
+      "canonical_key": "playlist",
+      "channel_name": "Playlist",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist",
+      "status": "ACTIVE",
+      "primary_url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6759eeb1bd523200083b4f29/2294080/playlist.m3u8?sid=a7e27707-f5b9-11f1-9694-2ad6342c921d&deviceId=bdfa8b31-f6ad-4317-b741-f029ad3beced&appName=web&deviceMake=chrome&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjFmMjNjODAxLTQzNGMtNDYyMS1hYzc2LTlmMjU1YjkxZWY5MiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJhN2UyNzcwNy1mNWI5LTExZjEtOTY5NC0yYWQ2MzQyYzkyMWQiLCJjbGllbnRJUCI6IjE3Ny4xOTIuMjU1LjM4IiwiY2l0eSI6IlJpbyBEZSBKYW5laXJvIiwicG9zdGFsQ29kZSI6IjIxNTQ1LTI3MCIsImNvdW50cnkiOiJCUiIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiQlIiLCJkZXZpY2VMYXQiOi0yMi44NDAwMDAxNTI1ODc4OSwiZGV2aWNlTG9uIjotNDMuMzQwMDAwMTUyNTg3ODksInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiJiZGZhOGIzMS1mNmFkLTQzMTctYjc0MS1mMDI5YWQzYmVjZWQiLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiQW1lcmljYS9TYW9fUGF1bG8iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiYmRmYThiMzEtZjZhZC00MzE3LWI3NDEtZjAyOWFkM2JlY2VkIiwiZndWY0lEMkNvcHBhIjoiYmRmYThiMzEtZjZhZC00MzE3LWI3NDEtZjAyOWFkM2JlY2VkIiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiJiZGZhOGIzMS1mNmFkLTQzMTctYjc0MS1mMDI5YWQzYmVjZWQiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDE2LDEwMDIxLDEwMDIzLDEwMDA5LDEwMDEzLDEwMDE0LDEwMDE1LDEwMDIwLDEwMDIyIn19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk3MDMxMzE1OTU4LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6QlI6WW1SbVlUaGlNekV0WmpaaFpDMDBNekUzTFdJM05ERXRaakF5T1dGa00ySmxZMlZrIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzExNzcxNiwiaWF0IjoxNzk3MDMxMzE2LCJqdGkiOiJhOWVmZDAxOC0zZWY5LTQ5ZjQtOGNlZS1mMzgyZTRhM2RjNjEifQ.tbN2Dc2_mMLMv9NLsFeTMGrbhJYkMTXnN7KOaXRi7zk",
+      "backup_urls": [
+        "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6514346fa76507000887d441/1577180/playlist.m3u8?sid=7aadbdb2-f5b9-11f1-af56-bad97489aa14&deviceId=1cc5ee0c-ada8-4ae5-9a54-4870d556df98&appName=web&deviceMake=chrome&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjFmMjNjODAxLTQzNGMtNDYyMS1hYzc2LTlmMjU1YjkxZWY5MiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI3YWFkYmRiMi1mNWI5LTExZjEtYWY1Ni1iYWQ5NzQ4OWFhMTQiLCJjbGllbnRJUCI6Ijg0LjE3LjUwLjE3MyIsImNpdHkiOiJMb25kb24iLCJwb3N0YWxDb2RlIjoiZWMybiAzYXIiLCJjb3VudHJ5IjoiR0IiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkdCIiwiZGV2aWNlTGF0Ijo1MS41MDk5OTgzMjE1MzMyLCJkZXZpY2VMb24iOi0wLjA3OTk5OTk5ODIxMTg2MDY2LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiMWNjNWVlMGMtYWRhOC00YWU1LTlhNTQtNDg3MGQ1NTZkZjk4IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Mb25kb24iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiMWNjNWVlMGMtYWRhOC00YWU1LTlhNTQtNDg3MGQ1NTZkZjk4IiwiZndWY0lEMkNvcHBhIjoiMWNjNWVlMGMtYWRhOC00YWU1LTlhNTQtNDg3MGQ1NTZkZjk4IiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiIxY2M1ZWUwYy1hZGE4LTRhZTUtOWE1NC00ODcwZDU1NmRmOTgiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDE1LDEwMDIwLDEwMDIxLDEwMDI1LDEwMDAwLDEwMDEzLDEwMDE0LDEwMDIyLDEwMDIzLDEwMDA5LDEwMDE2In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk3MDMxMjQwMTE1LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6R0I6TVdOak5XVmxNR010WVdSaE9DMDBZV1UxTFRsaE5UUXRORGczTUdRMU5UWmtaams0IiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzExNzY0MCwiaWF0IjoxNzk3MDMxMjQwLCJqdGkiOiJkN2FiNTY2ZS00ODBkLTRiNTUtOTMwNi0yYjg3NjFjZmNlZmQifQ.bW5PdDrLuvlD3U6gKAIiA8a6vXU7PK5Eo4zigeVW6sA",
+        "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6850408053d981d1fdb01696/2294080/playlist.m3u8?sid=324dbe18-f5a0-11f1-a4c7-3a5b95c223b2&deviceId=202c7b92-9a5c-4201-ac96-ab641dec475b&appName=web&deviceMake=chrome&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjFmMjNjODAxLTQzNGMtNDYyMS1hYzc2LTlmMjU1YjkxZWY5MiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIzMjRkYmUxOC1mNWEwLTExZjEtYTRjNy0zYTViOTVjMjIzYjIiLCJjbGllbnRJUCI6Ijg0LjE3LjUwLjE3MyIsImNpdHkiOiJMb25kb24iLCJwb3N0YWxDb2RlIjoiZWMybiAzYXIiLCJjb3VudHJ5IjoiR0IiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkdCIiwiZGV2aWNlTGF0Ijo1MS41MDk5OTgzMjE1MzMyLCJkZXZpY2VMb24iOi0wLjA3OTk5OTk5ODIxMTg2MDY2LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiMjAyYzdiOTItOWE1Yy00MjAxLWFjOTYtYWI2NDFkZWM0NzViIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Mb25kb24iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckFkU2Vzc2lvbkV2ZW50Ijp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiMjAyYzdiOTItOWE1Yy00MjAxLWFjOTYtYWI2NDFkZWM0NzViIiwiZndWY0lEMkNvcHBhIjoiMjAyYzdiOTItOWE1Yy00MjAxLWFjOTYtYWI2NDFkZWM0NzViIiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiIyMDJjN2I5Mi05YTVjLTQyMDEtYWM5Ni1hYjY0MWRlYzQ3NWIiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDE2LDEwMDIwLDEwMDIxLDEwMDIyLDEwMDAwLDEwMDEzLDEwMDE0LDEwMDE1LDEwMDIzLDEwMDI1LDEwMDA5In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk3MDIwMzgxMjcyLCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6R0I6TWpBeVl6ZGlPVEl0T1dFMVl5MDBNakF4TFdGak9UWXRZV0kyTkRGa1pXTTBOelZpIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzEwNjc4MSwiaWF0IjoxNzk3MDIwMzgxLCJqdGkiOiI0MjZkYzkyOC0wMjg5LTRhYTMtOGNlNy1hNTkxMzAyZjU4YmMifQ.5mZ4LJtY9DmdXYMt-fSsJeWHIiiNJyxHJxlx9Sbm_AU",
+        "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/642abea1283aa4000805bb5b/1577180/playlist.m3u8?sid=56d8ca1c-f5a0-11f1-a94b-26098328e30f&deviceId=0b8a25bc-3d15-40dc-a5cf-61c4e3a64794&appName=web&deviceMake=chrome&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjFmMjNjODAxLTQzNGMtNDYyMS1hYzc2LTlmMjU1YjkxZWY5MiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1NmQ4Y2ExYy1mNWEwLTExZjEtYTk0Yi0yNjA5ODMyOGUzMGYiLCJjbGllbnRJUCI6IjIxNy45NC4xODQuNjYiLCJjaXR5IjoiRHJhZ2UiLCJwb3N0YWxDb2RlIjoiMjE0MjMiLCJjb3VudHJ5IjoiREUiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkRFIiwiZGV2aWNlTGF0Ijo1My4zNjAwMDA2MTAzNTE1NiwiZGV2aWNlTG9uIjoxMC4yMjAwMDAyNjcwMjg4MDksInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiIwYjhhMjViYy0zZDE1LTQwZGMtYTVjZi02MWM0ZTNhNjQ3OTQiLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiRXVyb3BlL0JlcmxpbiIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyQWRTZXNzaW9uRXZlbnQiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyRGFzaE5nIjp7ImppdFBhY2siOiJyZXBhY2tKaXQsZGVjcnlwdCJ9LCJzdGl0Y2hlckhsc05nIjp7ImRlbXV4ZWRBdWRpbyI6ImppdCJ9LCJzdGl0Y2hlckhsc05nVmxsIjp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckhsc05nVm9kIjp7ImVuYWJsZWQiOnRydWV9fSwiZm1zUGFyYW1zIjp7ImZ3VmNJRDIiOiIwYjhhMjViYy0zZDE1LTQwZGMtYTVjZi02MWM0ZTNhNjQ3OTQiLCJmd1ZjSUQyQ29wcGEiOiIwYjhhMjViYy0zZDE1LTQwZGMtYTVjZi02MWM0ZTNhNjQ3OTQiLCJjdXN0b21QYXJhbXMiOnsiZm1zX2xpdmVyYW1wX2lkbCI6IiIsImZtc19lbWFpbGhhc2giOiIiLCJmbXNfc3Vic2NyaWJlcmlkIjoiIiwiZm1zX2lmYSI6IiIsImZtc19pZGZ2IjoiIiwiZm1zX3VzZXJpZCI6IjBiOGEyNWJjLTNkMTUtNDBkYy1hNWNmLTYxYzRlM2E2NDc5NCIsImZtc192Y2lkMnR5cGUiOiJ1c2VyaWQiLCJmbXNfcmFtcF9pZCI6IiIsImZtc19oaF9yYW1wX2lkIjoiIiwiZm1zX2JpZGlkdHlwZSI6IiIsIl9md18zUF9VSUQiOiIiLCJmbXNfcnVsZWlkIjoiMTAwMjEsMTAwMTMsMTAwMTUsMTAwMjIsMTAwMjMsMTAwMjUsMTAwMDAsMTAwMDksMTAwMTQsMTAwMTYsMTAwMjAifX0sInNlc3Npb25TdGFydFRpbWUiOjE3OTcwMjA0NDI1ODEsImlzcyI6ImJvb3QucGx1dG8udHYiLCJzdWIiOiJwcmk6djE6cGx1dG86ZGV2aWNlczpERTpNR0k0WVRJMVltTXRNMlF4TlMwME1HUmpMV0UxWTJZdE5qRmpOR1V6WVRZME56azAiLCJhdWQiOiIqLnBsdXRvLnR2IiwiZXhwIjoxNzk3MTA2ODQyLCJpYXQiOjE3OTcwMjA0NDIsImp0aSI6IjgzYWMxMzA1LTMyMzctNGQ1NS1hZTU0LWYwNWYyN2Y4NTJhYyJ9.vmaUw-1g5aPUHO_TmFQFsY5njNLT5UIwwzFwhkKYlnc",
+        "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/5dbfedccc563080009b60f4a/1577180/playlist.m3u8?sid=53a7e40c-f5d2-11f1-86eb-e2744677b5e0&deviceId=20576819-cc6e-4f1b-b551-d41c12aff017&appName=web&deviceMake=chrome&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjFmMjNjODAxLTQzNGMtNDYyMS1hYzc2LTlmMjU1YjkxZWY5MiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1M2E3ZTQwYy1mNWQyLTExZjEtODZlYi1lMjc0NDY3N2I1ZTAiLCJjbGllbnRJUCI6Ijg0LjE3LjUwLjE3MyIsImNpdHkiOiJMb25kb24iLCJwb3N0YWxDb2RlIjoiZWMybiAzYXIiLCJjb3VudHJ5IjoiR0IiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkdCIiwiZGV2aWNlTGF0Ijo1MS41MDk5OTgzMjE1MzMyLCJkZXZpY2VMb24iOi0wLjA3OTk5OTk5ODIxMTg2MDY2LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiMjA1NzY4MTktY2M2ZS00ZjFiLWI1NTEtZDQxYzEyYWZmMDE3IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Mb25kb24iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiMjA1NzY4MTktY2M2ZS00ZjFiLWI1NTEtZDQxYzEyYWZmMDE3IiwiZndWY0lEMkNvcHBhIjoiMjA1NzY4MTktY2M2ZS00ZjFiLWI1NTEtZDQxYzEyYWZmMDE3IiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiIyMDU3NjgxOS1jYzZlLTRmMWItYjU1MS1kNDFjMTJhZmYwMTciLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDE0LDEwMDE1LDEwMDIyLDEwMDI1LDEwMDA5LDEwMDEzLDEwMDE2LDEwMDIwLDEwMDIxLDEwMDIzIn19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk3MDQxOTEyMDY0LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6R0I6TWpBMU56WTRNVGt0WTJNMlpTMDBaakZpTFdJMU5URXRaRFF4WXpFeVlXWm1NREUzIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzEyODMxMiwiaWF0IjoxNzk3MDQxOTEyLCJqdGkiOiJjNzRmMTExYy1hNzNhLTRjOTQtYjMyMi00YTNmNGFjMmRjNjkifQ.WtjrUMLL6lnd6-ZKItqgYlRc7nSH9ozK4JUAZnIYX1g",
+        "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/60dafb9a0df1ba000758d37b/1042180/playlist.m3u8?sid=78d88ef5-f5b9-11f1-b26b-527c1fc6698f&deviceId=3ea09547-acf1-4c05-a242-ed9176c3bf18&appName=web&deviceMake=chrome&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjFmMjNjODAxLTQzNGMtNDYyMS1hYzc2LTlmMjU1YjkxZWY5MiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI3OGQ4OGVmNS1mNWI5LTExZjEtYjI2Yi01MjdjMWZjNjY5OGYiLCJjbGllbnRJUCI6Ijg4LjI2LjI0MS4yNDgiLCJjaXR5IjoiRWl2aXNzYSIsInBvc3RhbENvZGUiOiIwNzgwMCIsImNvdW50cnkiOiJFUyIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiRVMiLCJkZXZpY2VMYXQiOjM4LjkwOTk5OTg0NzQxMjExLCJkZXZpY2VMb24iOjEuNDE5OTk5OTU3MDg0NjU1OCwicHJlZmVycmVkTGFuZ3VhZ2UiOiJlbiIsImRldmljZVR5cGUiOiJ3ZWIiLCJkZXZpY2VWZXJzaW9uIjoiMTIyLjAuMCIsImRldmljZU1ha2UiOiJjaHJvbWUiLCJkZXZpY2VNb2RlbCI6IndlYiIsImFwcE5hbWUiOiJ3ZWIiLCJhcHBWZXJzaW9uIjoiOS4yMC4wLTg5MjU4MjkwMjY0ODM4NTE1ZTI2NGY1YjA1MWI3YzE2MDJhNTg0ODIiLCJjbGllbnRJRCI6IjNlYTA5NTQ3LWFjZjEtNGMwNS1hMjQyLWVkOTE3NmMzYmYxOCIsImNtQXVkaWVuY2VJRCI6IiIsImlzQ2xpZW50RE5UIjpmYWxzZSwidXNlcklEIjoiIiwibG9nTGV2ZWwiOiJERUZBVUxUIiwidGltZVpvbmUiOiJFdXJvcGUvTWFkcmlkIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjNlYTA5NTQ3LWFjZjEtNGMwNS1hMjQyLWVkOTE3NmMzYmYxOCIsImZ3VmNJRDJDb3BwYSI6IjNlYTA5NTQ3LWFjZjEtNGMwNS1hMjQyLWVkOTE3NmMzYmYxOCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiM2VhMDk1NDctYWNmMS00YzA1LWEyNDItZWQ5MTc2YzNiZjE4IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwOSwxMDAxNCwxMDAxNiwxMDAyMSwxMDAyMywxMDAxMywxMDAxNSwxMDAyMCwxMDAyMiwxMDAyNSwxMDAwMCJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5NzAzMTIzNzA0MCwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOkVTOk0yVmhNRGsxTkRjdFlXTm1NUzAwWXpBMUxXRXlOREl0WldRNU1UYzJZek5pWmpFNCIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTcxMTc2MzcsImlhdCI6MTc5NzAzMTIzNywianRpIjoiNmQ2ODhjY2EtMjc4Yi00NmI3LTkxNTAtYzcwMDc3MjY3MDlhIn0.BhVYtsi5DWvSC_sMON6CVwJqFsYcVrIzO7No-M6hY3g"
+      ],
+      "total_urls_found_this_run": 51,
+      "source_domains": [
+        "ipv4.pluto.tv",
+        "jmp2.uk"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 51
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "token_or_auth_param"
+    },
+    "playlist 1": {
+      "canonical_key": "playlist 1",
+      "channel_name": "Playlist 1",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.1",
+      "status": "ACTIVE",
+      "primary_url": "https://d1dclv062w81ra.cloudfront.net/playlist_1.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d1dclv062w81ra.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 1024x576": {
+      "canonical_key": "playlist 1024x576",
+      "channel_name": "Playlist 1024x576",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.1024x576",
+      "status": "ACTIVE",
+      "primary_url": "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist_1024x576.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "linear-888.frequency.stream"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 1200k 20261208t142609": {
+      "canonical_key": "playlist 1200k 20261208t142609",
+      "channel_name": "Playlist 1200k 20261208t142609",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.1200k.20261208t142609",
+      "status": "ACTIVE",
+      "primary_url": "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/V00000001/0/HLS/playlist_1200k_20261208T142609.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d3f088nnrrvkwf.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 1280x720": {
+      "canonical_key": "playlist 1280x720",
+      "channel_name": "Playlist 1280x720",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.1280x720",
+      "status": "ACTIVE",
+      "primary_url": "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist_1280x720.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "linear-888.frequency.stream"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 1920x1080": {
+      "canonical_key": "playlist 1920x1080",
+      "channel_name": "Playlist 1920x1080",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.1920x1080",
+      "status": "ACTIVE",
+      "primary_url": "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist_1920x1080.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "linear-888.frequency.stream"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 2": {
+      "canonical_key": "playlist 2",
+      "channel_name": "Playlist 2",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.2",
+      "status": "ACTIVE",
+      "primary_url": "https://d1dclv062w81ra.cloudfront.net/playlist_2.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d1dclv062w81ra.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 2000k 20261208t142609": {
+      "canonical_key": "playlist 2000k 20261208t142609",
+      "channel_name": "Playlist 2000k 20261208t142609",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.2000k.20261208t142609",
+      "status": "ACTIVE",
+      "primary_url": "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/V00000001/0/HLS/playlist_2000k_20261208T142609.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d3f088nnrrvkwf.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 3": {
+      "canonical_key": "playlist 3",
+      "channel_name": "Playlist 3",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.3",
+      "status": "ACTIVE",
+      "primary_url": "https://d1dclv062w81ra.cloudfront.net/playlist_3.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d1dclv062w81ra.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 3000k 20261208t142609": {
+      "canonical_key": "playlist 3000k 20261208t142609",
+      "channel_name": "Playlist 3000k 20261208t142609",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.3000k.20261208t142609",
+      "status": "ACTIVE",
+      "primary_url": "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/V00000001/0/HLS/playlist_3000k_20261208T142609.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d3f088nnrrvkwf.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 384x216": {
+      "canonical_key": "playlist 384x216",
+      "channel_name": "Playlist 384x216",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.384x216",
+      "status": "ACTIVE",
+      "primary_url": "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist_384x216.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "linear-888.frequency.stream"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 4": {
+      "canonical_key": "playlist 4",
+      "channel_name": "Playlist 4",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.4",
+      "status": "ACTIVE",
+      "primary_url": "https://d1dclv062w81ra.cloudfront.net/playlist_4.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d1dclv062w81ra.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 5": {
+      "canonical_key": "playlist 5",
+      "channel_name": "Playlist 5",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.5",
+      "status": "ACTIVE",
+      "primary_url": "https://d1dclv062w81ra.cloudfront.net/playlist_5.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d1dclv062w81ra.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist 640x360": {
+      "canonical_key": "playlist 640x360",
+      "channel_name": "Playlist 640x360",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist.640x360",
+      "status": "ACTIVE",
+      "primary_url": "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist_640x360.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "linear-888.frequency.stream"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist1080p": {
+      "canonical_key": "playlist1080p",
+      "channel_name": "Playlist1080p",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist1080p",
+      "status": "ACTIVE",
+      "primary_url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist1080p.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist216lp": {
+      "canonical_key": "playlist216lp",
+      "channel_name": "Playlist216lp",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist216lp",
+      "status": "ACTIVE",
+      "primary_url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist216lp.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist216p": {
+      "canonical_key": "playlist216p",
+      "channel_name": "Playlist216p",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist216p",
+      "status": "ACTIVE",
+      "primary_url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist216p.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist288p": {
+      "canonical_key": "playlist288p",
+      "channel_name": "Playlist288p",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist288p",
+      "status": "ACTIVE",
+      "primary_url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist288p.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist432p": {
+      "canonical_key": "playlist432p",
+      "channel_name": "Playlist432p",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist432p",
+      "status": "ACTIVE",
+      "primary_url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist432p.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "playlist720p": {
+      "canonical_key": "playlist720p",
+      "channel_name": "Playlist720p",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "playlist720p",
+      "status": "ACTIVE",
+      "primary_url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist720P.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "public movies": {
+      "canonical_key": "public movies",
+      "channel_name": "Public Movies",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Hindi",
+      "category": "India / Entertainment",
+      "epg_id": "public.movies",
+      "status": "ACTIVE",
+      "primary_url": "https://fta.ektv.in/live/239/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "fta.ektv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "r": {
+      "canonical_key": "r",
+      "channel_name": "R Bangla",
+      "alternative_names": [],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "r",
+      "status": "ACTIVE",
+      "primary_url": "https://amg01218-republictvfast-amg01218c1-samsung-in-1918.playouts.now.amagi.tv/playlist/amg01218-republictvfast-rbangla-samsungin/playlist.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "amg01218-republictvfast-amg01218c1-samsung-in-1918.playouts.now.amagi.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "r plus gold": {
+      "canonical_key": "r plus gold",
+      "channel_name": "R Plus Gold (Backup 4)",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "r.plus.gold",
+      "status": "ACTIVE",
+      "primary_url": "https://cdn.pishow.tv/ott/live/1231/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "cdn.pishow.tv"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "rana cable music": {
+      "canonical_key": "rana cable music",
+      "channel_name": "Rana Cable Music",
+      "alternative_names": [],
+      "country": "BD",
+      "language": "English",
+      "category": "English / Music",
+      "epg_id": "rana.cable.music",
+      "status": "ACTIVE",
+      "primary_url": "https://ranacable.duckdns.org/RanaCableMusic/index.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "ranacable.duckdns.org"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "republic": {
+      "canonical_key": "republic",
+      "channel_name": "Republic Bangla (Backup 2)",
+      "alternative_names": [
+        "Republic Bangla (Backup 3)"
+      ],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / News",
+      "epg_id": "republic",
+      "status": "ACTIVE",
+      "primary_url": "https://fta.ektv.in/live/663/master.m3u8",
+      "backup_urls": [
+        "https://streams.tangotv.in/RBANGLA/ORIGIN/index.m3u8"
+      ],
+      "total_urls_found_this_run": 2,
+      "source_domains": [
+        "fta.ektv.in",
+        "streams.tangotv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 2
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "republic bharat": {
+      "canonical_key": "republic bharat",
+      "channel_name": "Republic Bharat",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "English",
+      "category": "English / News",
+      "epg_id": "republic.bharat",
+      "status": "ACTIVE",
+      "primary_url": "https://fta.ektv.in/live/662/master.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "fta.ektv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "rupasi": {
+      "canonical_key": "rupasi",
+      "channel_name": "Rupasi Bangla",
+      "alternative_names": [
+        "Rupasi Bangla (Backup 5)",
+        "Rupasi Bangla (Backup 3)",
+        "Rupasi Bangla (Backup 2)"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "rupasi",
+      "status": "ACTIVE",
+      "primary_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:rupashibangla.smil/playlist.m3u8",
+      "backup_urls": [
+        "https://fta.ektv.in/live/664/master.m3u8",
+        "https://mumt05.tangotv.in/87NeALx2RUPASIBANGLA/index.m3u8",
+        "https://mumt05.tangotv.in/87NeALx2RUPASIBANGLA/tracks-v1a1/mono.m3u8"
+      ],
+      "total_urls_found_this_run": 4,
+      "source_domains": [
+        "da86m1sqpm3o0.cloudfront.net",
+        "fta.ektv.in",
+        "mumt05.tangotv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 4
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "ruposhi": {
+      "canonical_key": "ruposhi",
+      "channel_name": "Ruposhi Bangla (Backup 4)",
+      "alternative_names": [],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "ruposhi",
+      "status": "ACTIVE",
+      "primary_url": "http://103.175.73.12:8080/live/664/664_0.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "103.175.73.12"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "sangeet": {
+      "canonical_key": "sangeet",
+      "channel_name": "Sangeet Bangla (Backup 3)",
+      "alternative_names": [
+        "Sangeet Bangla",
+        "Sangeet Bangla (Backup 2)",
+        "Sangeet Bangla (Backup 4)",
+        "Sangeet Bangla (Backup 5)"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Music",
+      "epg_id": "sangeet",
+      "status": "ACTIVE",
+      "primary_url": "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/sangeet_bangla_66bdf2f6.m3u8",
+      "backup_urls": [
+        "http://103.175.73.12:8080/live/379/379_0.m3u8",
+        "https://fta.ektv.in/live/379/master.m3u8",
+        "https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/tracks-v1a1/mono.m3u8",
+        "https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/index.m3u8"
+      ],
+      "total_urls_found_this_run": 5,
+      "source_domains": [
+        "103.175.73.12",
+        "bugsfreeweb.github.io",
+        "fta.ektv.in",
+        "mumt05.tangotv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 5
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "seg 00056": {
+      "canonical_key": "seg 00056",
+      "channel_name": "Seg 00056 FHD",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "seg.00056",
+      "status": "ACTIVE",
+      "primary_url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/385d921e-dc71-434f-9684-e66c72f037e2/h264-1080p/seg_00056.ts?pexp=1797058272&psig=aQV42cym3LTC-hmxZXXBj8qVpAlaEuXX2sASlu1zjDU",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "playout.vidiyo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "token_or_auth_param"
+    },
+    "seg 00057": {
+      "canonical_key": "seg 00057",
+      "channel_name": "Seg 00057 FHD",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "seg.00057",
+      "status": "ACTIVE",
+      "primary_url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/385d921e-dc71-434f-9684-e66c72f037e2/h264-1080p/seg_00057.ts?pexp=1797058272&psig=3CjrjPhxM4_Kp8vNgE4u6nigUfoDZViHAt8wRDui_6A",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "playout.vidiyo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "token_or_auth_param"
+    },
+    "seg 00058": {
+      "canonical_key": "seg 00058",
+      "channel_name": "Seg 00058 FHD",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "seg.00058",
+      "status": "ACTIVE",
+      "primary_url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/385d921e-dc71-434f-9684-e66c72f037e2/h264-1080p/seg_00058.ts?pexp=1797058272&psig=BKbr8XfCDGVT77SsCYJqd-kWZp-1Y9pNvI448lqTL1U",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "playout.vidiyo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "token_or_auth_param"
+    },
+    "seg 00059": {
+      "canonical_key": "seg 00059",
+      "channel_name": "Seg 00059 FHD",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "seg.00059",
+      "status": "ACTIVE",
+      "primary_url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/385d921e-dc71-434f-9684-e66c72f037e2/h264-1080p/seg_00059.ts?pexp=1797058272&psig=__XFDBo7F-IpY_xvqojKEFvz6J2PnYNJIkbH7XZYJek",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "playout.vidiyo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "token_or_auth_param"
+    },
+    "seg 00061": {
+      "canonical_key": "seg 00061",
+      "channel_name": "Seg 00061 FHD",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "English",
+      "category": "English / Entertainment",
+      "epg_id": "seg.00061",
+      "status": "ACTIVE",
+      "primary_url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/385d921e-dc71-434f-9684-e66c72f037e2/h264-1080p/seg_00061.ts?pexp=1797058272&psig=3VlC2B26ePpYeu_kaafWqh1yfh-cdw05JLd1UMW5Bjc",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "playout.vidiyo.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "token_or_auth_param"
+    },
+    "segment 0000": {
+      "canonical_key": "segment 0000",
+      "channel_name": "Segment 0000",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "segment.0000",
+      "status": "ACTIVE",
+      "primary_url": "https://s3.us-east-005.backblazeb2.com/abnvideos/0b9c9a65-a746-4ca7-ac02-c391cf2022b9/segment_360p_0000.ts",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "mediaserver.abnvideos.com",
+        "s3.us-east-005.backblazeb2.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "segment 0038": {
+      "canonical_key": "segment 0038",
+      "channel_name": "Segment 0038",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "segment.0038",
+      "status": "ACTIVE",
+      "primary_url": "https://s3.us-east-005.backblazeb2.com/abnvideos/1e8e2230-597d-4570-9d04-a3e341e887ae/segment_360p_0038.ts",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "mediaserver.abnvideos.com",
+        "s3.us-east-005.backblazeb2.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "segment 0039": {
+      "canonical_key": "segment 0039",
+      "channel_name": "Segment 0039",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "segment.0039",
+      "status": "ACTIVE",
+      "primary_url": "https://s3.us-east-005.backblazeb2.com/abnvideos/1e8e2230-597d-4570-9d04-a3e341e887ae/segment_360p_0039.ts",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "mediaserver.abnvideos.com",
+        "s3.us-east-005.backblazeb2.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "segment 0040": {
+      "canonical_key": "segment 0040",
+      "channel_name": "Segment 0040",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "segment.0040",
+      "status": "ACTIVE",
+      "primary_url": "https://s3.us-east-005.backblazeb2.com/abnvideos/1e8e2230-597d-4570-9d04-a3e341e887ae/segment_360p_0040.ts",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "mediaserver.abnvideos.com",
+        "s3.us-east-005.backblazeb2.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "segment 0041": {
+      "canonical_key": "segment 0041",
+      "channel_name": "Segment 0041",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "segment.0041",
+      "status": "ACTIVE",
+      "primary_url": "https://s3.us-east-005.backblazeb2.com/abnvideos/1e8e2230-597d-4570-9d04-a3e341e887ae/segment_360p_0041.ts",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "mediaserver.abnvideos.com",
+        "s3.us-east-005.backblazeb2.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "segment 0042": {
+      "canonical_key": "segment 0042",
+      "channel_name": "Segment 0042",
+      "alternative_names": [],
+      "country": "INTL",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "segment.0042",
+      "status": "ACTIVE",
+      "primary_url": "https://s3.us-east-005.backblazeb2.com/abnvideos/1e8e2230-597d-4570-9d04-a3e341e887ae/segment_360p_0042.ts",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "mediaserver.abnvideos.com",
+        "s3.us-east-005.backblazeb2.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "ts",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "snb cinema": {
+      "canonical_key": "snb cinema",
+      "channel_name": "SNB Cinema",
+      "alternative_names": [],
+      "country": "BD",
+      "language": "English",
+      "category": "English / Movies",
+      "epg_id": "snb.cinema",
+      "status": "ACTIVE",
+      "primary_url": "http://103.182.83.246/hls/snbcinema.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "103.182.83.246"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "sonar": {
+      "canonical_key": "sonar",
+      "channel_name": "Sonar Bangla",
+      "alternative_names": [],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "sonar",
+      "status": "ACTIVE",
+      "primary_url": "https://mumt04.tangotv.in/m18aqlK4SONARBANGLA/index.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "mumt04.tangotv.in"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "sony aath": {
+      "canonical_key": "sony aath",
+      "channel_name": "Sony Aath (Backup 1)",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "English",
+      "category": "India / Entertainment",
+      "epg_id": "sony.aath",
+      "status": "ACTIVE",
+      "primary_url": "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "drk6xq0vhn.gpcdn.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "sony max": {
+      "canonical_key": "sony max",
+      "channel_name": "Sony Max (Backup 3)",
+      "alternative_names": [
+        "Sony Max (Backup 2)",
+        "Sony Max (Backup 1)"
+      ],
+      "country": "IN",
+      "language": "Hindi",
+      "category": "India / Hindi Movies",
+      "epg_id": "sony.max",
+      "status": "ACTIVE",
+      "primary_url": "http://bostv.one:8080/6426606/7375565/85216.m3u8",
+      "backup_urls": [
+        "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s.m3u8",
+        "https://drk6xq0vhn.gpcdn.net/hls/set_max_hd_x9yw3tq7lm1rv5k.m3u8"
+      ],
+      "total_urls_found_this_run": 3,
+      "source_domains": [
+        "103.100.169.221",
+        "bostv.one",
+        "drk6xq0vhn.gpcdn.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 3
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "star gold": {
+      "canonical_key": "star gold",
+      "channel_name": "Star Gold",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "Hindi",
+      "category": "India / Hindi Movies",
+      "epg_id": "star.gold",
+      "status": "ACTIVE",
+      "primary_url": "http://bostv.one:8080/6426606/7375565/85208.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "103.100.169.221",
+        "bostv.one"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "star jalsha": {
+      "canonical_key": "star jalsha",
+      "channel_name": "Jalsha Bangla BD (Backup 1)",
+      "alternative_names": [
+        "Star Jalsha",
+        "Star Jalsha (Backup 2)",
+        "Jalsha Bangla BD"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "India / Entertainment",
+      "epg_id": "star.jalsha",
+      "status": "ACTIVE",
+      "primary_url": "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/jalsha_bangla_bd_cecc8a1b.m3u8",
+      "backup_urls": [
+        "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8",
+        "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/playlist.m3u8",
+        "https://dish.porosh.com.bd/hls/jalshabangla.m3u8"
+      ],
+      "total_urls_found_this_run": 4,
+      "source_domains": [
+        "bugsfreeweb.github.io",
+        "da86m1sqpm3o0.cloudfront.net",
+        "dish.porosh.com.bd"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 4
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "sun bangla": {
+      "canonical_key": "sun bangla",
+      "channel_name": "Sun Bangla",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "Bengali",
+      "category": "India / Entertainment",
+      "epg_id": "sun.bangla",
+      "status": "ACTIVE",
+      "primary_url": "http://27.124.71.27/Sun_Bangla/tracks-v1a1/mono.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "27.124.71.27"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "zee": {
+      "canonical_key": "zee",
+      "channel_name": "Zee Bangla (Backup 7)",
+      "alternative_names": [
+        "Zee Bangla (Backup 3)",
+        "Zee Bangla (Backup 2)",
+        "Zee Bangla (Backup 9)"
+      ],
+      "country": "BD",
+      "language": "Bengali",
+      "category": "Bangladesh / Entertainment",
+      "epg_id": "zee",
+      "status": "ACTIVE",
+      "primary_url": "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/zee_bangla_hd_31457244.m3u8",
+      "backup_urls": [
+        "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/main/streams/in/YuppTV/ZeeBanglaHD.m3u8",
+        "https://raw.githubusercontent.com/ahan443/vibe-tv/refs/heads/main/ZeeBanglaHD.m3u8",
+        "https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8"
+      ],
+      "total_urls_found_this_run": 4,
+      "source_domains": [
+        "bugsfreeweb.github.io",
+        "drk6xq0vhn.gpcdn.net",
+        "raw.githubusercontent.com"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 4
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "zee bangla": {
+      "canonical_key": "zee bangla",
+      "channel_name": "Zee Bangla",
+      "alternative_names": [],
+      "country": "IN",
+      "language": "Bengali",
+      "category": "India / Entertainment",
+      "epg_id": "zee.bangla",
+      "status": "ACTIVE",
+      "primary_url": "https://d1rc86nwwc9fag.cloudfront.net/260723/smil:zeebangla.smil/chunklist_b896000.m3u8",
+      "backup_urls": [],
+      "total_urls_found_this_run": 1,
+      "source_domains": [
+        "d1rc86nwwc9fag.cloudfront.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 1
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    },
+    "zee cinema": {
+      "canonical_key": "zee cinema",
+      "channel_name": "Zee Cinema (Backup 1)",
+      "alternative_names": [
+        "Zee Cinema (Backup 3)",
+        "Zee Bangla Cinema"
+      ],
+      "country": "IN",
+      "language": "Hindi",
+      "category": "India / Hindi Movies",
+      "epg_id": "zee.cinema",
+      "status": "ACTIVE",
+      "primary_url": "http://bostv.one:8080/6426606/7375565/85212.m3u8",
+      "backup_urls": [
+        "https://drk6xq0vhn.gpcdn.net/hls/zee_cinema_hd_t4tm1xp7lv5fd9z.m3u8",
+        "https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_cinema_e7kn3tv8qp5lx2z.m3u8"
+      ],
+      "total_urls_found_this_run": 3,
+      "source_domains": [
+        "103.100.169.221",
+        "bostv.one",
+        "drk6xq0vhn.gpcdn.net"
+      ],
+      "last_verified_at": 1797058076,
+      "last_verified_utc": "2026-12-12 06:47:56 UTC",
+      "uptime_pct": 100.0,
+      "uptime_history": [
+        {
+          "ts": 1797058076,
+          "utc": "2026-12-12 06:47:56 UTC",
+          "up": true,
+          "url_count": 3
+        }
+      ],
+      "stream_type": "hls",
+      "auth_drm_status": "open_unauthenticated"
+    }
+  }
+}

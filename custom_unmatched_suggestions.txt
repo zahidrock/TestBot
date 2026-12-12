@@ -38,6 +38,7 @@ Total unmatched custom names: 13
    -> Possible Match: Synagogue TV (similarity: 0.59)
 
 6. Custom Name Not Found (Exact): Channel 24
+   -> Fallback Link: https://tvsen6.aynaott.com/YrVDF8gujkdh/index.m3u8 [shown_in_custom_playlist]
    -> Possible Match: Channel I (similarity: 0.72)
    -> Possible Match: Channel I (Backup 2) (similarity: 0.72)
    -> Possible Match: Channel I (Backup 4) (similarity: 0.72)
@@ -45,6 +46,7 @@ Total unmatched custom names: 13
    -> Possible Match: Channel S (Backup 2) (similarity: 0.72)
 
 7. Custom Name Not Found (Exact): ATN News
+   -> Fallback Link: https://tvsen6.aynaott.com/da6WMXAk/index.m3u8 [shown_in_custom_playlist]
    -> Possible Match: ANB News (similarity: 0.74)
    -> Possible Match: ANB News (Backup 2) (similarity: 0.74)
    -> Possible Match: ANB News (Backup 3) (similarity: 0.74)
@@ -65,8 +67,12 @@ Total unmatched custom names: 13
    -> Possible Match: Channel S (Backup 1) (similarity: 0.93)
    -> Possible Match: Channel S (Backup 2) (similarity: 0.93)
 
-10. Custom Name Not Found (Exact): News21
-   -> Possible Match: None found
+10. Custom Name Not Found (Exact): News 21
+   -> Possible Match: News 11 (similarity: 0.73)
+   -> Possible Match: News 11 (Backup 2) (similarity: 0.73)
+   -> Possible Match: News 11 (Backup 3) (similarity: 0.73)
+   -> Possible Match: News 24 (similarity: 0.73)
+   -> Possible Match: News 24 (Backup 2) (similarity: 0.73)
 
 11. Custom Name Not Found (Exact): Channel 9
    -> Possible Match: Channel I (similarity: 0.93)
