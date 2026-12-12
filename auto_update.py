@@ -14,6 +14,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -61,6 +62,15 @@ MAX_UPTIME_HISTORY_LEN = max(10, min(200, int(os.getenv("MAX_UPTIME_HISTORY_LEN"
 
 ROTATION_BATCH_SIZE = max(10, int(os.getenv("ROTATION_BATCH_SIZE", "45")))
 FAILED_RETEST_QUOTA = max(5, int(os.getenv("FAILED_RETEST_QUOTA", "15")))
+
+# Fair discovery / rotation tuning
+NEW_DOMAIN_QUOTA = max(0, int(os.getenv("NEW_DOMAIN_QUOTA", "8")))
+STALE_RECHECK_QUOTA = max(0, int(os.getenv("STALE_RECHECK_QUOTA", "10")))
+STALE_SOURCE_AGE_SEC = max(3600, int(os.getenv("STALE_SOURCE_AGE_SEC", str(7 * 24 * 3600))))
+ROTATION_RESERVED_RATIO = min(0.9, max(0.1, float(os.getenv("ROTATION_RESERVED_RATIO", "0.6"))))
+FAIR_PROBE_NEW_RESERVE_RATIO = min(0.8, max(0.0, float(os.getenv("FAIR_PROBE_NEW_RESERVE_RATIO", "0.20"))))
+FAIR_PROBE_CARRYOVER_RATIO = min(0.8, max(0.0, float(os.getenv("FAIR_PROBE_CARRYOVER_RATIO", "0.35"))))
+FAIR_PROBE_MAX_WEIGHT = max(1, min(8, int(os.getenv("FAIR_PROBE_MAX_WEIGHT", "4"))))
 
 RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC", str(24 * 3600))))
 FAST_PREMIUM_VERIFIED_COUNT = int(os.getenv("FAST_PREMIUM_VERIFIED_COUNT", "349"))
@@ -396,59 +406,325 @@ def expand_multi_source_discovery(existing_discovery: Dict[str, Any]) -> Dict[st
     return merged
 
 
+_SHARED_HOSTING_DOMAINS: Set[str] = {
+    "raw.githubusercontent.com",
+    "gist.githubusercontent.com",
+    "github.com",
+    "gitlab.com",
+    "bitbucket.org",
+}
+
+_CARRYOVER_SOURCE_TYPES: Set[str] = {"last_good_carryover", "recovery_backup_pool"}
+
+
+def _rot_num(value: Any, default: float = 0.0) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def source_domain(url: str) -> str:
+    """Domain key used for 'new domain' detection.
+
+    Shared hosts (raw.githubusercontent.com, github.com ...) are split by owner so that a new
+    GitHub repo owner counts as a new discovery domain instead of being hidden behind the host.
+    """
+    raw = str(url or "").strip()
+    if not raw.lower().startswith(("http://", "https://")):
+        return ""
+    try:
+        parts = urllib.parse.urlsplit(raw)
+        host = (parts.hostname or "").lower()
+    except ValueError:
+        return ""
+    if host.startswith("www."):
+        host = host[4:]
+    if host in _SHARED_HOSTING_DOMAINS:
+        owner = next((seg for seg in parts.path.split("/") if seg), "")
+        if owner:
+            return f"{host}/{owner.lower()}"
+    return host
+
+
+def compute_source_priority(
+    hist_rec: Optional[Dict[str, Any]],
+    intel_rec: Optional[Dict[str, Any]],
+    last_checked_ts: int,
+    now_ts: int,
+) -> float:
+    """Fair priority score (higher = probe sooner).
+
+    - trust / success rate / active channels / new channels  -> good sources rise
+    - repeated empty results (>=3 runs)                      -> penalty (lower priority, never banned)
+    - age since last check (+3/day, max +25)                 -> neglected sources always climb back
+    - never checked                                          -> +25 exploration bonus
+    """
+    hist_rec = hist_rec if isinstance(hist_rec, dict) else {}
+    intel_rec = intel_rec if isinstance(intel_rec, dict) else {}
+
+    score = _rot_num(hist_rec.get("trust_score"), 50.0) * 0.30
+    runs = int(_rot_num(intel_rec.get("total_runs")))
+    if runs > 0:
+        success_rate = min(1.0, _rot_num(intel_rec.get("success_runs")) / runs)
+        active = int(_rot_num(intel_rec.get("active_channels")))
+        score += success_rate * 20.0
+        score += min(20.0, active * 0.4)
+        score += min(15.0, _rot_num(intel_rec.get("total_new_channels_found")) * 0.5)
+        if runs >= 3 and (active == 0 or success_rate < 0.2):
+            score -= 15.0
+    else:
+        score += 10.0
+
+    if last_checked_ts <= 0:
+        score += 25.0
+    else:
+        age_days = max(0.0, (now_ts - last_checked_ts) / 86400.0)
+        score += min(25.0, age_days * 3.0)
+    return round(max(0.0, score), 2)
+
+
 def select_rotated_sources(
     all_sources: List[str],
     failure_state: Dict[str, Any],
     now_ts: int,
     batch_size: int = ROTATION_BATCH_SIZE,
     failed_quota: int = FAILED_RETEST_QUOTA,
+    novel_domain_quota: int = NEW_DOMAIN_QUOTA,
+    stale_quota: int = STALE_RECHECK_QUOTA,
 ) -> Dict[str, Any]:
+    """Fair rotation.
+
+    Reserved slots (together capped at ROTATION_RESERVED_RATIO of the batch):
+      1. novel_domain   - best unseen source of each never-checked domain
+      2. failed_retest  - failed sources whose retry time has come (oldest first)
+      3. stale_recheck  - healthy sources not checked for >= STALE_SOURCE_AGE_SEC
+    Remaining slots alternate between never-checked ("new") and known ("rotated") sources,
+    each queue ordered by performance/aging priority score.
+    """
     rot_state = load_json_dict(ROTATION_STATE_JSON)
-    last_checked_map: Dict[str, int] = rot_state.get("last_checked_by_source") if isinstance(rot_state.get("last_checked_by_source"), dict) else {}
+    raw_lcm = rot_state.get("last_checked_by_source")
+    last_checked_map: Dict[str, int] = {k: int(_rot_num(v)) for k, v in raw_lcm.items()} if isinstance(raw_lcm, dict) else {}
+    raw_cd = rot_state.get("checked_domains")
+    checked_domains: Dict[str, int] = {k: int(_rot_num(v)) for k, v in raw_cd.items()} if isinstance(raw_cd, dict) else {}
+    # Backfill from existing state so an upgrade does not make every known domain look new.
+    for u, ts in last_checked_map.items():
+        d = source_domain(u)
+        if d and ts > 0:
+            checked_domains.setdefault(d, ts)
+
+    hist_all = load_json_dict(SOURCE_HISTORY_JSON).get("sources")
+    hist_sources: Dict[str, Any] = hist_all if isinstance(hist_all, dict) else {}
+    intel_all = load_json_dict(SOURCE_INTELLIGENCE_JSON).get("sources")
+    intel_sources: Dict[str, Any] = intel_all if isinstance(intel_all, dict) else {}
     f_sources = failure_state.get("sources") if isinstance(failure_state.get("sources"), dict) else {}
 
-    unseen_or_new: List[str] = []
-    due_failed_retest: List[Tuple[int, str]] = []
-    healthy_or_aged: List[Tuple[int, str]] = []
+    scores: Dict[str, float] = {}
+    unseen: List[str] = []
+    failed_due: List[Tuple[int, str]] = []
+    stale_pool: List[Tuple[int, str]] = []
+    known_pool: List[str] = []
 
     for u in dict.fromkeys(all_sources):
         if not u:
             continue
         f_rec = f_sources.get(u) if isinstance(f_sources.get(u), dict) else {}
         st = str(f_rec.get("state") or STATE_HEALTHY)
-        last_chk = int(last_checked_map.get(u, 0))
+        last_chk = last_checked_map.get(u, 0)
+        scores[u] = compute_source_priority(hist_sources.get(u), intel_sources.get(u), last_chk, now_ts)
 
         if last_chk == 0:
-            unseen_or_new.append(u)
+            unseen.append(u)
         elif st in (STATE_TEMPORARY, STATE_RETRY_PENDING, STATE_PERMANENT):
             if int(f_rec.get("next_retry_at", 0)) <= now_ts:
-                due_failed_retest.append((last_chk, u))
+                failed_due.append((last_chk, u))
         else:
-            healthy_or_aged.append((last_chk, u))
+            known_pool.append(u)
+            if now_ts - last_chk >= STALE_SOURCE_AGE_SEC:
+                stale_pool.append((last_chk, u))
 
-    due_failed_retest.sort(key=lambda x: x[0])
-    healthy_or_aged.sort(key=lambda x: x[0])
+    chosen: List[str] = []
+    tiers: Dict[str, str] = {}
+    reserved_cap = max(1, int(batch_size * ROTATION_RESERVED_RATIO))
+    reserved_used = 0
 
-    selected_new = unseen_or_new[:batch_size]
-    rem = max(0, batch_size - len(selected_new))
-    selected_failed = [u for _, u in due_failed_retest[:min(failed_quota, rem)]]
-    rem = max(0, rem - len(selected_failed))
-    selected_rotated = [u for _, u in healthy_or_aged[:rem]]
+    def take(u: str, tier: str, reserved: bool) -> bool:
+        nonlocal reserved_used
+        if u in tiers or len(chosen) >= batch_size:
+            return False
+        if reserved:
+            if reserved_used >= reserved_cap:
+                return False
+            reserved_used += 1
+        chosen.append(u)
+        tiers[u] = tier
+        return True
 
-    chosen = selected_new + selected_failed + selected_rotated
+    # 1. novel domains: one (best-scored) source per never-checked domain
+    best_per_domain: Dict[str, str] = {}
+    for u in sorted(unseen, key=lambda x: scores[x], reverse=True):
+        dom = source_domain(u)
+        if dom and dom not in checked_domains:
+            best_per_domain.setdefault(dom, u)
+    for u in sorted(best_per_domain.values(), key=lambda x: scores[x], reverse=True)[:novel_domain_quota]:
+        take(u, "novel_domain", True)
+
+    # 2. failed sources that are due for retry (longest-waiting first)
+    for _, u in sorted(failed_due)[:failed_quota]:
+        take(u, "failed_retest", True)
+
+    # 3. long-unchecked healthy sources
+    for _, u in sorted(stale_pool)[:stale_quota]:
+        take(u, "stale_recheck", True)
+
+    # 4. alternate new <-> known, each ordered by priority score
+    new_q = deque(u for u in sorted(unseen, key=lambda x: scores[x], reverse=True) if u not in tiers)
+    old_q = deque(u for u in sorted(known_pool, key=lambda x: scores[x], reverse=True) if u not in tiers)
+    new_turn = True
+    while len(chosen) < batch_size and (new_q or old_q):
+        if (new_turn and new_q) or not old_q:
+            take(new_q.popleft(), "new", False)
+        else:
+            take(old_q.popleft(), "rotated", False)
+        new_turn = not new_turn
+
     for u in chosen:
         last_checked_map[u] = now_ts
+        dom = source_domain(u)
+        if dom:
+            checked_domains.setdefault(dom, now_ts)
+
+    tier_counts: Dict[str, int] = {}
+    for tname in tiers.values():
+        tier_counts[tname] = tier_counts.get(tname, 0) + 1
 
     rot_state["updated_at"] = now_ts
     rot_state["last_checked_by_source"] = last_checked_map
+    rot_state["checked_domains"] = checked_domains
+    rot_state["last_selection_tiers"] = tier_counts
     atomic_write_json(ROTATION_STATE_JSON, rot_state)
 
     return {
         "selected_sources": chosen,
-        "new_sources_count": len(selected_new),
-        "failed_retested_count": len(selected_failed),
-        "rotated_existing_count": len(selected_rotated),
+        "new_sources_count": tier_counts.get("new", 0) + tier_counts.get("novel_domain", 0),
+        "novel_domain_count": tier_counts.get("novel_domain", 0),
+        "failed_retested_count": tier_counts.get("failed_retest", 0),
+        "stale_rechecked_count": tier_counts.get("stale_recheck", 0),
+        "rotated_existing_count": tier_counts.get("rotated", 0),
+        "priority_scores": scores,
+        "tiers": tiers,
     }
+
+
+def fair_order_candidates(
+    candidates: List[Dict[str, str]],
+    priority_scores: Dict[str, float],
+    tiers: Dict[str, str],
+    hist_sources: Dict[str, Any],
+    intel_sources: Dict[str, Any],
+    stream_stats: Dict[str, Any],
+    now_ts: int,
+    limit: int = MAX_VERIFY_STREAMS,
+) -> Tuple[List[Dict[str, str]], Dict[str, int]]:
+    """Order candidates so the first `limit` are a fair cross-section of sources.
+
+    Plain trust-sorting + [:limit] lets a few big/high-trust feeds fill the whole budget and
+    starve new sources. Instead:
+      A. a share (FAIR_PROBE_CARRYOVER_RATIO) is kept for already-known channels (last-good /
+         recovery backups), longest-unchecked streams first;
+      B. a share (FAIR_PROBE_NEW_RESERVE_RATIO) is kept for new / novel-domain / stale sources;
+      C. the rest is weighted round-robin over all sources (weight grows with priority score),
+         so no single source can monopolise the budget.
+    The selected block is returned first (trust-ordered, which keeps the old duplicate-URL
+    preference); unselected candidates follow.
+    """
+    def trust_of(src: str) -> float:
+        rec = hist_sources.get(src)
+        return _rot_num(rec.get("trust_score"), 50.0) if isinstance(rec, dict) else 50.0
+
+    summary = {
+        "fair_probe_limit": limit,
+        "fair_probe_cut_candidates": 0,
+        "fair_probe_sources_covered": 0,
+        "fair_probe_new_source_items": 0,
+        "fair_probe_carryover_items": 0,
+    }
+
+    if len(candidates) <= limit:
+        ordered = sorted(candidates, key=lambda it: trust_of(it.get("source_url", "")), reverse=True)
+        summary["fair_probe_sources_covered"] = len({it.get("source_url", "") for it in candidates})
+        return ordered, summary
+
+    groups: Dict[str, List[Dict[str, str]]] = {}
+    for it in candidates:
+        groups.setdefault(str(it.get("source_url") or ""), []).append(it)
+
+    gtype = {g: str(items[0].get("source_type") or "") for g, items in groups.items()}
+    carry_groups = [g for g in groups if gtype[g] in _CARRYOVER_SOURCE_TYPES]
+
+    def score_of(g: str) -> float:
+        if gtype[g] in _CARRYOVER_SOURCE_TYPES:
+            return 30.0
+        if g in priority_scores:
+            return priority_scores[g]
+        irec = intel_sources.get(g) if isinstance(intel_sources.get(g), dict) else {}
+        return compute_source_priority(hist_sources.get(g), irec, int(_rot_num(irec.get("last_checked_at"))), now_ts)
+
+    def weight_of(g: str) -> int:
+        return max(1, min(FAIR_PROBE_MAX_WEIGHT, 1 + int(score_of(g) // 30)))
+
+    queues: Dict[str, deque] = {}
+    for g, items in groups.items():
+        if g in carry_groups and isinstance(stream_stats, dict):
+            # longest-unchecked streams first
+            items = sorted(
+                items,
+                key=lambda it: _rot_num((stream_stats.get(it.get("url", "")) or {}).get("last_checked"))
+                if isinstance(stream_stats.get(it.get("url", "")), dict) else 0.0,
+            )
+        queues[g] = deque(items)
+
+    selected: List[Dict[str, str]] = []
+
+    def round_robin(order: List[str], budget: int) -> None:
+        budget = min(budget, limit - len(selected))
+        taken = 0
+        while taken < budget:
+            progressed = False
+            for g in order:
+                q = queues[g]
+                for _ in range(weight_of(g)):
+                    if not q or taken >= budget:
+                        break
+                    selected.append(q.popleft())
+                    taken += 1
+                    progressed = True
+            if not progressed:
+                break
+
+    by_score = lambda gs: sorted(gs, key=score_of, reverse=True)  # noqa: E731
+
+    # A. known channels keep their share
+    round_robin(by_score(carry_groups), int(limit * FAIR_PROBE_CARRYOVER_RATIO))
+    # B. new / novel-domain / stale sources keep their share
+    new_groups = [g for g in groups if g not in carry_groups and tiers.get(g) in ("novel_domain", "new", "stale_recheck")]
+    round_robin(by_score(new_groups), int(limit * FAIR_PROBE_NEW_RESERVE_RATIO))
+    # C. everyone else shares what is left
+    round_robin(by_score(list(groups)), limit - len(selected))
+
+    picked_ids = {id(it) for it in selected}
+    leftovers = [it for it in candidates if id(it) not in picked_ids]
+    selected.sort(key=lambda it: trust_of(it.get("source_url", "")), reverse=True)
+
+    summary["fair_probe_cut_candidates"] = len(leftovers)
+    summary["fair_probe_sources_covered"] = len({str(it.get("source_url") or "") for it in selected})
+    summary["fair_probe_new_source_items"] = sum(
+        1 for it in selected if tiers.get(str(it.get("source_url") or "")) in ("novel_domain", "new")
+    )
+    summary["fair_probe_carryover_items"] = sum(
+        1 for it in selected if str(it.get("source_type") or "") in _CARRYOVER_SOURCE_TYPES
+    )
+    return selected + leftovers, summary
 
 
 # =====================================================================
@@ -2794,6 +3070,9 @@ def ingest_discovered_candidates(
     rot_pl = select_rotated_sources(sched_pl["active_sources"], failure_state, now_ts=now_ts, batch_size=ROTATION_BATCH_SIZE)
     rot_api = select_rotated_sources(sched_api["active_sources"], failure_state, now_ts=now_ts, batch_size=ROTATION_BATCH_SIZE)
 
+    priority_scores: Dict[str, float] = {**rot_pl["priority_scores"], **rot_api["priority_scores"]}
+    source_tiers: Dict[str, str] = {**rot_pl["tiers"], **rot_api["tiers"]}
+
     schedule_summary = {
         "retry_pending_due": len(sched_pl["retry_pending"]) + len(sched_dir["retry_pending"]) + len(sched_api["retry_pending"]),
         "permanent_recovery_probes": len(sched_pl["recovery_probes"]) + len(sched_dir["recovery_probes"]) + len(sched_api["recovery_probes"]),
@@ -2803,6 +3082,9 @@ def ingest_discovered_candidates(
         "rotation_playlist_retested_failed": rot_pl["failed_retested_count"],
         "rotation_api_new": rot_api["new_sources_count"],
         "rotation_api_retested_failed": rot_api["failed_retested_count"],
+        "rotation_novel_domains": rot_pl["novel_domain_count"] + rot_api["novel_domain_count"],
+        "rotation_stale_rechecked": rot_pl["stale_rechecked_count"] + rot_api["stale_rechecked_count"],
+        "rotation_rotated_known": rot_pl["rotated_existing_count"] + rot_api["rotated_existing_count"],
     }
 
     source_metrics: Dict[str, Dict[str, Any]] = {}
@@ -2917,7 +3199,18 @@ def ingest_discovered_candidates(
                     "source_type": "recovery_backup_pool",
                 })
 
-    discovered_candidates.sort(key=lambda it: src_trust(it.get("source_url", "")), reverse=True)
+    intel_all = load_json_dict(SOURCE_INTELLIGENCE_JSON).get("sources")
+    discovered_candidates, fair_summary = fair_order_candidates(
+        discovered_candidates,
+        priority_scores=priority_scores,
+        tiers=source_tiers,
+        hist_sources=hist_sources,
+        intel_sources=intel_all if isinstance(intel_all, dict) else {},
+        stream_stats=history_data.get("streams") if isinstance(history_data.get("streams"), dict) else {},
+        now_ts=now_ts,
+        limit=MAX_VERIFY_STREAMS,
+    )
+    schedule_summary.update(fair_summary)
     return discovered_candidates, source_metrics, schedule_summary
 
 
@@ -3781,6 +4074,16 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         discovery_data, synth_data, history_data, failure_state, now_ts
     )
     probe_slice = discovered_candidates[:MAX_VERIFY_STREAMS]
+    log(
+        "Discovery Rotation -> "
+        f"novel_domains={schedule_summary.get('rotation_novel_domains', 0)}, "
+        f"stale_rechecked={schedule_summary.get('rotation_stale_rechecked', 0)}, "
+        f"failed_retested={schedule_summary.get('rotation_playlist_retested_failed', 0) + schedule_summary.get('rotation_api_retested_failed', 0)}, "
+        f"sources_covered={schedule_summary.get('fair_probe_sources_covered', 0)}, "
+        f"new_source_items={schedule_summary.get('fair_probe_new_source_items', 0)}, "
+        f"carryover_items={schedule_summary.get('fair_probe_carryover_items', 0)}, "
+        f"cut={schedule_summary.get('fair_probe_cut_candidates', 0)}"
+    )
 
     pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]] = {}
     stage_reject_counts: Dict[str, int] = {}
