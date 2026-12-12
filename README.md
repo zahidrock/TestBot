@@ -44,14 +44,14 @@
 
 <!-- DISCOVERY_STATS_START -->
 ### Discovery Status & Channel Summary
-- **Last Updated (UTC):** 2026-12-12 06:46:39 UTC
+- **Last Updated (UTC):** 2026-12-12 21:35:20 UTC
 - **Discovery Intensity:** high (Max Recursion Depth: 3)
 - **Seeds & Recursive Nodes Scraped:** 464
-- **Candidates Found:** 70212
+- **Candidates Found:** 72747
 - **Discovered IPTV Domains:** 350
-- **Playlists Discovered:** 186897
-- **Direct Streams:** 5279
-- **JSON API Streams:** 2316
+- **Playlists Discovered:** 223075
+- **Direct Streams:** 5884
+- **JSON API Streams:** 2329
 - **API Routes:** 400
-- **Imported M3U Entries (`discovered_imported.m3u`):** 19038
+- **Imported M3U Entries (`discovered_imported.m3u`):** 19592
 <!-- DISCOVERY_STATS_END -->
