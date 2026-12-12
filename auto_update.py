@@ -1,11 +1,11 @@
 """
-TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.3)
+TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.4)
 -------------------------------------------------------------
 Integrated Capabilities:
   - 8-Stage Verification & Approval Pipeline
   - Discovery Failure Management (`temporary_failure`, `retry_pending`, `permanent_failure`)
   - A. Intelligent Channel Discovery (Canonical Identity + Quality + Backups)
-  - B. Channel Recovery Engine (`channel_recovery_queue.json`)
+  - B. Enhanced Channel Recovery Engine (`channel_recovery_queue.json` with URL Archive, Multi-Backup Failover, Transient Grace Period & Per-Channel Recovery History)
   - C. Smart Stream Ranking (Availability, Latency, Format, Resolution, Stability, Failure Rate)
   - D. Automatic Category Correction (6-Signal Multi-Signal Detection + Historical Cache)
   - E. Source Intelligence Database (`source_intelligence.json`)
@@ -69,7 +69,9 @@ MAX_WORKERS = max(4, min(24, int(os.getenv("UPDATE_WORKERS", "12"))))
 MAX_VERIFY_STREAMS = max(20, min(3500, int(os.getenv("MAX_VERIFY_STREAMS", "800"))))
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
-MAX_BACKUPS_PER_CHANNEL = max(0, min(5, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "2"))))
+MAX_BACKUPS_PER_CHANNEL = max(1, min(8, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "5"))))
+CHANNEL_FAIL_THRESHOLD = max(1, min(10, int(os.getenv("CHANNEL_FAIL_THRESHOLD", "3"))))
+MAX_HISTORY_EVENTS_PER_CHANNEL = max(5, int(os.getenv("MAX_HISTORY_EVENTS_PER_CHANNEL", "25")))
 
 # Discovery Rotation Tuning
 ROTATION_BATCH_SIZE = max(10, int(os.getenv("ROTATION_BATCH_SIZE", "45")))
@@ -271,7 +273,7 @@ NON_MEDIA_EXTENSIONS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV4.3] {msg}", flush=True)
+    print(f"[AutoUpdateV4.4] {msg}", flush=True)
 
 
 def format_utc_timestamp(ts: int) -> str:
@@ -931,13 +933,79 @@ def compute_stream_rank_score(
 
 
 # =====================================================================
-# B. CHANNEL RECOVERY ENGINE
+# B. ENHANCED CHANNEL RECOVERY ENGINE
+# (URL Archive, Multi-Backup Failover, Transient Failure Grace Period,
+#  Cross-Source Identity Matching & Per-Channel Recovery History)
 # =====================================================================
+def _fuzzy_match_existing_canonical(
+    candidate_key: str,
+    candidate_name: str,
+    known_records: Dict[str, Dict[str, Any]],
+    threshold: float = 0.86,
+) -> Optional[str]:
+    if not candidate_key:
+        return None
+    if candidate_key in known_records:
+        return candidate_key
+
+    cand_norm = normalize_channel_key(candidate_name or candidate_key)
+    best_ck: Optional[str] = None
+    best_score = 0.0
+
+    for ck, rec in known_records.items():
+        if not isinstance(rec, dict):
+            continue
+        aliases = [ck, str(rec.get("display_name") or "")] + [str(a) for a in (rec.get("aliases") or [])]
+        for al in aliases:
+            al_norm = normalize_channel_key(al)
+            if not al_norm:
+                continue
+            if cand_norm == al_norm:
+                return ck
+            ratio = difflib.SequenceMatcher(None, cand_norm, al_norm).ratio()
+            if ratio >= threshold and ratio > best_score:
+                best_score = ratio
+                best_ck = ck
+    return best_ck
+
+
+def _append_channel_history(
+    rec: Dict[str, Any],
+    now_ts: int,
+    action: str,
+    from_url: str = "",
+    to_url: str = "",
+    note: str = "",
+) -> None:
+    hist = rec.get("recovery_history")
+    if not isinstance(hist, list):
+        hist = []
+    hist.append({
+        "timestamp": now_ts,
+        "timestamp_utc": format_utc_timestamp(now_ts),
+        "action": action,
+        "from_url": from_url,
+        "to_url": to_url,
+        "note": note,
+    })
+    rec["recovery_history"] = hist[-MAX_HISTORY_EVENTS_PER_CHANNEL:]
+
+
 def update_channel_recovery_engine(
     previous_channels: List[Dict[str, Any]],
     active_approved_channels: List[Dict[str, Any]],
     now_ts: int,
-) -> Tuple[Dict[str, Any], Dict[str, int]]:
+    stream_stats: Optional[Dict[str, Any]] = None,
+) -> Tuple[Dict[str, Any], Dict[str, int], List[Dict[str, Any]]]:
+    """
+    Manages channel-level resilience:
+      1. Saves offline channels' last known URLs (`last_known_url`, `dead_urls`) instead of dropping metadata.
+      2. Collects and stores multiple backup stream URLs (`backup_urls`, up to `MAX_BACKUPS_PER_CHANNEL`).
+      3. Matches newly discovered streams against existing offline/degraded canonical entries (exact + fuzzy).
+      4. Protects channels against temporary network failures (`DEGRADED` grace period up to `CHANNEL_FAIL_THRESHOLD`).
+      5. Maintains a per-channel `recovery_history` audit trail.
+      6. Returns enriched channel objects (including grace-period channels & backup streams) for playlist export.
+    """
     q_data = load_json_dict(RECOVERY_QUEUE_JSON)
     queue_map: Dict[str, Dict[str, Any]] = {}
     if isinstance(q_data.get("channels"), dict):
@@ -945,91 +1013,301 @@ def update_channel_recovery_engine(
             if isinstance(v, dict):
                 queue_map[k] = dict(v)
 
-    active_by_key: Dict[str, Dict[str, Any]] = {}
+    # Group all newly verified streams by canonical identity (fuzzy-matching onto existing registry keys)
+    grouped_active: Dict[str, List[Dict[str, Any]]] = {}
     for ch in active_approved_channels:
-        ck = str(ch.get("canonical_key") or resolve_canonical_channel(ch.get("name", ""), ch.get("url", ""))[0])
-        if ck not in active_by_key or float(ch.get("rank_score", 0.0)) > float(active_by_key[ck].get("rank_score", 0.0)):
-            active_by_key[ck] = ch
+        raw_ck = str(ch.get("canonical_key") or resolve_canonical_channel(ch.get("name", ""), ch.get("url", ""))[0])
+        matched_ck = _fuzzy_match_existing_canonical(raw_ck, str(ch.get("name") or ""), queue_map) or raw_ck
+        ch_copy = dict(ch)
+        ch_copy["canonical_key"] = matched_ck
+        grouped_active.setdefault(matched_ck, []).append(ch_copy)
+
+    for ck in grouped_active:
+        grouped_active[ck].sort(
+            key=lambda c: (-float(c.get("rank_score", 0.0)), int(c.get("latency_ms", 999999)))
+        )
 
     prev_by_key: Dict[str, Dict[str, Any]] = {}
     for ch in previous_channels:
-        ck = str(ch.get("canonical_key") or resolve_canonical_channel(ch.get("name", ""), ch.get("url", ""))[0])
-        if ck and ck not in prev_by_key:
-            prev_by_key[ck] = ch
+        raw_ck = str(ch.get("canonical_key") or resolve_canonical_channel(ch.get("name", ""), ch.get("url", ""))[0])
+        matched_ck = _fuzzy_match_existing_canonical(raw_ck, str(ch.get("name") or ""), queue_map) or raw_ck
+        if matched_ck and matched_ck not in prev_by_key:
+            prev_by_key[matched_ck] = ch
 
     recovered_now = 0
     queued_now = 0
+    grace_kept_now = 0
+    backup_promoted_now = 0
 
-    for ck, ch in active_by_key.items():
-        prev_rec = queue_map.get(ck)
-        if prev_rec and prev_rec.get("status") == "RECOVERY_PENDING":
-            recovered_now += 1
-            queue_map[ck] = {
-                "canonical_key": ck,
-                "display_name": ch.get("name", prev_rec.get("display_name", ck)),
-                "category": ch.get("group", prev_rec.get("category", "")),
-                "status": "ACTIVE",
-                "offline_since": 0,
-                "missed_runs": 0,
-                "recovered_at": now_ts,
-                "recovery_count": int(prev_rec.get("recovery_count", 0)) + 1,
-                "recovered_via_source": ch.get("source_url", ""),
-                "last_seen_active": now_ts,
-            }
-        else:
-            queue_map[ck] = {
-                "canonical_key": ck,
-                "display_name": ch.get("name", ck),
-                "category": ch.get("group", ""),
-                "status": "ACTIVE",
-                "offline_since": 0,
-                "missed_runs": 0,
-                "recovered_at": int((prev_rec or {}).get("recovered_at", 0)),
-                "recovery_count": int((prev_rec or {}).get("recovery_count", 0)),
-                "recovered_via_source": (prev_rec or {}).get("recovered_via_source", ""),
-                "last_seen_active": now_ts,
-            }
+    # Step A: Process channels that have at least one verified stream in this run
+    for ck, variants in grouped_active.items():
+        primary_ch = variants[0]
+        primary_url = str(primary_ch.get("url") or "").strip()
+        prev_rec = queue_map.get(ck) or {}
+        prev_status = str(prev_rec.get("status") or "")
+        prev_active_url = str(prev_rec.get("active_url") or prev_rec.get("last_known_url") or "").strip()
 
-    for ck, prev_ch in prev_by_key.items():
-        if ck in active_by_key:
-            continue
-        existing = queue_map.get(ck) or {}
-        if existing.get("status") != "RECOVERY_PENDING":
-            queued_now += 1
-        missed = int(existing.get("missed_runs", 0)) + 1
-        queue_map[ck] = {
+        aliases: List[str] = list(prev_rec.get("aliases") or [])
+        for v in variants:
+            v_nm = str(v.get("name") or "").strip()
+            if v_nm and v_nm not in aliases:
+                aliases.append(v_nm)
+
+        dead_urls: List[Dict[str, Any]] = list(prev_rec.get("dead_urls") or [])
+        dead_url_set = {str(d.get("url") or "").strip() for d in dead_urls if isinstance(d, dict)}
+
+        # Build deduplicated backup URL list from current variants + surviving previous backups
+        backup_candidates: List[str] = []
+        seen_u: Set[str] = {primary_url}
+        for v in variants[1:]:
+            bu = str(v.get("url") or "").strip()
+            if bu and bu not in seen_u and bu not in dead_url_set:
+                seen_u.add(bu)
+                backup_candidates.append(bu)
+        for old_bu in (prev_rec.get("backup_urls") or []):
+            bu = str(old_bu or "").strip()
+            if bu and bu not in seen_u and bu not in dead_url_set:
+                seen_u.add(bu)
+                backup_candidates.append(bu)
+        backup_urls = backup_candidates[:MAX_BACKUPS_PER_CHANNEL]
+
+        rec_count = int(prev_rec.get("recovery_count", 0))
+        recovered_at = int(prev_rec.get("recovered_at", 0))
+        recovered_via = str(prev_rec.get("recovered_via_source") or "")
+
+        rec_entry: Dict[str, Any] = {
             "canonical_key": ck,
-            "display_name": prev_ch.get("name", existing.get("display_name", ck)),
-            "category": prev_ch.get("group", existing.get("category", "")),
-            "status": "RECOVERY_PENDING",
+            "display_name": primary_ch.get("name", prev_rec.get("display_name", ck)),
+            "aliases": aliases[-15:],
+            "category": primary_ch.get("group", prev_rec.get("category", "")),
+            "status": "ACTIVE",
+            "active_url": primary_url,
+            "last_known_url": primary_url,
+            "backup_urls": backup_urls,
+            "dead_urls": dead_urls[-15:],
+            "offline_since": 0,
+            "missed_runs": 0,
+            "recovered_at": recovered_at,
+            "recovery_count": rec_count,
+            "recovered_via_source": recovered_via,
+            "last_seen_active": now_ts,
+            "recovery_history": list(prev_rec.get("recovery_history") or []),
+        }
+
+        if prev_status in ("RECOVERY_PENDING", "OFFLINE", "DEGRADED"):
+            recovered_now += 1
+            rec_entry["recovery_count"] = rec_count + 1
+            rec_entry["recovered_at"] = now_ts
+            rec_entry["recovered_via_source"] = str(primary_ch.get("source_url") or "")
+            _append_channel_history(
+                rec_entry,
+                now_ts,
+                action="revived_from_new_source",
+                from_url=prev_active_url,
+                to_url=primary_url,
+                note=f"Recovered from {prev_status} via {primary_ch.get('source_url') or 'discovery'}",
+            )
+        elif not prev_rec:
+            _append_channel_history(
+                rec_entry,
+                now_ts,
+                action="registered",
+                to_url=primary_url,
+                note=f"Discovered with {len(backup_urls)} backup stream(s).",
+            )
+        elif prev_active_url and prev_active_url != primary_url:
+            _append_channel_history(
+                rec_entry,
+                now_ts,
+                action="primary_stream_switched",
+                from_url=prev_active_url,
+                to_url=primary_url,
+                note="Promoted higher-ranked stream URL.",
+            )
+
+        queue_map[ck] = rec_entry
+
+    # Step B: Process channels missing from active verification (Transient failure grace period / Backup failover / Offline archive)
+    all_tracked_keys = set(queue_map.keys()) | set(prev_by_key.keys())
+    for ck in all_tracked_keys:
+        if ck in grouped_active:
+            continue
+
+        existing = dict(queue_map.get(ck) or {})
+        prev_ch = prev_by_key.get(ck) or {}
+        if not existing and not prev_ch:
+            continue
+
+        missed = int(existing.get("missed_runs", 0)) + 1
+        last_url = str(existing.get("active_url") or existing.get("last_known_url") or prev_ch.get("url") or "").strip()
+        backups: List[str] = [str(u).strip() for u in (existing.get("backup_urls") or []) if str(u).strip()]
+        dead_urls = list(existing.get("dead_urls") or [])
+        hist_list = list(existing.get("recovery_history") or [])
+
+        rec_entry = {
+            "canonical_key": ck,
+            "display_name": prev_ch.get("name") or existing.get("display_name") or ck,
+            "aliases": list(existing.get("aliases") or []),
+            "category": prev_ch.get("group") or existing.get("category") or "General",
+            "status": existing.get("status") or "DEGRADED",
+            "active_url": last_url,
+            "last_known_url": last_url,
+            "backup_urls": backups,
+            "dead_urls": dead_urls[-15:],
             "offline_since": int(existing.get("offline_since") or now_ts),
             "missed_runs": missed,
             "recovered_at": int(existing.get("recovered_at", 0)),
             "recovery_count": int(existing.get("recovery_count", 0)),
-            "recovered_via_source": existing.get("recovered_via_source", ""),
+            "recovered_via_source": str(existing.get("recovered_via_source") or ""),
             "last_seen_active": int(existing.get("last_seen_active", 0)),
+            "recovery_history": hist_list,
         }
 
+        # Transient network failure grace period: do NOT drop channel before CHANNEL_FAIL_THRESHOLD
+        if missed < CHANNEL_FAIL_THRESHOLD and last_url:
+            rec_entry["status"] = "DEGRADED"
+            grace_kept_now += 1
+            _append_channel_history(
+                rec_entry,
+                now_ts,
+                action="transient_failure_grace_kept",
+                from_url=last_url,
+                to_url=last_url,
+                note=f"Missed {missed}/{CHANNEL_FAIL_THRESHOLD} runs; kept in playlist against temporary network failure.",
+            )
+            queue_map[ck] = rec_entry
+            continue
+
+        # Failure threshold reached: archive dead primary URL & try rotating to stored backup stream
+        if last_url and not any(isinstance(d, dict) and d.get("url") == last_url for d in dead_urls):
+            dead_urls.append({
+                "url": last_url,
+                "failed_at": now_ts,
+                "failed_at_utc": format_utc_timestamp(now_ts),
+                "reason": f"missed_{missed}_consecutive_runs",
+            })
+            rec_entry["dead_urls"] = dead_urls[-15:]
+
+        if backups:
+            promoted_url = backups.pop(0)
+            rec_entry["backup_urls"] = backups
+            rec_entry["active_url"] = promoted_url
+            rec_entry["last_known_url"] = promoted_url
+            rec_entry["status"] = "DEGRADED"
+            rec_entry["missed_runs"] = max(1, CHANNEL_FAIL_THRESHOLD - 1)
+            rec_entry["recovery_count"] = int(rec_entry.get("recovery_count", 0)) + 1
+            rec_entry["recovered_at"] = now_ts
+            backup_promoted_now += 1
+            _append_channel_history(
+                rec_entry,
+                now_ts,
+                action="backup_promoted",
+                from_url=last_url,
+                to_url=promoted_url,
+                note=f"Primary failed {missed}x; promoted stored backup stream ({len(backups)} backups remaining).",
+            )
+            queue_map[ck] = rec_entry
+            continue
+
+        # All backups exhausted: preserve offline record + old URL for future cross-source matching
+        if existing.get("status") != "RECOVERY_PENDING":
+            queued_now += 1
+        rec_entry["status"] = "RECOVERY_PENDING"
+        _append_channel_history(
+            rec_entry,
+            now_ts,
+            action="marked_offline_preserved",
+            from_url=last_url,
+            to_url="",
+            note=f"Offline after {missed} missed runs; old URL & canonical identity preserved for future recovery.",
+        )
+        queue_map[ck] = rec_entry
+
+    # Build enriched exportable channel list (active + grace-period/promoted channels + stored backup variants)
+    enriched_export_channels: List[Dict[str, Any]] = []
+    seen_export_urls: Set[str] = set()
+
+    for ch in active_approved_channels:
+        u = str(ch.get("url") or "").strip()
+        if u and u not in seen_export_urls:
+            seen_export_urls.add(u)
+            enriched_export_channels.append(ch)
+
+    for ck, rec in queue_map.items():
+        st = str(rec.get("status") or "")
+        if st not in ("ACTIVE", "DEGRADED"):
+            continue
+        act_u = str(rec.get("active_url") or "").strip()
+        if act_u and act_u not in seen_export_urls:
+            seen_export_urls.add(act_u)
+            fallback_item = {
+                "name": rec.get("display_name") or ck,
+                "canonical_key": ck,
+                "composite_identity": ck,
+                "quality": detect_stream_quality(str(rec.get("display_name") or ""), act_u),
+                "group": rec.get("category") or "General",
+                "url": act_u,
+                "final_url": act_u,
+                "kind": "hls" if ".m3u8" in act_u.lower() else "media",
+                "latency_ms": 2500,
+                "source_url": rec.get("recovered_via_source") or "recovery_grace_cache",
+                "status": "APPROVED_CHANNEL",
+            }
+            fallback_item["rank_score"] = max(
+                10.0,
+                compute_stream_rank_score(fallback_item, stream_stats or {}) - (int(rec.get("missed_runs", 0)) * 5.0),
+            )
+            enriched_export_channels.append(fallback_item)
+
+        # Also attach stored backup URLs so `render_master_m3u` can emit backup variants up to MAX_BACKUPS_PER_CHANNEL
+        for b_idx, b_u in enumerate(rec.get("backup_urls") or []):
+            bu_clean = str(b_u or "").strip()
+            if not bu_clean or bu_clean in seen_export_urls:
+                continue
+            seen_export_urls.add(bu_clean)
+            b_item = {
+                "name": rec.get("display_name") or ck,
+                "canonical_key": ck,
+                "composite_identity": ck,
+                "quality": detect_stream_quality(str(rec.get("display_name") or ""), bu_clean),
+                "group": rec.get("category") or "General",
+                "url": bu_clean,
+                "final_url": bu_clean,
+                "kind": "hls" if ".m3u8" in bu_clean.lower() else "media",
+                "latency_ms": 3000 + (b_idx * 250),
+                "source_url": "stored_backup_pool",
+                "status": "APPROVED_CHANNEL",
+            }
+            b_item["rank_score"] = max(5.0, compute_stream_rank_score(b_item, stream_stats or {}) - 10.0 - b_idx)
+            enriched_export_channels.append(b_item)
+
     pending_total = sum(1 for v in queue_map.values() if v.get("status") == "RECOVERY_PENDING")
+    degraded_total = sum(1 for v in queue_map.values() if v.get("status") == "DEGRADED")
     active_total = sum(1 for v in queue_map.values() if v.get("status") == "ACTIVE")
 
     out_payload = {
         "updated_at": now_ts,
+        "updated_at_utc": format_utc_timestamp(now_ts),
         "summary": {
             "active_channels": active_total,
+            "degraded_grace_channels": degraded_total,
             "recovery_pending_channels": pending_total,
             "newly_queued_this_run": queued_now,
             "recovered_this_run": recovered_now,
+            "backups_promoted_this_run": backup_promoted_now,
+            "grace_kept_this_run": grace_kept_now,
         },
         "channels": queue_map,
     }
     atomic_write_json(RECOVERY_QUEUE_JSON, out_payload)
     return out_payload, {
         "active": active_total,
+        "degraded_grace": degraded_total,
         "pending": pending_total,
         "newly_queued": queued_now,
         "recovered": recovered_now,
-    }
+        "backups_promoted": backup_promoted_now,
+    }, enriched_export_channels
 
 
 # =====================================================================
@@ -2421,6 +2699,25 @@ def ingest_discovered_candidates(
                 "source_type": "last_good_carryover",
             })
 
+    # Also re-probe stored backup URLs from channel recovery registry so backups stay fresh
+    rec_q_data = load_json_dict(RECOVERY_QUEUE_JSON)
+    rec_channels_map = rec_q_data.get("channels") if isinstance(rec_q_data.get("channels"), dict) else {}
+    for ck, r_rec in rec_channels_map.items():
+        if not isinstance(r_rec, dict):
+            continue
+        disp = str(r_rec.get("display_name") or ck)
+        cat = str(r_rec.get("category") or "General")
+        for bu in (r_rec.get("backup_urls") or [])[:MAX_BACKUPS_PER_CHANNEL]:
+            bu_clean = clean_url(str(bu))
+            if bu_clean:
+                add_discovered({
+                    "name": disp,
+                    "group": cat,
+                    "url": bu_clean,
+                    "source_url": "recovery_backup_pool",
+                    "source_type": "recovery_backup_pool",
+                })
+
     discovered_candidates.sort(key=lambda it: src_trust(it.get("source_url", "")), reverse=True)
     return discovered_candidates, source_metrics, schedule_summary
 
@@ -3360,11 +3657,11 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     rec_stats = saved_failure_state.get("recovery_stats") or {}
     src_recovered_this_run = max(0, int(rec_stats.get("total_recoveries", 0)) - prev_total_recoveries)
 
-    final_approved = allowed_channels if allowed_channels else approved_channels
+    base_approved = allowed_channels if allowed_channels else approved_channels
 
-    # B. Channel Recovery Engine
-    recovery_queue_data, ch_rec_stats = update_channel_recovery_engine(
-        prev_channels, final_approved, now_ts
+    # B. Enhanced Channel Recovery Engine (URL preservation, Multi-backup pool, Grace period, History)
+    recovery_queue_data, ch_rec_stats, final_approved = update_channel_recovery_engine(
+        prev_channels, base_approved, now_ts, stream_stats=stream_stats
     )
 
     # E. Source Intelligence Database
@@ -3394,7 +3691,13 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
 
     log(
         f"Pipeline Funnel -> discovered={len(discovered_candidates)}, evaluated={len(probe_slice)}, "
-        f"approved={len(approved_channels)} (canonical={len(unique_canonicals)}, auto_cat_fixed={auto_corrected_categories})"
+        f"approved={len(approved_channels)}, post_recovery={len(final_approved)} "
+        f"(canonical={len(unique_canonicals)}, auto_cat_fixed={auto_corrected_categories})"
+    )
+    log(
+        f"Channel Recovery -> active={ch_rec_stats['active']}, degraded_grace={ch_rec_stats['degraded_grace']}, "
+        f"backups_promoted={ch_rec_stats['backups_promoted']}, recovered={ch_rec_stats['recovered']}, "
+        f"offline_preserved={ch_rec_stats['pending']}"
     )
     log(
         f"Granular Streams -> unique_urls={stream_metrics['unique_playable_stream_urls']}, "
@@ -3431,6 +3734,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             "discovered_candidates": len(discovered_candidates),
             "candidates_evaluated": len(probe_slice),
             "approved_channels": len(approved_channels),
+            "post_recovery_channels": len(final_approved),
             "unique_canonical_channels": len(unique_canonicals),
             "auto_corrected_categories": auto_corrected_categories,
             "allowed_category_matches": len(allowed_channels),
