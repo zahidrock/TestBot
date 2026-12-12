@@ -1,21 +1,5 @@
 """
-TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.4)
--------------------------------------------------------------
-Integrated Capabilities:
-  - 8-Stage Verification & Approval Pipeline
-  - Discovery Failure Management (`temporary_failure`, `retry_pending`, `permanent_failure`)
-  - A. Intelligent Channel Discovery (Canonical Identity + Quality + Backups)
-  - B. Enhanced Channel Recovery Engine (`channel_recovery_queue.json` with URL Archive, Multi-Backup Failover, Transient Grace Period & Per-Channel Recovery History)
-  - C. Smart Stream Ranking (Availability, Latency, Format, Resolution, Stability, Failure Rate)
-  - D. Automatic Category Correction (6-Signal Multi-Signal Detection + Historical Cache)
-  - E. Source Intelligence Database (`source_intelligence.json`)
-  - F. Smart Backup & Rollback (Count + Category + Canonical Identity checks)
-  - G. Channel Priority System (Top Channels + Ordered Category Priority)
-  - H. Historical Performance Dashboard (7d / 30d / 90d + Granular Stream Metrics + FAST Audit)
-  - I. Multi-Source Discovery Expansion (Public M3U, JSON APIs, OTT Endpoints)
-  - J. Advanced Channel Identity Matching (Name + EPG ID + Country + Language + Quality)
-  - K. Discovery Rotation Engine (`source_rotation_state.json`)
-  - L. Automated Regression Testing (`regression_report.json`)
+TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.5 - Smart Channel Intelligence)
 """
 from __future__ import annotations
 
@@ -42,6 +26,7 @@ SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpo
 SOURCE_HEALTH_JSON = Path(os.getenv("SOURCE_HEALTH_JSON", "source_health.json"))
 SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "source_history.json"))
 SOURCE_INTELLIGENCE_JSON = Path(os.getenv("SOURCE_INTELLIGENCE_JSON", "source_intelligence.json"))
+CHANNEL_INTELLIGENCE_JSON = Path(os.getenv("CHANNEL_INTELLIGENCE_JSON", "channel_intelligence.json"))
 FAILURE_STATE_JSON = Path(os.getenv("SOURCE_FAILURE_STATE_JSON", "source_failure_state.json"))
 RECOVERY_QUEUE_JSON = Path(os.getenv("CHANNEL_RECOVERY_QUEUE_JSON", "channel_recovery_queue.json"))
 PERFORMANCE_HISTORY_JSON = Path(os.getenv("PERFORMANCE_HISTORY_JSON", "performance_history.json"))
@@ -69,15 +54,14 @@ MAX_WORKERS = max(4, min(24, int(os.getenv("UPDATE_WORKERS", "12"))))
 MAX_VERIFY_STREAMS = max(20, min(3500, int(os.getenv("MAX_VERIFY_STREAMS", "800"))))
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
-MAX_BACKUPS_PER_CHANNEL = max(1, min(8, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "5"))))
+MAX_BACKUPS_PER_CHANNEL = max(1, min(9, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "5"))))
 CHANNEL_FAIL_THRESHOLD = max(1, min(10, int(os.getenv("CHANNEL_FAIL_THRESHOLD", "3"))))
 MAX_HISTORY_EVENTS_PER_CHANNEL = max(5, int(os.getenv("MAX_HISTORY_EVENTS_PER_CHANNEL", "25")))
+MAX_UPTIME_HISTORY_LEN = max(10, min(200, int(os.getenv("MAX_UPTIME_HISTORY_LEN", "50"))))
 
-# Discovery Rotation Tuning
 ROTATION_BATCH_SIZE = max(10, int(os.getenv("ROTATION_BATCH_SIZE", "45")))
 FAILED_RETEST_QUOTA = max(5, int(os.getenv("FAILED_RETEST_QUOTA", "15")))
 
-# Granular Metrics & FAST Premium Brand Verification Constants
 RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC", str(24 * 3600))))
 FAST_PREMIUM_VERIFIED_COUNT = int(os.getenv("FAST_PREMIUM_VERIFIED_COUNT", "349"))
 FAST_PREMIUM_CRITERIA = os.getenv(
@@ -85,7 +69,6 @@ FAST_PREMIUM_CRITERIA = os.getenv(
     "Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list",
 )
 
-# Failure State Constants
 STATE_TEMPORARY = "temporary_failure"
 STATE_PERMANENT = "permanent_failure"
 STATE_RETRY_PENDING = "retry_pending"
@@ -118,7 +101,6 @@ DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
     "rabbitholebd.com": {"Referer": "https://www.rabbitholebd.com/", "Origin": "https://www.rabbitholebd.com"},
 }
 
-# I. Multi-Source Discovery Expansion Seeds
 MULTI_SOURCE_SEEDS: Dict[str, List[str]] = {
     "public_playlist_indexes": [
         "https://iptv-org.github.io/iptv/index.m3u",
@@ -142,7 +124,6 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-# G. Channel Priority System: Category Order (lower index = higher priority)
 CATEGORY_PRIORITY_ORDER: List[str] = [
     "Bangladesh / News",
     "Bangladesh / Entertainment",
@@ -179,7 +160,6 @@ DEFAULT_CUSTOM_TOP_CHANNELS: List[str] = [
     "T Sports",
 ]
 
-# Canonical Identity + Authoritative Category Override for D. Automatic Category Correction
 CHANNEL_CANONICAL_REGISTRY: Dict[str, Tuple[str, str, str]] = {
     "jamuna": ("jamuna", "Jamuna TV", "Bangladesh / News"),
     "jamuna tv": ("jamuna", "Jamuna TV", "Bangladesh / News"),
@@ -273,7 +253,7 @@ NON_MEDIA_EXTENSIONS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV4.4] {msg}", flush=True)
+    print(f"[AutoUpdateV4.5] {msg}", flush=True)
 
 
 def format_utc_timestamp(ts: int) -> str:
@@ -335,6 +315,12 @@ def safe_urlparse(url: str) -> Optional[urllib.parse.ParseResult]:
         return parsed
     except Exception:
         return None
+
+
+def extract_domain(url: str) -> str:
+    parsed = safe_urlparse(url)
+    host = (parsed.hostname or "").lower() if parsed else ""
+    return host[4:] if host.startswith("www.") else host
 
 
 def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, str]:
@@ -517,6 +503,59 @@ def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str,
     return core_key, display_name, None
 
 
+def _normalize_country_code(raw_country: str, blob_text: str = "") -> str:
+    c = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", str(raw_country or "").strip().lower()).strip()
+    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "বাংলাদেশ"}
+    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "ভারত"}
+    us_tokens = {"us", "usa", "united states", "america"}
+    uk_tokens = {"uk", "gb", "britain", "england", "united kingdom"}
+
+    for tok in c.split():
+        if tok in bd_tokens:
+            return "BD"
+        if tok in in_tokens:
+            return "IN"
+        if tok in us_tokens:
+            return "US"
+        if tok in uk_tokens:
+            return "UK"
+        if len(tok) == 2 and tok.isalpha():
+            return tok.upper()
+
+    low_b = f" {blob_text.lower()} "
+    if any(f" {k} " in low_b for k in ("bd", "bgd", "bangladesh", "dhaka")) or "/bd" in low_b:
+        return "BD"
+    if any(f" {k} " in low_b for k in ("in", "ind", "india", "kolkata", "mumbai")) or "/in" in low_b:
+        return "IN"
+    return "INTL"
+
+
+def _normalize_language_code(raw_lang: str, blob_text: str = "") -> str:
+    l_clean = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", str(raw_lang or "").strip().lower()).strip()
+    if re.search(r"[\u0980-\u09ff]", f"{l_clean} {blob_text}"):
+        return "Bengali"
+    for tok in l_clean.split():
+        if tok in ("bn", "ben", "bangla", "bengali"):
+            return "Bengali"
+        if tok in ("hi", "hin", "hindi"):
+            return "Hindi"
+        if tok in ("en", "eng", "english"):
+            return "English"
+        if tok in ("ta", "tam", "tamil"):
+            return "Tamil"
+        if tok in ("te", "tel", "telugu"):
+            return "Telugu"
+        if len(tok) >= 2:
+            return tok.capitalize()
+
+    low_b = f" {blob_text.lower()} "
+    if any(w in low_b for w in (" bangla ", " bengali ", " jalsha ", " zee bangla ", " somoy ", " jamuna ", " ntv ", " rtv ")):
+        return "Bengali"
+    if any(w in low_b for w in (" hindi ", " bollywood ", " zee cinema ", " star gold ", " 9xm ", " mastiii ")):
+        return "Hindi"
+    return "English"
+
+
 def build_advanced_channel_identity(
     raw_name: str,
     stream_url: str,
@@ -526,8 +565,8 @@ def build_advanced_channel_identity(
     meta = extinf_meta or {}
     tvg_id = re.sub(r"[^a-z0-9._-]+", "", str(meta.get("tvg_id") or "").strip().lower())
     epg_name = str(meta.get("tvg_name") or "").strip()
-    country = re.sub(r"[^a-z]+", "", str(meta.get("tvg_country") or "").strip().lower())
-    language = re.sub(r"[^a-z]+", "", str(meta.get("tvg_language") or "").strip().lower())
+    country_raw = str(meta.get("tvg_country") or "").strip()
+    language_raw = str(meta.get("tvg_language") or "").strip()
 
     can_key, disp_name, auth_cat = resolve_canonical_channel(raw_name or epg_name, stream_url)
     if epg_name and can_key == re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", (raw_name or "").lower())).strip():
@@ -541,8 +580,12 @@ def build_advanced_channel_identity(
         if epg_id_cat or epg_id_ck in CHANNEL_CANONICAL_REGISTRY:
             can_key, disp_name, auth_cat = epg_id_ck, epg_id_disp, epg_id_cat
 
-    region_code = country[:2] if country else ("bd" if "bangla" in language else ("in" if "hindi" in language else ""))
-    lang_code = language[:3] if language else ""
+    epg_id = tvg_id or re.sub(r"[^a-z0-9]+", ".", can_key).strip(".")
+    blob_ctx = f"{raw_name} {epg_name} {group_title} {stream_url}"
+    country_code = _normalize_country_code(country_raw, blob_ctx)
+    language_name = _normalize_language_code(language_raw, blob_ctx)
+    region_code = country_code.lower() if country_code != "INTL" else ("bd" if language_name == "Bengali" else ("in" if language_name == "Hindi" else ""))
+    lang_code = language_name[:3].lower() if language_name else ""
     quality = detect_stream_quality(raw_name or epg_name, stream_url)
     composite_identity = f"{can_key}|{region_code}|{lang_code}".strip("|")
 
@@ -550,9 +593,9 @@ def build_advanced_channel_identity(
         "canonical_key": can_key,
         "composite_identity": composite_identity,
         "display_name": disp_name,
-        "epg_id": tvg_id,
-        "country": region_code,
-        "language": lang_code,
+        "epg_id": epg_id,
+        "country": country_code,
+        "language": language_name,
         "quality": quality,
         "authoritative_category": auth_cat,
         "group_title": group_title,
@@ -933,9 +976,175 @@ def compute_stream_rank_score(
 
 
 # =====================================================================
+# 3. SMART CHANNEL INTELLIGENCE ENGINE (Single Identity per Channel)
+# =====================================================================
+def _detect_auth_drm_status(url: str, headers: Dict[str, str], text: str) -> str:
+    low_t = (text or "").lower()
+    low_u = (url or "").lower()
+    if has_drm(low_t):
+        return "drm_protected"
+    is_exp, exp_rsn = detect_expired_stream(url, low_t, headers)
+    if is_exp and any(tok in exp_rsn for tok in ("token", "unauthorized", "forbidden", "login", "sign_in", "auth")):
+        return "auth_required"
+    if any(k in low_u for k in ("token=", "auth=", "jwt=", "sig=", "hdnts=")):
+        return "token_or_auth_param"
+    return "open_unauthenticated"
+
+
+def build_and_save_channel_intelligence(
+    approved_channels: List[Dict[str, Any]],
+    stream_stats: Dict[str, Any],
+    now_ts: int,
+) -> Dict[str, Any]:
+    """
+    Groups all verified streams under ONE unified channel identity (`canonical_key`),
+    preventing 10 URLs of the same channel from becoming 10 separate channels, while
+    preserving full metadata:
+      - channel_name & alternative_names
+      - country & language
+      - category
+      - epg_id
+      - primary_url & backup_urls
+      - source_domains
+      - last_verified_at
+      - uptime_history & uptime_pct
+      - stream_type (primary & per-stream)
+      - auth_drm_status
+    """
+    prev_intel = load_json_dict(CHANNEL_INTELLIGENCE_JSON)
+    prev_channels: Dict[str, Dict[str, Any]] = (
+        prev_intel.get("channels") if isinstance(prev_intel.get("channels"), dict) else {}
+    )
+
+    grouped: Dict[str, List[Dict[str, Any]]] = {}
+    for ch in approved_channels:
+        ck = str(ch.get("canonical_key") or resolve_canonical_channel(ch.get("name", ""), ch.get("url", ""))[0]).strip()
+        if not ck:
+            continue
+        matched_ck = _fuzzy_match_existing_canonical(ck, str(ch.get("name") or ""), prev_channels) or ck
+        grouped.setdefault(matched_ck, []).append(ch)
+
+    all_keys = set(prev_channels.keys()) | set(grouped.keys())
+    out_channels: Dict[str, Dict[str, Any]] = {}
+    total_raw_urls_merged = 0
+
+    for ck in sorted(all_keys):
+        prev = prev_channels.get(ck) if isinstance(prev_channels.get(ck), dict) else {}
+        variants = sorted(
+            grouped.get(ck, []),
+            key=lambda c: (-float(c.get("rank_score", 0.0)), int(c.get("latency_ms", 999999))),
+        )
+        total_raw_urls_merged += len(variants)
+
+        alt_names: List[str] = [str(a) for a in (prev.get("alternative_names") or []) if str(a).strip()]
+        for v in variants:
+            nm = str(v.get("name") or "").strip()
+            if nm and nm not in alt_names:
+                alt_names.append(nm)
+
+        if variants:
+            primary_ch = variants[0]
+            display_name = str(primary_ch.get("name") or prev.get("channel_name") or ck).strip()
+            if display_name in alt_names:
+                alt_names = [a for a in alt_names if a != display_name]
+
+            primary_url = str(primary_ch.get("url") or "").strip()
+            backup_urls: List[str] = []
+            seen_u: Set[str] = {primary_url}
+            for v in variants[1:]:
+                bu = str(v.get("url") or "").strip()
+                if bu and bu not in seen_u:
+                    seen_u.add(bu)
+                    backup_urls.append(bu)
+            for old_bu in (prev.get("backup_urls") or []):
+                bu = str(old_bu or "").strip()
+                if bu and bu not in seen_u:
+                    seen_u.add(bu)
+                    backup_urls.append(bu)
+            backup_urls = backup_urls[:MAX_BACKUPS_PER_CHANNEL]
+
+            domains_set: Set[str] = {str(d) for d in (prev.get("source_domains") or []) if str(d).strip()}
+            for v in variants:
+                for cand_u in (v.get("url"), v.get("final_url"), v.get("source_url")):
+                    dom = extract_domain(str(cand_u or ""))
+                    if dom and not dom.endswith(".m3u") and not dom.endswith(".json"):
+                        domains_set.add(dom)
+
+            country = str(primary_ch.get("country") or prev.get("country") or "INTL")
+            language = str(primary_ch.get("language") or prev.get("language") or "English")
+            category = str(primary_ch.get("group") or prev.get("category") or "English / Entertainment")
+            epg_id = str(primary_ch.get("epg_id") or prev.get("epg_id") or re.sub(r"[^a-z0-9]+", ".", ck).strip("."))
+            stream_type = str(primary_ch.get("kind") or prev.get("stream_type") or "media")
+            auth_drm_status = str(primary_ch.get("auth_drm_status") or prev.get("auth_drm_status") or "open_unauthenticated")
+            last_verified_at = now_ts
+            is_up_this_run = 1
+            status = "ACTIVE"
+        else:
+            display_name = str(prev.get("channel_name") or ck)
+            primary_url = str(prev.get("primary_url") or "")
+            backup_urls = [str(u) for u in (prev.get("backup_urls") or []) if str(u).strip()][:MAX_BACKUPS_PER_CHANNEL]
+            domains_set = {str(d) for d in (prev.get("source_domains") or []) if str(d).strip()}
+            country = str(prev.get("country") or "INTL")
+            language = str(prev.get("language") or "English")
+            category = str(prev.get("category") or "English / Entertainment")
+            epg_id = str(prev.get("epg_id") or re.sub(r"[^a-z0-9]+", ".", ck).strip("."))
+            stream_type = str(prev.get("stream_type") or "media")
+            auth_drm_status = str(prev.get("auth_drm_status") or "open_unauthenticated")
+            last_verified_at = int(prev.get("last_verified_at") or 0)
+            is_up_this_run = 0
+            status = str(prev.get("status") or "OFFLINE")
+
+        hist_list: List[Dict[str, Any]] = list(prev.get("uptime_history") or [])
+        hist_list.append({
+            "ts": now_ts,
+            "utc": format_utc_timestamp(now_ts),
+            "up": bool(is_up_this_run),
+            "url_count": len(variants),
+        })
+        hist_list = hist_list[-MAX_UPTIME_HISTORY_LEN:]
+        up_runs = sum(1 for h in hist_list if h.get("up"))
+        uptime_pct = round((up_runs / float(max(1, len(hist_list)))) * 100.0, 1)
+
+        out_channels[ck] = {
+            "canonical_key": ck,
+            "channel_name": display_name,
+            "alternative_names": alt_names[-15:],
+            "country": country,
+            "language": language,
+            "category": category,
+            "epg_id": epg_id,
+            "status": status,
+            "primary_url": primary_url,
+            "backup_urls": backup_urls,
+            "total_urls_found_this_run": len(variants),
+            "source_domains": sorted(domains_set),
+            "last_verified_at": last_verified_at,
+            "last_verified_utc": format_utc_timestamp(last_verified_at) if last_verified_at else "",
+            "uptime_pct": uptime_pct,
+            "uptime_history": hist_list,
+            "stream_type": stream_type,
+            "auth_drm_status": auth_drm_status,
+        }
+
+    payload = {
+        "updated_at": now_ts,
+        "updated_at_utc": format_utc_timestamp(now_ts),
+        "summary": {
+            "unique_channel_identities": len(out_channels),
+            "active_channel_identities": sum(1 for c in out_channels.values() if c.get("status") == "ACTIVE"),
+            "raw_verified_urls_grouped": total_raw_urls_merged,
+            "dedup_compression_ratio": round(
+                total_raw_urls_merged / float(max(1, len(grouped))), 2
+            ),
+        },
+        "channels": out_channels,
+    }
+    atomic_write_json(CHANNEL_INTELLIGENCE_JSON, payload)
+    return payload
+
+
+# =====================================================================
 # B. ENHANCED CHANNEL RECOVERY ENGINE
-# (URL Archive, Multi-Backup Failover, Transient Failure Grace Period,
-#  Cross-Source Identity Matching & Per-Channel Recovery History)
 # =====================================================================
 def _fuzzy_match_existing_canonical(
     candidate_key: str,
@@ -955,7 +1164,11 @@ def _fuzzy_match_existing_canonical(
     for ck, rec in known_records.items():
         if not isinstance(rec, dict):
             continue
-        aliases = [ck, str(rec.get("display_name") or "")] + [str(a) for a in (rec.get("aliases") or [])]
+        aliases = (
+            [ck, str(rec.get("display_name") or ""), str(rec.get("channel_name") or "")]
+            + [str(a) for a in (rec.get("aliases") or [])]
+            + [str(a) for a in (rec.get("alternative_names") or [])]
+        )
         for al in aliases:
             al_norm = normalize_channel_key(al)
             if not al_norm:
@@ -997,15 +1210,6 @@ def update_channel_recovery_engine(
     now_ts: int,
     stream_stats: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, int], List[Dict[str, Any]]]:
-    """
-    Manages channel-level resilience:
-      1. Saves offline channels' last known URLs (`last_known_url`, `dead_urls`) instead of dropping metadata.
-      2. Collects and stores multiple backup stream URLs (`backup_urls`, up to `MAX_BACKUPS_PER_CHANNEL`).
-      3. Matches newly discovered streams against existing offline/degraded canonical entries (exact + fuzzy).
-      4. Protects channels against temporary network failures (`DEGRADED` grace period up to `CHANNEL_FAIL_THRESHOLD`).
-      5. Maintains a per-channel `recovery_history` audit trail.
-      6. Returns enriched channel objects (including grace-period channels & backup streams) for playlist export.
-    """
     q_data = load_json_dict(RECOVERY_QUEUE_JSON)
     queue_map: Dict[str, Dict[str, Any]] = {}
     if isinstance(q_data.get("channels"), dict):
@@ -1013,7 +1217,6 @@ def update_channel_recovery_engine(
             if isinstance(v, dict):
                 queue_map[k] = dict(v)
 
-    # Group all newly verified streams by canonical identity (fuzzy-matching onto existing registry keys)
     grouped_active: Dict[str, List[Dict[str, Any]]] = {}
     for ch in active_approved_channels:
         raw_ck = str(ch.get("canonical_key") or resolve_canonical_channel(ch.get("name", ""), ch.get("url", ""))[0])
@@ -1039,7 +1242,6 @@ def update_channel_recovery_engine(
     grace_kept_now = 0
     backup_promoted_now = 0
 
-    # Step A: Process channels that have at least one verified stream in this run
     for ck, variants in grouped_active.items():
         primary_ch = variants[0]
         primary_url = str(primary_ch.get("url") or "").strip()
@@ -1056,7 +1258,6 @@ def update_channel_recovery_engine(
         dead_urls: List[Dict[str, Any]] = list(prev_rec.get("dead_urls") or [])
         dead_url_set = {str(d.get("url") or "").strip() for d in dead_urls if isinstance(d, dict)}
 
-        # Build deduplicated backup URL list from current variants + surviving previous backups
         backup_candidates: List[str] = []
         seen_u: Set[str] = {primary_url}
         for v in variants[1:]:
@@ -1127,7 +1328,6 @@ def update_channel_recovery_engine(
 
         queue_map[ck] = rec_entry
 
-    # Step B: Process channels missing from active verification (Transient failure grace period / Backup failover / Offline archive)
     all_tracked_keys = set(queue_map.keys()) | set(prev_by_key.keys())
     for ck in all_tracked_keys:
         if ck in grouped_active:
@@ -1163,7 +1363,6 @@ def update_channel_recovery_engine(
             "recovery_history": hist_list,
         }
 
-        # Transient network failure grace period: do NOT drop channel before CHANNEL_FAIL_THRESHOLD
         if missed < CHANNEL_FAIL_THRESHOLD and last_url:
             rec_entry["status"] = "DEGRADED"
             grace_kept_now += 1
@@ -1178,7 +1377,6 @@ def update_channel_recovery_engine(
             queue_map[ck] = rec_entry
             continue
 
-        # Failure threshold reached: archive dead primary URL & try rotating to stored backup stream
         if last_url and not any(isinstance(d, dict) and d.get("url") == last_url for d in dead_urls):
             dead_urls.append({
                 "url": last_url,
@@ -1209,7 +1407,6 @@ def update_channel_recovery_engine(
             queue_map[ck] = rec_entry
             continue
 
-        # All backups exhausted: preserve offline record + old URL for future cross-source matching
         if existing.get("status") != "RECOVERY_PENDING":
             queued_now += 1
         rec_entry["status"] = "RECOVERY_PENDING"
@@ -1223,7 +1420,6 @@ def update_channel_recovery_engine(
         )
         queue_map[ck] = rec_entry
 
-    # Build enriched exportable channel list (active + grace-period/promoted channels + stored backup variants)
     enriched_export_channels: List[Dict[str, Any]] = []
     seen_export_urls: Set[str] = set()
 
@@ -1259,7 +1455,6 @@ def update_channel_recovery_engine(
             )
             enriched_export_channels.append(fallback_item)
 
-        # Also attach stored backup URLs so `render_master_m3u` can emit backup variants up to MAX_BACKUPS_PER_CHANNEL
         for b_idx, b_u in enumerate(rec.get("backup_urls") or []):
             bu_clean = str(b_u or "").strip()
             if not bu_clean or bu_clean in seen_export_urls:
@@ -2335,17 +2530,22 @@ def evaluate_candidate_pipeline(
         country=item.get("country", ""),
         historical_category=hist_cat,
     )
+    auth_drm_status = _detect_auth_drm_status(final_url, hdrs, manifest_txt or data[:2048].decode("utf-8", errors="ignore"))
 
     approved_channel = {
         "name": channel_name,
         "canonical_key": canonical_key,
         "composite_identity": ident_meta.get("composite_identity", canonical_key),
         "epg_id": ident_meta.get("epg_id", ""),
+        "country": ident_meta.get("country", "INTL"),
+        "language": ident_meta.get("language", "English"),
         "quality": quality_tag,
         "group": channel_group,
         "category_corrected": cat_corrected,
+        "auth_drm_status": auth_drm_status,
         "url": valid_url,
         "final_url": final_url,
+        "source_domain": extract_domain(final_url or valid_url),
         "kind": stream_kind,
         "reason": play_rsn,
         "latency_ms": latency_ms,
@@ -2699,7 +2899,6 @@ def ingest_discovered_candidates(
                 "source_type": "last_good_carryover",
             })
 
-    # Also re-probe stored backup URLs from channel recovery registry so backups stay fresh
     rec_q_data = load_json_dict(RECOVERY_QUEUE_JSON)
     rec_channels_map = rec_q_data.get("channels") if isinstance(rec_q_data.get("channels"), dict) else {}
     for ck, r_rec in rec_channels_map.items():
@@ -3499,7 +3698,6 @@ def run_automated_regression_tests(
 ) -> Tuple[bool, Dict[str, Any]]:
     report: Dict[str, Any] = {"passed": True, "checks": {}}
 
-    # 1. Playlist Integrity
     if not master_path.exists():
         res = {"passed": False, "error": "master_playlist_missing"}
         atomic_write_json(REGRESSION_REPORT_JSON, res)
@@ -3516,7 +3714,6 @@ def run_automated_regression_tests(
         "total_entries": len(entries),
     }
 
-    # 2. Duplicate Detection
     seen_u: Set[str] = set()
     dup_urls = 0
     for ch in entries:
@@ -3527,7 +3724,6 @@ def run_automated_regression_tests(
     dup_ok = dup_urls == 0
     report["checks"]["duplicate_detection"] = {"ok": dup_ok, "duplicate_urls": dup_urls}
 
-    # 3. Category Accuracy
     cat_mismatches: List[str] = []
     for ch in entries:
         ck = str(ch.get("canonical_key") or "")
@@ -3538,7 +3734,6 @@ def run_automated_regression_tests(
     cat_ok = len(cat_mismatches) == 0
     report["checks"]["category_accuracy"] = {"ok": cat_ok, "mismatches": cat_mismatches[:10]}
 
-    # 4. URL Security
     insecure_urls: List[str] = []
     for ch in entries:
         u = str(ch.get("url") or "")
@@ -3548,7 +3743,6 @@ def run_automated_regression_tests(
     sec_ok = len(insecure_urls) == 0
     report["checks"]["url_security"] = {"ok": sec_ok, "insecure_count": len(insecure_urls)}
 
-    # 5. Backup Recovery
     backup_exists = last_good_path.exists() and _count_m3u_entries(last_good_path.read_text(encoding="utf-8", errors="ignore")) > 0
     custom_exists = custom_path.exists()
     bd_ott_exists = bd_ott_path.exists()
@@ -3572,7 +3766,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     history_data = load_json_dict(SOURCE_HISTORY_JSON)
     stream_stats = history_data.get("streams") if isinstance(history_data.get("streams"), dict) else {}
     failure_state = load_failure_state(FAILURE_STATE_JSON)
-    prev_total_recoveries = int((failure_state.get("recovery_stats") or {}).get("total_recoveries", 0))
 
     prev_m3u_text = (
         LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore")
@@ -3584,13 +3777,11 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         str(c.get("canonical_key")) for c in prev_channels if c.get("canonical_key")
     }
 
-    # Stage 1: DISCOVERED (Multi-Source Expansion + Schedule + Rotation)
     discovered_candidates, source_health, schedule_summary = ingest_discovered_candidates(
         discovery_data, synth_data, history_data, failure_state, now_ts
     )
     probe_slice = discovered_candidates[:MAX_VERIFY_STREAMS]
 
-    # Stages 2 -> 8: Verification, Advanced Identity, Auto Category Correction & Smart Ranking
     pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]] = {}
     stage_reject_counts: Dict[str, int] = {}
 
@@ -3642,7 +3833,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             if src_u in source_health:
                 source_health[src_u]["allowed_category_matches"] += 1
 
-    # Update Source Failure Management
     for src_u, m in source_health.items():
         if src_u == str(LAST_GOOD_PLAYLIST_M3U):
             continue
@@ -3653,13 +3843,13 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         m["recovery_count"] = int(f_rec.get("recovery_count", 0))
 
     saved_failure_state = save_failure_state(failure_state, FAILURE_STATE_JSON, now_ts=now_ts)
-    f_counts = (saved_failure_state.get("summary") or {}).get("counts") or {}
-    rec_stats = saved_failure_state.get("recovery_stats") or {}
-    src_recovered_this_run = max(0, int(rec_stats.get("total_recoveries", 0)) - prev_total_recoveries)
 
     base_approved = allowed_channels if allowed_channels else approved_channels
 
-    # B. Enhanced Channel Recovery Engine (URL preservation, Multi-backup pool, Grace period, History)
+    # 3. Smart Channel Intelligence (Single identity per channel + full metadata)
+    ch_intel_data = build_and_save_channel_intelligence(base_approved, stream_stats=stream_stats, now_ts=now_ts)
+
+    # B. Enhanced Channel Recovery Engine
     recovery_queue_data, ch_rec_stats, final_approved = update_channel_recovery_engine(
         prev_channels, base_approved, now_ts, stream_stats=stream_stats
     )
@@ -3679,7 +3869,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         now_ts=now_ts,
     )
 
-    # H. Historical Performance Dashboard (7d / 30d / 90d + Granular Metrics)
     dashboard_data = update_historical_performance_dashboard(
         final_approved, recovery_queue_data, source_intel_data, now_ts, stream_metrics=stream_metrics
     )
@@ -3689,31 +3878,23 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         for ch in final_approved
     }
 
+    intel_sum = ch_intel_data.get("summary") or {}
+    log(
+        f"Smart Channel Intelligence -> identities={intel_sum.get('unique_channel_identities', 0)}, "
+        f"raw_urls_grouped={intel_sum.get('raw_verified_urls_grouped', 0)}, "
+        f"avg_urls_per_id={intel_sum.get('dedup_compression_ratio', 1.0)}"
+    )
     log(
         f"Pipeline Funnel -> discovered={len(discovered_candidates)}, evaluated={len(probe_slice)}, "
         f"approved={len(approved_channels)}, post_recovery={len(final_approved)} "
         f"(canonical={len(unique_canonicals)}, auto_cat_fixed={auto_corrected_categories})"
-    )
-    log(
-        f"Channel Recovery -> active={ch_rec_stats['active']}, degraded_grace={ch_rec_stats['degraded_grace']}, "
-        f"backups_promoted={ch_rec_stats['backups_promoted']}, recovered={ch_rec_stats['recovered']}, "
-        f"offline_preserved={ch_rec_stats['pending']}"
-    )
-    log(
-        f"Granular Streams -> unique_urls={stream_metrics['unique_playable_stream_urls']}, "
-        f"recent_verified={stream_metrics['recently_verified_streams']}, temp_unavail={stream_metrics['temporarily_unavailable_streams']}, "
-        f"perm_dead={stream_metrics['permanently_dead_streams']}, drm={stream_metrics['drm_protected_streams']}, "
-        f"auth_req={stream_metrics['auth_required_streams']}"
-    )
-    log(
-        f"Rotation -> pl_new={schedule_summary['rotation_playlist_new']}, pl_retest={schedule_summary['rotation_playlist_retested_failed']}, "
-        f"api_new={schedule_summary['rotation_api_new']}, api_retest={schedule_summary['rotation_api_retested_failed']}"
     )
 
     health_report = {
         "updated_at": now_ts,
         "updated_at_utc": format_utc_timestamp(now_ts),
         "stream_metrics": stream_metrics,
+        "channel_intelligence_summary": intel_sum,
         "rotation_summary": schedule_summary,
         "guard_stats": {
             "network_failures": GUARD.network_failures,
@@ -3759,9 +3940,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         )
         effective_m3u_text = new_m3u_text
     else:
-        log(
-            f"Smart Rollback triggered: {guard_metrics}. Restoring {LAST_GOOD_PLAYLIST_M3U}."
-        )
+        log(f"Smart Rollback triggered: {guard_metrics}. Restoring {LAST_GOOD_PLAYLIST_M3U}.")
         if prev_m3u_text:
             effective_m3u_text = prev_m3u_text
             atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
@@ -3790,7 +3969,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             encoding="utf-8",
         )
 
-    # L. Automated Regression Testing Gate
     reg_ok, reg_report = run_automated_regression_tests(
         master_path=MASTER_PLAYLIST_M3U,
         last_good_path=LAST_GOOD_PLAYLIST_M3U,
