@@ -1,5 +1,5 @@
 """
-TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.2)
+TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.3)
 -------------------------------------------------------------
 Integrated Capabilities:
   - 8-Stage Verification & Approval Pipeline
@@ -12,6 +12,10 @@ Integrated Capabilities:
   - F. Smart Backup & Rollback (Count + Category + Canonical Identity checks)
   - G. Channel Priority System (Top Channels + Ordered Category Priority)
   - H. Historical Performance Dashboard (7d / 30d / 90d + Granular Stream Metrics + FAST Audit)
+  - I. Multi-Source Discovery Expansion (Public M3U, JSON APIs, OTT Endpoints)
+  - J. Advanced Channel Identity Matching (Name + EPG ID + Country + Language + Quality)
+  - K. Discovery Rotation Engine (`source_rotation_state.json`)
+  - L. Automated Regression Testing (`regression_report.json`)
 """
 from __future__ import annotations
 
@@ -44,6 +48,8 @@ PERFORMANCE_HISTORY_JSON = Path(os.getenv("PERFORMANCE_HISTORY_JSON", "performan
 PERFORMANCE_DASHBOARD_JSON = Path(os.getenv("PERFORMANCE_DASHBOARD_JSON", "performance_dashboard.json"))
 PERFORMANCE_DASHBOARD_MD = Path(os.getenv("PERFORMANCE_DASHBOARD_MD", "dashboard.md"))
 DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json"))
+ROTATION_STATE_JSON = Path(os.getenv("SOURCE_ROTATION_STATE_JSON", "source_rotation_state.json"))
+REGRESSION_REPORT_JSON = Path(os.getenv("REGRESSION_REPORT_JSON", "regression_report.json"))
 
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
@@ -64,6 +70,10 @@ MAX_VERIFY_STREAMS = max(20, min(3500, int(os.getenv("MAX_VERIFY_STREAMS", "800"
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
 MAX_BACKUPS_PER_CHANNEL = max(0, min(5, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "2"))))
+
+# Discovery Rotation Tuning
+ROTATION_BATCH_SIZE = max(10, int(os.getenv("ROTATION_BATCH_SIZE", "45")))
+FAILED_RETEST_QUOTA = max(5, int(os.getenv("FAILED_RETEST_QUOTA", "15")))
 
 # Granular Metrics & FAST Premium Brand Verification Constants
 RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC", str(24 * 3600))))
@@ -104,6 +114,26 @@ DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
     "bongobd.com": {"Referer": "https://bongobd.com/", "Origin": "https://bongobd.com"},
     "tsports.com": {"Referer": "https://www.tsports.com/", "Origin": "https://www.tsports.com"},
     "rabbitholebd.com": {"Referer": "https://www.rabbitholebd.com/", "Origin": "https://www.rabbitholebd.com"},
+}
+
+# I. Multi-Source Discovery Expansion Seeds
+MULTI_SOURCE_SEEDS: Dict[str, List[str]] = {
+    "public_playlist_indexes": [
+        "https://iptv-org.github.io/iptv/index.m3u",
+        "https://iptv-org.github.io/iptv/countries/bd.m3u",
+        "https://iptv-org.github.io/iptv/countries/in.m3u",
+        "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+    ],
+    "public_json_apis": [
+        "https://iptv-org.github.io/api/streams.json",
+        "https://iptv-org.github.io/api/channels.json",
+    ],
+    "public_ott_endpoints": [
+        "https://aynaott.com/",
+        "https://www.jagobd.com/",
+        "https://toffeelive.com/",
+        "https://www.tsports.com/",
+    ],
 }
 
 SSL_CTX = ssl.create_default_context()
@@ -241,7 +271,7 @@ NON_MEDIA_EXTENSIONS = (
 
 
 def log(msg: str) -> None:
-    print(f"[AutoUpdateV4.2] {msg}", flush=True)
+    print(f"[AutoUpdateV4.3] {msg}", flush=True)
 
 
 def format_utc_timestamp(ts: int) -> str:
@@ -349,7 +379,92 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
 
 
 # =====================================================================
-# A. INTELLIGENT CHANNEL DISCOVERY & D. AUTOMATIC CATEGORY CORRECTION
+# I. MULTI-SOURCE DISCOVERY EXPANSION & K. DISCOVERY ROTATION ENGINE
+# =====================================================================
+def expand_multi_source_discovery(existing_discovery: Dict[str, Any]) -> Dict[str, Any]:
+    merged = dict(existing_discovery or {})
+    playlists = {clean_url(str(u)) for u in (merged.get("playlists") or []) if clean_url(str(u))}
+    json_apis = {clean_url(str(u)) for u in (merged.get("json_api_streams") or []) if clean_url(str(u))}
+    ott_roots = {clean_url(str(u)) for u in (merged.get("public_ott_endpoints") or []) if clean_url(str(u))}
+
+    for u in MULTI_SOURCE_SEEDS["public_playlist_indexes"]:
+        cu = clean_url(u)
+        if cu:
+            playlists.add(cu)
+
+    for u in MULTI_SOURCE_SEEDS["public_json_apis"]:
+        cu = clean_url(u)
+        if cu:
+            json_apis.add(cu)
+
+    for u in MULTI_SOURCE_SEEDS["public_ott_endpoints"]:
+        cu = clean_url(u)
+        if cu:
+            ott_roots.add(cu)
+
+    merged["playlists"] = sorted(playlists)
+    merged["json_api_streams"] = sorted(json_apis)
+    merged["public_ott_endpoints"] = sorted(ott_roots)
+    return merged
+
+
+def select_rotated_sources(
+    all_sources: List[str],
+    failure_state: Dict[str, Any],
+    now_ts: int,
+    batch_size: int = ROTATION_BATCH_SIZE,
+    failed_quota: int = FAILED_RETEST_QUOTA,
+) -> Dict[str, Any]:
+    rot_state = load_json_dict(ROTATION_STATE_JSON)
+    last_checked_map: Dict[str, int] = rot_state.get("last_checked_by_source") if isinstance(rot_state.get("last_checked_by_source"), dict) else {}
+    f_sources = failure_state.get("sources") if isinstance(failure_state.get("sources"), dict) else {}
+
+    unseen_or_new: List[str] = []
+    due_failed_retest: List[Tuple[int, str]] = []
+    healthy_or_aged: List[Tuple[int, str]] = []
+
+    for u in dict.fromkeys(all_sources):
+        if not u:
+            continue
+        f_rec = f_sources.get(u) if isinstance(f_sources.get(u), dict) else {}
+        st = str(f_rec.get("state") or STATE_HEALTHY)
+        last_chk = int(last_checked_map.get(u, 0))
+
+        if last_chk == 0:
+            unseen_or_new.append(u)
+        elif st in (STATE_TEMPORARY, STATE_RETRY_PENDING, STATE_PERMANENT):
+            if int(f_rec.get("next_retry_at", 0)) <= now_ts:
+                due_failed_retest.append((last_chk, u))
+        else:
+            healthy_or_aged.append((last_chk, u))
+
+    due_failed_retest.sort(key=lambda x: x[0])
+    healthy_or_aged.sort(key=lambda x: x[0])
+
+    selected_new = unseen_or_new[:batch_size]
+    rem = max(0, batch_size - len(selected_new))
+    selected_failed = [u for _, u in due_failed_retest[:min(failed_quota, rem)]]
+    rem = max(0, rem - len(selected_failed))
+    selected_rotated = [u for _, u in healthy_or_aged[:rem]]
+
+    chosen = selected_new + selected_failed + selected_rotated
+    for u in chosen:
+        last_checked_map[u] = now_ts
+
+    rot_state["updated_at"] = now_ts
+    rot_state["last_checked_by_source"] = last_checked_map
+    atomic_write_json(ROTATION_STATE_JSON, rot_state)
+
+    return {
+        "selected_sources": chosen,
+        "new_sources_count": len(selected_new),
+        "failed_retested_count": len(selected_failed),
+        "rotated_existing_count": len(selected_rotated),
+    }
+
+
+# =====================================================================
+# A. INTELLIGENT CHANNEL DISCOVERY, J. ADVANCED IDENTITY & D. CATEGORY
 # =====================================================================
 def detect_stream_quality(name: str = "", url: str = "") -> str:
     blob = f" {name or ''} {url or ''} ".lower()
@@ -398,6 +513,48 @@ def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str,
         for w in core_key.split()
     )
     return core_key, display_name, None
+
+
+def build_advanced_channel_identity(
+    raw_name: str,
+    stream_url: str,
+    extinf_meta: Optional[Dict[str, str]] = None,
+    group_title: str = "",
+) -> Dict[str, Any]:
+    meta = extinf_meta or {}
+    tvg_id = re.sub(r"[^a-z0-9._-]+", "", str(meta.get("tvg_id") or "").strip().lower())
+    epg_name = str(meta.get("tvg_name") or "").strip()
+    country = re.sub(r"[^a-z]+", "", str(meta.get("tvg_country") or "").strip().lower())
+    language = re.sub(r"[^a-z]+", "", str(meta.get("tvg_language") or "").strip().lower())
+
+    can_key, disp_name, auth_cat = resolve_canonical_channel(raw_name or epg_name, stream_url)
+    if epg_name and can_key == re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", (raw_name or "").lower())).strip():
+        epg_ck, epg_disp, epg_cat = resolve_canonical_channel(epg_name, stream_url)
+        if epg_cat or epg_ck in CHANNEL_CANONICAL_REGISTRY:
+            can_key, disp_name, auth_cat = epg_ck, epg_disp, epg_cat
+
+    if tvg_id:
+        base_epg = re.split(r"[.@]", tvg_id, 1)[0]
+        epg_id_ck, epg_id_disp, epg_id_cat = resolve_canonical_channel(base_epg, stream_url)
+        if epg_id_cat or epg_id_ck in CHANNEL_CANONICAL_REGISTRY:
+            can_key, disp_name, auth_cat = epg_id_ck, epg_id_disp, epg_id_cat
+
+    region_code = country[:2] if country else ("bd" if "bangla" in language else ("in" if "hindi" in language else ""))
+    lang_code = language[:3] if language else ""
+    quality = detect_stream_quality(raw_name or epg_name, stream_url)
+    composite_identity = f"{can_key}|{region_code}|{lang_code}".strip("|")
+
+    return {
+        "canonical_key": can_key,
+        "composite_identity": composite_identity,
+        "display_name": disp_name,
+        "epg_id": tvg_id,
+        "country": region_code,
+        "language": lang_code,
+        "quality": quality,
+        "authoritative_category": auth_cat,
+        "group_title": group_title,
+    }
 
 
 def classify_hierarchical_category(
@@ -524,9 +681,6 @@ def classify_hierarchical_category(
     return "English / Entertainment"
 
 
-# =====================================================================
-# INTELLIGENT MULTI-SIGNAL CATEGORY DETECTION
-# =====================================================================
 COUNTRY_HINT_TO_REGION: Dict[str, str] = {
     "bd": "Bangladesh",
     "bgd": "Bangladesh",
@@ -1842,17 +1996,24 @@ def stage_playability_check(
     return is_valid_media_segment(data, headers)
 
 
-def stage_channel_identification(raw_name: str, final_url: str) -> Tuple[str, str, str]:
+def stage_channel_identification(
+    raw_name: str,
+    final_url: str,
+    extinf_meta: Optional[Dict[str, str]] = None,
+    group_title: str = "",
+) -> Tuple[str, str, str, Dict[str, Any]]:
     raw_clean = re.sub(r"\s+", " ", str(raw_name or "")).strip()
-    quality = detect_stream_quality(raw_clean, final_url)
-    canonical_key, canonical_display, _ = resolve_canonical_channel(raw_clean, final_url)
+    ident = build_advanced_channel_identity(raw_clean, final_url, extinf_meta=extinf_meta, group_title=group_title)
+    quality = ident["quality"]
+    canonical_key = ident["canonical_key"]
+    canonical_display = ident["display_name"]
 
     if raw_clean and raw_clean.lower() not in ("unknown", "unnamed", "channel", "live", "stream", "playlist", "index"):
         display_name = raw_clean
     else:
         display_name = f"{canonical_display} {quality}" if quality in ("4K", "FHD", "HD") else canonical_display
 
-    return display_name, canonical_key, quality
+    return display_name, canonical_key, quality, ident
 
 
 def evaluate_candidate_pipeline(
@@ -1874,7 +2035,18 @@ def evaluate_candidate_pipeline(
     if not play_ok:
         return False, None, f"stage_playability:{play_rsn}"
 
-    channel_name, canonical_key, quality_tag = stage_channel_identification(item.get("name", ""), final_url)
+    ext_meta = {
+        "tvg_id": item.get("tvg_id", ""),
+        "tvg_name": item.get("epg_name", ""),
+        "tvg_language": item.get("language", ""),
+        "tvg_country": item.get("country", ""),
+    }
+    channel_name, canonical_key, quality_tag, ident_meta = stage_channel_identification(
+        item.get("name", ""),
+        final_url,
+        extinf_meta=ext_meta,
+        group_title=item.get("group", ""),
+    )
     hist_cat = HISTORICAL_CATEGORY_CACHE.get(canonical_key, "")
     channel_group, cat_corrected = auto_correct_channel_category(
         channel_name,
@@ -1889,6 +2061,8 @@ def evaluate_candidate_pipeline(
     approved_channel = {
         "name": channel_name,
         "canonical_key": canonical_key,
+        "composite_identity": ident_meta.get("composite_identity", canonical_key),
+        "epg_id": ident_meta.get("epg_id", ""),
         "quality": quality_tag,
         "group": channel_group,
         "category_corrected": cat_corrected,
@@ -1955,6 +2129,7 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
             epg_val = ext_meta.get("tvg_name") or ext_meta.get("tvg_id") or ""
             items.append({
                 "name": pending_name,
+                "tvg_id": ext_meta.get("tvg_id", ""),
                 "epg_name": epg_val,
                 "language": ext_meta.get("tvg_language", ""),
                 "country": ext_meta.get("tvg_country", ""),
@@ -2100,7 +2275,7 @@ def update_long_term_source_history(
 
 
 # =====================================================================
-# STAGE 1: DISCOVERED INGESTION
+# STAGE 1: DISCOVERED INGESTION (WITH EXPANSION + ROTATION)
 # =====================================================================
 def ingest_discovered_candidates(
     discovery_data: Dict[str, Any],
@@ -2109,6 +2284,7 @@ def ingest_discovered_candidates(
     failure_state: Dict[str, Any],
     now_ts: int,
 ) -> Tuple[List[Dict[str, str]], Dict[str, Dict[str, Any]], Dict[str, Any]]:
+    expanded_discovery = expand_multi_source_discovery(discovery_data)
     hist_sources = history_data.get("sources") if isinstance(history_data, dict) else {}
     if not isinstance(hist_sources, dict):
         hist_sources = {}
@@ -2118,17 +2294,17 @@ def ingest_discovered_candidates(
         return float(rec.get("trust_score", 50.0)) if isinstance(rec, dict) else 50.0
 
     raw_playlists = sorted(
-        {clean_url(str(u)) for u in (discovery_data.get("playlists") or []) if clean_url(str(u))},
+        {clean_url(str(u)) for u in (expanded_discovery.get("playlists") or []) if clean_url(str(u))},
         key=src_trust,
         reverse=True,
     )
     raw_direct = sorted(
-        {clean_url(str(u)) for u in (discovery_data.get("direct_streams") or []) if clean_url(str(u))},
+        {clean_url(str(u)) for u in (expanded_discovery.get("direct_streams") or []) if clean_url(str(u))},
         key=src_trust,
         reverse=True,
     )
     raw_json_apis = sorted(
-        {clean_url(str(u)) for u in (discovery_data.get("json_api_streams") or []) if clean_url(str(u))},
+        {clean_url(str(u)) for u in (expanded_discovery.get("json_api_streams") or []) if clean_url(str(u))},
         key=src_trust,
         reverse=True,
     )
@@ -2137,11 +2313,18 @@ def ingest_discovered_candidates(
     sched_dir = partition_sources_by_schedule(raw_direct, failure_state, now_ts=now_ts)
     sched_api = partition_sources_by_schedule(raw_json_apis, failure_state, now_ts=now_ts)
 
+    rot_pl = select_rotated_sources(sched_pl["active_sources"], failure_state, now_ts=now_ts, batch_size=ROTATION_BATCH_SIZE)
+    rot_api = select_rotated_sources(sched_api["active_sources"], failure_state, now_ts=now_ts, batch_size=ROTATION_BATCH_SIZE)
+
     schedule_summary = {
         "retry_pending_due": len(sched_pl["retry_pending"]) + len(sched_dir["retry_pending"]) + len(sched_api["retry_pending"]),
         "permanent_recovery_probes": len(sched_pl["recovery_probes"]) + len(sched_dir["recovery_probes"]) + len(sched_api["recovery_probes"]),
         "deferred_temporary": len(sched_pl["deferred_temporary"]) + len(sched_dir["deferred_temporary"]) + len(sched_api["deferred_temporary"]),
         "skipped_permanent": len(sched_pl["skipped_permanent"]) + len(sched_dir["skipped_permanent"]) + len(sched_api["skipped_permanent"]),
+        "rotation_playlist_new": rot_pl["new_sources_count"],
+        "rotation_playlist_retested_failed": rot_pl["failed_retested_count"],
+        "rotation_api_new": rot_api["new_sources_count"],
+        "rotation_api_retested_failed": rot_api["failed_retested_count"],
     }
 
     source_metrics: Dict[str, Dict[str, Any]] = {}
@@ -2154,7 +2337,7 @@ def ingest_discovered_candidates(
             seen_urls.add(u)
             discovered_candidates.append(item)
 
-    for p_url in sched_pl["active_sources"][:70]:
+    for p_url in rot_pl["selected_sources"]:
         ok, p_items, feed_rsn = _parse_m3u_feed_items(p_url, default_group="Bangla")
         source_metrics[p_url] = {
             "source_type": "playlist",
@@ -2184,7 +2367,7 @@ def ingest_discovered_candidates(
             "source_type": "direct_stream",
         })
 
-    for j_url in sched_api["active_sources"][:70]:
+    for j_url in rot_api["selected_sources"]:
         ok, j_items, api_rsn = _parse_json_api_items(j_url, default_group="JSON API")
         source_metrics[j_url] = {
             "source_type": "json_api_stream",
@@ -2303,7 +2486,7 @@ def render_master_m3u(
         seen_urls.add(u)
 
         raw_name = str(ch.get("name") or "").strip()
-        disp_name, can_key, qual = stage_channel_identification(raw_name, u)
+        disp_name, can_key, qual, _ = stage_channel_identification(raw_name, u, group_title=str(ch.get("group") or ""))
         hist_cat = HISTORICAL_CATEGORY_CACHE.get(can_key, "")
         group, _ = auto_correct_channel_category(
             disp_name,
@@ -2415,18 +2598,22 @@ def parse_m3u_to_channel_dicts(
             pending_extinf = ""
             continue
 
+        ext_meta = _extract_extinf_metadata(pending_extinf)
         m_tvg = re.search(r'tvg-name=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
         tvg_name = (m_tvg.group(1) if m_tvg and m_tvg.group(1) is not None else (m_tvg.group(2) if m_tvg else "")).strip()
         after_comma = pending_extinf.rsplit(",", 1)[1].strip() if "," in pending_extinf else ""
-        name, can_key, qual = stage_channel_identification(tvg_name or after_comma, url)
+        raw_grp = ext_meta.get("group_title", "")
+        name, can_key, qual, ident_meta = stage_channel_identification(
+            tvg_name or after_comma,
+            url,
+            extinf_meta=ext_meta,
+            group_title=raw_grp,
+        )
 
-        m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', pending_extinf, re.I)
-        raw_group = ((m_grp.group(1) if m_grp and m_grp.group(1) is not None else (m_grp.group(2) if m_grp else "")) or "").strip()
-        ext_meta = _extract_extinf_metadata(pending_extinf)
         hist_cat = HISTORICAL_CATEGORY_CACHE.get(can_key, "")
         group, _ = auto_correct_channel_category(
             name,
-            raw_group,
+            raw_grp,
             url,
             epg_name=ext_meta.get("tvg_name") or ext_meta.get("tvg_id") or "",
             language=ext_meta.get("tvg_language", ""),
@@ -2469,6 +2656,7 @@ def parse_m3u_to_channel_dicts(
         items.append({
             "name": name,
             "canonical_key": can_key,
+            "composite_identity": ident_meta.get("composite_identity", can_key),
             "quality": qual,
             "norm_name": normalize_channel_key(name),
             "core_name": can_key or normalize_core_channel_key(name),
@@ -2893,7 +3081,7 @@ def build_custom_priority_playlist(
                 fb_norm_n = normalize_channel_key(raw_target)
                 fb_core_n = normalize_core_channel_key(raw_target)
                 if fb_norm_u and fb_norm_u not in seen_urls:
-                    _, fb_can_key, fb_qual = stage_channel_identification(raw_target, fallback_url)
+                    _, fb_can_key, fb_qual, _ = stage_channel_identification(raw_target, fallback_url)
                     fb_group, _ = auto_correct_channel_category(
                         raw_target,
                         "Custom Fallback",
@@ -3003,6 +3191,83 @@ def evaluate_smart_rollback_guard(
     return passed, metrics
 
 
+# =====================================================================
+# L. AUTOMATED REGRESSION TESTING
+# =====================================================================
+def run_automated_regression_tests(
+    master_path: Path = MASTER_PLAYLIST_M3U,
+    last_good_path: Path = LAST_GOOD_PLAYLIST_M3U,
+    custom_path: Path = CUSTOM_PLAYLIST_M3U,
+    bd_ott_path: Path = ALL_BD_OTT_PLAYLIST_M3U,
+) -> Tuple[bool, Dict[str, Any]]:
+    report: Dict[str, Any] = {"passed": True, "checks": {}}
+
+    # 1. Playlist Integrity
+    if not master_path.exists():
+        res = {"passed": False, "error": "master_playlist_missing"}
+        atomic_write_json(REGRESSION_REPORT_JSON, res)
+        return False, res
+
+    master_txt = master_path.read_text(encoding="utf-8", errors="ignore")
+    lines = [ln.strip() for ln in master_txt.splitlines() if ln.strip()]
+    has_header = bool(lines and lines[0].upper().startswith("#EXTM3U"))
+    _, entries = parse_m3u_to_channel_dicts(master_txt)
+    integrity_ok = has_header and len(entries) > 0
+    report["checks"]["playlist_integrity"] = {
+        "ok": integrity_ok,
+        "has_extm3u_header": has_header,
+        "total_entries": len(entries),
+    }
+
+    # 2. Duplicate Detection
+    seen_u: Set[str] = set()
+    dup_urls = 0
+    for ch in entries:
+        uk = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
+        if uk in seen_u:
+            dup_urls += 1
+        seen_u.add(uk)
+    dup_ok = dup_urls == 0
+    report["checks"]["duplicate_detection"] = {"ok": dup_ok, "duplicate_urls": dup_urls}
+
+    # 3. Category Accuracy
+    cat_mismatches: List[str] = []
+    for ch in entries:
+        ck = str(ch.get("canonical_key") or "")
+        if ck in CHANNEL_CANONICAL_REGISTRY:
+            expected_cat = CHANNEL_CANONICAL_REGISTRY[ck][2]
+            if str(ch.get("group") or "") != expected_cat:
+                cat_mismatches.append(f"{ck}: got={ch.get('group')}, expected={expected_cat}")
+    cat_ok = len(cat_mismatches) == 0
+    report["checks"]["category_accuracy"] = {"ok": cat_ok, "mismatches": cat_mismatches[:10]}
+
+    # 4. URL Security
+    insecure_urls: List[str] = []
+    for ch in entries:
+        u = str(ch.get("url") or "")
+        ok_u, _, rsn = stage_url_validation(u)
+        if not ok_u:
+            insecure_urls.append(f"{u} ({rsn})")
+    sec_ok = len(insecure_urls) == 0
+    report["checks"]["url_security"] = {"ok": sec_ok, "insecure_count": len(insecure_urls)}
+
+    # 5. Backup Recovery
+    backup_exists = last_good_path.exists() and _count_m3u_entries(last_good_path.read_text(encoding="utf-8", errors="ignore")) > 0
+    custom_exists = custom_path.exists()
+    bd_ott_exists = bd_ott_path.exists()
+    backup_ok = backup_exists and custom_exists and bd_ott_exists
+    report["checks"]["backup_recovery"] = {
+        "ok": backup_ok,
+        "last_good_ready": backup_exists,
+        "custom_playlist_ready": custom_exists,
+        "bd_ott_playlist_ready": bd_ott_exists,
+    }
+
+    report["passed"] = all(c["ok"] for c in report["checks"].values())
+    atomic_write_json(REGRESSION_REPORT_JSON, report)
+    return report["passed"], report
+
+
 def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     now_ts = int(time.time())
     discovery_data = load_json_dict(DISCOVERED_SOURCES_JSON)
@@ -3022,13 +3287,13 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         str(c.get("canonical_key")) for c in prev_channels if c.get("canonical_key")
     }
 
-    # Stage 1: DISCOVERED (with Discovery Failure Schedule filtering)
+    # Stage 1: DISCOVERED (Multi-Source Expansion + Schedule + Rotation)
     discovered_candidates, source_health, schedule_summary = ingest_discovered_candidates(
         discovery_data, synth_data, history_data, failure_state, now_ts
     )
     probe_slice = discovered_candidates[:MAX_VERIFY_STREAMS]
 
-    # Stages 2 -> 8: Verification, Canonical ID, Auto Category Correction & Smart Ranking
+    # Stages 2 -> 8: Verification, Advanced Identity, Auto Category Correction & Smart Ranking
     pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]] = {}
     stage_reject_counts: Dict[str, int] = {}
 
@@ -3138,20 +3403,15 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         f"auth_req={stream_metrics['auth_required_streams']}"
     )
     log(
-        f"Channel Recovery -> active={ch_rec_stats['active']}, recovery_pending={ch_rec_stats['pending']}, "
-        f"recovered_this_run={ch_rec_stats['recovered']}"
-    )
-    log(
-        f"Source Failure Mgmt -> retry_pending={f_counts.get(STATE_RETRY_PENDING, 0)}, "
-        f"temporary={f_counts.get(STATE_TEMPORARY, 0)}, permanent={f_counts.get(STATE_PERMANENT, 0)}, "
-        f"deferred={schedule_summary['deferred_temporary']}, skipped_perm={schedule_summary['skipped_permanent']}, "
-        f"src_recovered={src_recovered_this_run}"
+        f"Rotation -> pl_new={schedule_summary['rotation_playlist_new']}, pl_retest={schedule_summary['rotation_playlist_retested_failed']}, "
+        f"api_new={schedule_summary['rotation_api_new']}, api_retest={schedule_summary['rotation_api_retested_failed']}"
     )
 
     health_report = {
         "updated_at": now_ts,
         "updated_at_utc": format_utc_timestamp(now_ts),
         "stream_metrics": stream_metrics,
+        "rotation_summary": schedule_summary,
         "guard_stats": {
             "network_failures": GUARD.network_failures,
             "rate_limit_hits": GUARD.rate_limit_hits,
@@ -3225,6 +3485,23 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             '#EXTM3U url-tvg="" x-tvg-url="" playlist-name="BD All OTT Playlist"\n',
             encoding="utf-8",
         )
+
+    # L. Automated Regression Testing Gate
+    reg_ok, reg_report = run_automated_regression_tests(
+        master_path=MASTER_PLAYLIST_M3U,
+        last_good_path=LAST_GOOD_PLAYLIST_M3U,
+        custom_path=CUSTOM_PLAYLIST_M3U,
+        bd_ott_path=ALL_BD_OTT_PLAYLIST_M3U,
+    )
+    if not reg_ok:
+        log(f"Regression test failed -> {reg_report}. Restoring {LAST_GOOD_PLAYLIST_M3U}.")
+        if LAST_GOOD_PLAYLIST_M3U.exists():
+            restored = LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore")
+            if restored.strip():
+                atomic_write_text(MASTER_PLAYLIST_M3U, restored)
+    else:
+        log("Automated regression tests passed (all checks OK).")
+
     return 0
 
 
