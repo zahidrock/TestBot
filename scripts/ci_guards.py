@@ -539,5 +539,3 @@ jobs:
           fi
           echo "Verified: commit ${LOCAL_SHA} successfully pushed to origin/${BRANCH}."
 ```[cite: 6, 7]
-
-আপনার রিপোজিটরিতে `auto_update.py` হিসেবে যে মূল স্ক্রিপ্টটি রান হয়, সেটিতেও কি BD OTT প্লেলিস্টের আপডেট করা অংশটি যুক্ত করে দেবো?
