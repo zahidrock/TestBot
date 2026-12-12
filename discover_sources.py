@@ -688,6 +688,7 @@ class DiscoveryLearningStore:
                 int(yield_delta),
                 max(5.0, min(100.0, 50.0 + score_delta)),
                 now_ts,
+                score_delta,
             ),
         )
 
