@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 09:28:17 UTC",
+  "updated_at": "2026-12-13 14:05:40 UTC",
   "mined_repos": [
     "4yck52py9g-bot/Nazrul-IPTV",
     "Agoengwew/wew",
@@ -538,6 +538,7 @@
     "http://158.69.24.53:8080/probashi_tv/tracks-v1a1/mono.m3u8",
     "http://162.250.201.58:6211/pk/ONEGOLF/index.m3u8",
     "http://163.61.226.31:9981/stream/channelid/1547127176?profile=pass",
+    "http://163.61.226.31:9981/stream/channelid/494430938?profile=pass",
     "http://163.61.226.31:9981/stream/channelid/943090988?profile=pass",
     "http://163.61.227.29:8000/play/a02r/index.m3u8",
     "http://168.196.127.137:6001/play/a06j/index.m3u8",
@@ -810,7 +811,6 @@
     "http://23.237.104.106:8080/USA_BOUNCE/index.m3u8",
     "http://23.237.104.106:8080/USA_BTN/index.m3u8",
     "http://23.237.104.106:8080/USA_BUZZR/index.m3u8",
-    "http://23.237.104.106:8080/USA_CINEMAX_WEST/index.m3u8",
-    "http://23.237.104.106:8080/USA_CMT/index.m3u8"
+    "http://23.237.104.106:8080/USA_CINEMAX_WEST/index.m3u8"
   ]
 }

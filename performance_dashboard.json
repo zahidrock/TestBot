@@ -1,771 +1,771 @@
 {
-  "updated_at": 1797058076,
-  "updated_at_utc": "2026-12-12 06:47:56 UTC",
+  "updated_at": 1797172798,
+  "updated_at_utc": "2026-12-13 14:39:58 UTC",
   "stream_metrics": {
-    "updated_at_epoch": 1797058076,
-    "updated_at_utc": "2026-12-12 06:47:56 UTC",
-    "active_streams": 327,
-    "unique_primary_channels": 207,
-    "unique_channel_identities": 207,
-    "unique_playable_stream_urls": 327,
-    "verified_streams": 327,
-    "recently_verified_streams": 1279,
+    "updated_at_epoch": 1797172798,
+    "updated_at_utc": "2026-12-13 14:39:58 UTC",
+    "active_streams": 328,
+    "unique_primary_channels": 238,
+    "unique_channel_identities": 238,
+    "unique_playable_stream_urls": 328,
+    "verified_streams": 328,
+    "recently_verified_streams": 335,
     "recently_verified_window_hours": 24.0,
-    "temporarily_unavailable_streams": 5,
-    "permanently_dead_streams": 14,
+    "temporarily_unavailable_streams": 39,
+    "permanently_dead_streams": 18,
     "drm_protected_streams": 0,
-    "auth_required_streams": 4,
+    "auth_required_streams": 5,
     "fast_premium_brand_streams": {
       "verified_count": 349,
       "verification_criteria": "Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list",
-      "verified_at_epoch": 1797058076,
-      "verified_at_utc": "2026-12-12 06:47:56 UTC"
+      "verified_at_epoch": 1797172798,
+      "verified_at_utc": "2026-12-13 14:39:58 UTC"
     }
   },
   "windows": {
     "7d": {
       "window_days": 7,
-      "runs_recorded": 12,
-      "avg_active_channels": 229.2,
+      "runs_recorded": 13,
+      "avg_active_channels": 229.8,
       "top_reliable_channels": [
         {
           "canonical_key": "0",
           "name": "0",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "1",
           "name": "1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "2",
           "name": "2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "227 1",
           "name": "227 1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "227 2",
           "name": "227 2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "3",
           "name": "3",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "4",
           "name": "4",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "993 1",
           "name": "993 1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "993 2",
           "name": "993 2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 2000000 6 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 2000000 6 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 250000 1 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 250000 1 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 3300000 7 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 3300000 7 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 360000 3 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 360000 3 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 480000 4 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 480000 4 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 900000 5 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 900000 5 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         }
       ],
       "frequently_flapping_channels": [
         {
           "canonical_key": "r",
-          "name": "R Bangla",
-          "uptime_pct": 25.0,
-          "active_runs": 3,
-          "total_runs": 12,
+          "name": "RTV (Backup 3)",
+          "uptime_pct": 30.8,
+          "active_runs": 4,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "abn",
           "name": "ABN",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "accu weather",
           "name": "Accu Weather",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "adventure earth",
           "name": "Adventure Earth",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "azan",
           "name": "Azan TV",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "c y g cl",
           "name": "C y G TV | CL",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "deshe bideshe",
           "name": "Deshe Bideshe",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "fifa",
           "name": "FIFA+",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "movie",
           "name": "Movie Bangla",
-          "uptime_pct": 50.0,
-          "active_runs": 6,
-          "total_runs": 12,
+          "uptime_pct": 53.8,
+          "active_runs": 7,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "islam",
-          "name": "Islam Channel Bangla",
-          "uptime_pct": 58.3,
-          "active_runs": 7,
-          "total_runs": 12,
+          "name": "Islam TV",
+          "uptime_pct": 61.5,
+          "active_runs": 8,
+          "total_runs": 13,
           "recovery_count": 2
+        },
+        {
+          "canonical_key": "segment 0473",
+          "name": "Segment 0543",
+          "uptime_pct": 7.7,
+          "active_runs": 1,
+          "total_runs": 13,
+          "recovery_count": 1
+        },
+        {
+          "canonical_key": "segment 0474",
+          "name": "Segment 0544",
+          "uptime_pct": 7.7,
+          "active_runs": 1,
+          "total_runs": 13,
+          "recovery_count": 1
         },
         {
           "canonical_key": "baraza indian",
           "name": "Baraza Indian Bangla TV",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         },
         {
           "canonical_key": "bhi",
           "name": "BHI Channel",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         },
         {
           "canonical_key": "calcutta news",
           "name": "Calcutta News",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
-          "recovery_count": 1
-        },
-        {
-          "canonical_key": "cine jomjomat",
-          "name": "Cine Jomjomat",
-          "uptime_pct": 8.3,
-          "active_runs": 1,
-          "total_runs": 12,
-          "recovery_count": 1
-        },
-        {
-          "canonical_key": "rtr planeta",
-          "name": "RTR-Planeta",
-          "uptime_pct": 8.3,
-          "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         }
       ]
     },
     "30d": {
       "window_days": 30,
-      "runs_recorded": 12,
-      "avg_active_channels": 229.2,
+      "runs_recorded": 13,
+      "avg_active_channels": 229.8,
       "top_reliable_channels": [
         {
           "canonical_key": "0",
           "name": "0",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "1",
           "name": "1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "2",
           "name": "2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "227 1",
           "name": "227 1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "227 2",
           "name": "227 2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "3",
           "name": "3",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "4",
           "name": "4",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "993 1",
           "name": "993 1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "993 2",
           "name": "993 2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 2000000 6 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 2000000 6 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 250000 1 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 250000 1 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 3300000 7 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 3300000 7 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 360000 3 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 360000 3 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 480000 4 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 480000 4 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 900000 5 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 900000 5 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         }
       ],
       "frequently_flapping_channels": [
         {
           "canonical_key": "r",
-          "name": "R Bangla",
-          "uptime_pct": 25.0,
-          "active_runs": 3,
-          "total_runs": 12,
+          "name": "RTV (Backup 3)",
+          "uptime_pct": 30.8,
+          "active_runs": 4,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "abn",
           "name": "ABN",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "accu weather",
           "name": "Accu Weather",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "adventure earth",
           "name": "Adventure Earth",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "azan",
           "name": "Azan TV",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "c y g cl",
           "name": "C y G TV | CL",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "deshe bideshe",
           "name": "Deshe Bideshe",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "fifa",
           "name": "FIFA+",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "movie",
           "name": "Movie Bangla",
-          "uptime_pct": 50.0,
-          "active_runs": 6,
-          "total_runs": 12,
+          "uptime_pct": 53.8,
+          "active_runs": 7,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "islam",
-          "name": "Islam Channel Bangla",
-          "uptime_pct": 58.3,
-          "active_runs": 7,
-          "total_runs": 12,
+          "name": "Islam TV",
+          "uptime_pct": 61.5,
+          "active_runs": 8,
+          "total_runs": 13,
           "recovery_count": 2
+        },
+        {
+          "canonical_key": "segment 0473",
+          "name": "Segment 0543",
+          "uptime_pct": 7.7,
+          "active_runs": 1,
+          "total_runs": 13,
+          "recovery_count": 1
+        },
+        {
+          "canonical_key": "segment 0474",
+          "name": "Segment 0544",
+          "uptime_pct": 7.7,
+          "active_runs": 1,
+          "total_runs": 13,
+          "recovery_count": 1
         },
         {
           "canonical_key": "baraza indian",
           "name": "Baraza Indian Bangla TV",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         },
         {
           "canonical_key": "bhi",
           "name": "BHI Channel",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         },
         {
           "canonical_key": "calcutta news",
           "name": "Calcutta News",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
-          "recovery_count": 1
-        },
-        {
-          "canonical_key": "cine jomjomat",
-          "name": "Cine Jomjomat",
-          "uptime_pct": 8.3,
-          "active_runs": 1,
-          "total_runs": 12,
-          "recovery_count": 1
-        },
-        {
-          "canonical_key": "rtr planeta",
-          "name": "RTR-Planeta",
-          "uptime_pct": 8.3,
-          "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         }
       ]
     },
     "90d": {
       "window_days": 90,
-      "runs_recorded": 12,
-      "avg_active_channels": 229.2,
+      "runs_recorded": 13,
+      "avg_active_channels": 229.8,
       "top_reliable_channels": [
         {
           "canonical_key": "0",
           "name": "0",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "1",
           "name": "1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "2",
           "name": "2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "227 1",
           "name": "227 1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "227 2",
           "name": "227 2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "3",
           "name": "3",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "4",
           "name": "4",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "993 1",
           "name": "993 1",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "993 2",
           "name": "993 2",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 2000000 6 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 2000000 6 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 250000 1 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 250000 1 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 3300000 7 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 3300000 7 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 360000 3 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 360000 3 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 480000 4 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 480000 4 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         },
         {
           "canonical_key": "africanews fr avc1 900000 5 mp4a 143200 fra 15",
           "name": "Africanews Fr Avc1 900000 5 Mp4a 143200 Fra 15",
           "uptime_pct": 100.0,
-          "active_runs": 12,
-          "total_runs": 12,
+          "active_runs": 13,
+          "total_runs": 13,
           "recovery_count": 0
         }
       ],
       "frequently_flapping_channels": [
         {
           "canonical_key": "r",
-          "name": "R Bangla",
-          "uptime_pct": 25.0,
-          "active_runs": 3,
-          "total_runs": 12,
+          "name": "RTV (Backup 3)",
+          "uptime_pct": 30.8,
+          "active_runs": 4,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "abn",
           "name": "ABN",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "accu weather",
           "name": "Accu Weather",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "adventure earth",
           "name": "Adventure Earth",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "azan",
           "name": "Azan TV",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "c y g cl",
           "name": "C y G TV | CL",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "deshe bideshe",
           "name": "Deshe Bideshe",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "fifa",
           "name": "FIFA+",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.2,
           "active_runs": 6,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "movie",
           "name": "Movie Bangla",
-          "uptime_pct": 50.0,
-          "active_runs": 6,
-          "total_runs": 12,
+          "uptime_pct": 53.8,
+          "active_runs": 7,
+          "total_runs": 13,
           "recovery_count": 2
         },
         {
           "canonical_key": "islam",
-          "name": "Islam Channel Bangla",
-          "uptime_pct": 58.3,
-          "active_runs": 7,
-          "total_runs": 12,
+          "name": "Islam TV",
+          "uptime_pct": 61.5,
+          "active_runs": 8,
+          "total_runs": 13,
           "recovery_count": 2
+        },
+        {
+          "canonical_key": "segment 0473",
+          "name": "Segment 0543",
+          "uptime_pct": 7.7,
+          "active_runs": 1,
+          "total_runs": 13,
+          "recovery_count": 1
+        },
+        {
+          "canonical_key": "segment 0474",
+          "name": "Segment 0544",
+          "uptime_pct": 7.7,
+          "active_runs": 1,
+          "total_runs": 13,
+          "recovery_count": 1
         },
         {
           "canonical_key": "baraza indian",
           "name": "Baraza Indian Bangla TV",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         },
         {
           "canonical_key": "bhi",
           "name": "BHI Channel",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         },
         {
           "canonical_key": "calcutta news",
           "name": "Calcutta News",
-          "uptime_pct": 8.3,
+          "uptime_pct": 7.7,
           "active_runs": 1,
-          "total_runs": 12,
-          "recovery_count": 1
-        },
-        {
-          "canonical_key": "cine jomjomat",
-          "name": "Cine Jomjomat",
-          "uptime_pct": 8.3,
-          "active_runs": 1,
-          "total_runs": 12,
-          "recovery_count": 1
-        },
-        {
-          "canonical_key": "rtr planeta",
-          "name": "RTR-Planeta",
-          "uptime_pct": 8.3,
-          "active_runs": 1,
-          "total_runs": 12,
+          "total_runs": 13,
           "recovery_count": 1
         }
       ]
@@ -773,164 +773,164 @@
   },
   "top_performing_sources": [
     {
-      "source_url": "https://mediaserver.abnvideos.com/streams/abnsat.m3u8",
+      "source_url": "https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8",
       "active_channels": 6,
-      "dead_channels": 4,
-      "active_days": 1.57,
+      "dead_channels": 0,
+      "active_days": 2.23,
       "reliability_pct": 100.0,
-      "new_channels_found": 120
+      "new_channels_found": 7
+    },
+    {
+      "source_url": "https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco.m3u8",
+      "active_channels": 6,
+      "dead_channels": 0,
+      "active_days": 2.23,
+      "reliability_pct": 100.0,
+      "new_channels_found": 7
+    },
+    {
+      "source_url": "https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8",
+      "active_channels": 6,
+      "dead_channels": 0,
+      "active_days": 2.23,
+      "reliability_pct": 100.0,
+      "new_channels_found": 11
+    },
+    {
+      "source_url": "https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8",
+      "active_channels": 6,
+      "dead_channels": 0,
+      "active_days": 2.15,
+      "reliability_pct": 100.0,
+      "new_channels_found": 10
+    },
+    {
+      "source_url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
+      "active_channels": 5,
+      "dead_channels": 0,
+      "active_days": 2.23,
+      "reliability_pct": 100.0,
+      "new_channels_found": 10
+    },
+    {
+      "source_url": "https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8",
+      "active_channels": 5,
+      "dead_channels": 0,
+      "active_days": 2.23,
+      "reliability_pct": 100.0,
+      "new_channels_found": 10
+    },
+    {
+      "source_url": "https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8",
+      "active_channels": 5,
+      "dead_channels": 0,
+      "active_days": 2.15,
+      "reliability_pct": 100.0,
+      "new_channels_found": 9
+    },
+    {
+      "source_url": "https://d2nq34q0i1r3la.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-awohw8g217ho8/CineWestern_ES.m3u8",
+      "active_channels": 5,
+      "dead_channels": 0,
+      "active_days": 2.15,
+      "reliability_pct": 100.0,
+      "new_channels_found": 9
+    },
+    {
+      "source_url": "https://d2mr4fu91mjx9m.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rb0tx75ojbc5u/CineFriki_ES.m3u8",
+      "active_channels": 5,
+      "dead_channels": 0,
+      "active_days": 2.15,
+      "reliability_pct": 100.0,
+      "new_channels_found": 9
+    },
+    {
+      "source_url": "https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8",
+      "active_channels": 5,
+      "dead_channels": 0,
+      "active_days": 2.15,
+      "reliability_pct": 100.0,
+      "new_channels_found": 9
+    },
+    {
+      "source_url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+      "active_channels": 4,
+      "dead_channels": 0,
+      "active_days": 2.23,
+      "reliability_pct": 100.0,
+      "new_channels_found": 6
+    },
+    {
+      "source_url": "https://mediaserver.abnvideos.com/streams/abnsat.m3u8",
+      "active_channels": 3,
+      "dead_channels": 7,
+      "active_days": 2.9,
+      "reliability_pct": 100.0,
+      "new_channels_found": 123
     },
     {
       "source_url": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist.m3u8",
-      "active_channels": 6,
-      "dead_channels": 0,
-      "active_days": 1.57,
+      "active_channels": 3,
+      "dead_channels": 3,
+      "active_days": 2.9,
       "reliability_pct": 100.0,
-      "new_channels_found": 75
+      "new_channels_found": 78
     },
     {
       "source_url": "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8",
-      "active_channels": 6,
-      "dead_channels": 0,
-      "active_days": 1.57,
+      "active_channels": 3,
+      "dead_channels": 3,
+      "active_days": 2.9,
       "reliability_pct": 100.0,
-      "new_channels_found": 75
+      "new_channels_found": 78
     },
     {
       "source_url": "https://d1dclv062w81ra.cloudfront.net/playlist.m3u8",
-      "active_channels": 5,
-      "dead_channels": 0,
-      "active_days": 1.57,
+      "active_channels": 3,
+      "dead_channels": 2,
+      "active_days": 2.9,
       "reliability_pct": 100.0,
-      "new_channels_found": 63
+      "new_channels_found": 66
     },
     {
       "source_url": "https://37ed58e7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/playlist.m3u8",
-      "active_channels": 5,
-      "dead_channels": 0,
-      "active_days": 1.57,
+      "active_channels": 3,
+      "dead_channels": 2,
+      "active_days": 2.9,
       "reliability_pct": 100.0,
-      "new_channels_found": 63
+      "new_channels_found": 66
     },
     {
       "source_url": "https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist.m3u8",
-      "active_channels": 5,
-      "dead_channels": 0,
-      "active_days": 1.57,
+      "active_channels": 3,
+      "dead_channels": 2,
+      "active_days": 2.9,
       "reliability_pct": 100.0,
-      "new_channels_found": 63
-    },
-    {
-      "source_url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
-      "active_channels": 5,
-      "dead_channels": 0,
-      "active_days": 1.57,
-      "reliability_pct": 100.0,
-      "new_channels_found": 22
-    },
-    {
-      "source_url": "https://amg01412-xiaomiasia-zeenews-xiaomi-nkeug.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-zeenews-xiaomi/playlist.m3u8",
-      "active_channels": 5,
-      "dead_channels": 0,
-      "active_days": 1.57,
-      "reliability_pct": 100.0,
-      "new_channels_found": 21
-    },
-    {
-      "source_url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",
-      "active_channels": 5,
-      "dead_channels": 10,
-      "active_days": 1.07,
-      "reliability_pct": 100.0,
-      "new_channels_found": 115
+      "new_channels_found": 66
     },
     {
       "source_url": "https://origin.dpsgo.com/ssai/event/f4TrySe8SoiGF8Lu3EIq1g/master.m3u8",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.57,
+      "active_channels": 3,
+      "dead_channels": 1,
+      "active_days": 2.9,
       "reliability_pct": 100.0,
-      "new_channels_found": 52
+      "new_channels_found": 55
     },
     {
       "source_url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.57,
-      "reliability_pct": 100.0,
-      "new_channels_found": 51
-    },
-    {
-      "source_url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.55,
-      "reliability_pct": 100.0,
-      "new_channels_found": 38
-    },
-    {
-      "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=194",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.07,
-      "reliability_pct": 100.0,
-      "new_channels_found": 34
-    },
-    {
-      "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=91",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.07,
-      "reliability_pct": 100.0,
-      "new_channels_found": 33
-    },
-    {
-      "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=178",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.07,
-      "reliability_pct": 100.0,
-      "new_channels_found": 34
-    },
-    {
-      "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=181",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.07,
-      "reliability_pct": 100.0,
-      "new_channels_found": 34
-    },
-    {
-      "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=179",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.06,
-      "reliability_pct": 100.0,
-      "new_channels_found": 28
-    },
-    {
-      "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=216",
-      "active_channels": 4,
-      "dead_channels": 0,
-      "active_days": 1.06,
-      "reliability_pct": 100.0,
-      "new_channels_found": 28
-    },
-    {
-      "source_url": "https://jmp2.uk/plu-654a4ab92c1d330008657ae5.m3u8",
       "active_channels": 3,
-      "dead_channels": 2,
-      "active_days": 1.57,
+      "dead_channels": 1,
+      "active_days": 2.9,
       "reliability_pct": 100.0,
-      "new_channels_found": 16
+      "new_channels_found": 54
     },
     {
-      "source_url": "https://jmp2.uk/plu-5dbfedccc563080009b60f4a.m3u8",
+      "source_url": "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",
       "active_channels": 3,
-      "dead_channels": 2,
-      "active_days": 1.57,
+      "dead_channels": 12,
+      "active_days": 2.39,
       "reliability_pct": 100.0,
-      "new_channels_found": 16
+      "new_channels_found": 118
     }
   ]
 }
