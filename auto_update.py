@@ -63,7 +63,7 @@ MIN_IDENTITY_KEEP_RATIO = float(os.getenv("MIN_IDENTITY_KEEP_RATIO", "0.80"))
 MIN_CATEGORY_KEEP_RATIO = float(os.getenv("MIN_CATEGORY_KEEP_RATIO", "0.75"))
 HTTP_TIMEOUT = max(3.0, min(25.0, float(os.getenv("HTTP_TIMEOUT", "8.0"))))
 MAX_WORKERS = max(4, min(24, int(os.getenv("UPDATE_WORKERS", "12"))))
-MAX_VERIFY_STREAMS = max(20, min(3500, int(os.getenv("MAX_VERIFY_STREAMS", "800"))))
+MAX_VERIFY_STREAMS = max(20, min(5000, int(os.getenv("MAX_VERIFY_STREAMS", "1200"))))
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
 MAX_BACKUPS_PER_CHANNEL = max(1, min(9, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "5"))))
@@ -443,11 +443,6 @@ def _rot_num(value: Any, default: float = 0.0) -> float:
 
 
 def source_domain(url: str) -> str:
-    """Domain key used for 'new domain' detection.
-
-    Shared hosts (raw.githubusercontent.com, github.com ...) are split by owner so that a new
-    GitHub repo owner counts as a new discovery domain instead of being hidden behind the host.
-    """
     raw = str(url or "").strip()
     if not raw.lower().startswith(("http://", "https://")):
         return ""
@@ -471,13 +466,6 @@ def compute_source_priority(
     last_checked_ts: int,
     now_ts: int,
 ) -> float:
-    """Fair priority score (higher = probe sooner).
-
-    - trust / success rate / active channels / new channels  -> good sources rise
-    - repeated empty results (>=3 runs)                      -> penalty (lower priority, never banned)
-    - age since last check (+3/day, max +25)                 -> neglected sources always climb back
-    - never checked                                          -> +25 exploration bonus
-    """
     hist_rec = hist_rec if isinstance(hist_rec, dict) else {}
     intel_rec = intel_rec if isinstance(intel_rec, dict) else {}
 
@@ -511,21 +499,11 @@ def select_rotated_sources(
     novel_domain_quota: int = NEW_DOMAIN_QUOTA,
     stale_quota: int = STALE_RECHECK_QUOTA,
 ) -> Dict[str, Any]:
-    """Fair rotation.
-
-    Reserved slots (together capped at ROTATION_RESERVED_RATIO of the batch):
-      1. novel_domain   - best unseen source of each never-checked domain
-      2. failed_retest  - failed sources whose retry time has come (oldest first)
-      3. stale_recheck  - healthy sources not checked for >= STALE_SOURCE_AGE_SEC
-    Remaining slots alternate between never-checked ("new") and known ("rotated") sources,
-    each queue ordered by performance/aging priority score.
-    """
     rot_state = load_json_dict(ROTATION_STATE_JSON)
     raw_lcm = rot_state.get("last_checked_by_source")
     last_checked_map: Dict[str, int] = {k: int(_rot_num(v)) for k, v in raw_lcm.items()} if isinstance(raw_lcm, dict) else {}
     raw_cd = rot_state.get("checked_domains")
     checked_domains: Dict[str, int] = {k: int(_rot_num(v)) for k, v in raw_cd.items()} if isinstance(raw_cd, dict) else {}
-    # Backfill from existing state so an upgrade does not make every known domain look new.
     for u, ts in last_checked_map.items():
         d = source_domain(u)
         if d and ts > 0:
@@ -578,7 +556,6 @@ def select_rotated_sources(
         tiers[u] = tier
         return True
 
-    # 1. novel domains: one (best-scored) source per never-checked domain
     best_per_domain: Dict[str, str] = {}
     for u in sorted(unseen, key=lambda x: scores[x], reverse=True):
         dom = source_domain(u)
@@ -587,15 +564,12 @@ def select_rotated_sources(
     for u in sorted(best_per_domain.values(), key=lambda x: scores[x], reverse=True)[:novel_domain_quota]:
         take(u, "novel_domain", True)
 
-    # 2. failed sources that are due for retry (longest-waiting first)
     for _, u in sorted(failed_due)[:failed_quota]:
         take(u, "failed_retest", True)
 
-    # 3. long-unchecked healthy sources
     for _, u in sorted(stale_pool)[:stale_quota]:
         take(u, "stale_recheck", True)
 
-    # 4. alternate new <-> known, each ordered by priority score
     new_q = deque(u for u in sorted(unseen, key=lambda x: scores[x], reverse=True) if u not in tiers)
     old_q = deque(u for u in sorted(known_pool, key=lambda x: scores[x], reverse=True) if u not in tiers)
     new_turn = True
@@ -644,18 +618,6 @@ def fair_order_candidates(
     now_ts: int,
     limit: int = MAX_VERIFY_STREAMS,
 ) -> Tuple[List[Dict[str, str]], Dict[str, int]]:
-    """Order candidates so the first `limit` are a fair cross-section of sources.
-
-    Plain trust-sorting + [:limit] lets a few big/high-trust feeds fill the whole budget and
-    starve new sources. Instead:
-      A. a share (FAIR_PROBE_CARRYOVER_RATIO) is kept for already-known channels (last-good /
-         recovery backups), longest-unchecked streams first;
-      B. a share (FAIR_PROBE_NEW_RESERVE_RATIO) is kept for new / novel-domain / stale sources;
-      C. the rest is weighted round-robin over all sources (weight grows with priority score),
-         so no single source can monopolise the budget.
-    The selected block is returned first (trust-ordered, which keeps the old duplicate-URL
-    preference); unselected candidates follow.
-    """
     def trust_of(src: str) -> float:
         rec = hist_sources.get(src)
         return _rot_num(rec.get("trust_score"), 50.0) if isinstance(rec, dict) else 50.0
@@ -694,7 +656,6 @@ def fair_order_candidates(
     queues: Dict[str, deque] = {}
     for g, items in groups.items():
         if g in carry_groups and isinstance(stream_stats, dict):
-            # longest-unchecked streams first
             items = sorted(
                 items,
                 key=lambda it: _rot_num((stream_stats.get(it.get("url", "")) or {}).get("last_checked"))
@@ -722,12 +683,9 @@ def fair_order_candidates(
 
     by_score = lambda gs: sorted(gs, key=score_of, reverse=True)  # noqa: E731
 
-    # A. known channels keep their share
     round_robin(by_score(carry_groups), int(limit * FAIR_PROBE_CARRYOVER_RATIO))
-    # B. new / novel-domain / stale sources keep their share
     new_groups = [g for g in groups if g not in carry_groups and tiers.get(g) in ("novel_domain", "new", "stale_recheck")]
     round_robin(by_score(new_groups), int(limit * FAIR_PROBE_NEW_RESERVE_RATIO))
-    # C. everyone else shares what is left
     round_robin(by_score(list(groups)), limit - len(selected))
 
     picked_ids = {id(it) for it in selected}
@@ -1207,15 +1165,19 @@ def auto_correct_channel_category(
     country: str = "",
     historical_category: str = "",
 ) -> Tuple[str, bool]:
-    corrected, _ = detect_intelligent_category(
-        channel_name=channel_name,
-        epg_name=epg_name,
-        language=language,
-        country=country,
-        original_source_category=raw_group,
-        stream_url=stream_url,
-        historical_category=historical_category,
-    )
+    can_key, _, auth_cat = resolve_canonical_channel(channel_name or epg_name, stream_url)
+    if auth_cat:
+        corrected = auth_cat
+    else:
+        corrected, _ = detect_intelligent_category(
+            channel_name=channel_name,
+            epg_name=epg_name,
+            language=language,
+            country=country,
+            original_source_category=raw_group,
+            stream_url=stream_url,
+            historical_category=historical_category,
+        )
     raw_norm = re.sub(r"\s+", " ", str(raw_group or "").strip().lower())
     corr_norm = corrected.lower()
     was_corrected = bool(raw_norm) and (raw_norm != corr_norm)
@@ -1290,21 +1252,6 @@ def build_and_save_channel_intelligence(
     stream_stats: Dict[str, Any],
     now_ts: int,
 ) -> Dict[str, Any]:
-    """
-    Groups all verified streams under ONE unified channel identity (`canonical_key`),
-    preventing 10 URLs of the same channel from becoming 10 separate channels, while
-    preserving full metadata:
-      - channel_name & alternative_names
-      - country & language
-      - category
-      - epg_id
-      - primary_url & backup_urls
-      - source_domains
-      - last_verified_at
-      - uptime_history & uptime_pct
-      - stream_type (primary & per-stream)
-      - auth_drm_status
-    """
     prev_intel = load_json_dict(CHANNEL_INTELLIGENCE_JSON)
     prev_channels: Dict[str, Dict[str, Any]] = (
         prev_intel.get("channels") if isinstance(prev_intel.get("channels"), dict) else {}
@@ -3305,13 +3252,28 @@ def _count_m3u_entries(m3u_text: str) -> int:
     return sum(1 for line in (m3u_text or "").splitlines() if line.strip().startswith("#EXTINF"))
 
 
+def _resolve_final_category(disp_name: str, raw_group: str, url: str, can_key: str) -> str:
+    hist_cat = HISTORICAL_CATEGORY_CACHE.get(can_key, "")
+    group, _ = auto_correct_channel_category(
+        disp_name,
+        raw_group,
+        url,
+        historical_category=hist_cat,
+    )
+    _, parsed_ck, _, _ = stage_channel_identification(
+        disp_name, url, extinf_meta={"tvg_id": can_key}, group_title=group
+    )
+    reg_entry = CHANNEL_CANONICAL_REGISTRY.get(parsed_ck) or CHANNEL_CANONICAL_REGISTRY.get(can_key)
+    if reg_entry:
+        group = reg_entry[2]
+    return group
+
+
 def render_master_m3u(
     channels: Iterable[Dict[str, Any]],
     priority_names: Optional[Iterable[str]] = None,
 ) -> str:
     lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"']
-    # Duplicates are detected on the *normalized* URL key (same function the
-    # regression suite uses), not on the raw string.
     seen_url_keys: Set[str] = set()
     dropped_duplicate = 0
     dropped_invalid = 0
@@ -3326,11 +3288,15 @@ def render_master_m3u(
         u = str(ch.get("url") or "").strip()
         if not u:
             continue
-        ok_u, _, _ = stage_url_validation(u)
+        ok_u, valid_u, _ = stage_url_validation(u)
         if not ok_u:
             dropped_invalid += 1
             continue
+        u = valid_u or u
         u_key = normalize_url_key(u)
+        if not u_key:
+            dropped_invalid += 1
+            continue
         if u_key in seen_url_keys:
             dropped_duplicate += 1
             continue
@@ -3338,28 +3304,14 @@ def render_master_m3u(
 
         raw_name = str(ch.get("name") or "").strip()
         disp_name, can_key, qual, _ = stage_channel_identification(raw_name, u, group_title=str(ch.get("group") or ""))
-        hist_cat = HISTORICAL_CATEGORY_CACHE.get(can_key, "")
-        group, _ = auto_correct_channel_category(
-            disp_name,
-            str(ch.get("group") or ""),
-            u,
-            historical_category=hist_cat,
-        )
-        # Registry channels always carry their registry category. The parser later
-        # re-derives the canonical key from the tvg-id we write below, so mirror
-        # that lookup here to keep the written playlist self-consistent.
-        _, parsed_ck, _, _ = stage_channel_identification(
-            disp_name, u, extinf_meta={"tvg_id": can_key}, group_title=group
-        )
-        reg_entry = CHANNEL_CANONICAL_REGISTRY.get(parsed_ck) or CHANNEL_CANONICAL_REGISTRY.get(can_key)
-        if reg_entry:
-            group = reg_entry[2]
+        group = _resolve_final_category(disp_name, str(ch.get("group") or ""), u, can_key)
 
         enriched = dict(ch)
         enriched["name"] = disp_name
         enriched["canonical_key"] = can_key
         enriched["quality"] = ch.get("quality") or qual
         enriched["group"] = group
+        enriched["url"] = u
 
         grouped_by_canonical.setdefault(can_key, []).append(enriched)
 
@@ -3406,6 +3358,33 @@ def render_master_m3u(
             f"{dropped_invalid} invalid URL(s) before writing."
         )
     return "\n".join(lines) + "\n"
+
+
+def sanitize_m3u_text(m3u_text: str, priority_names: Optional[Iterable[str]] = None) -> str:
+    """Clean an existing M3U playlist by deduplicating URLs, fixing categories, and filtering invalid URLs."""
+    _, parsed_items = parse_m3u_to_channel_dicts(m3u_text or "")
+    sanitized_channels: List[Dict[str, Any]] = []
+    for item in parsed_items:
+        u = str(item.get("url") or "").strip()
+        ok_u, valid_u, _ = stage_url_validation(u)
+        if not ok_u:
+            continue
+        ck = str(item.get("canonical_key") or "").strip()
+        nm = str(item.get("name") or "").strip()
+        grp = _resolve_final_category(nm, str(item.get("raw_group") or item.get("group") or ""), valid_u, ck)
+        sanitized_channels.append({
+            "name": nm,
+            "canonical_key": ck,
+            "quality": item.get("quality") or "STD",
+            "group": grp,
+            "url": valid_u,
+            "source_url": item.get("source_url") or valid_u,
+            "latency_ms": int(item.get("latency_ms", 999999)),
+            "rank_score": float(item.get("rank_score", 50.0)),
+            "kind": "hls" if ".m3u8" in valid_u.lower() else ("dash" if ".mpd" in valid_u.lower() else "media"),
+            "status": "APPROVED_CHANNEL",
+        })
+    return render_master_m3u(sanitized_channels, priority_names=priority_names)
 
 
 def normalize_channel_key(name: str) -> str:
@@ -3475,16 +3454,7 @@ def parse_m3u_to_channel_dicts(
             group_title=raw_grp,
         )
 
-        hist_cat = HISTORICAL_CATEGORY_CACHE.get(can_key, "")
-        group, _ = auto_correct_channel_category(
-            name,
-            raw_grp,
-            url,
-            epg_name=ext_meta.get("tvg_name") or ext_meta.get("tvg_id") or "",
-            language=ext_meta.get("tvg_language", ""),
-            country=ext_meta.get("tvg_country", ""),
-            historical_category=hist_cat,
-        )
+        group = _resolve_final_category(name, raw_grp, url, can_key)
 
         norm_u = normalize_url_key(url)
         lat_ms = int(lat_map.get(url, lat_map.get(norm_u, -1)))
@@ -3526,7 +3496,7 @@ def parse_m3u_to_channel_dicts(
             "norm_name": normalize_channel_key(name),
             "core_name": can_key or normalize_core_channel_key(name),
             "group": group,
-            "raw_group": raw_grp,
+            "raw_group": group,
             "url": url,
             "norm_url": norm_u,
             "source_url": parsed_src_url or url,
@@ -3704,9 +3674,15 @@ def build_all_bd_ott_playlist(
 
     tier_entries: List[Tuple[int, Dict[str, Any]]] = []
     for ch in entries:
-        tier = _all_bd_ott_source_tier(ch)
+        ok_u, valid_u, _ = stage_url_validation(str(ch.get("url") or ""))
+        if not ok_u:
+            continue
+        ch_clean = dict(ch)
+        ch_clean["url"] = valid_u
+        ch_clean["norm_url"] = normalize_url_key(valid_u)
+        tier = _all_bd_ott_source_tier(ch_clean)
         if tier < len(ALL_BD_OTT_SOURCE_TIERS):
-            tier_entries.append((tier, ch))
+            tier_entries.append((tier, ch_clean))
 
     tier_entries.sort(
         key=lambda pair: (
@@ -3875,8 +3851,17 @@ def build_custom_priority_playlist(
     latency_lookup: Optional[Dict[str, int]] = None,
 ) -> Dict[str, int]:
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
+    valid_entries: List[Dict[str, Any]] = []
+    for ch in entries:
+        ok_u, valid_u, _ = stage_url_validation(str(ch.get("url") or ""))
+        if ok_u:
+            ch_c = dict(ch)
+            ch_c["url"] = valid_u
+            ch_c["norm_url"] = normalize_url_key(valid_u)
+            valid_entries.append(ch_c)
+
     entries_sorted = sorted(
-        entries,
+        valid_entries,
         key=lambda c: (-float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999))),
     )
     priority_specs = load_custom_channel_specs(custom_top_names)
@@ -3943,17 +3928,13 @@ def build_custom_priority_playlist(
             suggestions = find_near_match_suggestions(raw_target, entries_sorted, limit=5)
             fb_status = "not_provided"
             if fallback_url:
-                fb_norm_u = normalize_url_key(fallback_url)
+                ok_fb, valid_fb, _ = stage_url_validation(fallback_url)
+                fb_norm_u = normalize_url_key(valid_fb) if ok_fb else ""
                 fb_norm_n = normalize_channel_key(raw_target)
                 fb_core_n = normalize_core_channel_key(raw_target)
-                if fb_norm_u and fb_norm_u not in seen_urls:
-                    _, fb_can_key, fb_qual, _ = stage_channel_identification(raw_target, fallback_url)
-                    fb_group, _ = auto_correct_channel_category(
-                        raw_target,
-                        "Custom Fallback",
-                        fallback_url,
-                        historical_category=HISTORICAL_CATEGORY_CACHE.get(fb_can_key, ""),
-                    )
+                if ok_fb and fb_norm_u and fb_norm_u not in seen_urls:
+                    _, fb_can_key, fb_qual, _ = stage_channel_identification(raw_target, valid_fb)
+                    fb_group = _resolve_final_category(raw_target, "Custom Fallback", valid_fb, fb_can_key)
                     fb_entry: Dict[str, Any] = {
                         "name": raw_target,
                         "canonical_key": fb_can_key,
@@ -3961,10 +3942,10 @@ def build_custom_priority_playlist(
                         "norm_name": fb_norm_n,
                         "core_name": fb_core_n,
                         "group": fb_group,
-                        "url": fallback_url,
+                        "url": valid_fb,
                         "norm_url": fb_norm_u,
                         "extinf": f'#EXTINF:-1 group-title="{fb_group}" tvg-quality="{fb_qual}" tvg-source="custom-fallback",{raw_target}',
-                        "latency_ms": int(latency_lookup.get(fallback_url, latency_lookup.get(fb_norm_u, 999999)) if latency_lookup else 999999),
+                        "latency_ms": int(latency_lookup.get(valid_fb, latency_lookup.get(fb_norm_u, 999999)) if latency_lookup else 999999),
                         "rank_score": 50.0,
                     }
                     _register_keys(fb_entry)
@@ -3973,7 +3954,7 @@ def build_custom_priority_playlist(
                     fallback_added += 1
                     fb_status = "shown_in_custom_playlist"
                 else:
-                    fb_status = "duplicate_url_skipped"
+                    fb_status = "invalid_or_duplicate_url_skipped"
             unmatched_report.append((raw_target, fallback_url, fb_status, suggestions))
 
     write_unmatched_suggestions_report(unmatched_report, UNMATCHED_SUGGESTIONS_TXT)
@@ -4069,13 +4050,11 @@ PUBLISHED_PLAYLIST_PATHS: Tuple[Path, ...] = (
 
 
 def capture_published_state() -> Dict[Path, Optional[bytes]]:
-    """Immutable in-memory copy of every published playlist (None = file did not exist)."""
     state: Dict[Path, Optional[bytes]] = {}
     for p in PUBLISHED_PLAYLIST_PATHS:
         try:
             state[p] = p.read_bytes() if p.exists() else None
         except Exception as exc:
-            # Unreadable file: leave it out so we never overwrite/delete it on restore.
             log(f"Could not capture {p} for rollback: {exc}")
     return state
 
@@ -4093,7 +4072,6 @@ def restore_published_state(state: Dict[Path, Optional[bytes]]) -> None:
 
 
 def emit_ci_status(passed: bool, report: Dict[str, Any]) -> None:
-    """Surface the regression result to GitHub Actions (annotation, output, step summary)."""
     checks = report.get("checks") or {}
     hard_failed = [n for n, c in checks.items() if not c.get("ok") and not c.get("soft")]
     soft_failed = [n for n, c in checks.items() if not c.get("ok") and c.get("soft")]
@@ -4134,12 +4112,6 @@ def run_automated_regression_tests(
     bd_ott_path: Path = ALL_BD_OTT_PLAYLIST_M3U,
     allow_missing_last_good: bool = False,
 ) -> Tuple[bool, Dict[str, Any]]:
-    """Validate the freshly generated playlists.
-
-    last_good is only promoted AFTER these checks pass, so on the very first run
-    (or after a manual cleanup) it legitimately does not exist yet. Pass
-    allow_missing_last_good=True for that case.
-    """
     report: Dict[str, Any] = {"passed": True, "checks": {}}
 
     if not master_path.exists():
@@ -4174,8 +4146,6 @@ def run_automated_regression_tests(
         "samples": dup_samples,
     }
 
-    # Compare the category exactly as written in the playlist file (raw_group),
-    # not a value re-derived while parsing.
     cat_mismatches: List[str] = []
     for ch in entries:
         ck = str(ch.get("canonical_key") or "")
@@ -4232,9 +4202,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     stream_stats = history_data.get("streams") if isinstance(history_data.get("streams"), dict) else {}
     failure_state = load_failure_state(FAILURE_STATE_JSON)
 
-    # Immutable pre-run backup of every published playlist. Nothing below may
-    # leave a half-updated or failing playlist behind: on regression failure (or
-    # an unexpected exception) this exact state is restored.
     pre_run_state = capture_published_state()
     _lg_bytes = pre_run_state.get(LAST_GOOD_PLAYLIST_M3U)
     had_last_good = bool(_lg_bytes) and _count_m3u_entries(_lg_bytes.decode("utf-8", errors="ignore")) > 0
@@ -4328,15 +4295,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
 
     base_approved = allowed_channels if allowed_channels else approved_channels
 
-    # 3. Smart Channel Intelligence (Single identity per channel + full metadata)
     ch_intel_data = build_and_save_channel_intelligence(base_approved, stream_stats=stream_stats, now_ts=now_ts)
 
-    # B. Enhanced Channel Recovery Engine
     recovery_queue_data, ch_rec_stats, final_approved = update_channel_recovery_engine(
         prev_channels, base_approved, now_ts, stream_stats=stream_stats
     )
 
-    # E. Source Intelligence Database
     source_intel_data = update_source_intelligence_db(
         source_health, final_approved, previous_known_canonicals, now_ts
     )
@@ -4411,13 +4375,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     create_pre_update_snapshot(LAST_GOOD_PLAYLIST_M3U, SNAPSHOT_DIR)
 
     new_m3u_text = render_master_m3u(final_approved, priority_names=custom_top_names)
-    guard_ok, guard_metrics = evaluate_smart_rollback_guard(prev_m3u_text, new_m3u_text)
+    clean_prev_m3u_text = sanitize_m3u_text(prev_m3u_text, priority_names=custom_top_names) if prev_m3u_text else ""
+    guard_ok, guard_metrics = evaluate_smart_rollback_guard(clean_prev_m3u_text or prev_m3u_text, new_m3u_text)
 
     try:
         if guard_ok:
             atomic_write_text(MASTER_PLAYLIST_M3U, new_m3u_text)
-            # NOTE: LAST_GOOD_PLAYLIST_M3U is NOT touched here. It is promoted only
-            # after the regression suite passes (see below).
             log(
                 f"Candidate {MASTER_PLAYLIST_M3U} written ({guard_metrics.get('new_count', 0)} entries, "
                 f"count_ratio={guard_metrics.get('count_ratio', 'n/a')}, "
@@ -4426,12 +4389,13 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             )
             effective_m3u_text = new_m3u_text
         else:
-            log(f"Smart Rollback triggered: {guard_metrics}. Keeping previous known-good playlist.")
-            if prev_m3u_text:
-                effective_m3u_text = prev_m3u_text
+            log(f"Smart Rollback triggered: {guard_metrics}. Keeping sanitized known-good playlist.")
+            if clean_prev_m3u_text:
+                effective_m3u_text = clean_prev_m3u_text
                 atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
             else:
                 effective_m3u_text = new_m3u_text
+                atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
 
         build_custom_priority_playlist(
             base_m3u_text=effective_m3u_text,
@@ -4447,7 +4411,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             output_path=ALL_BD_OTT_PLAYLIST_M3U,
             dedup_by_name=True,
             latency_lookup=latency_lookup,
-            extra_m3u_texts=[new_m3u_text, raw_approved_m3u, prev_m3u_text],
+            extra_m3u_texts=[new_m3u_text, raw_approved_m3u, clean_prev_m3u_text or prev_m3u_text],
         )
         if not ALL_BD_OTT_PLAYLIST_M3U.exists():
             ALL_BD_OTT_PLAYLIST_M3U.write_text(
@@ -4474,7 +4438,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         emit_ci_status(False, reg_report)
         return EXIT_REGRESSION_FAILED
 
-    # Regression passed: only now is the new master promoted to last_good.
     atomic_write_text(
         LAST_GOOD_PLAYLIST_M3U,
         MASTER_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"),
