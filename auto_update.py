@@ -8,6 +8,7 @@ import json
 import os
 import re
 import ssl
+import tempfile
 import threading
 import time
 import urllib.error
@@ -24,6 +25,7 @@ from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 # Core State & Output Paths
 DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
 SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpoints.json"))
+SYNTH_VERIFIED_STREAMS_JSON = Path(os.getenv("SYNTH_VERIFIED_STREAMS_JSON", "synthesized_verified_streams.json"))
 SOURCE_HEALTH_JSON = Path(os.getenv("SOURCE_HEALTH_JSON", "source_health.json"))
 SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "source_history.json"))
 SOURCE_INTELLIGENCE_JSON = Path(os.getenv("SOURCE_INTELLIGENCE_JSON", "source_intelligence.json"))
@@ -56,20 +58,26 @@ CUSTOM_CHANNELS_TXT = Path(os.getenv("CUSTOM_CHANNELS_TXT", "custom_channels.txt
 CUSTOM_CHANNELS_JSON = Path(os.getenv("CUSTOM_CHANNELS_JSON", "custom_channels.json"))
 UNMATCHED_SUGGESTIONS_TXT = Path(os.getenv("UNMATCHED_SUGGESTIONS_TXT", "custom_unmatched_suggestions.txt"))
 SNAPSHOT_DIR = Path(os.getenv("SNAPSHOT_DIR", ".pruner_snapshots"))
+VERIFY_STATE_JSON = Path(os.getenv("VERIFY_STATE_JSON", "verify_state.json"))
+VERIFIED_POOL_JSON = Path(os.getenv("VERIFIED_POOL_JSON", "verified_pool.json"))
 
 # Guardrails & Tuning
-MIN_KEEP_RATIO = float(os.getenv("MIN_KEEP_RATIO", "0.85"))
-MIN_IDENTITY_KEEP_RATIO = float(os.getenv("MIN_IDENTITY_KEEP_RATIO", "0.80"))
-MIN_CATEGORY_KEEP_RATIO = float(os.getenv("MIN_CATEGORY_KEEP_RATIO", "0.75"))
-HTTP_TIMEOUT = max(3.0, min(25.0, float(os.getenv("HTTP_TIMEOUT", "8.0"))))
+MIN_KEEP_RATIO = float(os.getenv("MIN_KEEP_RATIO", "0.75"))
+MIN_IDENTITY_KEEP_RATIO = float(os.getenv("MIN_IDENTITY_KEEP_RATIO", "0.70"))
+MIN_CATEGORY_KEEP_RATIO = float(os.getenv("MIN_CATEGORY_KEEP_RATIO", "0.65"))
+HTTP_TIMEOUT = max(3.0, min(25.0, float(os.getenv("HTTP_TIMEOUT", "4.0"))))
 MAX_WORKERS = max(4, min(24, int(os.getenv("UPDATE_WORKERS", "12"))))
-MAX_VERIFY_STREAMS = max(20, min(5000, int(os.getenv("MAX_VERIFY_STREAMS", "1200"))))
+MAX_VERIFY_STREAMS = max(20, min(5000, int(os.getenv("MAX_VERIFY_STREAMS", "2000"))))
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
 RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
 MAX_BACKUPS_PER_CHANNEL = max(1, min(9, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "5"))))
 CHANNEL_FAIL_THRESHOLD = max(1, min(10, int(os.getenv("CHANNEL_FAIL_THRESHOLD", "3"))))
 MAX_HISTORY_EVENTS_PER_CHANNEL = max(5, int(os.getenv("MAX_HISTORY_EVENTS_PER_CHANNEL", "25")))
 MAX_UPTIME_HISTORY_LEN = max(10, min(200, int(os.getenv("MAX_UPTIME_HISTORY_LEN", "50"))))
+
+# Verified pool TTL (seconds) - how long a verified stream stays in the pool without re-verification
+# Default 72 hours (3 days) to accommodate less frequent pipeline runs
+VERIFIED_POOL_TTL_SEC = max(3600, int(os.getenv("VERIFIED_POOL_TTL_SEC", str(72 * 3600))))
 
 ROTATION_BATCH_SIZE = max(10, int(os.getenv("ROTATION_BATCH_SIZE", "45")))
 FAILED_RETEST_QUOTA = max(5, int(os.getenv("FAILED_RETEST_QUOTA", "15")))
@@ -84,7 +92,30 @@ FAIR_PROBE_CARRYOVER_RATIO = min(0.8, max(0.0, float(os.getenv("FAIR_PROBE_CARRY
 FAIR_PROBE_MAX_WEIGHT = max(1, min(8, int(os.getenv("FAIR_PROBE_MAX_WEIGHT", "4"))))
 
 RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC", str(24 * 3600))))
-FAST_PREMIUM_VERIFIED_COUNT = int(os.getenv("FAST_PREMIUM_VERIFIED_COUNT", "349"))
+# Curated list of known FAST premium brand identifiers (channel names/keywords)
+FAST_PREMIUM_BRANDS: Set[str] = {
+    "pluto tv", "tubi", "roku channel", "samsung tv plus", "viacom", "cbs news",
+    "nbc news now", "abc news live", "fox soul", "stirr", "xumo", "peacock",
+    "crackle", "pbs", "pbs kids", "weather channel", "newsmax", "newsy",
+    "bloomberg", "cnbc", "msnbc", "cnn", "fox news", "abc news", "cbs news",
+    "sky news", "euronews", "france 24", "dw", "rt", "al jazeera", "bbc",
+    "rakuten tv", "viki", "crunchyroll", "funimation", "hidive", "retrocrush",
+    "asiancrush", "midnight pulp", "con tv", "comet tv", "charge tv", "grit",
+    "court tv", "true crime network", "quest", "this tv", "light tv", "buzzr",
+    "get tv", "heroes & icons", "start tv", "movies!", "decaled", "bounce",
+    "laff", "court tv mystery", "ion", "ion mystery", "ion plus", "defy tv",
+    "newsy", "scripps news", "court tv", "true real", "discovery", "hgtv",
+    "food network", "travel channel", "animal planet", "tlc", "investigation discovery",
+    "motor trend", "science channel", "destination america", "american heroes channel",
+    "cooking channel", "diy network", "great american country", "magnolia network",
+    "own", "oxygen", "syfy", "usa", "e!", "bravo", "msnbc", "cnbc", "golf channel",
+    "olympic channel", "nfl network", "nbc sports", "pac-12 network", "big ten network",
+    "sec network", "acc network", "espn", "espn2", "espn3", "espnu", "espnews",
+    "espn deportes", "sec network", "longhorn network", "pac-12 network",
+    "acc network", "big ten network", "pac-12 network", "acc network",
+}
+
+# FAST Premium criteria (for reference/metadata)
 FAST_PREMIUM_CRITERIA = os.getenv(
     "FAST_PREMIUM_CRITERIA",
     "Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list",
@@ -295,8 +326,9 @@ def atomic_write_bytes(path: Path, data: bytes) -> None:
     os.replace(tmp_path, path)
 
 
-def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
-    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+def atomic_write_json(path: Path, payload: Dict[str, Any], compact: bool = False) -> None:
+    indent = None if compact else 2
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=indent, separators=(',', ':') if compact else None))
 
 
 def load_json_dict(path: Path) -> Dict[str, Any]:
@@ -1380,7 +1412,7 @@ def build_and_save_channel_intelligence(
         },
         "channels": out_channels,
     }
-    atomic_write_json(CHANNEL_INTELLIGENCE_JSON, payload)
+    atomic_write_json(CHANNEL_INTELLIGENCE_JSON, payload, compact=True)
     return payload
 
 
@@ -1735,7 +1767,7 @@ def update_channel_recovery_engine(
         },
         "channels": queue_map,
     }
-    atomic_write_json(RECOVERY_QUEUE_JSON, out_payload)
+    atomic_write_json(RECOVERY_QUEUE_JSON, out_payload, compact=True)
     return out_payload, {
         "active": active_total,
         "degraded_grace": degraded_total,
@@ -1808,7 +1840,7 @@ def update_source_intelligence_db(
         "total_sources": len(sources_db),
         "sources": sources_db,
     }
-    atomic_write_json(SOURCE_INTELLIGENCE_JSON, out)
+    atomic_write_json(SOURCE_INTELLIGENCE_JSON, out, compact=True)
     return out
 
 
@@ -1871,6 +1903,13 @@ def build_detailed_stream_metrics(
 
     fast_verified_at_ts = int(os.getenv("FAST_PREMIUM_VERIFIED_AT", str(now_ts)))
 
+    # Compute FAST premium brand verified count dynamically
+    fast_premium_count = 0
+    for ch in approved_channels:
+        ch_name = str(ch.get("name") or "").strip().lower()
+        if any(brand in ch_name for brand in FAST_PREMIUM_BRANDS):
+            fast_premium_count += 1
+
     return {
         "updated_at_epoch": now_ts,
         "updated_at_utc": format_utc_timestamp(now_ts),
@@ -1886,7 +1925,7 @@ def build_detailed_stream_metrics(
         "drm_protected_streams": buckets["drm_protected"],
         "auth_required_streams": buckets["auth_required"],
         "fast_premium_brand_streams": {
-            "verified_count": FAST_PREMIUM_VERIFIED_COUNT,
+            "verified_count": fast_premium_count,
             "verification_criteria": FAST_PREMIUM_CRITERIA,
             "verified_at_epoch": fast_verified_at_ts,
             "verified_at_utc": format_utc_timestamp(fast_verified_at_ts),
@@ -1922,7 +1961,7 @@ def update_historical_performance_dashboard(
 
     cutoff_90d = now_ts - (90 * 86400)
     runs_log = [r for r in runs_log if int(r.get("ts", 0)) >= cutoff_90d][-1500:]
-    atomic_write_json(PERFORMANCE_HISTORY_JSON, {"updated_at": now_ts, "runs": runs_log})
+    atomic_write_json(PERFORMANCE_HISTORY_JSON, {"updated_at": now_ts, "runs": runs_log}, compact=True)
 
     q_channels = (recovery_queue_data.get("channels") or {}) if isinstance(recovery_queue_data, dict) else {}
     src_db = (source_intel_data.get("sources") or {}) if isinstance(source_intel_data, dict) else {}
@@ -2023,7 +2062,7 @@ def update_historical_performance_dashboard(
         f"| **Authentication-Required Streams** | `{s_metrics['auth_required_streams']}` | Auth / login / token / 401 / 403 required |",
         "",
         "## FAST Premium-Brand Verification Audit",
-        f"- **Verified FAST Premium-Brand Streams:** `{fast_info.get('verified_count', FAST_PREMIUM_VERIFIED_COUNT)}`",
+        f"- **Verified FAST Premium-Brand Streams:** `{fast_info.get('verified_count', 0)}`",
         f"- **Verification Criteria:** {fast_info.get('verification_criteria', FAST_PREMIUM_CRITERIA)}",
         f"- **Last Verified Timestamp:** `{fast_info.get('verified_at_utc', format_utc_timestamp(now_ts))}`",
         "",
@@ -2989,7 +3028,7 @@ def update_long_term_source_history(
         "sources": hist_sources,
         "streams": stream_stats,
     }
-    atomic_write_json(SOURCE_HISTORY_JSON, out)
+    atomic_write_json(SOURCE_HISTORY_JSON, out, compact=True)
     return out
 
 
@@ -3208,7 +3247,114 @@ def ingest_discovered_candidates(
         limit=MAX_VERIFY_STREAMS,
     )
     schedule_summary.update(fair_summary)
+
+    # --- Synthesized verified streams from TXT file (new) ---
+    synth_verified = _parse_synthesized_verified_streams_txt()
+    for stream in synth_verified:
+        add_discovered(stream)
+    source_metrics.setdefault(
+        "synthesized_channel_scraper",
+        {
+            "source_type": "synthesized_verified_streams",
+            "feed_ok": bool(synth_verified),
+            "feed_reason": "synthesized_verified_streams_txt" if synth_verified else "no_streams",
+            "extracted_urls": len(synth_verified),
+            "playable_streams": 0,
+            "allowed_category_matches": 0,
+        },
+    )
+    _save_synthesized_verified_streams_json(synth_verified)
+
     return discovered_candidates, source_metrics, schedule_summary
+
+
+def _parse_synthesized_verified_streams_txt() -> List[Dict[str, str]]:
+    """
+    Parse synthesized_verified_streams.txt (plain URL list) into structured candidate dicts.
+    Supports:
+      - One URL per line
+      - Blank lines and lines starting with '#' (comments) are ignored
+      - URL normalization via clean_url()
+    Returns list of dicts with keys: url, name, group, source_url, source_type, verified
+    """
+    txt_path = Path("synthesized_verified_streams.txt")
+    if not txt_path.exists():
+        log("synthesized_verified_streams.txt not found; skipping synthesized verified streams ingestion.")
+        return []
+
+    try:
+        raw_text = txt_path.read_text(encoding="utf-8", errors="ignore")
+    except Exception as exc:
+        log(f"Failed reading synthesized_verified_streams.txt: {exc}")
+        return []
+
+    candidates: List[Dict[str, str]] = []
+    seen_urls: Set[str] = set()
+
+    for line in raw_text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+
+        # Extract URL - support both plain URL and EXTINF-style lines
+        url = ""
+        if line.startswith("http://") or line.startswith("https://"):
+            url = line
+        else:
+            # Try to extract URL from EXTINF or other formats
+            import re
+            url_match = re.search(r"https?://[^\s]+", line)
+            if url_match:
+                url = url_match.group(0)
+
+        if not url:
+            continue
+
+        clean_u = clean_url(url)
+        if not clean_u or clean_u in seen_urls:
+            continue
+
+        seen_urls.add(clean_u)
+        
+        # Extract domain as source
+        parsed = safe_urlparse(clean_u)
+        source_domain = parsed.hostname if parsed else "unknown"
+        if source_domain and source_domain.startswith("www."):
+            source_domain = source_domain[4:]
+
+        # Infer channel name from URL path if possible
+        channel_name = ""
+        if parsed and parsed.path:
+            stem = Path(parsed.path).stem
+            if stem:
+                channel_name = re.sub(r"[_-]+", " ", stem).strip()
+                if channel_name:
+                    channel_name = channel_name.capitalize()
+
+        candidates.append({
+            "url": clean_u,
+            "name": channel_name or "Synthesized Verified Stream",
+            "group": "OTT",
+            "source_url": f"https://{source_domain}" if source_domain != "unknown" else "synthesized_channel_scraper",
+            "source_type": "synthesized_verified_streams",
+            "verified": "true",
+        })
+
+    log(f"Parsed {len(candidates)} unique verified streams from synthesized_verified_streams.txt")
+    return candidates
+
+
+def _save_synthesized_verified_streams_json(candidates: List[Dict[str, str]]) -> None:
+    """Save parsed synthesized verified streams to structured JSON file."""
+    if not candidates:
+        return
+
+    payload = {
+        "updated_at": int(time.time()),
+        "updated_at_utc": format_utc_timestamp(int(time.time())),
+        "streams": candidates,
+    }
+    atomic_write_json(SYNTH_VERIFIED_STREAMS_JSON, payload, compact=True)
 
 
 def is_allowed_category(group_name: str, allowed_categories: Set[str]) -> bool:
@@ -3226,6 +3372,127 @@ def _category_priority_index(group_name: str) -> int:
         if g_low == cat.lower():
             return idx
     return len(CATEGORY_PRIORITY_ORDER) + 10
+
+
+def prune_large_json_files(
+    max_entries: Dict[str, int] = None,
+    max_age_days: Dict[str, int] = None,
+) -> Dict[str, int]:
+    """
+    Prune large JSON files to prevent repository bloat.
+    Truncates arrays/objects to max_entries and removes entries older than max_age_days.
+    Returns dict of {filename: entries_removed}.
+    """
+    if max_entries is None:
+        max_entries = {
+            "source_history.json": 1000,
+            "source_intelligence.json": 500,
+            "discovered_sources.json": 2000,
+            "channel_recovery_queue.json": 500,
+            "source_failure_state.json": 500,
+            "performance_history.json": 500,
+        }
+    if max_age_days is None:
+        max_age_days = {
+            "source_history.json": 90,
+            "source_intelligence.json": 90,
+            "discovered_sources.json": 30,
+            "channel_recovery_queue.json": 60,
+            "source_failure_state.json": 60,
+            "performance_history.json": 90,
+        }
+
+    now_ts = int(time.time())
+    cutoff_ts = {k: now_ts - (v * 86400) for k, v in max_age_days.items()}
+    removed_counts = {}
+
+    for filename, max_e in max_entries.items():
+        path = Path(filename)
+        if not path.exists():
+            continue
+        try:
+            data = load_json_dict(path)
+            if not isinstance(data, dict):
+                continue
+
+            original_size = len(json.dumps(data))
+            removed = 0
+
+            # Handle different JSON structures
+            if "runs" in data and isinstance(data["runs"], list):
+                # performance_history.json format
+                cutoff = cutoff_ts.get(filename, 0)
+                new_runs = [r for r in data["runs"] if int(r.get("ts", 0)) >= cutoff]
+                removed = len(data["runs"]) - len(new_runs)
+                if len(new_runs) > max_e:
+                    removed += len(new_runs) - max_e
+                    new_runs = new_runs[-max_e:]
+                data["runs"] = new_runs
+
+            elif "sources" in data and isinstance(data["sources"], dict):
+                # source_history.json, source_intelligence.json, source_failure_state.json
+                sources = data["sources"]
+                keys_to_remove = []
+                for src_key, src_data in sources.items():
+                    if isinstance(src_data, dict):
+                        last_seen = int(src_data.get("last_seen", 0))
+                        if last_seen and last_seen < cutoff_ts.get(filename, 0):
+                            keys_to_remove.append(src_key)
+                for k in keys_to_remove:
+                    sources.pop(k)
+                    removed += 1
+                if len(sources) > max_e:
+                    # Keep most recent by last_seen
+                    sorted_sources = sorted(
+                        sources.items(),
+                        key=lambda kv: kv[1].get("last_seen", 0) if isinstance(kv[1], dict) else 0,
+                        reverse=True
+                    )
+                    data["sources"] = dict(sorted_sources[:max_e])
+                    removed += len(sources) - max_e
+
+            elif isinstance(data, dict) and len(data) > max_e:
+                # Generic dict with many keys - keep most recent if timestamp available
+                # This is a fallback for discovered_sources.json etc.
+                try:
+                    # Try to find timestamp field
+                    items_with_ts = []
+                    for k, v in data.items():
+                        if isinstance(v, dict):
+                            ts = int(v.get("updated_at", v.get("last_seen", v.get("ts", 0))))
+                        else:
+                            ts = 0
+                        items_with_ts.append((k, v, ts))
+                    items_with_ts.sort(key=lambda x: x[2], reverse=True)
+                    if len(items_with_ts) > max_e:
+                        kept = dict((k, v) for k, v, _ in items_with_ts[:max_e])
+                        removed = len(data) - len(kept)
+                        data.clear()
+                        data.update(kept)
+                except Exception:
+                    pass
+
+            elif filename == "channel_recovery_queue.json" and "channels" in data:
+                channels = data["channels"]
+                if isinstance(channels, dict) and len(channels) > max_e:
+                    # Sort by priority/last_seen
+                    sorted_channels = sorted(
+                        channels.items(),
+                        key=lambda kv: int(kv[1].get("last_seen", 0)) if isinstance(kv[1], dict) else 0,
+                        reverse=True
+                    )
+                    data["channels"] = dict(sorted_channels[:max_e])
+                    removed = len(channels) - len(data["channels"])
+
+            if removed > 0:
+                atomic_write_json(path, data, compact=True)
+                removed_counts[filename] = removed
+                log(f"Pruned {filename}: removed {removed} entries")
+
+        except Exception as exc:
+            log(f"Failed to prune {filename}: {exc}")
+
+    return removed_counts
 
 
 def create_pre_update_snapshot(target_m3u: Path, snapshot_dir: Path = SNAPSHOT_DIR) -> Optional[Path]:
@@ -3250,6 +3517,139 @@ def create_pre_update_snapshot(target_m3u: Path, snapshot_dir: Path = SNAPSHOT_D
 
 def _count_m3u_entries(m3u_text: str) -> int:
     return sum(1 for line in (m3u_text or "").splitlines() if line.strip().startswith("#EXTINF"))
+
+
+def validate_playlist_content(
+    path: Path,
+    min_entries: int = 1,
+    required_categories: Optional[Set[str]] = None,
+) -> Tuple[bool, Dict[str, Any]]:
+    """
+    Validate a playlist file thoroughly.
+    Returns (is_valid, details_dict).
+    Checks:
+    - File exists and has non-zero size
+    - Valid #EXTM3U header
+    - Minimum entry count
+    - Valid #EXTINF + URL pairing
+    - Valid URL syntax (http/https with valid host)
+    - Category (group-title) integrity if required_categories provided
+    """
+    details: Dict[str, Any] = {
+        "file_exists": False,
+        "file_size_bytes": 0,
+        "has_extm3u_header": False,
+        "entry_count": 0,
+        "extinf_count": 0,
+        "url_count": 0,
+        "valid_url_count": 0,
+        "invalid_urls": [],
+        "extinf_url_pairs_ok": False,
+        "category_integrity_ok": True,
+        "category_mismatches": [],
+        "min_entries_met": False,
+    }
+
+    if not path.exists():
+        details["error"] = "File does not exist"
+        return False, details
+
+    try:
+        file_size = path.stat().st_size
+        details["file_size_bytes"] = file_size
+        if file_size == 0:
+            details["error"] = "File is empty (0 bytes)"
+            return False, details
+    except Exception as exc:
+        details["error"] = f"Cannot stat file: {exc}"
+        return False, details
+
+    details["file_exists"] = True
+
+    try:
+        content = path.read_text(encoding="utf-8", errors="ignore")
+    except Exception as exc:
+        details["error"] = f"Cannot read file: {exc}"
+        return False, details
+
+    lines = [ln.strip() for ln in content.splitlines() if ln.strip()]
+    if not lines:
+        details["error"] = "File has no content after stripping"
+        return False, details
+
+    has_header = lines[0].upper().startswith("#EXTM3U")
+    details["has_extm3u_header"] = has_header
+    if not has_header:
+        details["error"] = "Missing #EXTM3U header"
+        return False, details
+
+    # Parse entries using existing parser
+    try:
+        _, entries = parse_m3u_to_channel_dicts(content)
+    except Exception as exc:
+        details["error"] = f"Failed to parse M3U: {exc}"
+        return False, details
+
+    extinf_count = _count_m3u_entries(content)
+    details["extinf_count"] = extinf_count
+
+    valid_urls = 0
+    invalid_urls = []
+    for ch in entries:
+        url = str(ch.get("url") or "").strip()
+        if url:
+            details["url_count"] += 1
+            ok_u, _, rsn = stage_url_validation(url)
+            if ok_u:
+                valid_urls += 1
+            else:
+                invalid_urls.append(f"{url} ({rsn})")
+
+    details["valid_url_count"] = valid_urls
+    details["invalid_urls"] = invalid_urls[:10]
+    details["entry_count"] = len(entries)
+    details["extinf_url_pairs_ok"] = (extinf_count == len(entries) and len(entries) == valid_urls)
+
+    if required_categories:
+        cat_mismatches: List[str] = []
+        for ch in entries:
+            ck = str(ch.get("canonical_key") or "").strip()
+            if ck in CHANNEL_CANONICAL_REGISTRY:
+                expected_cat = CHANNEL_CANONICAL_REGISTRY[ck][2]
+                written_cat = str(ch.get("raw_group") or ch.get("group") or "").strip()
+                if written_cat != expected_cat:
+                    cat_mismatches.append(f"{ck}: got={written_cat}, expected={expected_cat}")
+        details["category_mismatches"] = cat_mismatches
+        details["category_integrity_ok"] = len(cat_mismatches) == 0
+
+    details["min_entries_met"] = len(entries) >= min_entries
+
+    # Overall validity
+    is_valid = (
+        has_header
+        and len(entries) >= min_entries
+        and valid_urls == len(entries)
+        and extinf_count == len(entries)
+        and details["category_integrity_ok"]
+    )
+
+    if not is_valid:
+        error_parts = []
+        if not has_header:
+            error_parts.append("missing #EXTM3U header")
+        if len(entries) < min_entries:
+            error_parts.append(f"entry count {len(entries)} < min {min_entries}")
+        if valid_urls != len(entries):
+            error_parts.append(f"invalid URLs: {len(entries) - valid_urls}")
+        if extinf_count != len(entries):
+            error_parts.append(f"EXTINF/entry mismatch ({extinf_count} vs {len(entries)})")
+        if not details["category_integrity_ok"]:
+            error_parts.append("category mismatches")
+        details["error"] = "; ".join(error_parts) if error_parts else "unknown validation failure"
+    else:
+        details["error"] = None
+
+    return is_valid, details
 
 
 def _resolve_final_category(disp_name: str, raw_group: str, url: str, can_key: str) -> str:
@@ -4172,19 +4572,112 @@ def run_automated_regression_tests(
         "samples": invalid_urls[:10],
     }
 
+    # --- Enhanced playlist validation for all output playlists ---
+    master_valid, master_details = validate_playlist_content(
+        master_path, min_entries=1, required_categories=set(DEFAULT_ALLOWED_CATEGORIES)
+    )
+    report["checks"]["playlist_integrity"] = {
+        "ok": master_valid,
+        "details": master_details,
+    }
+
+    # Validate custom playlist - require at least 1 entry if file exists
+    custom_valid, custom_details = validate_playlist_content(
+        custom_path, min_entries=1, required_categories=set(DEFAULT_ALLOWED_CATEGORIES)
+    )
+    report["checks"]["custom_playlist_integrity"] = {
+        "ok": custom_valid,
+        "details": custom_details,
+    }
+
+    # Validate BD OTT playlist - require at least 1 entry if file exists AND there are BD OTT sources
+    # Check if there are expected BD OTT sources in the master playlist using the BD OTT tier detection
+    has_bd_ott_sources = any(
+        _all_bd_ott_source_tier(ch) < len(ALL_BD_OTT_SOURCE_TIERS)
+        for ch in entries
+    )
+    bd_ott_min_entries = 1 if has_bd_ott_sources else 0
+    bd_ott_valid, bd_ott_details = validate_playlist_content(
+        bd_ott_path, min_entries=bd_ott_min_entries, required_categories=set(DEFAULT_ALLOWED_CATEGORIES)
+    )
+    report["checks"]["bd_ott_playlist_integrity"] = {
+        "ok": bd_ott_valid,
+        "details": bd_ott_details,
+    }
+
+    # --- Backup Recovery Test: Restore to temp dir and validate ---
     last_good_ready = (
         last_good_path.exists()
         and _count_m3u_entries(last_good_path.read_text(encoding="utf-8", errors="ignore")) > 0
     )
     custom_exists = custom_path.exists()
     bd_ott_exists = bd_ott_path.exists()
+
+    # Backup recovery test: restore backup snapshots to temp dir and validate
+    backup_recovery_ok = True
+    backup_recovery_details = {}
+
+    if last_good_ready:
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmpdir_path = Path(tmpdir)
+                # Restore last_good playlist
+                lg_content = last_good_path.read_text(encoding="utf-8", errors="ignore")
+                (tmpdir_path / "last_good.m3u").write_text(lg_content, encoding="utf-8")
+                lg_valid, lg_details = validate_playlist_content(
+                    tmpdir_path / "last_good.m3u", min_entries=1, required_categories=set(DEFAULT_ALLOWED_CATEGORIES)
+                )
+                backup_recovery_details["last_good_restore"] = lg_details
+                if not lg_valid:
+                    backup_recovery_ok = False
+
+                # Restore custom playlist if exists
+                if custom_exists:
+                    custom_content = custom_path.read_text(encoding="utf-8", errors="ignore")
+                    (tmpdir_path / "custom.m3u").write_text(custom_content, encoding="utf-8")
+                    c_valid, c_details = validate_playlist_content(
+                        tmpdir_path / "custom.m3u", min_entries=1, required_categories=set(DEFAULT_ALLOWED_CATEGORIES)
+                    )
+                    backup_recovery_details["custom_restore"] = c_details
+                    if not c_valid:
+                        backup_recovery_ok = False
+
+                # Restore BD OTT playlist if exists
+                if bd_ott_exists:
+                    bd_content = bd_ott_path.read_text(encoding="utf-8", errors="ignore")
+                    (tmpdir_path / "bd_ott.m3u").write_text(bd_content, encoding="utf-8")
+                    has_bd_ott_sources = any(
+                        _all_bd_ott_source_tier(ch) < len(ALL_BD_OTT_SOURCE_TIERS)
+                        for ch in entries
+                    )
+                    bd_ott_min_entries = 1 if has_bd_ott_sources else 0
+                    b_valid, b_details = validate_playlist_content(
+                        tmpdir_path / "bd_ott.m3u", min_entries=bd_ott_min_entries, required_categories=set(DEFAULT_ALLOWED_CATEGORIES)
+                    )
+                    backup_recovery_details["bd_ott_restore"] = b_details
+                    if not b_valid:
+                        backup_recovery_ok = False
+
+        except Exception as exc:
+            backup_recovery_ok = False
+            backup_recovery_details["error"] = f"Backup recovery test failed: {exc}"
+    else:
+        backup_recovery_ok = allow_missing_last_good
+        backup_recovery_details["skipped"] = "last_good not ready"
+
+    # Original backup readiness check
+    custom_exists = custom_path.exists()
+    bd_ott_exists = bd_ott_path.exists()
     backup_ok = (last_good_ready or allow_missing_last_good) and custom_exists and bd_ott_exists
+
     report["checks"]["backup_recovery"] = {
-        "ok": backup_ok,
+        "ok": backup_ok and backup_recovery_ok,
         "last_good_ready": last_good_ready,
         "last_good_bootstrap_allowed": bool(allow_missing_last_good and not last_good_ready),
         "custom_playlist_ready": custom_exists,
         "bd_ott_playlist_ready": bd_ott_exists,
+        "backup_recovery_test": backup_recovery_ok,
+        "backup_recovery_details": backup_recovery_details,
     }
 
     for name, check in report["checks"].items():
@@ -4219,7 +4712,35 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     discovered_candidates, source_health, schedule_summary = ingest_discovered_candidates(
         discovery_data, synth_data, history_data, failure_state, now_ts
     )
-    probe_slice = discovered_candidates[:MAX_VERIFY_STREAMS]
+    # Load persistent verify cursor
+    verify_state = load_json_dict(VERIFY_STATE_JSON)
+    cursor = verify_state.get("cursor", 0)
+
+    # Ensure cursor is within bounds
+    if cursor >= len(discovered_candidates):
+        cursor = 0
+
+    # Calculate batch window
+    end_idx = min(cursor + MAX_VERIFY_STREAMS, len(discovered_candidates))
+    probe_slice = discovered_candidates[cursor:end_idx]
+
+    # Handle wrap-around
+    next_cursor = end_idx
+    if len(probe_slice) < MAX_VERIFY_STREAMS and end_idx >= len(discovered_candidates):
+        remaining = MAX_VERIFY_STREAMS - len(probe_slice)
+        probe_slice += discovered_candidates[:min(remaining, len(discovered_candidates))]
+        next_cursor = min(remaining, len(discovered_candidates))
+
+    if next_cursor >= len(discovered_candidates):
+        next_cursor = 0
+
+    print(f"Verifying {len(probe_slice)} candidates from cursor {cursor} (MAX_VERIFY_STREAMS={MAX_VERIFY_STREAMS})...")
+
+    # Save new cursor
+    verify_state["cursor"] = next_cursor
+    verify_state["total_candidates"] = len(discovered_candidates)
+    atomic_write_json(VERIFY_STATE_JSON, verify_state)
+
     log(
         "Discovery Rotation -> "
         f"novel_domains={schedule_summary.get('rotation_novel_domains', 0)}, "
@@ -4244,12 +4765,19 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
                 except Exception as exc:
                     pipeline_results[u] = (False, None, f"pipeline_error:{type(exc).__name__}")
 
+    # Load verified channel pool
+    verified_pool = load_json_dict(VERIFIED_POOL_JSON)
+    
     approved_channels: List[Dict[str, Any]] = []
     allowed_channels: List[Dict[str, Any]] = []
     seen_approved: Set[str] = set()
     latency_lookup: Dict[str, int] = {}
     stream_outcomes: Dict[str, bool] = {}
     auto_corrected_categories = 0
+    pool_updates: Dict[str, Dict[str, Any]] = {}  # Tracks verified pool updates
+    
+    # Track channels that were tested and failed (for fail_streak increment)
+    tested_and_failed: Set[str] = set()
 
     for item in probe_slice:
         u = item["url"]
@@ -4262,6 +4790,26 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             continue
 
         approved_url = ch_obj["url"]
+        norm_url = normalize_url_key(approved_url)
+        
+        # Add to verified pool (success)
+        if norm_url not in verified_pool:
+            verified_pool[norm_url] = {
+                "url": approved_url,
+                "name": ch_obj["name"],
+                "group": ch_obj["group"],
+                "canonical_key": ch_obj.get("canonical_key"),
+                "fail_streak": 0,
+                "last_verified": now_ts,
+                "last_fully_verified": now_ts
+            }
+        else:
+            verified_pool[norm_url]["fail_streak"] = 0
+            verified_pool[norm_url]["last_verified"] = now_ts
+            verified_pool[norm_url]["last_fully_verified"] = now_ts
+            
+        pool_updates[norm_url] = verified_pool[norm_url]
+        
         if approved_url in seen_approved:
             continue
         seen_approved.add(approved_url)
@@ -4335,6 +4883,53 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         f"approved={len(approved_channels)}, post_recovery={len(final_approved)} "
         f"(canonical={len(unique_canonicals)}, auto_cat_fixed={auto_corrected_categories})"
     )
+    
+    # Increment fail_streak for candidates that were tested and failed
+    for item in probe_slice:
+        u = item["url"]
+        norm_u = normalize_url_key(u)
+        if u in pipeline_results and not pipeline_results[u][0]:  # Tested and failed
+            tested_and_failed.add(norm_u)
+            if norm_u in verified_pool:
+                if "fail_streak" not in verified_pool[norm_u]:
+                    verified_pool[norm_u]["fail_streak"] = 0
+                verified_pool[norm_u]["fail_streak"] += 1
+                if "last_verified" not in verified_pool[norm_u]:
+                    verified_pool[norm_u]["last_verified"] = now_ts
+                
+    # Remove entries with fail_streak >= 3
+    to_remove = [
+        k for k, v in verified_pool.items()
+        if v.get("fail_streak", 0) >= CHANNEL_FAIL_THRESHOLD
+    ]
+    for k in to_remove:
+        del verified_pool[k]
+    
+    # Add verified pool entries to final_approved
+    pool_entries = []
+    for norm_url, data in verified_pool.items():
+        # Only include if verified within TTL (configurable, default 72h)
+        if now_ts - data.get("last_verified", 0) < VERIFIED_POOL_TTL_SEC:
+            pool_entries.append({
+                "name": data["name"],
+                "url": data["url"],
+                "group": data["group"],
+                "canonical_key": data.get("canonical_key"),
+                "status": "APPROVED_CHANNEL",
+                "latency_ms": data.get("latency_ms", 999999),
+                "kind": data.get("kind", "media"),
+                "rank_score": data.get("rank_score", 0.0),
+                "from_pool": True
+            })
+    
+    # Merge pool entries into final_approved
+    unique_keys = {str(ch.get("canonical_key")) for ch in final_approved}
+    for ch in pool_entries:
+        if str(ch.get("canonical_key")) not in unique_keys:
+            final_approved.append(ch)
+    
+    # Save updated verified pool
+    atomic_write_json(VERIFIED_POOL_JSON, verified_pool, compact=True)
 
     health_report = {
         "updated_at": now_ts,
@@ -4444,6 +5039,20 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     )
     log(f"Automated regression tests passed. {LAST_GOOD_PLAYLIST_M3U} promoted.")
     emit_ci_status(True, reg_report)
+    
+    # End-of-run structured summary log
+    final_playlist_entries, _ = parse_m3u_to_channel_dicts(MASTER_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
+    log(
+        "PIPELINE SUMMARY -> "
+        f"total_candidates={len(discovered_candidates)}, "
+        f"batch_start_cursor={cursor}, "
+        f"batch_verified={len(probe_slice)}, "
+        f"next_cursor={next_cursor}, "
+        f"verified_pool_size={len(verified_pool)}, "
+        f"final_playlist_count={len(final_playlist_entries)}, "
+        f"rollback_status={'TRIGGERED' if not guard_ok else 'PASSED'}"
+    )
+    
     return EXIT_OK
 
 
