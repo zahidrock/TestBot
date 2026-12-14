@@ -5,7 +5,7 @@ on:
     # Frequent discovery every 2 hours
     - cron: "0 */2 * * *"
     # Verification & playlist build every 6 hours
-    - cron: "0 */6 * * *"
+    - cron: "30 */6 * * *"
   workflow_dispatch:
     inputs:
       run_mode:
@@ -20,7 +20,7 @@ on:
       max_verify_streams:
         description: "Batch limit for stream verification in this run"
         required: false
-        default: "400"
+        default: "2000"
         type: string
 
 permissions:
@@ -41,6 +41,7 @@ jobs:
   discover:
     name: Discover Sources (Quota-Aware & Rotated)
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     # FIX: previously only the 2-hour cron (and manual auto/discovery_only) started this job,
     # so the 6-hour cron and update_only runs skipped it - and with it the update job.
     if: >-
@@ -68,7 +69,7 @@ jobs:
             if [ "$MODE" = "auto" ]; then
               RUN_UPDATE=true
             fi
-          elif [ "$SCHED" = "0 */6 * * *" ]; then
+          elif [ "$SCHED" = "30 */6 * * *" ]; then
             # Scheduled: the 6-hour cron also verifies and rebuilds playlists
             RUN_UPDATE=true
           fi
@@ -241,7 +242,9 @@ jobs:
               "performance_dashboard.json",
               "dashboard.md",
               "README.md",
-          ]
+              "verify_state.json",
+              "verified_pool.json",
+            ]
           for fname in state_files:
               p = Path(fname)
               if p.exists() and p.is_file():
@@ -279,7 +282,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f discovered_imported.m3u synthesized_verified_streams.txt || true
-          git add -A
+          git add -f mined_scraper_patterns.json domain_headers.json || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(discovery): rotate sources and update discovery state [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
@@ -394,14 +397,14 @@ jobs:
 
       - name: Run batched stream verification and playlist update
         id: bot
+        timeout-minutes: 30
         env:
-          MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '400' }}
+          MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1500' }}
           UPDATE_WORKERS: "12"
-          HTTP_TIMEOUT: "8.0"
-          MIN_KEEP_RATIO: "0.85"
-          MIN_IDENTITY_KEEP_RATIO: "0.80"
-          MIN_CATEGORY_KEEP_RATIO: "0.75"
-          FAST_PREMIUM_VERIFIED_COUNT: "349"
+          HTTP_TIMEOUT: "4.0"
+          MIN_KEEP_RATIO: "0.75"
+          MIN_IDENTITY_KEEP_RATIO: "0.70"
+          MIN_CATEGORY_KEEP_RATIO: "0.65"
           ROTATION_BATCH_SIZE: "50"
           FAILED_RETEST_QUOTA: "15"
           NEW_DOMAIN_QUOTA: "8"
@@ -462,6 +465,16 @@ jobs:
         run: |
           rm -rf .state_transfer_stage .artifact_in .artifact_extracted .ci_backup discovery_state_bundle.tar.gz __pycache__
 
+      - name: Prune large JSON files to prevent bloat
+        if: steps.bot.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import auto_update
+          removed = auto_update.prune_large_json_files()
+          for fname, count in removed.items():
+              print(f'Pruned {fname}: removed {count} entries')
+          PY
+
       - name: Commit updated playlists, dashboard, and learning state
         if: steps.bot.outcome == 'success'
         run: |
@@ -472,24 +485,19 @@ jobs:
             playlist.last_good.m3u \
             custom_playlist.m3u \
             bd_all_ott_playlist.m3u \
-            discovered_sources.json \
             discovered_imported.m3u \
             synthesized_verified_streams.txt \
             mined_scraper_patterns.json \
             domain_headers.json \
-            synthesized_endpoints.json \
-            source_rotation_state.json \
-            source_failure_state.json \
-            source_history.json \
-            source_intelligence.json \
-            channel_recovery_queue.json \
-            performance_history.json \
-            performance_dashboard.json \
             dashboard.md \
-            README.md || true
+            README.md \
+            verify_state.json \
+            verified_pool.json \
+            performance_dashboard.json \
+            performance_history.json || true
           git add -f *.db *.sqlite *.sqlite3 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore(iptv): update verified playlists, dashboard, and learning state [skip ci]"
+            git commit -m "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             for attempt in 1 2 3; do
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
