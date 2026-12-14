@@ -321,7 +321,7 @@ https://server.livelegitpro.in/bhichannel/bhichannel/index.m3u8
 http://live.balajibroadband.com:3500/live/3518.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="ctvn akd plus" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://live.legitpro.co.in/ctvnakdplus/index.m3u8",CTVN AKD Plus
 https://live.legitpro.co.in/ctvnakdplus/index.m3u8
-#EXTINF:-1 group-title="Bangla (India)" tvg-id="ctvn akd plus" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/448/master.m3u8",CTVN AKD Plus
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="ctvn akd plus" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/448/master.m3u8",CTVN AKD Plus
 https://cdn.pishow.tv/ott/live/448/master.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="dd" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8",DD Bangla
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8
@@ -379,7 +379,7 @@ http://115.187.41.216:8080/hls/montvbangla/2_1/index.m3u8
 http://115.187.41.216:8080/hls/montvbangla/index.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="orange" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/1499/master.m3u8",Orange Bangla TV
 https://cdn.pishow.tv/ott/live/1499/master.m3u8
-#EXTINF:-1 group-title="Bangla (India)" tvg-id="orange" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://otv3.ocfl.net:1936/OrangeTV/smil:OrangeTV.smil/playlist.m3u8",Orange TV
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="orange" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://otv3.ocfl.net:1936/OrangeTV/smil:OrangeTV.smil/playlist.m3u8",Orange TV
 http://otv3.ocfl.net:1936/OrangeTV/smil:OrangeTV.smil/playlist.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="peace" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_1.m3u8",Peace TV Bangla
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_1.m3u8
@@ -389,7 +389,7 @@ https://dzkyvlfyge.erbvr.com/PeaceTvBangla/tracks-v3a1/mono.m3u8
 https://dzkyvlfyge.erbvr.com/PeaceTvBangla/tracks-v2a1/mono.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="peace" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8",Peace TV Bangla (Backup 3)
 https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="peace" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/index.m3u8",Peace TV
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="peace" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/index.m3u8",Peace TV
 https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/index.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="r plus" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8",R Plus
 https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8
@@ -409,8 +409,6 @@ https://cdn.pishow.tv/ott/live/1231/master.m3u8
 https://fta.ektv.in/live/198/master.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="raatdin" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://server.playontv.in/raatdinbangla/index.m3u8",Raatdin Bangla
 https://server.playontv.in/raatdinbangla/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="rana cable music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://ranacable.duckdns.org/RanaCableMusic/index.m3u8",Rana Cable Music
-https://ranacable.duckdns.org/RanaCableMusic/index.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="rupasi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://da86m1sqpm3o0.cloudfront.net/28072023/smil:rupashibangla.smil/playlist.m3u8",Rupasi Bangla
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:rupashibangla.smil/playlist.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="rupasi" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mumt05.tangotv.in/87NeALx2RUPASIBANGLA/tracks-v1a1/mono.m3u8",Rupasi Bangla (Backup 2)
@@ -449,8 +447,6 @@ http://alvetv.com/moviebanglatv/8080/index.m3u8
 https://iptvlive.ahmed-bd-org.workers.dev/movie-bangla-1/index.m3u8
 #EXTINF:-1 group-title="Bangladesh / Movies" tvg-id="movie" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/movie_bangla.m3u8",Movie Bangla (Backup 2)
 https://drk6xq0vhn.gpcdn.net/hls/movie_bangla.m3u8
-#EXTINF:-1 group-title="Bangladesh / Music" tvg-id="joomusic" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://livecdn.live247stream.com/joomusic/tv/playlist.m3u8",JooMusic
-https://livecdn.live247stream.com/joomusic/tv/playlist.m3u8
 #EXTINF:-1 group-title="India / Hindi Movies" tvg-id="zee cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_cinema_e7kn3tv8qp5lx2z.m3u8",Zee Bangla Cinema
 https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_cinema_e7kn3tv8qp5lx2z.m3u8
 #EXTINF:-1 group-title="India / Hindi Movies" tvg-id="zee cinema" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://bostv.one:8080/6426606/7375565/85212.m3u8",Zee Cinema (Backup 1)
@@ -527,11 +523,11 @@ https://jmp2.uk/stvp-IN8000196E
 https://fta.ektv.in/live/469/master.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="e music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cc-szivnms4rlah6.akamaized.net/WWBI/Amagi/ETV_Music_IN/playlist.m3u8",ETV Music
 https://cc-szivnms4rlah6.akamaized.net/WWBI/Amagi/ETV_Music_IN/playlist.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="e music" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d3q3jhzdhmsx48.cloudfront.net/78e9244a64104ef48987207cea0cf20b/index.m3u8",ETV Music (Backup 1)
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="e music" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d3q3jhzdhmsx48.cloudfront.net/78e9244a64104ef48987207cea0cf20b/index.m3u8",ETV Music (Backup 1)
 https://d3q3jhzdhmsx48.cloudfront.net/78e9244a64104ef48987207cea0cf20b/index.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="e music" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://diy3vq1irs76a.cloudfront.net/78e9244a64104ef48987207cea0cf20b/index.m3u8",ETV Music (Backup 2)
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="e music" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://diy3vq1irs76a.cloudfront.net/78e9244a64104ef48987207cea0cf20b/index.m3u8",ETV Music (Backup 2)
 https://diy3vq1irs76a.cloudfront.net/78e9244a64104ef48987207cea0cf20b/index.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="e music" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d7exlqr5z2drf.cloudfront.net/v1/master/9d43eacaed199f8d5883927e7aef514a8a08e108/ETV_ABHIRUCHI_H264-5_cloud-in/index.m3u8",ETV Music (Backup 3)
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="e music" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d7exlqr5z2drf.cloudfront.net/v1/master/9d43eacaed199f8d5883927e7aef514a8a08e108/ETV_ABHIRUCHI_H264-5_cloud-in/index.m3u8",ETV Music (Backup 3)
 https://d7exlqr5z2drf.cloudfront.net/v1/master/9d43eacaed199f8d5883927e7aef514a8a08e108/ETV_ABHIRUCHI_H264-5_cloud-in/index.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="goldmines" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/1459/master.m3u8",Goldmines
 https://cdn.pishow.tv/ott/live/1459/master.m3u8
@@ -601,15 +597,21 @@ https://fta.ektv.in/live/345/master.m3u8
 https://fta.ektv.in/live/23/master.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="manoranjan" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://streams.tangotv.in/MANORANJANTV/ORIGIN/index.m3u8",Manoranjan TV (Backup 2)
 https://streams.tangotv.in/MANORANJANTV/ORIGIN/index.m3u8
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="m" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://23.237.104.106:8080/USA_MTV/index.m3u8",MTV (Backup 1)
+http://23.237.104.106:8080/USA_MTV/index.m3u8
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="m" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8",MTV (Backup 2)
+http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="m" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mumbai-edge.smartplaytv.in/MTV/index.m3u8",MTV (Backup 4)
+https://mumbai-edge.smartplaytv.in/MTV/index.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="music india" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://103.175.73.12:8080/live/158/158_0.m3u8",Music India
 http://103.175.73.12:8080/live/158/158_0.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="music india" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://streams.tangotv.in/MUSICINDIA/ORIGIN/index.m3u8",Music India (Backup 1)
 https://streams.tangotv.in/MUSICINDIA/ORIGIN/index.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="music india" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/226/master.m3u8",Music India
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="music india" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/226/master.m3u8",Music India
 https://cdn.pishow.tv/ott/live/226/master.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="music india" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://fta.ektv.in/live/158/master.m3u8",Music India (Backup 1)
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="music india" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://fta.ektv.in/live/158/master.m3u8",Music India (Backup 1)
 https://fta.ektv.in/live/158/master.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="music india" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mumt05.tangotv.in/87NeALx2MUSICINDIA/index.m3u8",Music India (Backup 2)
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="music india" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mumt05.tangotv.in/87NeALx2MUSICINDIA/index.m3u8",Music India (Backup 2)
 https://mumt05.tangotv.in/87NeALx2MUSICINDIA/index.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="music reload" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://web.onair-radio.eu:1935/video/video/chunklist_w1235825277.m3u8",Music Reload
 http://web.onair-radio.eu:1935/video/video/chunklist_w1235825277.m3u8
@@ -627,17 +629,11 @@ https://fta.ektv.in/live/239/master.m3u8
 https://mumt04.tangotv.in/m18aqlK4PUBLICMOVIES/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="public movies" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mumt04.tangotv.in/m18aqlK4PUBLICMOVIES/index.m3u8",Public Movies (Backup 3)
 https://mumt04.tangotv.in/m18aqlK4PUBLICMOVIES/index.m3u8
-#EXTINF:-1 group-title="India / Entertainment" tvg-id="public music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mumt04.tangotv.in/m18aqlK4PUBLICMUSIC/index.m3u8",Public Music
-https://mumt04.tangotv.in/m18aqlK4PUBLICMUSIC/index.m3u8
-#EXTINF:-1 group-title="English / Music" tvg-id="public music" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://fta.ektv.in/live/240/master.m3u8",Public Music
-https://fta.ektv.in/live/240/master.m3u8
-#EXTINF:-1 group-title="English / Music" tvg-id="public music" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/441/master.m3u8",Public Music
-https://cdn.pishow.tv/ott/live/441/master.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="saga music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://amg01412-xiaomiasia-sagamusic-xiaomi-h54ye.amagi.tv/playlist/amg01412-xiaomiasia-sagamusic-xiaomi/playlist.m3u8",Saga Music
 https://amg01412-xiaomiasia-sagamusic-xiaomi-h54ye.amagi.tv/playlist/amg01412-xiaomiasia-sagamusic-xiaomi/playlist.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="shubh cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8",Shubh Cinema TV
 https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8
-#EXTINF:-1 group-title="Hindi Movies" tvg-id="shubh cinema" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://fta.ektv.in/live/49/49_0.m3u8",Shubh Cinema TV
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="shubh cinema" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://fta.ektv.in/live/49/49_0.m3u8",Shubh Cinema TV
 https://fta.ektv.in/live/49/49_0.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="soneri cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://samitaorigin.tangotv.in/SONERICINEMA/SAMITAORIGIN/index.m3u8",Soneri Cinema
 https://samitaorigin.tangotv.in/SONERICINEMA/SAMITAORIGIN/index.m3u8
@@ -655,7 +651,7 @@ http://cdn25.live247stream.com/steelbirdmusic/tv/playlist.m3u8
 http://27.124.71.27/Sun_Bangla/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="tabbar hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e11b0319-52e8-4190-ab03-3931cc68eac9/index.m3u8",Tabbar Hits
 https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e11b0319-52e8-4190-ab03-3931cc68eac9/index.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="tabbar hits" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://server.thelegitpro.in/tabbarhits/tabbarhits/index.m3u8",Tabbar Hits (Backup 1)
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="tabbar hits" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://server.thelegitpro.in/tabbarhits/tabbarhits/index.m3u8",Tabbar Hits (Backup 1)
 https://server.thelegitpro.in/tabbarhits/tabbarhits/index.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="the movie club" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d2tiq0lnb179mp.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-gp7rpz72nscfl/TMC_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf&pb_type=pb-gp7rpz72nscfl_cloudfront",The Movie Club
 https://d2tiq0lnb179mp.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-gp7rpz72nscfl/TMC_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf&pb_type=pb-gp7rpz72nscfl_cloudfront
@@ -699,7 +695,7 @@ https://amc-absolutereality-1-us.lg.wurl.tv/playlist.m3u8
 https://amc-allweddings-1-us.plex.wurl.tv/4300.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc europe" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://88.212.7.14/live/test_amc_25p/playlist.m3u8",AMC Europe
 http://88.212.7.14/live/test_amc_25p/playlist.m3u8
-#EXTINF:-1 group-title="English Movies" tvg-id="amc europe" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://88.212.7.14/live/amc_hun/index.m3u8",AMC Europe (Backup 1)
+#EXTINF:-1 group-title="English / Movies" tvg-id="amc europe" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://88.212.7.14/live/amc_hun/index.m3u8",AMC Europe (Backup 1)
 http://88.212.7.14/live/amc_hun/index.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc fast" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://amc-amcespanol-1-us.plex.wurl.tv/4300.m3u8",AMC Fast
 https://amc-amcespanol-1-us.plex.wurl.tv/4300.m3u8
@@ -851,7 +847,7 @@ https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8
 https://amg00353-lionsgatestudios-amg00353c2-vizio-us-801.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-moviesphere-vizious/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="moviesphere" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://amg00353-amg00353c32-samsung-nz-3588.playouts.now.amagi.tv/playlist.m3u8",MovieSphere (Backup 3)
 https://amg00353-amg00353c32-samsung-nz-3588.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Movies" tvg-id="moviesphere" tvg-quality="STD" tvg-role="backup-5" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mediapackage-ms-source.fullscreen.nz/index.m3u8",MovieSphere (Backup 5)
+#EXTINF:-1 group-title="English / Movies" tvg-id="moviesphere" tvg-quality="STD" tvg-role="backup-5" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mediapackage-ms-source.fullscreen.nz/index.m3u8",MovieSphere (Backup 5)
 https://mediapackage-ms-source.fullscreen.nz/index.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="my cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mytime-tcl.amagi.tv/playlist.m3u8",My Cinema
 https://mytime-tcl.amagi.tv/playlist.m3u8
@@ -859,7 +855,7 @@ https://mytime-tcl.amagi.tv/playlist.m3u8
 https://mytimeuk-rakuten-samsung.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://appletree-mytimeuk-rakuten.amagi.tv/playlist.m3u8",MyTime Movie Network (Backup 2)
 https://appletree-mytimeuk-rakuten.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Movies" tvg-id="mytime movie network" tvg-quality="FHD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mytime-tcl.amagi.tv/1080p-en-cc/index.m3u8",MyTime Movie Network (US) (Backup 3)
+#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network" tvg-quality="FHD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mytime-tcl.amagi.tv/1080p-en-cc/index.m3u8",MyTime Movie Network (US) (Backup 3)
 https://mytime-tcl.amagi.tv/1080p-en-cc/index.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://appletree-mytimeuk-samsung.amagi.tv/playlist.m3u8",MyTime Movie Network (Backup 1)
 https://appletree-mytimeuk-samsung.amagi.tv/playlist.m3u8
@@ -981,6 +977,8 @@ https://mumt06.tangotv.in/qYyB8fXVDHOOMMUSIC/index.m3u8
 https://tntm.mediacdn.ru/cdn/tntmusic/playlist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="ici radio canada tele" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://rcavlive-dai.akamaized.net/hls/live/696614/cancbftprem/master.m3u8",Ici Radio-Canada Tele
 https://rcavlive-dai.akamaized.net/hls/live/696614/cancbftprem/master.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="joomusic" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://livecdn.live247stream.com/joomusic/tv/playlist.m3u8",JooMusic
+https://livecdn.live247stream.com/joomusic/tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="konul music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn4.yayin.com.tr/bakixebertv/video.m3u8",Konul Music TV
 https://cdn4.yayin.com.tr/bakixebertv/video.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="m20 music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://streamcdne2-4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/chunklist_b1064000.m3u8",M20 Music
@@ -999,12 +997,20 @@ https://livefa.marjaeyattv.com/mtv_fa/playlist.m3u8
 http://hz1.teleport.cc/HLS/SD.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="oxygen music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://oxygenmusic.hu:2443/hls/oxygenmusic.m3u8",Oxygen Music
 https://oxygenmusic.hu:2443/hls/oxygenmusic.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="public music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mumt04.tangotv.in/m18aqlK4PUBLICMUSIC/index.m3u8",Public Music
+https://mumt04.tangotv.in/m18aqlK4PUBLICMUSIC/index.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="public music" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://fta.ektv.in/live/240/master.m3u8",Public Music
+https://fta.ektv.in/live/240/master.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="public music" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/441/master.m3u8",Public Music
+https://cdn.pishow.tv/ott/live/441/master.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="radio tele evangile sans limite" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://5790d294af2dc.streamlock.net/8124/8124/chunklist.m3u8",Radio Tele Evangile Sans Limite
 https://5790d294af2dc.streamlock.net/8124/8124/chunklist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="radio tele sentinel" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://59d39900ebfb8.streamlock.net/radiotelesentinel/radiotelesentinel/playlist.m3u8",Radio Tele Sentinel
 https://59d39900ebfb8.streamlock.net/radiotelesentinel/radiotelesentinel/playlist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="radio y marti" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://ocb-ingest.akamaized.net/hls/live/2037032/tvmc01/playlist.m3u8",Radio y Television Marti
 https://ocb-ingest.akamaized.net/hls/live/2037032/tvmc01/playlist.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="rana cable music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://ranacable.duckdns.org/RanaCableMusic/index.m3u8",Rana Cable Music
+https://ranacable.duckdns.org/RanaCableMusic/index.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="stingray euro hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://lotus.stingray.com/manifest/ose-214ads-montreal/samsungtvplus/master.m3u8",Stingray Euro Hits
 https://lotus.stingray.com/manifest/ose-214ads-montreal/samsungtvplus/master.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="stingray greatest hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883053",Stingray Greatest Hits
@@ -7571,12 +7577,6 @@ https://mtchls.wns.live/hls/stream.m3u8
 https://amg02873-kravemedia-mtrspt1-sportstribal-ajosc.amagi.tv/playlist/amg02873-kravemedia-mtrspt1-sportstribal/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="mtrspt1" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://amg02873-kravemedia-amg02873c1-lg-in-1990.playouts.now.amagi.tv/playlist/amg02873-kravemediafast-mtrspt1-lgin/playlist.m3u8",MTRSPT1
 https://amg02873-kravemedia-amg02873c1-lg-in-1990.playouts.now.amagi.tv/playlist/amg02873-kravemediafast-mtrspt1-lgin/playlist.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="m" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://23.237.104.106:8080/USA_MTV/index.m3u8",MTV (Backup 1)
-http://23.237.104.106:8080/USA_MTV/index.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="m" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8",MTV (Backup 2)
-http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8
-#EXTINF:-1 group-title="Hindi Music" tvg-id="m" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://mumbai-edge.smartplaytv.in/MTV/index.m3u8",MTV (Backup 4)
-https://mumbai-edge.smartplaytv.in/MTV/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="m latin america" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://38.250.174.39:8199/play/a01m/index.m3u8",MTV Latin America
 http://38.250.174.39:8199/play/a01m/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="m latin america" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://cdnbarinas.tvzamora.com/mtv/index.m3u8",MTV Latin America (Backup 1)
