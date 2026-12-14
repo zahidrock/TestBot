@@ -587,8 +587,9 @@ def atomic_write_text(path: Path, content: str) -> None:
     os.replace(tmp_path, path)
 
 
-def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
-    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+def atomic_write_json(path: Path, payload: Dict[str, Any], compact: bool = False) -> None:
+    indent = None if compact else 2
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=indent, separators=(',', ':') if compact else None))
 
 
 def collect_candidate_endpoints(
@@ -745,7 +746,7 @@ def build_and_update_endpoints() -> int:
         "healthy_endpoints": healthy_total,
         "endpoints": updated_map,
     }
-    atomic_write_json(SYNTH_ENDPOINTS_JSON, out_payload)
+    atomic_write_json(SYNTH_ENDPOINTS_JSON, out_payload, compact=True)
     generate_synthesized_scraper_module(updated_map, SYNTH_SCRAPER_PY)
     log(
         f"Probed {len(probe_results)} endpoints -> healthy={healthy_total}, "
