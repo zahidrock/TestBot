@@ -466,8 +466,9 @@ def atomic_write_text(path: Path, content: str) -> None:
     os.replace(tmp_path, path)
 
 
-def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
-    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+def atomic_write_json(path: Path, payload: Dict[str, Any], compact: bool = False) -> None:
+    indent = None if compact else 2
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=indent, separators=(',', ':') if compact else None))
 
 
 def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
@@ -482,7 +483,7 @@ def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
                 profiles[clean_dom] = base
     if not DOMAIN_HEADERS_JSON.exists():
         try:
-            atomic_write_json(DOMAIN_HEADERS_JSON, profiles)
+            atomic_write_json(DOMAIN_HEADERS_JSON, profiles, compact=False)
         except Exception:
             pass
     return profiles
@@ -1233,7 +1234,7 @@ def mine_open_source_scraper_patterns(
         "discovered_domains": sorted(domains)[:300],
         "discovered_endpoints": sorted(endpoints)[:600],
     }
-    atomic_write_json(MINED_PATTERNS_JSON, mined)
+    atomic_write_json(MINED_PATTERNS_JSON, mined, compact=True)
     return mined
 
 
@@ -1801,12 +1802,22 @@ def run_discovery() -> Dict[str, Any]:
             "all_upstream_sources": buckets["direct_streams"] + buckets["json_api_streams"],
             "learning_db_stats": db_summary,
         }
-        atomic_write_json(DISCOVERED_SOURCES_JSON, payload)
+        atomic_write_json(DISCOVERED_SOURCES_JSON, payload, compact=True)
         import_typed_discovery_into_main(payload, IMPORTED_PLAYLIST_M3U, store=store)
         try:
             update_readme_stats()
         except Exception as exc:
             log(f"README stats update error: {exc}")
+
+        # Prune large JSON files to prevent bloat
+        try:
+            from auto_update import prune_large_json_files
+            removed = prune_large_json_files()
+            for fname, count in removed.items():
+                log(f"Pruned {fname}: removed {count} entries")
+        except Exception as exc:
+            log(f"Pruning error: {exc}")
+
         log(
             f"Discovered -> playlists={len(buckets['playlists'])}, "
             f"direct_streams={len(buckets['direct_streams'])}, "
