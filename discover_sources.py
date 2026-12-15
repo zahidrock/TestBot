@@ -28,9 +28,9 @@ import ipaddress
 import json
 import os
 import re
+import socket
 import sqlite3
 import ssl
-import socket
 import time
 import urllib.error
 import urllib.parse
@@ -259,31 +259,10 @@ OTT_SUBPAGE_HINTS = (
 )
 
 URL_RE = re.compile(r"https?://[^\s'\"<>()\]]+", re.I)
-CLOUDFRONT_URL_RE = re.compile(r"https?:(?:\\/|%2[fF])*[^\s'\"<>()\]]*cloudfront\.net[^\s'\"<>()\]]*", re.I)
-
-def extract_cloudfront_links(text: str, base_url: str = "") -> List[str]:
-    """
-    Extract cloudfront.net URLs from text using clean_url, is_excluded_url, and safe_urlparse.
-    Returns deduplicated URLs in order of first appearance.
-    """
-    found: List[str] = []
-    seen: Set[str] = set()
-
-    for match in CLOUDFRONT_URL_RE.findall(text):
-        url = clean_url(match, base_url)
-        if not url:
-            continue
-        if is_excluded_url(url):
-            continue
-        parsed = safe_urlparse(url)
-        if not parsed or not parsed.hostname:
-            continue
-        if url not in seen:
-            seen.add(url)
-            found.append(url)
-
-    return found
-
+CLOUDFRONT_URL_RE = re.compile(
+    r"https?:(?:\\/|%2[fF])*[^\s'\"<>()\]]*cloudfront\.net[^\s'\"<>()\]]*",
+    re.I,
+)
 ESCAPED_URL_RE = re.compile(r"https?:(?:\\/|%2[fF])[^\s'\"<>()\]]+", re.I)
 HREF_SRC_RE = re.compile(
     r"""(?:href|src|data-src|data-url|data-stream|data-hls|data-mpd|file|url|endpoint|api|streamUrl|playUrl|m3u8)\s*[:=]\s*['"]([^'"]+)['"]""",
@@ -498,7 +477,32 @@ def atomic_write_text(path: Path, content: str) -> None:
 
 def atomic_write_json(path: Path, payload: Dict[str, Any], compact: bool = False) -> None:
     indent = None if compact else 2
-    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=indent, separators=(',', ':') if compact else None))
+    atomic_write_text(
+        path,
+        json.dumps(
+            payload,
+            ensure_ascii=False,
+            indent=indent,
+            separators=(",", ":") if compact else None,
+        ),
+    )
+
+
+def _comparable_payload(data: Dict[str, Any]) -> Dict[str, Any]:
+    copied = dict(data)
+    copied.pop("updated_at", None)
+    return copied
+
+
+def _json_changed(path: Path, new_payload: Dict[str, Any], compact: bool = False) -> bool:
+    """Return True if the JSON file should be rewritten (new content differs from existing)."""
+    existing = load_json_dict(path)
+    if not isinstance(existing, dict) or not existing:
+        return True
+    dump_kwargs = {"separators": (",", ":")} if compact else {"indent": 2}
+    new_text = json.dumps(_comparable_payload(new_payload), ensure_ascii=False, sort_keys=True, **dump_kwargs)
+    old_text = json.dumps(_comparable_payload(existing), ensure_ascii=False, sort_keys=True, **dump_kwargs)
+    return new_text != old_text
 
 
 def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
@@ -590,6 +594,63 @@ def is_excluded_url(url: str) -> bool:
     return False
 
 
+def extract_cloudfront_links(text: str, base_url: str = "") -> List[str]:
+    """
+    Extract cloudfront.net URLs from text using clean_url, is_excluded_url, and safe_urlparse.
+    Returns deduplicated URLs in order of first appearance.
+    """
+    if not text or "cloudfront.net" not in text.lower():
+        return []
+    found: List[str] = []
+    seen: Set[str] = set()
+
+    for match in CLOUDFRONT_URL_RE.findall(text):
+        url = clean_url(match, base_url)
+        if not url or is_excluded_url(url):
+            continue
+        parsed = safe_urlparse(url)
+        host = (parsed.hostname or "").lower() if parsed else ""
+        if not host or (host != "cloudfront.net" and not host.endswith(".cloudfront.net")):
+            continue
+        if url not in seen:
+            seen.add(url)
+            found.append(url)
+
+    return found
+
+
+def _is_disallowed_ip_str(ip_str: str) -> bool:
+    clean_ip = (ip_str or "").split("%", 1)[0].strip()
+    if not clean_ip:
+        return True
+    try:
+        addr = ipaddress.ip_address(clean_ip)
+    except ValueError:
+        return True
+
+    if (
+        addr.is_private
+        or addr.is_loopback
+        or addr.is_link_local
+        or addr.is_multicast
+        or addr.is_reserved
+        or addr.is_unspecified
+    ):
+        return True
+
+    if isinstance(addr, ipaddress.IPv4Address):
+        octets = addr.packed
+        if octets[0] == 100 and (octets[1] & 0xC0) == 64:
+            return True
+    elif isinstance(addr, ipaddress.IPv6Address):
+        if addr.ipv4_mapped and _is_disallowed_ip_str(str(addr.ipv4_mapped)):
+            return True
+        if addr in ipaddress.IPv6Network("fc00::/7"):
+            return True
+
+    return False
+
+
 def _validate_url_ssrf(url: str) -> str:
     """
     Validate URL against SSRF attacks:
@@ -603,37 +664,54 @@ def _validate_url_ssrf(url: str) -> str:
     parsed = safe_urlparse(url)
     if not parsed or parsed.scheme not in ("http", "https"):
         return ""
-    hostname = parsed.hostname
-    if not hostname:
+    hostname = (parsed.hostname or "").strip().rstrip(".").lower()
+    if not hostname or hostname == "localhost" or hostname.endswith((".localhost", ".local")):
         return ""
-    # Resolve hostname to IP addresses
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+
     try:
-        addr_info = socket.getaddrinfo(hostname, None, socket.AF_UNSPEC, socket.SOCK_STREAM)
-    except socket.gaierror:
+        ipaddress.ip_address(hostname)
+        return parsed.geturl() if not _is_disallowed_ip_str(hostname) else ""
+    except ValueError:
+        pass
+
+    try:
+        addr_info = socket.getaddrinfo(hostname, port, socket.AF_UNSPEC, socket.SOCK_STREAM)
+    except OSError:
         return ""
-    for family, socktype, proto, canonname, sockaddr in addr_info:
-        if family == socket.AF_INET:
-            # IPv4 address
-            ip = ipaddress.IPv4Address(sockaddr[0])
-            # Block: loopback, unspecified, private, link-local, multicast, reserved, CGNAT
-            if ip.is_loopback or ip.is_unspecified or ip.is_private or ip.is_link_local or ip.is_multicast or ip.is_reserved:
-                return ""
-            # Block CGNAT range 100.64.0.0/10
-            if ipaddress.IPv4Network("100.64.0.0/10").overlaps(ip):
-                return ""
-            # Block IPv4-mapped IPv6 (127.0.0.1 mapped ::ffff:127.0.0.1)
-            if ip.packed == b'\x7f000001':
-                return ""
-        elif family == socket.AF_INET6:
-            # IPv6 address
-            ip = ipaddress.IPv6Address(sockaddr[0])
-            # Block: loopback, unspecified, link-local, multicast, unique local
-            if ip.is_loopback or ip.is_unspecified or ip.is_link_local or ip.is_multicast or ip.is_private:
-                return ""
-            # Block unique local (fc00::/7)
-            if ipaddress.IPv6Network("fc00::/7").overlaps(ip):
-                return ""
-    return url
+
+    if not addr_info:
+        return ""
+
+    resolved_any = False
+    for _, _, _, _, sockaddr in addr_info:
+        if not sockaddr:
+            continue
+        resolved_any = True
+        if _is_disallowed_ip_str(str(sockaddr[0])):
+            return ""
+
+    return parsed.geturl() if resolved_any else ""
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def __init__(self, max_redirects: int = 5) -> None:
+        super().__init__()
+        self.max_redirects = max_redirects
+        self._redirects_seen = 0
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self._redirects_seen += 1
+        if self._redirects_seen > self.max_redirects:
+            raise urllib.error.HTTPError(
+                req.full_url, code, "Too many redirects blocked by SSRF guard", headers, fp
+            )
+        target = clean_url(newurl, req.full_url)
+        if not target or not _validate_url_ssrf(target):
+            raise urllib.error.HTTPError(
+                req.full_url, code, "Redirect target blocked by SSRF guard", headers, fp
+            )
+        return super().redirect_request(req, fp, code, msg, headers, target)
 
 
 def http_get_sample(
@@ -642,7 +720,6 @@ def http_get_sample(
     timeout: float = HTTP_TIMEOUT,
     extra_headers: Optional[Dict[str, str]] = None,
 ) -> Tuple[int, Dict[str, str], bytes, str]:
-    # SSRF validation before any request
     safe_url = _validate_url_ssrf(url)
     if not safe_url:
         return 0, {}, b"", ""
@@ -651,22 +728,25 @@ def http_get_sample(
         return 0, {}, b"", ""
     target_url = parsed.geturl()
     headers = get_headers_for_url(target_url, extra_headers=extra_headers)
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=SSL_CTX),
+        _SafeRedirectHandler(max_redirects=5),
+    )
     try:
         req = urllib.request.Request(target_url, headers=headers, method="GET")
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+        with opener.open(req, timeout=timeout) as resp:
             status = int(getattr(resp, "status", 200) or 200)
-            final_url = clean_url(resp.geturl() or target_url) or target_url
-            # Validate redirect target too
-            redirect_final = _validate_url_ssrf(final_url)
-            if not redirect_final:
-                redirect_final = clean_url(url) or target_url
+            raw_final = clean_url(resp.geturl() or target_url) or target_url
+            validated_final = _validate_url_ssrf(raw_final)
+            if not validated_final:
+                return 0, {}, b"", ""
             hdrs = {str(k).lower(): str(v) for k, v in (resp.headers.items() if resp.headers else [])}
             data = resp.read(max_bytes) if max_bytes > 0 else resp.read()
-            return status, hdrs, data or b"", redirect_final
+            return status, hdrs, data or b"", validated_final
     except urllib.error.HTTPError as exc:
         hdrs = {str(k).lower(): str(v) for k, v in (exc.headers.items() if exc.headers else [])}
-        err_url = _validate_url_ssrf(exc.geturl() or target_url) or ""
-        err_url = clean_url(err_url) or target_url
+        raw_err = clean_url(exc.geturl() or target_url) or target_url
+        err_url = _validate_url_ssrf(raw_err) or target_url
         return int(exc.code), hdrs, b"", err_url
     except Exception:
         return 0, {}, b"", target_url
@@ -937,7 +1017,6 @@ def discover_via_search_engines(store: Optional[DiscoveryLearningStore] = None) 
         q_hits = 0
         if st == 200 and data:
             page = data.decode("utf-8", errors="ignore")
-            # Extract direct URLs and DuckDuckGo uddg redirect parameters
             for raw_href in HREF_SRC_RE.findall(page):
                 target = raw_href
                 if "uddg=" in raw_href:
@@ -1084,7 +1163,6 @@ def _extract_candidates_from_text(
         else:
             register_external_domain(cleaned)
 
-    # Playlist Index Scanner: plain-text lists (.txt / .m3u / .m3u8 / .json)
     for line in txt.splitlines():
         s = line.strip()
         if s and not s.startswith("#") and not _has_control_or_binary_chars(s):
@@ -1130,27 +1208,8 @@ def _extract_candidates_from_text(
         if any(hint in b64_u.lower() for hint in STREAM_PATH_HINTS) or is_playlist_index_url(b64_u):
             add_c(b64_u)
 
-    # Extract cloudfront.net links using dedicated parser
-    cf_links = extract_cloudfront_links(txt, base_url)
-    for cf_url in cf_links:
-        # Register as external domain if IPTV-related
-        parsed_cf = safe_urlparse(cf_url)
-        if parsed_cf and is_iptv_related_domain(parsed_cf.hostname or ""):
-            root_dom = f"{parsed_cf.scheme}://{parsed_cf.netloc}"
-            if root_dom not in seen_d:
-                seen_d.add(root_dom)
-                external_domains.append(root_dom)
-        # Also add as stream candidate if it matches path hints
-        if any(hint in cf_url.lower() for hint in STREAM_PATH_HINTS) or is_playlist_index_url(cf_url):
-            if cf_url not in seen_c:
-                seen_c.add(cf_url)
-                stream_candidates.append(cf_url)
-        # Add as subpage if same host
-        parsed_cf_host = (parsed_cf.hostname or "").lower() if parsed_cf else ""
-        if seed_host and parsed_cf_host == seed_host:
-            if cf_url not in seen_s:
-                seen_s.add(cf_url)
-                subpages.append(cf_url)
+    for cf_url in extract_cloudfront_links(txt, base_url):
+        add_c(cf_url)
 
     return stream_candidates, subpages, external_domains
 
@@ -1288,7 +1347,6 @@ def mine_open_source_scraper_patterns(
                 continue
             repo_sources.add(full_name)
 
-            # Also inspect GitHub repository git tree API when quota allows
             tree_files: List[str] = list(GITHUB_REPO_FILES[:file_limit])
             if not low_quota:
                 tree_u = f"https://api.github.com/repos/{full_name}/git/trees/{urllib.parse.quote(default_branch)}?recursive=1"
@@ -1334,11 +1392,10 @@ def mine_open_source_scraper_patterns(
                         cleaned_e = clean_url(esc_u)
                         if cleaned_e and not is_excluded_url(cleaned_e) and any(h in cleaned_e.lower() for h in STREAM_PATH_HINTS):
                             endpoints.add(cleaned_e)
-                    # Also extract cloudfront.net links from the repo text
-                    cf_links = extract_cloudfront_links(txt_f, f"https://github.com/{full_name}/raw")
-                    for cf_url in cf_links:
-                        if not is_excluded_url(cf_url):
-                            endpoints.add(cf_url)
+                    for cf_url in extract_cloudfront_links(txt_f, raw_u):
+                        endpoints.add(cf_url)
+                        if store:
+                            store.record_source(cf_url, kind="candidate", method="cloudfront_scraper", success=True)
 
     mined = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
@@ -1346,7 +1403,8 @@ def mine_open_source_scraper_patterns(
         "discovered_domains": sorted(domains)[:300],
         "discovered_endpoints": sorted(endpoints)[:600],
     }
-    atomic_write_json(MINED_PATTERNS_JSON, mined, compact=True)
+    if _json_changed(MINED_PATTERNS_JSON, mined, compact=True):
+        atomic_write_json(MINED_PATTERNS_JSON, mined, compact=True)
     return mined
 
 
@@ -1413,7 +1471,7 @@ def build_typed_discovery_buckets(
 
     if isinstance(existing_buckets, dict):
         for k in ("playlists", "direct_streams", "json_api_streams"):
-            for raw_old in (existing_buckets.get(k) or []):
+            for raw_old in (existing_buckets.get(k) or [])[:128]:
                 u_old = clean_url(str(raw_old or ""))
                 if u_old and not is_excluded_url(u_old) and u_old not in bucket_seen[k]:
                     bucket_seen[k].add(u_old)
@@ -1704,280 +1762,4 @@ def import_typed_discovery_into_main(
 
 
 README_STATS_START = "<!-- DISCOVERY_STATS_START -->"
-README_STATS_END = "<!-- DISCOVERY_STATS_END -->"
-
-
-def _count_m3u_entries(m3u_path: Path) -> int:
-    try:
-        if not m3u_path.exists():
-            return 0
-        lines = m3u_path.read_text(encoding="utf-8", errors="ignore").splitlines()
-        return sum(1 for line in lines if line.strip().upper().startswith("#EXTINF"))
-    except Exception:
-        return 0
-
-
-def update_readme_stats(
-    readme_path: Path = Path("README.md"),
-    discovered_json_path: Path = DISCOVERED_SOURCES_JSON,
-    imported_m3u_path: Path = IMPORTED_PLAYLIST_M3U,
-) -> bool:
-    data = load_json_dict(discovered_json_path)
-    updated_at = str(data.get("updated_at") or "Unknown").strip()
-    seeds_scraped = int(data.get("seeds_scraped") or 0)
-    candidates_found = int(data.get("candidates_found") or 0)
-    playlists_cnt = len(data.get("playlists") or [])
-    direct_cnt = len(data.get("direct_streams") or [])
-    json_api_cnt = len(data.get("json_api_streams") or [])
-    api_routes_cnt = len(data.get("discovered_api_routes") or [])
-    domains_cnt = len(data.get("discovered_domains") or [])
-    m3u_entries_cnt = _count_m3u_entries(imported_m3u_path)
-
-    nl = chr(10)
-    block_lines = [
-        README_STATS_START,
-        "### Discovery Status & Channel Summary",
-        f"- **Last Updated (UTC):** {updated_at}",
-        f"- **Discovery Intensity:** {DISCOVERY_INTENSITY} (Max Recursion Depth: {MAX_RECURSION_DEPTH})",
-        f"- **Seeds & Recursive Nodes Scraped:** {seeds_scraped}",
-        f"- **Candidates Found:** {candidates_found}",
-        f"- **Discovered IPTV Domains:** {domains_cnt}",
-        f"- **Playlists Discovered:** {playlists_cnt}",
-        f"- **Direct Streams:** {direct_cnt}",
-        f"- **JSON API Streams:** {json_api_cnt}",
-        f"- **API Routes:** {api_routes_cnt}",
-        f"- **Imported M3U Entries (`discovered_imported.m3u`):** {m3u_entries_cnt}",
-        README_STATS_END,
-    ]
-    stats_block = nl.join(block_lines)
-
-    if readme_path.exists():
-        existing_text = readme_path.read_text(encoding="utf-8", errors="ignore")
-    else:
-        existing_text = "# IPTV Discovery & Playlist Automation" + nl + nl
-
-    pattern = re.compile(rf"{re.escape(README_STATS_START)}.*?{re.escape(README_STATS_END)}", re.DOTALL)
-    if pattern.search(existing_text):
-        new_text = pattern.sub(stats_block, existing_text, count=1)
-    else:
-        sep = (nl + nl) if existing_text and not existing_text.endswith(nl) else (nl if existing_text else "")
-        new_text = f"{existing_text}{sep}{stats_block}" + nl
-
-    if new_text == existing_text and readme_path.exists():
-        return False
-
-    atomic_write_text(readme_path, new_text)
-    return True
-
-
-def run_discovery() -> Dict[str, Any]:
-    store = DiscoveryLearningStore(DISCOVERY_DB_PATH)
-    try:
-        existing = load_json_dict(DISCOVERED_SOURCES_JSON)
-        prev_mined = load_json_dict(MINED_PATTERNS_JSON)
-        history_data = load_json_dict(SOURCE_HISTORY_JSON)
-
-        # 1. GitHub Repository Scanner
-        mined = mine_open_source_scraper_patterns(prev_mined, store=store)
-
-        # 2. Search Engine Discovery
-        search_urls, search_domains = discover_via_search_engines(store=store)
-
-        # 3. Collect & prioritize seeds from defaults, mined patterns, history, and SQLite learning DB
-        seeds = collect_seed_targets(existing, mined, history_data, store=store)
-        seed_set = set(seeds)
-        for su in search_urls + search_domains:
-            cu = clean_url(su)
-            if cu and not is_excluded_url(cu) and cu not in seed_set:
-                seed_set.add(cu)
-                seeds.append(cu)
-
-        if is_low_quota_mode():
-            seeds = seeds[: min(len(seeds), 65)]
-
-        log(
-            f"Starting Recursive Discovery (intensity={DISCOVERY_INTENSITY}, max_depth={MAX_RECURSION_DEPTH}, "
-            f"initial_seeds={len(seeds)})..."
-        )
-
-        discovered_pool: List[str] = []
-        discovered_api_routes: List[str] = [
-            u for u in (existing.get("discovered_api_routes") or []) if isinstance(u, str) and safe_urlparse(u)
-        ]
-        discovered_domains: Set[str] = set(mined.get("discovered_domains") or [])
-        for d_old in (existing.get("discovered_domains") or []):
-            cd = clean_url(str(d_old or ""))
-            if cd:
-                discovered_domains.add(cd)
-
-        seen_pool: Set[str] = set()
-        seen_apis: Set[str] = set(discovered_api_routes)
-        crawled_nodes: Set[str] = set()
-
-        def add_pool(u: str, parent_u: str = "", depth: int = 0, method: str = "recursive_crawler") -> None:
-            cleaned = clean_url(u)
-            if cleaned and not is_excluded_url(cleaned) and cleaned not in seen_pool:
-                seen_pool.add(cleaned)
-                discovered_pool.append(cleaned)
-                store.record_source(cleaned, kind="candidate", parent_url=parent_u, depth=depth, method=method)
-
-        for s in seeds:
-            add_pool(s, parent_u="seed_root", depth=0, method="seed")
-
-        # 4. Multi-Wave Recursive Deep Source Crawler & Source Expansion
-        frontier: List[str] = list(seeds)
-        total_nodes_crawled = 0
-
-        for depth in range(MAX_RECURSION_DEPTH):
-            batch = [u for u in frontier if u not in crawled_nodes]
-            if depth > 0:
-                batch = batch[:MAX_RECURSIVE_NODES_PER_WAVE]
-            if not batch:
-                break
-
-            log(f"Recursion Wave {depth + 1}/{MAX_RECURSION_DEPTH}: crawling {len(batch)} nodes...")
-            next_frontier: List[str] = []
-            seen_next: Set[str] = set()
-
-            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-                fmap = {pool.submit(scrape_ott_portal_or_feed, node_u): node_u for node_u in batch}
-                for fut in as_completed(fmap):
-                    node_u = fmap[fut]
-                    crawled_nodes.add(node_u)
-                    total_nodes_crawled += 1
-                    node_parsed = safe_urlparse(node_u)
-                    node_dom = (node_parsed.hostname or "").lower() if node_parsed else ""
-
-                    try:
-                        cands, apis, ext_doms, fetch_ok = fut.result()
-                        store.record_source(
-                            node_u,
-                            kind="crawled_node",
-                            depth=depth,
-                            method="recursive_crawler",
-                            yield_delta=len(cands),
-                            success=fetch_ok,
-                        )
-                        if node_dom and fetch_ok:
-                            store.record_domain(node_u, playlist_yield=len(cands))
-
-                        for cand in cands:
-                            is_new = cand not in seen_pool
-                            add_pool(cand, parent_u=node_u, depth=depth + 1, method="source_expansion")
-                            # Expand newly discovered playlist indexes or IPTV pages in the next wave
-                            if is_new and cand not in crawled_nodes and cand not in seen_next:
-                                if is_playlist_index_url(cand) or any(h in cand.lower() for h in OTT_SUBPAGE_HINTS):
-                                    seen_next.add(cand)
-                                    next_frontier.append(cand)
-
-                        for ap in apis:
-                            cleaned_ap = clean_url(ap)
-                            if cleaned_ap and cleaned_ap not in seen_apis:
-                                seen_apis.add(cleaned_ap)
-                                discovered_api_routes.append(cleaned_ap)
-
-                        # Domain Discovery & Source Expansion to newly found IPTV domains
-                        for dom_root in ext_doms:
-                            c_dom = clean_url(dom_root)
-                            if c_dom and not is_excluded_url(c_dom):
-                                discovered_domains.add(c_dom)
-                                store.record_domain(c_dom, parent_domain=node_dom)
-                                if c_dom not in crawled_nodes and c_dom not in seen_next:
-                                    seen_next.add(c_dom)
-                                    next_frontier.append(c_dom)
-                    except Exception as exc:
-                        log(f"Wave {depth + 1} crawl error ({node_u}): {exc}")
-
-            frontier = next_frontier
-
-        # 5. Classify & Probe Discovered Pool into Typed Buckets
-        buckets = build_typed_discovery_buckets(
-            discovered_pool,
-            existing_buckets=existing,
-            probe_samples=True,
-            store=store,
-        )
-
-        db_summary = store.stats()
-        payload = {
-            "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
-            "discovery_intensity": DISCOVERY_INTENSITY,
-            "recursion_depth": MAX_RECURSION_DEPTH,
-            "seeds_scraped": total_nodes_crawled,
-            "candidates_found": len(discovered_pool),
-            "discovered_domains": sorted(discovered_domains)[:350],
-            "discovered_api_routes": discovered_api_routes[:400],
-            "playlists": buckets["playlists"],
-            "direct_streams": buckets["direct_streams"],
-            "json_api_streams": buckets["json_api_streams"],
-            "all_bot_playlists": buckets["playlists"],
-            "all_upstream_sources": buckets["direct_streams"] + buckets["json_api_streams"],
-            "learning_db_stats": db_summary,
-        }
-        # Incremental write: only update discovered_sources.json if content changed
-        if _json_changed(DISCOVERED_SOURCES_JSON, payload, compact=True):
-            atomic_write_json(DISCOVERED_SOURCES_JSON, payload, compact=True)
-            log("discovered_sources.json updated (content changed).")
-        else:
-            log("discovered_sources.json unchanged (skipped write).")
-        import_typed_discovery_into_main(payload, IMPORTED_PLAYLIST_M3U, store=store)
-        try:
-            update_readme_stats()
-        except Exception as exc:
-            log(f"README stats update error: {exc}")
-
-        # Incremental JSON write helper: only write if content changed
-def _json_changed(path: Path, new_payload: Dict[str, Any], compact: bool = False) -> bool:
-    """Return True if the JSON file should be rewritten (new content differs from existing)."""
-    existing = load_json_dict(path)
-    new_text = json.dumps(new_payload, ensure_ascii=False, compact=compact)
-    old_text = json.dumps(existing, ensure_ascii=False, compact=compact) if isinstance(existing, dict) else ""
-    return new_text != old_text
-
-# Prune large JSON files to prevent bloat - enforce entry/size caps
-# Moved to auto_update.prune_large_json_files for shared usage;
-# keep a lightweight guard here to cap discovered_sources.json and similar files.
-try:
-    from auto_update import prune_large_json_files
-    removed = prune_large_json_files()
-    for fname, count in removed.items():
-        log(f"Pruned {fname}: removed {count} entries")
-except Exception as exc:
-    log(f"Pruning error: {exc}")
-
-    # Lightweight cap: if discovered_sources.json grows beyond 256 entries,
-    # down-trust-score-sort and trim to the top N, storing the rest in SQLite.
-    if path.name == "discovered_sources.json" and len(payload.get("playlists", [])) + len(payload.get("direct_streams", [])) + len(payload.get("json_api_streams", [])) > 256:
-        # Sort by trust_score descending, keep top 256 total across all buckets
-        all_items: List[Tuple[str, str]] = []  # (url, kind)
-        for kind in ("playlists", "direct_streams", "json_api_streams"):
-            for u in payload.get(kind, []):
-                all_items.append((u, kind))
-        all_items.sort(key=lambda x: -payload.get("_trust", 0.0) if isinstance(payload.get("_trust"), dict) else 0.0)
-        # Actually trust scores are per-source; do a simple cap per bucket
-        for kind in ("playlists", "direct_streams", "json_api_streams"):
-            if len(payload.get(kind, [])) > 128:
-                payload[kind] = payload[kind][:128]
-        # Remove internal tracking field if present
-        payload.pop("_trust", None)
-
-        log(
-            f"Discovered -> playlists={len(buckets['playlists'])}, "
-            f"direct_streams={len(buckets['direct_streams'])}, "
-            f"json_api_streams={len(buckets['json_api_streams'])}, "
-            f"domains={len(discovered_domains)}, "
-            f"api_routes={len(discovered_api_routes)}, "
-            f"db_stats={db_summary}"
-        )
-        return payload
-    finally:
-        store.close()
-
-
-def main() -> int:
-    run_discovery()
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+README_STATS_END =
