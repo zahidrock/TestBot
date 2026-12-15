@@ -63,7 +63,7 @@ def check_rate_limit(min_core: int = 25, min_search: int = 5) -> int:
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
-    req = urllib.request.Request("https://api.github.com/rate_limit", headers=headers, method="GET")
+    req = urllib.request.Request("[https://api.github.com/rate_limit](https://api.github.com/rate_limit)", headers=headers, method="GET")
     try:
         with urllib.request.urlopen(req, timeout=10.0) as resp:
             payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
@@ -299,4 +299,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-```[cite: 6, 8, 9]
