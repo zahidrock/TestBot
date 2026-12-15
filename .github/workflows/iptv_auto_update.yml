@@ -42,8 +42,6 @@ jobs:
     name: Discover Sources (Quota-Aware & Rotated)
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # FIX: previously only the 2-hour cron (and manual auto/discovery_only) started this job,
-    # so the 6-hour cron and update_only runs skipped it - and with it the update job.
     if: >-
       github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && inputs.run_mode != 'update_only')
@@ -65,12 +63,10 @@ jobs:
           RUN_UPDATE=false
 
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            # Manual: update only for "auto" (discovery_only stays discovery-only)
             if [ "$MODE" = "auto" ]; then
               RUN_UPDATE=true
             fi
           elif [ "$SCHED" = "30 */6 * * *" ]; then
-            # Scheduled: the 6-hour cron also verifies and rebuilds playlists
             RUN_UPDATE=true
           fi
 
@@ -204,7 +200,6 @@ jobs:
               shutil.rmtree(stage_dir)
           stage_dir.mkdir(parents=True, exist_ok=True)
 
-          # Safely checkpoint all SQLite databases into staged copies
           db_files = []
           for pat in ("*.db", "*.sqlite", "*.sqlite3"):
               db_files.extend(glob.glob(pat))
@@ -244,7 +239,7 @@ jobs:
               "README.md",
               "verify_state.json",
               "verified_pool.json",
-            ]
+          ]
           for fname in state_files:
               p = Path(fname)
               if p.exists() and p.is_file():
@@ -307,7 +302,7 @@ jobs:
   verify_and_update:
     name: Verify Batch Streams & Update Playlists
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     needs: discover
     if: >-
       always() && !cancelled() &&
@@ -457,7 +452,6 @@ jobs:
                   if ln.strip().startswith("#EXTINF")
               )
 
-          # Safety check: rollback if empty or dropped below 50% of previous non-empty playlist
           abnormal_drop = prev_entries >= 20 and master_entries < int(prev_entries * 0.50)
 
           if master_entries == 0 or abnormal_drop:
@@ -476,28 +470,211 @@ jobs:
               else:
                   raise SystemExit("Critical: playlist.m3u is empty and no valid backup exists!")
           else:
-              # Sync verified good master playlist to playlist.last_good.m3u
               shutil.copy2(master, last_good)
           PY
 
-      - name: Generate cleaned playlist safely via prune_playlist.py
+      - name: Build verified single-link clean playlist inline
         if: steps.bot.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 10
-        env:
-          PRUNE_INPUT_M3U: "playlist.m3u"
-          PRUNE_OUTPUT_M3U: "playlist_clean.m3u"
-          PRUNE_BACKUP_M3U: ".ci_backup/prune_last_good.m3u"
-          PRUNE_SNAPSHOT_DIR: ".ci_backup/prune_snapshots"
-          PRUNE_WORKERS: "12"
-          PRUNE_TIMEOUT: "5.0"
-          MIN_KEEP_RATIO: "0.75"
+        timeout-minutes: 12
         run: |
-          if [ -f prune_playlist.py ]; then
-            python prune_playlist.py
-          else
-            echo "prune_playlist.py not found; skipping clean playlist generation."
-          fi
+          python - <<'PY'
+          import os, re, shutil, ssl, time, urllib.error, urllib.parse, urllib.request
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from pathlib import Path
+
+          src_path = Path("playlist.m3u") if Path("playlist.m3u").exists() else Path("playlist.last_good.m3u")
+          out_path = Path("playlist_clean.m3u")
+          bak_path = Path(".ci_backup/playlist_clean.m3u")
+
+          if not src_path.exists():
+              print("No source playlist found for clean build; skipping.")
+              raise SystemExit(0)
+
+          prev_entries_list = []
+          if bak_path.exists():
+              prev_entries_list = [
+                  ln.strip() for ln in bak_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+              ]
+
+          ctx = ssl.create_default_context()
+          ctx.check_hostname = False
+          ctx.verify_mode = ssl.CERT_NONE
+
+          ua = (
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+              "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          )
+          blocked_markers = (
+              "<!doctype html",
+              "<html",
+              "<head",
+              "<body",
+              "<form",
+              "sample-aes",
+              "widevine",
+              "playready",
+              "cenc:default_kid",
+              "token expired",
+              "stream expired",
+              "access denied",
+          )
+
+          def normalize_url(raw_u: str) -> str:
+              u = (raw_u or "").strip()
+              parsed = urllib.parse.urlparse(u)
+              if parsed.scheme not in ("http", "https") or not parsed.netloc:
+                  return ""
+              return urllib.parse.urlunparse(
+                  (parsed.scheme.lower(), parsed.netloc.lower(), parsed.path, parsed.params, parsed.query, "")
+              )
+
+          def channel_key(meta_lines: list[str], url: str) -> tuple[str, str, str]:
+              title = ""
+              group = "Uncategorized"
+              tvg_id = ""
+              for m in meta_lines:
+                  if m.upper().startswith("#EXTINF"):
+                      g = re.search(r'group-title\s*=\s*"([^"]*)"', m, re.I)
+                      if g and g.group(1).strip():
+                          group = g.group(1).strip()
+                      tid = re.search(r'tvg-id\s*=\s*"([^"]*)"', m, re.I)
+                      if tid and tid.group(1).strip():
+                          tvg_id = re.sub(r"[^a-z0-9]+", "", tid.group(1).strip().lower())
+                      if "," in m:
+                          title = m.split(",", 1)[1].strip()
+              if not title:
+                  title = urllib.parse.urlparse(url).path.rstrip("/").split("/")[-1] or "Channel"
+              cleaned_name = re.sub(
+                  r"\b(fhd|uhd|4k|1080p|720p|480p|360p|hd|sd|hevc|h265|h264|aac)\b",
+                  " ",
+                  title.lower(),
+              )
+              slug = re.sub(r"[^a-z0-9\u0980-\u09ff]+", "", cleaned_name)
+              key = f"id:{tvg_id}" if len(tvg_id) >= 2 else (f"name:{slug}" if slug else f"url:{url}")
+              return key, title, group
+
+          def probe_stream(url: str) -> tuple[bool, float]:
+              start = time.monotonic()
+              req = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": ua, "Accept": "*/*", "Connection": "close"},
+                  method="GET",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=4.5, context=ctx) as resp:
+                      status = int(getattr(resp, "status", 200) or 200)
+                      if status not in (200, 206):
+                          return False, 999.0
+                      sample = resp.read(8192) or b""
+                      if not sample:
+                          return False, 999.0
+                      txt = sample.decode("utf-8", errors="ignore").lower()
+                      if any(b in txt for b in blocked_markers):
+                          return False, 999.0
+                      return True, time.monotonic() - start
+              except urllib.error.HTTPError as exc:
+                  # Keep temporary 429 rate-limited streams rather than dropping them permanently
+                  if int(getattr(exc, "code", 0) or 0) == 429:
+                      return True, 5.0
+                  return False, 999.0
+              except Exception:
+                  return False, 999.0
+
+          raw_lines = [ln.strip() for ln in src_path.read_text(encoding="utf-8", errors="ignore").splitlines() if ln.strip()]
+          headers = ["#EXTM3U"]
+          entries = []
+          pending_meta = []
+          started = False
+
+          for ln in raw_lines:
+              if not started and ln.startswith("#") and not ln.upper().startswith("#EXTINF"):
+                  if not ln.upper().startswith("#EXTM3U"):
+                      headers.append(ln)
+                  continue
+              if ln.startswith("#"):
+                  started = True
+                  pending_meta.append(ln)
+                  continue
+              started = True
+              norm_u = normalize_url(ln)
+              if norm_u:
+                  key, title, group = channel_key(pending_meta, norm_u)
+                  entries.append(
+                      {
+                          "meta": list(pending_meta),
+                          "url": norm_u,
+                          "key": key,
+                          "title": title,
+                          "group": group,
+                      }
+                  )
+              pending_meta.clear()
+
+          # Deduplicate exact URLs first
+          unique_by_url = {}
+          for item in entries:
+              if item["url"] not in unique_by_url:
+                  unique_by_url[item["url"]] = item
+
+          candidates = list(unique_by_url.values())
+          probe_map = {}
+          with ThreadPoolExecutor(max_workers=12) as pool:
+              futs = {pool.submit(probe_stream, it["url"]): it["url"] for it in candidates}
+              for fut in as_completed(futs):
+                  u = futs[fut]
+                  try:
+                      probe_map[u] = fut.result()
+                  except Exception:
+                      probe_map[u] = (False, 999.0)
+
+          working_items = []
+          for it in candidates:
+              ok, latency = probe_map.get(it["url"], (False, 999.0))
+              if ok:
+                  path_l = urllib.parse.urlparse(it["url"]).path.lower()
+                  proto_bonus = 2.0 if path_l.endswith(".m3u8") else (1.0 if path_l.endswith(".ts") else 0.0)
+                  score = proto_bonus - min(latency, 10.0)
+                  copy_it = dict(it)
+                  copy_it["_score"] = score
+                  working_items.append(copy_it)
+
+          # Keep ONLY ONE best working link per channel
+          best_per_channel = {}
+          for it in working_items:
+              k = it["key"]
+              prev = best_per_channel.get(k)
+              if prev is None or it["_score"] > prev["_score"]:
+                  best_per_channel[k] = it
+
+          final_items = sorted(best_per_channel.values(), key=lambda x: (x["group"].lower(), x["title"].lower()))
+          prev_count = sum(1 for ln in prev_entries_list if ln.startswith("#EXTINF"))
+
+          if len(final_items) == 0:
+              print("Clean build found 0 working streams; preserving previous playlist_clean.m3u.")
+              if bak_path.exists():
+                  shutil.copy2(bak_path, out_path)
+              raise SystemExit(0)
+
+          if prev_count >= 10 and len(final_items) < int(prev_count * 0.50):
+              print(f"Guard triggered: {len(final_items)} < 50% of previous {prev_count}; keeping previous playlist_clean.m3u.")
+              if bak_path.exists():
+                  shutil.copy2(bak_path, out_path)
+              raise SystemExit(0)
+
+          out_lines = list(headers)
+          for it in final_items:
+              has_extinf = any(m.upper().startswith("#EXTINF") for m in it["meta"])
+              if not has_extinf:
+                  out_lines.append(f'#EXTINF:-1 group-title="{it["group"]}",{it["title"]}')
+              out_lines.extend(it["meta"])
+              out_lines.append(it["url"])
+
+          tmp = out_path.with_name(f".{out_path.name}.tmp.{os.getpid()}")
+          tmp.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+          os.replace(tmp, out_path)
+          print(f"Built {out_path}: {len(final_items)} unique working channels (1 link per channel).")
+          PY
 
       - name: Clean temp files before commit
         if: steps.bot.outcome == 'success'
@@ -517,8 +694,6 @@ jobs:
       - name: Enforce git gitignore for large state files
         if: steps.bot.outcome == 'success'
         run: |
-          # Ensure bulky state JSONs and DBs are not freshly added;
-          # rely on .gitignore and the workflow artifact instead
           git reset HEAD -- *.db *.sqlite *.sqlite3 2>/dev/null || true
           git add -f "$(git diff --cached --name-only | grep -E '\.(db|sqlite|sqlite3)$' || true)" || true
 
