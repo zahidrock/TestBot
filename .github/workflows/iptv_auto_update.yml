@@ -286,14 +286,20 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(discovery): rotate sources and update discovery state [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            PUSH_OK=false
             for attempt in 1 2 3; do
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                PUSH_OK=true
                 break
               fi
               echo "Push attempt $attempt failed; rebasing and retrying..."
               git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
               sleep 2
             done
+            if [ "$PUSH_OK" != "true" ]; then
+              echo "FATAL: git push failed after 3 attempts; aborting discover job."
+              exit 1
+            fi
           else
             echo "No discovery state changes to commit."
           fi
@@ -475,6 +481,14 @@ jobs:
               print(f'Pruned {fname}: removed {count} entries')
           PY
 
+      - name: Enforce git gitignore for large state files
+        if: steps.bot.outcome == 'success'
+        run: |
+          # Ensure bulky state JSONs and DBs are not freshly added;
+          # rely on .gitignore and the workflow artifact instead
+          git reset HEAD -- *.db *.sqlite *.sqlite3 2>/dev/null || true
+          git add -f "$(git diff --cached --name-only | grep -E '\.(db|sqlite|sqlite3)$' || true)" || true
+
       - name: Commit updated playlists, dashboard, and learning state
         if: steps.bot.outcome == 'success'
         run: |
@@ -499,14 +513,20 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            PUSH_OK=false
             for attempt in 1 2 3; do
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                PUSH_OK=true
                 break
               fi
               echo "Push attempt $attempt failed; rebasing and retrying..."
               git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
               sleep 2
             done
+            if [ "$PUSH_OK" != "true" ]; then
+              echo "FATAL: git push failed after 3 attempts; aborting verify_and_update job."
+              exit 1
+            fi
           else
             echo "No changes detected after verification."
           fi
