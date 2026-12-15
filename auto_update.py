@@ -4,6 +4,7 @@ TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.5 - Smart Channel Inte
 from __future__ import annotations
 
 import difflib
+import ipaddress
 import json
 import os
 import re
@@ -338,8 +339,10 @@ def log(msg: str) -> None:
 def _json_changed(path: Path, new_payload: Dict[str, Any], compact: bool = False) -> bool:
     """Return True if the JSON file should be rewritten (new content differs from existing)."""
     existing = load_json_dict(path)
-    new_text = json.dumps(new_payload, ensure_ascii=False, compact=compact)
-    old_text = json.dumps(existing, ensure_ascii=False, compact=compact) if isinstance(existing, dict) else ""
+    indent = None if compact else 2
+    seps = (",", ":") if compact else None
+    new_text = json.dumps(new_payload, ensure_ascii=False, indent=indent, separators=seps)
+    old_text = json.dumps(existing, ensure_ascii=False, indent=indent, separators=seps) if isinstance(existing, dict) else ""
     return new_text != old_text
 
 
@@ -2508,7 +2511,7 @@ def _validate_url_ssrf(url: str) -> str:
             if ip.is_loopback or ip.is_unspecified or ip.is_private or ip.is_link_local or ip.is_multicast or ip.is_reserved:
                 return ""
             # Block CGNAT range 100.64.0.0/10
-            if ipaddress.IPv4Network("100.64.0.0/10").overlaps(ip):
+            if ip in ipaddress.IPv4Network("100.64.0.0/10"):
                 return ""
             # Block IPv4-mapped IPv6 (127.0.0.1 mapped ::ffff:127.0.0.1)
             if ip.packed == b'\x7f000001':
@@ -2520,7 +2523,7 @@ def _validate_url_ssrf(url: str) -> str:
             if ip.is_loopback or ip.is_unspecified or ip.is_link_local or ip.is_multicast or ip.is_private:
                 return ""
             # Block unique local (fc00::/7)
-            if ipaddress.IPv6Network("fc00::/7").overlaps(ip):
+            if ip in ipaddress.IPv6Network("fc00::/7"):
                 return ""
     return url
 
@@ -4811,11 +4814,11 @@ def run_automated_regression_tests(
         check["soft"] = name in REGRESSION_SOFT_CHECKS
     report["passed"] = all(c["ok"] or c["soft"] for c in report["checks"].values())
     # Incremental write for regression_report.json (second write path)
-        if _json_changed(REGRESSION_REPORT_JSON, report):
-            atomic_write_json(REGRESSION_REPORT_JSON, report)
-            log("regression_report.json updated (content changed).")
-        else:
-            log("regression_report.json unchanged (skipped write).")
+    if _json_changed(REGRESSION_REPORT_JSON, report):
+        atomic_write_json(REGRESSION_REPORT_JSON, report)
+        log("regression_report.json updated (content changed).")
+    else:
+        log("regression_report.json unchanged (skipped write).")
     return report["passed"], report
 
 
@@ -4872,11 +4875,11 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     verify_state["cursor"] = next_cursor
     verify_state["total_candidates"] = len(discovered_candidates)
     # Incremental write for verify_state.json
-        if _json_changed(VERIFY_STATE_JSON, verify_state):
-            atomic_write_json(VERIFY_STATE_JSON, verify_state)
-            log("verify_state.json updated (content changed).")
-        else:
-            log("verify_state.json unchanged (skipped write).")
+    if _json_changed(VERIFY_STATE_JSON, verify_state):
+        atomic_write_json(VERIFY_STATE_JSON, verify_state)
+        log("verify_state.json updated (content changed).")
+    else:
+        log("verify_state.json unchanged (skipped write).")
 
     log(
         "Discovery Rotation -> "
@@ -5067,11 +5070,11 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     
     # Save updated verified pool
     # Incremental write for verified_pool.json
-        if _json_changed(VERIFIED_POOL_JSON, verified_pool, compact=True):
-            atomic_write_json(VERIFIED_POOL_JSON, verified_pool, compact=True)
-            log("verified_pool.json updated (content changed).")
-        else:
-            log("verified_pool.json unchanged (skipped write).")
+    if _json_changed(VERIFIED_POOL_JSON, verified_pool, compact=True):
+        atomic_write_json(VERIFIED_POOL_JSON, verified_pool, compact=True)
+        log("verified_pool.json updated (content changed).")
+    else:
+        log("verified_pool.json unchanged (skipped write).")
 
     health_report = {
         "updated_at": now_ts,
@@ -5107,11 +5110,11 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         "sources": source_health,
     }
     # Incremental write for source_health.json
-        if _json_changed(SOURCE_HEALTH_JSON, health_report):
-            atomic_write_json(SOURCE_HEALTH_JSON, health_report)
-            log("source_health.json updated (content changed).")
-        else:
-            log("source_health.json unchanged (skipped write).")
+    if _json_changed(SOURCE_HEALTH_JSON, health_report):
+        atomic_write_json(SOURCE_HEALTH_JSON, health_report)
+        log("source_health.json updated (content changed).")
+    else:
+        log("source_health.json unchanged (skipped write).")
 
     create_pre_update_snapshot(MASTER_PLAYLIST_M3U, SNAPSHOT_DIR)
     create_pre_update_snapshot(LAST_GOOD_PLAYLIST_M3U, SNAPSHOT_DIR)
@@ -5188,7 +5191,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     emit_ci_status(True, reg_report)
     
     # End-of-run structured summary log
-    final_playlist_entries, _ = parse_m3u_to_channel_dicts(MASTER_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
+    _, final_playlist_entries = parse_m3u_to_channel_dicts(MASTER_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
     log(
         "PIPELINE SUMMARY -> "
         f"total_candidates={len(discovered_candidates)}, "
