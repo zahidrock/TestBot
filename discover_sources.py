@@ -1,5 +1,5 @@
 """
-Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.0)
+Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.1)
 -------------------------------------------------------------------------
 - Keeps all existing public sources (`iptv-org`, existing JSON buckets,
   `mined_scraper_patterns.json`, `source_history.json`, `domain_headers.json`) intact.
@@ -11,13 +11,9 @@ Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.0)
     5. Source Expansion (extracts new domains/sub-feeds/API paths recursively)
     6. Search Engine Discovery (query-driven public search / DuckDuckGo HTML endpoints)
     7. SQLite Self-Learning Store (`discovery_learning.db`) scoring domains & sources
-- Properly repairs and parses malformed/truncated JSON payloads (fixing unterminated
-  strings and trailing commas) instead of skipping or hiding parse warnings.
-- Properly sanitizes and normalizes IPv6 URLs (wrapping bare IPv6 hosts in `[...]`
-  and stripping stray brackets from IPv4/domain hosts) before URL parsing and HTTP
-  requests so `Invalid IPv6 URL` exceptions are prevented at the root.
-- Outputs clean typed buckets (`playlists`, `direct_streams`, `json_api_streams`) plus
-  `discovered_imported.m3u` with guaranteed fallback entries so playlists are never empty.
+- Strictly blocks HTML responses, validates `Content-Type` and M3U/stream URLs,
+  maintains a persistent bad/HTML URL blocklist (`bad_stream_urls.json`), and
+  sanitizes `discovered_imported.m3u` before writing.
 """
 from __future__ import annotations
 
@@ -43,6 +39,7 @@ DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_
 MINED_PATTERNS_JSON = Path(os.getenv("MINED_PATTERNS_JSON", "mined_scraper_patterns.json"))
 SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "source_history.json"))
 DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json"))
+BAD_URLS_JSON = Path(os.getenv("BAD_STREAM_URLS_JSON", "bad_stream_urls.json"))
 IMPORTED_PLAYLIST_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
 DISCOVERY_DB_PATH = Path(os.getenv("DISCOVERY_DB_PATH", "discovery_learning.db"))
 
@@ -274,6 +271,23 @@ API_PATH_RE = re.compile(
 )
 B64_BLOB_RE = re.compile(r"\b[A-Za-z0-9+/]{36,}={0,2}\b")
 
+HTML_GARBAGE_RE = re.compile(
+    r"(<!doctype\s+html|<html\b|<head\b|<body\b|<script\b|<style\b|<div\b|<meta\b|<link\b|<title\b|</?[a-zA-Z][^>]*>|[<>]|&lt;|&gt;)",
+    re.I,
+)
+MEDIA_STREAM_EXT_RE = re.compile(
+    r"\.(?:m3u8?|mpd|ts|m4s|mp4|mkv|avi|mov|flv|aac|mp3|ogg|m4a)(?:[?#&/]|$)",
+    re.I,
+)
+STREAM_URL_PATH_HINT_RE = re.compile(
+    r"(?:/live/|/hls/|/stream|/playlist|/master|/chunklist|/manifest|/iptv|/tv/|/channel/|get_url|token=|m3u8|ts\?)",
+    re.I,
+)
+WEB_PAGE_EXT_RE = re.compile(
+    r"\.(?:html?|htm|php\d*|asp|aspx|jsp|jspx|cgi|shtml)(?:[?#]|$)",
+    re.I,
+)
+
 EXCLUDED_DOMAINS = (
     "example.com",
     "localhost",
@@ -298,11 +312,73 @@ EXCLUDED_DOMAINS = (
 
 
 def log(msg: str) -> None:
-    print(f"[DiscoveryV10.0] {msg}", flush=True)
+    print(f"[DiscoveryV10.1] {msg}", flush=True)
 
 
 def _has_control_or_binary_chars(s: str) -> bool:
     return any(ord(ch) < 32 or ord(ch) == 127 for ch in s)
+
+
+def contains_html_markup(text: str) -> bool:
+    if not text or not isinstance(text, str):
+        return False
+    return bool(HTML_GARBAGE_RE.search(text))
+
+
+def is_html_content_type(content_type: str) -> bool:
+    ct = (content_type or "").lower()
+    return any(tok in ct for tok in ("text/html", "application/xhtml+xml", "text/xml"))
+
+
+def is_html_document(content: str, content_type: str = "") -> bool:
+    if is_html_content_type(content_type):
+        return True
+    sample = (content or "").lstrip("\ufeff \t\r\n")[:2048].lower()
+    if not sample:
+        return False
+    if sample.startswith(("<!doctype html", "<html", "<head", "<body", "<script", "<!--")):
+        return True
+    if "<html" in sample or "<!doctype html" in sample:
+        return True
+    return False
+
+
+def is_valid_stream_url(url: str) -> bool:
+    if not url or not isinstance(url, str):
+        return False
+    if _has_control_or_binary_chars(url) or contains_html_markup(url):
+        return False
+    if any(ch.isspace() for ch in url) or any(ch in url for ch in ['"', "'", "\\", "^", "`", "{", "}"]):
+        return False
+
+    parsed = safe_urlparse(url.strip())
+    if not parsed or parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return False
+
+    path_and_query = f"{parsed.path or ''}?{parsed.query or ''}" if parsed.query else (parsed.path or "")
+    if WEB_PAGE_EXT_RE.search(path_and_query):
+        return False
+
+    # Reject bare domain homepage URLs (e.g. https://aynaott.com/ or https://www.jagobd.com/)
+    clean_path = (parsed.path or "").strip("/")
+    if not clean_path and not parsed.query:
+        return False
+
+    return True
+
+
+def is_likely_media_or_playlist_url(url: str) -> bool:
+    if not is_valid_stream_url(url):
+        return False
+    parsed = safe_urlparse(url)
+    if not parsed:
+        return False
+    target = f"{parsed.path or ''}?{parsed.query or ''}" if parsed.query else (parsed.path or "")
+    if MEDIA_STREAM_EXT_RE.search(target):
+        return True
+    if STREAM_URL_PATH_HINT_RE.search(target):
+        return True
+    return False
 
 
 def normalize_ipv6_url(raw_url: str) -> str:
@@ -468,6 +544,42 @@ def load_json_dict(path: Path) -> Dict[str, Any]:
     return {}
 
 
+def load_bad_url_blocklist(path: Path = BAD_URLS_JSON) -> Set[str]:
+    data = load_json_dict(path)
+    urls = data.get("blocked_urls")
+    if not isinstance(urls, list):
+        return set()
+    return {str(u).strip() for u in urls if str(u).strip()}
+
+
+def save_bad_url_blocklist(blocked: Set[str], path: Path = BAD_URLS_JSON) -> None:
+    payload = {
+        "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+        "count": len(blocked),
+        "blocked_urls": sorted(blocked)[:5000],
+    }
+    if _json_changed(path, payload, compact=True):
+        atomic_write_json(path, payload, compact=True)
+
+
+BAD_URL_BLOCKLIST: Set[str] = load_bad_url_blocklist()
+
+
+def record_bad_url(url: str) -> None:
+    u = (url or "").strip()
+    if u:
+        BAD_URL_BLOCKLIST.add(u)
+
+
+def is_blocked_url(url: str) -> bool:
+    u = (url or "").strip()
+    if not u:
+        return True
+    if u in BAD_URL_BLOCKLIST or contains_html_markup(u):
+        return True
+    return False
+
+
 def atomic_write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
@@ -547,9 +659,11 @@ def get_headers_for_url(url: str, extra_headers: Optional[Dict[str, str]] = None
 def clean_url(raw_u: str, base_url: str = "") -> str:
     if not raw_u or not isinstance(raw_u, str):
         return ""
-    if _has_control_or_binary_chars(raw_u):
+    if _has_control_or_binary_chars(raw_u) or contains_html_markup(raw_u):
         return ""
     u = html.unescape(raw_u)
+    if contains_html_markup(u):
+        return ""
     u = (
         u.replace("\\/", "/")
         .replace("\\u002f", "/")
@@ -559,7 +673,12 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
         .strip()
         .rstrip(".,;'\"])}> ")
     )
-    if not u or _has_control_or_binary_chars(u) or u.startswith(("#", "javascript:", "data:", "mailto:")):
+    if (
+        not u
+        or _has_control_or_binary_chars(u)
+        or contains_html_markup(u)
+        or u.startswith(("#", "javascript:", "data:", "mailto:"))
+    ):
         return ""
     if u.startswith(("http://", "https://")):
         resolved = normalize_ipv6_url(u)
@@ -574,6 +693,9 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
     else:
         return ""
 
+    if not resolved or contains_html_markup(resolved) or resolved in BAD_URL_BLOCKLIST:
+        return ""
+
     parsed = safe_urlparse(resolved)
     if not parsed or parsed.scheme not in ("http", "https") or not parsed.netloc:
         return ""
@@ -581,6 +703,8 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
 
 
 def is_excluded_url(url: str) -> bool:
+    if is_blocked_url(url):
+        return True
     parsed = safe_urlparse(url)
     if not parsed:
         return True
@@ -813,7 +937,7 @@ class DiscoveryLearningStore:
         success: Optional[bool] = None,
     ) -> None:
         u = clean_url(url)
-        if not u:
+        if not u or is_blocked_url(u):
             return
         parsed = safe_urlparse(u)
         if not parsed or not parsed.hostname:
@@ -857,6 +981,15 @@ class DiscoveryLearningStore:
                 score_delta,
             ),
         )
+
+    def delete_source(self, url: str) -> None:
+        u = (url or "").strip()
+        if not u:
+            return
+        try:
+            self.conn.execute("DELETE FROM discovered_sources WHERE url = ?", (u,))
+        except Exception:
+            pass
 
     def record_domain(
         self,
@@ -910,7 +1043,7 @@ class DiscoveryLearningStore:
             """,
             (int(limit),),
         ).fetchall()
-        return [str(r[0]) for r in rows if r and r[0]]
+        return [str(r[0]) for r in rows if r and r[0] and not is_blocked_url(str(r[0]))]
 
     def get_top_learned_domains(self, limit: int = 50) -> List[str]:
         rows = self.conn.execute(
@@ -922,11 +1055,11 @@ class DiscoveryLearningStore:
             """,
             (int(limit),),
         ).fetchall()
-        return [str(r[0]) for r in rows if r and r[0]]
+        return [str(r[0]) for r in rows if r and r[0] and not is_blocked_url(str(r[0]))]
 
     def get_url_score_map(self) -> Dict[str, float]:
         rows = self.conn.execute("SELECT url, trust_score FROM discovered_sources").fetchall()
-        return {str(r[0]): float(r[1]) for r in rows if r and r[0]}
+        return {str(r[0]): float(r[1]) for r in rows if r and r[0] and not is_blocked_url(str(r[0]))}
 
     def stats(self) -> Dict[str, int]:
         src_cnt = self.conn.execute("SELECT COUNT(*) FROM discovered_sources").fetchone()[0]
@@ -977,6 +1110,8 @@ def is_iptv_related_domain(host: str) -> bool:
 
 
 def is_playlist_index_url(url: str) -> bool:
+    if not is_valid_stream_url(url):
+        return False
     parsed = safe_urlparse(url)
     if not parsed:
         return False
@@ -1146,7 +1281,7 @@ def _extract_candidates_from_text(
 
     def add_c(u: str) -> None:
         cleaned = clean_url(u, base_url)
-        if cleaned and not is_excluded_url(cleaned) and cleaned not in seen_c:
+        if cleaned and not is_excluded_url(cleaned) and is_valid_stream_url(cleaned) and cleaned not in seen_c:
             seen_c.add(cleaned)
             stream_candidates.append(cleaned)
             register_external_domain(cleaned)
@@ -1165,7 +1300,7 @@ def _extract_candidates_from_text(
 
     for line in txt.splitlines():
         s = line.strip()
-        if s and not s.startswith("#") and not _has_control_or_binary_chars(s):
+        if s and not s.startswith("#") and not _has_control_or_binary_chars(s) and not contains_html_markup(s):
             u = clean_url(s, base_url)
             if u and (any(hint in u.lower() for hint in STREAM_PATH_HINTS) or is_playlist_index_url(u)):
                 add_c(u)
@@ -1227,7 +1362,7 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str], List
 
     def add_found(u: str) -> None:
         cleaned = clean_url(u, seed_url)
-        if cleaned and not is_excluded_url(cleaned) and cleaned not in seen:
+        if cleaned and not is_excluded_url(cleaned) and is_valid_stream_url(cleaned) and cleaned not in seen:
             seen.add(cleaned)
             found.append(cleaned)
             if any(k in cleaned.lower() for k in ("/api/", ".json", "/v1/", "/v2/", "/v3/")):
@@ -1240,14 +1375,16 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str], List
                 seen_doms.add(cd)
                 ext_domains.append(cd)
 
-    add_found(seed_url)
+    if is_valid_stream_url(seed_url):
+        add_found(seed_url)
 
     st, hdrs, data, final_url = http_get_sample(seed_url, max_bytes=900_000, timeout=HTTP_TIMEOUT)
     if st not in (200, 206) or not data:
         return found, api_routes, ext_domains, False
 
     base = clean_url(final_url or seed_url) or seed_url
-    add_found(base)
+    if is_valid_stream_url(base):
+        add_found(base)
     ctype = hdrs.get("content-type", "").lower()
     txt = data.decode("utf-8", errors="ignore")
     parsed_base = safe_urlparse(base)
@@ -1258,7 +1395,7 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str], List
         add_found(c)
     add_doms(doms1)
 
-    if parsed_base and ("html" in ctype or "<html" in txt[:1024].lower()):
+    if parsed_base and is_html_document(txt[:2048], ctype):
         for sub in subpages[:MAX_SUBPAGES_PER_DOMAIN]:
             st2, _, data2, final2 = http_get_sample(
                 sub,
@@ -1277,15 +1414,17 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str], List
             root = f"{parsed_base.scheme}://{parsed_base.netloc}"
             for hp in COMMON_HIDDEN_PROBE_PATHS[:MAX_HIDDEN_PATH_PROBES_PER_HOST]:
                 probe_u = f"{root}{hp}"
-                st3, _, data3, final3 = http_get_sample(
+                st3, hdrs3, data3, final3 = http_get_sample(
                     probe_u,
                     max_bytes=524288,
                     timeout=min(HTTP_TIMEOUT, 5.0),
                     extra_headers={"Referer": base},
                 )
                 if st3 in (200, 206) and data3:
-                    add_found(final3 or probe_u)
                     txt3 = data3.decode("utf-8", errors="ignore")
+                    ctype3 = hdrs3.get("content-type", "").lower()
+                    if not is_html_document(txt3[:1024], ctype3):
+                        add_found(final3 or probe_u)
                     cands3, _, doms3 = _extract_candidates_from_text(txt3, final3 or probe_u, seed_host)
                     for c3 in cands3:
                         add_found(c3)
@@ -1306,8 +1445,8 @@ def mine_open_source_scraper_patterns(
     store: Optional[DiscoveryLearningStore] = None,
 ) -> Dict[str, Any]:
     prev = existing_patterns if isinstance(existing_patterns, dict) else {}
-    domains: Set[str] = set(prev.get("discovered_domains") or [])
-    endpoints: Set[str] = set(prev.get("discovered_endpoints") or [])
+    domains: Set[str] = {d for d in (prev.get("discovered_domains") or []) if not is_blocked_url(str(d))}
+    endpoints: Set[str] = {e for e in (prev.get("discovered_endpoints") or []) if not is_blocked_url(str(e))}
     repo_sources: Set[str] = set(prev.get("mined_repos") or [])
 
     low_quota = is_low_quota_mode()
@@ -1364,9 +1503,12 @@ def mine_open_source_scraper_patterns(
 
             for rel_file in tree_files:
                 raw_u = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/{rel_file}"
-                st_f, _, data_f, _ = http_get_sample(raw_u, max_bytes=262144, timeout=5.0)
+                st_f, hdrs_f, data_f, _ = http_get_sample(raw_u, max_bytes=262144, timeout=5.0)
                 if st_f == 200 and data_f:
                     txt_f = data_f.decode("utf-8", errors="ignore")
+                    ctype_f = hdrs_f.get("content-type", "").lower()
+                    if is_html_document(txt_f[:1024], ctype_f):
+                        continue
                     if rel_file.endswith((".m3u", ".m3u8")) and "#extm3u" in txt_f.lower():
                         endpoints.add(raw_u)
                         if store:
@@ -1378,7 +1520,7 @@ def mine_open_source_scraper_patterns(
 
                     for m_u in URL_RE.findall(txt_f):
                         cleaned = clean_url(m_u)
-                        if cleaned and not is_excluded_url(cleaned):
+                        if cleaned and not is_excluded_url(cleaned) and is_valid_stream_url(cleaned):
                             parsed = safe_urlparse(cleaned)
                             if parsed and parsed.scheme in ("http", "https") and parsed.netloc:
                                 if any(h in cleaned.lower() for h in STREAM_PATH_HINTS):
@@ -1390,12 +1532,13 @@ def mine_open_source_scraper_patterns(
                                         store.record_domain(dom_root, parent_domain=full_name)
                     for esc_u in ESCAPED_URL_RE.findall(txt_f):
                         cleaned_e = clean_url(esc_u)
-                        if cleaned_e and not is_excluded_url(cleaned_e) and any(h in cleaned_e.lower() for h in STREAM_PATH_HINTS):
+                        if cleaned_e and not is_excluded_url(cleaned_e) and is_valid_stream_url(cleaned_e) and any(h in cleaned_e.lower() for h in STREAM_PATH_HINTS):
                             endpoints.add(cleaned_e)
                     for cf_url in extract_cloudfront_links(txt_f, raw_u):
-                        endpoints.add(cf_url)
-                        if store:
-                            store.record_source(cf_url, kind="candidate", method="cloudfront_scraper", success=True)
+                        if is_valid_stream_url(cf_url):
+                            endpoints.add(cf_url)
+                            if store:
+                                store.record_source(cf_url, kind="candidate", method="cloudfront_scraper", success=True)
 
     mined = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
@@ -1415,6 +1558,9 @@ def classify_discovery_url(url: str, sample_bytes: bytes = b"", headers: Optiona
     ctype = (headers or {}).get("content-type", "").lower()
     txt = sample_bytes.decode("utf-8", errors="ignore") if sample_bytes else ""
     low_txt = txt.lstrip().lower()
+
+    if is_html_document(txt[:1024], ctype):
+        return "rejected_html"
 
     if (
         path_low.endswith((".json", ".api"))
@@ -1453,6 +1599,9 @@ def classify_discovery_url(url: str, sample_bytes: bytes = b"", headers: Optiona
     ):
         return "direct_streams"
 
+    if has_extm3u or has_extinf:
+        return "playlists"
+
     return "playlists"
 
 
@@ -1473,7 +1622,7 @@ def build_typed_discovery_buckets(
         for k in ("playlists", "direct_streams", "json_api_streams"):
             for raw_old in (existing_buckets.get(k) or [])[:128]:
                 u_old = clean_url(str(raw_old or ""))
-                if u_old and not is_excluded_url(u_old) and u_old not in bucket_seen[k]:
+                if u_old and not is_excluded_url(u_old) and is_valid_stream_url(u_old) and u_old not in bucket_seen[k]:
                     bucket_seen[k].add(u_old)
                     buckets[k].append(u_old)
 
@@ -1481,7 +1630,7 @@ def build_typed_discovery_buckets(
     seen: Set[str] = set()
     for raw in (candidate_urls or []):
         u = clean_url(str(raw or ""))
-        if not u or is_excluded_url(u):
+        if not u or is_excluded_url(u) or not is_valid_stream_url(u):
             continue
         if u not in seen:
             seen.add(u)
@@ -1496,6 +1645,16 @@ def build_typed_discovery_buckets(
                 try:
                     st, hdrs, data, final_u = fut.result()
                     if st in (200, 206):
+                        txt_s = (data or b"").decode("utf-8", errors="ignore")
+                        ctype_s = (hdrs or {}).get("content-type", "")
+                        if is_html_document(txt_s[:1024], ctype_s):
+                            record_bad_url(u)
+                            if final_u:
+                                record_bad_url(final_u)
+                            if store is not None:
+                                store.delete_source(u)
+                                store.record_source(u, kind="candidate", method="bucket_probe", success=False)
+                            continue
                         samples[u] = (data, hdrs, final_u)
                     elif store is not None and st >= 400:
                         store.record_source(u, kind="candidate", method="bucket_probe", success=False)
@@ -1503,10 +1662,17 @@ def build_typed_discovery_buckets(
                     pass
 
     for u in unique_urls:
+        if is_blocked_url(u):
+            continue
         data, hdrs, final_u = samples.get(u, (b"", {}, u))
         kind = classify_discovery_url(final_u or u, sample_bytes=data, headers=hdrs)
+        if kind == "rejected_html":
+            record_bad_url(u)
+            if final_u:
+                record_bad_url(final_u)
+            continue
         target_u = clean_url(final_u or u)
-        if target_u and target_u not in bucket_seen[kind]:
+        if target_u and is_valid_stream_url(target_u) and target_u not in bucket_seen[kind]:
             bucket_seen[kind].add(target_u)
             buckets[kind].append(target_u)
             if store is not None and u in samples:
@@ -1562,16 +1728,43 @@ def _extract_name_from_extinf(extinf_line: str, stream_url: str) -> str:
 
 
 def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla") -> List[Dict[str, str]]:
-    status, _, data, final_url = http_get_sample(feed_url, max_bytes=2_000_000, timeout=HTTP_TIMEOUT)
+    if is_blocked_url(feed_url) or not is_valid_stream_url(feed_url):
+        return []
+
+    status, hdrs, data, final_url = http_get_sample(feed_url, max_bytes=2_000_000, timeout=HTTP_TIMEOUT)
     if status not in (200, 206) or not data:
         return []
+
+    ctype = (hdrs or {}).get("content-type", "").lower()
     txt = data.decode("utf-8", errors="ignore")
+
+    # Reject HTML responses completely
+    if is_html_document(txt[:2048], ctype):
+        record_bad_url(feed_url)
+        if final_url:
+            record_bad_url(final_url)
+        return []
+
+    lines = txt.splitlines()
+    has_m3u_header = any(l.strip().upper().startswith("#EXTM3U") for l in lines[:15])
+    has_any_extinf = any(l.strip().upper().startswith("#EXTINF") for l in lines)
+
+    # Require real M3U structure or media playlist URLs; never import random HTML/text pages
+    if not has_m3u_header and not has_any_extinf and not is_likely_media_or_playlist_url(final_url or feed_url):
+        record_bad_url(feed_url)
+        return []
+
     entries: List[Dict[str, str]] = []
     pending_extinf = ""
     pending_group = default_group
-    for raw_line in txt.splitlines():
+
+    for raw_line in lines:
         line = raw_line.strip()
         if not line or line.upper().startswith("#EXTM3U"):
+            continue
+        if contains_html_markup(line):
+            pending_extinf = ""
+            pending_group = default_group
             continue
         if line.upper().startswith("#EXTINF"):
             pending_extinf = line
@@ -1579,28 +1772,43 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
             m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', line, re.I)
             if m_grp:
                 g_val = html.unescape((m_grp.group(1) if m_grp.group(1) is not None else m_grp.group(2) or "")).strip()
-                if g_val:
+                if g_val and not contains_html_markup(g_val):
                     pending_group = g_val
             continue
         if line.startswith("#"):
             continue
+
         stream_u = clean_url(line, final_url or feed_url)
-        if stream_u:
-            name = _extract_name_from_extinf(pending_extinf, stream_u)
-            entries.append({
-                "name": name,
-                "group": pending_group or default_group,
-                "url": stream_u,
-                "source_type": "playlist",
-                "source_url": feed_url,
-            })
+        if not stream_u or is_blocked_url(stream_u) or not is_valid_stream_url(stream_u):
+            if stream_u and contains_html_markup(stream_u):
+                record_bad_url(stream_u)
             pending_extinf = ""
             pending_group = default_group
+            continue
+
+        # Only accept if preceded by #EXTINF or if stream URL clearly looks like a media/playlist stream
+        if not pending_extinf and not is_likely_media_or_playlist_url(stream_u):
+            pending_group = default_group
+            continue
+
+        name = _extract_name_from_extinf(pending_extinf, stream_u)
+        if contains_html_markup(name):
+            name = _infer_channel_name_from_url(stream_u, "Playlist")
+
+        entries.append({
+            "name": name,
+            "group": pending_group or default_group,
+            "url": stream_u,
+            "source_type": "playlist",
+            "source_url": feed_url,
+        })
+        pending_extinf = ""
+        pending_group = default_group
 
     # If the feed URL itself is a valid M3U8 master/media playlist with #EXTM3U but yielded 0 sub-entries
-    if not entries and "#extm3u" in txt.lower():
+    if not entries and has_m3u_header and not is_html_document(txt[:1024], ctype):
         clean_feed = clean_url(final_url or feed_url)
-        if clean_feed:
+        if clean_feed and not is_blocked_url(clean_feed) and is_likely_media_or_playlist_url(clean_feed):
             entries.append({
                 "name": _infer_channel_name_from_url(clean_feed, "HLS Feed"),
                 "group": default_group,
@@ -1608,12 +1816,17 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
                 "source_type": "playlist_feed",
                 "source_url": feed_url,
             })
+
     return entries
 
 
-def convert_direct_stream_to_entry(stream_url: str, default_group: str = "Direct TS") -> Dict[str, str]:
+def convert_direct_stream_to_entry(stream_url: str, default_group: str = "Direct TS") -> Optional[Dict[str, str]]:
     cleaned = clean_url(stream_url)
+    if not cleaned or is_blocked_url(cleaned) or not is_valid_stream_url(cleaned):
+        return None
     name = _infer_channel_name_from_url(cleaned, "Direct Stream")
+    if contains_html_markup(name):
+        name = "Direct Stream"
     return {
         "name": name,
         "group": default_group,
@@ -1652,9 +1865,10 @@ def _extract_streams_from_json_obj(
             val = obj.get(key)
             if isinstance(val, str):
                 u = clean_url(val, base_url)
-                if u:
-                    ch_name = own_name or _infer_channel_name_from_url(u, "API Stream")
-                    out.append((ch_name, own_group, u))
+                if u and not is_blocked_url(u) and is_valid_stream_url(u):
+                    ch_name = own_name if (own_name and not contains_html_markup(own_name)) else _infer_channel_name_from_url(u, "API Stream")
+                    grp_clean = own_group if (own_group and not contains_html_markup(own_group)) else "JSON API"
+                    out.append((ch_name, grp_clean, u))
         for key, val in obj.items():
             if key in stream_keys:
                 continue
@@ -1663,10 +1877,17 @@ def _extract_streams_from_json_obj(
 
 
 def parse_json_api_to_entries(api_url: str, default_group: str = "JSON API") -> List[Dict[str, str]]:
-    status, _, data, final_url = http_get_sample(api_url, max_bytes=2_000_000, timeout=HTTP_TIMEOUT)
+    if is_blocked_url(api_url) or not is_valid_stream_url(api_url):
+        return []
+    status, hdrs, data, final_url = http_get_sample(api_url, max_bytes=2_000_000, timeout=HTTP_TIMEOUT)
     if status not in (200, 206) or not data:
         return []
+    ctype = (hdrs or {}).get("content-type", "").lower()
     txt = data.decode("utf-8", errors="ignore")
+    if is_html_document(txt[:1024], ctype):
+        record_bad_url(api_url)
+        return []
+
     extracted: List[Tuple[str, str, str]] = []
     parsed = parse_json_lenient(txt)
     if parsed is not None:
@@ -1674,7 +1895,7 @@ def parse_json_api_to_entries(api_url: str, default_group: str = "JSON API") -> 
     else:
         for m in URL_RE.findall(txt):
             u = clean_url(m, final_url or api_url)
-            if u and any(ext in u.lower() for ext in (".m3u8", ".mpd", ".ts")):
+            if u and not is_blocked_url(u) and is_likely_media_or_playlist_url(u):
                 extracted.append((_infer_channel_name_from_url(u, "API Stream"), default_group, u))
 
     entries: List[Dict[str, str]] = []
@@ -1692,18 +1913,43 @@ def parse_json_api_to_entries(api_url: str, default_group: str = "JSON API") -> 
     return entries
 
 
-def render_imported_m3u(entries: Iterable[Dict[str, str]]) -> str:
-    lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url=""']
-    seen: Set[str] = set()
+def sanitize_m3u_entries(entries: Iterable[Dict[str, str]]) -> List[Dict[str, str]]:
+    """Final post-parse sanitizer so no HTML, tag, or invalid URL ever enters M3U output."""
+    clean_entries: List[Dict[str, str]] = []
+    seen_urls: Set[str] = set()
     for item in (entries or []):
         if not isinstance(item, dict):
             continue
-        u = str(item.get("url") or "").strip()
-        if not u or u in seen:
+        raw_u = str(item.get("url") or "").strip()
+        u = clean_url(raw_u)
+        if not u or u in seen_urls or is_blocked_url(u) or not is_valid_stream_url(u):
+            if raw_u and contains_html_markup(raw_u):
+                record_bad_url(raw_u)
             continue
-        seen.add(u)
-        name = str(item.get("name") or "Live TV").strip()
-        grp = str(item.get("group") or "General").strip()
+        seen_urls.add(u)
+        name = re.sub(r"[\r\n]+", " ", str(item.get("name") or "").strip())
+        if not name or contains_html_markup(name):
+            name = _infer_channel_name_from_url(u, "Live TV")
+        grp = re.sub(r'[\r\n"]+', " ", str(item.get("group") or "").strip())
+        if not grp or contains_html_markup(grp):
+            grp = "General"
+        clean_entries.append({
+            "name": name,
+            "group": grp,
+            "url": u,
+            "source_type": str(item.get("source_type") or "playlist"),
+            "source_url": str(item.get("source_url") or u),
+        })
+    return clean_entries
+
+
+def render_imported_m3u(entries: Iterable[Dict[str, str]]) -> str:
+    sanitized = sanitize_m3u_entries(entries)
+    lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url=""']
+    for item in sanitized:
+        u = item["url"]
+        name = item["name"]
+        grp = item["group"]
         lines.append(f'#EXTINF:-1 group-title="{grp}",{name}')
         lines.append(u)
     return "\n".join(lines) + "\n"
@@ -1724,44 +1970,59 @@ def import_typed_discovery_into_main(
     from_json_cnt = 0
 
     for p_url in playlists[:128]:
-        p_entries = parse_playlist_feed_to_entries(p_url, default_group="Playlist")
+        if is_blocked_url(p_url) or not is_valid_stream_url(p_url):
+            continue
+        p_entries = sanitize_m3u_entries(parse_playlist_feed_to_entries(p_url, default_group="Playlist"))
         imported_entries.extend(p_entries)
         from_playlists_cnt += len(p_entries)
         if store is not None:
-            store.record_source(
-                p_url,
-                kind="playlists",
-                method="playlist_importer",
-                yield_delta=len(p_entries),
-                success=len(p_entries) > 0,
-            )
+            if is_blocked_url(p_url):
+                store.delete_source(p_url)
+            else:
+                store.record_source(
+                    p_url,
+                    kind="playlists",
+                    method="playlist_importer",
+                    yield_delta=len(p_entries),
+                    success=len(p_entries) > 0,
+                )
 
     for d_url in direct_streams:
         d_entry = convert_direct_stream_to_entry(d_url, default_group="Direct TS")
-        imported_entries.append(d_entry)
-        from_direct_cnt += 1
+        if d_entry:
+            imported_entries.append(d_entry)
+            from_direct_cnt += 1
 
     for j_url in json_api_streams[:100]:
-        j_entries = parse_json_api_to_entries(j_url, default_group="JSON API")
+        if is_blocked_url(j_url) or not is_valid_stream_url(j_url):
+            continue
+        j_entries = sanitize_m3u_entries(parse_json_api_to_entries(j_url, default_group="JSON API"))
         imported_entries.extend(j_entries)
         from_json_cnt += len(j_entries)
         if store is not None:
-            store.record_source(
-                j_url,
-                kind="json_api_streams",
-                method="json_importer",
-                yield_delta=len(j_entries),
-                success=len(j_entries) > 0,
-            )
+            if is_blocked_url(j_url):
+                store.delete_source(j_url)
+            else:
+                store.record_source(
+                    j_url,
+                    kind="json_api_streams",
+                    method="json_importer",
+                    yield_delta=len(j_entries),
+                    success=len(j_entries) > 0,
+                )
 
-    # Fallback: if no entries were parsed from remote feeds, include direct stream-like playlist URLs
+    # Fallback: if no entries were parsed from remote feeds, include valid direct stream-like playlist URLs
     if not imported_entries:
         for fallback_u in playlists:
-            if any(ext in fallback_u.lower() for ext in (".m3u8", ".m3u", ".mpd", ".ts")):
-                imported_entries.append(convert_direct_stream_to_entry(fallback_u, default_group="Discovered Feed"))
+            if not is_blocked_url(fallback_u) and is_likely_media_or_playlist_url(fallback_u):
+                fb_entry = convert_direct_stream_to_entry(fallback_u, default_group="Discovered Feed")
+                if fb_entry:
+                    imported_entries.append(fb_entry)
 
+    imported_entries = sanitize_m3u_entries(imported_entries)
     m3u_text = render_imported_m3u(imported_entries)
     atomic_write_text(out_m3u_path, m3u_text)
+    save_bad_url_blocklist(BAD_URL_BLOCKLIST, BAD_URLS_JSON)
 
     summary = {
         "updated_at": int(time.time()),
@@ -1853,6 +2114,10 @@ def run_discovery() -> Dict[str, Any]:
         prev_mined = load_json_dict(MINED_PATTERNS_JSON)
         history_data = load_json_dict(SOURCE_HISTORY_JSON)
 
+        # Clean any previously poisoned URLs from SQLite learning DB
+        for bad_u in list(BAD_URL_BLOCKLIST):
+            store.delete_source(bad_u)
+
         # 1. GitHub Repository Scanner
         mined = mine_open_source_scraper_patterns(prev_mined, store=store)
 
@@ -1878,12 +2143,14 @@ def run_discovery() -> Dict[str, Any]:
 
         discovered_pool: List[str] = []
         discovered_api_routes: List[str] = [
-            u for u in (existing.get("discovered_api_routes") or []) if isinstance(u, str) and safe_urlparse(u)
+            u
+            for u in (existing.get("discovered_api_routes") or [])
+            if isinstance(u, str) and safe_urlparse(u) and not is_blocked_url(u) and is_valid_stream_url(u)
         ]
-        discovered_domains: Set[str] = set(mined.get("discovered_domains") or [])
-        for d_old in (existing.get("discovered_domains") or []):
+        discovered_domains: Set[str] = set()
+        for d_old in (mined.get("discovered_domains") or []) + (existing.get("discovered_domains") or []):
             cd = clean_url(str(d_old or ""))
-            if cd:
+            if cd and not is_excluded_url(cd):
                 discovered_domains.add(cd)
 
         seen_pool: Set[str] = set()
@@ -1938,6 +2205,8 @@ def run_discovery() -> Dict[str, Any]:
                             store.record_domain(node_u, playlist_yield=len(cands))
 
                         for cand in cands:
+                            if is_blocked_url(cand) or not is_valid_stream_url(cand):
+                                continue
                             is_new = cand not in seen_pool
                             add_pool(cand, parent_u=node_u, depth=depth + 1, method="source_expansion")
                             if is_new and cand not in crawled_nodes and cand not in seen_next:
@@ -1947,7 +2216,7 @@ def run_discovery() -> Dict[str, Any]:
 
                         for ap in apis:
                             cleaned_ap = clean_url(ap)
-                            if cleaned_ap and cleaned_ap not in seen_apis:
+                            if cleaned_ap and not is_blocked_url(cleaned_ap) and is_valid_stream_url(cleaned_ap) and cleaned_ap not in seen_apis:
                                 seen_apis.add(cleaned_ap)
                                 discovered_api_routes.append(cleaned_ap)
 
