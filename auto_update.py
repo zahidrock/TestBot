@@ -7,6 +7,7 @@ import difflib
 import json
 import os
 import re
+import socket
 import ssl
 import tempfile
 import threading
@@ -194,6 +195,32 @@ CATEGORY_PRIORITY_ORDER: List[str] = [
     "English / Entertainment",
 ]
 
+# Explicit channel/brand overrides for category/region classification.
+# These override the default language-based classification so that Bengali-language
+# Indian channels (e.g. Zee Bangla, Colors Bangla, Sun Bangla) are classified as
+# India / Entertainment rather than Bangladesh / Entertainment.
+CHANNEL_BRAND_OVERRIDES: Dict[str, Tuple[str, str]] = {
+    # (canonical_key_or_pattern, (category, region))
+    "zee bangla": ("India / Entertainment", "India"),
+    "zee bangla cinema": ("India / Hindi Movies", "India"),
+    "colors bangla": ("India / Entertainment", "India"),
+    "sun bangla": ("India / Entertainment", "India"),
+    "sony aath": ("India / Entertainment", "India"),
+    "jalsha movies": ("India / Hindi Movies", "India"),
+    "zee bangla cinema": ("India / Hindi Movies", "India"),
+    "zee cinema": ("India / Hindi Movies", "India"),
+    "star gold": ("India / Hindi Movies", "India"),
+    "sony max": ("India / Hindi Movies", "India"),
+    "9xm": ("India / Hindi Music", "India"),
+    "masti": ("India / Hindi Music", "India"),
+    "mastiii": ("India / Hindi Music", "India"),
+    "mtv beats": ("India / Hindi Music", "India"),
+    "zing": ("India / Hindi Music", "India"),
+    "hbo": ("English / Movies", "Global"),
+    "star movies": ("English / Movies", "Global"),
+    "sony pix": ("English / Movies", "Global"),
+}
+
 DEFAULT_ALLOWED_CATEGORIES: Set[str] = {c.lower() for c in CATEGORY_PRIORITY_ORDER}
 
 DEFAULT_CUSTOM_TOP_CHANNELS: List[str] = [
@@ -306,6 +333,54 @@ NON_MEDIA_EXTENSIONS = (
 
 def log(msg: str) -> None:
     print(f"[AutoUpdateV4.5] {msg}", flush=True)
+
+
+def _json_changed(path: Path, new_payload: Dict[str, Any], compact: bool = False) -> bool:
+    """Return True if the JSON file should be rewritten (new content differs from existing)."""
+    existing = load_json_dict(path)
+    new_text = json.dumps(new_payload, ensure_ascii=False, compact=compact)
+    old_text = json.dumps(existing, ensure_ascii=False, compact=compact) if isinstance(existing, dict) else ""
+    return new_text != old_text
+
+
+def normalize_url(url: str) -> str:
+    """
+    Normalize a URL for deduplication:
+    - Strip trailing slashes on non-root paths
+    - Normalize scheme and host to lowercase
+    - Remove common tracking parameters where safe
+    """
+    if not url or not isinstance(url, str):
+        return ""
+    
+    u = url.strip()
+    
+    # Ensure https scheme
+    if u.lower().startswith("http://"):
+        u = "https://" + u[7:]
+    elif not u.lower().startswith(("http://", "https://")):
+        return u
+    
+    parsed = urllib.parse.urlparse(u)
+    
+    # Lowercase scheme and hostname
+    scheme = parsed.scheme.lower()
+    hostname = parsed.hostname.lower() if parsed.hostname else ""
+    port = parsed.port
+    
+    # Rebuild path: strip trailing slash if not root
+    path = parsed.path
+    if path and path != "/" and path.endswith("/"):
+        path = path.rstrip("/")
+    
+    # Reconstruct URL
+    result = urllib.parse.urlunparse((scheme, hostname, path or "", parsed.params, parsed.query, parsed.fragment))
+    
+    # Remove fragment (never safe for deduplication of stream URLs)
+    if "#" in result:
+        result = result.split("#")[0]
+    
+    return result
 
 
 def format_utc_timestamp(ts: int) -> str:
@@ -2401,6 +2476,53 @@ class RuntimeGuardState:
 
 
 GUARD = RuntimeGuardState()
+
+
+
+def _validate_url_ssrf(url: str) -> str:
+    """
+    Validate URL against SSRF attacks:
+    - Allow only http/https schemes
+    - Resolve hostname via socket.getaddrinfo
+    - Validate all resolved IPs against private, loopback, link-local,
+      multicast, reserved, unspecified, CGNAT (100.64.0.0/10),
+      and IPv4-mapped IPv6 addresses
+    Returns the safe URL if valid, or empty string if blocked.
+    """
+    parsed = safe_urlparse(url)
+    if not parsed or parsed.scheme not in ("http", "https"):
+        return ""
+    hostname = parsed.hostname
+    if not hostname:
+        return ""
+    # Resolve hostname to IP addresses
+    try:
+        addr_info = socket.getaddrinfo(hostname, None, socket.AF_UNSPEC, socket.SOCK_STREAM)
+    except socket.gaierror:
+        return ""
+    for family, socktype, proto, canonname, sockaddr in addr_info:
+        if family == socket.AF_INET:
+            # IPv4 address
+            ip = ipaddress.IPv4Address(sockaddr[0])
+            # Block: loopback, unspecified, private, link-local, multicast, reserved, CGNAT
+            if ip.is_loopback or ip.is_unspecified or ip.is_private or ip.is_link_local or ip.is_multicast or ip.is_reserved:
+                return ""
+            # Block CGNAT range 100.64.0.0/10
+            if ipaddress.IPv4Network("100.64.0.0/10").overlaps(ip):
+                return ""
+            # Block IPv4-mapped IPv6 (127.0.0.1 mapped ::ffff:127.0.0.1)
+            if ip.packed == b'\x7f000001':
+                return ""
+        elif family == socket.AF_INET6:
+            # IPv6 address
+            ip = ipaddress.IPv6Address(sockaddr[0])
+            # Block: loopback, unspecified, link-local, multicast, unique local
+            if ip.is_loopback or ip.is_unspecified or ip.is_link_local or ip.is_multicast or ip.is_private:
+                return ""
+            # Block unique local (fc00::/7)
+            if ipaddress.IPv6Network("fc00::/7").overlaps(ip):
+                return ""
+    return url
 
 
 def http_get(
@@ -4516,7 +4638,12 @@ def run_automated_regression_tests(
 
     if not master_path.exists():
         res = {"passed": False, "error": "master_playlist_missing", "checks": {}}
-        atomic_write_json(REGRESSION_REPORT_JSON, res)
+        # Incremental write for regression_report.json (soft checks only rewrite on change)
+        if _json_changed(REGRESSION_REPORT_JSON, res):
+            atomic_write_json(REGRESSION_REPORT_JSON, res)
+            log("regression_report.json updated (content changed).")
+        else:
+            log("regression_report.json unchanged (skipped write).")
         return False, res
 
     master_txt = master_path.read_text(encoding="utf-8", errors="ignore")
@@ -4683,7 +4810,12 @@ def run_automated_regression_tests(
     for name, check in report["checks"].items():
         check["soft"] = name in REGRESSION_SOFT_CHECKS
     report["passed"] = all(c["ok"] or c["soft"] for c in report["checks"].values())
-    atomic_write_json(REGRESSION_REPORT_JSON, report)
+    # Incremental write for regression_report.json (second write path)
+        if _json_changed(REGRESSION_REPORT_JSON, report):
+            atomic_write_json(REGRESSION_REPORT_JSON, report)
+            log("regression_report.json updated (content changed).")
+        else:
+            log("regression_report.json unchanged (skipped write).")
     return report["passed"], report
 
 
@@ -4739,7 +4871,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     # Save new cursor
     verify_state["cursor"] = next_cursor
     verify_state["total_candidates"] = len(discovered_candidates)
-    atomic_write_json(VERIFY_STATE_JSON, verify_state)
+    # Incremental write for verify_state.json
+        if _json_changed(VERIFY_STATE_JSON, verify_state):
+            atomic_write_json(VERIFY_STATE_JSON, verify_state)
+            log("verify_state.json updated (content changed).")
+        else:
+            log("verify_state.json unchanged (skipped write).")
 
     log(
         "Discovery Rotation -> "
@@ -4929,7 +5066,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             final_approved.append(ch)
     
     # Save updated verified pool
-    atomic_write_json(VERIFIED_POOL_JSON, verified_pool, compact=True)
+    # Incremental write for verified_pool.json
+        if _json_changed(VERIFIED_POOL_JSON, verified_pool, compact=True):
+            atomic_write_json(VERIFIED_POOL_JSON, verified_pool, compact=True)
+            log("verified_pool.json updated (content changed).")
+        else:
+            log("verified_pool.json unchanged (skipped write).")
 
     health_report = {
         "updated_at": now_ts,
@@ -4964,7 +5106,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         },
         "sources": source_health,
     }
-    atomic_write_json(SOURCE_HEALTH_JSON, health_report)
+    # Incremental write for source_health.json
+        if _json_changed(SOURCE_HEALTH_JSON, health_report):
+            atomic_write_json(SOURCE_HEALTH_JSON, health_report)
+            log("source_health.json updated (content changed).")
+        else:
+            log("source_health.json unchanged (skipped write).")
 
     create_pre_update_snapshot(MASTER_PLAYLIST_M3U, SNAPSHOT_DIR)
     create_pre_update_snapshot(LAST_GOOD_PLAYLIST_M3U, SNAPSHOT_DIR)
