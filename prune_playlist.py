@@ -6,9 +6,11 @@ Autonomous IPTV Playlist Pruner & Recovery Engine (V3.0)
 - Enforces Network Failure Guard, HTTP 429 Guard, Host-wide Failure Guard, and MIN_KEEP_RATIO (0.85).
 - Atomically writes pruned output and updates last-good backup only after full validation.
 """
+import ipaddress
 import os
 import re
 import shutil
+import socket
 import ssl
 import threading
 import time
@@ -177,13 +179,180 @@ def resolve_url(raw_url: str, base_url: str = "") -> str:
 
 # ------------------------ Stream Verification ----------------------------
 
+_DNS_PIN_LOCK = threading.Lock()
+
+
+def _is_forbidden_ip(ip_obj: ipaddress._BaseAddress) -> bool:
+    """Return True if an IPv4 or IPv6 address is private, local, reserved, or non-routable."""
+    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
+        ip_obj = ip_obj.ipv4_mapped
+
+    if (
+        ip_obj.is_loopback
+        or ip_obj.is_unspecified
+        or ip_obj.is_private
+        or ip_obj.is_link_local
+        or ip_obj.is_multicast
+        or ip_obj.is_reserved
+    ):
+        return True
+
+    if isinstance(ip_obj, ipaddress.IPv4Address):
+        # Block CGNAT (100.64.0.0/10) and benchmarking (198.18.0.0/15)
+        if ip_obj in ipaddress.IPv4Network("100.64.0.0/10"):
+            return True
+        if ip_obj in ipaddress.IPv4Network("198.18.0.0/15"):
+            return True
+    elif isinstance(ip_obj, ipaddress.IPv6Address):
+        # Block unique local (fc00::/7) and site-local (fec0::/10)
+        if ip_obj in ipaddress.IPv6Network("fc00::/7"):
+            return True
+        if ip_obj in ipaddress.IPv6Network("fec0::/10"):
+            return True
+
+    return False
+
+
+def _resolve_and_validate_ssrf(url: str) -> Tuple[str, List[str]]:
+    """
+    Validates a URL against SSRF and DNS rebinding attacks:
+    - Allows only http and https schemes
+    - Blocks localhost and local/internal hostnames
+    - Resolves hostname and blocks private, loopback, link-local, multicast,
+      reserved, unspecified, CGNAT, and IPv4-mapped private IPv6 addresses
+    Returns (safe_url, validated_ips) or ("", []) if blocked.
+    """
+    raw = (url or "").strip()
+    if not raw or any(ord(ch) < 32 or ord(ch) == 127 for ch in raw):
+        return "", []
+    try:
+        parsed = urllib.parse.urlparse(raw)
+        _ = parsed.hostname
+        _ = parsed.port
+    except Exception:
+        return "", []
+
+    if parsed.scheme not in ("http", "https"):
+        return "", []
+
+    hostname = (parsed.hostname or "").strip().lower()
+    if not hostname:
+        return "", []
+    if hostname in ("localhost", "localhost.localdomain") or hostname.endswith((".localhost", ".local", ".internal")):
+        return "", []
+
+    # Direct IP literal check
+    try:
+        literal_ip = ipaddress.ip_address(hostname)
+        if _is_forbidden_ip(literal_ip):
+            return "", []
+        return raw, [str(literal_ip)]
+    except ValueError:
+        pass
+
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    try:
+        addr_info = socket.getaddrinfo(hostname, port, socket.AF_UNSPEC, socket.SOCK_STREAM)
+    except Exception:
+        return "", []
+
+    if not addr_info:
+        return "", []
+
+    validated_ips: List[str] = []
+    for family, socktype, proto, canonname, sockaddr in addr_info:
+        if family not in (socket.AF_INET, socket.AF_INET6):
+            continue
+        ip_str = sockaddr[0]
+        try:
+            ip_obj = ipaddress.ip_address(ip_str)
+        except ValueError:
+            return "", []
+        if _is_forbidden_ip(ip_obj):
+            return "", []
+        if ip_str not in validated_ips:
+            validated_ips.append(ip_str)
+
+    if not validated_ips:
+        return "", []
+    return raw, validated_ips
+
+
+def _validate_url_ssrf(url: str) -> str:
+    """Return safe URL if it passes SSRF checks, otherwise return empty string."""
+    safe_u, _ = _resolve_and_validate_ssrf(url)
+    return safe_u
+
+
+class _SSRFSafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Validates every redirect target URL against SSRF and DNS rebinding before following."""
+
+    max_redirections = 5
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        abs_newurl = urllib.parse.urljoin(req.full_url, newurl)
+        safe_target, _ = _resolve_and_validate_ssrf(abs_newurl)
+        if not safe_target:
+            raise urllib.error.URLError(f"SSRF blocked redirect target: {abs_newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, safe_target)
+
+
+def _ssrf_safe_urlopen(
+    req: urllib.request.Request,
+    timeout: float,
+    ssl_ctx: ssl.SSLContext,
+):
+    """
+    Executes an HTTP/HTTPS request with:
+    1. Pre-request SSRF URL & DNS validation
+    2. Redirect-hop SSRF URL & DNS re-validation
+    3. Socket-level IP pinning to prevent TOCTOU DNS rebinding
+    """
+    target_url = req.full_url
+    safe_u, pinned_ips = _resolve_and_validate_ssrf(target_url)
+    if not safe_u or not pinned_ips:
+        raise urllib.error.URLError(f"SSRF blocked request URL: {target_url}")
+
+    parsed = urllib.parse.urlparse(safe_u)
+    orig_host = (parsed.hostname or "").lower()
+    pinned_ip = pinned_ips[0]
+
+    opener = urllib.request.build_opener(
+        _SSRFSafeRedirectHandler(),
+        urllib.request.HTTPSHandler(context=ssl_ctx),
+    )
+
+    with _DNS_PIN_LOCK:
+        orig_create_connection = socket.create_connection
+
+        def _pinned_create_connection(address, *args, **kwargs):
+            host, port = address
+            if str(host).lower() == orig_host:
+                return orig_create_connection((pinned_ip, port), *args, **kwargs)
+            check_url = f"http://{host}:{port}/"
+            _, hop_ips = _resolve_and_validate_ssrf(check_url)
+            if not hop_ips:
+                raise urllib.error.URLError(f"SSRF blocked socket connection to {host}:{port}")
+            return orig_create_connection((hop_ips[0], port), *args, **kwargs)
+
+        socket.create_connection = _pinned_create_connection
+        try:
+            return opener.open(req, timeout=timeout)
+        finally:
+            socket.create_connection = orig_create_connection
+
+
 def http_get_bytes(
     url: str,
     max_bytes: int = MAX_SAMPLE_BYTES,
     timeout: float = STREAM_TIMEOUT,
     referer: Optional[str] = None,
 ) -> Tuple[int, Dict[str, str], bytes, str]:
-    """Performs a GET request and returns (status_code, headers_lower, body_bytes, final_url)."""
+    """Performs a GET request with SSRF protection and returns (status_code, headers_lower, body_bytes, final_url)."""
+    safe_url = _validate_url_ssrf(url)
+    if not safe_url:
+        return 0, {}, b"", url
+
     headers = {
         "User-Agent": PRUNER_UA,
         "Accept": "*/*",
@@ -193,10 +362,12 @@ def http_get_bytes(
         headers["Referer"] = referer
 
     try:
-        req = urllib.request.Request(url, headers=headers, method="GET")
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+        req = urllib.request.Request(safe_url, headers=headers, method="GET")
+        with _ssrf_safe_urlopen(req, timeout=timeout, ssl_ctx=SSL_CTX) as resp:
             status = int(getattr(resp, "status", 200) or 200)
-            final_url = resp.geturl() or url
+            final_url = resp.geturl() or safe_url
+            if not _validate_url_ssrf(final_url):
+                return 0, {}, b"", url
             resp_headers = {
                 str(k).lower(): str(v)
                 for k, v in (resp.headers.items() if resp.headers else [])
@@ -213,7 +384,10 @@ def http_get_bytes(
             err_body = exc.read(4096) or b""
         except Exception:
             err_body = b""
-        return int(exc.code), err_headers, err_body, exc.geturl() or url
+        final_err_url = exc.geturl() or safe_url
+        if not _validate_url_ssrf(final_err_url):
+            final_err_url = url
+        return int(exc.code), err_headers, err_body, final_err_url
     except Exception:
         return 0, {}, b"", url
 
@@ -511,6 +685,8 @@ def check_single_stream(
     cleaned_url = (url or "").strip()
     if not cleaned_url.startswith(("http://", "https://")):
         return {"alive": False, "keep": False, "reason": "invalid_url", "status": 0}
+    if not _validate_url_ssrf(cleaned_url):
+        return {"alive": False, "keep": False, "reason": "ssrf_blocked_url", "status": 0}
 
     host = urllib.parse.urlparse(cleaned_url).netloc.lower()
     if guard is not None:
