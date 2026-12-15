@@ -1762,4 +1762,262 @@ def import_typed_discovery_into_main(
 
 
 README_STATS_START = "<!-- DISCOVERY_STATS_START -->"
-README_STATS_END =
+README_STATS_END = "<!-- DISCOVERY_STATS_END -->"
+
+
+def _count_m3u_entries(m3u_path: Path) -> int:
+    try:
+        if not m3u_path.exists():
+            return 0
+        lines = m3u_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+        return sum(1 for line in lines if line.strip().upper().startswith("#EXTINF"))
+    except Exception:
+        return 0
+
+
+def update_readme_stats(
+    readme_path: Path = Path("README.md"),
+    discovered_json_path: Path = DISCOVERED_SOURCES_JSON,
+    imported_m3u_path: Path = IMPORTED_PLAYLIST_M3U,
+) -> bool:
+    data = load_json_dict(discovered_json_path)
+    updated_at = str(data.get("updated_at") or "Unknown").strip()
+    seeds_scraped = int(data.get("seeds_scraped") or 0)
+    candidates_found = int(data.get("candidates_found") or 0)
+    playlists_cnt = len(data.get("playlists") or [])
+    direct_cnt = len(data.get("direct_streams") or [])
+    json_api_cnt = len(data.get("json_api_streams") or [])
+    api_routes_cnt = len(data.get("discovered_api_routes") or [])
+    domains_cnt = len(data.get("discovered_domains") or [])
+    m3u_entries_cnt = _count_m3u_entries(imported_m3u_path)
+
+    nl = chr(10)
+    block_lines = [
+        README_STATS_START,
+        "### Discovery Status & Channel Summary",
+        f"- **Last Updated (UTC):** {updated_at}",
+        f"- **Discovery Intensity:** {DISCOVERY_INTENSITY} (Max Recursion Depth: {MAX_RECURSION_DEPTH})",
+        f"- **Seeds & Recursive Nodes Scraped:** {seeds_scraped}",
+        f"- **Candidates Found:** {candidates_found}",
+        f"- **Discovered IPTV Domains:** {domains_cnt}",
+        f"- **Playlists Discovered:** {playlists_cnt}",
+        f"- **Direct Streams:** {direct_cnt}",
+        f"- **JSON API Streams:** {json_api_cnt}",
+        f"- **API Routes:** {api_routes_cnt}",
+        f"- **Imported M3U Entries (`discovered_imported.m3u`):** {m3u_entries_cnt}",
+        README_STATS_END,
+    ]
+    stats_block = nl.join(block_lines)
+
+    if readme_path.exists():
+        existing_text = readme_path.read_text(encoding="utf-8", errors="ignore")
+    else:
+        existing_text = "# IPTV Discovery & Playlist Automation" + nl + nl
+
+    pattern = re.compile(rf"{re.escape(README_STATS_START)}.*?{re.escape(README_STATS_END)}", re.DOTALL)
+    if pattern.search(existing_text):
+        new_text = pattern.sub(stats_block, existing_text, count=1)
+    else:
+        sep = (nl + nl) if existing_text and not existing_text.endswith(nl) else (nl if existing_text else "")
+        new_text = f"{existing_text}{sep}{stats_block}" + nl
+
+    if new_text == existing_text and readme_path.exists():
+        return False
+
+    atomic_write_text(readme_path, new_text)
+    return True
+
+
+def run_discovery() -> Dict[str, Any]:
+    store = DiscoveryLearningStore(DISCOVERY_DB_PATH)
+    try:
+        existing = load_json_dict(DISCOVERED_SOURCES_JSON)
+        prev_mined = load_json_dict(MINED_PATTERNS_JSON)
+        history_data = load_json_dict(SOURCE_HISTORY_JSON)
+
+        # 1. GitHub Repository Scanner
+        mined = mine_open_source_scraper_patterns(prev_mined, store=store)
+
+        # 2. Search Engine Discovery
+        search_urls, search_domains = discover_via_search_engines(store=store)
+
+        # 3. Collect & prioritize seeds from defaults, mined patterns, history, and SQLite learning DB
+        seeds = collect_seed_targets(existing, mined, history_data, store=store)
+        seed_set = set(seeds)
+        for su in search_urls + search_domains:
+            cu = clean_url(su)
+            if cu and not is_excluded_url(cu) and cu not in seed_set:
+                seed_set.add(cu)
+                seeds.append(cu)
+
+        if is_low_quota_mode():
+            seeds = seeds[: min(len(seeds), 65)]
+
+        log(
+            f"Starting Recursive Discovery (intensity={DISCOVERY_INTENSITY}, max_depth={MAX_RECURSION_DEPTH}, "
+            f"initial_seeds={len(seeds)})..."
+        )
+
+        discovered_pool: List[str] = []
+        discovered_api_routes: List[str] = [
+            u for u in (existing.get("discovered_api_routes") or []) if isinstance(u, str) and safe_urlparse(u)
+        ]
+        discovered_domains: Set[str] = set(mined.get("discovered_domains") or [])
+        for d_old in (existing.get("discovered_domains") or []):
+            cd = clean_url(str(d_old or ""))
+            if cd:
+                discovered_domains.add(cd)
+
+        seen_pool: Set[str] = set()
+        seen_apis: Set[str] = set(discovered_api_routes)
+        crawled_nodes: Set[str] = set()
+
+        def add_pool(u: str, parent_u: str = "", depth: int = 0, method: str = "recursive_crawler") -> None:
+            cleaned = clean_url(u)
+            if cleaned and not is_excluded_url(cleaned) and cleaned not in seen_pool:
+                seen_pool.add(cleaned)
+                discovered_pool.append(cleaned)
+                store.record_source(cleaned, kind="candidate", parent_url=parent_u, depth=depth, method=method)
+
+        for s in seeds:
+            add_pool(s, parent_u="seed_root", depth=0, method="seed")
+
+        # 4. Multi-Wave Recursive Deep Source Crawler & Source Expansion
+        frontier: List[str] = list(seeds)
+        total_nodes_crawled = 0
+
+        for depth in range(MAX_RECURSION_DEPTH):
+            batch = [u for u in frontier if u not in crawled_nodes]
+            if depth > 0:
+                batch = batch[:MAX_RECURSIVE_NODES_PER_WAVE]
+            if not batch:
+                break
+
+            log(f"Recursion Wave {depth + 1}/{MAX_RECURSION_DEPTH}: crawling {len(batch)} nodes...")
+            next_frontier: List[str] = []
+            seen_next: Set[str] = set()
+
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+                fmap = {pool.submit(scrape_ott_portal_or_feed, node_u): node_u for node_u in batch}
+                for fut in as_completed(fmap):
+                    node_u = fmap[fut]
+                    crawled_nodes.add(node_u)
+                    total_nodes_crawled += 1
+                    node_parsed = safe_urlparse(node_u)
+                    node_dom = (node_parsed.hostname or "").lower() if node_parsed else ""
+
+                    try:
+                        cands, apis, ext_doms, fetch_ok = fut.result()
+                        store.record_source(
+                            node_u,
+                            kind="crawled_node",
+                            depth=depth,
+                            method="recursive_crawler",
+                            yield_delta=len(cands),
+                            success=fetch_ok,
+                        )
+                        if node_dom and fetch_ok:
+                            store.record_domain(node_u, playlist_yield=len(cands))
+
+                        for cand in cands:
+                            is_new = cand not in seen_pool
+                            add_pool(cand, parent_u=node_u, depth=depth + 1, method="source_expansion")
+                            if is_new and cand not in crawled_nodes and cand not in seen_next:
+                                if is_playlist_index_url(cand) or any(h in cand.lower() for h in OTT_SUBPAGE_HINTS):
+                                    seen_next.add(cand)
+                                    next_frontier.append(cand)
+
+                        for ap in apis:
+                            cleaned_ap = clean_url(ap)
+                            if cleaned_ap and cleaned_ap not in seen_apis:
+                                seen_apis.add(cleaned_ap)
+                                discovered_api_routes.append(cleaned_ap)
+
+                        for dom_root in ext_doms:
+                            c_dom = clean_url(dom_root)
+                            if c_dom and not is_excluded_url(c_dom):
+                                discovered_domains.add(c_dom)
+                                store.record_domain(c_dom, parent_domain=node_dom)
+                                if c_dom not in crawled_nodes and c_dom not in seen_next:
+                                    seen_next.add(c_dom)
+                                    next_frontier.append(c_dom)
+                    except Exception as exc:
+                        log(f"Wave {depth + 1} crawl error ({node_u}): {exc}")
+
+            frontier = next_frontier
+
+        # 5. Classify & Probe Discovered Pool into Typed Buckets
+        buckets = build_typed_discovery_buckets(
+            discovered_pool,
+            existing_buckets=existing,
+            probe_samples=True,
+            store=store,
+        )
+
+        total_bucket_items = (
+            len(buckets["playlists"])
+            + len(buckets["direct_streams"])
+            + len(buckets["json_api_streams"])
+        )
+        if total_bucket_items > 256:
+            buckets["playlists"] = buckets["playlists"][:128]
+            buckets["direct_streams"] = buckets["direct_streams"][:64]
+            buckets["json_api_streams"] = buckets["json_api_streams"][:64]
+
+        db_summary = store.stats()
+        payload = {
+            "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+            "discovery_intensity": DISCOVERY_INTENSITY,
+            "recursion_depth": MAX_RECURSION_DEPTH,
+            "seeds_scraped": total_nodes_crawled,
+            "candidates_found": len(discovered_pool),
+            "discovered_domains": sorted(discovered_domains)[:350],
+            "discovered_api_routes": discovered_api_routes[:400],
+            "playlists": buckets["playlists"],
+            "direct_streams": buckets["direct_streams"],
+            "json_api_streams": buckets["json_api_streams"],
+            "all_bot_playlists": buckets["playlists"],
+            "all_upstream_sources": buckets["direct_streams"] + buckets["json_api_streams"],
+            "learning_db_stats": db_summary,
+        }
+
+        if _json_changed(DISCOVERED_SOURCES_JSON, payload, compact=True):
+            atomic_write_json(DISCOVERED_SOURCES_JSON, payload, compact=True)
+            log("discovered_sources.json updated (content changed).")
+        else:
+            log("discovered_sources.json unchanged (skipped write).")
+
+        import_typed_discovery_into_main(payload, IMPORTED_PLAYLIST_M3U, store=store)
+        try:
+            update_readme_stats()
+        except Exception as exc:
+            log(f"README stats update error: {exc}")
+
+        try:
+            from auto_update import prune_large_json_files
+            removed = prune_large_json_files()
+            for fname, count in removed.items():
+                log(f"Pruned {fname}: removed {count} entries")
+        except Exception as exc:
+            log(f"Pruning error: {exc}")
+
+        log(
+            f"Discovered -> playlists={len(buckets['playlists'])}, "
+            f"direct_streams={len(buckets['direct_streams'])}, "
+            f"json_api_streams={len(buckets['json_api_streams'])}, "
+            f"domains={len(discovered_domains)}, "
+            f"api_routes={len(discovered_api_routes)}, "
+            f"db_stats={db_summary}"
+        )
+        return payload
+    finally:
+        store.close()
+
+
+def main() -> int:
+    run_discovery()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
