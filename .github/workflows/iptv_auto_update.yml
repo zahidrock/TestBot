@@ -20,7 +20,7 @@ on:
       max_verify_streams:
         description: "Batch limit for stream verification in this run"
         required: false
-        default: "2000"
+        default: "1200"
         type: string
 
 permissions:
@@ -302,7 +302,7 @@ jobs:
   verify_and_update:
     name: Verify Batch Streams & Update Playlists
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     needs: discover
     if: >-
       always() && !cancelled() &&
@@ -399,11 +399,11 @@ jobs:
 
       - name: Run batched stream verification and playlist update
         id: bot
-        timeout-minutes: 30
+        timeout-minutes: 40
         env:
-          MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1500' }}
-          UPDATE_WORKERS: "12"
-          HTTP_TIMEOUT: "4.0"
+          MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1000' }}
+          UPDATE_WORKERS: "14"
+          HTTP_TIMEOUT: "3.5"
           MIN_KEEP_RATIO: "0.75"
           MIN_IDENTITY_KEEP_RATIO: "0.70"
           MIN_CATEGORY_KEEP_RATIO: "0.65"
@@ -562,7 +562,7 @@ jobs:
                   method="GET",
               )
               try:
-                  with urllib.request.urlopen(req, timeout=4.5, context=ctx) as resp:
+                  with urllib.request.urlopen(req, timeout=4.0, context=ctx) as resp:
                       status = int(getattr(resp, "status", 200) or 200)
                       if status not in (200, 206):
                           return False, 999.0
@@ -574,7 +574,6 @@ jobs:
                           return False, 999.0
                       return True, time.monotonic() - start
               except urllib.error.HTTPError as exc:
-                  # Keep temporary 429 rate-limited streams rather than dropping them permanently
                   if int(getattr(exc, "code", 0) or 0) == 429:
                       return True, 5.0
                   return False, 999.0
@@ -611,7 +610,6 @@ jobs:
                   )
               pending_meta.clear()
 
-          # Deduplicate exact URLs first
           unique_by_url = {}
           for item in entries:
               if item["url"] not in unique_by_url:
@@ -619,7 +617,7 @@ jobs:
 
           candidates = list(unique_by_url.values())
           probe_map = {}
-          with ThreadPoolExecutor(max_workers=12) as pool:
+          with ThreadPoolExecutor(max_workers=14) as pool:
               futs = {pool.submit(probe_stream, it["url"]): it["url"] for it in candidates}
               for fut in as_completed(futs):
                   u = futs[fut]
@@ -639,7 +637,6 @@ jobs:
                   copy_it["_score"] = score
                   working_items.append(copy_it)
 
-          # Keep ONLY ONE best working link per channel
           best_per_channel = {}
           for it in working_items:
               k = it["key"]
