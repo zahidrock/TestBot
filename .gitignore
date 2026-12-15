@@ -1,0 +1,34 @@
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Large JSON state files (Tier 3 - temporary/runtime state)
+validation_queue.json
+channel_recovery_queue.json
+discovery_channels_db.json
+performance_history.json
+performance_dashboard.json
+verify_state.json
+verified_pool.json
+source_history.json
+source_rotation_state.json
+source_failure_state.json
+source_intelligence.json
+
+# Temporary directories and archives
+.state_transfer_stage
+.artifact_in
+.artifact_extracted
+.ci_backup
+discovery_state_bundle.tar.gz
+__pycache__/
+
+# Python bytecode
+*.pyc
+__pycache__/
+*$py.class
+
+# OS specific
+.DS_Store
+Thumbs.db
