@@ -2482,50 +2482,156 @@ GUARD = RuntimeGuardState()
 
 
 
-def _validate_url_ssrf(url: str) -> str:
+_DNS_PIN_LOCK = threading.Lock()
+
+
+def _is_forbidden_ip(ip_obj: ipaddress._BaseAddress) -> bool:
+    """Return True if an IPv4 or IPv6 address is private, local, reserved, or non-routable."""
+    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
+        ip_obj = ip_obj.ipv4_mapped
+
+    if (
+        ip_obj.is_loopback
+        or ip_obj.is_unspecified
+        or ip_obj.is_private
+        or ip_obj.is_link_local
+        or ip_obj.is_multicast
+        or ip_obj.is_reserved
+    ):
+        return True
+
+    if isinstance(ip_obj, ipaddress.IPv4Address):
+        # Block CGNAT (100.64.0.0/10) and benchmarking (198.18.0.0/15)
+        if ip_obj in ipaddress.IPv4Network("100.64.0.0/10"):
+            return True
+        if ip_obj in ipaddress.IPv4Network("198.18.0.0/15"):
+            return True
+    elif isinstance(ip_obj, ipaddress.IPv6Address):
+        # Block unique local (fc00::/7) and site-local (fec0::/10)
+        if ip_obj in ipaddress.IPv6Network("fc00::/7"):
+            return True
+        if ip_obj in ipaddress.IPv6Network("fec0::/10"):
+            return True
+
+    return False
+
+
+def _resolve_and_validate_ssrf(url: str) -> Tuple[str, List[str]]:
     """
-    Validate URL against SSRF attacks:
+    Validate URL against SSRF and DNS rebinding attacks:
     - Allow only http/https schemes
-    - Resolve hostname via socket.getaddrinfo
-    - Validate all resolved IPs against private, loopback, link-local,
-      multicast, reserved, unspecified, CGNAT (100.64.0.0/10),
-      and IPv4-mapped IPv6 addresses
-    Returns the safe URL if valid, or empty string if blocked.
+    - Block localhost and local/internal domain suffixes
+    - Resolve hostname via socket.getaddrinfo and validate all resolved IPs
+    Returns (safe_url, validated_ip_list) or ("", []) if blocked.
     """
     parsed = safe_urlparse(url)
     if not parsed or parsed.scheme not in ("http", "https"):
-        return ""
-    hostname = parsed.hostname
+        return "", []
+    hostname = (parsed.hostname or "").strip().lower()
     if not hostname:
-        return ""
-    # Resolve hostname to IP addresses
+        return "", []
+    if hostname in ("localhost", "localhost.localdomain") or hostname.endswith((".localhost", ".local", ".internal")):
+        return "", []
+
+    # Direct IP literal check
     try:
-        addr_info = socket.getaddrinfo(hostname, None, socket.AF_UNSPEC, socket.SOCK_STREAM)
-    except socket.gaierror:
-        return ""
+        literal_ip = ipaddress.ip_address(hostname)
+        if _is_forbidden_ip(literal_ip):
+            return "", []
+        return url, [str(literal_ip)]
+    except ValueError:
+        pass
+
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    try:
+        addr_info = socket.getaddrinfo(hostname, port, socket.AF_UNSPEC, socket.SOCK_STREAM)
+    except Exception:
+        return "", []
+
+    if not addr_info:
+        return "", []
+
+    validated_ips: List[str] = []
     for family, socktype, proto, canonname, sockaddr in addr_info:
-        if family == socket.AF_INET:
-            # IPv4 address
-            ip = ipaddress.IPv4Address(sockaddr[0])
-            # Block: loopback, unspecified, private, link-local, multicast, reserved, CGNAT
-            if ip.is_loopback or ip.is_unspecified or ip.is_private or ip.is_link_local or ip.is_multicast or ip.is_reserved:
-                return ""
-            # Block CGNAT range 100.64.0.0/10
-            if ip in ipaddress.IPv4Network("100.64.0.0/10"):
-                return ""
-            # Block IPv4-mapped IPv6 (127.0.0.1 mapped ::ffff:127.0.0.1)
-            if ip.packed == b'\x7f000001':
-                return ""
-        elif family == socket.AF_INET6:
-            # IPv6 address
-            ip = ipaddress.IPv6Address(sockaddr[0])
-            # Block: loopback, unspecified, link-local, multicast, unique local
-            if ip.is_loopback or ip.is_unspecified or ip.is_link_local or ip.is_multicast or ip.is_private:
-                return ""
-            # Block unique local (fc00::/7)
-            if ip in ipaddress.IPv6Network("fc00::/7"):
-                return ""
-    return url
+        if family not in (socket.AF_INET, socket.AF_INET6):
+            continue
+        ip_str = sockaddr[0]
+        try:
+            ip_obj = ipaddress.ip_address(ip_str)
+        except ValueError:
+            return "", []
+        if _is_forbidden_ip(ip_obj):
+            return "", []
+        if ip_str not in validated_ips:
+            validated_ips.append(ip_str)
+
+    if not validated_ips:
+        return "", []
+    return url, validated_ips
+
+
+def _validate_url_ssrf(url: str) -> str:
+    """Return the URL if it passes SSRF validation, otherwise return empty string."""
+    safe_u, _ = _resolve_and_validate_ssrf(url)
+    return safe_u
+
+
+class _SSRFSafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Validates every redirect target URL against SSRF and DNS rebinding before following."""
+
+    max_redirections = 5
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        abs_newurl = urllib.parse.urljoin(req.full_url, newurl)
+        safe_target, _ = _resolve_and_validate_ssrf(abs_newurl)
+        if not safe_target:
+            raise urllib.error.URLError(f"SSRF blocked redirect target: {abs_newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, safe_target)
+
+
+def _ssrf_safe_urlopen(
+    req: urllib.request.Request,
+    timeout: float,
+    ssl_ctx: ssl.SSLContext,
+):
+    """
+    Executes an HTTP/HTTPS request with pre-request SSRF validation,
+    redirect-hop SSRF validation, and DNS rebinding protection.
+    """
+    target_url = req.full_url
+    safe_u, pinned_ips = _resolve_and_validate_ssrf(target_url)
+    if not safe_u or not pinned_ips:
+        raise urllib.error.URLError(f"SSRF blocked request URL: {target_url}")
+
+    parsed = safe_urlparse(safe_u)
+    orig_host = (parsed.hostname or "").lower() if parsed else ""
+    pinned_ip = pinned_ips[0]
+
+    opener = urllib.request.build_opener(
+        _SSRFSafeRedirectHandler(),
+        urllib.request.HTTPSHandler(context=ssl_ctx),
+    )
+
+    # Pin DNS resolution for this connection to prevent TOCTOU DNS rebinding
+    with _DNS_PIN_LOCK:
+        orig_create_connection = socket.create_connection
+
+        def _pinned_create_connection(address, *args, **kwargs):
+            host, port = address
+            if str(host).lower() == orig_host:
+                return orig_create_connection((pinned_ip, port), *args, **kwargs)
+            # Any secondary host must also pass SSRF validation before socket connect
+            check_url = f"http://{host}:{port}/"
+            _, hop_ips = _resolve_and_validate_ssrf(check_url)
+            if not hop_ips:
+                raise urllib.error.URLError(f"SSRF blocked socket connection to {host}:{port}")
+            return orig_create_connection((hop_ips[0], port), *args, **kwargs)
+
+        socket.create_connection = _pinned_create_connection
+        try:
+            return opener.open(req, timeout=timeout)
+        finally:
+            socket.create_connection = orig_create_connection
 
 
 def http_get(
@@ -2536,6 +2642,8 @@ def http_get(
 ) -> Tuple[int, Dict[str, str], bytes, str]:
     if not safe_urlparse(url):
         return 0, {}, b"", url
+    if not _validate_url_ssrf(url):
+        return 0, {}, b"", url
     if GUARD.is_host_blocked(url):
         return 0, {}, b"", url
 
@@ -2544,9 +2652,11 @@ def http_get(
 
     try:
         req = urllib.request.Request(url, headers=headers, method="GET")
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+        with _ssrf_safe_urlopen(req, timeout=timeout, ssl_ctx=SSL_CTX) as resp:
             status = int(getattr(resp, "status", 200) or 200)
             final_url = resp.geturl() or url
+            if not _validate_url_ssrf(final_url):
+                return 0, {}, b"", url
             hdrs = {
                 str(k).lower(): str(v)
                 for k, v in (resp.headers.items() if resp.headers else [])
@@ -2572,7 +2682,10 @@ def http_get(
             body = exc.read(4096) or b""
         except Exception:
             pass
-        return code, hdrs, body, exc.geturl() or url
+        final_err_url = exc.geturl() or url
+        if not _validate_url_ssrf(final_err_url):
+            final_err_url = url
+        return code, hdrs, body, final_err_url
     except Exception:
         GUARD.record_network_failure(url)
         return 0, {}, b"", url
@@ -2593,6 +2706,8 @@ def stage_url_validation(raw_url: str) -> Tuple[bool, str, str]:
         return False, "", "local_or_placeholder_host"
     if parsed.path.lower().endswith(NON_MEDIA_EXTENSIONS):
         return False, "", "non_media_extension"
+    if not _validate_url_ssrf(cleaned):
+        return False, "", "ssrf_blocked_private_or_local_host"
     return True, cleaned, "url_valid"
 
 
