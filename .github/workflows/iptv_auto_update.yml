@@ -307,6 +307,7 @@ jobs:
   verify_and_update:
     name: Verify Batch Streams & Update Playlists
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     needs: discover
     if: >-
       always() && !cancelled() &&
@@ -394,7 +395,7 @@ jobs:
 
           bak_dir = Path(".ci_backup")
           bak_dir.mkdir(parents=True, exist_ok=True)
-          for fname in ("playlist.m3u", "playlist.last_good.m3u", "custom_playlist.m3u", "bd_all_ott_playlist.m3u"):
+          for fname in ("playlist.m3u", "playlist.last_good.m3u", "playlist_clean.m3u", "custom_playlist.m3u", "bd_all_ott_playlist.m3u"):
               p = Path(fname)
               if p.exists() and p.is_file():
                   shutil.copy2(p, bak_dir / p.name)
@@ -449,7 +450,19 @@ jobs:
                   if ln.strip().startswith("#EXTINF")
               )
 
-          if master_entries == 0:
+          prev_entries = 0
+          if bak_master.exists():
+              prev_entries = sum(
+                  1 for ln in bak_master.read_text(encoding="utf-8", errors="ignore").splitlines()
+                  if ln.strip().startswith("#EXTINF")
+              )
+
+          # Safety check: rollback if empty or dropped below 50% of previous non-empty playlist
+          abnormal_drop = prev_entries >= 20 and master_entries < int(prev_entries * 0.50)
+
+          if master_entries == 0 or abnormal_drop:
+              if abnormal_drop:
+                  print(f"Warning: Abnormal drop detected ({master_entries}/{prev_entries}). Rolling back...")
               if last_good.exists() and last_good.stat().st_size > 0:
                   shutil.copy2(last_good, master)
                   print("Rolled back playlist.m3u from playlist.last_good.m3u")
@@ -462,9 +475,29 @@ jobs:
                   print("Rolled back playlist.m3u from .ci_backup/playlist.m3u")
               else:
                   raise SystemExit("Critical: playlist.m3u is empty and no valid backup exists!")
-
-          shutil.rmtree(Path(".ci_backup"), ignore_errors=True)
+          else:
+              # Sync verified good master playlist to playlist.last_good.m3u
+              shutil.copy2(master, last_good)
           PY
+
+      - name: Generate cleaned playlist safely via prune_playlist.py
+        if: steps.bot.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PRUNE_INPUT_M3U: "playlist.m3u"
+          PRUNE_OUTPUT_M3U: "playlist_clean.m3u"
+          PRUNE_BACKUP_M3U: ".ci_backup/prune_last_good.m3u"
+          PRUNE_SNAPSHOT_DIR: ".ci_backup/prune_snapshots"
+          PRUNE_WORKERS: "12"
+          PRUNE_TIMEOUT: "5.0"
+          MIN_KEEP_RATIO: "0.75"
+        run: |
+          if [ -f prune_playlist.py ]; then
+            python prune_playlist.py
+          else
+            echo "prune_playlist.py not found; skipping clean playlist generation."
+          fi
 
       - name: Clean temp files before commit
         if: steps.bot.outcome == 'success'
@@ -497,6 +530,7 @@ jobs:
           git add -f \
             playlist.m3u \
             playlist.last_good.m3u \
+            playlist_clean.m3u \
             custom_playlist.m3u \
             bd_all_ott_playlist.m3u \
             discovered_imported.m3u \
