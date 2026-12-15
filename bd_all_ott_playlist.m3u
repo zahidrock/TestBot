@@ -91,12 +91,12 @@ https://drk6xq0vhn.gpcdn.net/hls/zee_action_y1kb7mn3xd8vr5w.m3u8
 https://drk6xq0vhn.gpcdn.net/hls/b4u_music.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="sony aath" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8",Sony Aath (Backup 1)
 https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="sony pix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1185" tvg-source="playlist.last_good.m3u",Sony Pix
+#EXTINF:-1 group-title="English / Movies" tvg-id="sony pix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Pix
 https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="sony ten 5" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1042" tvg-source="playlist.last_good.m3u",Sony Ten 5
-https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="eurosport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1146" tvg-source="playlist.last_good.m3u",Eurosport
+#EXTINF:-1 group-title="Sports" tvg-id="eurosport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Eurosport
 https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="sony ten 5" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Ten 5
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="dw asia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dw TV Asia
 https://drk6xq0vhn.gpcdn.net/hls/dw_tv_asia.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="al jazeera" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://j6nfugukcl.gpcdn.net/tile_7/master.m3u8",Al Jazeera (Backup 3)
@@ -147,12 +147,12 @@ https://drk6xq0vhn.gpcdn.net/hls/tv5_monde.m3u8
 https://live-stream.utkalbongo.com/hls/livebanglatvstream.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="sananda" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://live-stream.utkalbongo.com/utkalbongo/stream9/hls/sanandanewslive.m3u8",Sananda (Backup 2)
 https://live-stream.utkalbongo.com/utkalbongo/stream9/hls/sanandanewslive.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="fast sports f am" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="405" tvg-source="playlist.last_good.m3u",Fast Sports FHD AM
+#EXTINF:-1 group-title="Sports" tvg-id="fast sports f am" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="84.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Fast Sports FHD AM
 http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/30199/index.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="racer international" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="54" tvg-source="playlist.last_good.m3u",RACER International
-https://amg00378-mavtv-amg00378c3-sportstribal-emea-1325.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetworkint-sportstribalemea/playlist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="kuwait sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="344" tvg-source="playlist.last_good.m3u",Kuwait TV Sports
+#EXTINF:-1 group-title="Sports" tvg-id="kuwait sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kuwait TV Sports
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="racer international" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://amg00378-mavtv-amg00378c3-sportstribal-emea-1325.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetworkint-sportstribalemea/playlist.m3u8",RACER International
+https://amg00378-mavtv-amg00378c3-sportstribal-emea-1325.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetworkint-sportstribalemea/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="sportsgrid" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",SportsGrid
 https://sportsgrid-klowdtv.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="sportsgrid geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sportsgrid (CA) Geo (Backup 1)
