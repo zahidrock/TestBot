@@ -254,6 +254,31 @@ OTT_SUBPAGE_HINTS = (
 )
 
 URL_RE = re.compile(r"https?://[^\s'\"<>()\]]+", re.I)
+CLOUDFRONT_URL_RE = re.compile(r"https?:(?:\\/|%2[fF])*[^\s'\"<>()\]]*cloudfront\.net[^\s'\"<>()\]]*", re.I)
+
+def extract_cloudfront_links(text: str, base_url: str = "") -> List[str]:
+    """
+    Extract cloudfront.net URLs from text using clean_url, is_excluded_url, and safe_urlparse.
+    Returns deduplicated URLs in order of first appearance.
+    """
+    found: List[str] = []
+    seen: Set[str] = set()
+
+    for match in CLOUDFRONT_URL_RE.findall(text):
+        url = clean_url(match, base_url)
+        if not url:
+            continue
+        if is_excluded_url(url):
+            continue
+        parsed = safe_urlparse(url)
+        if not parsed or not parsed.hostname:
+            continue
+        if url not in seen:
+            seen.add(url)
+            found.append(url)
+
+    return found
+
 ESCAPED_URL_RE = re.compile(r"https?:(?:\\/|%2[fF])[^\s'\"<>()\]]+", re.I)
 HREF_SRC_RE = re.compile(
     r"""(?:href|src|data-src|data-url|data-stream|data-hls|data-mpd|file|url|endpoint|api|streamUrl|playUrl|m3u8)\s*[:=]\s*['"]([^'"]+)['"]""",
