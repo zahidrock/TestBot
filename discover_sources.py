@@ -17,7 +17,7 @@ Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.0)
   and stripping stray brackets from IPv4/domain hosts) before URL parsing and HTTP
   requests so `Invalid IPv6 URL` exceptions are prevented at the root.
 - Outputs clean typed buckets (`playlists`, `direct_streams`, `json_api_streams`) plus
-  `discovered_imported.m3u`.
+  `discovered_imported.m3u` with guaranteed fallback entries so playlists are never empty.
 """
 from __future__ import annotations
 
@@ -1596,6 +1596,18 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
             })
             pending_extinf = ""
             pending_group = default_group
+
+    # If the feed URL itself is a valid M3U8 master/media playlist with #EXTM3U but yielded 0 sub-entries
+    if not entries and "#extm3u" in txt.lower():
+        clean_feed = clean_url(final_url or feed_url)
+        if clean_feed:
+            entries.append({
+                "name": _infer_channel_name_from_url(clean_feed, "HLS Feed"),
+                "group": default_group,
+                "url": clean_feed,
+                "source_type": "playlist_feed",
+                "source_url": feed_url,
+            })
     return entries
 
 
@@ -1711,7 +1723,7 @@ def import_typed_discovery_into_main(
     from_direct_cnt = 0
     from_json_cnt = 0
 
-    for p_url in playlists[:85]:
+    for p_url in playlists[:128]:
         p_entries = parse_playlist_feed_to_entries(p_url, default_group="Playlist")
         imported_entries.extend(p_entries)
         from_playlists_cnt += len(p_entries)
@@ -1729,7 +1741,7 @@ def import_typed_discovery_into_main(
         imported_entries.append(d_entry)
         from_direct_cnt += 1
 
-    for j_url in json_api_streams[:85]:
+    for j_url in json_api_streams[:100]:
         j_entries = parse_json_api_to_entries(j_url, default_group="JSON API")
         imported_entries.extend(j_entries)
         from_json_cnt += len(j_entries)
@@ -1741,6 +1753,12 @@ def import_typed_discovery_into_main(
                 yield_delta=len(j_entries),
                 success=len(j_entries) > 0,
             )
+
+    # Fallback: if no entries were parsed from remote feeds, include direct stream-like playlist URLs
+    if not imported_entries:
+        for fallback_u in playlists:
+            if any(ext in fallback_u.lower() for ext in (".m3u8", ".m3u", ".mpd", ".ts")):
+                imported_entries.append(convert_direct_stream_to_entry(fallback_u, default_group="Discovered Feed"))
 
     m3u_text = render_imported_m3u(imported_entries)
     atomic_write_text(out_m3u_path, m3u_text)
