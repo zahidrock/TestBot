@@ -31,9 +31,6 @@ on:
 permissions:
   contents: write
 
-# One pipeline run at a time. Both jobs rewrite the same state files
-# (source_rotation_state.json, source_history.json, ...), so parallel runs
-# would cause rebase/push conflicts.
 concurrency:
   group: iptv-pipeline-${{ github.ref }}
   cancel-in-progress: false
@@ -41,7 +38,6 @@ concurrency:
 env:
   PYTHONUNBUFFERED: "1"
   TZ: "UTC"
-  # Shared by verify_and_update and generate_reports (previously duplicated in both jobs)
   MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1500' }}
   BATCH_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '250' }}
   UPDATE_WORKERS: "12"
@@ -62,8 +58,6 @@ jobs:
     name: Discover Sources (Quota-Aware & Rotated)
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # FIX: previously only the 2-hour cron (and manual auto/discovery_only) started this job,
-    # so the 6-hour cron and update_only runs skipped it - and with it the update job.
     if: >-
       github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && inputs.run_mode != 'update_only')
@@ -85,12 +79,10 @@ jobs:
           RUN_UPDATE=false
 
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            # Manual: update only for "auto" (discovery_only stays discovery-only)
             if [ "$MODE" = "auto" ]; then
               RUN_UPDATE=true
             fi
           elif [ "$SCHED" = "30 */6 * * *" ]; then
-            # Scheduled: the 6-hour cron also verifies and rebuilds playlists
             RUN_UPDATE=true
           fi
 
@@ -214,7 +206,7 @@ jobs:
       - name: Checkpoint SQLite databases and package scraper-learning state
         run: |-
           python - <<'PY'
-          import glob, os, shutil, sqlite3, tarfile
+          import glob, shutil, sqlite3, tarfile
           from pathlib import Path
 
           stage_dir = Path(".state_transfer_stage")
@@ -222,7 +214,6 @@ jobs:
               shutil.rmtree(stage_dir)
           stage_dir.mkdir(parents=True, exist_ok=True)
 
-          # Safely checkpoint all SQLite databases into staged copies
           db_files = []
           for pat in ("*.db", "*.sqlite", "*.sqlite3"):
               db_files.extend(glob.glob(pat))
@@ -262,7 +253,7 @@ jobs:
               "README.md",
               "verify_state.json",
               "verified_pool.json",
-            ]
+          ]
           for fname in state_files:
               p = Path(fname)
               if p.exists() and p.is_file():
@@ -336,7 +327,31 @@ jobs:
 
       - name: Restore SQLite databases and scraper-learning state safely
         run: |-
-          python .github/scripts/restore_state.py
+          python - <<'PY'
+          import shutil, tarfile
+          from pathlib import Path
+
+          bundle_path = Path(".artifact_in/discovery_state_bundle.tar.gz")
+          extract_dir = Path(".artifact_extracted")
+          if not bundle_path.exists():
+              print("No discovery_state_bundle.tar.gz found; skipping restore.")
+              raise SystemExit(0)
+          if extract_dir.exists():
+              shutil.rmtree(extract_dir)
+          extract_dir.mkdir(parents=True, exist_ok=True)
+          with tarfile.open(bundle_path, "r:gz") as tar:
+              tar.extractall(path=extract_dir)
+          state_src = extract_dir / "state"
+          if state_src.exists():
+              restored = 0
+              for item in state_src.iterdir():
+                  if item.is_file():
+                      shutil.copy2(item, Path(item.name))
+                      restored += 1
+                      print(f"Restored: {item.name}")
+              print(f"Restored {restored} file(s).")
+          shutil.rmtree(extract_dir, ignore_errors=True)
+          PY
 
       - name: Create pre-update backup of playlists
         run: |-
@@ -413,9 +428,12 @@ jobs:
         run: |-
           python - <<'PY'
           import auto_update
-          removed = auto_update.prune_large_json_files()
-          for fname, count in removed.items():
-              print(f'Pruned {fname}: removed {count} entries')
+          if hasattr(auto_update, "prune_large_json_files"):
+              removed = auto_update.prune_large_json_files()
+              for fname, count in removed.items():
+                  print(f'Pruned {fname}: removed {count} entries')
+          else:
+              print("prune_large_json_files not present; skipping.")
           PY
 
       - name: Clean temp files before commit
@@ -441,8 +459,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     needs: discover
-    # Only when verify_and_update is NOT running; otherwise both jobs would run
-    # auto_update.py in parallel and race on git push.
     if: >-
       always() && !cancelled() &&
       needs.discover.result == 'success' &&
@@ -474,7 +490,31 @@ jobs:
 
       - name: Restore SQLite databases and scraper-learning state safely
         run: |-
-          python .github/scripts/restore_state.py
+          python - <<'PY'
+          import shutil, tarfile
+          from pathlib import Path
+
+          bundle_path = Path(".artifact_in/discovery_state_bundle.tar.gz")
+          extract_dir = Path(".artifact_extracted")
+          if not bundle_path.exists():
+              print("No discovery_state_bundle.tar.gz found; skipping restore.")
+              raise SystemExit(0)
+          if extract_dir.exists():
+              shutil.rmtree(extract_dir)
+          extract_dir.mkdir(parents=True, exist_ok=True)
+          with tarfile.open(bundle_path, "r:gz") as tar:
+              tar.extractall(path=extract_dir)
+          state_src = extract_dir / "state"
+          if state_src.exists():
+              restored = 0
+              for item in state_src.iterdir():
+                  if item.is_file():
+                      shutil.copy2(item, Path(item.name))
+                      restored += 1
+                      print(f"Restored: {item.name}")
+              print(f"Restored {restored} file(s).")
+          shutil.rmtree(extract_dir, ignore_errors=True)
+          PY
 
       - name: Run generate-only mode (skip verification, use verified cache)
         id: generator
