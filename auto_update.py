@@ -1,4 +1,3 @@
-FAST_PREMIUM_VERIFIED_COUNT = int(os.getenv("FAST_PREMIUM_VERIFIED_COUNT", "349"))
 """
 TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.5 - Smart Channel Intelligence)
 """
@@ -26,6 +25,7 @@ from pathlib import Path
 import argparse
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
+FAST_PREMIUM_VERIFIED_COUNT = int(os.getenv("FAST_PREMIUM_VERIFIED_COUNT", "349"))
 # Generate-only mode flag support (moved above ARG_PARSER to prevent NameError)
 GENERATE_ONLY = os.getenv("GENERATE_ONLY", "").lower() in ("true", "1", "yes")
 
