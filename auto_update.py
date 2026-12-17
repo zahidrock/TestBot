@@ -1,3 +1,4 @@
+FAST_PREMIUM_VERIFIED_COUNT = int(os.getenv("FAST_PREMIUM_VERIFIED_COUNT", "349"))
 """
 TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.5 - Smart Channel Intelligence)
 """
@@ -3678,12 +3679,19 @@ def build_all_bd_ott_playlist(
         ALL_BD_OTT_PLAYLIST_M3U.parent.mkdir(parents=True, exist_ok=True)
         ALL_BD_OTT_PLAYLIST_M3U.write_text(final_m3u_content, encoding="utf-8")
 
-    return {
+    stats = {
         "total": len(selected), "aynaott": tier_counts.get(0, 0), "jagobd": tier_counts.get(1, 0),
         "gpcdn": tier_counts.get(2, 0), "toffee": tier_counts.get(3, 0), "bioscope": tier_counts.get(4, 0),
         "bongo": tier_counts.get(5, 0), "tsports": tier_counts.get(6, 0), "rabbithole": tier_counts.get(7, 0),
         "other_bd_ott": tier_counts.get(8, 0),
     }
+    log(
+        f"All BD OTT playlist -> {output_path}: total={stats['total']} "
+        f"(aynaott={stats['aynaott']}, jagobd={stats['jagobd']}, gpcdn={stats['gpcdn']}, "
+        f"toffee={stats['toffee']}, bioscope={stats['bioscope']}, bongo={stats['bongo']}, "
+        f"tsports={stats['tsports']}, rabbithole={stats['rabbithole']}, other_bd_ott={stats['other_bd_ott']})"
+    )
+    return stats
 
 
 def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
