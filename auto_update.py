@@ -3,6 +3,7 @@ TestBot Unified Auto-Update & Intelligent IPTV Engine (V4.5 - Smart Channel Inte
 """
 from __future__ import annotations
 
+import argparse
 import difflib
 import ipaddress
 import json
@@ -10,7 +11,6 @@ import os
 import re
 import socket
 import ssl
-import tempfile
 import threading
 import time
 import urllib.error
@@ -18,18 +18,15 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import deque
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError, as_completed
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-import argparse
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 FAST_PREMIUM_VERIFIED_COUNT = int(os.getenv("FAST_PREMIUM_VERIFIED_COUNT", "349"))
-# Generate-only mode flag support (moved above ARG_PARSER to prevent NameError)
 GENERATE_ONLY = os.getenv("GENERATE_ONLY", "").lower() in ("true", "1", "yes")
 
-# CLI argument parsing (Improvement #1: configurable BATCH_SIZE and mode flags)
 ARG_PARSER = argparse.ArgumentParser(
     description="TestBot Unified Auto-Update & Intelligent IPTV Engine"
 )
@@ -51,7 +48,7 @@ ARG_PARSER.add_argument(
     default=GENERATE_ONLY,
     help="Skip verification and generate playlists from verified cache only",
 )
-ARGS = ARG_PARSER.parse_args()
+ARGS, _UNKNOWN_ARGS = ARG_PARSER.parse_known_args()
 
 # Core State & Output Paths
 DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
@@ -71,7 +68,6 @@ DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json
 ROTATION_STATE_JSON = Path(os.getenv("SOURCE_ROTATION_STATE_JSON", "source_rotation_state.json"))
 REGRESSION_REPORT_JSON = Path(os.getenv("REGRESSION_REPORT_JSON", "regression_report.json"))
 
-# Process exit codes (GitHub Actions treats any non-zero code as a failed step)
 EXIT_OK = 0
 EXIT_REGRESSION_FAILED = 2
 
@@ -94,18 +90,18 @@ VERIFIED_POOL_JSON = Path(os.getenv("VERIFIED_POOL_JSON", "verified_pool.json"))
 MIN_KEEP_RATIO = float(os.getenv("MIN_KEEP_RATIO", "0.75"))
 MIN_IDENTITY_KEEP_RATIO = float(os.getenv("MIN_IDENTITY_KEEP_RATIO", "0.70"))
 MIN_CATEGORY_KEEP_RATIO = float(os.getenv("MIN_CATEGORY_KEEP_RATIO", "0.65"))
-HTTP_TIMEOUT = max(3.0, min(20.0, float(os.getenv("HTTP_TIMEOUT", "3.0"))))
-MAX_WORKERS = max(4, min(24, int(os.getenv("UPDATE_WORKERS", "12"))))
+HTTP_TIMEOUT = max(2.0, min(15.0, float(os.getenv("HTTP_TIMEOUT", "3.0"))))
+MAX_WORKERS = max(4, min(32, int(os.getenv("UPDATE_WORKERS", "16"))))
 MAX_VERIFY_STREAMS = max(20, min(5000, int(os.getenv("MAX_VERIFY_STREAMS", "2000"))))
 HOST_FAILURE_THRESHOLD = max(2, int(os.getenv("HOST_FAILURE_THRESHOLD", "4")))
-RATE_LIMIT_COOLDOWN_SEC = max(5.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "15.0")))
+RATE_LIMIT_COOLDOWN_SEC = max(3.0, float(os.getenv("RATE_LIMIT_COOLDOWN_SEC", "10.0")))
 MAX_BACKUPS_PER_CHANNEL = max(1, min(9, int(os.getenv("MAX_BACKUPS_PER_CHANNEL", "5"))))
 CHANNEL_FAIL_THRESHOLD = max(1, min(10, int(os.getenv("CHANNEL_FAIL_THRESHOLD", "3"))))
 MAX_HISTORY_EVENTS_PER_CHANNEL = max(5, int(os.getenv("MAX_HISTORY_EVENTS_PER_CHANNEL", "25")))
 MAX_UPTIME_HISTORY_LEN = max(10, min(200, int(os.getenv("MAX_UPTIME_HISTORY_LEN", "50"))))
 
 VERIFIED_POOL_TTL_SEC = max(3600, int(os.getenv("VERIFIED_POOL_TTL_SEC", str(72 * 3600))))
-ROTATION_BATCH_SIZE = max(10, int(os.getenv("ROTATION_BATCH_SIZE", "45")))
+ROTATION_BATCH_SIZE = max(10, int(os.getenv("ROTATION_BATCH_SIZE", "35")))
 BATCH_SIZE = max(50, min(500, int(os.getenv("BATCH_SIZE", "250"))))
 FAILED_RETEST_QUOTA = max(5, int(os.getenv("FAILED_RETEST_QUOTA", "15")))
 
@@ -119,13 +115,13 @@ FAIR_PROBE_MAX_WEIGHT = max(1, min(8, int(os.getenv("FAIR_PROBE_MAX_WEIGHT", "4"
 
 RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC", str(24 * 3600))))
 
-CONNECT_TIMEOUT = max(1.0, min(8.0, float(os.getenv("CONNECT_TIMEOUT", "2.0"))))
-READ_TIMEOUT = max(1.0, min(10.0, float(os.getenv("READ_TIMEOUT", "3.5"))))
-TOTAL_TIMEOUT = max(2.0, min(20.0, float(os.getenv("TOTAL_TIMEOUT", "5.0"))))
-MAX_PIPELINE_RUNTIME_SEC = max(120, int(os.getenv("MAX_PIPELINE_RUNTIME_SEC", "1320")))  # 22m guard before 30m step timeout
-MAX_RETRIES = max(0, min(5, int(os.getenv("MAX_RETRIES", "1"))))
+CONNECT_TIMEOUT = max(1.0, min(6.0, float(os.getenv("CONNECT_TIMEOUT", "1.8"))))
+READ_TIMEOUT = max(1.0, min(8.0, float(os.getenv("READ_TIMEOUT", "2.5"))))
+TOTAL_TIMEOUT = max(2.0, min(12.0, float(os.getenv("TOTAL_TIMEOUT", "4.0"))))
+MAX_PIPELINE_RUNTIME_SEC = max(120, min(1680, int(os.getenv("MAX_PIPELINE_RUNTIME_SEC", "1200"))))  # 20m guard
+MAX_RETRIES = max(0, min(3, int(os.getenv("MAX_RETRIES", "1"))))
 RETRY_CODES = {int(c) for c in os.getenv("RETRY_CODES", "429,502,503,504").split(",") if c.strip()}
-DEFAULT_MAX_WORKERS = max(4, min(50, int(os.getenv("UPDATE_WORKERS", "12"))))
+DEFAULT_MAX_WORKERS = max(4, min(50, int(os.getenv("UPDATE_WORKERS", "16"))))
 
 FAST_PREMIUM_BRANDS: Set[str] = {
     "pluto tv", "tubi", "roku channel", "samsung tv plus", "viacom", "cbs news",
@@ -395,14 +391,14 @@ def format_utc_timestamp(ts: int) -> str:
 
 def atomic_write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
     tmp_path.write_text(content, encoding="utf-8")
     os.replace(tmp_path, path)
 
 
 def atomic_write_bytes(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
     tmp_path.write_bytes(data)
     os.replace(tmp_path, path)
 
@@ -817,57 +813,44 @@ def fair_order_candidates(
 
 
 # =====================================================================
-# State persistence & progress helpers
+# State persistence & progress helpers (Batched in-memory updates)
 # =====================================================================
 def load_verify_progress() -> Dict[str, Any]:
     if VERIFY_STATE_JSON.exists():
         progress = load_json_dict(VERIFY_STATE_JSON)
         if isinstance(progress, dict) and progress.get("_version") in (1, 2):
+            progress.setdefault("items", {})
+            if not isinstance(progress["items"], dict):
+                progress["items"] = {}
             return progress
     return {"cursor": 0, "total_verified": 0, "last_batch_at": 0, "_version": 2, "items": {}}
 
 
-def load_verification_items() -> Dict[str, Dict[str, Any]]:
-    if VERIFY_STATE_JSON.exists():
-        progress = load_json_dict(VERIFY_STATE_JSON)
-        if isinstance(progress, dict) and progress.get("_version") == 2:
-            return progress.get("items", {})
+def load_verification_items(progress: Optional[Dict[str, Any]] = None) -> Dict[str, Dict[str, Any]]:
+    prog = progress if isinstance(progress, dict) else load_verify_progress()
+    if prog.get("_version") == 2 and isinstance(prog.get("items"), dict):
+        return prog["items"]
     return {}
 
 
-def record_verification_item(norm_url: str, status: str, now_ts: int,
-                             fail_count: int = 0, last_error: str = "",
-                             meta: Optional[Dict[str, Any]] = None) -> None:
-    if VERIFY_STATE_JSON.exists():
-        progress = load_json_dict(VERIFY_STATE_JSON)
-    else:
-        progress = {"_version": 2, "cursor": 0, "total_verified": 0, "last_batch_at": 0, "items": {}}
-    if progress.get("_version") != 2:
-        progress["_version"] = 2
-    if "items" not in progress or not isinstance(progress["items"], dict):
-        progress["items"] = {}
-    progress["items"][norm_url] = {
+def record_verification_item_in_memory(
+    items_map: Dict[str, Dict[str, Any]],
+    norm_url: str,
+    status: str,
+    now_ts: int,
+    fail_count: int = 0,
+    last_error: str = "",
+    meta: Optional[Dict[str, Any]] = None,
+) -> None:
+    if not norm_url:
+        return
+    items_map[norm_url] = {
         "status": status,
         "last_checked_at": now_ts,
         "fail_count": fail_count,
         "last_error": last_error,
-        "meta": meta or {}
+        "meta": meta or {},
     }
-    atomic_write_json(VERIFY_STATE_JSON, progress)
-
-
-def save_verify_progress(cursor: int, probe_map: Dict[str, Tuple[bool, float]],
-                         total_verified: int, now_ts: int,
-                         items: Optional[Dict[str, Dict[str, Any]]] = None) -> None:
-    progress: Dict[str, Any] = {
-        "_version": 2,
-        "cursor": cursor,
-        "total_verified": total_verified,
-        "last_batch_at": now_ts,
-        "probe_map": {str(k): list(v) for k, v in probe_map.items()},
-        "items": items or {},
-    }
-    atomic_write_json(VERIFY_STATE_JSON, progress)
 
 
 def load_verified_cache(norm_url: Optional[str] = None) -> Tuple[Dict[str, Dict[str, Any]], Optional[Dict[str, Any]]]:
@@ -886,57 +869,6 @@ def load_verified_cache(norm_url: Optional[str] = None) -> Tuple[Dict[str, Dict[
                 else:
                     entry = {"status": "expired", "action": "re-verify", "url": norm_url}
     return cache, entry
-
-
-def save_verified_cache_entries(probe_slice: List[Dict[str, str]],
-                                probe_map: Dict[str, Tuple[bool, float]],
-                                verified_pool: Dict[str, Dict[str, Any]],
-                                now_ts: int,
-                                ttl_sec: int) -> None:
-    cache, _ = load_verified_cache()
-
-    for it in probe_slice:
-        url = it["url"]
-        normalized = normalize_url(url)
-        if not normalized:
-            continue
-
-        cached = cache.get(normalized)
-        if cached:
-            verified_until = cached.get("verified_until", 0)
-            if verified_until > now_ts:
-                continue
-
-        ok, _latency = probe_map.get(url, (False, 999.0))
-        if ok:
-            cache[normalized] = {
-                "last_good": now_ts,
-                "verified_until": now_ts + ttl_sec,
-                "source_url": it.get("source_url", url),
-                "group": it.get("group", "Uncategorized"),
-                "title": it.get("title", ""),
-            }
-        else:
-            if cached and not cached.get("last_good"):
-                cached["last_good"] = now_ts
-
-    cutoff = now_ts - VERIFIED_POOL_TTL_SEC
-    recent_cutoff = now_ts - (ttl_sec * 3)
-    cache = {k: v for k, v in cache.items()
-             if v.get("verified_until", 0) > cutoff
-             and v.get("last_good", 0) > recent_cutoff}
-
-    atomic_write_json(VERIFIED_POOL_JSON, cache)
-
-
-def save_verify_state(cursor: int, total_verified: int, now_ts: int) -> None:
-    state: Dict[str, Any] = {
-        "_version": 1,
-        "cursor": cursor,
-        "total_verified": total_verified,
-        "last_updated": now_ts,
-    }
-    atomic_write_json(VERIFY_STATE_JSON, state)
 
 
 def normalize_url_for_dedup(raw_u: str) -> str:
@@ -961,13 +893,18 @@ def normalize_url_for_dedup(raw_u: str) -> str:
     return urllib.parse.urlunparse((scheme, hostname, path, parsed.params, clean_query, ""))
 
 
-def is_url_in_cooldown(norm_url: str, cooldown_sec: int = 12 * 3600, force: bool = False) -> bool:
-    if force:
+def is_url_in_cooldown(
+    norm_url: str,
+    cooldown_sec: int = 12 * 3600,
+    force: bool = False,
+    cache_snapshot: Optional[Dict[str, Dict[str, Any]]] = None,
+) -> bool:
+    if force or not norm_url:
         return False
-    cache, _ = load_verified_cache()
-    if norm_url in cache:
-        entry = cache[norm_url]
-        verified_until = entry.get("verified_until", 0)
+    cache = cache_snapshot if isinstance(cache_snapshot, dict) else load_verified_cache()[0]
+    entry = cache.get(norm_url)
+    if isinstance(entry, dict):
+        verified_until = int(entry.get("verified_until", 0) or 0)
         if verified_until > time.time():
             return True
     return False
@@ -2210,7 +2147,10 @@ def record_source_failure_outcome(
 
 
 def partition_sources_by_schedule(
-    candidate_sources: Iterable[str], state_data: Dict[str, Any], now_ts: Optional[int] = None,
+    candidate_sources: Iterable[str],
+    state_data: Dict[str, Any],
+    now_ts: Optional[int] = None,
+    verified_cache_snapshot: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     ts = int(now_ts if now_ts is not None else time.time())
     sources_map = state_data.get("sources") or {}
@@ -2245,7 +2185,7 @@ def partition_sources_by_schedule(
     deduplicated_due_probes: List[Tuple[int, str]] = []
     for score, url in due_probes:
         norm = normalize_url_for_dedup(url)
-        if not norm or is_url_in_cooldown(norm, cooldown_sec=STALE_SOURCE_AGE_SEC, force=ARGS.force) or norm in seen_norm:
+        if not norm or is_url_in_cooldown(norm, cooldown_sec=STALE_SOURCE_AGE_SEC, force=ARGS.force, cache_snapshot=verified_cache_snapshot) or norm in seen_norm:
             continue
         seen_norm.add(norm)
         deduplicated_due_probes.append((score, url))
@@ -2334,7 +2274,7 @@ class RuntimeGuardState:
         with self.lock:
             now = time.monotonic()
             if self.rate_limit_until > now:
-                sleep_for = min(10.0, self.rate_limit_until - now)
+                sleep_for = min(5.0, self.rate_limit_until - now)
         if sleep_for > 0:
             time.sleep(sleep_for)
 
@@ -2342,7 +2282,7 @@ class RuntimeGuardState:
         cooldown = RATE_LIMIT_COOLDOWN_SEC
         if retry_after_header:
             try:
-                cooldown = max(2.0, min(60.0, float(retry_after_header.strip())))
+                cooldown = max(2.0, min(30.0, float(retry_after_header.strip())))
             except ValueError:
                 pass
         host = self._host_of(url)
@@ -2372,7 +2312,7 @@ class RuntimeGuardState:
 
 
 GUARD = RuntimeGuardState()
-_DNS_PIN_LOCK = threading.Lock()
+_TLS_PIN_STATE = threading.local()
 
 
 def _is_forbidden_ip(ip_obj: ipaddress._BaseAddress) -> bool:
@@ -2429,14 +2369,37 @@ def _validate_url_ssrf(url: str) -> str:
 
 
 class _SSRFSafeRedirectHandler(urllib.request.HTTPRedirectHandler):
-    max_redirections = 5
+    max_redirections = 4
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         abs_newurl = urllib.parse.urljoin(req.full_url, newurl)
-        safe_target, _ = _resolve_and_validate_ssrf(abs_newurl)
-        if not safe_target:
+        safe_target, pinned_ips = _resolve_and_validate_ssrf(abs_newurl)
+        if not safe_target or not pinned_ips:
             raise urllib.error.URLError(f"SSRF blocked redirect target: {abs_newurl}")
+        parsed_t = safe_urlparse(safe_target)
+        if parsed_t and parsed_t.hostname:
+            pin_map = getattr(_TLS_PIN_STATE, "pin_map", None)
+            if isinstance(pin_map, dict):
+                pin_map[parsed_t.hostname.lower()] = pinned_ips[0]
         return super().redirect_request(req, fp, code, msg, headers, safe_target)
+
+
+_ORIG_CREATE_CONNECTION = socket.create_connection
+
+
+def _thread_aware_create_connection(address, *args, **kwargs):
+    host, port = address
+    host_l = str(host).lower()
+    pin_map = getattr(_TLS_PIN_STATE, "pin_map", None)
+    if isinstance(pin_map, dict) and host_l in pin_map:
+        return _ORIG_CREATE_CONNECTION((pin_map[host_l], port), *args, **kwargs)
+    _, hop_ips = _resolve_and_validate_ssrf(f"http://{host_l}:{port}/")
+    if not hop_ips:
+        raise urllib.error.URLError(f"SSRF blocked socket connection to {host}:{port}")
+    return _ORIG_CREATE_CONNECTION((hop_ips[0], port), *args, **kwargs)
+
+
+socket.create_connection = _thread_aware_create_connection
 
 
 def _ssrf_safe_urlopen(req: urllib.request.Request, timeout: float, ssl_ctx: ssl.SSLContext):
@@ -2446,26 +2409,17 @@ def _ssrf_safe_urlopen(req: urllib.request.Request, timeout: float, ssl_ctx: ssl
         raise urllib.error.URLError(f"SSRF blocked request URL: {target_url}")
     parsed = safe_urlparse(safe_u)
     orig_host = (parsed.hostname or "").lower() if parsed else ""
-    pinned_ip = pinned_ips[0]
     opener = urllib.request.build_opener(_SSRFSafeRedirectHandler(), urllib.request.HTTPSHandler(context=ssl_ctx))
 
-    with _DNS_PIN_LOCK:
-        orig_create_connection = socket.create_connection
-
-        def _pinned_create_connection(address, *args, **kwargs):
-            host, port = address
-            if str(host).lower() == orig_host:
-                return orig_create_connection((pinned_ip, port), *args, **kwargs)
-            _, hop_ips = _resolve_and_validate_ssrf(f"http://{host}:{port}/")
-            if not hop_ips:
-                raise urllib.error.URLError(f"SSRF blocked socket connection to {host}:{port}")
-            return orig_create_connection((hop_ips[0], port), *args, **kwargs)
-
-        socket.create_connection = _pinned_create_connection
-        try:
-            return opener.open(req, timeout=timeout)
-        finally:
-            socket.create_connection = orig_create_connection
+    prev_pin_map = getattr(_TLS_PIN_STATE, "pin_map", None)
+    _TLS_PIN_STATE.pin_map = {orig_host: pinned_ips[0]} if orig_host else {}
+    try:
+        return opener.open(req, timeout=timeout)
+    finally:
+        if prev_pin_map is not None:
+            _TLS_PIN_STATE.pin_map = prev_pin_map
+        else:
+            _TLS_PIN_STATE.pin_map = None
 
 
 def http_get(
@@ -2481,31 +2435,32 @@ def http_get(
 
     GUARD.wait_if_rate_limited()
     headers = get_headers_for_url(url, referer=referer)
+    eff_timeout = max(1.0, min(float(total_timeout), float(connect_timeout) + float(read_timeout) + 1.5))
 
     try:
         req = urllib.request.Request(url, headers=headers, method="GET")
-        with _ssrf_safe_urlopen(req, timeout=total_timeout, ssl_ctx=SSL_CTX) as resp:
+        with _ssrf_safe_urlopen(req, timeout=eff_timeout, ssl_ctx=SSL_CTX) as resp:
             status = int(getattr(resp, "status", 200) or 200)
             final_url = resp.geturl() or url
             if not _validate_url_ssrf(final_url):
                 return 0, {}, b"", url
             hdrs = {str(k).lower(): str(v) for k, v in (resp.headers.items() if resp.headers else [])}
-            data = resp.read(max_bytes) if max_bytes > 0 else resp.read()
+            data = resp.read(max_bytes) if max_bytes > 0 else resp.read(2_000_000)
             if status == 429:
                 GUARD.record_http_429(final_url or url, hdrs.get("retry-after", ""))
                 if MAX_RETRIES > 0:
                     retry_after = hdrs.get("retry-after")
                     retry_sec = int(retry_after) if retry_after and retry_after.isdigit() else 1
-                    time.sleep(min(retry_sec, 10))
+                    time.sleep(min(retry_sec, 3))
                     try:
                         req2 = urllib.request.Request(url, headers=headers, method="GET")
-                        with _ssrf_safe_urlopen(req2, timeout=total_timeout, ssl_ctx=SSL_CTX) as resp2:
+                        with _ssrf_safe_urlopen(req2, timeout=min(eff_timeout, 3.0), ssl_ctx=SSL_CTX) as resp2:
                             status2 = int(getattr(resp2, "status", 200) or 200)
                             final_url2 = resp2.geturl() or url
                             if not _validate_url_ssrf(final_url2):
                                 return 0, {}, b"", url
                             hdrs2 = {str(k).lower(): str(v) for k, v in (resp2.headers.items() if resp2.headers else [])}
-                            data2 = resp2.read(max_bytes) if max_bytes > 0 else resp2.read()
+                            data2 = resp2.read(max_bytes) if max_bytes > 0 else resp2.read(2_000_000)
                             GUARD.record_success(final_url2 or url)
                             return status2, hdrs2, data2 or b"", final_url2
                     except Exception:
@@ -2568,8 +2523,8 @@ def stage_accessibility_check(
     latency_ms = int((time.monotonic() - t0) * 1000)
 
     if st not in (200, 206):
-        if st in RETRY_CODES and MAX_RETRIES > 0:
-            st, hdrs, data, final_url = http_get(url, max_bytes=262144, connect_timeout=connect_timeout, read_timeout=read_timeout, total_timeout=total_timeout)
+        if st in RETRY_CODES and MAX_RETRIES > 0 and not GUARD.is_host_blocked(url):
+            st, hdrs, data, final_url = http_get(url, max_bytes=262144, connect_timeout=connect_timeout, read_timeout=read_timeout, total_timeout=min(total_timeout, 3.0))
             latency_ms = int((time.monotonic() - t0) * 1000)
         if st not in (200, 206):
             return False, hdrs, b"", final_url or url, latency_ms, f"http_{st}" if st else "network_unreachable"
@@ -2731,7 +2686,7 @@ def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[b
         next_is_variant = False
 
     for seg in segments[:2]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=32768, referer=manifest_url, total_timeout=min(TOTAL_TIMEOUT, 4.0))
+        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=32768, referer=manifest_url, total_timeout=min(TOTAL_TIMEOUT, 3.0))
         if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
             ok_seg, seg_rsn = is_valid_media_segment(seg_bytes, hdrs)
             if ok_seg:
@@ -2739,7 +2694,7 @@ def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[b
 
     if depth < 1:
         for var in variants[:2]:
-            st, hdrs, var_bytes, final_var = http_get(var, max_bytes=131072, referer=manifest_url, total_timeout=min(TOTAL_TIMEOUT, 4.0))
+            st, hdrs, var_bytes, final_var = http_get(var, max_bytes=131072, referer=manifest_url, total_timeout=min(TOTAL_TIMEOUT, 3.0))
             if st in (200, 206) and not is_empty_or_tiny_response(var_bytes, min_bytes=16):
                 var_txt = var_bytes.decode("utf-8", errors="ignore")
                 is_exp, _ = detect_expired_stream(final_var or var, var_txt, hdrs)
@@ -2790,7 +2745,7 @@ def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
             break
 
     for seg in seg_urls[:3]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, referer=mpd_url)
+        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, referer=mpd_url, total_timeout=min(TOTAL_TIMEOUT, 3.0))
         if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
             ok_seg, _ = is_valid_media_segment(seg_bytes, hdrs)
             if ok_seg:
@@ -2840,6 +2795,9 @@ def evaluate_candidate_pipeline(item: Dict[str, str], stream_stats: Dict[str, An
     if not url_ok:
         return False, None, f"stage_url_validation:{url_rsn}"
 
+    if GUARD.is_host_blocked(valid_url):
+        return False, None, "stage_accessibility:host_blocked"
+
     acc_ok, hdrs, data, final_url, latency_ms, acc_rsn = stage_accessibility_check(valid_url)
     if not acc_ok:
         return False, None, f"stage_accessibility:{acc_rsn}"
@@ -2879,7 +2837,7 @@ def evaluate_candidate_pipeline(item: Dict[str, str], stream_stats: Dict[str, An
 
 
 def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple[bool, List[Dict[str, str]], str]:
-    st, hdrs, data, final_url = http_get(feed_url, max_bytes=2_000_000)
+    st, hdrs, data, final_url = http_get(feed_url, max_bytes=2_000_000, total_timeout=5.0)
     if st not in (200, 206):
         return False, [], f"http_{st}" if st else "network_error"
     if is_empty_or_tiny_response(data, min_bytes=7):
@@ -2934,10 +2892,12 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
     return True, items, "feed_ok"
 
 
-def _extract_json_stream_items(obj: Any, base_url: str, out: List[Tuple[str, str, str]]) -> None:
+def _extract_json_stream_items(obj: Any, base_url: str, out: List[Tuple[str, str, str]], depth: int = 0) -> None:
+    if depth > 6:
+        return
     if isinstance(obj, list):
-        for item in obj:
-            _extract_json_stream_items(item, base_url, out)
+        for item in obj[:2000]:
+            _extract_json_stream_items(item, base_url, out, depth + 1)
     elif isinstance(obj, dict):
         name = str(obj.get("name") or obj.get("title") or obj.get("tvg_name") or obj.get("channel_name") or "").strip()
         group = str(obj.get("group") or obj.get("category") or obj.get("group_title") or "JSON API").strip()
@@ -2949,11 +2909,11 @@ def _extract_json_stream_items(obj: Any, base_url: str, out: List[Tuple[str, str
                     out.append((name, group, u))
         for val in obj.values():
             if isinstance(val, (dict, list)):
-                _extract_json_stream_items(val, base_url, out)
+                _extract_json_stream_items(val, base_url, out, depth + 1)
 
 
 def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tuple[bool, List[Dict[str, str]], str]:
-    st, hdrs, data, final_url = http_get(api_url, max_bytes=2_000_000)
+    st, hdrs, data, final_url = http_get(api_url, max_bytes=2_000_000, total_timeout=5.0)
     if st not in (200, 206):
         return False, [], f"http_{st}" if st else "network_error"
     if is_empty_or_tiny_response(data, min_bytes=2):
@@ -2968,7 +2928,7 @@ def _parse_json_api_items(api_url: str, default_group: str = "JSON API") -> Tupl
         parsed = json.loads(txt)
         _extract_json_stream_items(parsed, final_url or api_url, raw_hits)
     except Exception:
-        for m in URL_RE.findall(txt):
+        for m in URL_RE.findall(txt)[:1000]:
             u = clean_url(m, final_url or api_url)
             if u and any(ext in u.lower() for ext in (".m3u8", ".mpd", ".ts")):
                 raw_hits.append(("", default_group, u))
@@ -3033,11 +2993,15 @@ def update_long_term_source_history(
 
 
 # =====================================================================
-# STAGE 1: DISCOVERED INGESTION
+# STAGE 1: DISCOVERED INGESTION (Parallel feed fetching)
 # =====================================================================
 def ingest_discovered_candidates(
-    discovery_data: Dict[str, Any], synth_data: Dict[str, Any],
-    history_data: Dict[str, Any], failure_state: Dict[str, Any], now_ts: int,
+    discovery_data: Dict[str, Any],
+    synth_data: Dict[str, Any],
+    history_data: Dict[str, Any],
+    failure_state: Dict[str, Any],
+    now_ts: int,
+    verified_cache_snapshot: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Tuple[List[Dict[str, str]], Dict[str, Dict[str, Any]], Dict[str, Any]]:
     expanded_discovery = expand_multi_source_discovery(discovery_data)
     hist_sources = history_data.get("sources") if isinstance(history_data.get("sources"), dict) else {}
@@ -3050,9 +3014,9 @@ def ingest_discovered_candidates(
     raw_direct = sorted({clean_url(str(u)) for u in (expanded_discovery.get("direct_streams") or []) if clean_url(str(u))}, key=src_trust, reverse=True)
     raw_json_apis = sorted({clean_url(str(u)) for u in (expanded_discovery.get("json_api_streams") or []) if clean_url(str(u))}, key=src_trust, reverse=True)
 
-    sched_pl = partition_sources_by_schedule(raw_playlists, failure_state, now_ts=now_ts)
-    sched_dir = partition_sources_by_schedule(raw_direct, failure_state, now_ts=now_ts)
-    sched_api = partition_sources_by_schedule(raw_json_apis, failure_state, now_ts=now_ts)
+    sched_pl = partition_sources_by_schedule(raw_playlists, failure_state, now_ts=now_ts, verified_cache_snapshot=verified_cache_snapshot)
+    sched_dir = partition_sources_by_schedule(raw_direct, failure_state, now_ts=now_ts, verified_cache_snapshot=verified_cache_snapshot)
+    sched_api = partition_sources_by_schedule(raw_json_apis, failure_state, now_ts=now_ts, verified_cache_snapshot=verified_cache_snapshot)
 
     rot_pl = select_rotated_sources(sched_pl["active_sources"], failure_state, now_ts=now_ts, batch_size=ROTATION_BATCH_SIZE)
     rot_api = select_rotated_sources(sched_api["active_sources"], failure_state, now_ts=now_ts, batch_size=ROTATION_BATCH_SIZE)
@@ -3084,14 +3048,39 @@ def ingest_discovered_candidates(
             seen_urls.add(u)
             discovered_candidates.append(item)
 
-    for p_url in rot_pl["selected_sources"]:
-        ok, p_items, feed_rsn = _parse_m3u_feed_items(p_url, default_group="Bangla")
-        source_metrics[p_url] = {
-            "source_type": "playlist", "feed_ok": ok, "feed_reason": feed_rsn,
-            "extracted_urls": len(p_items), "playable_streams": 0, "allowed_category_matches": 0,
-        }
-        for it in p_items:
-            add_discovered(it)
+    pl_urls = list(rot_pl["selected_sources"])
+    api_urls = list(rot_api["selected_sources"])
+
+    if pl_urls or api_urls:
+        with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, 16)) as fpool:
+            pl_fmap = {fpool.submit(_parse_m3u_feed_items, p_url, "Bangla"): p_url for p_url in pl_urls}
+            api_fmap = {fpool.submit(_parse_json_api_items, j_url, "JSON API"): j_url for j_url in api_urls}
+
+            for fut in as_completed(pl_fmap, timeout=60):
+                p_url = pl_fmap[fut]
+                try:
+                    ok, p_items, feed_rsn = fut.result(timeout=8)
+                except Exception as exc:
+                    ok, p_items, feed_rsn = False, [], f"error:{type(exc).__name__}"
+                source_metrics[p_url] = {
+                    "source_type": "playlist", "feed_ok": ok, "feed_reason": feed_rsn,
+                    "extracted_urls": len(p_items), "playable_streams": 0, "allowed_category_matches": 0,
+                }
+                for it in p_items:
+                    add_discovered(it)
+
+            for fut in as_completed(api_fmap, timeout=60):
+                j_url = api_fmap[fut]
+                try:
+                    ok, j_items, api_rsn = fut.result(timeout=8)
+                except Exception as exc:
+                    ok, j_items, api_rsn = False, [], f"error:{type(exc).__name__}"
+                source_metrics[j_url] = {
+                    "source_type": "json_api_stream", "feed_ok": ok, "feed_reason": api_rsn,
+                    "extracted_urls": len(j_items), "playable_streams": 0, "allowed_category_matches": 0,
+                }
+                for it in j_items:
+                    add_discovered(it)
 
     for d_url in sched_dir["active_sources"]:
         source_metrics[d_url] = {
@@ -3099,15 +3088,6 @@ def ingest_discovered_candidates(
             "extracted_urls": 1, "playable_streams": 0, "allowed_category_matches": 0,
         }
         add_discovered({"name": "", "group": "Direct TS", "url": d_url, "source_url": d_url, "source_type": "direct_stream"})
-
-    for j_url in rot_api["selected_sources"]:
-        ok, j_items, api_rsn = _parse_json_api_items(j_url, default_group="JSON API")
-        source_metrics[j_url] = {
-            "source_type": "json_api_stream", "feed_ok": ok, "feed_reason": api_rsn,
-            "extracted_urls": len(j_items), "playable_streams": 0, "allowed_category_matches": 0,
-        }
-        for it in j_items:
-            add_discovered(it)
 
     endpoints_map = synth_data.get("endpoints") if isinstance(synth_data, dict) else {}
     if isinstance(endpoints_map, dict):
@@ -3978,10 +3958,13 @@ def run_automated_regression_tests(
 
 
 # =====================================================================
-# MAIN PIPELINE (Fixed all bugs, undefined vars, and early returns)
+# MAIN PIPELINE
 # =====================================================================
 def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
+    run_start_mono = time.monotonic()
+    deadline_mono = run_start_mono + MAX_PIPELINE_RUNTIME_SEC
     now_ts = int(time.time())
+
     discovery_data = load_json_dict(DISCOVERED_SOURCES_JSON)
     verified_pool, _ = load_verified_cache()
     progress = load_verify_progress()
@@ -4003,14 +3986,18 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     previous_known_canonicals = {str(c.get("canonical_key")) for c in prev_channels if c.get("canonical_key")}
 
     discovered_candidates, source_health, schedule_summary = ingest_discovered_candidates(
-        discovery_data, synth_data, history_data, failure_state, now_ts
+        discovery_data,
+        synth_data,
+        history_data,
+        failure_state,
+        now_ts,
+        verified_cache_snapshot=verified_pool,
     )
 
-    # Calculate batch window
     cursor = int(progress.get("cursor", 0))
     if cursor >= len(discovered_candidates):
         cursor = 0
-    batch_size = ARGS.batch_size
+    batch_size = max(1, int(ARGS.batch_size))
     end_idx = min(cursor + batch_size, len(discovered_candidates))
     probe_slice = discovered_candidates[cursor:end_idx]
     next_cursor = end_idx
@@ -4031,7 +4018,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]] = {}
     stage_reject_counts: Dict[str, int] = {}
 
-    deadline_mono = time.monotonic() + MAX_PIPELINE_RUNTIME_SEC
     if probe_slice:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             fmap = {}
@@ -4039,20 +4025,30 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
                 if time.monotonic() >= deadline_mono:
                     log(f"Runtime guard reached ({MAX_PIPELINE_RUNTIME_SEC}s); stopping new task submissions.")
                     break
-                norm_url = normalize_url_for_dedup(item["url"])
-                if norm_url and is_url_in_cooldown(norm_url, cooldown_sec=VERIFIED_POOL_TTL_SEC, force=ARGS.force):
+                u_item = item.get("url", "")
+                if not u_item or u_item in fmap.values():
                     continue
-                fmap[pool.submit(evaluate_candidate_pipeline, item, stream_stats)] = item["url"]
-            for fut in as_completed(fmap):
-                u = fmap[fut]
-                remaining_sec = max(0.1, deadline_mono - time.monotonic())
-                try:
-                    pipeline_results[u] = fut.result(timeout=min(15.0, remaining_sec + 2.0))
-                except Exception as exc:
-                    pipeline_results[u] = (False, None, f"pipeline_error:{type(exc).__name__}")
-                if time.monotonic() >= deadline_mono:
-                    log("Runtime guard reached while draining futures; proceeding to save state & playlists.")
-                    break
+                norm_url = normalize_url_for_dedup(u_item)
+                if norm_url and is_url_in_cooldown(norm_url, cooldown_sec=VERIFIED_POOL_TTL_SEC, force=ARGS.force, cache_snapshot=verified_pool):
+                    continue
+                fmap[pool.submit(evaluate_candidate_pipeline, item, stream_stats)] = u_item
+
+            rem_total = max(0.5, deadline_mono - time.monotonic())
+            try:
+                for fut in as_completed(fmap, timeout=rem_total):
+                    u = fmap[fut]
+                    rem_item = max(0.1, deadline_mono - time.monotonic())
+                    try:
+                        pipeline_results[u] = fut.result(timeout=min(10.0, rem_item))
+                    except FuturesTimeoutError:
+                        pipeline_results[u] = (False, None, "stage_accessibility:future_timeout")
+                    except Exception as exc:
+                        pipeline_results[u] = (False, None, f"pipeline_error:{type(exc).__name__}")
+                    if time.monotonic() >= deadline_mono:
+                        log("Runtime guard reached while draining futures; proceeding to save state & playlists.")
+                        break
+            except FuturesTimeoutError:
+                log("Batch verification deadline reached; proceeding with completed results.")
 
     approved_channels: List[Dict[str, Any]] = []
     allowed_channels: List[Dict[str, Any]] = []
@@ -4060,7 +4056,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     latency_lookup: Dict[str, int] = {}
     stream_outcomes: Dict[str, bool] = {}
     auto_corrected_categories = 0
-    verify_items = load_verification_items()
+    verify_items = load_verification_items(progress)
     cooldown_window = VERIFIED_POOL_TTL_SEC
 
     for item in probe_slice:
@@ -4070,7 +4066,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         item_state = verify_items.get(norm_url, {})
 
         if not ARGS.force and item_state.get("status") == "verified":
-            if now_ts - item_state.get("last_checked_at", 0) < cooldown_window:
+            if now_ts - int(item_state.get("last_checked_at", 0) or 0) < cooldown_window:
                 continue
 
         is_approved, ch_obj, outcome_rsn = pipeline_results.get(u, (False, None, "not_evaluated"))
@@ -4078,16 +4074,25 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
 
         if not is_approved or not ch_obj:
             stage_reject_counts[outcome_rsn] = stage_reject_counts.get(outcome_rsn, 0) + 1
-            record_verification_item(
-                norm_url, status="failed", now_ts=now_ts,
-                fail_count=int(item_state.get("fail_count", 0)) + 1,
-                last_error=outcome_rsn, meta={"group": item.get("group", ""), "source_url": src_u},
+            record_verification_item_in_memory(
+                verify_items,
+                norm_url,
+                status="failed",
+                now_ts=now_ts,
+                fail_count=int(item_state.get("fail_count", 0) or 0) + 1,
+                last_error=outcome_rsn,
+                meta={"group": item.get("group", ""), "source_url": src_u},
             )
             continue
 
-        record_verification_item(
-            norm_url, status="verified", now_ts=now_ts, fail_count=0,
-            last_error="", meta={"group": ch_obj.get("group", ""), "name": ch_obj.get("name", "")},
+        record_verification_item_in_memory(
+            verify_items,
+            norm_url,
+            status="verified",
+            now_ts=now_ts,
+            fail_count=0,
+            last_error="",
+            meta={"group": ch_obj.get("group", ""), "name": ch_obj.get("name", "")},
         )
         approved_url = ch_obj["url"]
         app_norm_url = normalize_url_key(approved_url)
@@ -4096,6 +4101,9 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             "canonical_key": ch_obj.get("canonical_key"), "fail_streak": 0,
             "last_verified": now_ts, "last_fully_verified": now_ts,
             "verified_until": now_ts + VERIFIED_POOL_TTL_SEC,
+            "latency_ms": ch_obj.get("latency_ms", 999999),
+            "kind": ch_obj.get("kind", "media"),
+            "rank_score": ch_obj.get("rank_score", 50.0),
         }
 
         if approved_url in seen_approved:
@@ -4116,11 +4124,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             if src_u in source_health:
                 source_health[src_u]["allowed_category_matches"] += 1
 
-    # Save updated verify_state.json
+    progress["_version"] = 2
     progress["cursor"] = next_cursor
     progress["total_verified"] = len(approved_channels)
     progress["last_batch_at"] = now_ts
     progress["total_candidates"] = len(discovered_candidates)
+    progress["items"] = verify_items
     atomic_write_json(VERIFY_STATE_JSON, progress)
 
     for src_u, m in source_health.items():
@@ -4141,10 +4150,9 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     updated_stream_stats = updated_history.get("streams") if isinstance(updated_history.get("streams"), dict) else stream_stats
 
     stream_metrics = build_detailed_stream_metrics(final_approved, pipeline_results, updated_stream_stats, now_ts)
-    dashboard_data = update_historical_performance_dashboard(final_approved, recovery_queue_data, source_intel_data, now_ts, stream_metrics=stream_metrics)
+    update_historical_performance_dashboard(final_approved, recovery_queue_data, source_intel_data, now_ts, stream_metrics=stream_metrics)
     unique_canonicals = {str(ch.get("canonical_key") or resolve_canonical_channel(ch.get("name", ""), ch.get("url", ""))[0]) for ch in final_approved}
 
-    # Increment fail_streak for failed tested candidates & prune
     for item in probe_slice:
         u = item["url"]
         norm_u = normalize_url_key(u)
@@ -4156,7 +4164,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
 
     unique_keys = {str(ch.get("canonical_key")) for ch in final_approved}
     for norm_url, data in verified_pool.items():
-        if now_ts - data.get("last_verified", 0) < VERIFIED_POOL_TTL_SEC:
+        if now_ts - int(data.get("last_verified", 0) or 0) < VERIFIED_POOL_TTL_SEC:
             if str(data.get("canonical_key")) not in unique_keys:
                 final_approved.append({
                     "name": data.get("name", ""), "url": data.get("url", ""), "group": data.get("group", "General"),
@@ -4189,7 +4197,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
 
     new_m3u_text = render_master_m3u(final_approved, priority_names=custom_top_names)
     clean_prev_m3u_text = sanitize_m3u_text(prev_m3u_text, priority_names=custom_top_names) if prev_m3u_text else ""
-    guard_ok, guard_metrics = evaluate_smart_rollback_guard(clean_prev_m3u_text or prev_m3u_text, new_m3u_text)
+    guard_ok, _ = evaluate_smart_rollback_guard(clean_prev_m3u_text or prev_m3u_text, new_m3u_text)
 
     try:
         effective_m3u_text = new_m3u_text if guard_ok else (clean_prev_m3u_text or new_m3u_text)
@@ -4205,40 +4213,22 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         raise
 
     if not reg_ok:
-        log(f"Regression test FAILED -> {reg_report}")
         restore_published_state(pre_run_state)
         emit_ci_status(False, reg_report)
         return EXIT_REGRESSION_FAILED
 
-    atomic_write_text(LAST_GOOD_PLAYLIST_M3U, MASTER_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
+    if _count_m3u_entries(effective_m3u_text) > 0:
+        atomic_write_text(LAST_GOOD_PLAYLIST_M3U, effective_m3u_text)
+
     emit_ci_status(True, reg_report)
     log(
-        f"PIPELINE SUMMARY -> candidates={len(discovered_candidates)}, "
-        f"evaluated={len(probe_slice)}, next_cursor={next_cursor}, "
-        f"pool={len(verified_pool)}, rollback={'TRIGGERED' if not guard_ok else 'PASSED'}"
+        f"Done in {time.monotonic() - run_start_mono:.1f}s -> "
+        f"approved={len(approved_channels)}, total_playlist={_count_m3u_entries(effective_m3u_text)}"
     )
     return EXIT_OK
 
 
 def main() -> int:
-    if ARGS.generate_only:
-        log("Generate-only mode: building playlists from verified cache...")
-        verified_pool, _ = load_verified_cache()
-        channels = [
-            {
-                "name": v.get("name", ""), "url": v.get("url", ""),
-                "group": v.get("group", "General"), "canonical_key": v.get("canonical_key"),
-                "status": "APPROVED_CHANNEL", "latency_ms": v.get("latency_ms", 999999),
-                "kind": v.get("kind", "media"), "rank_score": v.get("rank_score", 50.0),
-            }
-            for v in verified_pool.values() if isinstance(v, dict) and v.get("url")
-        ]
-        m3u_text = render_master_m3u(channels)
-        atomic_write_text(MASTER_PLAYLIST_M3U, m3u_text)
-        build_custom_priority_playlist(m3u_text, output_path=CUSTOM_PLAYLIST_M3U)
-        build_all_bd_ott_playlist(m3u_text, output_path=ALL_BD_OTT_PLAYLIST_M3U)
-        log("Playlist generation from verified cache complete.")
-        return EXIT_OK
     return run_auto_update()
 
 
