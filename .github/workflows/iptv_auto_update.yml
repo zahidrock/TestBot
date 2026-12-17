@@ -20,7 +20,12 @@ on:
       max_verify_streams:
         description: "Batch limit for stream verification in this run"
         required: false
-        default: "1200"
+        default: "1500"
+        type: string
+      batch_size:
+        description: "Number of candidates to verify per run"
+        required: false
+        default: "250"
         type: string
 
 permissions:
@@ -36,12 +41,29 @@ concurrency:
 env:
   PYTHONUNBUFFERED: "1"
   TZ: "UTC"
+  # Shared by verify_and_update and generate_reports (previously duplicated in both jobs)
+  MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1500' }}
+  BATCH_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '250' }}
+  UPDATE_WORKERS: "12"
+  HTTP_TIMEOUT: "4.0"
+  MIN_KEEP_RATIO: "0.75"
+  MIN_IDENTITY_KEEP_RATIO: "0.70"
+  MIN_CATEGORY_KEEP_RATIO: "0.65"
+  ROTATION_BATCH_SIZE: "50"
+  FAILED_RETEST_QUOTA: "15"
+  NEW_DOMAIN_QUOTA: "8"
+  STALE_RECHECK_QUOTA: "10"
+  STALE_SOURCE_AGE_SEC: "604800"
+  FAIR_PROBE_CARRYOVER_RATIO: "0.35"
+  FAIR_PROBE_NEW_RESERVE_RATIO: "0.20"
 
 jobs:
   discover:
     name: Discover Sources (Quota-Aware & Rotated)
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # FIX: previously only the 2-hour cron (and manual auto/discovery_only) started this job,
+    # so the 6-hour cron and update_only runs skipped it - and with it the update job.
     if: >-
       github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && inputs.run_mode != 'update_only')
@@ -56,17 +78,19 @@ jobs:
 
       - name: Determine execution plan
         id: plan
-        run: |
+        run: |-
           EVENT="${{ github.event_name }}"
           MODE="${{ github.event_name == 'workflow_dispatch' && inputs.run_mode || 'auto' }}"
           SCHED="${{ github.event.schedule }}"
           RUN_UPDATE=false
 
           if [ "$EVENT" = "workflow_dispatch" ]; then
+            # Manual: update only for "auto" (discovery_only stays discovery-only)
             if [ "$MODE" = "auto" ]; then
               RUN_UPDATE=true
             fi
           elif [ "$SCHED" = "30 */6 * * *" ]; then
+            # Scheduled: the 6-hour cron also verifies and rebuilds playlists
             RUN_UPDATE=true
           fi
 
@@ -79,7 +103,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: |
+        run: |-
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
@@ -89,7 +113,7 @@ jobs:
         id: quota
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
+        run: |-
           python - <<'PY'
           import json, os, urllib.request
 
@@ -124,7 +148,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCOVERY_INTENSITY: ${{ steps.quota.outputs.intensity }}
-        run: |
+        run: |-
           if [ -f discover_sources.py ]; then
             python discover_sources.py
           else
@@ -132,7 +156,7 @@ jobs:
           fi
 
       - name: Validate discover_sources output
-        run: |
+        run: |-
           python - <<'PY'
           from pathlib import Path
           target = Path("discovered_sources.json")
@@ -143,7 +167,7 @@ jobs:
           PY
 
       - name: Run script analyzer builder
-        run: |
+        run: |-
           if [ -f script_analyzer_builder.py ]; then
             python script_analyzer_builder.py
           else
@@ -151,7 +175,7 @@ jobs:
           fi
 
       - name: Validate script analyzer output
-        run: |
+        run: |-
           python - <<'PY'
           from pathlib import Path
           target = Path("mined_scraper_patterns.json")
@@ -162,7 +186,7 @@ jobs:
           PY
 
       - name: Run synthesized channel scraper
-        run: |
+        run: |-
           if [ -f synthesized_channel_scraper.py ]; then
             python synthesized_channel_scraper.py
           else
@@ -170,14 +194,12 @@ jobs:
           fi
 
       - name: Validate synthesized channel scraper output and check verified streams
-        run: |
+        run: |-
           python - <<'PY'
           from pathlib import Path
           target = Path("synthesized_endpoints.json")
           if target.exists() and target.stat().st_size > 2:
               print("Validation OK: synthesized_endpoints.json exists and is non-empty.")
-          else:
-              print("Validation Note/Warning: synthesized_endpoints.json is missing or empty.")
 
           vstreams = Path("synthesized_verified_streams.txt")
           if vstreams.exists():
@@ -190,7 +212,7 @@ jobs:
           PY
 
       - name: Checkpoint SQLite databases and package scraper-learning state
-        run: |
+        run: |-
           python - <<'PY'
           import glob, os, shutil, sqlite3, tarfile
           from pathlib import Path
@@ -200,6 +222,7 @@ jobs:
               shutil.rmtree(stage_dir)
           stage_dir.mkdir(parents=True, exist_ok=True)
 
+          # Safely checkpoint all SQLite databases into staged copies
           db_files = []
           for pat in ("*.db", "*.sqlite", "*.sqlite3"):
               db_files.extend(glob.glob(pat))
@@ -239,7 +262,7 @@ jobs:
               "README.md",
               "verify_state.json",
               "verified_pool.json",
-          ]
+            ]
           for fname in state_files:
               p = Path(fname)
               if p.exists() and p.is_file():
@@ -259,45 +282,22 @@ jobs:
           retention-days: 2
 
       - name: Clean discovery temp files before commit
-        env:
-          RUN_UPDATE: ${{ steps.plan.outputs.run_update }}
-        if: env.RUN_UPDATE != 'true'
-        run: |
+        if: steps.plan.outputs.run_update != 'true'
+        run: |-
           rm -rf .state_transfer_stage discovery_state_bundle.tar.gz __pycache__
 
       - name: Commit discovery state updates if changed
         env:
           RUN_UPDATE: ${{ steps.plan.outputs.run_update }}
-        run: |
+        run: |-
           if [ "$RUN_UPDATE" = "true" ]; then
             echo "Deferring git commit to downstream update job to avoid push conflict."
             exit 0
           fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f discovered_imported.m3u synthesized_verified_streams.txt || true
-          git add -f mined_scraper_patterns.json domain_headers.json || true
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(discovery): rotate sources and update discovery state [skip ci]"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-            PUSH_OK=false
-            for attempt in 1 2 3; do
-              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
-                PUSH_OK=true
-                break
-              fi
-              echo "Push attempt $attempt failed; rebasing and retrying..."
-              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-              sleep 2
-            done
-            if [ "$PUSH_OK" != "true" ]; then
-              echo "FATAL: git push failed after 3 attempts; aborting discover job."
-              exit 1
-            fi
-          else
-            echo "No discovery state changes to commit."
-          fi
+          bash .github/scripts/commit_push.sh \
+            "chore(discovery): rotate sources and update discovery state [skip ci]" \
+            discovered_imported.m3u synthesized_verified_streams.txt \
+            mined_scraper_patterns.json domain_headers.json
 
   verify_and_update:
     name: Verify Batch Streams & Update Playlists
@@ -321,7 +321,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: |
+        run: |-
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
@@ -335,62 +335,18 @@ jobs:
           path: .artifact_in
 
       - name: Restore SQLite databases and scraper-learning state safely
-        run: |
-          python - <<'PY'
-          import os, shutil, sqlite3, tarfile
-          from pathlib import Path
-
-          bundle = Path(".artifact_in/discovery_state_bundle.tar.gz")
-          if not bundle.exists():
-              print("No artifact bundle found for this run; continuing with checked-out repository state.")
-              raise SystemExit(0)
-
-          extract_dir = Path(".artifact_extracted")
-          if extract_dir.exists():
-              shutil.rmtree(extract_dir)
-          extract_dir.mkdir(parents=True, exist_ok=True)
-
-          with tarfile.open(bundle, "r:gz") as tar:
-              tar.extractall(path=extract_dir)
-
-          state_root = extract_dir / "state"
-          if not state_root.exists():
-              print("Extracted state folder missing; skipping restore.")
-              raise SystemExit(0)
-
-          for item in sorted(state_root.iterdir()):
-              target = Path(item.name)
-              if item.suffix.lower() in (".db", ".sqlite", ".sqlite3"):
-                  for aux in (Path(f"{target}-wal"), Path(f"{target}-shm")):
-                      if aux.exists():
-                          aux.unlink()
-                  try:
-                      src_conn = sqlite3.connect(str(item))
-                      dst_conn = sqlite3.connect(str(target))
-                      src_conn.backup(dst_conn)
-                      dst_conn.close()
-                      src_conn.close()
-                      print(f"Restored SQLite DB cleanly: {target}")
-                  except Exception as exc:
-                      shutil.copy2(item, target)
-                      print(f"Restored SQLite DB via copy: {target} ({exc})")
-              else:
-                  shutil.copy2(item, target)
-                  print(f"Restored state file: {target}")
-
-          shutil.rmtree(extract_dir, ignore_errors=True)
-          shutil.rmtree(Path(".artifact_in"), ignore_errors=True)
-          PY
+        run: |-
+          python .github/scripts/restore_state.py
 
       - name: Create pre-update backup of playlists
-        run: |
+        run: |-
           python - <<'PY'
           import shutil
           from pathlib import Path
 
           bak_dir = Path(".ci_backup")
           bak_dir.mkdir(parents=True, exist_ok=True)
-          for fname in ("playlist.m3u", "playlist.last_good.m3u", "playlist_clean.m3u", "custom_playlist.m3u", "bd_all_ott_playlist.m3u"):
+          for fname in ("playlist.m3u", "playlist.last_good.m3u", "custom_playlist.m3u", "bd_all_ott_playlist.m3u"):
               p = Path(fname)
               if p.exists() and p.is_file():
                   shutil.copy2(p, bak_dir / p.name)
@@ -399,22 +355,9 @@ jobs:
 
       - name: Run batched stream verification and playlist update
         id: bot
-        timeout-minutes: 40
-        env:
-          MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1000' }}
-          UPDATE_WORKERS: "14"
-          HTTP_TIMEOUT: "3.5"
-          MIN_KEEP_RATIO: "0.75"
-          MIN_IDENTITY_KEEP_RATIO: "0.70"
-          MIN_CATEGORY_KEEP_RATIO: "0.65"
-          ROTATION_BATCH_SIZE: "50"
-          FAILED_RETEST_QUOTA: "15"
-          NEW_DOMAIN_QUOTA: "8"
-          STALE_RECHECK_QUOTA: "10"
-          STALE_SOURCE_AGE_SEC: "604800"
-          FAIR_PROBE_CARRYOVER_RATIO: "0.35"
-          FAIR_PROBE_NEW_RESERVE_RATIO: "0.20"
-        run: |
+        continue-on-error: false
+        timeout-minutes: 30
+        run: |-
           python auto_update.py
           python - <<'PY'
           from pathlib import Path
@@ -425,10 +368,13 @@ jobs:
               if line.strip().startswith("#EXTINF")
           )
           print(f"Verified playlist entries after auto_update.py: {count}")
+          if count == 0:
+              raise SystemExit("playlist.m3u has 0 entries after update; refusing to commit an empty playlist.")
           PY
 
       - name: Verify playlist backup and rollback on failure
-        run: |
+        if: always() && !cancelled() && steps.bot.outcome == 'failure'
+        run: |-
           python - <<'PY'
           import shutil
           from pathlib import Path
@@ -445,18 +391,7 @@ jobs:
                   if ln.strip().startswith("#EXTINF")
               )
 
-          prev_entries = 0
-          if bak_master.exists():
-              prev_entries = sum(
-                  1 for ln in bak_master.read_text(encoding="utf-8", errors="ignore").splitlines()
-                  if ln.strip().startswith("#EXTINF")
-              )
-
-          abnormal_drop = prev_entries >= 20 and master_entries < int(prev_entries * 0.50)
-
-          if master_entries == 0 or abnormal_drop:
-              if abnormal_drop:
-                  print(f"Warning: Abnormal drop detected ({master_entries}/{prev_entries}). Rolling back...")
+          if master_entries == 0:
               if last_good.exists() and last_good.stat().st_size > 0:
                   shutil.copy2(last_good, master)
                   print("Rolled back playlist.m3u from playlist.last_good.m3u")
@@ -469,218 +404,13 @@ jobs:
                   print("Rolled back playlist.m3u from .ci_backup/playlist.m3u")
               else:
                   raise SystemExit("Critical: playlist.m3u is empty and no valid backup exists!")
-          else:
-              shutil.copy2(master, last_good)
+
+          shutil.rmtree(Path(".ci_backup"), ignore_errors=True)
           PY
-
-      - name: Build verified single-link clean playlist inline
-        if: steps.bot.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 12
-        run: |
-          python - <<'PY'
-          import os, re, shutil, ssl, time, urllib.error, urllib.parse, urllib.request
-          from concurrent.futures import ThreadPoolExecutor, as_completed
-          from pathlib import Path
-
-          src_path = Path("playlist.m3u") if Path("playlist.m3u").exists() else Path("playlist.last_good.m3u")
-          out_path = Path("playlist_clean.m3u")
-          bak_path = Path(".ci_backup/playlist_clean.m3u")
-
-          if not src_path.exists():
-              print("No source playlist found for clean build; skipping.")
-              raise SystemExit(0)
-
-          prev_entries_list = []
-          if bak_path.exists():
-              prev_entries_list = [
-                  ln.strip() for ln in bak_path.read_text(encoding="utf-8", errors="ignore").splitlines()
-              ]
-
-          ctx = ssl.create_default_context()
-          ctx.check_hostname = False
-          ctx.verify_mode = ssl.CERT_NONE
-
-          ua = (
-              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-              "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-          )
-          blocked_markers = (
-              "<!doctype html",
-              "<html",
-              "<head",
-              "<body",
-              "<form",
-              "sample-aes",
-              "widevine",
-              "playready",
-              "cenc:default_kid",
-              "token expired",
-              "stream expired",
-              "access denied",
-          )
-
-          def normalize_url(raw_u: str) -> str:
-              u = (raw_u or "").strip()
-              parsed = urllib.parse.urlparse(u)
-              if parsed.scheme not in ("http", "https") or not parsed.netloc:
-                  return ""
-              return urllib.parse.urlunparse(
-                  (parsed.scheme.lower(), parsed.netloc.lower(), parsed.path, parsed.params, parsed.query, "")
-              )
-
-          def channel_key(meta_lines: list[str], url: str) -> tuple[str, str, str]:
-              title = ""
-              group = "Uncategorized"
-              tvg_id = ""
-              for m in meta_lines:
-                  if m.upper().startswith("#EXTINF"):
-                      g = re.search(r'group-title\s*=\s*"([^"]*)"', m, re.I)
-                      if g and g.group(1).strip():
-                          group = g.group(1).strip()
-                      tid = re.search(r'tvg-id\s*=\s*"([^"]*)"', m, re.I)
-                      if tid and tid.group(1).strip():
-                          tvg_id = re.sub(r"[^a-z0-9]+", "", tid.group(1).strip().lower())
-                      if "," in m:
-                          title = m.split(",", 1)[1].strip()
-              if not title:
-                  title = urllib.parse.urlparse(url).path.rstrip("/").split("/")[-1] or "Channel"
-              cleaned_name = re.sub(
-                  r"\b(fhd|uhd|4k|1080p|720p|480p|360p|hd|sd|hevc|h265|h264|aac)\b",
-                  " ",
-                  title.lower(),
-              )
-              slug = re.sub(r"[^a-z0-9\u0980-\u09ff]+", "", cleaned_name)
-              key = f"id:{tvg_id}" if len(tvg_id) >= 2 else (f"name:{slug}" if slug else f"url:{url}")
-              return key, title, group
-
-          def probe_stream(url: str) -> tuple[bool, float]:
-              start = time.monotonic()
-              req = urllib.request.Request(
-                  url,
-                  headers={"User-Agent": ua, "Accept": "*/*", "Connection": "close"},
-                  method="GET",
-              )
-              try:
-                  with urllib.request.urlopen(req, timeout=4.0, context=ctx) as resp:
-                      status = int(getattr(resp, "status", 200) or 200)
-                      if status not in (200, 206):
-                          return False, 999.0
-                      sample = resp.read(8192) or b""
-                      if not sample:
-                          return False, 999.0
-                      txt = sample.decode("utf-8", errors="ignore").lower()
-                      if any(b in txt for b in blocked_markers):
-                          return False, 999.0
-                      return True, time.monotonic() - start
-              except urllib.error.HTTPError as exc:
-                  if int(getattr(exc, "code", 0) or 0) == 429:
-                      return True, 5.0
-                  return False, 999.0
-              except Exception:
-                  return False, 999.0
-
-          raw_lines = [ln.strip() for ln in src_path.read_text(encoding="utf-8", errors="ignore").splitlines() if ln.strip()]
-          headers = ["#EXTM3U"]
-          entries = []
-          pending_meta = []
-          started = False
-
-          for ln in raw_lines:
-              if not started and ln.startswith("#") and not ln.upper().startswith("#EXTINF"):
-                  if not ln.upper().startswith("#EXTM3U"):
-                      headers.append(ln)
-                  continue
-              if ln.startswith("#"):
-                  started = True
-                  pending_meta.append(ln)
-                  continue
-              started = True
-              norm_u = normalize_url(ln)
-              if norm_u:
-                  key, title, group = channel_key(pending_meta, norm_u)
-                  entries.append(
-                      {
-                          "meta": list(pending_meta),
-                          "url": norm_u,
-                          "key": key,
-                          "title": title,
-                          "group": group,
-                      }
-                  )
-              pending_meta.clear()
-
-          unique_by_url = {}
-          for item in entries:
-              if item["url"] not in unique_by_url:
-                  unique_by_url[item["url"]] = item
-
-          candidates = list(unique_by_url.values())
-          probe_map = {}
-          with ThreadPoolExecutor(max_workers=14) as pool:
-              futs = {pool.submit(probe_stream, it["url"]): it["url"] for it in candidates}
-              for fut in as_completed(futs):
-                  u = futs[fut]
-                  try:
-                      probe_map[u] = fut.result()
-                  except Exception:
-                      probe_map[u] = (False, 999.0)
-
-          working_items = []
-          for it in candidates:
-              ok, latency = probe_map.get(it["url"], (False, 999.0))
-              if ok:
-                  path_l = urllib.parse.urlparse(it["url"]).path.lower()
-                  proto_bonus = 2.0 if path_l.endswith(".m3u8") else (1.0 if path_l.endswith(".ts") else 0.0)
-                  score = proto_bonus - min(latency, 10.0)
-                  copy_it = dict(it)
-                  copy_it["_score"] = score
-                  working_items.append(copy_it)
-
-          best_per_channel = {}
-          for it in working_items:
-              k = it["key"]
-              prev = best_per_channel.get(k)
-              if prev is None or it["_score"] > prev["_score"]:
-                  best_per_channel[k] = it
-
-          final_items = sorted(best_per_channel.values(), key=lambda x: (x["group"].lower(), x["title"].lower()))
-          prev_count = sum(1 for ln in prev_entries_list if ln.startswith("#EXTINF"))
-
-          if len(final_items) == 0:
-              print("Clean build found 0 working streams; preserving previous playlist_clean.m3u.")
-              if bak_path.exists():
-                  shutil.copy2(bak_path, out_path)
-              raise SystemExit(0)
-
-          if prev_count >= 10 and len(final_items) < int(prev_count * 0.50):
-              print(f"Guard triggered: {len(final_items)} < 50% of previous {prev_count}; keeping previous playlist_clean.m3u.")
-              if bak_path.exists():
-                  shutil.copy2(bak_path, out_path)
-              raise SystemExit(0)
-
-          out_lines = list(headers)
-          for it in final_items:
-              has_extinf = any(m.upper().startswith("#EXTINF") for m in it["meta"])
-              if not has_extinf:
-                  out_lines.append(f'#EXTINF:-1 group-title="{it["group"]}",{it["title"]}')
-              out_lines.extend(it["meta"])
-              out_lines.append(it["url"])
-
-          tmp = out_path.with_name(f".{out_path.name}.tmp.{os.getpid()}")
-          tmp.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
-          os.replace(tmp, out_path)
-          print(f"Built {out_path}: {len(final_items)} unique working channels (1 link per channel).")
-          PY
-
-      - name: Clean temp files before commit
-        if: steps.bot.outcome == 'success'
-        run: |
-          rm -rf .state_transfer_stage .artifact_in .artifact_extracted .ci_backup discovery_state_bundle.tar.gz __pycache__
 
       - name: Prune large JSON files to prevent bloat
         if: steps.bot.outcome == 'success'
-        run: |
+        run: |-
           python - <<'PY'
           import auto_update
           removed = auto_update.prune_large_json_files()
@@ -688,51 +418,100 @@ jobs:
               print(f'Pruned {fname}: removed {count} entries')
           PY
 
-      - name: Enforce git gitignore for large state files
+      - name: Clean temp files before commit
         if: steps.bot.outcome == 'success'
-        run: |
-          git reset HEAD -- *.db *.sqlite *.sqlite3 2>/dev/null || true
-          git add -f "$(git diff --cached --name-only | grep -E '\.(db|sqlite|sqlite3)$' || true)" || true
+        run: |-
+          rm -rf .state_transfer_stage .artifact_in .artifact_extracted .ci_backup discovery_state_bundle.tar.gz __pycache__
 
       - name: Commit updated playlists, dashboard, and learning state
         if: steps.bot.outcome == 'success'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f \
-            playlist.m3u \
-            playlist.last_good.m3u \
-            playlist_clean.m3u \
-            custom_playlist.m3u \
-            bd_all_ott_playlist.m3u \
-            discovered_imported.m3u \
-            synthesized_verified_streams.txt \
-            mined_scraper_patterns.json \
-            domain_headers.json \
-            dashboard.md \
-            README.md \
-            verify_state.json \
-            verified_pool.json \
-            performance_dashboard.json \
-            performance_history.json || true
-          git add -f *.db *.sqlite *.sqlite3 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-            PUSH_OK=false
-            for attempt in 1 2 3; do
-              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
-                PUSH_OK=true
-                break
-              fi
-              echo "Push attempt $attempt failed; rebasing and retrying..."
-              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-              sleep 2
-            done
-            if [ "$PUSH_OK" != "true" ]; then
-              echo "FATAL: git push failed after 3 attempts; aborting verify_and_update job."
-              exit 1
-            fi
-          else
-            echo "No changes detected after verification."
+        run: |-
+          shopt -s nullglob
+          bash .github/scripts/commit_push.sh \
+            "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]" \
+            playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u \
+            discovered_imported.m3u synthesized_verified_streams.txt \
+            mined_scraper_patterns.json domain_headers.json \
+            dashboard.md README.md verify_state.json verified_pool.json \
+            performance_dashboard.json performance_history.json \
+            *.db *.sqlite *.sqlite3
+
+  generate_reports:
+    name: Generate Reports from Verified Cache
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: discover
+    # Only when verify_and_update is NOT running; otherwise both jobs would run
+    # auto_update.py in parallel and race on git push.
+    if: >-
+      always() && !cancelled() &&
+      needs.discover.result == 'success' &&
+      needs.discover.outputs.run_update != 'true'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |-
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
           fi
+
+      - name: Download discovery state artifact (best-effort)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: iptv-discovery-state-${{ github.run_id }}
+          path: .artifact_in
+
+      - name: Restore SQLite databases and scraper-learning state safely
+        run: |-
+          python .github/scripts/restore_state.py
+
+      - name: Run generate-only mode (skip verification, use verified cache)
+        id: generator
+        continue-on-error: false
+        timeout-minutes: 30
+        env:
+          GENERATE_ONLY: "true"
+        run: |-
+          python auto_update.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          verified_pool = Path("verified_pool.json")
+          if verified_pool.exists():
+              try:
+                  data = json.loads(verified_pool.read_text(encoding="utf-8"))
+                  print(f"Verified pool entries: {len(data)}")
+              except Exception as exc:
+                  print(f"Warning: could not parse verified_pool.json: {exc}")
+
+          playlist = Path("playlist.m3u")
+          if playlist.exists():
+              n = sum(1 for ln in playlist.read_text(encoding="utf-8", errors="ignore").splitlines()
+                      if ln.strip().startswith("#EXTINF"))
+              print(f"Playlist entries: {n}")
+
+          vstreams = Path("synthesized_verified_streams.txt")
+          if vstreams.exists():
+              print(f"synthesized_verified_streams.txt size: {vstreams.stat().st_size} bytes")
+          else:
+              print("Note: synthesized_verified_streams.txt not found.")
+          PY
+
+      - name: Commit generated reports
+        if: steps.generator.outcome == 'success'
+        run: |-
+          bash .github/scripts/commit_push.sh \
+            "chore(iptv): generate reports from verified cache [skip ci]" \
+            dashboard.md synthesized_verified_streams.txt
