@@ -119,9 +119,10 @@ FAIR_PROBE_MAX_WEIGHT = max(1, min(8, int(os.getenv("FAIR_PROBE_MAX_WEIGHT", "4"
 
 RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC", str(24 * 3600))))
 
-CONNECT_TIMEOUT = max(1.0, min(10.0, float(os.getenv("CONNECT_TIMEOUT", "3.0"))))
-READ_TIMEOUT = max(1.0, min(15.0, float(os.getenv("READ_TIMEOUT", "6.0"))))
-TOTAL_TIMEOUT = max(2.0, min(30.0, float(os.getenv("TOTAL_TIMEOUT", "8.0"))))
+CONNECT_TIMEOUT = max(1.0, min(8.0, float(os.getenv("CONNECT_TIMEOUT", "2.0"))))
+READ_TIMEOUT = max(1.0, min(10.0, float(os.getenv("READ_TIMEOUT", "3.5"))))
+TOTAL_TIMEOUT = max(2.0, min(20.0, float(os.getenv("TOTAL_TIMEOUT", "5.0"))))
+MAX_PIPELINE_RUNTIME_SEC = max(120, int(os.getenv("MAX_PIPELINE_RUNTIME_SEC", "1320")))  # 22m guard before 30m step timeout
 MAX_RETRIES = max(0, min(5, int(os.getenv("MAX_RETRIES", "1"))))
 RETRY_CODES = {int(c) for c in os.getenv("RETRY_CODES", "429,502,503,504").split(",") if c.strip()}
 DEFAULT_MAX_WORKERS = max(4, min(50, int(os.getenv("UPDATE_WORKERS", "12"))))
@@ -2729,16 +2730,16 @@ def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[b
                 segments.append(u)
         next_is_variant = False
 
-    for seg in segments[:3]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, referer=manifest_url)
+    for seg in segments[:2]:
+        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=32768, referer=manifest_url, total_timeout=min(TOTAL_TIMEOUT, 4.0))
         if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
             ok_seg, seg_rsn = is_valid_media_segment(seg_bytes, hdrs)
             if ok_seg:
                 return True, f"verified_hls_segment:{seg_rsn}"
 
-    if depth < 2:
-        for var in variants[:3]:
-            st, hdrs, var_bytes, final_var = http_get(var, max_bytes=262144, referer=manifest_url)
+    if depth < 1:
+        for var in variants[:2]:
+            st, hdrs, var_bytes, final_var = http_get(var, max_bytes=131072, referer=manifest_url, total_timeout=min(TOTAL_TIMEOUT, 4.0))
             if st in (200, 206) and not is_empty_or_tiny_response(var_bytes, min_bytes=16):
                 var_txt = var_bytes.decode("utf-8", errors="ignore")
                 is_exp, _ = detect_expired_stream(final_var or var, var_txt, hdrs)
@@ -4030,20 +4031,28 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]] = {}
     stage_reject_counts: Dict[str, int] = {}
 
+    deadline_mono = time.monotonic() + MAX_PIPELINE_RUNTIME_SEC
     if probe_slice:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             fmap = {}
             for item in probe_slice:
+                if time.monotonic() >= deadline_mono:
+                    log(f"Runtime guard reached ({MAX_PIPELINE_RUNTIME_SEC}s); stopping new task submissions.")
+                    break
                 norm_url = normalize_url_for_dedup(item["url"])
                 if norm_url and is_url_in_cooldown(norm_url, cooldown_sec=VERIFIED_POOL_TTL_SEC, force=ARGS.force):
                     continue
                 fmap[pool.submit(evaluate_candidate_pipeline, item, stream_stats)] = item["url"]
             for fut in as_completed(fmap):
                 u = fmap[fut]
+                remaining_sec = max(0.1, deadline_mono - time.monotonic())
                 try:
-                    pipeline_results[u] = fut.result()
+                    pipeline_results[u] = fut.result(timeout=min(15.0, remaining_sec + 2.0))
                 except Exception as exc:
                     pipeline_results[u] = (False, None, f"pipeline_error:{type(exc).__name__}")
+                if time.monotonic() >= deadline_mono:
+                    log("Runtime guard reached while draining futures; proceeding to save state & playlists.")
+                    break
 
     approved_channels: List[Dict[str, Any]] = []
     allowed_channels: List[Dict[str, Any]] = []
