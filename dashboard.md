@@ -1,6 +1,6 @@
 # IPTV Historical Performance Dashboard
 
-- **Updated At:** `2026-12-18 09:12:35 UTC` (`1797585155`)
+- **Updated At:** `2026-12-18 09:57:43 UTC` (`1797587863`)
 
 ## Granular Stream & Identity Breakdown
 
@@ -18,9 +18,9 @@
 | **Authentication-Required Streams** | `0` | Auth / login / token / 401 / 403 required |
 
 ## FAST Premium-Brand Verification Audit
-- **Verified FAST Premium-Brand Streams:** `298`
+- **Verified FAST Premium-Brand Streams:** `305`
 - **Verification Criteria:** Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list
-- **Last Verified Timestamp:** `2026-12-18 09:12:35 UTC`
+- **Last Verified Timestamp:** `2026-12-18 09:57:43 UTC`
 
 ## Rolling Window Averages
 - **7-Day Avg Active Channels:** `1116.2` (12 runs)
@@ -52,10 +52,10 @@
 - **Islam TV**: `45.0%` uptime, recoveries=`2`
 
 ## Top Performing Sources
-- `https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8` — active=`5`, reliability=`100.0%`, active_days=`7.17`
-- `https://mediaserver.abnvideos.com/streams/abnsat.m3u8` — active=`4`, reliability=`100.0%`, active_days=`7.67`
+- `https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8` — active=`5`, reliability=`100.0%`, active_days=`7.2`
+- `https://mediaserver.abnvideos.com/streams/abnsat.m3u8` — active=`4`, reliability=`100.0%`, active_days=`7.7`
 - `https://livestream.telvue.com/riflecmttv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8` — active=`3`, reliability=`100.0%`, active_days=`0.0`
-- `https://cdn.pishow.tv/ott/live/234/master.m3u8` — active=`2`, reliability=`85.7%`, active_days=`7.67`
+- `https://cdn.pishow.tv/ott/live/234/master.m3u8` — active=`2`, reliability=`85.7%`, active_days=`7.7`
 - `https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8` — active=`2`, reliability=`78.6%`, active_days=`3.46`
 - `https://30a-tv.com/feeds/vidaa/golf.m3u8` — active=`1`, reliability=`100.0%`, active_days=`2.79`
 - `https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/434870/234891297/9df615a39d0ea2c1ebefc9976ea482dc/hls-v2/512-00408.ts` — active=`1`, reliability=`100.0%`, active_days=`0.0`
