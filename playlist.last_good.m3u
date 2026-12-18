@@ -8237,3 +8237,407 @@ http://serv24.vintera.tv:8081/vetta/vetta_office/playlist.m3u8
 https://stream.smotrim.ru/hls/moscow_24/playlist.m3u8?entity=channel&id=76&sign=e8e1bc15ce94ee7718ef8948500e5d21
 #EXTINF:-1 group-title="India" tvg-id="24" tvg-quality="STD" tvg-role="backup-5" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://live-vestinn.cdnvideo.ru/vestinn/nn24-khl/playlist.m3u8",Нижний Новгород 24
 https://live-vestinn.cdnvideo.ru/vestinn/nn24-khl/playlist.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="deepto" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Deepto TV
+https://nkafmbewiff.gpcdn.net/tile_6/master.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="ntv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",NTV
+https://protokolldns.xyz/ntv.l.i.v.e5547892023/index.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="rtv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",RTV
+http://iptv.rtv-ooe.at/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="star movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Star Movies
+http://c0.cdn.trinity-tv.net/stream/nh9u54a7sfnc2hwzxr2zwykwkqm43bgyyzsm68ybbbnjei8kytwcgs3zm5gnw5c6efa5gr3fadzqe686w8gj2eaehrj89wvujvqza3kez78dtknwbbmnqf79yygmqqg7e9pnc3i3bpywjkiqrwke94yf.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="nickelodeon" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Nickelodeon
+http://88.212.15.50/live/test_nickelodeon_hevc_25p/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Cartoon Network
+http://maxotts.maxdigitaltv.com/x-media/C119/master.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Cartoon Network
+https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-PK/cartoon_network_pakistan_74d2ef44.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="70.0" tvg-latency="3250" tvg-source="stored_backup_pool",Cartoon Network
+http://181.78.49.113:9999/play/a023/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Cartoon Network
+https://tvsen5.aynaott.com/cartoonnetwork/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="discovery kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Discovery Kids
+http://maxotts.maxdigitaltv.com/x-media/C127/master.m3u8
+#EXTINF:-1 group-title="Bangladesh / News" tvg-id="news 24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",News 24
+https://tv.balkanweb.com/news24/livestream/playlist.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="24h main dvr 576" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",24h Main Dvr 576
+https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr_576.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="24h main dvr 720" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",24h Main Dvr 720
+https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr_720.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="3823229" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",3823229
+https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/e4fe9d4b-26d2-4006-9ef1-6375a561a679:ATL/variant/caed426a5910ba3b92d4f692e9bdb5c2/bandwidth/3823229.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="6772917" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",6772917
+https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/e4fe9d4b-26d2-4006-9ef1-6375a561a679:ATL/variant/abc7c8d468ab86748487f3d13e54b77e/bandwidth/6772917.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="aclco" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Aclco
+https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco_1080p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="aclco" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Aclco
+https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco_360p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="aclco" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="70.0" tvg-latency="3250" tvg-source="stored_backup_pool",Aclco
+https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco_480p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="aclco" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Aclco
+https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco_720p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="aspor" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Aspor
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor_360p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="aspor" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Aspor
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor_1080p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="aspor" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="70.0" tvg-latency="3250" tvg-source="stored_backup_pool",Aspor
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="cinedios" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cinedios
+https://canal.mediaserver.com.co/live/cinedios.m3u8?hls_ctx=q3617k9b
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="mono ts" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",Mono Ts
+https://tvsen3.aynaott.com/EuEy5mBW/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Россия 1
+https://d2mr4fu91mjx9m.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rb0tx75ojbc5u/2531f3ae-4d2f-4391-898f-f40ce3456a61/1.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="53" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="80.0" tvg-latency="2500" tvg-source="recovery_grace_cache",53 HD
+https://30a-tv.com/feeds/720p/53.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="1385546" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",1385546
+https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/0aa9c9cd-1ba2-4339-9046-4b2f1805da68:MRN2/variant/e9636fcc83b2a21b94fc9e738091aa8f/bandwidth/1385546.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="2203059" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",2203059
+https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/0aa9c9cd-1ba2-4339-9046-4b2f1805da68:MRN2/variant/caed426a5910ba3b92d4f692e9bdb5c2/bandwidth/2203059.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="22099471" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",22099471
+https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145/variant/22099471.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="22099472" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",22099472
+https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145/variant/22099472.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="22099474" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",22099474
+https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145/variant/22099474.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="22099475" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",22099475
+https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145/variant/22099475.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="22099958" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",22099958
+https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352/variant/22099958.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="22099959" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",22099959
+https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352/variant/22099959.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="22099960" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",22099960
+https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352/variant/22099960.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="22099961" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",22099961
+https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352/variant/22099961.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="3779646" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",3779646
+https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/0aa9c9cd-1ba2-4339-9046-4b2f1805da68:MRN2/variant/abc7c8d468ab86748487f3d13e54b77e/bandwidth/3779646.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="aclco 576p" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Aclco 576p
+https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco_576p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="atg kanal 15 02a rr avc1 1500000 892665610 mp4a 128000 497751258" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Atg Kanal 15 02a Rr Avc1 1500000 892665610 Mp4a 128000 497751258
+https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr-avc1_1500000=892665610-mp4a_128000=497751258.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="atg kanal 15 02a rr avc1 3000000 658412288 mp4a 128000 497751258" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Atg Kanal 15 02a Rr Avc1 3000000 658412288 Mp4a 128000 497751258
+https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr-avc1_3000000=658412288-mp4a_128000=497751258.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="atg kanal 15 02a rr avc1 5000000 1036625378 mp4a 128000 497751258" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Atg Kanal 15 02a Rr Avc1 5000000 1036625378 Mp4a 128000 497751258
+https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr-avc1_5000000=1036625378-mp4a_128000=497751258.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="atg kanal 15 02a rr avc1 700000 4211053591 mp4a 128000 497751258" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Atg Kanal 15 02a Rr Avc1 700000 4211053591 Mp4a 128000 497751258
+https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr-avc1_700000=4211053591-mp4a_128000=497751258.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="billi 576p" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Billi 576p
+https://pb-wm04vonaerv0k.akamaized.net/billi_576p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="diya1080scte35" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Diya1080scte35
+https://stream.diyatvinc.com/1080/diya1080SCTE35.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="list" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",List
+https://cdn.bulgariatv.workers.dev/media/list?u=https%3A%2F%2Fcdn9.stgledai.org%2Fdiemasport%2Ftracks-v1a1%2Fmono.m3u8%3Ftoken%3Dc3b667f5d161c84b0b972da8b0ee74ae4e253684-1e0f347d0e88eda776032f69707f016e-1797183316-1797172516&e=1797199200&s=472b1db18b6f99b0cbddcf01e4139080986d249d4440d56a76a78ae4baa49fd5
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="list" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="58.5" tvg-latency="3000" tvg-source="stored_backup_pool",List
+https://cdn.bulgariatv.workers.dev/media/list?u=https%3A%2F%2Fcdn9.stgledai.org%2Fdiemasport%2Ftracks-v2a1%2Fmono.m3u8%3Ftoken%3Dc3b667f5d161c84b0b972da8b0ee74ae4e253684-1e0f347d0e88eda776032f69707f016e-1797183316-1797172516&e=1797199200&s=3b90b3dfbc69ffc61dc4e1f1b5db77e98c650940372ef8a74153b3713e94d0aa
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="segment 0682" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="https://mediaserver.abnvideos.com/streams/abnsat.m3u8",Segment 0682
+https://s3.us-east-005.backblazeb2.com/abnvideos/5761ad07-4fe2-401e-8e41-f0a316c7cade/segment_360p_0682.ts
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="segment 0683" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="https://mediaserver.abnvideos.com/streams/abnsat.m3u8",Segment 0683
+https://s3.us-east-005.backblazeb2.com/abnvideos/5761ad07-4fe2-401e-8e41-f0a316c7cade/segment_360p_0683.ts
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="segment 0040" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Segment 0040
+https://s3.us-east-005.backblazeb2.com/abnvideos/0b9c9a65-a746-4ca7-ac02-c391cf2022b9/segment_360p_0000.ts
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="segment 0542" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Segment 0542
+https://s3.us-east-005.backblazeb2.com/abnvideos/7300fa7f-249f-4acf-a023-a12d8f03a76e/segment_360p_0542.ts
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="segment 0543" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="https://mediaserver.abnvideos.com/streams/abnsat.m3u8",Segment 0543
+https://s3.us-east-005.backblazeb2.com/abnvideos/7300fa7f-249f-4acf-a023-a12d8f03a76e/segment_360p_0543.ts
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="segment 0544" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="https://mediaserver.abnvideos.com/streams/abnsat.m3u8",Segment 0544
+https://s3.us-east-005.backblazeb2.com/abnvideos/7300fa7f-249f-4acf-a023-a12d8f03a76e/segment_360p_0544.ts
+#EXTINF:-1 group-title="India / Hindi Music" tvg-id="mtv beats" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",MTV Beats
+https://mcncdndigital.com/balleballetv/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="wild flix" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Wild Flix Hindi
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-merbcw141f2ka.m3u8
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="sony kal" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Sony KAL Hindi
+https://wurlsonypicturestv.global.transmit.live/hls/68deeb1c0238cda82df543dd/v1/spt_sonykal_1/lg_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="amc thrillers" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",AMC Thrillers
+https://18f2fbf906cb473e8adbe37026e7e27f.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Vizio_RushByAMC/playlist.m3u8?ads.wurl_channel=476&ads.wurl_name=RushByAMC&ads.coppa=0&ads.psid=%7bADID%7d&ads.targetopt=%7bTARGETOPT%7d&ads.us_privacy=%7bUSPRIVACY%7d&ads.ifa_type=%7bIFATYPE%7d&ads.lmt=%7bLMT%7d&ads.app_bundle=%7bAPP_BUNDLE%7d&ads.app_name=%7bAPP_NAME%7d&ads.app_store_url=%7bAPP_STORE_URL%7d&ads.url=%7bDOMAIN%7d&ads.w=%7bWIDTH%7d&ads.h=%7bHEIGHT%7d&ads.device_make=%7bDEVICE_MAKE%7d&ads.vizdartoken=eyJhdWQiOiI5OCIsIndmcGNpZCI6MzA3NDI3NTc0OH0
+#EXTINF:-1 group-title="English / Movies" tvg-id="great movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Great! Movies Ⓢ
+https://a-cdn.klowdtv.com/live1/smc_720p/chunks.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="hollywood" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Hollywood
+http://iptv.prosto.tv:7000/ch50/video.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="maverick black cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Maverick Black Cinema
+https://maverick-maverick-black-cinema-1-us.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="maverick black cinema" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Maverick Black Cinema
+https://maverick-maverick-black-cinema-2-ca.lg.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="maverick black cinema" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="70.0" tvg-latency="3250" tvg-source="stored_backup_pool",Maverick Black Cinema
+https://maverick-maverick-black-cinema-2-us.lg.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="maverick black cinema" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Maverick Black Cinema
+https://wurlmaverickentertainment.global.transmit.live/hls/699df6f877454f2624d7653d/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="paramount network" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://jmp2.uk/plu-68d566603d3a9580eb461251.m3u8",Paramount Network
+https://jmp2.uk/plu-68d566603d3a9580eb461251.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney channel" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="87.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Disney Channel (Poland) HD (1080p)
+http://181.119.215.61:8000/play/a0g1/index.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="bein sports xtra espanol" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Bein Sports Xtra Espanol
+https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol360.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="bein sports xtra espanol" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Bein Sports Xtra Espanol
+https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol720.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="bein sports xtra espanol" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="70.0" tvg-latency="3250" tvg-source="stored_backup_pool",Bein Sports Xtra Espanol
+https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol480.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="bein sports xtra espanol" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Bein Sports Xtra Espanol
+https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol1080.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="billi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Billi
+https://pb-wm04vonaerv0k.akamaized.net/billi_1080p.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="billi" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Billi
+https://pb-wm04vonaerv0k.akamaized.net/billi_480p.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="billi" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="70.0" tvg-latency="3250" tvg-source="stored_backup_pool",Billi
+https://pb-wm04vonaerv0k.akamaized.net/billi_720p.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="billi" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Billi
+https://pb-wm04vonaerv0k.akamaized.net/billi_360p.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="espntheocho" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Espntheocho
+https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_1.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="espntheocho" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Espntheocho
+https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_3.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="espntheocho" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="70.0" tvg-latency="3250" tvg-source="stored_backup_pool",Espntheocho
+https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_6.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="espntheocho" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Espntheocho
+https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_5.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="espntheocho" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="68.0" tvg-latency="3750" tvg-source="stored_backup_pool",Espntheocho
+https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_2.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="golf" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="https://30a-tv.com/feeds/vidaa/golf.m3u8",Golf +
+https://30a-tv.com/feeds/vidaa/golf.m3u8
+#EXTINF:-1 group-title="English / News" tvg-id="news" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",日テレNEWS
+https://cdn.pishow.tv/ott/live/10011/master.m3u8
+#EXTINF:-1 group-title="English / News" tvg-id="st india news" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",St India News
+https://xlbor37ydvaj-hls-live.wmncdn.net/firstindianewstv1/live.stream/chunks.m3u8
+#EXTINF:-1 group-title="English / News" tvg-id="segment 71 s0q3576v1 v1 a1" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Segment 71 S0q3576v1 V1 A1
+https://571561.gvideo.io/videos/571561_iccIRbs7iUg9aMUc/segment-32-s0q3576v1-v1-a1.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="abnsat" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="93.0" tvg-latency="127" tvg-source="https://mediaserver.abnvideos.com/streams/abnsat.m3u8",Abnsat
+https://mediaserver.abnvideos.com/streams/abnsat.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00004 f" tvg-quality="FHD" tvg-role="primary" tvg-type="ts" tvg-score="92.8" tvg-latency="313" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-1080p/seg_00004.ts?pexp=1797560752&psig=tZBJHwizNYnRHdy5iGZU3TEgCu9H3qGM1G4Ml_SBZDE",Seg 00004 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-1080p/seg_00004.ts?pexp=1797560752&psig=tZBJHwizNYnRHdy5iGZU3TEgCu9H3qGM1G4Ml_SBZDE
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00005 f" tvg-quality="FHD" tvg-role="primary" tvg-type="ts" tvg-score="92.8" tvg-latency="335" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-1080p/seg_00005.ts?pexp=1797560758&psig=KmFBnodig9Uys5T2RbZHwyW8A6Rp3F42EDz5fL8nlRM",Seg 00005 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-1080p/seg_00005.ts?pexp=1797560758&psig=KmFBnodig9Uys5T2RbZHwyW8A6Rp3F42EDz5fL8nlRM
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00008 f" tvg-quality="FHD" tvg-role="primary" tvg-type="ts" tvg-score="92.8" tvg-latency="224" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-1080p/seg_00008.ts?pexp=1797560776&psig=tL-mSmai8lziknk3lF-dlDrg9bmTYKLsI_6Y2n9OrpU",Seg 00008 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-1080p/seg_00008.ts?pexp=1797560776&psig=tL-mSmai8lziknk3lF-dlDrg9bmTYKLsI_6Y2n9OrpU
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00009 f" tvg-quality="FHD" tvg-role="primary" tvg-type="ts" tvg-score="92.8" tvg-latency="244" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-1080p/seg_00009.ts?pexp=1797560782&psig=yQI4_VauxDiOCv3ySl6Z9OHW-avlhZXbM0L2jmiX7I4",Seg 00009 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-1080p/seg_00009.ts?pexp=1797560782&psig=yQI4_VauxDiOCv3ySl6Z9OHW-avlhZXbM0L2jmiX7I4
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="004" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="105" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/004_1080p.ts",004
+https://cdn.vidiyo.com/slate/brand-v8/004_1080p.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="1200 00183" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="92" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00183.ts",1200 00183
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00183.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="1200 00185" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="101" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00185.ts",1200 00185
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00185.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="1200 00186" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="80" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00186.ts",1200 00186
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00186.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="1200 00187" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="68" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00187.ts",1200 00187
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00187.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="1200 00188" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="72" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00188.ts",1200 00188
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00188.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="1200 00190" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="85" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00190.ts",1200 00190
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00190.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="1200 00191" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="94" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00191.ts",1200 00191
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00191.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="1200 00192" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="88" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00192.ts",1200 00192
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00192.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="512 00184" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="63" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00184.ts",512 00184
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00184.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="512 00187" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="106" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00187.ts",512 00187
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00187.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="512 00188" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="99" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00188.ts",512 00188
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00188.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="512 00393" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="46" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00393.ts",512 00393
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00393.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="512 00396" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="89.0" tvg-latency="53" tvg-source="https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00396.ts",512 00396
+https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00396.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="146 audio 198800 eng iv 3 196800 video iv 3 3417600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="831" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/ybiawqampa2eayzzelamcualidafac2a/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=3417600.m3u8",146 Audio 198800 Eng Iv 3 196800 Video Iv 3 3417600
+https://ec03-pop1-hlc.tv360.vn/bpk-token/ybiawqampa2eayzzelamcualidafac2a/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=3417600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="146 audio 198800 eng iv 3 196800 video iv 3 5256400" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="630" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/ybiawqampa2eayzzelamcualidafac2a/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=5256400.m3u8",146 Audio 198800 Eng Iv 3 196800 Video Iv 3 5256400
+https://ec03-pop1-hlc.tv360.vn/bpk-token/ybiawqampa2eayzzelamcualidafac2a/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=5256400.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="158 audio 198800 eng iv 4 196800 video iv 4 5256400" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="977" tvg-source="https://ec05-pop1-hlc.tv360.vn/bpk-token/guvomkz6ahmsxe2dz6vtikxgfm2svzrl/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=5256400.m3u8",158 Audio 198800 Eng Iv 4 196800 Video Iv 4 5256400
+https://ec05-pop1-hlc.tv360.vn/bpk-token/guvomkz6ahmsxe2dz6vtikxgfm2svzrl/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=5256400.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="166 audio 214835 und 214800 video 3414800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="635" tvg-source="https://ec05-pop1-hlc.tv360.vn/bpk-token/av7xqhplk5dr3kawkgoqi73yducx66a5/bpk-tv/166/output/166-audio_214835_und=214800-video=3414800.m3u8",166 Audio 214835 Und 214800 Video 3414800
+https://ec05-pop1-hlc.tv360.vn/bpk-token/av7xqhplk5dr3kawkgoqi73yducx66a5/bpk-tv/166/output/166-audio_214835_und=214800-video=3414800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="166 audio 214835 und 214800 video 5254000" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="841" tvg-source="https://ec05-pop1-hlc.tv360.vn/bpk-token/av7xqhplk5dr3kawkgoqi73yducx66a5/bpk-tv/166/output/166-audio_214835_und=214800-video=5254000.m3u8",166 Audio 214835 Und 214800 Video 5254000
+https://ec05-pop1-hlc.tv360.vn/bpk-token/av7xqhplk5dr3kawkgoqi73yducx66a5/bpk-tv/166/output/166-audio_214835_und=214800-video=5254000.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="234 audio 198800 eng iv 1 196800 video iv 1 3417600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="634" tvg-source="https://ec04-pop1-hlc.tv360.vn/bpk-token/zxyhg7bk3bghyzezll6mz4dtptg7a434/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=3417600.m3u8",234 Audio 198800 Eng Iv 1 196800 Video Iv 1 3417600
+https://ec04-pop1-hlc.tv360.vn/bpk-token/zxyhg7bk3bghyzezll6mz4dtptg7a434/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=3417600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="234 audio 198800 eng iv 1 196800 video iv 1 5256400" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="845" tvg-source="https://ec04-pop1-hlc.tv360.vn/bpk-token/zxyhg7bk3bghyzezll6mz4dtptg7a434/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=5256400.m3u8",234 Audio 198800 Eng Iv 1 196800 Video Iv 1 5256400
+https://ec04-pop1-hlc.tv360.vn/bpk-token/zxyhg7bk3bghyzezll6mz4dtptg7a434/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=5256400.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="287 audio 143235 und iv 1 143200 video iv 1 1064800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="718" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/36thsb73qjyqpyhyt6in5jtza7p2m6ih/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1064800.m3u8",287 Audio 143235 Und Iv 1 143200 Video Iv 1 1064800
+https://ec03-pop1-hlc.tv360.vn/bpk-token/36thsb73qjyqpyhyt6in5jtza7p2m6ih/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1064800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="287 audio 143235 und iv 1 143200 video iv 1 1473600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="700" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/36thsb73qjyqpyhyt6in5jtza7p2m6ih/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1473600.m3u8",287 Audio 143235 Und Iv 1 143200 Video Iv 1 1473600
+https://ec03-pop1-hlc.tv360.vn/bpk-token/36thsb73qjyqpyhyt6in5jtza7p2m6ih/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1473600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="346 audio 208000 eng iv 5 206000 video iv 5 5256400" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="835" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/sdwrgm2oyqwdgneehkzzd3itgoio2ezt/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=5256400.m3u8",346 Audio 208000 Eng Iv 5 206000 Video Iv 5 5256400
+https://ec03-pop1-hlc.tv360.vn/bpk-token/sdwrgm2oyqwdgneehkzzd3itgoio2ezt/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=5256400.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="423 audio 214835 eng iv 2 214800 video iv 2 3414800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="852" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/oguimu52qc4vhvwbv7jxbkegkny2rbst/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=3414800.m3u8",423 Audio 214835 Eng Iv 2 214800 Video Iv 2 3414800
+https://ec03-pop1-hlc.tv360.vn/bpk-token/oguimu52qc4vhvwbv7jxbkegkny2rbst/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=3414800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="423 audio 214835 eng iv 2 214800 video iv 2 5254000" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="631" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/oguimu52qc4vhvwbv7jxbkegkny2rbst/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=5254000.m3u8",423 Audio 214835 Eng Iv 2 214800 Video Iv 2 5254000
+https://ec03-pop1-hlc.tv360.vn/bpk-token/oguimu52qc4vhvwbv7jxbkegkny2rbst/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=5254000.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="467 audio 222822 eng iv 1 214800 video iv 1 1064800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="931" tvg-source="https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=1064800.m3u8",467 Audio 222822 Eng Iv 1 214800 Video Iv 1 1064800
+https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=1064800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="467 audio 222822 eng iv 1 214800 video iv 1 1882000" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="938" tvg-source="https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=1882000.m3u8",467 Audio 222822 Eng Iv 1 214800 Video Iv 1 1882000
+https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=1882000.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="467 audio 222822 eng iv 1 214800 video iv 1 3414800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="948" tvg-source="https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=3414800.m3u8",467 Audio 222822 Eng Iv 1 214800 Video Iv 1 3414800
+https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=3414800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="467 audio 222822 eng iv 1 214800 video iv 1 5254000" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="943" tvg-source="https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=5254000.m3u8",467 Audio 222822 Eng Iv 1 214800 Video Iv 1 5254000
+https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=5254000.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="000" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="86.8" tvg-latency="244" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/000_1080p.ts",000
+https://cdn.vidiyo.com/slate/brand-v8/000_1080p.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="001" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="86.8" tvg-latency="148" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/001_1080p.ts",001
+https://cdn.vidiyo.com/slate/brand-v8/001_1080p.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="002" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="86.8" tvg-latency="201" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/002_1080p.ts",002
+https://cdn.vidiyo.com/slate/brand-v8/002_1080p.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="003" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="86.8" tvg-latency="149" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/003_1080p.ts",003
+https://cdn.vidiyo.com/slate/brand-v8/003_1080p.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="8869620591" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="86.0" tvg-latency="631" tvg-source="http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8869620591.ts",8869620591
+http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8869620591.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="sd0" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="86.0" tvg-latency="823" tvg-source="http://hz1.teleport.cc/HLS/SD0.ts",Sd0
+http://hz1.teleport.cc/HLS/SD0.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00000" tvg-quality="SD" tvg-role="primary" tvg-type="ts" tvg-score="84.8" tvg-latency="369" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00000.ts?pexp=1797560728&psig=p0cIwgQr1YDquS0W5jI1mff2fMn8YkYrzkgwScAnQM0",Seg 00000
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00000.ts?pexp=1797560728&psig=p0cIwgQr1YDquS0W5jI1mff2fMn8YkYrzkgwScAnQM0
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00001" tvg-quality="SD" tvg-role="primary" tvg-type="ts" tvg-score="84.8" tvg-latency="324" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00001.ts?pexp=1797560734&psig=52CD7ZWK5tcSXa-Vwvkh52jhDaPO8UeiIiXqShnZjkQ",Seg 00001
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00001.ts?pexp=1797560734&psig=52CD7ZWK5tcSXa-Vwvkh52jhDaPO8UeiIiXqShnZjkQ
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00002" tvg-quality="SD" tvg-role="primary" tvg-type="ts" tvg-score="84.8" tvg-latency="292" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00002.ts?pexp=1797560740&psig=Lnx2VIhl1xngfigKBcycA4nS3KN1GR7blkSdFraEOvc",Seg 00002
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00002.ts?pexp=1797560740&psig=Lnx2VIhl1xngfigKBcycA4nS3KN1GR7blkSdFraEOvc
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="158 audio 198800 eng iv 4 196800 video iv 4 3417600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1069" tvg-source="https://ec05-pop1-hlc.tv360.vn/bpk-token/guvomkz6ahmsxe2dz6vtikxgfm2svzrl/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=3417600.m3u8",158 Audio 198800 Eng Iv 4 196800 Video Iv 4 3417600
+https://ec05-pop1-hlc.tv360.vn/bpk-token/guvomkz6ahmsxe2dz6vtikxgfm2svzrl/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=3417600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="263 audio 198800 eng iv 2 196800 video iv 2 3417600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1087" tvg-source="https://ec04-pop1-hlc.tv360.vn/bpk-token/nyjs23fphmjgzs32atwg6eznnrxbgllm/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=3417600.m3u8",263 Audio 198800 Eng Iv 2 196800 Video Iv 2 3417600
+https://ec04-pop1-hlc.tv360.vn/bpk-token/nyjs23fphmjgzs32atwg6eznnrxbgllm/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=3417600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="263 audio 198800 eng iv 2 196800 video iv 2 5256400" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1088" tvg-source="https://ec04-pop1-hlc.tv360.vn/bpk-token/nyjs23fphmjgzs32atwg6eznnrxbgllm/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=5256400.m3u8",263 Audio 198800 Eng Iv 2 196800 Video Iv 2 5256400
+https://ec04-pop1-hlc.tv360.vn/bpk-token/nyjs23fphmjgzs32atwg6eznnrxbgllm/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=5256400.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="346 audio 208000 eng iv 5 206000 video iv 5 3417600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1084" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/sdwrgm2oyqwdgneehkzzd3itgoio2ezt/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=3417600.m3u8",346 Audio 208000 Eng Iv 5 206000 Video Iv 5 3417600
+https://ec03-pop1-hlc.tv360.vn/bpk-token/sdwrgm2oyqwdgneehkzzd3itgoio2ezt/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=3417600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00003" tvg-quality="SD" tvg-role="primary" tvg-type="ts" tvg-score="81.8" tvg-latency="775" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00003.ts?pexp=1797560746&psig=sMUuvMRLo1YOqjcHbcB6OFuIYa_Mb5cGl9zZWyxz6WE",Seg 00003
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00003.ts?pexp=1797560746&psig=sMUuvMRLo1YOqjcHbcB6OFuIYa_Mb5cGl9zZWyxz6WE
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="146 audio 198800 eng iv 3 196800 video iv 3 1067600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",146 Audio 198800 Eng Iv 3 196800 Video Iv 3 1067600
+https://ec02-pop1-hlc.tv360.vn/bpk-token/bq6gayuszf5wfml6xt3a2pdamigdyydc/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=1067600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="146 audio 198800 eng iv 3 196800 video iv 3 1884800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",146 Audio 198800 Eng Iv 3 196800 Video Iv 3 1884800
+https://ec02-pop1-hlc.tv360.vn/bpk-token/bq6gayuszf5wfml6xt3a2pdamigdyydc/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=1884800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="158 audio 198800 eng iv 4 196800 video iv 4 1067600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",158 Audio 198800 Eng Iv 4 196800 Video Iv 4 1067600
+https://ec05-pop1-hlc.tv360.vn/bpk-token/ylurkpsndqhd4wwqzgvmh2ivh3bosfj6/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=1067600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="158 audio 198800 eng iv 4 196800 video iv 4 1884800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",158 Audio 198800 Eng Iv 4 196800 Video Iv 4 1884800
+https://ec05-pop1-hlc.tv360.vn/bpk-token/ylurkpsndqhd4wwqzgvmh2ivh3bosfj6/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=1884800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="166 audio 214835 und 214800 video 1064800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",166 Audio 214835 Und 214800 Video 1064800
+https://ec04-pop1-hlc.tv360.vn/bpk-token/orv3mnhgt2wtjrronkqhk25wgr2gxnru/bpk-tv/166/output/166-audio_214835_und=214800-video=1064800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="166 audio 214835 und 214800 video 1882000" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",166 Audio 214835 Und 214800 Video 1882000
+https://ec04-pop1-hlc.tv360.vn/bpk-token/orv3mnhgt2wtjrronkqhk25wgr2gxnru/bpk-tv/166/output/166-audio_214835_und=214800-video=1882000.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="234 audio 198800 eng iv 1 196800 video iv 1 1067600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",234 Audio 198800 Eng Iv 1 196800 Video Iv 1 1067600
+https://ec05-pop1-hlc.tv360.vn/bpk-token/r6vwcvyblz5foeplxxby5k3bk6h2wykx/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1067600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="234 audio 198800 eng iv 1 196800 video iv 1 1884800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",234 Audio 198800 Eng Iv 1 196800 Video Iv 1 1884800
+https://ec05-pop1-hlc.tv360.vn/bpk-token/r6vwcvyblz5foeplxxby5k3bk6h2wykx/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1884800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="263 audio 198800 eng iv 2 196800 video iv 2 1067600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",263 Audio 198800 Eng Iv 2 196800 Video Iv 2 1067600
+https://ec03-pop1-hlc.tv360.vn/bpk-token/tjh5mdg5xlgqyhdubkmjwt6wbsne7vqm/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=1067600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="263 audio 198800 eng iv 2 196800 video iv 2 1884800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",263 Audio 198800 Eng Iv 2 196800 Video Iv 2 1884800
+https://ec03-pop1-hlc.tv360.vn/bpk-token/tjh5mdg5xlgqyhdubkmjwt6wbsne7vqm/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=1884800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="346 audio 208000 eng iv 5 206000 video iv 5 1067600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",346 Audio 208000 Eng Iv 5 206000 Video Iv 5 1067600
+https://ec03-pop1-hlc.tv360.vn/bpk-token/ysqnogkvkxgbtfe5bog4ligxdhckbvyz/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=1067600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="346 audio 208000 eng iv 5 206000 video iv 5 1884800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",346 Audio 208000 Eng Iv 5 206000 Video Iv 5 1884800
+https://ec03-pop1-hlc.tv360.vn/bpk-token/ysqnogkvkxgbtfe5bog4ligxdhckbvyz/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=1884800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="423 audio 214835 eng iv 2 214800 video iv 2 1064800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",423 Audio 214835 Eng Iv 2 214800 Video Iv 2 1064800
+https://ec02-pop1-hlc.tv360.vn/bpk-token/o7e46peyhxkdza7xcouhnsophr34ttz4/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=1064800.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="423 audio 214835 eng iv 2 214800 video iv 2 1882000" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",423 Audio 214835 Eng Iv 2 214800 Video Iv 2 1882000
+https://ec02-pop1-hlc.tv360.vn/bpk-token/o7e46peyhxkdza7xcouhnsophr34ttz4/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=1882000.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="e2cb3629 c1a2 495b b43a 9eb386f04ed8" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",E2cb3629 C1a2 495b B43a 9eb386f04ed8
+https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8_output_0.m3u8?session=MWAqbWa5yCBQQztSLUpYLh
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00006 f" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="80.0" tvg-latency="2500" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",Seg 00006 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/a9a72723-476e-4cbe-ab44-c6dde757cecf/h264-1080p/seg_00006.ts?pexp=1797220973&psig=8RmsWYrDeyba2V2qUtoF7bvB7I_pU0Hzwf0P-RgmYTY
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00007 f" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="80.0" tvg-latency="2500" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",Seg 00007 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/a9a72723-476e-4cbe-ab44-c6dde757cecf/h264-1080p/seg_00007.ts?pexp=1797220979&psig=Zs3BjTygB7QOMcK7hoV9opXx7zzYgOdGcyJy61DLbi4
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="145" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",145
+https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="352" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",352
+https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="allo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Allo
+https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="c1cd2ed0 3b2b 4c25 af98 a7fb0b1eb130" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",C1cd2ed0 3b2b 4c25 Af98 A7fb0b1eb130
+https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinefriki es" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cinefriki Es
+https://d2mr4fu91mjx9m.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rb0tx75ojbc5u/CineFriki_ES.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinewestern es" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cinewestern Es
+https://d2nq34q0i1r3la.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-awohw8g217ho8/CineWestern_ES.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="diemasport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Diemasport
+https://cdn.bulgariatv.workers.dev/diemasport.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00082 f" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="75.0" tvg-latency="2500" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",Seg 00082 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/31fec1a0-7d40-4ce6-90e2-ab1c744bfc68/h264-1080p/seg_00082.ts?pexp=1797172992&psig=Il7N5Apu8AjYf3yzk5xKbZG2WKXbR9Gv6189d56_TzY
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00083 f" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="75.0" tvg-latency="2500" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",Seg 00083 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/31fec1a0-7d40-4ce6-90e2-ab1c744bfc68/h264-1080p/seg_00083.ts?pexp=1797172992&psig=pplZFUpXgfzu7vWNhGXjeR1aXx6c7OjkyYRjncu_tcU
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00084 f" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="75.0" tvg-latency="2500" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",Seg 00084 FHD
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/31fec1a0-7d40-4ce6-90e2-ab1c744bfc68/h264-1080p/seg_00084.ts?pexp=1797172992&psig=JHmbd7mxiq2USgc1PL3WbR6RWNTe1DzNr9eZm4JMV_w
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="20 06000" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",20 06000
+https://dzkyvlfyge.fdc.ercdn.net/boauvytocq/PeaceTvBangla/tracks-v1a1/2026/12/14/03/23/26-06000.ts?sid=_1p4ukCc1U-AOBDaloB6Mg&bvr_flags=1&bvr_ch=PeaceTvBangla&bvr_bw=5950000
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="index 4 18098545" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Index 4 18098545
+https://d2dsoyvkr33m05.cloudfront.net/index_4_18098545.ts?m=1688380915
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="livestream2num10478" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Livestream2num10478
+https://ekusheyserver.com/hls-live/streams/livepkgr/events/_definst_/liveevent/livestream2Num10482.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="master 1280 00157" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Master 1280 00157
+https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ananda-livetv/master_1280/00080/master_1280_00157.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="master 180 00152" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Master 180 00152
+https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ananda-livetv/master_180/00080/master_180_00152.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="media uobi41f28 b1928000 68618" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Media Uobi41f28 B1928000 68618
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uobi41f28_b1928000_68618.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="media uobi41f28 b1928000 68623" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Media Uobi41f28 B1928000 68623
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uobi41f28_b1928000_68623.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="segment 1 s0q3570v1 v1 a1" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Segment 1 S0q3570v1 V1 A1
+https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-3-s0q3570v1-v1-a1.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="segment 115 s0q3573v1 v1 a1" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Segment 115 S0q3573v1 V1 A1
+https://571561.gvideo.io/videos/571561_iccIRbs7iUg9aMUc/segment-147-s0q3573v1-v1-a1.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="livestream1num13582" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Livestream1num13582
+https://ekusheyserver.com/hls-live/streams/livepkgr/events/_definst_/liveevent/livestream1Num4508.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="media u5atc2g2q b2628000 196523" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Media U5atc2g2q B2628000 196523
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:zeebangla.smil/media-u5atc2g2q_b2628000_178370.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="segment 80 s0q3576v1 v1 a1" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Segment 80 S0q3576v1 V1 A1
+https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-38-s0q3576v1-v1-a1.ts
+#EXTINF:-1 group-title="English Entertainment" tvg-id="accuweather now" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",AccuWeather NOW
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="adn noticias" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8",ADN Noticias
+https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="arirang" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="http://amdlive.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8",Arirang
+http://amdlive.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="bloomberg" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://bloomberg.com/media-manifest/streams/eu.m3u8",Bloomberg TV
+https://bloomberg.com/media-manifest/streams/eu.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="bloomberg" tvg-quality="STD" tvg-role="backup-2" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://bloomberg.com/media-manifest/streams/phoenix-us.m3u8",Bloomberg TV+
+https://bloomberg.com/media-manifest/streams/phoenix-us.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="court" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://content.uplynk.com/channel/6c0bd0f94b1d4526a98676e9699a10ef.m3u8",Court TV
+https://content.uplynk.com/channel/6c0bd0f94b1d4526a98676e9699a10ef.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="estrella" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellatv-estrellamedia/playlist.m3u8",Estrella TV
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellatv-estrellamedia/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="e" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="http://sb.err.ee/live/etv.m3u8",ETV Ⓖ
+http://sb.err.ee/live/etv.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="e" tvg-quality="STD" tvg-role="backup-1" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="http://sb.err.ee/live/etvpluss.m3u8",ETV+ Ⓖ
+http://sb.err.ee/live/etvpluss.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="e" tvg-quality="STD" tvg-role="backup-2" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn4.skygo.mn/live/disk1/ETV/HLSv3-FTA/ETV.m3u8",ETV
+https://cdn4.skygo.mn/live/disk1/ETV/HLSv3-FTA/ETV.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="euronews diretta" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/61b86ea479a4390007c6d5fc/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel",Euronews in diretta
+https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/61b86ea479a4390007c6d5fc/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel
+#EXTINF:-1 group-title="English Entertainment" tvg-id="ewtn" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://hls.iptvservice.eu/hls/ewtn-hd.m3u8",EWTN TV
+https://hls.iptvservice.eu/hls/ewtn-hd.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="fox weather" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://247wlive.foxweather.com/stream/index.m3u8",Fox Weather
+https://247wlive.foxweather.com/stream/index.m3u8
+#EXTINF:-1 group-title="English Movies" tvg-id="hbo 2" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="http://185.227.34.179:8080/hbo-2-hd/index.m3u8",HBO 2 (Poland) (1080p)
+http://185.227.34.179:8080/hbo-2-hd/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="heartland" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/heartland/index.m3u8",Heartland
+https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/heartland/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="jewellery maker" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://lo3.gemporia.com/abrjewellerymaker/smil:livestreamFullHD.smil/playlist.m3u8",Jewellery Maker
+https://lo3.gemporia.com/abrjewellerymaker/smil:livestreamFullHD.smil/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="monster jam" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://jmp2.uk/plu-65bcc9c8d77d450008b34c6b.m3u8",Monster Jam (720p)
+https://jmp2.uk/plu-65bcc9c8d77d450008b34c6b.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="newsmax" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8",Newsmax TV
+https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="newsworld" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8",NewsWorld (1080p)
+https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="nhk world japan" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8",NHK WORLD JAPAN
+https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="one" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://onechannel.siliconweb.com/one/stream/chunks_dvr.m3u8",One Channel
+https://onechannel.siliconweb.com/one/stream/chunks_dvr.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="one" tvg-quality="STD" tvg-role="backup-1" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://2-fss-1.streamhoster.com/pl_148/201830-1293592-1/playlist.m3u8",One
+https://2-fss-1.streamhoster.com/pl_148/201830-1293592-1/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="parliament" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn4.skygo.mn/live/disk1/Parlament/HLSv3-FTA/Parlament.m3u8",Parliament TV
+https://cdn4.skygo.mn/live/disk1/Parlament/HLSv3-FTA/Parlament.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="pfl mma" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://jmp2.uk/plu-64f6180130ab3300083d896b.m3u8",PFL MMA (720p)
+https://jmp2.uk/plu-64f6180130ab3300083d896b.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="qvc" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://qrg.akamaized.net/hls/live/2017383/lsqvc1it/master.m3u8",QVC
+https://qrg.akamaized.net/hls/live/2017383/lsqvc1it/master.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="sbn" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn4.skygo.mn/live/disk1/SBN/HLSv3-FTA/SBN.m3u8",SBN
+https://cdn4.skygo.mn/live/disk1/SBN/HLSv3-FTA/SBN.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="strongman champions league" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://rightsboosterltd-scl-1-be.samsung.wurl.tv/playlist.m3u8",Strongman Champions League (720p)
+https://rightsboosterltd-scl-1-be.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="tna wrestling" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://jmp2.uk/plu-59b722526996084038c01e1b.m3u8",TNA Wrestling Channel (720p)
+https://jmp2.uk/plu-59b722526996084038c01e1b.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="trace latina" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracelatinait-samsungit/playlist.m3u8",Trace Latina Ⓖ
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracelatinait-samsungit/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="trt world" tvg-quality="STD" tvg-role="backup-1" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8",TRT World
+https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8
+#EXTINF:-1 group-title="India" tvg-id="tv9" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn4.skygo.mn/live/disk1/TV9HD/HLSv3-FTA/TV9HD.m3u8",TV9
+https://cdn4.skygo.mn/live/disk1/TV9HD/HLSv3-FTA/TV9HD.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="vevo pop" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://amg00056-amg00056c8-rakuten-it-3239.playouts.now.amagi.tv/playlist.m3u8",Vevo Pop
+https://amg00056-amg00056c8-rakuten-it-3239.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="weathernation" tvg-quality="STD" tvg-role="backup-1" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="http://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/stitch/hls/channel/5d2cb7ac552e3773bc48982e/master.m3u8?appName=web&appVersion=unknown&clientTime=0&deviceDNT=0&deviceId=6c2d1028-30d3-11ef-9cf5-e9ddff8ff496&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=unknown&includeExtendedEvents=false&serverSideAds=false&sid=dcca8395-396e-4be0-9049-564f29c5ac9b",WeatherNation
+http://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/stitch/hls/channel/5d2cb7ac552e3773bc48982e/master.m3u8?appName=web&appVersion=unknown&clientTime=0&deviceDNT=0&deviceId=6c2d1028-30d3-11ef-9cf5-e9ddff8ff496&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=unknown&includeExtendedEvents=false&serverSideAds=false&sid=dcca8395-396e-4be0-9049-564f29c5ac9b

@@ -1,7 +1,7 @@
 {
-  "cursor": 300,
-  "total_verified": 134,
-  "last_batch_at": 1797562571,
+  "cursor": 450,
+  "total_verified": 111,
+  "last_batch_at": 1797566352,
   "_version": 2,
   "items": {
     "https://mediaserver.abnvideos.com/streams/abnsat.m3u8": {
@@ -3003,7 +3003,1127 @@
         "group": "Kids & Cartoon",
         "name": "Looney Tunes"
       }
+    },
+    "http://srv3.zcast.com.br/sim6al10/sim6al10/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Los Simpson"
+      }
+    },
+    "https://live.kwikmotion.com/smckidslive/tjkids1.smil/smckidspublish/tjkids1_source/chunks.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Maraya Kids"
+      }
+    },
+    "https://amg01954-amg01954c2-orkatv-us-9778.playouts.now.amagi.tv/playlist/amg01954-animaccordltd-mashaandthebeareng-orkatvus/playlist.m3u8?cb=1776194441&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=Masha+and+the+Bear&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Masha and the Bear"
+      }
+    },
+    "http://tv.m3uts.xyz/stream/secure/kIh4di3I/649.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Mazinger Z"
+      }
+    },
+    "http://181.118.156.46:8000/play/a069/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Memorias Toons"
+      }
+    },
+    "https://s1.iptv-24.net/1470/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Mimi TV"
+      }
+    },
+    "https://73117ada0d1f4c3991fdfd79826b7e26.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-nl_MojiTV/playlist.m3u8?ads.amznbrmid&ads.amznregion&ads.amznslots&ads.app_bundle=&ads.app_store_url=rakuten.tv&ads.app_version&ads.brand_name&ads.content_categories=IAB1&ads.content_genre=family%2Cchildren&ads.content_livestream=0&ads.device_lmt=1&ads.device_make&ads.device_model&ads.device_type=web&ads.device_year&ads.env=prod&ads.extra_eids&ads.gam_correlator&ads.gdpr_consent&ads.ifa_type&ads.inv_partner_domain=rakuten.tv&ads.ip=193.29.139.147&ads.market=nl&ads.network_name=RakutenTV&ads.nonce&ads.os_language&ads.placement=1&ads.player_height&ads.player_width&ads.pod_type=playerpage_midroll&ads.ppid&ads.prodq=1&ads.rating=0&ads.rtv_channel_name=mojitv_nl&ads.rtv_content_id=5013&ads.rtv_content_language=nl&ads.rtvid=271863&ads.streaming_id=341d9e09-9447-4dbb-9223-b5b41fe2e4bf&ads.tivo_devcountry&ads.tivo_devmakedate&ads.tivo_mvpd&ads.tivo_platform&ads.tivo_usid&ads.tivo_uxloc&ads.user_type=visitor&ads.wurl_channel_id=1088": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "MojiTV"
+      }
+    },
+    "https://183.giatvcdn.com/giatvplayout7/giatv-208538/tracks-v1a1/mono.ts.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Montegrandetv Kids"
+      }
+    },
+    "https://dq2a9ghraf7sw.cloudfront.net/Moonbug.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Moonbug Kids"
+      }
+    },
+    "https://amg00771-amg00771c3-rakuten-de-10615.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00771-kochfilmsfast-moviedomefmaily-rakutende/playlist.m3u8?ads_amagi_channel_id=1076&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=action%2Ccomedy%2Cfamily&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=51.241.209.4&ads_market=at&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=0&ads_rtv_channel_name=moviedome-family_at&ads_rtv_content_id=7385&ads_rtv_content_language=de&ads_rtvid=271863&ads_streaming_id=1b013053-597a-4215-a577-bf7a814e5428&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Moviedome Family"
+      }
+    },
+    "https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Mr Bean Live Action"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951442/hls/8-9-6766.m3u8?includeAssetTags=true&ads.xumo_channelId=99951442&ads.xumo_streamId=99951442&ads.channelId=99951442&ads.channelName=HasbroMyLittlePony&ads.caid=HasbroMyLittlePony&ads.csid=xumo_web_HasbroMyLittlePony_ssai&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=1&ads.xumo_contentId=4260&ads.xumo_contentName=HasbroMyLittlePony&ads.xumo_providerId=4260&ads.xumo_providerName=HasbroMyLittlePony&ads.asnw=&ads.xumo_channelName=HasbroMyLittlePony&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=9d3b70f6-2964-405e-a605-d0c4d7f5fcfa&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "My Little Pony"
+      }
+    },
+    "https://d3f4oii5n0oeqi.cloudfront.net/11701/88884645/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclnaruto&ads.channelId=88884645&ads.channelName=naruto_us&ads.csid=tcl2_us_tclnaruto_ssai&ads.genre=Anime&ads.xumo_channelId=88884645&ads.xumo_channelName=TCLNaruto&ads.xumo_contentId=4400&ads.xumo_contentName=TCLNaruto&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4400&ads.xumo_providerName=TCLNaruto&ads.xumo_streamId=88884645&declaredCC1Language=en&includeAssetTags=true": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Naruto"
+      }
+    },
+    "http://tv.m3uts.xyz/stream/secure/-hHFFv16/716.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Neon Genesis Evangelion"
+      }
+    },
+    "https://newidco-newkid-1-ca.lg.wurl.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "New Kid (CA)"
+      }
+    },
+    "https://cdnbarinas.tvzamora.com/nickjr/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Nick Jr. Latin America"
+      }
+    },
+    "http://38.65.175.25:8000/play/a0s6/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Nickelodeon Enc"
+      }
+    },
+    "http://190.60.40.165:1010/play/a0oq/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Nickelodeon.hr"
+      }
+    },
+    "http://190.60.40.165:1010/play/dzlt/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "NickMusic"
+      }
+    },
+    "http://iptv.prosto.tv:7000/ch72/video.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Niki Junior"
+      }
+    },
+    "http://iptv.prosto.tv:7000/ch71/video.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Niki Kids"
+      }
+    },
+    "https://d3868b4ny0rgdf.cloudfront.net/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Ninja Kidz TV"
+      }
+    },
+    "https://amg17724-amg17724c3-rakuten-pt-11660.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg17724-purodigitalandstudioslu-elreinoinfantilerpor-rakutenpt/playlist.m3u8?ads_amagi_channel_id=1101&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=children&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=31.129.22.73&ads_market=pt&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=0&ads_rtv_channel_name=el-reino-infantil-por_pt&ads_rtv_content_id=7735&ads_rtv_content_language=pt&ads_rtvid=271863&ads_streaming_id=f29b1e34-1227-4c7c-8c3e-f4398e1a9947&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "O Reino Infantil"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/744.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "One Punch Man"
+      }
+    },
+    "https://stmv1.srvif.com/jetsontv/jetsontv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Os Jetsons"
+      }
+    },
+    "https://ffalconnow.api.leiniao.com/media-channel-api/ffalconLive/v1/6a4625d4aba16f4fd4dba021/bunnycontent_main.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Os Smurfs"
+      }
+    },
+    "https://cc-hcf2o1ghsvvdu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hcf2o1ghsvvdu/OTM/OTM_HoorayKids-SCTE_SAMSUNG/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Otm Hooray Kids Scte Samsung"
+      }
+    },
+    "https://cc-hqignh3tex8xc.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hqignh3tex8xc/OTM/OTM_KidsToonsHindi-SCTE_SAMSUNG/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Otm Kids Toons Hindi Scte Samsung"
+      }
+    },
+    "https://iptv.prosto.tv/ch066/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "PLUSPLUS"
+      }
+    },
+    "https://d37d66hsgwq9qc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5s777neqghevn/Pocoyo_IT.m3u8?ads.ssai_vendor=SSSLIVE&ads.service_id=IT700004X4&coppa=1": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Pocoyo"
+      }
+    },
+    "https://amg01927-amg01927c3-vizio-us-11299.playouts.now.amagi.tv/ts-us-w2-n1/playlist/amg01927-capitolhillpublishing-pokemon-vizious/playlist.m3u8?app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&dnt=%7bDNT%7d&did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&coppa=%7bCOPPA%7d&skip=%7bSKIPPABLE%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&pod_ad_slots=%7bPOD_AD_SLOTS%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDc3MTk4ODIxNH0": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Pokemon"
+      }
+    },
+    "https://amg01753-amg01753c2-lg-ie-2961.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-popkid-lgie/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Pop Kids (IE) Geo"
+      }
+    },
+    "https://amg00461-eone-amg00461c2-vizio-us-5753.playouts.now.amagi.tv/playlist/amg00461-entertainmentone-powerrangers-vizious/playlist.m3u8?app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&dnt=%7bDNT%7d&did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&coppa=%7bCOPPA%7d&skip=%7bSKIPPABLE%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDM5NTQ2NzcyNn0": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Power Rangers"
+      }
+    },
+    "https://cc-j2qrmdlg5y7lg.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j2qrmdlg5y7lg/powerkids.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Powerkids Kartoon Channel"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/782.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Ranma 1/2"
+      }
+    },
+    "https://retroblast.tv/hls/0/stream.m3u8?cachebust=f224d41f": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "RetroBlast TV"
+      }
+    },
+    "https://live.retrostrange.com/hls/0/stream.m3u8?cachebust=fc39b1": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "RetroStrange TV"
+      }
+    },
+    "https://iptvlive.ahmed-bd-org.workers.dev/rongeen-tv-1/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Rongeen TV"
+      }
+    },
+    "https://fast.kwikmotion.com/roya/kids-songs/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797566352,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://d1sq2slp9afh7o.cloudfront.net/smil:jr/chunklist_b2596000_slENG.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "RTM Junior"
+      }
+    },
+    "https://d3f4oii5n0oeqi.cloudfront.net/11701/88884641/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclsailormoon&ads.channelId=88884641&ads.channelName=sailormoon_us&ads.csid=tcl2_us_tclsailormoon_ssai&ads.genre=Anime&ads.xumo_channelId=88884641&ads.xumo_channelName=TCLSailorMoon&ads.xumo_contentId=4386&ads.xumo_contentName=TCLSailorMoon&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4386&ads.xumo_providerName=TCLSailorMoon&ads.xumo_streamId=88884641&declaredCC1Language=en&includeAssetTags=true": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Sailor Moon"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/800.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Sakura Card Captor"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/802.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Samurai X"
+      }
+    },
+    "https://svs.itworkscdn.net/sat7kidslive/sat7kids.smil/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Sat 7 Kids"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/804.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Scooby-Doo"
+      }
+    },
+    "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00722-commonsensenetw-sensical2up-vizious/playlist.m3u8?did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&dnt=%7bDNT%7d&coppa=%7bCOPPA%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&skip=%7bSKIPPABLE%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6MzI0ODM1NDA5MH0": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Sensical Jr."
+      }
+    },
+    "https://sensical2up-oando.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Sensical Kids TV"
+      }
+    },
+    "https://sensical5up-oando.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Sensical Makers"
+      }
+    },
+    "https://amg16109-amg16109c1-orkatv-us-8971.playouts.now.amagi.tv/playlist/amg16109-shglivingnetwork-smarthealthygreenliving-orkatvus/playlist.m3u8?cb=1776194442&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=Smart+Healthy+Green+Living&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Smart Healthy Green Living"
+      }
+    },
+    "https://d144py1prrd7ns.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-affg2ev32s0dq/smrfe.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Smurf TV"
+      }
+    },
+    "https://amg00437-amg00437c2-orkatv-us-9308.playouts.now.amagi.tv/playlist/amg00437-firstmediafast-soyummy-orkatvus/playlist.m3u8?cb=1776194442&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=So+Yummy+TV&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "So Yummy!"
+      }
+    },
+    "http://live.showtvcloud.com/ShowTVVVV/m3JtsnJMNc/19344.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Solo Disney"
+      }
+    },
+    "http://live.showtvcloud.com/ShowTVVVV/m3JtsnJMNc/19342.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Solo Kids"
+      }
+    },
+    "https://iptvcable.netlify.app/Altogether-007/Cartoon/SONIC.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Sonic Bangla"
+      }
+    },
+    "https://dp86zvvitxks3.cloudfront.net/10901/888855945/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=888855945&ads.xumo_streamId=888855945&ads.channelId=888855945&ads.supply_id=30235&withResolution=true&ads.csid=viziowatchfree_us_sonic_ssai&ads.caid=wildbrainsonic&ads._fw_coppa=1&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Entertainment%2cFamily%2cGV&ads._fw_content_language=en&ads._fw_content_rating=tv-g&ads._fw_h_x_country=US&ads.xumo_contentId=1854&ads.xumo_contentName=WildBrain&ads.xumo_providerId=1854&ads.xumo_providerName=Wlidbrain&ads.xumo_channelName=WildBrain&ads._fw_content_programmer_brand=Wildbrain&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads.channelName=WildBrain&ads.xumo_imdb_genre=&ads.amznslotId=&ads.xumo_platform=viziowatchfree&ads._fw_player_width=%7bWIDTH%7d&ads._fw_player_height=%7bHEIGHT%7d&ads._fw_is_lat=%7bLMT%7d&ads._fw_us_privacy=%7bUSPRIVACY%7d&ads._fw_app_bundle=%7bAPP_BUNDLE%7d&ads._fw_deviceMake=%7bDEVICE_MAKE%7d&ads._fw_device_model=%7bDEVICE_MODEL%7d&ads._fw_devicetype=%7bDEVICE_TYPE%7d&ads.domain=%7bDOMAIN%7d&ads.gpp=%7bGPP%7d&ads.gpp_sid=%7bGPP_SID%7d&ads.appName=%7bAPP_NAME%7d&ads.xumo_ifa=%7bADID%7d&ads.xumo_ifaType=%7bIFATYPE%7d&ads._fw_app_store_url=%7bAPP_STORE_URL%7d&ads.appVersion=%7bAPP_VERSION%7d&ads.vizdartoken=eyJhdWQiOiI5NiIsIndmcGNpZCI6NDc0OTk5MzY0MX0": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Sonic the Hedgehog"
+      }
+    },
+    "https://dp86zvvitxks3.cloudfront.net/10901/88885555/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88885555&ads.xumo_streamId=88885555&ads.channelId=88885555&ads.supply_id=10302&withResolution=true&ads.csid=viziowatchfree_us_wildbrainstrawberryshortcake_ssai&ads.caid=WildBrainStrawberryShortcake&ads._fw_coppa=1&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Entertainment%2cFamily%2cGV&ads._fw_content_language=en&ads._fw_content_rating=tv-g&ads._fw_h_x_country=US&ads.xumo_contentId=1854&ads.xumo_contentName=WildBrainStrawberryShortcake&ads.xumo_providerId=1854&ads.xumo_providerName=Wildbrain&ads.xumo_channelName=WildBrainStrawberryShortcake&ads._fw_content_programmer_brand=WildBrainStrawberryShortcake&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads.channelName=WildBrainStrawberryShortcake&ads.xumo_imdb_genre=&ads.amznslotId=&ads.xumo_platform=viziowatchfree&ads._fw_player_width=%7bWIDTH%7d&ads._fw_player_height=%7bHEIGHT%7d&ads._fw_is_lat=%7bLMT%7d&ads._fw_us_privacy=%7bUSPRIVACY%7d&ads._fw_app_bundle=%7bAPP_BUNDLE%7d&ads._fw_deviceMake=%7bDEVICE_MAKE%7d&ads._fw_device_model=%7bDEVICE_MODEL%7d&ads._fw_devicetype=%7bDEVICE_TYPE%7d&ads.domain=%7bDOMAIN%7d&ads.gpp=%7bGPP%7d&ads.gpp_sid=%7bGPP_SID%7d&ads.appName=%7bAPP_NAME%7d&ads.xumo_ifa=%7bADID%7d&ads.xumo_ifaType=%7bIFATYPE%7d&ads._fw_app_store_url=%7bAPP_STORE_URL%7d&ads.appVersion=%7bAPP_VERSION%7d&ads.vizdartoken=eyJhdWQiOiI5NiIsIndmcGNpZCI6NDAwMjk4ODY0N30": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Strawberry Shortcake"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/850.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Super Campeones"
+      }
+    },
+    "https://super.krd/live/kids.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Super Kids"
+      }
+    },
+    "https://amg01545-amg01545c2-orkatv-us-8970.playouts.now.amagi.tv/playlist/amg01545-buzzfeedincfast-eatyourfeed-orkatvus/playlist.m3u8?cb=1776194442&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=Tasty&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Tasty"
+      }
+    },
+    "https://d3f4oii5n0oeqi.cloudfront.net/11701/88884642/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclanime&ads.channelId=88884642&ads.channelName=tclanime_us&ads.csid=tcl2_us_tclanime_ssai&ads.genre=Anime&ads.xumo_channelId=88884642&ads.xumo_channelName=TCLHunterxHunter&ads.xumo_contentId=4387&ads.xumo_contentName=TCLHunterxHunter&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4387&ads.xumo_providerName=TCLHunterxHunter&ads.xumo_streamId=88884642&declaredCC1Language=en&includeAssetTags=true": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "TCL Anime"
+      }
+    },
+    "https://amg02051-amg02051c5-orkatv-us-8039.playouts.now.amagi.tv/playlist/amg02051-admecyltd-teenveeenglish-orkatvus/playlist.m3u8?cb=1776194442&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=TeenVee&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "TeenVee"
+      }
+    },
+    "https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-ejho8u2ccl6im.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "The Jungle Book"
+      }
+    },
+    "https://jmp2.uk/plex-697140a85d851f5e69414688-670858335b42d01c9391e325.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "The Kids in the Hall"
+      }
+    },
+    "https://stream-us-east-1.getpublica.com/playlist.m3u8?app_bundle=%5BFT_APP_STORE_ID%5D&app_category=%5BAPP_CATEGORY%5D&app_domain=%5BAPP_DOMAIN%5D&app_id=%5BAPP_ID%5D&app_name=%5BFT_APP_NAME%5D&app_store_url=%5BAPP_STORE_URL%5D&app_version=%5BAPP_VERSION%5D&avod=1&cb=1796666437&channelname=The+LEGO+Channel&content_cat=&content_channel=The+LEGO+Channel&content_genre=&content_id=1378&content_language=en&content_length=86400&content_network=TCL&content_prodqual=1&content_producer=legochannel&content_rating=&content_series=%5BContent+Series%5D&content_title=%5BContent+Title%5D&coppa=%5BFT_COPPA%5D&device_make=%5BDEVICE_MAKE%5D&device_model=%5BDEVICE_MODEL%5D&device_type=%5BDEVICE_TYPE%5D&did=%5BFT_SYNTHETIC_AD_ID%5D&genre=&hls_marker=1&ifa_type=%5BFT_IFA_TYPE%5D&ifatype=%5BFT_IFA_TYPE%5D&is_lat=%5BFT_TRACKING_ENABLED%5D&live=1&max_ad_duration=65&min_ad_duration=2&network_id=5391&player_height=1080&player_width=1920&publisher=legochannel&ssai_enabled=1&ssai_vendor=Publica&ua=%5BFT_USER_AGENT%5D&us_privacy=1YN-": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "The LEGO Channel"
+      }
+    },
+    "https://stream.ads.ottera.tv/playlist.m3u8?network_id=4065": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "The Smurfs"
+      }
+    },
+    "https://theupperleft.thesprawl.online/hls/0/stream.m3u8?cachebust=2f690bd7": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "TheUpperLeft"
+      }
+    },
+    "https://s1.iptv-24.net/1441/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "TiJi"
+      }
+    },
+    "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "TL+"
+      }
+    },
+    "https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/mono.ts.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "TL+ Santa Ana"
+      }
+    },
+    "https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/0235be540cc94629a6b2247c89dfab47/playlist.m3u8?device_model=LiveTV-OPEN-MARKET&app_version=2.31.00_11429b2_250909&network_name=tinykernel&app_domain=tcl.com&app_cat=IAB1-22&dnt=1&TDID=LiveTV-OPEN-MARKET&gdpr=0&app_name=LiveTV&device_make=&coppa=0&app_bundle=com.tcl.livetv&app_store_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.tcl.livetv&us_privacy=1---&GdprConsent=&ifa_type=aaid&did=b3f9d1a6-728c-4e5b-9a4d-f1c2b3a4e5f6": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Toon Mania"
+      }
+    },
+    "http://45.228.234.30:16000/play/a019/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Tooncast"
+      }
+    },
+    "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=36": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "ToonGoggles"
+      }
+    },
+    "http://yayin.santraltr.com/hls/toppop.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Top Pop TV"
+      }
+    },
+    "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/tralala_tv_fecd9e2b.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "TraLaLa TV"
+      }
+    },
+    "https://amg00461-eone-amg00461c1-vizio-us-5752.playouts.now.amagi.tv/playlist/amg00461-entertainmentone-transformers-vizious/playlist.m3u8?app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&dnt=%7bDNT%7d&did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&coppa=%7bCOPPA%7d&skip=%7bSKIPPABLE%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDM5NTQ2NzcyM30": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Transformers TV"
+      }
+    },
+    "https://stream-us-east-1.getpublica.com/playlist.m3u8?app_bundle=%5BFT_APP_STORE_ID%5D&app_category=%5BAPP_CATEGORY%5D&app_domain=%5BAPP_DOMAIN%5D&app_id=%5BAPP_ID%5D&app_name=%5BFT_APP_NAME%5D&app_store_url=%5BAPP_STORE_URL%5D&app_version=%5BAPP_VERSION%5D&avod=1&cb=1796666436&channelname=True+and+the+Rainbow+Kingdom&content_cat=&content_channel=True+and+the+Rainbow+Kingdom&content_genre=&content_id=1377&content_language=en&content_length=86400&content_network=TCL&content_prodqual=1&content_producer=tatrk&content_rating=TV-Y&content_series=%5BContent+Series%5D&content_title=%5BContent+Title%5D&coppa=%5BFT_COPPA%5D&device_make=%5BDEVICE_MAKE%5D&device_model=%5BDEVICE_MODEL%5D&device_type=%5BDEVICE_TYPE%5D&did=%5BFT_SYNTHETIC_AD_ID%5D&genre=&hls_marker=1&ifa_type=%5BFT_IFA_TYPE%5D&ifatype=%5BFT_IFA_TYPE%5D&is_lat=%5BFT_TRACKING_ENABLED%5D&live=1&max_ad_duration=65&min_ad_duration=2&network_id=5251&player_height=1080&player_width=1920&publisher=tatrk&ssai_enabled=1&ssai_vendor=Publica&ua=%5BFT_USER_AGENT%5D&us_privacy=1YN-": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "True and the Rainbow Kingdom"
+      }
+    },
+    "https://183.giatvcdn.com/giatvplayout7/giatv-211565/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "TV Grupo Medios Mendoza Anime"
+      }
+    },
+    "https://cdnvod.panda-os.com/livehls/68ef86320630444b1f796875/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Upin & Ipin"
+      }
+    },
+    "http://6e4d1ed1.edmonst.net/iptv/ZLRHFYSV5TCUS5FYPSPUR29F/15010/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "VF Disney Movie"
+      }
+    },
+    "https://amg01796-fastmedia-amg01796c1-samsung-fr-1219.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-wasabi-samsungfr/playlist.m3u8?ads.did=%7BPSID%7D&ads.dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.tc_string=%7BTC_STRING%7D&ads.coppa=0": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Wasabi"
+      }
+    },
+    "https://amg01796-amg01796c3-xiaomi-international-2755.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-wasabii-xiaomiinternational/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Wasabi La Chaine Anime (FR) Geo"
+      }
+    },
+    "http://192.255.248.123:1905/proxy/xumo-99991107.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Xumo Free Kids TV"
+      }
+    },
+    "https://stream.ads.ottera.tv/playlist.m3u8?network_id=514": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Youtube Kids TV"
+      }
+    },
+    "https://zindisorani.zaroktv.com.tr/hls/0/stream.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Zarok Kids"
+      }
+    },
+    "https://amg01753-narrativeuk-amg01753c1-rakuten-uk-2339.playouts.now.amagi.tv/480p/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Tiny Pop"
+      }
+    },
+    "https://jmp2.uk/stvp-CABD12000247O": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "batteryPOP"
+      }
+    },
+    "https://jmp2.uk/stvp-CH1300001XI": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Fix&Foxi und Freunde"
+      }
+    },
+    "https://jmp2.uk/stvp-GB340000289": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Ketchup Girl Power"
+      }
+    },
+    "https://jmp2.uk/stvp-GB3400003A9": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Ketchup Junior"
+      }
+    },
+    "https://dygvideo.dygdigital.com/live/hls/kralpop": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Kral Pop TV"
+      }
+    },
+    "https://jmp2.uk/stvp-CABC230001363": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Ks TV | Lego"
+      }
+    },
+    "https://jmp2.uk/stvp-CH41000023N": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Les Lapins Crétins"
+      }
+    },
+    "https://livetvgo.ru:25600/play/p1G-rYbr9vM1JTwO_1cLPDBJFNLZD2sq_xGAgPCcU3VIcSaqg98QYB7NmG4Pb3zE/ts": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Rádio Junior"
+      }
+    },
+    "https://jmp2.uk/stvp-DE1400005LS": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "StoryZoo & Friends"
+      }
+    },
+    "https://jmp2.uk/stvp-GBBD5100001HL": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Super Toons"
+      }
+    },
+    "http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/30199/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Fast Sports FHD AM"
+      }
+    },
+    "http://iptv.nextnet.krd:25461/live/nextnet/3738/4696.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Alkass HD"
+      }
+    },
+    "http://bostv.one:8080/6426606/7375565/93299.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Cricket | PTV Sports HD"
+      }
+    },
+    "http://bostv.one:8080/6426606/7375565/93300.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Cricket | TEN SPORTS HD"
+      }
+    },
+    "http://45.228.234.30:16000/play/a046/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "ESPN 6 HD"
+      }
+    },
+    "http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/19138/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Fox Sports HD AR"
+      }
+    },
+    "https://streams2.sofast.tv/sofast/goaltv/goaltv_3500k.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Goal TV HD"
+      }
+    },
+    "http://85.237.89.160:9590/usa-s/NBC-HD/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "NBC Sports Philadelphia"
+      }
+    },
+    "https://starsportshindiii.pages.dev/720p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "QUBE Sports"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/oct/oct/811.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "SKY Sports Premier HD"
+      }
+    },
+    "https://s1.iptv-24.net/1274/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Trace Sport Starts HD"
+      }
+    },
+    "http://85.237.89.160:9590/usa-s/TSN-HD-1/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "TSN1"
+      }
+    },
+    "http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/5065/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Viju+ Sport HD orig"
+      }
+    },
+    "http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/2560/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Ziggo Sport HD NL"
+      }
+    },
+    "https://tv.cdn.xsg.ge/gpb-2tv/tracks-v1a1/mono.ts.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "1TV Sport"
+      }
+    },
+    "https://s1.iptv-24.net/1496/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "8TV"
+      }
+    },
+    "https://live.msnetworks.net/a-sports/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797566352,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "[Live] South Africa Vs Bangladesh - A SPORTS - AQ"
+      }
     }
   },
-  "total_candidates": 21867
+  "total_candidates": 21414
 }
