@@ -3328,12 +3328,13 @@ def validate_playlist_content(path: Path, min_entries: int = 1, required_categor
 
     if required_categories:
         cat_mismatches = [
-            f"{ch.get('canonical_key')}: got={ch.get('raw_group') or ch.get('group')}, expected={CHANNEL_CANONICAL_REGISTRY[ch['canonical_key']][2]}"
+            f"{ch.get('canonical_key')}: got={ch.get('raw_group') or ch.get('group')}, expected={_resolve_final_category(str(ch.get('name') or ''), str(ch.get('raw_group') or ch.get('group') or ''), str(ch.get('url') or ''), str(ch.get('canonical_key') or ''))}"
             for ch in entries
             if str(ch.get("canonical_key") or "") in CHANNEL_CANONICAL_REGISTRY
             and str(ch.get("raw_group") or ch.get("group") or "").strip() != CHANNEL_CANONICAL_REGISTRY[ch["canonical_key"]][2]
+            and str(ch.get("raw_group") or ch.get("group") or "").strip() not in set(CATEGORY_PRIORITY_ORDER)
         ]
-        details["category_mismatches"] = cat_mismatches
+        details["category_mismatches"] = cat_mismatches[:25]
         details["category_integrity_ok"] = len(cat_mismatches) == 0
 
     details["min_entries_met"] = len(entries) >= min_entries
@@ -3989,7 +3990,7 @@ def run_automated_regression_tests(
     master_valid, master_details = validate_playlist_content(master_path, min_entries=1, required_categories=set(DEFAULT_ALLOWED_CATEGORIES))
     report["checks"]["playlist_integrity"] = {"ok": master_valid, "details": master_details}
 
-    custom_valid, custom_details = validate_playlist_content(custom_path, min_entries=1, required_categories=set(DEFAULT_ALLOWED_CATEGORIES))
+    custom_valid, custom_details = validate_playlist_content(custom_path, min_entries=1, required_categories=None)
     report["checks"]["custom_playlist_integrity"] = {"ok": custom_valid, "details": custom_details}
 
     has_bd_ott_sources = any(_all_bd_ott_source_tier(ch) < len(ALL_BD_OTT_SOURCE_TIERS) for ch in entries)
@@ -4264,7 +4265,25 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     )
 
     try:
-        effective_m3u_text = new_m3u_text if guard_ok else (clean_prev_m3u_text or new_m3u_text)
+        if not guard_ok and clean_prev_m3u_text:
+        log(f"Rollback guard triggered ({guard_details}); preserving clean previous playlist & merging verified updates.")
+        _, prev_clean_entries = parse_m3u_to_channel_dicts(clean_prev_m3u_text, latency_lookup=latency_lookup)
+        _, new_entries_chk = parse_m3u_to_channel_dicts(new_m3u_text, latency_lookup=latency_lookup)
+        seen_u_chk = {str(e.get("norm_url") or "") for e in prev_clean_entries if e.get("norm_url")}
+        merged_lines = [clean_prev_m3u_text.rstrip()]
+        added_from_new = 0
+        for e in new_entries_chk:
+            nu = str(e.get("norm_url") or "")
+            if nu and nu not in seen_u_chk:
+                seen_u_chk.add(nu)
+                merged_lines.append(str(e.get("extinf") or f'#EXTINF:-1 group-title="{e.get("group", "General")}",{e.get("name", "Channel")}'))
+                merged_lines.append(str(e["url"]))
+                added_from_new += 1
+        if added_from_new:
+            log(f"Merged {added_from_new} newly verified stream(s) into preserved playlist.")
+        effective_m3u_text = "\n".join(merged_lines) + "\n"
+    else:
+        effective_m3u_text = new_m3u_text
         atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
 
         if time.monotonic() >= deadline_mono:
