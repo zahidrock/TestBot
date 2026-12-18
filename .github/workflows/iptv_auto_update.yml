@@ -314,7 +314,7 @@ jobs:
   verify_and_update:
     name: Verify Batch Streams & Update Playlists
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     needs: discover
     if: >-
       always() && !cancelled() &&
@@ -392,7 +392,7 @@ jobs:
       - name: Run batched stream verification and playlist update
         id: bot
         continue-on-error: false
-        timeout-minutes: 15
+        timeout-minutes: 25
         env:
           BATCH_SIZE: ${{ env.BATCH_SIZE }}
           MAX_VERIFY_STREAMS: ${{ env.MAX_VERIFY_STREAMS }}
@@ -402,13 +402,25 @@ jobs:
           python - <<'PY'
           from pathlib import Path
 
-          p = Path("playlist.m3u")
-          count = sum(
-              1 for line in p.read_text(encoding="utf-8", errors="ignore").splitlines()
-              if line.strip().startswith("#EXTINF")
-          )
-          print(f"Verified playlist entries after auto_update.py: {count}")
-          if count == 0:
+          for fname in ("playlist.m3u", "custom_playlist.m3u", "bd_all_ott_playlist.m3u"):
+              p = Path(fname)
+              if p.exists():
+                  count = sum(
+                      1 for line in p.read_text(encoding="utf-8", errors="ignore").splitlines()
+                      if line.strip().startswith("#EXTINF")
+                  )
+                  print(f"Verified entries in {fname}: {count} (size: {p.stat().st_size} bytes)")
+              else:
+                  print(f"Notice: {fname} does not exist after auto_update.py.")
+
+          master = Path("playlist.m3u")
+          master_count = 0
+          if master.exists():
+              master_count = sum(
+                  1 for line in master.read_text(encoding="utf-8", errors="ignore").splitlines()
+                  if line.strip().startswith("#EXTINF")
+              )
+          if master_count == 0:
               raise SystemExit("playlist.m3u has 0 entries after update; refusing to commit an empty playlist.")
           PY
 
@@ -445,6 +457,20 @@ jobs:
               else:
                   raise SystemExit("Critical: playlist.m3u is empty and no valid backup exists!")
 
+          # Restore custom_playlist.m3u and bd_all_ott_playlist.m3u if emptied or missing
+          for extra_name in ("custom_playlist.m3u", "bd_all_ott_playlist.m3u"):
+              target = Path(extra_name)
+              bak_extra = Path(".ci_backup") / extra_name
+              extra_entries = 0
+              if target.exists():
+                  extra_entries = sum(
+                      1 for ln in target.read_text(encoding="utf-8", errors="ignore").splitlines()
+                      if ln.strip().startswith("#EXTINF")
+                  )
+              if extra_entries == 0 and bak_extra.exists() and bak_extra.stat().st_size > 0:
+                  shutil.copy2(bak_extra, target)
+                  print(f"Rolled back {extra_name} from .ci_backup/{extra_name}")
+
           shutil.rmtree(Path(".ci_backup"), ignore_errors=True)
           PY
 
@@ -460,6 +486,18 @@ jobs:
           else:
               print("prune_large_json_files not present; skipping.")
           PY
+
+      - name: Diagnostics for custom_playlist.m3u before commit
+        if: steps.bot.outcome == 'success'
+        run: |-
+          echo "=== Playlist Timestamps & Sizes ==="
+          ls -la --time-style=full-iso playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u 2>/dev/null || true
+          echo "=== Git Ignore Check ==="
+          git check-ignore -v custom_playlist.m3u || echo "custom_playlist.m3u is NOT ignored."
+          echo "=== Git Diff Stat ==="
+          git diff --stat -- playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
+          echo "=== Git Status ==="
+          git status --short -- playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
 
       - name: Clean temp files before commit
         if: steps.bot.outcome == 'success'
@@ -477,9 +515,7 @@ jobs:
             playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u
             discovered_imported.m3u synthesized_verified_streams.txt
             mined_scraper_patterns.json domain_headers.json
-            dashboard.md README.md verify_state.json verified_pool.json
-            performance_dashboard.json performance_history.json
-            *.db *.sqlite *.sqlite3
+            dashboard.md README.md
           )
 
           for f in "${targets[@]}"; do
@@ -584,11 +620,12 @@ jobs:
               except Exception as exc:
                   print(f"Warning: could not parse verified_pool.json: {exc}")
 
-          playlist = Path("playlist.m3u")
-          if playlist.exists():
-              n = sum(1 for ln in playlist.read_text(encoding="utf-8", errors="ignore").splitlines()
-                      if ln.strip().startswith("#EXTINF"))
-              print(f"Playlist entries: {n}")
+          for fname in ("playlist.m3u", "custom_playlist.m3u", "bd_all_ott_playlist.m3u"):
+              p = Path(fname)
+              if p.exists():
+                  n = sum(1 for ln in p.read_text(encoding="utf-8", errors="ignore").splitlines()
+                          if ln.strip().startswith("#EXTINF"))
+                  print(f"{fname} entries: {n}")
 
           vstreams = Path("synthesized_verified_streams.txt")
           if vstreams.exists():
@@ -604,7 +641,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          for f in dashboard.md synthesized_verified_streams.txt; do
+          for f in dashboard.md synthesized_verified_streams.txt custom_playlist.m3u bd_all_ott_playlist.m3u; do
             [ -e "$f" ] && git add -- "$f"
           done
 
