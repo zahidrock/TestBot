@@ -145,25 +145,25 @@ https://cdn.pishow.tv/ott/live/234/234_1.m3u8
 https://cdn.pishow.tv/ott/live/234/234_2.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="playlist" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="59.3" tvg-latency="2500" tvg-source="recovery_grace_cache",Playlist
 https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6514346fa76507000887d441/1577180/playlist.m3u8?sid=7aadbdb2-f5b9-11f1-af56-bad97489aa14&deviceId=1cc5ee0c-ada8-4ae5-9a54-4870d556df98&appName=web&deviceMake=chrome&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjFmMjNjODAxLTQzNGMtNDYyMS1hYzc2LTlmMjU1YjkxZWY5MiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI3YWFkYmRiMi1mNWI5LTExZjEtYWY1Ni1iYWQ5NzQ4OWFhMTQiLCJjbGllbnRJUCI6Ijg0LjE3LjUwLjE3MyIsImNpdHkiOiJMb25kb24iLCJwb3N0YWxDb2RlIjoiZWMybiAzYXIiLCJjb3VudHJ5IjoiR0IiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkdCIiwiZGV2aWNlTGF0Ijo1MS41MDk5OTgzMjE1MzMyLCJkZXZpY2VMb24iOi0wLjA3OTk5OTk5ODIxMTg2MDY2LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiMWNjNWVlMGMtYWRhOC00YWU1LTlhNTQtNDg3MGQ1NTZkZjk4IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Mb25kb24iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiMWNjNWVlMGMtYWRhOC00YWU1LTlhNTQtNDg3MGQ1NTZkZjk4IiwiZndWY0lEMkNvcHBhIjoiMWNjNWVlMGMtYWRhOC00YWU1LTlhNTQtNDg3MGQ1NTZkZjk4IiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiIxY2M1ZWUwYy1hZGE4LTRhZTUtOWE1NC00ODcwZDU1NmRmOTgiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDE1LDEwMDIwLDEwMDIxLDEwMDI1LDEwMDAwLDEwMDEzLDEwMDE0LDEwMDIyLDEwMDIzLDEwMDA5LDEwMDE2In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk3MDMxMjQwMTE1LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6R0I6TVdOak5XVmxNR010WVdSaE9DMDBZV1UxTFRsaE5UUXRORGczTUdRMU5UWmtaams0IiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5NzExNzY0MCwiaWF0IjoxNzk3MDMxMjQwLCJqdGkiOiJkN2FiNTY2ZS00ODBkLTRiNTUtOTMwNi0yYjg3NjFjZmNlZmQifQ.bW5PdDrLuvlD3U6gKAIiA8a6vXU7PK5Eo4zigeVW6sA
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="1473 1" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/1473/1473_1.m3u8",1473 1
-https://cdn.pishow.tv/ott/live/1473/1473_1.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="1473 2" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/1473/1473_2.m3u8",1473 2
-https://cdn.pishow.tv/ott/live/1473/1473_2.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="2487283" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/caed426a5910ba3b92d4f692e9bdb5c2/bandwidth/2487283.m3u8",2487283
-https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/caed426a5910ba3b92d4f692e9bdb5c2/bandwidth/2487283.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="4189912" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/abc7c8d468ab86748487f3d13e54b77e/bandwidth/4189912.m3u8",4189912
-https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/abc7c8d468ab86748487f3d13e54b77e/bandwidth/4189912.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="969 1" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/969/969_1.m3u8",969 1
-https://cdn.pishow.tv/ott/live/969/969_1.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="969 2" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/969/969_2.m3u8",969 2
-https://cdn.pishow.tv/ott/live/969/969_2.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="master 216p" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_216p.m3u8",Master 216p
-https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_216p.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="segment 0769" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://s3.us-east-005.backblazeb2.com/abnvideos/0a53db8b-9b0c-4dbc-866a-d75d1e2c799b/segment_360p_0769.ts",Segment 0769
 https://s3.us-east-005.backblazeb2.com/abnvideos/0a53db8b-9b0c-4dbc-866a-d75d1e2c799b/segment_360p_0769.ts
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="segment 0770" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://s3.us-east-005.backblazeb2.com/abnvideos/0a53db8b-9b0c-4dbc-866a-d75d1e2c799b/segment_360p_0770.ts",Segment 0770
 https://s3.us-east-005.backblazeb2.com/abnvideos/0a53db8b-9b0c-4dbc-866a-d75d1e2c799b/segment_360p_0770.ts
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="variant" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec012/variant.m3u8?x-plex-token=8UXSivcLtb1YgAaHGY5i&x-plex-advertising-identifier=&x-plex-client-identifier=xgkz9ui5tipdsflhzmh1ar3h&x-plex-playback-id=p_e0084657-99c4-46c3-a7f7-c5d305659c78&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Windows&x-plex-device-name=Plex+Web&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome&x-plex-platform-version=8.1.0&x-plex-product=Plex+Web&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=8.19.3.26473&x-plex-provider-streaming-start=1797245383&url=5811d408f8825673b87cb0fb7850626e-a3ec74a9fe12b6994de71299526655b4b70262ed5ce8a264b62b0ac8bb14c233681413e896c34024251eebed9a63559d246df57d6a012035222e23583cd33c1c181283b91d062644d684801380558ebed478b6898666ce3ce6ee7933c9ce8467995e8c8288be5a68dcc966d5d41bccf75ecb1d58b2840ec166917640c66afbe186dcaf9bb29f6dd4cf25fb05a7b97f30f396f5355b906593aa1ea5357a85695161d37d6fd54419ac4da32e67030e1387af83e61d1b0da35bbc63a43030ff3afa",Variant
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="1473 1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/1473/1473_1.m3u8",1473 1
+https://cdn.pishow.tv/ott/live/1473/1473_1.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="1473 2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/1473/1473_2.m3u8",1473 2
+https://cdn.pishow.tv/ott/live/1473/1473_2.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="2487283" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/caed426a5910ba3b92d4f692e9bdb5c2/bandwidth/2487283.m3u8",2487283
+https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/caed426a5910ba3b92d4f692e9bdb5c2/bandwidth/2487283.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="4189912" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/abc7c8d468ab86748487f3d13e54b77e/bandwidth/4189912.m3u8",4189912
+https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/abc7c8d468ab86748487f3d13e54b77e/bandwidth/4189912.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="969 1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/969/969_1.m3u8",969 1
+https://cdn.pishow.tv/ott/live/969/969_1.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="969 2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn.pishow.tv/ott/live/969/969_2.m3u8",969 2
+https://cdn.pishow.tv/ott/live/969/969_2.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="master 216p" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_216p.m3u8",Master 216p
+https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master_216p.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="variant" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec012/variant.m3u8?x-plex-token=8UXSivcLtb1YgAaHGY5i&x-plex-advertising-identifier=&x-plex-client-identifier=xgkz9ui5tipdsflhzmh1ar3h&x-plex-playback-id=p_e0084657-99c4-46c3-a7f7-c5d305659c78&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Windows&x-plex-device-name=Plex+Web&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome&x-plex-platform-version=8.1.0&x-plex-product=Plex+Web&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=8.19.3.26473&x-plex-provider-streaming-start=1797245383&url=5811d408f8825673b87cb0fb7850626e-a3ec74a9fe12b6994de71299526655b4b70262ed5ce8a264b62b0ac8bb14c233681413e896c34024251eebed9a63559d246df57d6a012035222e23583cd33c1c181283b91d062644d684801380558ebed478b6898666ce3ce6ee7933c9ce8467995e8c8288be5a68dcc966d5d41bccf75ecb1d58b2840ec166917640c66afbe186dcaf9bb29f6dd4cf25fb05a7b97f30f396f5355b906593aa1ea5357a85695161d37d6fd54419ac4da32e67030e1387af83e61d1b0da35bbc63a43030ff3afa",Variant
 https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec012/variant.m3u8?x-plex-token=8UXSivcLtb1YgAaHGY5i&x-plex-advertising-identifier=&x-plex-client-identifier=xgkz9ui5tipdsflhzmh1ar3h&x-plex-playback-id=p_e0084657-99c4-46c3-a7f7-c5d305659c78&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Windows&x-plex-device-name=Plex+Web&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome&x-plex-platform-version=8.1.0&x-plex-product=Plex+Web&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=8.19.3.26473&x-plex-provider-streaming-start=1797245383&url=5811d408f8825673b87cb0fb7850626e-a3ec74a9fe12b6994de71299526655b4b70262ed5ce8a264b62b0ac8bb14c233681413e896c34024251eebed9a63559d246df57d6a012035222e23583cd33c1c181283b91d062644d684801380558ebed478b6898666ce3ce6ee7933c9ce8467995e8c8288be5a68dcc966d5d41bccf75ecb1d58b2840ec166917640c66afbe186dcaf9bb29f6dd4cf25fb05a7b97f30f396f5355b906593aa1ea5357a85695161d37d6fd54419ac4da32e67030e1387af83e61d1b0da35bbc63a43030ff3afa
 #EXTINF:-1 group-title="India / Hindi Music" tvg-id="9xm" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",9XM
 http://103.175.73.12:8080/live/155/155_0.m3u8
@@ -185,7 +185,7 @@ https://e77bef9b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctY2
 https://cc-qgrxgp51645lw.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-qgrxgp51645lw/IQJW/WBD/WildFlix_IN/WildFlix_IN.m3u8
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="9x tashan" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",9X Tashan
 https://fta.ektv.in/live/178/master.m3u8
-#EXTINF:-1 group-title="India / Entertainment" tvg-id="m" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="http://23.237.104.106:8080/USA_MTV/index.m3u8",MTV (Backup 1)
+#EXTINF:-1 group-title="India / Entertainment" tvg-id="m" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="http://23.237.104.106:8080/USA_MTV/index.m3u8",MTV (Backup 1)
 http://23.237.104.106:8080/USA_MTV/index.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="pluto terror" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="28" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Pluto TV Terror
 http://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5c6dc88fcd232425a6e0f06e/master.m3u8?terminate=false&deviceType=web&deviceMake=web&deviceModel=web&sid=76&deviceId=5c6dc88fcd232425a6e0f06e&deviceVersion=DNT&appVersion=DNT&deviceDNT=0&userId=&advertisingId=&deviceLat=&deviceLon=&app_name=&appName=web&buildVersion=&appStoreUrl=&architecture=&includeExtendedEvents=false&marketingRegion=US&serverSideAds=false
@@ -339,6 +339,44 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951572/hls/playlist.m3u8?includeAss
 https://linear-1217.frequency.stream/dist/tcltv/1217/hls/master/playlist.m3u8?ads.app_bundle=APP_BUNDLE&ads.app_name=APP_NAME&ads.app_store_url=APP_STORE_URL&ads.brand_name=TCL&ads.coppa=0&ads.csid=CSID&ads.device_id=DID&ads.device_make=DEVICE_MAKE&ads.device_model=DEVICE_MODEL&ads.dnt=DNT&ads.duration=DURATION&ads.gdpr=0&ads.gdpr_consent=GDPR_CONSENT&ads.gpp=GPP&ads.gpp_sid=GPP_SID&ads.ic=IC&ads.ifa_type=IFA_TYPE&ads.lmt=LMT&ads.us_privacy=1YN-
 #EXTINF:-1 group-title="English / Movies" tvg-id="new k movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",NEW K.MOVIES
 https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB1700007PK&channel_id=newid_343&tp=samsung_tvplus
+#EXTINF:-1 group-title="English / Movies" tvg-id="rakuten viki" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rakuten Viki
+https://newidco-rakutenviki-2-us.lg.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="noovo cinema geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noovo Cinema (CA) Geo
+https://amg00089-bellmedia-amg00089c12-lg-ca-3227.playouts.now.amagi.tv/playlist/amg00089-bellmediafast-noovocinema-lgca/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="sphere by lionsgate" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sphere by Lionsgate¸
+https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-ID/sphere_by_lionsgate_8d6be540.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pop flix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Pop Flix
+https://2e90a1efd576492a8eaf4364feedf8d5.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG-gb_Popflix/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="sparkle movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sparkle Movies
+https://61fc4f1a40a342daa23f92141853b7b4.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/Samsung-gb_SparkleMovies/playlist.m3u8?ads.wurl_channel=1019&ads.wurl_name=SparkleMovies&ads.coppa=0&ads.psid=%7BPSID%7D&ads.targetopt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.consent=%7BTC_STRING%7D
+#EXTINF:-1 group-title="English / Movies" tvg-id="my cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",My Cinema
+https://mytime-tcl.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="the walking dead by amc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",☆ The Walking Dead by AMC (vᴘɴ )
+https://amg01822-amc-amg01822c1-lg-br-8375.playouts.now.amagi.tv/playlist/amg01822-amcnetworkslatinamericallcfast-thewalkingdeadbyamcbr-lgbr/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="miramax" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Miramax
+https://linear-798.frequency.stream/mt/plex/798/hls/master/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network br" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MyTime Movie Network BR
+https://appletree-mytime-samsungbrazil.amagi.tv/playlist360p.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MyTime Movie Network
+https://mytimeuk-rakuten-samsung.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="movie dome family" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Movie Dome Family
+https://amg00771-kochfilmsgerman-moviedomefamily-tcl-tpicw.amagi.tv/playlist/amg00771-kochfilmsgerman-moviedomefamily-tcl/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="outersphere" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",OuterSphere
+https://amg00353-amg00353c17-vizio-us-2569.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-outersphere-vizious/playlist.m3u8?did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&dnt=%7bDNT%7d&coppa=%7bCOPPA%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&skip=%7bSKIPPABLE%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDIwNDE1NDkzMH0
+#EXTINF:-1 group-title="English / Movies" tvg-id="non stop hallmark hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Non-Stop Hallmark Hits
+https://crwn-hits.akamaized.net/hls/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="universal movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Universal Movies
+https://d3f4oii5n0oeqi.cloudfront.net/11701/88814575/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-7&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-14&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=RottenTomatoes&ads.csid=tcl2_us_rottentomatoesrttv_ssai&ads.genre=Talk%2520Show&ads.xumo_channelId=88814575&ads.xumo_channelName=RottenTomatoes&ads.xumo_contentId=2659&ads.xumo_contentName=RottenTomatoes&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=2659&ads.xumo_providerName=RottenTomatoes&ads.xumo_streamId=88814575&declaredCC1Language=en&includeAssetTags=true
+#EXTINF:-1 group-title="English / Movies" tvg-id="mgm presents westerns" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MGM Presents: Westerns
+https://linear-1148.frequency.stream/dist/tcltv/1148/hls/master/playlist.m3u8?ads.app_bundle=APP_BUNDLE&ads.app_name=APP_NAME&ads.app_store_url=APP_STORE_URL&ads.brand_name=TCL&ads.coppa=0&ads.csid=CSID&ads.device_id=DID&ads.device_make=DEVICE_MAKE&ads.device_model=DEVICE_MODEL&ads.dnt=DNT&ads.duration=DURATION&ads.gdpr=0&ads.gdpr_consent=GDPR_CONSENT&ads.gpp=GPP&ads.gpp_sid=GPP_SID&ads.ic=IC&ads.ifa_type=IFA_TYPE&ads.lmt=LMT&ads.us_privacy=1YN-
+#EXTINF:-1 group-title="English / Movies" tvg-id="paramount comedy ua" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Paramount Comedy UA
+http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/3910/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="sony pix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Pix
+https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mnx movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MNX Movies
+http://hometv.biz.id/live/0505779903/0505779903/22773.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="miramax movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Miramax Movies
+https://linear-798.frequency.stream/mt/plex/798/hls/master/playlist_1920x1080.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="abn bible movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ABN Bible Movies Channel
 https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc europe" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC Europe
@@ -357,71 +395,33 @@ https://amg00353-lionsgatestudios-amg00353c11-xumo-us-2108.playouts.now.amagi.tv
 https://30a-tv.com/gh.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="gravitas movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Gravitas Movies
 https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="mgm presents westerns" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MGM Presents: Westerns
-https://linear-1148.frequency.stream/dist/tcltv/1148/hls/master/playlist.m3u8?ads.app_bundle=APP_BUNDLE&ads.app_name=APP_NAME&ads.app_store_url=APP_STORE_URL&ads.brand_name=TCL&ads.coppa=0&ads.csid=CSID&ads.device_id=DID&ads.device_make=DEVICE_MAKE&ads.device_model=DEVICE_MODEL&ads.dnt=DNT&ads.duration=DURATION&ads.gdpr=0&ads.gdpr_consent=GDPR_CONSENT&ads.gpp=GPP&ads.gpp_sid=GPP_SID&ads.ic=IC&ads.ifa_type=IFA_TYPE&ads.lmt=LMT&ads.us_privacy=1YN-
-#EXTINF:-1 group-title="English / Movies" tvg-id="miramax" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Miramax
-https://linear-798.frequency.stream/mt/plex/798/hls/master/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="miramax movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Miramax Movies
-https://linear-798.frequency.stream/mt/plex/798/hls/master/playlist_1920x1080.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="mnx movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MNX Movies
-http://hometv.biz.id/live/0505779903/0505779903/22773.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="movie dome family" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Movie Dome Family
-https://amg00771-kochfilmsgerman-moviedomefamily-tcl-tpicw.amagi.tv/playlist/amg00771-kochfilmsgerman-moviedomefamily-tcl/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="movie music by stingray" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Movie Music by Stingray
 https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="moviesphere" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MovieSphere
 https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="my cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",My Cinema
-https://mytime-tcl.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MyTime Movie Network
-https://mytimeuk-rakuten-samsung.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network br" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MyTime Movie Network BR
-https://appletree-mytime-samsungbrazil.amagi.tv/playlist360p.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network east" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MyTime Movie Network East
 https://appletree-mytime-samsungmexico.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="non stop hallmark hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Non-Stop Hallmark Hits
-https://crwn-hits.akamaized.net/hls/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="noovo cinema geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noovo Cinema (CA) Geo
-https://amg00089-bellmedia-amg00089c12-lg-ca-3227.playouts.now.amagi.tv/playlist/amg00089-bellmediafast-noovocinema-lgca/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="outersphere" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",OuterSphere
-https://amg00353-amg00353c17-vizio-us-2569.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-outersphere-vizious/playlist.m3u8?did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&dnt=%7bDNT%7d&coppa=%7bCOPPA%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&skip=%7bSKIPPABLE%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDIwNDE1NDkzMH0
-#EXTINF:-1 group-title="English / Movies" tvg-id="paramount comedy ua" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Paramount Comedy UA
-http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/3910/stream.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="plex rush by amc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Plex Rush By Amc
 https://436f59579436473e8168284cac5d725f.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_RushByAMC/c5957545-47d6-470d-8576-d744db8d6fe4/1.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="pop flix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Pop Flix
-https://2e90a1efd576492a8eaf4364feedf8d5.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG-gb_Popflix/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="pure flix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Pure Flix TV
 https://amg01884-gac-amg01884c1-vizio-us-5495.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="rakuten aa zylo emotional rakuten" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rakuten Aa Zylo Emotional Rakuten
 https://rakutenaa-zylo-emotional-rakuten-r1zkm.amagi.tv/playlist/rakutenAA-zylo-emotional-rakuten/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="rakuten eu billiards" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rakuten Tv Eu Billiards Tv
 https://9a81dd4ee3884d0dbcacafaf0d81327a.mediatailor.us-east-1.amazonaws.com/v1/manifest/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BilliardsTV/45565f42-b1c5-4c19-98dc-370d21d1e6d9/1.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="rakuten viki" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rakuten Viki
-https://newidco-rakutenviki-2-us.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="sci fi rakuten" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sci-Fi Rakuten
 https://amg00609-amg00609c5-rakuten-uk-3764.playouts.now.amagi.tv/master.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="sony pix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Pix
-https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="sparkle movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sparkle Movies
-https://61fc4f1a40a342daa23f92141853b7b4.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/Samsung-gb_SparkleMovies/playlist.m3u8?ads.wurl_channel=1019&ads.wurl_name=SparkleMovies&ads.coppa=0&ads.psid=%7BPSID%7D&ads.targetopt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.consent=%7BTC_STRING%7D
-#EXTINF:-1 group-title="English / Movies" tvg-id="sphere by lionsgate" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sphere by Lionsgate¸
-https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-ID/sphere_by_lionsgate_8d6be540.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="stories by amc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Stories by AMC
 https://amc-amcpresents-1-us.xumo.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="universal movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Universal Movies
-https://d3f4oii5n0oeqi.cloudfront.net/11701/88814575/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-7&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-14&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=RottenTomatoes&ads.csid=tcl2_us_rottentomatoesrttv_ssai&ads.genre=Talk%2520Show&ads.xumo_channelId=88814575&ads.xumo_channelName=RottenTomatoes&ads.xumo_contentId=2659&ads.xumo_contentName=RottenTomatoes&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=2659&ads.xumo_providerName=RottenTomatoes&ads.xumo_streamId=88814575&declaredCC1Language=en&includeAssetTags=true
 #EXTINF:-1 group-title="English / Movies" tvg-id="young hollywood" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Young Hollywood
 https://younghollywood-rakuten-samsung.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="the walking dead by amc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",☆ The Walking Dead by AMC (vᴘɴ )
-https://amg01822-amc-amg01822c1-lg-br-8375.playouts.now.amagi.tv/playlist/amg01822-amcnetworkslatinamericallcfast-thewalkingdeadbyamcbr-lgbr/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="genie k movie" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Genie K-Movie
 https://jmp2.uk/stvp-US200001137
 #EXTINF:-1 group-title="English / Movies" tvg-id="hallmark holiday favorites" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Hallmark Holiday Favorites
 https://jmp2.uk/stvp-USBD270001633
 #EXTINF:-1 group-title="English / Movies" tvg-id="miramax movie" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Miramax Movie Channel
 https://jmp2.uk/stvp-US18000163F
-#EXTINF:-1 group-title="English / Movies" tvg-id="movies" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8",Movies!
+#EXTINF:-1 group-title="English / Movies" tvg-id="movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8",Movies!
 https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="vh1 girl power pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="131" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",VH1+ Girl Power! – Pluto TV
 https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/655208ff53fc9700084a834e/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel
@@ -525,6 +525,18 @@ https://stream7.zivoli.it/radiosatv/radiosatv/playlist.m3u8
 https://cdn.pishow.tv/ott/live/441/master.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="vevo latino" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Vevo Latino
 https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="stingray greatest hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Stingray Greatest Hits
+https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883053
+#EXTINF:-1 group-title="English / Music" tvg-id="vevo hip hop and r and b" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Vevo Hip Hop & R&B
+https://d7i20u8nlyf1b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lymqk2na77cwn/VevoHipHopRB_GB.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="xite hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",XITE Hits
+https://xite-hitsuk-lg.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="m20 music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",M20 Music
+https://streamcdne2-4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/chunklist_b1064000.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="m 90s" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MTV 90s
+http://myott.top/stream/DHZ4EYUYVF/88.m3u8
+#EXTINF:-1 group-title="English / Music" tvg-id="m club" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MTV Club
+http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/264/stream.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="30a music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",30A Music
 https://30a-tv.com/feeds/ceftech/30atvmusic.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="7s music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",7S Music
@@ -541,12 +553,6 @@ https://tntm.mediacdn.ru/cdn/tntmusic/playlist.m3u8
 https://rcavlive-dai.akamaized.net/hls/live/696614/cancbftprem/master.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="konul music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Konul Music TV
 https://cdn4.yayin.com.tr/bakixebertv/video.m3u8
-#EXTINF:-1 group-title="English / Music" tvg-id="m20 music" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",M20 Music
-https://streamcdne2-4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/chunklist_b1064000.m3u8
-#EXTINF:-1 group-title="English / Music" tvg-id="m 90s" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MTV 90s
-http://myott.top/stream/DHZ4EYUYVF/88.m3u8
-#EXTINF:-1 group-title="English / Music" tvg-id="m club" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MTV Club
-http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/264/stream.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="m en" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Mtv En
 https://livefa.marjaeyattv.com/mtv_en/playlist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="m fa" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Mtv Fa
@@ -559,24 +565,18 @@ https://59d39900ebfb8.streamlock.net/radiotelesentinel/radiotelesentinel/playlis
 https://ocb-ingest.akamaized.net/hls/live/2037032/tvmc01/playlist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="stingray euro hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Stingray Euro Hits
 https://lotus.stingray.com/manifest/ose-214ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 group-title="English / Music" tvg-id="stingray greatest hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Stingray Greatest Hits
-https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883053
 #EXTINF:-1 group-title="English / Music" tvg-id="stingray greatest holiday hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Stingray Greatest Holiday Hits
 https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/54947915-6504-4548-aaef-eabd451f8607/1.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="stingray holiday hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Stingray Holiday Hits
 https://lotus.stingray.com/manifest/ose-155ads-montreal/samsungtvplus/master.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="stingray tiktok radio" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Stingray TikTok Radio
 https://d3f4oii5n0oeqi.cloudfront.net/11701/88814594/hls/master.m3u8?ads.xumo_channelId=88814594
-#EXTINF:-1 group-title="English / Music" tvg-id="vevo hip hop and r and b" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Vevo Hip Hop & R&B
-https://d7i20u8nlyf1b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lymqk2na77cwn/VevoHipHopRB_GB.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="vevo pop germany" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Vevo Pop Germany
 https://amg00056-amg00056c7-rakuten-de-3245.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="vh1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",VH1
 http://23.237.104.106:8080/USA_VH1/index.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="wlng radio" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",WLNG Radio
 http://wlngstudiowebcam.srfms.com:1935/wlngstudiowebcam/livestream/playlist.m3u8
-#EXTINF:-1 group-title="English / Music" tvg-id="xite hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",XITE Hits
-https://xite-hitsuk-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Music" tvg-id="radio nova" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="76.8" tvg-latency="1531" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Radio Nova
 https://playerservices.streamtheworld.com/api/livestream-redirect/RADIONOVA.mp3
 #EXTINF:-1 group-title="English / Music" tvg-id="m sez music hdz rock" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="76.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MTV SEZ!Music HDZ!Rock HDПервый музыкальный
@@ -613,7 +613,7 @@ https://amg01753-narrativeentert-popkids-lggb-xyy5k.amagi.tv/ts-eu-w1-n2/playlis
 https://stream.paroledivita.org/bejoy.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="13 kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="528" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",13 Kids
 https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="man ga" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="703" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",MAN-GA
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="man ga" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="87.8" tvg-latency="703" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",MAN-GA
 https://c65b9e710bde44819015af98e72cd7ab.msvdn.net/live/S93572876/aILSQPYFY3pF/playlist.m3u
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="toon time" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="87.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Toon Time
 https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8
@@ -629,11 +629,11 @@ https://mtd-adn-netgem.otteravision.com/mtd/adn/adn_720p_high.m3u8
 http://181.78.49.113:9999/play/a05g/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="discovery kids uy" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DISCOVERY.KIDS.HD.uy
 http://190.60.40.165:1010/play/a0ob/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="naruto anime" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Naruto Anime
-https://palatinmedia-naruto-rakuten.amagi.tv/720p-cc/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kids orig" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",СТС Kids HD orig
 http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/9063/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="4 fun kids" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2990" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",4 Fun Kids (576i) Ⓢ
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="naruto anime" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Naruto Anime
+https://palatinmedia-naruto-rakuten.amagi.tv/720p-cc/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="4 fun kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2990" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",4 Fun Kids (576i) Ⓢ
 https://stream.4fun.tv:8889/hls/4fk.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="anime x hidive" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Anime x HIDIVE
 https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8
@@ -641,6 +641,142 @@ https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/
 https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="green gold" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Green Gold TV
 https://cc-szrmqvu8zkg16.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-szrmqvu8zkg16/greengold/stream/grngld/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="canal locomotion primera se al" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Canal Locomotion - Primera señal
+http://146.19.49.197:81/live/loco.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney cartoon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney Cartoon
+https://live.lixe.net/hls/g3/Disney%20Cartoon%20TV/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="locomotion" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Locomotion (High Quality)
+http://146.19.49.197:81/live/loco_hi/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="barney and friends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Barney and Friends
+https://dp86zvvitxks3.cloudfront.net/10901/88885595/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88885595&ads.xumo_streamId=88885595&ads.channelId=88885595&ads.supply_id=30222&withResolution=true&ads.csid=viziowatchfree_us_wildbrainbarneyandfriends_ssai&ads.caid=wildbrainbarneyandfriends&ads._fw_coppa=1&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Entertainment%2cFamily%2cGV&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_h_x_country=US&ads.xumo_contentId=1854&ads.xumo_contentName=WildBrain&ads.xumo_providerId=1854&ads.xumo_providerName=WildBrain&ads.xumo_channelName=WildBrain&ads._fw_content_programmer_brand=Wildbrain&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads.channelName=WildBrain&ads.xumo_imdb_genre=&ads.amznslotId=&ads.xumo_platform=viziowatchfree&ads._fw_player_width=%7bWIDTH%7d&ads._fw_player_height=%7bHEIGHT%7d&ads._fw_is_lat=%7bLMT%7d&ads._fw_us_privacy=%7bUSPRIVACY%7d&ads._fw_app_bundle=%7bAPP_BUNDLE%7d&ads._fw_deviceMake=%7bDEVICE_MAKE%7d&ads._fw_device_model=%7bDEVICE_MODEL%7d&ads._fw_devicetype=%7bDEVICE_TYPE%7d&ads.domain=%7bDOMAIN%7d&ads.gpp=%7bGPP%7d&ads.gpp_sid=%7bGPP_SID%7d&ads.appName=%7bAPP_NAME%7d&ads.xumo_ifa=%7bADID%7d&ads.xumo_ifaType=%7bIFATYPE%7d&ads._fw_app_store_url=%7bAPP_STORE_URL%7d&ads.appVersion=%7bAPP_VERSION%7d&ads.vizdartoken=eyJhdWQiOiI5NiIsIndmcGNpZCI6NDkxNTgyNjU0OX0
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="inuyasha" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Inuyasha
+https://d3f4oii5n0oeqi.cloudfront.net/11701/88884640/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclinuyasha&ads.channelId=88884640&ads.channelName=inuyasha_us&ads.csid=tcl2_us_tclinuyasha_ssai&ads.genre=Anime&ads.xumo_channelId=88884640&ads.xumo_channelName=TCLInuyasha&ads.xumo_contentId=4388&ads.xumo_contentName=TCLInuyasha&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4388&ads.xumo_providerName=TCLInuyasha&ads.xumo_streamId=88884640&declaredCC1Language=en&includeAssetTags=true
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hunter x hunter" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hunter x Hunter
+https://d3f4oii5n0oeqi.cloudfront.net/11701/88884643/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclhunterxhunter&ads.channelId=88884643&ads.channelName=hunterxhunter_us&ads.csid=tcl2_us_tclhunterxhunter_ssai&ads.genre=Anime&ads.xumo_channelId=88884643&ads.xumo_channelName=TCLAnime&ads.xumo_contentId=4389&ads.xumo_contentName=TCLAnime&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4389&ads.xumo_providerName=TCLAnime&ads.xumo_streamId=88884643&declaredCC1Language=en&includeAssetTags=true
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="garfield and friends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Garfield and Friends
+https://dp86zvvitxks3.cloudfront.net/10901/88885596/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88885596&ads.xumo_streamId=88885596&ads.channelId=88885596&ads.supply_id=30220&withResolution=true&ads.csid=viziowatchfree_us_wildbraingarfieldandfriends_ssai&ads.caid=wildbraingarfieldandfriends&ads._fw_coppa=1&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Entertainment%2cFamily%2cGV&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_h_x_country=US&ads.xumo_contentId=1854&ads.xumo_contentName=WildBrain&ads.xumo_providerId=1854&ads.xumo_providerName=WildBrain&ads.xumo_channelName=WildBrain&ads._fw_content_programmer_brand=Wildbrain&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads.channelName=WildBrain&ads.xumo_imdb_genre=&ads.amznslotId=&ads.xumo_platform=viziowatchfree&ads._fw_player_width=%7bWIDTH%7d&ads._fw_player_height=%7bHEIGHT%7d&ads._fw_is_lat=%7bLMT%7d&ads._fw_us_privacy=%7bUSPRIVACY%7d&ads._fw_app_bundle=%7bAPP_BUNDLE%7d&ads._fw_deviceMake=%7bDEVICE_MAKE%7d&ads._fw_device_model=%7bDEVICE_MODEL%7d&ads._fw_devicetype=%7bDEVICE_TYPE%7d&ads.domain=%7bDOMAIN%7d&ads.gpp=%7bGPP%7d&ads.gpp_sid=%7bGPP_SID%7d&ads.appName=%7bAPP_NAME%7d&ads.xumo_ifa=%7bADID%7d&ads.xumo_ifaType=%7bIFATYPE%7d&ads._fw_app_store_url=%7bAPP_STORE_URL%7d&ads.appVersion=%7bAPP_VERSION%7d&ads.vizdartoken=eyJhdWQiOiI5NiIsIndmcGNpZCI6NDkxNTgyNjU1MH0
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="homeful" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Homeful
+https://amg00090-amg00090c21-orkatv-us-9110.playouts.now.amagi.tv/playlist/amg00090-blueantfast-homefulushmflus-orkatvus/playlist.m3u8?cb=1776194442&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=Homeful&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="baby shark" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Baby Shark
+https://c0c65b821b3542c3a4dca92702f59944.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BabySharkTV/playlist.m3u8?ads.content_classification=6&ads.device_lmt=1&ads.device_make=&ads.device_model=&ads.device_type=web&ads.device_year=&ads.env=prod&ads.gdpr_consent=&ads.market=it&ads.player_height=&ads.player_width=&ads.pod_type=playerpage_midroll&ads.ppid=&ads.rtv_content_id=3623&ads.rtv_content_language=eng&ads.rtvid=271861&ads.streaming_id=17ded124-30eb-47bc-ab57-ddfce3a16599&ads.user_type=visitor&ads.wurl_channel=696
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hooray kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hooray Kids
+https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/hooray_kids_13f3e6cb.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ert kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ERT Kids
+https://jansonmedia-kidstv-1-us.lg.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="crunchyroll" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Crunchyroll
+https://wurlgameshownetwork.global.transmit.live/hls/68d1741991b992ec0d46bfea/v1/gsn_crunchyroll_1/lg_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="baby joy joy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Baby Joy Joy
+https://stream-us-east-1.getpublica.com/playlist.m3u8?app_bundle=%5BFT_APP_STORE_ID%5D&app_category=%5BAPP_CATEGORY%5D&app_domain=%5BAPP_DOMAIN%5D&app_id=%5BAPP_ID%5D&app_name=%5BFT_APP_NAME%5D&app_store_url=%5BAPP_STORE_URL%5D&app_version=%5BAPP_VERSION%5D&avod=1&cb=1796666436&channelname=Baby+Joy+Joy&content_cat=&content_channel=Baby+Joy+Joy&content_genre=&content_id=1331&content_language=en&content_length=86400&content_network=TCL&content_prodqual=1&content_producer=babyjoyjoy&content_rating=TV-Y&content_series=%5BContent+Series%5D&content_title=%5BContent+Title%5D&coppa=%5BFT_COPPA%5D&device_make=%5BDEVICE_MAKE%5D&device_model=%5BDEVICE_MODEL%5D&device_type=%5BDEVICE_TYPE%5D&did=%5BFT_SYNTHETIC_AD_ID%5D&genre=&hls_marker=1&ifa_type=%5BFT_IFA_TYPE%5D&ifatype=%5BFT_IFA_TYPE%5D&is_lat=%5BFT_TRACKING_ENABLED%5D&live=1&max_ad_duration=65&min_ad_duration=2&network_id=11111&player_height=1080&player_width=1920&publisher=babyjoyjoy&ssai_enabled=1&ssai_vendor=Publica&ua=%5BFT_USER_AGENT%5D&us_privacy=1YN-
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dios kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dios TV Kids
+https://s.emisoras.tv:8081/diostevekids/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="el pr ncipe del rap" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",El Príncipe del Rap
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/357.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dragon ball" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dragon Ball
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/301.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="anime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Anime
+https://stmv1.srvif.com/anime/anime/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hasbro legends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hasbro Legends
+https://amg00461-amg00461c11-tclideo-na-10449.playouts.now.amagi.tv/playlist/amg00461-entertainmentone-hasbrolegends-tclideona/playlist.m3u8?ap=1&app_bundle=%7B%7BappBundle%7D%7D&app_cat=%7B%7BAppCat%7D%7D&app_domain=%7B%7BAppDomain%7D%7D&app_package=%7B%7BappPackage%7D%7D&app_store_url=%7B%7BAppStoreUrl%7D%7D&app_version=%7B%7BAppVersion%7D%7D&appname=%7B%7BappName%7D%7D&brand_name=TCL&cb=%7B%7BCB%7D%7D&channel_name=Hasbro+Legends&coppa=%7B%7BCOPPA%7D%7D&device%5Bdid%5D=%7B%7BDID%7D%7D&device%5Bdnt%5D=%7B%7BDNT%7D%7D&device_make=%7B%7BDeviceMake%7D%7D&device_model=%7B%7BDeviceModel%7D%7D&gdpr=%7B%7BGdpr%7D%7D&gdpr_consent=%7B%7BGdprConsent%7D%7D&ic=%7B%7BIC%7D%7D&ifa_type=%7B%7BIfaType%7D%7D&live_stream=%7B%7BLiveStream%7D%7D&mute=0&network_name=TCL&operating_system=%7B%7BoperatingSystem%7D%7D&placement=1&player_height=%7B%7BPlayerHeight%7D%7D&player_width=%7B%7BPlayerWidth%7D%7D&skip=0&ua=%7B%7BUA%7D%7D&us_privacy=%7B%7BUsPrivacy%7D%7D
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="inazuma eleven collection" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Inazuma Eleven Collection
+https://63a1d4f96ed24c0690240c27d539636e.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Samsung-it_InazumaElevenGo/playlist.m3u8?ads.wurl_channel=1850&ads.wurl_name=InazumaElevenGo&ads.coppa=0
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kiddo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kiddo+
+https://streams2.sofast.tv/ptnr-yupptv/title-KIDDO-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/5bcf9d24-04f2-401d-a93f-7af54f29461a/manifest.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dragon ball gt" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dragon Ball GT
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/303.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="like nastya" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Like Nastya
+https://stream-us-east-1.getpublica.com/playlist.m3u8?app_bundle=%5BFT_APP_STORE_ID%5D&app_category=%5BAPP_CATEGORY%5D&app_domain=%5BAPP_DOMAIN%5D&app_id=%5BAPP_ID%5D&app_name=%5BFT_APP_NAME%5D&app_store_url=%5BAPP_STORE_URL%5D&app_version=%5BAPP_VERSION%5D&avod=1&cb=1796666436&channelname=Like+Nastya&content_cat=&content_channel=Like+Nastya&content_genre=Kids&content_id=1397&content_language=en&content_length=86400&content_network=TCL&content_prodqual=1&content_producer=likenastya&content_rating=TV-Y&content_series=%5BContent+Series%5D&content_title=%5BContent+Title%5D&coppa=%5BFT_COPPA%5D&device_make=%5BDEVICE_MAKE%5D&device_model=%5BDEVICE_MODEL%5D&device_type=%5BDEVICE_TYPE%5D&did=%5BFT_SYNTHETIC_AD_ID%5D&genre=&hls_marker=1&ifa_type=%5BFT_IFA_TYPE%5D&ifatype=%5BFT_IFA_TYPE%5D&is_lat=%5BFT_TRACKING_ENABLED%5D&live=1&max_ad_duration=65&min_ad_duration=2&network_id=11110&player_height=1080&player_width=1920&publisher=likenastya&ssai_enabled=1&ssai_vendor=Publica&ua=%5BFT_USER_AGENT%5D&us_privacy=1YN-
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="discovery kids ixp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Discovery Kids-Ixp
+http://138.59.177.78:9999/play/a093/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="duelo xiaolin" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Duelo Xiaolin
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/330.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney jr ixp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney Jr-Ixp
+http://138.59.177.78:9999/play/a00o/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="doraemon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Doraemon
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/297.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="beyblade" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Beyblade
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/85.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney ixp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney-Ixp
+http://138.59.177.78:9999/play/a00n/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network ixp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon Network-Ixp
+http://138.59.177.78:9999/play/a00i/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dungeons and dragons" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dungeons & Dragons (Xumo)
+https://dbrb49pjoymg4.cloudfront.net/10001/99951440/hls/8-9-6769.m3u8?ads.xumo_channelId=99951440&ads._fw_ifa_type=&ads._fw_did=ed20a959-1b2c-4917-9aaf-fac8433a3b1b&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=HasbroDungeonsAndDragons&ads.csid=xumo_web_HasbroDungeonsAndDragons_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=4259&ads.xumo_contentName=HasbroDungeonsAndDragons&ads.xumo_providerId=4259&ads.xumo_providerName=HasbroDungeonsAndDragons&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99951440&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="fox kids web" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Fox Kids WebTV
+https://stmv2.srvif.com/emlsilva/emlsilva/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kids test" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kids Test (Airy TV)
+https://hls.showfer.com/live/5Ik8Z/Ads_Test/sonifi.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ihradio kids hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",iHRadio | Kids Hits
+https://stream.revma.ihrhls.com/zc7223/hls.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon-TV (Backup 1)
+https://streams2.sofast.tv/ptnr-lg/title-CARTOON_TV_LG/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/d560fb51-529a-4ccc-94bf-01cfb10a1996/manifest.m3u8?
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="filmrise kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Filmrise Kids
+https://d3f4oii5n0oeqi.cloudfront.net/11701/88814516/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=movies&ads._fw_content_language=en&ads._fw_content_rating=tv-g&ads._fw_coppa=1&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=FilmriseKids&ads.csid=tcl2_us_filmrisekids_ssai&ads.genre=Family&ads.xumo_channelId=88814516&ads.xumo_channelName=FilmriseKids&ads.xumo_contentId=2714&ads.xumo_contentName=FilmriseKids&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=2714&ads.xumo_providerName=FilmriseKids&ads.xumo_streamId=88814516&declaredCC1Language=en&includeAssetTags=true
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="barbie and friends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Barbie and Friends
+https://d1xqdnwy1bo05f.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-jh1ol665g3amg/barb.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hot wheels action" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hot Wheels Action
+https://dtz4aepbew7ez.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j02089jh4uhwc/hotwh.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kids mais" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kids Mais
+https://cdn-tiva-stmv1-transmissaodigital-com.soultv.com.br/tvkidmais/tvkidmais/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kartoon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kartoon Channel!
+https://d2z0ysa6dgxhlc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ajxyy4yaic6nq/kchan.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kids net" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kids Net (Airy TV)
+https://hls.showfer.com/live/jTrCD/Kids_Net/Airy.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney jr uy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DISNEY.JR..uy
+http://190.60.40.165:1010/play/a0l2/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ihr hit nation junior" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",iHR | Hit Nation Junior
+https://stream.revma.ihrhls.com/zc6395/hls.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="infantil" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Infantil (Canal Extremadura)
+https://cdn-canalextremadura.watchity.net/fast2/master.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="anime zone ar" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Anime Zone TV | AR
+http://animezonetv.net/hls/stream.m3u8?PlaylistM3UCL
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="animex" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AnimeXTV
+http://animezonetv.net:81/live_hls/animetest/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="jr" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Jr.
+https://d1sq2slp9afh7o.cloudfront.net/smil:jr/playlist.m3u8?id=24104
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dm kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DM Kids TV
+https://cdn-tiva-video03-logicahost-com-br.soultv.com.br/dmkidstv/dmkidstv/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="anime zone" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Anime Zone TV
+http://animezonetv.com/hls/stream.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="k pop" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",K-Pop TV
+https://live.24hrkpop.com/hls/3/stream.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="lingo toons" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Lingo Toons.
+https://dash2.antik.sk/live/lingotoons/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="amc anime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC Anime
+https://wurlrainbowmedia.global.transmit.live/hls/68c497de18e2a74e37774fb3/v1/amc_anime_x_hidive_1/lg_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="animax free" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Animax FREE (アニマックス FREE (FAST))
+https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="bang bang" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bang Bang
+https://streams.sofast.tv/ptnr-yupptv/title-BANG-BANG-TV-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/6a98fce2-bf4c-4bfb-91f4-c43851bb3801/manifest.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ketnet junior" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Ketnet Junior
+https://virtch.vrtcdn.be/v1/channel/KETNET_JUNIOR_PROD_HLS/ketnet_junior_prod_hls-hls.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kino kazka kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kino Kazka Kids
+http://iptv.prosto.tv:7000/ch79/video.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="janimotion" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Janimotion (América Latina)
+https://janimotion.com/hls/janimotion/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoons big" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoons Big
+http://ott.watch/stream/6HAPZWKKG3/348.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network extra" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon Network Extra
+https://toy.vcdn.fyi/tertiary-toonextra/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kuriakos kids br" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kuriakos Kids | BR
+https://w2.manasat.com:443/kkids/smil:kkids.smil/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="extrema kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Extrema TV Kids
+https://627bb251f23c7.streamlock.net:444/ExtremaKids/ExtremaKids/chunklist_w2080807848.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="idhayam kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Idhayam Kids
+http://sanplayout.xyz/live2/idhayamkidz/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="diy art" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DIY Art
+https://streams2.sofast.tv/ptnr-khabriya/title-DIY-ART_Khabriya/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5f1af3f-5a32-4725-be55-208aa53aa09d/manifest.m3u8?ads.app_storeid=com.neotv.app&ads.app_storeurl=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.neotv.app&ads.app_name=NeoTV+&ads.language=EN&ads.inapp_browser=inapp&ads.w=1080&ads.h=720&ads.os_code=2&ads.device_type_code=3&ads.us_privacy=1NYN&ads.coppa=0&ads.lmt=0
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ebs" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",EbS
+https://ebsonairios.ebs.co.kr/groundwavetablet500k/tablet500k/playlist.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="da vinci" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Da Vinci
+https://s1.iptv-24.net/1231/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="gulli girl" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Gulli Girl
+https://s1.iptv-24.net/1445/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="aqlvoy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Aqlvoy
+https://s1.iptv-24.net/1205/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="bolajon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bolajon
+https://s1.iptv-24.net/1007/index.m3u8
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="looney tunes" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Looney Tunes
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/618.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="3abn kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",3ABN Kids
 https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="adn" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Adn TV+
@@ -649,50 +785,22 @@ https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 https://m6.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="all babies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",All Babies Channel
 https://d390zi2w1jc4t4.cloudfront.net/master.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="amc anime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC Anime
-https://wurlrainbowmedia.global.transmit.live/hls/68c497de18e2a74e37774fb3/v1/amc_anime_x_hidive_1/lg_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="animation" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Animation+
 https://pb-ioe9d0fpkd6pp.akamaized.net/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="animax asia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Animax Asia
 https://amg02159-kcglobal-amg02159c1-samsung-in-521.playouts.now.amagi.tv/playlist/amg02159-kcglobal-animax-samsungin/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="animax free" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Animax FREE (アニマックス FREE (FAST))
-https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="anime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Anime
-https://stmv1.srvif.com/anime/anime/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="anime presente" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Anime Presente
 https://183.giatvcdn.com/giatvplayout7/giatv-209624/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="anime zone" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Anime Zone TV
-http://animezonetv.com/hls/stream.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="anime zone ar" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Anime Zone TV | AR
-http://animezonetv.net/hls/stream.m3u8?PlaylistM3UCL
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="animex" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AnimeXTV
-http://animezonetv.net:81/live_hls/animetest/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="aqlvoy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Aqlvoy
-https://s1.iptv-24.net/1205/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="atfal and mawaheb" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Atfal & Mawaheb TV
 https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="atfal wa mawaheb" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Atfal Wa Mawaheb
 https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="baby einstein" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Baby Einstein
 https://ds25p79iq4576.cloudfront.net/master.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="baby joy joy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Baby Joy Joy
-https://stream-us-east-1.getpublica.com/playlist.m3u8?app_bundle=%5BFT_APP_STORE_ID%5D&app_category=%5BAPP_CATEGORY%5D&app_domain=%5BAPP_DOMAIN%5D&app_id=%5BAPP_ID%5D&app_name=%5BFT_APP_NAME%5D&app_store_url=%5BAPP_STORE_URL%5D&app_version=%5BAPP_VERSION%5D&avod=1&cb=1796666436&channelname=Baby+Joy+Joy&content_cat=&content_channel=Baby+Joy+Joy&content_genre=&content_id=1331&content_language=en&content_length=86400&content_network=TCL&content_prodqual=1&content_producer=babyjoyjoy&content_rating=TV-Y&content_series=%5BContent+Series%5D&content_title=%5BContent+Title%5D&coppa=%5BFT_COPPA%5D&device_make=%5BDEVICE_MAKE%5D&device_model=%5BDEVICE_MODEL%5D&device_type=%5BDEVICE_TYPE%5D&did=%5BFT_SYNTHETIC_AD_ID%5D&genre=&hls_marker=1&ifa_type=%5BFT_IFA_TYPE%5D&ifatype=%5BFT_IFA_TYPE%5D&is_lat=%5BFT_TRACKING_ENABLED%5D&live=1&max_ad_duration=65&min_ad_duration=2&network_id=11111&player_height=1080&player_width=1920&publisher=babyjoyjoy&ssai_enabled=1&ssai_vendor=Publica&ua=%5BFT_USER_AGENT%5D&us_privacy=1YN-
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="baby shark" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Baby Shark
-https://c0c65b821b3542c3a4dca92702f59944.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BabySharkTV/playlist.m3u8?ads.content_classification=6&ads.device_lmt=1&ads.device_make=&ads.device_model=&ads.device_type=web&ads.device_year=&ads.env=prod&ads.gdpr_consent=&ads.market=it&ads.player_height=&ads.player_width=&ads.pod_type=playerpage_midroll&ads.ppid=&ads.rtv_content_id=3623&ads.rtv_content_language=eng&ads.rtvid=271861&ads.streaming_id=17ded124-30eb-47bc-ab57-ddfce3a16599&ads.user_type=visitor&ads.wurl_channel=696
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="babyfirst" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",BabyFirst
 https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="baby" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",BabyTV
 http://181.78.12.119:16123/play/ch01/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="bang bang" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bang Bang
-https://streams.sofast.tv/ptnr-yupptv/title-BANG-BANG-TV-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/6a98fce2-bf4c-4bfb-91f4-c43851bb3801/manifest.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="barbie and friends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Barbie and Friends
-https://d1xqdnwy1bo05f.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-jh1ol665g3amg/barb.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="barney and friends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Barney and Friends
-https://dp86zvvitxks3.cloudfront.net/10901/88885595/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88885595&ads.xumo_streamId=88885595&ads.channelId=88885595&ads.supply_id=30222&withResolution=true&ads.csid=viziowatchfree_us_wildbrainbarneyandfriends_ssai&ads.caid=wildbrainbarneyandfriends&ads._fw_coppa=1&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Entertainment%2cFamily%2cGV&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_h_x_country=US&ads.xumo_contentId=1854&ads.xumo_contentName=WildBrain&ads.xumo_providerId=1854&ads.xumo_providerName=WildBrain&ads.xumo_channelName=WildBrain&ads._fw_content_programmer_brand=Wildbrain&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads.channelName=WildBrain&ads.xumo_imdb_genre=&ads.amznslotId=&ads.xumo_platform=viziowatchfree&ads._fw_player_width=%7bWIDTH%7d&ads._fw_player_height=%7bHEIGHT%7d&ads._fw_is_lat=%7bLMT%7d&ads._fw_us_privacy=%7bUSPRIVACY%7d&ads._fw_app_bundle=%7bAPP_BUNDLE%7d&ads._fw_deviceMake=%7bDEVICE_MAKE%7d&ads._fw_device_model=%7bDEVICE_MODEL%7d&ads._fw_devicetype=%7bDEVICE_TYPE%7d&ads.domain=%7bDOMAIN%7d&ads.gpp=%7bGPP%7d&ads.gpp_sid=%7bGPP_SID%7d&ads.appName=%7bAPP_NAME%7d&ads.xumo_ifa=%7bADID%7d&ads.xumo_ifaType=%7bIFATYPE%7d&ads._fw_app_store_url=%7bAPP_STORE_URL%7d&ads.appVersion=%7bAPP_VERSION%7d&ads.vizdartoken=eyJhdWQiOiI5NiIsIndmcGNpZCI6NDkxNTgyNjU0OX0
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="beyblade" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Beyblade
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/85.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="bolajon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bolajon
-https://s1.iptv-24.net/1007/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="boomerang" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Boomerang
 http://23.237.104.106:8080/USA_BOOMERANG/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="botflix kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Botflix Kids
@@ -701,168 +809,60 @@ https://hls.botflix.tv/kids/index.m3u8
 https://hls.botflix.tv/tv/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="camp spoopy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Camp Spoopy
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=269
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="canal locomotion primera se al" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Canal Locomotion - Primera señal
-http://146.19.49.197:81/live/loco.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon cartoons" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon Cartoons
 https://cartooncartoons.thatsoretro.com/hls/stream.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon classics" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon Classics
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/d5543c06-5122-49a7-9662-32187f48aa2c/manifest.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network cee" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon Network CEE
 http://45.132.87.69:8080/cartoon_network/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network extra" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon Network Extra
-https://toy.vcdn.fyi/tertiary-toonextra/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network latin america" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon Network Latin America
 https://cdnbarinas.tvzamora.com/cartoon_network/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network ixp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon Network-Ixp
-http://138.59.177.78:9999/play/a00i/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoon-TV (Backup 1)
-https://streams2.sofast.tv/ptnr-lg/title-CARTOON_TV_LG/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/d560fb51-529a-4ccc-94bf-01cfb10a1996/manifest.m3u8?
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoonito cee" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoonito CEE
 http://88.212.7.14/live/test_boomerang_tizen/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoons big" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cartoons Big
-http://ott.watch/stream/6HAPZWKKG3/348.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="chithiram" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Chithiram
 https://cdn.pishow.tv/ott/live/1243/master.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="clan" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Clan
 https://lge-lgla2.otteravision.com/lge/lgcla/lgcla.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="crunchyroll" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Crunchyroll
-https://wurlgameshownetwork.global.transmit.live/hls/68d1741991b992ec0d46bfea/v1/gsn_crunchyroll_1/lg_us/latest/main/hls/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="da vinci" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Da Vinci
-https://s1.iptv-24.net/1231/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dios te ve kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dios Te Ve Kids
 https://s.emisoras.tv:8081/diostevekids/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dios kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dios TV Kids
-https://s.emisoras.tv:8081/diostevekids/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="discovery kids latin america" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Discovery Kids Latin America
 http://38.134.250.110:8000/play/a003/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="discovery kids ixp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Discovery Kids-Ixp
-http://138.59.177.78:9999/play/a093/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney cartoon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney Cartoon
-https://live.lixe.net/hls/g3/Disney%20Cartoon%20TV/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney emea" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney Channel EMEA
 http://5.57.74.130/Disney/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney jr ixp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney Jr-Ixp
-http://138.59.177.78:9999/play/a00o/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney jr" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney Jr.
 http://190.93.224.42/DISNEY-JR/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney ixp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney-Ixp
-http://138.59.177.78:9999/play/a00n/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney jr uy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DISNEY.JR..uy
-http://190.60.40.165:1010/play/a0l2/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="diy art" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DIY Art
-https://streams2.sofast.tv/ptnr-khabriya/title-DIY-ART_Khabriya/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5f1af3f-5a32-4725-be55-208aa53aa09d/manifest.m3u8?ads.app_storeid=com.neotv.app&ads.app_storeurl=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.neotv.app&ads.app_name=NeoTV+&ads.language=EN&ads.inapp_browser=inapp&ads.w=1080&ads.h=720&ads.os_code=2&ads.device_type_code=3&ads.us_privacy=1NYN&ads.coppa=0&ads.lmt=0
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dm kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DM Kids TV
-https://cdn-tiva-video03-logicahost-com-br.soultv.com.br/dmkidstv/dmkidstv/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="doraemon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Doraemon
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/297.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dragon ball" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dragon Ball
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/301.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dragon ball gt" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dragon Ball GT
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/303.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="duelo xiaolin" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Duelo Xiaolin
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/330.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dungeons and dragons" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dungeons & Dragons (Xumo)
-https://dbrb49pjoymg4.cloudfront.net/10001/99951440/hls/8-9-6769.m3u8?ads.xumo_channelId=99951440&ads._fw_ifa_type=&ads._fw_did=ed20a959-1b2c-4917-9aaf-fac8433a3b1b&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=HasbroDungeonsAndDragons&ads.csid=xumo_web_HasbroDungeonsAndDragons_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=4259&ads.xumo_contentName=HasbroDungeonsAndDragons&ads.xumo_providerId=4259&ads.xumo_providerName=HasbroDungeonsAndDragons&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99951440&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="dunya naw" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dunya Naw TV
 https://dunyanhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ebs" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",EbS
-https://ebsonairios.ebs.co.kr/groundwavetablet500k/tablet500k/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="el pr ncipe del rap" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",El Príncipe del Rap
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/357.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="epic kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Epic Kids (Backup 1)
 https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ert kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ERT Kids
-https://jansonmedia-kidstv-1-us.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="esports max" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",eSports Max TV
 https://cdnlive.klicgo.net/esportsmax/live/playlist_dvr.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="extrema kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Extrema TV Kids
-https://627bb251f23c7.streamlock.net:444/ExtremaKids/ExtremaKids/chunklist_w2080807848.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="filmrise anime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",FilmRise Anime
 https://dvu7aia8rjlfm.cloudfront.net/master.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="filmrise kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Filmrise Kids
-https://d3f4oii5n0oeqi.cloudfront.net/11701/88814516/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=movies&ads._fw_content_language=en&ads._fw_content_rating=tv-g&ads._fw_coppa=1&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=FilmriseKids&ads.csid=tcl2_us_filmrisekids_ssai&ads.genre=Family&ads.xumo_channelId=88814516&ads.xumo_channelName=FilmriseKids&ads.xumo_contentId=2714&ads.xumo_contentName=FilmriseKids&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=2714&ads.xumo_providerName=FilmriseKids&ads.xumo_streamId=88814516&declaredCC1Language=en&includeAssetTags=true
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="fox kids web" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Fox Kids WebTV
-https://stmv2.srvif.com/emlsilva/emlsilva/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="free kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Freetv Kids
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/kids_channel/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="fujian children s" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Fujian Children's Channel
 http://ip1.xiaomidadi.cn:8004/pull/gxKimx73f16rgA4w/hls.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="fwc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",FWC
 https://newidco-babysharktv-1-eu.rakuten.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="garfield and friends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Garfield and Friends
-https://dp86zvvitxks3.cloudfront.net/10901/88885596/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88885596&ads.xumo_streamId=88885596&ads.channelId=88885596&ads.supply_id=30220&withResolution=true&ads.csid=viziowatchfree_us_wildbraingarfieldandfriends_ssai&ads.caid=wildbraingarfieldandfriends&ads._fw_coppa=1&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Entertainment%2cFamily%2cGV&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_h_x_country=US&ads.xumo_contentId=1854&ads.xumo_contentName=WildBrain&ads.xumo_providerId=1854&ads.xumo_providerName=WildBrain&ads.xumo_channelName=WildBrain&ads._fw_content_programmer_brand=Wildbrain&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads.channelName=WildBrain&ads.xumo_imdb_genre=&ads.amznslotId=&ads.xumo_platform=viziowatchfree&ads._fw_player_width=%7bWIDTH%7d&ads._fw_player_height=%7bHEIGHT%7d&ads._fw_is_lat=%7bLMT%7d&ads._fw_us_privacy=%7bUSPRIVACY%7d&ads._fw_app_bundle=%7bAPP_BUNDLE%7d&ads._fw_deviceMake=%7bDEVICE_MAKE%7d&ads._fw_device_model=%7bDEVICE_MODEL%7d&ads._fw_devicetype=%7bDEVICE_TYPE%7d&ads.domain=%7bDOMAIN%7d&ads.gpp=%7bGPP%7d&ads.gpp_sid=%7bGPP_SID%7d&ads.appName=%7bAPP_NAME%7d&ads.xumo_ifa=%7bADID%7d&ads.xumo_ifaType=%7bIFATYPE%7d&ads._fw_app_store_url=%7bAPP_STORE_URL%7d&ads.appVersion=%7bAPP_VERSION%7d&ads.vizdartoken=eyJhdWQiOiI5NiIsIndmcGNpZCI6NDkxNTgyNjU1MH0
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="gulli girl" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Gulli Girl
-https://s1.iptv-24.net/1445/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="happykids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",HappyKids
 https://dil9xdvretp0f.cloudfront.net/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hasbro legends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hasbro Legends
-https://amg00461-amg00461c11-tclideo-na-10449.playouts.now.amagi.tv/playlist/amg00461-entertainmentone-hasbrolegends-tclideona/playlist.m3u8?ap=1&app_bundle=%7B%7BappBundle%7D%7D&app_cat=%7B%7BAppCat%7D%7D&app_domain=%7B%7BAppDomain%7D%7D&app_package=%7B%7BappPackage%7D%7D&app_store_url=%7B%7BAppStoreUrl%7D%7D&app_version=%7B%7BAppVersion%7D%7D&appname=%7B%7BappName%7D%7D&brand_name=TCL&cb=%7B%7BCB%7D%7D&channel_name=Hasbro+Legends&coppa=%7B%7BCOPPA%7D%7D&device%5Bdid%5D=%7B%7BDID%7D%7D&device%5Bdnt%5D=%7B%7BDNT%7D%7D&device_make=%7B%7BDeviceMake%7D%7D&device_model=%7B%7BDeviceModel%7D%7D&gdpr=%7B%7BGdpr%7D%7D&gdpr_consent=%7B%7BGdprConsent%7D%7D&ic=%7B%7BIC%7D%7D&ifa_type=%7B%7BIfaType%7D%7D&live_stream=%7B%7BLiveStream%7D%7D&mute=0&network_name=TCL&operating_system=%7B%7BoperatingSystem%7D%7D&placement=1&player_height=%7B%7BPlayerHeight%7D%7D&player_width=%7B%7BPlayerWidth%7D%7D&skip=0&ua=%7B%7BUA%7D%7D&us_privacy=%7B%7BUsPrivacy%7D%7D
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hi dost" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hi Dost!
 https://cdn.pishow.tv/ott/live/224/master.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="homeful" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Homeful
-https://amg00090-amg00090c21-orkatv-us-9110.playouts.now.amagi.tv/playlist/amg00090-blueantfast-homefulushmflus-orkatvus/playlist.m3u8?cb=1776194442&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=Homeful&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hooray kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hooray Kids
-https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/hooray_kids_13f3e6cb.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hot wheels action" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hot Wheels Action
-https://dtz4aepbew7ez.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j02089jh4uhwc/hotwh.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hunter x hunter" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hunter x Hunter
-https://d3f4oii5n0oeqi.cloudfront.net/11701/88884643/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclhunterxhunter&ads.channelId=88884643&ads.channelName=hunterxhunter_us&ads.csid=tcl2_us_tclhunterxhunter_ssai&ads.genre=Anime&ads.xumo_channelId=88884643&ads.xumo_channelName=TCLAnime&ads.xumo_contentId=4389&ads.xumo_contentName=TCLAnime&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4389&ads.xumo_providerName=TCLAnime&ads.xumo_streamId=88884643&declaredCC1Language=en&includeAssetTags=true
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="idhayam kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Idhayam Kids
-http://sanplayout.xyz/live2/idhayamkidz/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ihr hit nation junior" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",iHR | Hit Nation Junior
-https://stream.revma.ihrhls.com/zc6395/hls.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ihradio kids hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",iHRadio | Kids Hits
-https://stream.revma.ihrhls.com/zc7223/hls.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="inazuma eleven collection" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Inazuma Eleven Collection
-https://63a1d4f96ed24c0690240c27d539636e.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Samsung-it_InazumaElevenGo/playlist.m3u8?ads.wurl_channel=1850&ads.wurl_name=InazumaElevenGo&ads.coppa=0
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="infantil" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Infantil (Canal Extremadura)
-https://cdn-canalextremadura.watchity.net/fast2/master.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="inuyasha" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Inuyasha
-https://d3f4oii5n0oeqi.cloudfront.net/11701/88884640/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclinuyasha&ads.channelId=88884640&ads.channelName=inuyasha_us&ads.csid=tcl2_us_tclinuyasha_ssai&ads.genre=Anime&ads.xumo_channelId=88884640&ads.xumo_channelName=TCLInuyasha&ads.xumo_contentId=4388&ads.xumo_contentName=TCLInuyasha&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4388&ads.xumo_providerName=TCLInuyasha&ads.xumo_streamId=88884640&declaredCC1Language=en&includeAssetTags=true
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="iunior" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Iunior TV
 https://5f22d76e220e1.streamlock.net/iuniortv/iuniortv/chunklist_w774879328.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="janimotion" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Janimotion (América Latina)
-https://janimotion.com/hls/janimotion/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="jr" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Jr.
-https://d1sq2slp9afh7o.cloudfront.net/smil:jr/playlist.m3u8?id=24104
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="jungle book" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Jungle Book
 https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-4bhi5osabejc9/junglebook.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="just for laughs gags" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Just for Laughs Gags
 https://distributionsjustepourrire-justforlaughsgags-1-be.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="k pop" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",K-Pop TV
-https://live.24hrkpop.com/hls/3/stream.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kartoon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kartoon Channel!
-https://d2z0ysa6dgxhlc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ajxyy4yaic6nq/kchan.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="ketnet junior" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Ketnet Junior
-https://virtch.vrtcdn.be/v1/channel/KETNET_JUNIOR_PROD_HLS/ketnet_junior_prod_hls-hls.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kiddo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kiddo+
-https://streams2.sofast.tv/ptnr-yupptv/title-KIDDO-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/5bcf9d24-04f2-401d-a93f-7af54f29461a/manifest.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kids mais" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kids Mais
-https://cdn-tiva-stmv1-transmissaodigital-com.soultv.com.br/tvkidmais/tvkidmais/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kids net" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kids Net (Airy TV)
-https://hls.showfer.com/live/jTrCD/Kids_Net/Airy.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kids test" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kids Test (Airy TV)
-https://hls.showfer.com/live/5Ik8Z/Ads_Test/sonifi.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kidsflix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",KidsFlix
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=50
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kino kazka kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kino Kazka Kids
-http://iptv.prosto.tv:7000/ch79/video.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="kuriakos kids br" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kuriakos Kids | BR
-https://w2.manasat.com:443/kkids/smil:kkids.smil/playlist.m3u8?PlaylistM3UCL
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="lego" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Lego Channel
 https://dltiqboxjw21d.cloudfront.net/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="like nastya" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Like Nastya
-https://stream-us-east-1.getpublica.com/playlist.m3u8?app_bundle=%5BFT_APP_STORE_ID%5D&app_category=%5BAPP_CATEGORY%5D&app_domain=%5BAPP_DOMAIN%5D&app_id=%5BAPP_ID%5D&app_name=%5BFT_APP_NAME%5D&app_store_url=%5BAPP_STORE_URL%5D&app_version=%5BAPP_VERSION%5D&avod=1&cb=1796666436&channelname=Like+Nastya&content_cat=&content_channel=Like+Nastya&content_genre=Kids&content_id=1397&content_language=en&content_length=86400&content_network=TCL&content_prodqual=1&content_producer=likenastya&content_rating=TV-Y&content_series=%5BContent+Series%5D&content_title=%5BContent+Title%5D&coppa=%5BFT_COPPA%5D&device_make=%5BDEVICE_MAKE%5D&device_model=%5BDEVICE_MODEL%5D&device_type=%5BDEVICE_TYPE%5D&did=%5BFT_SYNTHETIC_AD_ID%5D&genre=&hls_marker=1&ifa_type=%5BFT_IFA_TYPE%5D&ifatype=%5BFT_IFA_TYPE%5D&is_lat=%5BFT_TRACKING_ENABLED%5D&live=1&max_ad_duration=65&min_ad_duration=2&network_id=11110&player_height=1080&player_width=1920&publisher=likenastya&ssai_enabled=1&ssai_vendor=Publica&ua=%5BFT_USER_AGENT%5D&us_privacy=1YN-
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="lingo toons" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Lingo Toons.
-https://dash2.antik.sk/live/lingotoons/index.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="locomotion" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Locomotion (High Quality)
-http://146.19.49.197:81/live/loco_hi/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="logos kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Logos TV Kids (Latam)
 https://streamer1.streamhost.org/salive/logoskidsH/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="looloo kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",LooLoo Kids TV
 https://amg02757-amg02757c3-rakuten-de-6135.playouts.now.amagi.tv/playlist/amg02757-loolookids-llkdefast-rakutende/playlist.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="looney tunes" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Looney Tunes
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/618.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="los simpson" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Los Simpson
 http://srv3.zcast.com.br/sim6al10/sim6al10/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="maraya kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Maraya Kids
@@ -1081,8 +1081,6 @@ http://api.toonamiaftermath.com:3000/est/playlist.m3u8
 http://45.228.234.30:16000/play/a019/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="toongoggles" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ToonGoggles
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=36
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="toons goggles" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Toons Goggles
-https://otteraaaa-toon-goggles-samsungin-ygvcl.amagi.tv/playlist/otteraAAA-toon-goggles-samsungin/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="top pop" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Top Pop TV
 http://yayin.santraltr.com/hls/toppop.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="tralala" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TraLaLa TV
@@ -1733,7 +1731,7 @@ https://jmp2.uk/stvp-FR12000040D
 https://jmp2.uk/stvp-US1400008DW
 #EXTINF:-1 group-title="Sports" tvg-id="your sports news" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Your Sports News
 https://jmp2.uk/stvp-GB2000016YM
-#EXTINF:-1 group-title="Sports" tvg-id="tvs sports" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://rpn.bozztv.com/gusa/gusa-tvssports/index.m3u8",TVS Sports
+#EXTINF:-1 group-title="Sports" tvg-id="tvs sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://rpn.bozztv.com/gusa/gusa-tvssports/index.m3u8",TVS Sports
 https://rpn.bozztv.com/gusa/gusa-tvssports/index.m3u8
 #EXTINF:-1 group-title="Informative" tvg-id="polsat viasat history" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="177" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Polsat Viasat History (1080p)
 http://185.227.34.179:8080/polsat-viasat-history-hd/index.m3u8
@@ -3639,7 +3637,7 @@ https://tv-trtkurdi.medya.trt.com.tr/master.m3u8
 https://ncdn.telewebion.ir/faratar/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="action24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.0" tvg-latency="569" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Action24
 https://actionlive.siliconweb.com/actionabr/actiontv/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="btb 2" tvg-quality="FHD" tvg-role="primary" tvg-type="ts" tvg-score="89.8" tvg-latency="995" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",BTB 2 (1080p)
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="btb 2" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="89.8" tvg-latency="995" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",BTB 2 (1080p)
 https://emisja.btb.j00r.us/iptv/session/2/hls.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="wedo auta" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="88.8" tvg-latency="172" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",wedotv Auta (480p) Ⓢ
 https://amg00735-amg00735c57-rakuten-de-10677.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00735-videosolutionsagfast-wedotvauta-rakutende/cb553d1e726c678e9cd43d67d3ef42a0df2416fc087a8d6933fb4b926bc10f41f4e2a581b212bb785d9914ce1c553f080132c0099c3a0bc6da73b6512d6c6021c9c3ed64d89d1b17b2c8797368e62c4119e10f11d93b53309dbb1858dd68ec2b005ebb0d6f577fdcec0fac6b5ac58402967a7c82fc8e68312f5e56cd543fa29a7c9b1f0f5d65e94693d1605aa34f1abbd31c9df63d81b2a13ebedf52bbc33eabe7b5c98c50d7acad5b3ef4ac466f6f236f8a816ed1b835750fce1b5bcd2552213354fcac85f74f76ee2d250ca9b29fe635ad50a6fd540358406cb1d865a44989e5902bf9691a80e7d6fa575336b4c1145626b2f6a19dc1d352d742d6adf3d47f7098b94136178925f92c2f2a9ff4cf54d5954ed69b2c87bd651863808353c1cce6daa1e0c40abb20c9ccfbd76c16172d5442a054b09f6bd4319229fc975d712e202ecabb5bc094d65734102dd7d6249b797c8cd5808dd01935b0163c5fe665cb52062ced3a686eea24fdda11638b2f06807751d65737894ef9f81cfda8d5e00c58e48e91a29ebd7f4ba5b486210eed8f29b009af85251fe39768f8/106/426x240_611520/index.m3u8
@@ -4101,7 +4099,7 @@ http://stream.tvkujawy.pl:8080/live/broadcast.m3u8
 https://stream.iptvservice.eu/hls/balatontv.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="cittaceleste" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="727" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Cittaceleste Tv
 https://sportitaliaamd.akamaized.net/live/Cittaceleste/hls/A990687F506536598442FC5CD12C97CB78873FBA/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="egnatia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="727" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Egnatia
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="egnatia" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="87.8" tvg-latency="727" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Egnatia
 https://video.streams.ovh:1936/egnatiatv/egnatiatv/index.m3u
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tva" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="727" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TVA
 https://hls.cdn.ua/tva.ua_live/livestream/chunklist_.m3u8
@@ -4243,13 +4241,13 @@ https://cdn4.skygo.mn/live/disk1/AsianBOX/HLSv3-FTA/AsianBOX.m3u8
 https://live-telenorba.cdn.netrw.it/telenorba/hls/ccr/telenorba/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tv8" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="1123" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TV8 HD
 https://cdn4.skygo.mn/live/disk1/TV8HD/HLSv3-FTA/TV8HD.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="radio serie a" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="1236" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Radio TV Serie A
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="radio serie a" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="87.8" tvg-latency="1236" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Radio TV Serie A
 https://legaseriea-live-prd.cdn.netrw.it/out/v1/s-prd/ch-01-prd-s-v2/hls-ch-01-prd-s-hd/index%2Em3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ubs" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="1350" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",UBS (720p)
 https://cdn4.skygo.mn/live/disk1/UBSHD/HLSv3-FTA/UBSHD.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="sfera" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="85.8" tvg-latency="519" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Sfera TV (480p) [Not 24/7] Ⓢ
 https://stream.sferatv.pl/sferatvlive/live.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="btb info" tvg-quality="FHD" tvg-role="primary" tvg-type="ts" tvg-score="85.8" tvg-latency="1862" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",BTB Info (1080p)
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="btb info" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="85.8" tvg-latency="1862" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",BTB Info (1080p)
 https://emisja2.btb.j00r.us/iptv/session/4/hls.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="kanal 10 sverige" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1005" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Kanal 10 Sverige
 https://rrr.sz.xlcdn.com/?account=cn_kanal10media&file=live_transcoded&type=live&service=wowza&protocol=https&output=playlist.m3u8
@@ -4271,7 +4269,7 @@ https://router.xdevel.com/video0s975363-69/stream/playlist.m3u8
 https://ncdn.telewebion.ir/omid/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="miras" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1089" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Miras
 https://alpha.tv.online.tm/hls/ch003.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="n1 hrvatska" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1119" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",N1 Hrvatska
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="n1 hrvatska" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1119" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",N1 Hrvatska
 https://best-str.umn.cdn.united.cloud/stream?stream=sp1400&sp=n1info&channel=n1hrv&u=n1info&p=n1Sh4redSecre7iNf0&player=m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="14" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1123" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",ערוץ 14
 https://r.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8
@@ -4299,7 +4297,7 @@ https://router.xdevel.com/video0s975911-633/stream/playlist_dvr.m3u8
 https://ncdn.telewebion.ir/nasim/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="irib quran" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1184" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IRIB Quran
 https://ncdn.telewebion.ir/quran/live/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="idj" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1208" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IDJ TV
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="idj" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1208" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IDJ TV
 https://best-str.umn.cdn.united.cloud/stream?stream=hp1400&sp=idjtv&u=idjtv&p=In$trum300na765ta&channel=idjhd&player=m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="irib pooya and nahal" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1226" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IRIB Pooya & Nahal
 https://ncdn.telewebion.ir/pooya/live/playlist.m3u8
@@ -4355,7 +4353,7 @@ https://vod.ikbc.co.kr/KBCTV/tv/playlist.m3u8
 https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="cc 3" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1864" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",CCTV-3 综艺
 http://74.91.26.218:82/live/cctv3hd.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="tingvarp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1886" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Tingvarp
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="tingvarp" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1886" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Tingvarp
 https://play.kringvarp.fo/redirect/tingvarp/_definst_/smil:tingvarp.smil?type=m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="trt eba ortaokul" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="2214" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TRT EBA Ortaokul
 https://tv-e-okul01.medya.trt.com.tr/master.m3u8
@@ -4423,7 +4421,7 @@ https://ekusheyserver.com/hls-live/streams/livepkgr/events/_definst_/liveevent/l
 https://ekusheyserver.com/hls-live/streams/livepkgr/events/_definst_/liveevent/livestream2Num10478.ts
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="livestream2num10481" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://ekusheyserver.com/hls-live/streams/livepkgr/events/_definst_/liveevent/livestream2Num10481.ts",Livestream2num10481
 https://ekusheyserver.com/hls-live/streams/livepkgr/events/_definst_/liveevent/livestream2Num10481.ts
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="main" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8",Main
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="main" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8",Main
 https://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="media u5atc2g2q b2628000 196522" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://d1rc86nwwc9fag.cloudfront.net/260723/smil:zeebangla.smil/media-u5atc2g2q_b2628000_196522.ts",Media U5atc2g2q B2628000 196522
 https://d1rc86nwwc9fag.cloudfront.net/260723/smil:zeebangla.smil/media-u5atc2g2q_b2628000_196522.ts
@@ -4527,7 +4525,7 @@ https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-80-s0q3573v1-v1-
 https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-80-s0q3576v1-v1-a1.ts
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="segment 81 s0q3570v1 v1 a1" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-81-s0q3570v1-v1-a1.ts",Segment 81 S0q3570v1 V1 A1
 https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-81-s0q3570v1-v1-a1.ts
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="video" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://server.livelegitpro.in/globalindiatv/globalindiatv/video.m3u8",Video
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="video" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://server.livelegitpro.in/globalindiatv/globalindiatv/video.m3u8",Video
 https://server.livelegitpro.in/globalindiatv/globalindiatv/video.m3u8
 #EXTINF:-1 group-title="India" tvg-id="persiana" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="85.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Persiana Hd Tv
 https://euhls.persiana.live/hls/stream.m3u8
@@ -4537,8 +4535,6 @@ http://fortv.cc:8080/live/PsGv7bTEpB/b2MQgWBBxg/9860.m3u8
 https://circle-roku.amagi.tv/1080p-cc/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tasty tastytrade" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="84.8" tvg-latency="2500" tvg-source="recovery_grace_cache",tastylive／tastytrade（官方・1080p）
 https://gist.githubusercontent.com/siumiu1968/b6f1358a2504d228636149de4ca8d5e0/raw/tastylive_1080.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="ici t l" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ICI Télé HD
-https://rcavlive.akamaized.net/hls/live/696615/xcancbft/master.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="and uk" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",&TV HD • Uk
 https://285abc3a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQW5kVFZfSExT/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="1mus" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",1Mus
@@ -4557,6 +4553,8 @@ http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/19045/index.m3u8
 https://shift03.isp.bg/HBO3_HD/index.m3u8
 #EXTINF:-1 group-title="English Movies" tvg-id="hbo max avances es" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",HBO Max Avances HD ES
 http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/32346/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="ici t l" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ICI Télé HD
+https://rcavlive.akamaized.net/hls/live/696615/xcancbft/master.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="introuble geo" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Introuble HD (AU) Geo
 https://amg00861-terncloud-amg00861c6-lg-au-3099.playouts.now.amagi.tv/playlist/amg00861-terninternationalfast-introublehd-lgau/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="inwonder geo" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Inwonder HD (AU) Geo
@@ -4663,64 +4661,8 @@ https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/13b5735d-52c3-4be0-853d-e0ec0127e708/manifest.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="trace latina" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Latina
 https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="ici rdi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Ici RDI
-https://rcavlive.akamaized.net/hls/live/704025/xcanrdi/master.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="world billiards" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World Billiards
-https://9a81dd4ee3884d0dbcacafaf0d81327a.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BilliardsTV/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="bloomberg" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bloomberg (Backup 5)
-https://bloomberg.com/media-manifest/streams/us.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="yahoo finance" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Yahoo! Finance
-https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="people are awesome" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",People Are Awesome
-https://jukin-peopleareawesome-2-it.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="weathernation" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",WeatherNation
-https://d2ferbiwcx1539.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="great romance" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",GREAT! romance
-https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="euronews pl" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Euronews Pl
-https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="1989 talk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",1989 Talk
 https://488f4ce4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfVGFsa19ITFM/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="cheddar" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cheddar (Backup 2)
-https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="noursat english" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noursat English
-https://svs.itworkscdn.net/noursatenglive/noursateng.smil/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="america s voice" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",America's Voice
-https://d2jiqiw4g5lj5k.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/AmericasVoiceChannel-prod/AVSamsung/AVSamsung.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="biz" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Biz TV
-https://2-fss-1.streamhoster.com/pl_154/205722-2251224-1/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="top barca" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TOP Barca
-https://amg17560-fcb-amg17560c1-rakuten-uk-4891.playouts.now.amagi.tv/playlist/amg17560-fcbarcelona-topbarcaenglish-rakutenuk/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="fox now" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",FOX Live Now
-https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="now 70s" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Now 70s
-https://lightning-now70s-samsungnz.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="tjc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TJC
-https://cdn-shop-lc-01.akamaized.net/Content/HLS_HLS/Live/channel(TJCOTT)/index.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="hobby maker" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hobby Maker
-https://lo3.gemporia.com/abrhobbymakerukgfx/smil:livestreamFullHD.smil/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="ici montreal" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ICI Montreal
-https://amdici.akamaized.net/hls/live/873426/ICI-Live-Stream/master.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="rave" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rave TV
-https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_039/Stream/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="huda" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Huda TV
-https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="sky folk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sky Folk
-https://skyfolk.mk/live.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="tbn uk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TBN UK (Backup 2)
-https://live-tbn-ssai.simplestreamcdn.com/v1/master/774d979dd66704abea7c5b62cb34c6815fda0d35/tbn-live/manifest.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="kropyvnytskyi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Суспільне Kropyvnytskyi
-http://cdnua05.hls.tv/650/hls/f62d71219200da4130d13b21d23fb23c/4788/stream.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="negocios" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Negocios TV
-https://streaming013.gestec-video.com/hls/negociostv.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="dance" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dance TV
-https://m1b2.worldcast.tv/dancetelevisionone/2/dancetelevisionone.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="now rock" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NOW Rock
-https://lightning-now90s-samsungnz.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="k24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",K24
-https://livecdn.premiumfree.tv/afxpstr/K24Backup/index.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="trt world" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TRT World
-https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="30a" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",30A TV
 https://30a-tv.com/my999.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="3abn usa" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",3Abn Usa
@@ -4881,6 +4823,8 @@ https://amc-twdfanexperience-1-us.lg.wurl.tv/playlist.m3u8
 https://d2mexh8isep4mf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wp08v1ibrni4i/AmericasGotTalent_GB.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="america s test kitchen" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",America's Test Kitchen
 https://pb-zwcfuzg8t5abc.akamaized.net/Americas_Test_Kitchen.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="america s voice" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",America's Voice
+https://d2jiqiw4g5lj5k.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/AmericasVoiceChannel-prod/AVSamsung/AVSamsung.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="american classic ent" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",American Classic Ent.
 http://104.143.4.5:12000/aspen.m3u8?l1br3date0302&DistroTVEPG&GlewdBaseSc&CatUSAFreeTV
 #EXTINF:-1 group-title="English Entertainment" tvg-id="american classics" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",American Classics
@@ -5039,12 +4983,16 @@ http://cdn.adultiptv.net/bigtits.m3u8
 https://videostack1.cdnstream1.com:1936/binge-tv/binge-tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="biwi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Biwi
 https://cdn.whiplash.cc/whiplash-biwi/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="biz" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Biz TV
+https://2-fss-1.streamhoster.com/pl_154/205722-2251224-1/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="bizzare foods geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bizzare Foods (US) Geo
 https://amg00136-wbd-amg00136c42-lg-us-5710.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="bless" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bless TV
 https://932y483pdjv8-hls-live.5centscdn.com/blesstv/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="blonde" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Blonde
 http://live.adultiptv.net/blonde.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="bloomberg" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bloomberg (Backup 5)
+https://bloomberg.com/media-manifest/streams/us.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="bloomberg asia luve event" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bloomberg Asia Luve Event
 https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-IL/bloomberg_asia_luve_event_f0ac1f32.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="bloomberg emea event" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Bloomberg EMEA Live Event
@@ -5191,6 +5139,8 @@ https://dash4.antik.sk/live/test_cgtn_esp_tizen/playlist.m3u8
 https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH-mp4a_128000_eng=20000.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="one" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Channel One (Backup 1)
 https://pemirateshls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="cheddar" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cheddar (Backup 2)
+https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="chef champion" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Chef Champion
 https://rpn.bozztv.com/gusa/gusa-chefchampion/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="chef roc show" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Chef Roc Show
@@ -5375,6 +5325,8 @@ https://d1d726ny1vain2.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 https://amg00276-aenetwork-amg00276c16-lg-ca-3742.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="dance moms by lifetime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dance Moms by Lifetime
 https://dbrb49pjoymg4.cloudfront.net/10001/99951488/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951488&ads.xumo_streamId=99951488&ads.channelId=99951488&ads.channelName=AEDanceMoms&ads.caid=AEDanceMoms&ads.csid=xumo_web_AEDanceMoms_ssai&ads.genre=Reality&ads._fw_content_genre=Reality&ads._fw_coppa=0&ads.xumo_contentId=4328&ads.xumo_contentName=AEDanceMoms&ads.xumo_providerId=4328&ads.xumo_providerName=AEDanceMoms&ads.asnw=&ads.xumo_channelName=AEDanceMoms&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=b7afea52-067b-45d5-aa07-8cb8013ba19a&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo
+#EXTINF:-1 group-title="English Entertainment" tvg-id="dance" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dance TV
+https://m1b2.worldcast.tv/dancetelevisionone/2/dancetelevisionone.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="danger" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Danger TV
 https://dk0n7jh428tzj.cloudfront.net/v1/dangertv/samsungheadend_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="darcizzle offshore" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Darcizzle Offshore (USA)
@@ -5525,6 +5477,8 @@ https://cdn-euronews.akamaized.net/live/eds/euronews-el/25068/index.m3u8
 https://euronews-live-ita-it.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6570-restreaming/bitok/eyJzdGlkIjoiMjJlMDEzNDEtM2FjMy00ZGJmLWEwYTYtNTEwYzE5Y2E4YjY5IiwibWt0IjoiaXQiLCJjaCI6NjU3MCwicHRmIjo1fQ%3D%3D/live/eds/euronews-it/25674/euronews-it.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="euronews it" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Euronews IT
 https://acb6ca89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0l0YWxpYW5vX0hMUw/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="euronews pl" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Euronews Pl
+https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="euronews romania md" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Euronews Romania MD
 http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/2462/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="euronews world" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Euronews World
@@ -5637,6 +5591,8 @@ https://247preview.foxbusiness.com/hls/live/2020026/fbnv3preview/primary.m3u8
 http://45.5.118.152:8000/play/a08d/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="fox la2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Fox La2
 https://amg00488-foxdigital-fox11losangeleskttv-vizious-a7b8z.amagi.tv/ts-us-w2-n2/playlist/amg00488-foxdigital-fox11losangeleskttv-vizious/cb543d1e7e6c64869ed43d66d4ef49a2f94b1fde1d6988693eb5518975d1073edce2a59caa08ff16388f1ede7f0a66413a3e951fda77118fd87eb141453c5728cfffe729a2c05616b7db083429b56a062a866a68ac39437ed0e21f48a238b6720a5aa82a66443d80b846ac725bdb80148b61299bce8c37683f03409a5e5afba358b38ab50a5ad968a8af1c56953145f596419ad21cb38885598345807ff1099c93a68ace1985d0917eab02e630595a732d9cd82e95fbbfd7b0ec01da612b52242474a4cfa0f15b288e07625aeaf6c8be178e79aca803f1aab32662e229a5369862a908dd8e26317398ad2b623caad04e732eafebe2fb93cff29f149985d9a7145b98e3007d49ce27be484f68c1a89c46cdab61e7a77eef03aa9d6160e87b41b4dee1a4ecad00ef04ccd5fd9b3c0d646c0c038853a7896fce3bda420faf793c71425ea49659c5c98c10602207b18950d01c0caa9ba5b79f5f6b8430401adf69d70d51378c2c3a28ac6dd88a2c608c110f871e34ef1760d315b2eb7ab5eff0cd32169992874ef664eaf52dd7f509a6247c7a0aa1fd215a0a1d2989a0364360379305d7d2cce065004fb9a49ab0930578223d101d5ddfbba920d5de8e796f63ab3911697a1418811796388f722e2e1a894f83e2590eca6c4800efa42d52496390dcc3e8aadfc956ba6cdcc9e943411e5d64b873486659dab88956ea2b09195e589304704cad0d3811ba75a8085551dfa8e730e1552c4776dd2774b77244c4c2c8/30/1280x720_3000140/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="fox now" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",FOX Live Now
+https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="fox local atlanta" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",FOX LOCAL Atlanta
 https://dbrb49pjoymg4.cloudfront.net/10001/99951426/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951426&ads.xumo_streamId=99951426&ads.channelId=99951426&ads.channelName=FoxAtlanta&ads.caid=FoxAtlanta&ads.csid=xumo_web_FoxAtlanta_ssai&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_coppa=0&ads.xumo_contentId=4161&ads.xumo_contentName=FoxAtlanta&ads.xumo_providerId=4161&ads.xumo_providerName=FoxAtlanta&ads.asnw=&ads.xumo_channelName=FoxAtlanta&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=587ca6e9-7171-4cca-8e6a-301aca762b75&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo
 #EXTINF:-1 group-title="English Entertainment" tvg-id="fox local austin" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",FOX LOCAL Austin
@@ -5767,6 +5723,8 @@ https://all3media-great-british-menu-1-gb.rakuten.wurl.tv/playlist.m3u8
 https://a-cdn.klowdtv.com/live2/greattv_720p/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="great mystery" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",GREAT! mystery
 https://amg01753-amg01753c8-rakuten-gb-8150.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmystery-rakutengb/playlist.m3u8?ads_amagi_channel_id=1020&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=crime%2Cthriller%2Cmystery%2Centertainment&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=51.89.194.151&ads_market=uk&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=15&ads_rtv_channel_name=great-mystery-c362c3fd-f873-4f12-8197-a68b7241e16d_uk&ads_rtv_content_id=6242&ads_rtv_content_language=en&ads_rtvid=271858&ads_streaming_id=d239c3c7-decf-4696-8542-b0836276deb8&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
+#EXTINF:-1 group-title="English Entertainment" tvg-id="great romance" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",GREAT! romance
+https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="greater love" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Greater Love TV
 https://rpn.bozztv.com/dvrfl04/itv04019/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="grit xtra" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Grit Xtra
@@ -5841,6 +5799,8 @@ https://livefta.malimarcdn.com/ftaedge00/cvabroadcasting.stream/playlist.m3u8
 https://hncfree-lg-uk.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="hoarders" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hoarders
 https://8f2546fe.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0hvYXJkZXJzX0hMUw/playlist.m3u8?ads.amznbrmid&ads.amznregion&ads.amznslots&ads.app_bundle=&ads.app_store_url=rakuten.tv&ads.app_version&ads.brand_name&ads.content_categories=IAB1&ads.content_genre=entertainment%2Chome-garden&ads.content_livestream=0&ads.device_lmt=1&ads.device_make&ads.device_model&ads.device_type=web&ads.device_year&ads.env=prod&ads.extra_eids&ads.gam_correlator&ads.gdpr_consent&ads.ifa_type&ads.inv_partner_domain=rakuten.tv&ads.ip=51.89.194.151&ads.market=uk&ads.network_name=RakutenTV&ads.nonce&ads.os_language&ads.placement=1&ads.player_height&ads.player_width&ads.pod_type=playerpage_midroll&ads.ppid&ads.prodq=1&ads.rating=15&ads.rtv_channel_name=hoarders_uk&ads.rtv_content_id=6240&ads.rtv_content_language=en&ads.rtvid=271858&ads.streaming_id=78ddea49-1730-4145-816c-74b719ce05b2&ads.tivo_devcountry&ads.tivo_devmakedate&ads.tivo_mvpd&ads.tivo_platform&ads.tivo_usid&ads.tivo_uxloc&ads.user_type=visitor&ads.wurl_channel_id=1785
+#EXTINF:-1 group-title="English Entertainment" tvg-id="hobby maker" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hobby Maker
+https://lo3.gemporia.com/abrhobbymakerukgfx/smil:livestreamFullHD.smil/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="hola latin america" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hola! TV Latin America
 http://168.196.127.137:6001/play/a03q/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="hollywire" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",HollyWire
@@ -5895,6 +5855,8 @@ https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn1us/master.m3u8
 https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn2us/master.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="h" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",HTV
 http://45.171.64.30:6060/play/a012/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="huda" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Huda TV
+https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="hungry" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hungry
 https://dos35knl8v49a.cloudfront.net/v1/food/samsungheadend_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="hunter" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Hunter
@@ -5909,6 +5871,10 @@ https://amg00136-wbd-amg00136c68-lg-us-5719.playouts.now.amagi.tv/playlist.m3u8
 https://8e979536.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX0lTdXJ2aXZlZF9ITFM/playlist.m3u8?ads.amznbrmid&ads.amznregion&ads.amznslots&ads.app_bundle=&ads.app_store_url=rakuten.tv&ads.app_version&ads.brand_name&ads.content_categories=IAB1&ads.content_genre=drama%2Centertainment&ads.content_livestream=0&ads.device_lmt=1&ads.device_make&ads.device_model&ads.device_type=web&ads.device_year&ads.env=prod&ads.extra_eids&ads.gam_correlator&ads.gdpr_consent&ads.ifa_type&ads.inv_partner_domain=rakuten.tv&ads.ip=51.89.194.151&ads.market=uk&ads.network_name=RakutenTV&ads.nonce&ads.os_language&ads.placement=1&ads.player_height&ads.player_width&ads.pod_type=playerpage_midroll&ads.ppid&ads.prodq=1&ads.rating=7&ads.rtv_channel_name=i-survived_uk&ads.rtv_content_id=6016&ads.rtv_content_language=en&ads.rtvid=271858&ads.streaming_id=1c0e1a82-b862-4a92-98d3-e8fffe6c88fe&ads.tivo_devcountry&ads.tivo_devmakedate&ads.tivo_mvpd&ads.tivo_platform&ads.tivo_usid&ads.tivo_uxloc&ads.user_type=visitor&ads.wurl_channel_id=1717
 #EXTINF:-1 group-title="English Entertainment" tvg-id="ibc bakthi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",IBC Bakthi
 https://ibc.massstream.net/IBC2/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="ici montreal" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ICI Montreal
+https://amdici.akamaized.net/hls/live/873426/ICI-Live-Stream/master.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="ici rdi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Ici RDI
+https://rcavlive.akamaized.net/hls/live/704025/xcanrdi/master.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="ici tele montreal" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ICI Tele Montreal (Geo)
 https://rcavlive-dai.akamaized.net/hls/live/696614/cancbftprem/master_5000.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="icnet 1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ICnet 1
@@ -5999,6 +5965,8 @@ https://a-cdn.klowdtv.com/live2/justicecentral_720p/playlist.m3u8
 http://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="k content by cj enm" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",K-Content by CJ ENM
 https://d2q0mzb9bm4w5z.cloudfront.net/68fee8e1_605a_437b_b968_244c3c0d5f24/hls/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="k24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",K24
+https://livecdn.premiumfree.tv/afxpstr/K24Backup/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="kajou" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kajou TV
 https://video1.getstreamhosting.com:1936/8055/8055/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="kalemeh" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kalemeh TV
@@ -6063,8 +6031,6 @@ https://castus-vod-dev.s3.amazonaws.com/vod_clients/lakewood/live/ch1/video.m3u8
 https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="las vegas tonight with dale davidson" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Las Vegas Tonight with Dale Davidson
 https://cdn.vegasplus.us/vegas/lasvegastonight/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="latin zone" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Latin Zone
-https://cdn.streamingcpanel.com:3784/live/latinzonetvlive.m3u8?PlaylistM3UCL
 #EXTINF:-1 group-title="English Entertainment" tvg-id="latino" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Latino Channel TV
 https://cdn.vegasplus.us/vegas/latch/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="la" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",LATV
@@ -6757,6 +6723,8 @@ https://d368vp0qqzvkid.cloudfront.net/11603/88889712/hls/master.m3u8?ads._fw_att
 https://d368vp0qqzvkid.cloudfront.net/11603/88889708/hls/master.m3u8?ads._fw_atts=&ads._fw_h_user_agent=Mozilla%252F5.0%2520%28Windows%2520NT%252010.0%253B%2520Win64%253B%2520x64%29%2520AppleWebKit%252F537.36%2520%28KHTML%252C%2520like%2520Gecko%29%2520Chrome%252F130.0.0.0%2520Safari%252F537.36&ads._fw_is_lat=0&ads._fw_nielsen_app_id=PE075FB87-C9AE-41D5-8B17-95C0E9301C8E&ads._fw_player_height=720&ads._fw_player_width=1280&ads._fw_site_page=https%253A%252F%252Fwww.nbcwashington.com%252Fvideo-layout%252Famp_video%252F%253Fnoid%253D1%253A14%253A3600727%2526videoID%253D%2526origin%253Dnbcwashington.com%2526fullWidth%253Dy%2526autoplay%253Dtrue%2526xumoOverride%253D%252522gpp%25253DDBABLA%7EBVQqAAAAAgA.QA%252526gppsid%25253D7%252526usprivacy%25253D1YNN%252522%2526turl%253Dhttps%25253A%25252F%25252Fwww.nbcnews.com%25252Fwashington%2526ourl%253Dhttps%25253A%25252F%25252Fwww.nbcnews.com%2526lp%253D5%2526fullWidth%253Dy%2526random%253Dijole2%2526callletters%253Dwrc%2526embedded%253Dtrue%2526xumoOverride%253D%252522gpp%25253DDBABLA%7EBVQqAAAAAgA.QA%252526gppsid%25253D7%252526usprivacy%25253D1YNN%252522%2526autoplay%253Dtrue&ads._fw_us_privacy=1YNN&ads.afid=396654161&ads.caid=NBCNWAS&ads.channelName=nbcwashingtondcnews&ads.csid=nbc_ots_alldevice_allos_web_wrc_livelinear_virtualchannel&ads.flag=%252Bsltp%252Bemcr%252Bslcb%252Bsbid-fbad%252Baeti%252Bslif-vicb%252Bamcb%252Bplay-uapl%252Bdtrd%252Bexvt&ads.gpp=DBABLA%7EBVQqAAAAAgA.QA&ads.gpp_sid=7&ads.nw=169843&ads.playerVersion=8.30.1&ads.prof=169843%3Anbcu_ots_web_linear&ads.resp=vmap1&ads.sfid=23408322&ads.vcid=-3994191969009021498&ads.vip=174.196.132.113&ads.xumo_channelId=88889708a&ads.xumo_contentId=3830&ads.xumo_contentName=NBCNWAS&ads.xumo_ifa=&ads.xumo_ifaType=&ads.xumo_providerId=3830&ads.xumo_providerName=NBCNWAS&ads.xumo_streamId=88889708&ads.site_name=NBC&ads._fw_did=
 #EXTINF:-1 group-title="English Entertainment" tvg-id="nbclx" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NBCLX
 https://nbculocallive.akamaized.net/hls/live/2037096/lx/use1.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="negocios" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Negocios TV
+https://streaming013.gestec-video.com/hls/negociostv.m3u8
 #EXTINF:-1 group-title="India" tvg-id="nepal 1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Nepal 1
 https://d1msejlow1t3l4.cloudfront.net/fta/nepal1/chunks.m3u8
 #EXTINF:-1 group-title="India" tvg-id="network payyanur" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Network Payyanur
@@ -6819,8 +6787,14 @@ https://a-cdn.klowdtv.com/live2/nost_720p/playlist.m3u8
 https://30a-tv.com/NothingScripted.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="noticias telemundo ahora" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noticias Telemundo Ahora
 https://xumo-xumoent-ch827-uj0ch.fast.nbcuni.com/live/master.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="noursat english" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noursat English
+https://svs.itworkscdn.net/noursatenglive/noursateng.smil/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="novelisima" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Novelisima
 http://138.59.177.78:9999/play/a0gg/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="now 70s" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Now 70s
+https://lightning-now70s-samsungnz.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="now rock" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NOW Rock
+https://lightning-now90s-samsungnz.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="nowmedia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NowMedia Television
 https://stream-204968.castr.net/64e0c91d08bff3041638aee3/live_a4243540d4b911f0b624bda5e9a32aa9/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="ntd" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NTD TV (Backup 1)
@@ -6911,6 +6885,8 @@ https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/tracks-v4a1/mono.m3u8
 https://mumt01.tangotv.in/O5aw8Zn3PEARTV/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="pent" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Pent TV
 https://playlist.dacast.com/live/a72117af-d78e-7ffe-7c12-1af6cd4a8483-live-42172a86-494b-a866-498f-dbaff4b5e3c0/master.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="people are awesome" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",People Are Awesome
+https://jukin-peopleareawesome-2-it.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="perfect game" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Perfect Game TV
 https://6ebc93db.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U3BvcnRzVHJpYmFsLWV1X1BlcmZlY3RHYW1lVFZfSExT/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="perform" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Perform (US)
@@ -7023,6 +6999,8 @@ https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8
 https://streams.tangotv.in/RANG/ORIGIN/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="rapid" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rapid TV
 https://stream-hls.castr-cdn.com/6a05a899db0ebd344a759542/live_9655bc604f8211f19e748901a3f596d0/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="rave" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rave TV
+https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_039/Stream/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="rbsat" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rbsattv
 https://stmv.jnbhost.com.br/rbsattv/rbsattv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="rbti4" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Rbti4
@@ -7207,6 +7185,8 @@ https://d2g1vdc6ozl2o8.cloudfront.net/out/v1/0a0dc7d7911b4fddbb4dfc963fdd4b9e/in
 https://30a-tv.com/sidewalks.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="sikh spiritual centre rexdale" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sikh Spiritual Centre Rexdale
 https://cdn12.henico.net:8443/live/ssct/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="sky folk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sky Folk
+https://skyfolk.mk/live.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="slightly off ifc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Slightly Off IFC
 https://69c5398a50774cad9a6adceb3f65f2cd.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_AMCSlightlyOff/playlist.m3u8?ads.wurl_channel=564&ads.wurl_name=AMCSlightlyOff&ads.us_privacy=1---&ads.psid=62274240-07e7-5d94-8dc8-ef68cf19e175&ads.targetopt=0&ads.plex_token=cxqV12Mp49Tp6JXshCdM&ads.plex_id=5fc705eea2236e002d69f5ae&ads.ua=okhttp%2F4.9.0&ads.app_bundle=com.plexapp.android&ads.app_store_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.plexapp.android&ads.gdpr=0&ads.consent=0&ads.device_type=handset&ads.device_id_type=
 #EXTINF:-1 group-title="English Entertainment" tvg-id="smil tvmana english smil" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Smil:Tvmana English.Smil
@@ -7361,6 +7341,8 @@ https://7bc7b283.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://a-cdn.klowdtv.com/live3/tbn_720p/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tbn pacific" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TBN Pacific
 https://broadcast.tbnpacific.org.au:4430/stream/TBNPacificTV/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="tbn uk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TBN UK (Backup 2)
+https://live-tbn-ssai.simplestreamcdn.com/v1/master/774d979dd66704abea7c5b62cb34c6815fda0d35/tbn-live/manifest.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tbs" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TBS
 https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tbs seoul" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TBS Seoul
@@ -7525,6 +7507,8 @@ https://bozztv.com/1gbw5/tintv/tintv/playlist.m3u8
 https://pb-yxy31pwnm3mp2.akamaized.net/v1/aenetworks_tinyhousenation_1/samsungheadend_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tipping point" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Tipping Point
 https://d3qecywadovut1.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mzbml32mpwf83/TippingPointPoweredbyBanijay_GB.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="tjc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TJC
+https://cdn-shop-lc-01.akamaized.net/Content/HLS_HLS/Live/channel(TJCOTT)/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tjil" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Tjil TV
 https://hls-1zdhtxpm-livepush.akamaized.net/live_cdn/nsM12Xw0C1xXdJ/em0Wx71z-ec6EWJb/rewind-3600.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tlc latin america" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TLC Latin America
@@ -7555,6 +7539,8 @@ http://138.59.177.78:9999/play/a061/index.m3u8
 https://d37kx062o4ii0p.cloudfront.net/master.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="todays homeowner" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Todays Homeowner (CA) (Backup 2)
 https://janson-todayshomeowner-1-ca.lg.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="top barca" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TOP Barca
+https://amg17560-fcb-amg17560c1-rakuten-uk-4891.playouts.now.amagi.tv/playlist/amg17560-fcbarcelona-topbarcaenglish-rakutenuk/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="top gear" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Top Gear
 https://d1daq1khzqxpku.cloudfront.net/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="topmix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Topmixtv
@@ -7579,6 +7565,8 @@ https://amg01821-lovetv-amg01821c3-xiaomi-international-656.playouts.now.amagi.t
 https://amg02507-giantpictures-tribeca-xumo-ey2b7.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="trishul broadcasting network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trishul Broadcasting Network
 https://live.suricloud.com/hls/tbntv/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="trt world" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TRT World
+https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="true crime network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",True Crime Network
 https://amg00979-amg00979c1-firetv-us-3622.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="true crime now" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",True Crime Now
@@ -7879,6 +7867,8 @@ https://s8host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b
 https://30a-tv.com/feeds/vidaa/cars.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="we" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",We TV
 http://23.237.104.106:8080/USA_WE_TV/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="weathernation" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",WeatherNation
+https://d2ferbiwcx1539.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="webtvni1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Webtvni1
 https://stmv.webtvninjas.com.br/webtvni1/webtvni1/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="weeds and nurse jackie" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Weeds & Nurse Jackie
@@ -7919,6 +7909,8 @@ https://amg00426-lds-amg00426c10-lg-au-2368.playouts.now.amagi.tv/playlist/amg00
 https://amg00426-lds-amg00426c6-lg-au-2369.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="wording" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Wordingtv
 https://tv02.zas.media:1936/wordingtv/wordingtv/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="world billiards" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World Billiards
+https://9a81dd4ee3884d0dbcacafaf0d81327a.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BilliardsTV/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="world poker tour" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World Poker Tour
 https://d2e00kr7m9coe4.cloudfront.net/scheduler/scheduleMaster/406.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="world war by a e networks" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World War TV by A+E Networks (Samsung UK)
@@ -7953,6 +7945,8 @@ https://janus.xpbroadcasting.com:8443/hls/xptvUS.m3u8
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-e1176l2ngviwl.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="yadah" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Yadah TV
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_018/Stream/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="yahoo finance" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Yahoo! Finance
+https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="yes network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Yes Network
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="youdotgov" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",YouDotGov
@@ -8003,6 +7997,8 @@ https://media.slactech.com:1936/ZIZDirect/ZIZDirect/playlist.m3u8
 https://zns-edge1.streamcomedia.cloud/znstv13/zns1080p_stream/playlist.m3u8
 #EXTINF:-1 group-title="India" tvg-id="zoom" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Zoom
 https://d2esfk1pb9cdob.cloudfront.net/master.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="kropyvnytskyi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Суспільне Kropyvnytskyi
+http://cdnua05.hls.tv/650/hls/f62d71219200da4130d13b21d23fb23c/4788/stream.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="crime thrillher by lifetime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",☆ Crime ThrillHer by Lifetime
 https://28caa756.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfQ3JpbWVUaHJpbGxIZXJfSExT/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="telesur english" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="76.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Telesur English
@@ -8047,21 +8043,21 @@ https://jmp2.uk/stvp-IN46000140Q
 https://5d12bc59c4748.streamlock.net/redirect/ocnbroadcasting.com/ocnbroadcasting2?type=m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="popflix" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Popflix (Backup 1)
 https://jmp2.uk/stvp-GBAJ400045P5
-#EXTINF:-1 group-title="Bangladesh" tvg-id="turbo" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8",Turbo
-https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="rds social" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://stream.rdstv.radio/index.m3u8",RDS Social TV
-https://stream.rdstv.radio/index.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="now 80s" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://lightning-now80s-samsunguk.amagi.tv/playlist.m3u8",Now 80s
-https://lightning-now80s-samsunguk.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="gems" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://lo3.gemporia.com/abrgemporiaukgfx/smil:livestream.smil/playlist.m3u8",GemsTV Ⓢ
-https://lo3.gemporia.com/abrgemporiaukgfx/smil:livestream.smil/playlist.m3u8
-#EXTINF:-1 group-title="India" tvg-id="city" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://tv.city.bg/play/tshls/citytv/index.m3u8",City TV Ⓢ
-https://tv.city.bg/play/tshls/citytv/index.m3u8
-#EXTINF:-1 group-title="India" tvg-id="star international" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://livestar.siliconweb.com/starvod/star_int/star_int.m3u8",Star International
-https://livestar.siliconweb.com/starvod/star_int/star_int.m3u8
-#EXTINF:-1 group-title="India" tvg-id="24" tvg-quality="STD" tvg-role="backup-1" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8",Астрахан 24
-https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="i" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8",ITV
-http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8
-#EXTINF:-1 group-title="India" tvg-id="auto" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn4.skygo.mn/live/disk1/AutoTV/HLSv3-FTA/AutoTV.m3u8",Auto TV (720p)
+#EXTINF:-1 group-title="India" tvg-id="auto" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://cdn4.skygo.mn/live/disk1/AutoTV/HLSv3-FTA/AutoTV.m3u8",Auto TV (720p)
 https://cdn4.skygo.mn/live/disk1/AutoTV/HLSv3-FTA/AutoTV.m3u8
+#EXTINF:-1 group-title="India" tvg-id="city" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://tv.city.bg/play/tshls/citytv/index.m3u8",City TV Ⓢ
+https://tv.city.bg/play/tshls/citytv/index.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="gems" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://lo3.gemporia.com/abrgemporiaukgfx/smil:livestream.smil/playlist.m3u8",GemsTV Ⓢ
+https://lo3.gemporia.com/abrgemporiaukgfx/smil:livestream.smil/playlist.m3u8
+#EXTINF:-1 group-title="Bangladesh" tvg-id="i" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8",ITV
+http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="now 80s" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://lightning-now80s-samsunguk.amagi.tv/playlist.m3u8",Now 80s
+https://lightning-now80s-samsunguk.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="Bangladesh" tvg-id="rds social" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://stream.rdstv.radio/index.m3u8",RDS Social TV
+https://stream.rdstv.radio/index.m3u8
+#EXTINF:-1 group-title="India" tvg-id="star international" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://livestar.siliconweb.com/starvod/star_int/star_int.m3u8",Star International
+https://livestar.siliconweb.com/starvod/star_int/star_int.m3u8
+#EXTINF:-1 group-title="Bangladesh" tvg-id="turbo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8",Turbo
+https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8
+#EXTINF:-1 group-title="India" tvg-id="24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://live.mediacdn.ru/sr1/arhis24/playlist_hdhigh.m3u8",Архыз 24
+https://live.mediacdn.ru/sr1/arhis24/playlist_hdhigh.m3u8

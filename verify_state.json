@@ -1,7 +1,7 @@
 {
-  "cursor": 150,
-  "total_verified": 146,
-  "last_batch_at": 1797560630,
+  "cursor": 300,
+  "total_verified": 134,
+  "last_batch_at": 1797562571,
   "_version": 2,
   "items": {
     "https://mediaserver.abnvideos.com/streams/abnsat.m3u8": {
@@ -1503,7 +1503,1507 @@
         "group": "English / Entertainment",
         "name": "512 00187"
       }
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00393.ts": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "512 00393"
+      }
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423780/117144161/7ccd289a8a91cc0bd69ea697db6a60e3/hls-v2/512-00396.ts": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "512 00396"
+      }
+    },
+    "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8869620591.ts": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "8869620591"
+      }
+    },
+    "https://5dd3981940faa.streamlock.net/thikanatv/thikanatv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist"
+      }
+    },
+    "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Index"
+      }
+    },
+    "http://1204786.3285434280.growthtry.com/live/YqXTywueEV/damp2purchase/20622.ts?token=ShJcU0BbQQNHAAJeAFFXX1tWCQdUVlxVBFBWUgEGVwEFVgADAVAGAVcbGBpEF0dcWF1vWQIXXlMBVFAFSUZGQVRCa1tXEVkbVAsEDABbAxsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcKDlcECRscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdbUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdVVwFaUgJHSBFHRFlQEAkRBw9dCVUNAVMHDwhTAlFQVlNWVVBbUVMGVQMGVA0CVQdBRA==": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Direct TS",
+        "source_url": "http://1204786.3285434280.growthtry.com/live/YqXTywueEV/damp2purchase/20622.ts?token=ShJcU0BbQQNHAAJeAFFXX1tWCQdUVlxVBFBWUgEGVwEFVgADAVAGAVcbGBpEF0dcWF1vWQIXXlMBVFAFSUZGQVRCa1tXEVkbVAsEDABbAxsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcKDlcECRscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdbUxVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdVVwFaUgJHSBFHRFlQEAkRBw9dCVUNAVMHDwhTAlFQVlNWVVBbUVMGVQMGVA0CVQdBRA=="
+      }
+    },
+    "https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=1064800.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "467 Audio 222822 Eng Iv 1 214800 Video Iv 1 1064800"
+      }
+    },
+    "https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=1882000.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "467 Audio 222822 Eng Iv 1 214800 Video Iv 1 1882000"
+      }
+    },
+    "https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=3414800.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "467 Audio 222822 Eng Iv 1 214800 Video Iv 1 3414800"
+      }
+    },
+    "https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=5254000.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "467 Audio 222822 Eng Iv 1 214800 Video Iv 1 5254000"
+      }
+    },
+    "https://ec03-pop1-hlc.tv360.vn/bpk-token/36thsb73qjyqpyhyt6in5jtza7p2m6ih/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1064800.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "287 Audio 143235 Und Iv 1 143200 Video Iv 1 1064800"
+      }
+    },
+    "https://ec03-pop1-hlc.tv360.vn/bpk-token/36thsb73qjyqpyhyt6in5jtza7p2m6ih/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1473600.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "287 Audio 143235 Und Iv 1 143200 Video Iv 1 1473600"
+      }
+    },
+    "http://1716770.2734259971.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/2494.ts?token=ShJcU0BbQQNHXVYIAVcGX1gFUQYCBQBUVwBQU1JdCwoGVlAKVgUBCFUbGBpEF0dcWF1vWQIXXlMFW1YbRxFAV0NvXVYRCUEIUggCDwBTFxUbRFldAxdeUAZbVA5XUAIDBBwWQlpXQQNHCAQIBFYNARscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUARaURVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWVgVRVgdTRh8QREVdVhEJQQhWWgVeBVMHDgAAVlJVAVdZBFIABl0HVgIACAZWC1dbGxg=": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Direct TS",
+        "source_url": "http://1716770.2734259971.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/2494.ts?token=ShJcU0BbQQNHXVYIAVcGX1gFUQYCBQBUVwBQU1JdCwoGVlAKVgUBCFUbGBpEF0dcWF1vWQIXXlMFW1YbRxFAV0NvXVYRCUEIUggCDwBTFxUbRFldAxdeUAZbVA5XUAIDBBwWQlpXQQNHCAQIBFYNARscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUARaURVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWVgVRVgdTRh8QREVdVhEJQQhWWgVeBVMHDgAAVlJVAVdZBFIABl0HVgIACAZWC1dbGxg="
+      }
+    },
+    "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/caed426a5910ba3b92d4f692e9bdb5c2/bandwidth/2487283.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_410",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/098cc783-da9a-409f-83ac-9a5cd2bb6d5f:ATL/variant/abc7c8d468ab86748487f3d13e54b77e/bandwidth/4189912.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_410",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-merbcw141f2ka.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "India / Entertainment",
+        "name": "Wild Flix Hindi"
+      }
+    },
+    "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-PK/cartoon_network_pakistan_74d2ef44.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Cartoon Network HD (Backup 12)"
+      }
+    },
+    "https://s3.us-east-005.backblazeb2.com/abnvideos/0a53db8b-9b0c-4dbc-866a-d75d1e2c799b/segment_360p_0769.ts": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Segment 0769"
+      }
+    },
+    "https://s3.us-east-005.backblazeb2.com/abnvideos/0a53db8b-9b0c-4dbc-866a-d75d1e2c799b/segment_360p_0770.ts": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Segment 0770"
+      }
+    },
+    "http://181.78.49.113:9999/play/a023/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Cartoon Network HD (Backup 12)"
+      }
+    },
+    "https://tvsen5.aynaott.com/cartoonnetwork/tracks-v1a1/mono.ts.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_404",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "source_url": "recovery_backup_pool"
+      }
+    },
+    "https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec012/variant.m3u8?x-plex-token=8UXSivcLtb1YgAaHGY5i&x-plex-advertising-identifier=&x-plex-client-identifier=xgkz9ui5tipdsflhzmh1ar3h&x-plex-playback-id=p_e0084657-99c4-46c3-a7f7-c5d305659c78&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Windows&x-plex-device-name=Plex+Web&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome&x-plex-platform-version=8.1.0&x-plex-product=Plex+Web&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=8.19.3.26473&x-plex-provider-streaming-start=1797245383&url=5811d408f8825673b87cb0fb7850626e-a3ec74a9fe12b6994de71299526655b4b70262ed5ce8a264b62b0ac8bb14c233681413e896c34024251eebed9a63559d246df57d6a012035222e23583cd33c1c181283b91d062644d684801380558ebed478b6898666ce3ce6ee7933c9ce8467995e8c8288be5a68dcc966d5d41bccf75ecb1d58b2840ec166917640c66afbe186dcaf9bb29f6dd4cf25fb05a7b97f30f396f5355b906593aa1ea5357a85695161d37d6fd54419ac4da32e67030e1387af83e61d1b0da35bbc63a43030ff3afa": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_400",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec012/variant.m3u8?x-plex-token=8UXSivcLtb1YgAaHGY5i&x-plex-advertising-identifier=&x-plex-client-identifier=xgkz9ui5tipdsflhzmh1ar3h&x-plex-playback-id=p_e0084657-99c4-46c3-a7f7-c5d305659c78&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Windows&x-plex-device-name=Plex+Web&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome&x-plex-platform-version=8.1.0&x-plex-product=Plex+Web&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=8.19.3.26473&x-plex-provider-streaming-start=1797245383&url=79ddee02f8637d7388dd076e22ed85d6-55dacd04bcd03e5846c57eb1c33b10652b1837a0365ff3753668ae4838aafe399946a416c5b352c6f95ef6f45c5a80cc25552fd1e25fbffe49feb0e7478e7779be79f3fcdb9f58d02fff1447f2cb466f391773031fa887a5102d53bcebc289303872958013877a848fe221790b1440c2e77305e0dfe89f412c2ac0bb12bace5ddffd6a7cfad2e71047448ed3737bcafde28e3b4e64861da81dc28440b50920bb1db6ba39ebb2c1083ba69e8b896f37490b2196c1b9d21ce9fe47e884bfbc9685": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_400",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://maverick-maverick-black-cinema-2-ca.lg.wurl.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Maverick Black Cinema (Backup 4)"
+      }
+    },
+    "https://maverick-maverick-black-cinema-2-us.lg.wurl.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Maverick Black Cinema (Backup 4)"
+      }
+    },
+    "https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec012/variant.m3u8?x-plex-token=8UXSivcLtb1YgAaHGY5i&x-plex-advertising-identifier=&x-plex-client-identifier=xgkz9ui5tipdsflhzmh1ar3h&x-plex-playback-id=p_e0084657-99c4-46c3-a7f7-c5d305659c78&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Windows&x-plex-device-name=Plex+Web&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome&x-plex-platform-version=8.1.0&x-plex-product=Plex+Web&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=8.19.3.26473&x-plex-provider-streaming-start=1797245383&url=80ad973beec1983acd2a32bbd2a29a2e-f35df0106900402571227035163666085bcbbb5e9fa9a598343b079335bb1f45807311d1da3ace24b6fa9576f5f0b7a5935febe51dcb61bc079d86f787678f5f96fb289e7ce0df308958a6c1180d2b9ac2b27920d5bc9a33e4ca10781be445a075bfe85aaf4e4681c840e2bab688503591433441e1be92c937f68c9d71825556e3aadc78122425938f9f4dbadd9c75baa624ccba96a27cdd8c9fab14d7447217f26dd05b3113e17c865a8fa7df2481827757f032224a46b13263154de4eae5b9": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_400",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec012/variant.m3u8?x-plex-token=8UXSivcLtb1YgAaHGY5i&x-plex-advertising-identifier=&x-plex-client-identifier=xgkz9ui5tipdsflhzmh1ar3h&x-plex-playback-id=p_e0084657-99c4-46c3-a7f7-c5d305659c78&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Windows&x-plex-device-name=Plex+Web&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome&x-plex-platform-version=8.1.0&x-plex-product=Plex+Web&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=8.19.3.26473&x-plex-provider-streaming-start=1797245383&url=d187162b2fba7272f34e26b330927dbb-374ad8c9c7ff7544e97b5d4fdc2b5b92b256a2701efe59102f671b4e6ca8cc627f43b379afeb62855ff1577ea64ae95f56ac134c3ca81c552966b5278b690121ecd97eba75a63d10b95d2b884c52fa6dece4fb1b5468ac81b3acfd7c5c3faf2e14843a4d01f67db401951ede5255c09f1451e4f9020b346b3784283cf0655003ca346f6a0e130b16e2b6e1db8dc0c6a0f60660790872ca3ee0179edb7e285f50983c92e2238501200cf481383982cdaf57f0dcdaf5bc0a3ebb8f3dade5c7dbc4": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_400",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://wurlmaverickentertainment.global.transmit.live/hls/699df6f877454f2624d7653d/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Maverick Black Cinema (Backup 4)"
+      }
+    },
+    "https://nkafmbewiff.gpcdn.net/tile_6/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Deepto TV"
+      }
+    },
+    "https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec012/variant.m3u8?x-plex-token=8UXSivcLtb1YgAaHGY5i&x-plex-advertising-identifier=&x-plex-client-identifier=xgkz9ui5tipdsflhzmh1ar3h&x-plex-playback-id=p_e0084657-99c4-46c3-a7f7-c5d305659c78&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Windows&x-plex-device-name=Plex+Web&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome&x-plex-platform-version=8.1.0&x-plex-product=Plex+Web&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=8.19.3.26473&x-plex-provider-streaming-start=1797245383&url=32d73705b6334aa96528bbdecc13d293-cdc39cf57263086e1b98fc22bdaf3c59dca1d1fec9660bd857859f77f1f15d7850d66d0515009e64e1b8be45c79079f34ab39e4f88b85cce5c58af11b8f4ca0fc358fa2178b5bb5ddd86b541d591086661464098952ea6e64cda5b8db24b82ade1a48c0152abe178f2c42eb39e27835bd0a98217e8f70d99f6a6fe2b03d286aac1b2cf8842cf7ac94d1209e1cd1a4ad19a221b9272bb97152d796d6b39121cc8899f7035decb16330f00c62c62d88433385c07de50b8f29f525d4bfe6a76ba46": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_400",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://mumbai-edge.smartplaytv.in/MTV/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_404",
+      "meta": {
+        "group": "India / Entertainment",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://pb-wm04vonaerv0k.akamaized.net/billi_480p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Billi"
+      }
+    },
+    "https://pb-wm04vonaerv0k.akamaized.net/billi_720p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Billi"
+      }
+    },
+    "https://linear-1148.frequency.stream/dist/tcltv/1148/hls/master/playlist.m3u8?ads.app_bundle=APP_BUNDLE&ads.app_name=APP_NAME&ads.app_store_url=APP_STORE_URL&ads.brand_name=TCL&ads.coppa=0&ads.csid=CSID&ads.device_id=DID&ads.device_make=DEVICE_MAKE&ads.device_model=DEVICE_MODEL&ads.dnt=DNT&ads.duration=DURATION&ads.gdpr=0&ads.gdpr_consent=GDPR_CONSENT&ads.gpp=GPP&ads.gpp_sid=GPP_SID&ads.ic=IC&ads.ifa_type=IFA_TYPE&ads.lmt=LMT&ads.us_privacy=1YN-": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "MGM Presents: Westerns"
+      }
+    },
+    "https://linear-798.frequency.stream/mt/plex/798/hls/master/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Miramax"
+      }
+    },
+    "https://pb-wm04vonaerv0k.akamaized.net/billi_360p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Billi"
+      }
+    },
+    "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor_1080p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Aspor"
+      }
+    },
+    "https://linear-798.frequency.stream/mt/plex/798/hls/master/playlist_1920x1080.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Miramax Movies"
+      }
+    },
+    "http://hometv.biz.id/live/0505779903/0505779903/22773.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "MNX Movies"
+      }
+    },
+    "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol720.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Bein Sports Xtra Espanol"
+      }
+    },
+    "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol480.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Bein Sports Xtra Espanol"
+      }
+    },
+    "https://amg00771-kochfilmsgerman-moviedomefamily-tcl-tpicw.amagi.tv/playlist/amg00771-kochfilmsgerman-moviedomefamily-tcl/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Movie Dome Family"
+      }
+    },
+    "https://mytime-tcl.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "My Cinema"
+      }
+    },
+    "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol1080.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Bein Sports Xtra Espanol"
+      }
+    },
+    "https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco_360p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Aclco"
+      }
+    },
+    "https://mytimeuk-rakuten-samsung.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "MyTime Movie Network"
+      }
+    },
+    "https://appletree-mytime-samsungbrazil.amagi.tv/playlist360p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "MyTime Movie Network BR"
+      }
+    },
+    "https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco_480p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Aclco"
+      }
+    },
+    "https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco_720p.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Aclco"
+      }
+    },
+    "https://crwn-hits.akamaized.net/hls/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Non-Stop Hallmark Hits"
+      }
+    },
+    "https://amg00089-bellmedia-amg00089c12-lg-ca-3227.playouts.now.amagi.tv/playlist/amg00089-bellmediafast-noovocinema-lgca/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Noovo Cinema (CA) Geo"
+      }
+    },
+    "https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_3.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Espntheocho"
+      }
+    },
+    "https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_6.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Espntheocho"
+      }
+    },
+    "https://amg00353-amg00353c17-vizio-us-2569.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-outersphere-vizious/playlist.m3u8?did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&dnt=%7bDNT%7d&coppa=%7bCOPPA%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&skip=%7bSKIPPABLE%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDIwNDE1NDkzMH0": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "OuterSphere"
+      }
+    },
+    "http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/3910/stream.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Paramount Comedy UA"
+      }
+    },
+    "https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_5.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Espntheocho"
+      }
+    },
+    "https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_2.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Espntheocho"
+      }
+    },
+    "https://436f59579436473e8168284cac5d725f.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_RushByAMC/c5957545-47d6-470d-8576-d744db8d6fe4/1.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_400",
+      "meta": {
+        "group": "English / Movies",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://2e90a1efd576492a8eaf4364feedf8d5.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG-gb_Popflix/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Pop Flix"
+      }
+    },
+    "https://cdn.bulgariatv.workers.dev/media/list?u=https%3A%2F%2Fcdn9.stgledai.org%2Fdiemasport%2Ftracks-v2a1%2Fmono.m3u8%3Ftoken%3Dc3b667f5d161c84b0b972da8b0ee74ae4e253684-1e0f347d0e88eda776032f69707f016e-1797183316-1797172516&e=1797199200&s=3b90b3dfbc69ffc61dc4e1f1b5db77e98c650940372ef8a74153b3713e94d0aa": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "source_url": "recovery_backup_pool"
+      }
+    },
+    "https://9a81dd4ee3884d0dbcacafaf0d81327a.mediatailor.us-east-1.amazonaws.com/v1/manifest/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BilliardsTV/45565f42-b1c5-4c19-98dc-370d21d1e6d9/1.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_400",
+      "meta": {
+        "group": "English / Movies",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://newidco-rakutenviki-2-us.lg.wurl.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Rakuten Viki"
+      }
+    },
+    "https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Sony Pix"
+      }
+    },
+    "https://61fc4f1a40a342daa23f92141853b7b4.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/Samsung-gb_SparkleMovies/playlist.m3u8?ads.wurl_channel=1019&ads.wurl_name=SparkleMovies&ads.coppa=0&ads.psid=%7BPSID%7D&ads.targetopt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.consent=%7BTC_STRING%7D": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Sparkle Movies"
+      }
+    },
+    "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-ID/sphere_by_lionsgate_8d6be540.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Sphere by Lionsgate¸"
+      }
+    },
+    "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814575/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-7&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-14&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=RottenTomatoes&ads.csid=tcl2_us_rottentomatoesrttv_ssai&ads.genre=Talk%2520Show&ads.xumo_channelId=88814575&ads.xumo_channelName=RottenTomatoes&ads.xumo_contentId=2659&ads.xumo_contentName=RottenTomatoes&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=2659&ads.xumo_providerName=RottenTomatoes&ads.xumo_streamId=88814575&declaredCC1Language=en&includeAssetTags=true": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Universal Movies"
+      }
+    },
+    "https://amg01822-amc-amg01822c1-lg-br-8375.playouts.now.amagi.tv/playlist/amg01822-amcnetworkslatinamericallcfast-thewalkingdeadbyamcbr-lgbr/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "☆ The Walking Dead by AMC (vᴘɴ )"
+      }
+    },
+    "https://jmp2.uk/stvp-US18000163F": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Miramax Movie Channel"
+      }
+    },
+    "https://cdn4.yayin.com.tr/bakixebertv/video.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "English / Music",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://streamcdne2-4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/chunklist_b1064000.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Music",
+        "name": "M20 Music"
+      }
+    },
+    "http://myott.top/stream/DHZ4EYUYVF/88.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Music",
+        "name": "MTV 90s"
+      }
+    },
+    "http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/264/stream.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Music",
+        "name": "MTV Club"
+      }
+    },
+    "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883053": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Music",
+        "name": "Stingray Greatest Hits"
+      }
+    },
+    "https://d7i20u8nlyf1b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lymqk2na77cwn/VevoHipHopRB_GB.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Music",
+        "name": "Vevo Hip Hop & R&B"
+      }
+    },
+    "https://xite-hitsuk-lg.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Music",
+        "name": "XITE Hits"
+      }
+    },
+    "https://jmp2.uk/stvp-ESBD230000289": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Music",
+        "name": "Vevo Retro"
+      }
+    },
+    "https://mtd-adn-netgem.otteravision.com/mtd/adn/adn_720p_high.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "ADN Animation Digital Network HD"
+      }
+    },
+    "http://181.78.49.113:9999/play/a05g/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "CARTOON NT HD (clone)"
+      }
+    },
+    "http://190.60.40.165:1010/play/a0ob/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "DISCOVERY.KIDS.HD.uy"
+      }
+    },
+    "https://palatinmedia-naruto-rakuten.amagi.tv/720p-cc/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Naruto Anime"
+      }
+    },
+    "http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/9063/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "СТС Kids HD orig"
+      }
+    },
+    "https://wurlrainbowmedia.global.transmit.live/hls/68c497de18e2a74e37774fb3/v1/amc_anime_x_hidive_1/lg_us/latest/main/hls/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "AMC Anime"
+      }
+    },
+    "https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Animax FREE (アニマックス FREE (FAST))"
+      }
+    },
+    "https://stmv1.srvif.com/anime/anime/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Anime"
+      }
+    },
+    "https://183.giatvcdn.com/giatvplayout7/giatv-209624/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797562571,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "http://animezonetv.com/hls/stream.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Anime Zone TV"
+      }
+    },
+    "http://animezonetv.net/hls/stream.m3u8?PlaylistM3UCL": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Anime Zone TV | AR"
+      }
+    },
+    "http://animezonetv.net:81/live_hls/animetest/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "AnimeXTV"
+      }
+    },
+    "https://s1.iptv-24.net/1205/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Aqlvoy"
+      }
+    },
+    "https://stream-us-east-1.getpublica.com/playlist.m3u8?app_bundle=%5BFT_APP_STORE_ID%5D&app_category=%5BAPP_CATEGORY%5D&app_domain=%5BAPP_DOMAIN%5D&app_id=%5BAPP_ID%5D&app_name=%5BFT_APP_NAME%5D&app_store_url=%5BAPP_STORE_URL%5D&app_version=%5BAPP_VERSION%5D&avod=1&cb=1796666436&channelname=Baby+Joy+Joy&content_cat=&content_channel=Baby+Joy+Joy&content_genre=&content_id=1331&content_language=en&content_length=86400&content_network=TCL&content_prodqual=1&content_producer=babyjoyjoy&content_rating=TV-Y&content_series=%5BContent+Series%5D&content_title=%5BContent+Title%5D&coppa=%5BFT_COPPA%5D&device_make=%5BDEVICE_MAKE%5D&device_model=%5BDEVICE_MODEL%5D&device_type=%5BDEVICE_TYPE%5D&did=%5BFT_SYNTHETIC_AD_ID%5D&genre=&hls_marker=1&ifa_type=%5BFT_IFA_TYPE%5D&ifatype=%5BFT_IFA_TYPE%5D&is_lat=%5BFT_TRACKING_ENABLED%5D&live=1&max_ad_duration=65&min_ad_duration=2&network_id=11111&player_height=1080&player_width=1920&publisher=babyjoyjoy&ssai_enabled=1&ssai_vendor=Publica&ua=%5BFT_USER_AGENT%5D&us_privacy=1YN-": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Baby Joy Joy"
+      }
+    },
+    "https://c0c65b821b3542c3a4dca92702f59944.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BabySharkTV/playlist.m3u8?ads.content_classification=6&ads.device_lmt=1&ads.device_make=&ads.device_model=&ads.device_type=web&ads.device_year=&ads.env=prod&ads.gdpr_consent=&ads.market=it&ads.player_height=&ads.player_width=&ads.pod_type=playerpage_midroll&ads.ppid=&ads.rtv_content_id=3623&ads.rtv_content_language=eng&ads.rtvid=271861&ads.streaming_id=17ded124-30eb-47bc-ab57-ddfce3a16599&ads.user_type=visitor&ads.wurl_channel=696": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Baby Shark"
+      }
+    },
+    "https://streams.sofast.tv/ptnr-yupptv/title-BANG-BANG-TV-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/6a98fce2-bf4c-4bfb-91f4-c43851bb3801/manifest.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Bang Bang"
+      }
+    },
+    "https://d1xqdnwy1bo05f.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-jh1ol665g3amg/barb.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Barbie and Friends"
+      }
+    },
+    "https://dp86zvvitxks3.cloudfront.net/10901/88885595/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88885595&ads.xumo_streamId=88885595&ads.channelId=88885595&ads.supply_id=30222&withResolution=true&ads.csid=viziowatchfree_us_wildbrainbarneyandfriends_ssai&ads.caid=wildbrainbarneyandfriends&ads._fw_coppa=1&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Entertainment%2cFamily%2cGV&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_h_x_country=US&ads.xumo_contentId=1854&ads.xumo_contentName=WildBrain&ads.xumo_providerId=1854&ads.xumo_providerName=WildBrain&ads.xumo_channelName=WildBrain&ads._fw_content_programmer_brand=Wildbrain&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads.channelName=WildBrain&ads.xumo_imdb_genre=&ads.amznslotId=&ads.xumo_platform=viziowatchfree&ads._fw_player_width=%7bWIDTH%7d&ads._fw_player_height=%7bHEIGHT%7d&ads._fw_is_lat=%7bLMT%7d&ads._fw_us_privacy=%7bUSPRIVACY%7d&ads._fw_app_bundle=%7bAPP_BUNDLE%7d&ads._fw_deviceMake=%7bDEVICE_MAKE%7d&ads._fw_device_model=%7bDEVICE_MODEL%7d&ads._fw_devicetype=%7bDEVICE_TYPE%7d&ads.domain=%7bDOMAIN%7d&ads.gpp=%7bGPP%7d&ads.gpp_sid=%7bGPP_SID%7d&ads.appName=%7bAPP_NAME%7d&ads.xumo_ifa=%7bADID%7d&ads.xumo_ifaType=%7bIFATYPE%7d&ads._fw_app_store_url=%7bAPP_STORE_URL%7d&ads.appVersion=%7bAPP_VERSION%7d&ads.vizdartoken=eyJhdWQiOiI5NiIsIndmcGNpZCI6NDkxNTgyNjU0OX0": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Barney and Friends"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/85.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Beyblade"
+      }
+    },
+    "https://s1.iptv-24.net/1007/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Bolajon"
+      }
+    },
+    "http://146.19.49.197:81/live/loco.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Canal Locomotion - Primera señal"
+      }
+    },
+    "https://toy.vcdn.fyi/tertiary-toonextra/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Cartoon Network Extra"
+      }
+    },
+    "http://138.59.177.78:9999/play/a00i/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Cartoon Network-Ixp"
+      }
+    },
+    "https://streams2.sofast.tv/ptnr-lg/title-CARTOON_TV_LG/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/d560fb51-529a-4ccc-94bf-01cfb10a1996/manifest.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Cartoon-TV (Backup 1)"
+      }
+    },
+    "http://ott.watch/stream/6HAPZWKKG3/348.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Cartoons Big"
+      }
+    },
+    "https://wurlgameshownetwork.global.transmit.live/hls/68d1741991b992ec0d46bfea/v1/gsn_crunchyroll_1/lg_us/latest/main/hls/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Crunchyroll"
+      }
+    },
+    "https://s1.iptv-24.net/1231/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Da Vinci"
+      }
+    },
+    "https://s.emisoras.tv:8081/diostevekids/tracks-v1a1/mono.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Dios TV Kids"
+      }
+    },
+    "http://138.59.177.78:9999/play/a093/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Discovery Kids-Ixp"
+      }
+    },
+    "https://live.lixe.net/hls/g3/Disney%20Cartoon%20TV/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Disney Cartoon"
+      }
+    },
+    "http://138.59.177.78:9999/play/a00o/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Disney Jr-Ixp"
+      }
+    },
+    "http://138.59.177.78:9999/play/a00n/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Disney-Ixp"
+      }
+    },
+    "http://190.60.40.165:1010/play/a0l2/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "DISNEY.JR..uy"
+      }
+    },
+    "https://streams2.sofast.tv/ptnr-khabriya/title-DIY-ART_Khabriya/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5f1af3f-5a32-4725-be55-208aa53aa09d/manifest.m3u8?ads.app_storeid=com.neotv.app&ads.app_storeurl=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.neotv.app&ads.app_name=NeoTV+&ads.language=EN&ads.inapp_browser=inapp&ads.w=1080&ads.h=720&ads.os_code=2&ads.device_type_code=3&ads.us_privacy=1NYN&ads.coppa=0&ads.lmt=0": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "DIY Art"
+      }
+    },
+    "https://cdn-tiva-video03-logicahost-com-br.soultv.com.br/dmkidstv/dmkidstv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "DM Kids TV"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/297.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Doraemon"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/301.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Dragon Ball"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/303.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Dragon Ball GT"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/330.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Duelo Xiaolin"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951440/hls/8-9-6769.m3u8?ads.xumo_channelId=99951440&ads._fw_ifa_type=&ads._fw_did=ed20a959-1b2c-4917-9aaf-fac8433a3b1b&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=HasbroDungeonsAndDragons&ads.csid=xumo_web_HasbroDungeonsAndDragons_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=4259&ads.xumo_contentName=HasbroDungeonsAndDragons&ads.xumo_providerId=4259&ads.xumo_providerName=HasbroDungeonsAndDragons&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99951440&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Dungeons & Dragons (Xumo)"
+      }
+    },
+    "https://ebsonairios.ebs.co.kr/groundwavetablet500k/tablet500k/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "EbS"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/357.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "El Príncipe del Rap"
+      }
+    },
+    "https://jansonmedia-kidstv-1-us.lg.wurl.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "ERT Kids"
+      }
+    },
+    "https://627bb251f23c7.streamlock.net:444/ExtremaKids/ExtremaKids/chunklist_w2080807848.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Extrema TV Kids"
+      }
+    },
+    "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814516/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=movies&ads._fw_content_language=en&ads._fw_content_rating=tv-g&ads._fw_coppa=1&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=FilmriseKids&ads.csid=tcl2_us_filmrisekids_ssai&ads.genre=Family&ads.xumo_channelId=88814516&ads.xumo_channelName=FilmriseKids&ads.xumo_contentId=2714&ads.xumo_contentName=FilmriseKids&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=2714&ads.xumo_providerName=FilmriseKids&ads.xumo_streamId=88814516&declaredCC1Language=en&includeAssetTags=true": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Filmrise Kids"
+      }
+    },
+    "https://stmv2.srvif.com/emlsilva/emlsilva/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Fox Kids WebTV"
+      }
+    },
+    "https://dp86zvvitxks3.cloudfront.net/10901/88885596/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88885596&ads.xumo_streamId=88885596&ads.channelId=88885596&ads.supply_id=30220&withResolution=true&ads.csid=viziowatchfree_us_wildbraingarfieldandfriends_ssai&ads.caid=wildbraingarfieldandfriends&ads._fw_coppa=1&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Entertainment%2cFamily%2cGV&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_h_x_country=US&ads.xumo_contentId=1854&ads.xumo_contentName=WildBrain&ads.xumo_providerId=1854&ads.xumo_providerName=WildBrain&ads.xumo_channelName=WildBrain&ads._fw_content_programmer_brand=Wildbrain&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads.channelName=WildBrain&ads.xumo_imdb_genre=&ads.amznslotId=&ads.xumo_platform=viziowatchfree&ads._fw_player_width=%7bWIDTH%7d&ads._fw_player_height=%7bHEIGHT%7d&ads._fw_is_lat=%7bLMT%7d&ads._fw_us_privacy=%7bUSPRIVACY%7d&ads._fw_app_bundle=%7bAPP_BUNDLE%7d&ads._fw_deviceMake=%7bDEVICE_MAKE%7d&ads._fw_device_model=%7bDEVICE_MODEL%7d&ads._fw_devicetype=%7bDEVICE_TYPE%7d&ads.domain=%7bDOMAIN%7d&ads.gpp=%7bGPP%7d&ads.gpp_sid=%7bGPP_SID%7d&ads.appName=%7bAPP_NAME%7d&ads.xumo_ifa=%7bADID%7d&ads.xumo_ifaType=%7bIFATYPE%7d&ads._fw_app_store_url=%7bAPP_STORE_URL%7d&ads.appVersion=%7bAPP_VERSION%7d&ads.vizdartoken=eyJhdWQiOiI5NiIsIndmcGNpZCI6NDkxNTgyNjU1MH0": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Garfield and Friends"
+      }
+    },
+    "https://s1.iptv-24.net/1445/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Gulli Girl"
+      }
+    },
+    "https://amg00461-amg00461c11-tclideo-na-10449.playouts.now.amagi.tv/playlist/amg00461-entertainmentone-hasbrolegends-tclideona/playlist.m3u8?ap=1&app_bundle=%7B%7BappBundle%7D%7D&app_cat=%7B%7BAppCat%7D%7D&app_domain=%7B%7BAppDomain%7D%7D&app_package=%7B%7BappPackage%7D%7D&app_store_url=%7B%7BAppStoreUrl%7D%7D&app_version=%7B%7BAppVersion%7D%7D&appname=%7B%7BappName%7D%7D&brand_name=TCL&cb=%7B%7BCB%7D%7D&channel_name=Hasbro+Legends&coppa=%7B%7BCOPPA%7D%7D&device%5Bdid%5D=%7B%7BDID%7D%7D&device%5Bdnt%5D=%7B%7BDNT%7D%7D&device_make=%7B%7BDeviceMake%7D%7D&device_model=%7B%7BDeviceModel%7D%7D&gdpr=%7B%7BGdpr%7D%7D&gdpr_consent=%7B%7BGdprConsent%7D%7D&ic=%7B%7BIC%7D%7D&ifa_type=%7B%7BIfaType%7D%7D&live_stream=%7B%7BLiveStream%7D%7D&mute=0&network_name=TCL&operating_system=%7B%7BoperatingSystem%7D%7D&placement=1&player_height=%7B%7BPlayerHeight%7D%7D&player_width=%7B%7BPlayerWidth%7D%7D&skip=0&ua=%7B%7BUA%7D%7D&us_privacy=%7B%7BUsPrivacy%7D%7D": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Hasbro Legends"
+      }
+    },
+    "https://amg00090-amg00090c21-orkatv-us-9110.playouts.now.amagi.tv/playlist/amg00090-blueantfast-homefulushmflus-orkatvus/playlist.m3u8?cb=1776194442&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=Homeful&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Homeful"
+      }
+    },
+    "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-BD/hooray_kids_13f3e6cb.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Hooray Kids"
+      }
+    },
+    "https://dtz4aepbew7ez.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j02089jh4uhwc/hotwh.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Hot Wheels Action"
+      }
+    },
+    "https://d3f4oii5n0oeqi.cloudfront.net/11701/88884643/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclhunterxhunter&ads.channelId=88884643&ads.channelName=hunterxhunter_us&ads.csid=tcl2_us_tclhunterxhunter_ssai&ads.genre=Anime&ads.xumo_channelId=88884643&ads.xumo_channelName=TCLAnime&ads.xumo_contentId=4389&ads.xumo_contentName=TCLAnime&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4389&ads.xumo_providerName=TCLAnime&ads.xumo_streamId=88884643&declaredCC1Language=en&includeAssetTags=true": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Hunter x Hunter"
+      }
+    },
+    "http://sanplayout.xyz/live2/idhayamkidz/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Idhayam Kids"
+      }
+    },
+    "https://stream.revma.ihrhls.com/zc6395/hls.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "iHR | Hit Nation Junior"
+      }
+    },
+    "https://stream.revma.ihrhls.com/zc7223/hls.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "iHRadio | Kids Hits"
+      }
+    },
+    "https://63a1d4f96ed24c0690240c27d539636e.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Samsung-it_InazumaElevenGo/playlist.m3u8?ads.wurl_channel=1850&ads.wurl_name=InazumaElevenGo&ads.coppa=0": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Inazuma Eleven Collection"
+      }
+    },
+    "https://cdn-canalextremadura.watchity.net/fast2/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Infantil (Canal Extremadura)"
+      }
+    },
+    "https://d3f4oii5n0oeqi.cloudfront.net/11701/88884640/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-5&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=tv-pg&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=tclinuyasha&ads.channelId=88884640&ads.channelName=inuyasha_us&ads.csid=tcl2_us_tclinuyasha_ssai&ads.genre=Anime&ads.xumo_channelId=88884640&ads.xumo_channelName=TCLInuyasha&ads.xumo_contentId=4388&ads.xumo_contentName=TCLInuyasha&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=4388&ads.xumo_providerName=TCLInuyasha&ads.xumo_streamId=88884640&declaredCC1Language=en&includeAssetTags=true": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Inuyasha"
+      }
+    },
+    "https://janimotion.com/hls/janimotion/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Janimotion (América Latina)"
+      }
+    },
+    "https://d1sq2slp9afh7o.cloudfront.net/smil:jr/playlist.m3u8?id=24104": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Jr."
+      }
+    },
+    "https://live.24hrkpop.com/hls/3/stream.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "K-Pop TV"
+      }
+    },
+    "https://d2z0ysa6dgxhlc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ajxyy4yaic6nq/kchan.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Kartoon Channel!"
+      }
+    },
+    "https://virtch.vrtcdn.be/v1/channel/KETNET_JUNIOR_PROD_HLS/ketnet_junior_prod_hls-hls.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Ketnet Junior"
+      }
+    },
+    "https://streams2.sofast.tv/ptnr-yupptv/title-KIDDO-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/5bcf9d24-04f2-401d-a93f-7af54f29461a/manifest.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Kiddo+"
+      }
+    },
+    "https://cdn-tiva-stmv1-transmissaodigital-com.soultv.com.br/tvkidmais/tvkidmais/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Kids Mais"
+      }
+    },
+    "https://hls.showfer.com/live/jTrCD/Kids_Net/Airy.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Kids Net (Airy TV)"
+      }
+    },
+    "https://hls.showfer.com/live/5Ik8Z/Ads_Test/sonifi.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Kids Test (Airy TV)"
+      }
+    },
+    "http://iptv.prosto.tv:7000/ch79/video.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Kino Kazka Kids"
+      }
+    },
+    "https://w2.manasat.com:443/kkids/smil:kkids.smil/playlist.m3u8?PlaylistM3UCL": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Kuriakos Kids | BR"
+      }
+    },
+    "https://stream-us-east-1.getpublica.com/playlist.m3u8?app_bundle=%5BFT_APP_STORE_ID%5D&app_category=%5BAPP_CATEGORY%5D&app_domain=%5BAPP_DOMAIN%5D&app_id=%5BAPP_ID%5D&app_name=%5BFT_APP_NAME%5D&app_store_url=%5BAPP_STORE_URL%5D&app_version=%5BAPP_VERSION%5D&avod=1&cb=1796666436&channelname=Like+Nastya&content_cat=&content_channel=Like+Nastya&content_genre=Kids&content_id=1397&content_language=en&content_length=86400&content_network=TCL&content_prodqual=1&content_producer=likenastya&content_rating=TV-Y&content_series=%5BContent+Series%5D&content_title=%5BContent+Title%5D&coppa=%5BFT_COPPA%5D&device_make=%5BDEVICE_MAKE%5D&device_model=%5BDEVICE_MODEL%5D&device_type=%5BDEVICE_TYPE%5D&did=%5BFT_SYNTHETIC_AD_ID%5D&genre=&hls_marker=1&ifa_type=%5BFT_IFA_TYPE%5D&ifatype=%5BFT_IFA_TYPE%5D&is_lat=%5BFT_TRACKING_ENABLED%5D&live=1&max_ad_duration=65&min_ad_duration=2&network_id=11110&player_height=1080&player_width=1920&publisher=likenastya&ssai_enabled=1&ssai_vendor=Publica&ua=%5BFT_USER_AGENT%5D&us_privacy=1YN-": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Like Nastya"
+      }
+    },
+    "https://dash2.antik.sk/live/lingotoons/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Lingo Toons."
+      }
+    },
+    "http://146.19.49.197:81/live/loco_hi/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Locomotion (High Quality)"
+      }
+    },
+    "http://m3u.tvcluboficial.com/free/ReachBot/Kip/618.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797562571,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Kids & Cartoon",
+        "name": "Looney Tunes"
+      }
     }
   },
-  "total_candidates": 21458
+  "total_candidates": 21867
 }
