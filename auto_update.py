@@ -3536,6 +3536,20 @@ def parse_custom_channel_spec(raw_line: str) -> Tuple[str, str]:
     return line, ""
 
 
+def _resolve_custom_channels_file(txt_path: Path) -> Optional[Path]:
+    if txt_path.exists() and txt_path.is_file():
+        return txt_path
+    parent = txt_path.parent if txt_path.parent.exists() else Path(".")
+    target_lower = txt_path.name.lower()
+    try:
+        for candidate in parent.iterdir():
+            if candidate.is_file() and candidate.name.lower() == target_lower:
+                return candidate
+    except Exception:
+        pass
+    return None
+
+
 def load_custom_channel_specs(
     explicit_names: Optional[Iterable[Any]] = None,
     txt_path: Path = CUSTOM_CHANNELS_TXT,
@@ -3560,8 +3574,10 @@ def load_custom_channel_specs(
                 nm, fb = parse_custom_channel_spec(part)
                 if nm:
                     raw_entries.append((nm, fb))
-        elif txt_path.exists():
-            for line in txt_path.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
+        elif _resolve_custom_channels_file(txt_path) is not None:
+            resolved_txt = _resolve_custom_channels_file(txt_path)
+            assert resolved_txt is not None
+            for line in resolved_txt.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
                 nm, fb = parse_custom_channel_spec(line)
                 if nm:
                     raw_entries.append((nm, fb))
@@ -3593,6 +3609,7 @@ def load_custom_channel_specs(
             ordered.append({"name": nm, "fallback_url": fb})
         elif fb and not ordered[index_by_key[k]]["fallback_url"]:
             ordered[index_by_key[k]]["fallback_url"] = fb
+    log(f"Loaded {len(ordered)} custom channel spec(s) from {txt_path.name}")
     return ordered
 
 
@@ -3847,7 +3864,12 @@ def build_custom_priority_playlist(
             out_lines.append(str(ch["url"]))
         atomic_write_text(output_path, "\n".join(out_lines) + "\n")
 
-    return {"total": len(final_channels), "top_custom": top_added, "main_rest": rest_added, "duplicates_skipped": skipped_dups, "fallback_used": fallback_added}
+    stats = {"total": len(final_channels), "top_custom": top_added, "main_rest": rest_added, "duplicates_skipped": skipped_dups, "fallback_used": fallback_added}
+    log(
+        f"Custom playlist -> {output_path}: total={stats['total']} "
+        f"(top_custom={top_added}, fallback_used={fallback_added}, main_rest={rest_added}, dups_skipped={skipped_dups}, unmatched={len(unmatched_report)})"
+    )
+    return stats
 
 
 # =====================================================================
