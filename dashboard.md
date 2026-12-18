@@ -1,64 +1,64 @@
 # IPTV Historical Performance Dashboard
 
-- **Updated At:** `2026-12-15 13:07:25 UTC` (`1797340045`)
+- **Updated At:** `2026-12-18 02:23:50 UTC` (`1797560630`)
 
 ## Granular Stream & Identity Breakdown
 
 | Metric | Count | Notes / Scope |
 | :--- | :---: | :--- |
-| **Active Streams** | `4009` | Current playlist entries |
-| **Unique Primary Channels** | `3939` | Distinct primary channels selected |
-| **Unique Channel Identities** | `3939` | Distinct canonical channel IDs |
-| **Unique Playable Stream URLs** | `4009` | Deduplicated playable stream URLs |
-| **Verified Streams** | `4009` | Passed full verification pipeline |
-| **Recently Verified Streams** | `1044` | Verified within `24.0h` window |
-| **Temporarily Unavailable Streams** | `584` | Transient errors, timeouts, or backoff |
-| **Permanently Dead Streams** | `168` | Dead / 404 / 410 / malformed streams |
+| **Active Streams** | `1295` | Current playlist entries |
+| **Unique Primary Channels** | `1143` | Distinct primary channels selected |
+| **Unique Channel Identities** | `1143` | Distinct canonical channel IDs |
+| **Unique Playable Stream URLs** | `1295` | Deduplicated playable stream URLs |
+| **Verified Streams** | `1295` | Passed full verification pipeline |
+| **Recently Verified Streams** | `145` | Verified within `24.0h` window |
+| **Temporarily Unavailable Streams** | `1` | Transient errors, timeouts, or backoff |
+| **Permanently Dead Streams** | `0` | Dead / 404 / 410 / malformed streams |
 | **DRM-Protected Streams** | `0` | Widevine / PlayReady / Sample-AES / CENC |
-| **Authentication-Required Streams** | `204` | Auth / login / token / 401 / 403 required |
+| **Authentication-Required Streams** | `3` | Auth / login / token / 401 / 403 required |
 
 ## FAST Premium-Brand Verification Audit
-- **Verified FAST Premium-Brand Streams:** `910`
+- **Verified FAST Premium-Brand Streams:** `211`
 - **Verification Criteria:** Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list
-- **Last Verified Timestamp:** `2026-12-15 13:07:25 UTC`
+- **Last Verified Timestamp:** `2026-12-18 02:23:50 UTC`
 
 ## Rolling Window Averages
-- **7-Day Avg Active Channels:** `647.2` (16 runs)
-- **30-Day Avg Active Channels:** `647.2` (16 runs)
-- **90-Day Avg Active Channels:** `647.2` (16 runs)
+- **7-Day Avg Active Channels:** `746.4` (15 runs)
+- **30-Day Avg Active Channels:** `676.4` (17 runs)
+- **90-Day Avg Active Channels:** `676.4` (17 runs)
 
 ## Most Reliable Channels (30 Days)
-- **0**: `100.0%` uptime (16/16 runs)
-- **2**: `100.0%` uptime (16/16 runs)
-- **227 1**: `100.0%` uptime (16/16 runs)
-- **227 2**: `100.0%` uptime (16/16 runs)
-- **3**: `100.0%` uptime (16/16 runs)
-- **4**: `100.0%` uptime (16/16 runs)
-- **993 1**: `100.0%` uptime (16/16 runs)
-- **993 2**: `100.0%` uptime (16/16 runs)
-- **Africanews Fr Avc1 250000 1 Mp4a 143200 Fra 15**: `100.0%` uptime (16/16 runs)
-- **Africanews Fr Avc1 360000 3 Mp4a 143200 Fra 15**: `100.0%` uptime (16/16 runs)
+- **0**: `100.0%` uptime (17/17 runs)
+- **1**: `100.0%` uptime (17/17 runs)
+- **2**: `100.0%` uptime (17/17 runs)
+- **227 1**: `100.0%` uptime (17/17 runs)
+- **227 2**: `100.0%` uptime (17/17 runs)
+- **3**: `100.0%` uptime (17/17 runs)
+- **4**: `100.0%` uptime (17/17 runs)
+- **993 1**: `100.0%` uptime (17/17 runs)
+- **993 2**: `100.0%` uptime (17/17 runs)
+- **Africanews Fr Avc1 250000 1 Mp4a 143200 Fra 15**: `100.0%` uptime (17/17 runs)
 
 ## Frequently Offline / Recovering Channels (30 Days)
-- **N Sports**: `12.5%` uptime, recoveries=`2`
-- **NTV**: `18.8%` uptime, recoveries=`2`
-- **ABP Ananda**: `18.8%` uptime, recoveries=`2`
-- **Discovery Channel**: `31.2%` uptime, recoveries=`2`
-- **RTV**: `31.2%` uptime, recoveries=`2`
-- **9X Tashan**: `31.2%` uptime, recoveries=`2`
-- **9XM**: `31.2%` uptime, recoveries=`2`
-- **DD Bangla**: `31.2%` uptime, recoveries=`2`
-- **Dhoom Music**: `31.2%` uptime, recoveries=`2`
-- **High News**: `31.2%` uptime, recoveries=`2`
+- **RTV (Backup 10)**: `29.4%` uptime, recoveries=`2`
+- **ABN**: `35.3%` uptime, recoveries=`2`
+- **Accu Weather**: `35.3%` uptime, recoveries=`2`
+- **Adventure Earth**: `35.3%` uptime, recoveries=`2`
+- **Azan TV**: `35.3%` uptime, recoveries=`2`
+- **C y G TV | CL**: `35.3%` uptime, recoveries=`2`
+- **Deshe Bideshe**: `35.3%` uptime, recoveries=`2`
+- **FIFA+**: `35.3%` uptime, recoveries=`2`
+- **9X Tashan**: `35.3%` uptime, recoveries=`2`
+- **9XM**: `35.3%` uptime, recoveries=`2`
 
 ## Top Performing Sources
-- `https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8` — active=`965`, reliability=`100.0%`, active_days=`0.0`
-- `https://cdn.pishow.tv/ott/live/234/master.m3u8` — active=`2`, reliability=`85.7%`, active_days=`4.84`
-- `https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8` — active=`2`, reliability=`78.6%`, active_days=`3.46`
-- `https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/434870/234891297/9df615a39d0ea2c1ebefc9976ea482dc/hls-v2/512-00408.ts` — active=`1`, reliability=`100.0%`, active_days=`0.0`
-- `https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/434870/234891297/9df615a39d0ea2c1ebefc9976ea482dc/hls-v2/512-00402.ts` — active=`1`, reliability=`100.0%`, active_days=`0.0`
-- `http://hz1.teleport.cc/HLS/SD8.ts` — active=`1`, reliability=`100.0%`, active_days=`0.0`
-- `https://a-cdn.klowdtv.com/live1/smc_720p/l_91_17142000_84433.ts` — active=`1`, reliability=`100.0%`, active_days=`0.0`
-- `https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/434870/234891297/9df615a39d0ea2c1ebefc9976ea482dc/hls-v2/1200-00409.ts` — active=`1`, reliability=`100.0%`, active_days=`0.0`
-- `https://a-cdn.klowdtv.com/live1/smc_720p/l_91_17160000_84436.ts` — active=`1`, reliability=`100.0%`, active_days=`0.0`
-- `https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/434870/234891297/9df615a39d0ea2c1ebefc9976ea482dc/hls-v2/512-00404.ts` — active=`1`, reliability=`100.0%`, active_days=`0.0`
+- `https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8` — active=`18`, reliability=`100.0%`, active_days=`6.88`
+- `https://mediaserver.abnvideos.com/streams/abnsat.m3u8` — active=`5`, reliability=`100.0%`, active_days=`7.39`
+- `https://freem3u.xyz/api/live/play.m3u8?vid=194` — active=`5`, reliability=`100.0%`, active_days=`6.88`
+- `https://freem3u.xyz/api/live/play.m3u8?vid=91` — active=`5`, reliability=`100.0%`, active_days=`6.88`
+- `https://freem3u.xyz/api/live/play.m3u8?vid=178` — active=`5`, reliability=`100.0%`, active_days=`6.88`
+- `https://freem3u.xyz/api/live/play.m3u8?vid=181` — active=`5`, reliability=`100.0%`, active_days=`6.88`
+- `https://freem3u.xyz/api/live/play.m3u8?vid=179` — active=`5`, reliability=`100.0%`, active_days=`6.87`
+- `https://freem3u.xyz/api/live/play.m3u8?vid=216` — active=`5`, reliability=`100.0%`, active_days=`6.87`
+- `https://freem3u.xyz/api/live/play.m3u8?vid=9901` — active=`5`, reliability=`100.0%`, active_days=`6.82`
+- `https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB1700007PK&channel_id=newid_343&tp=samsung_tvplus` — active=`3`, reliability=`100.0%`, active_days=`6.88`
