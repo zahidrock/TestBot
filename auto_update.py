@@ -4266,24 +4266,24 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
 
     try:
         if not guard_ok and clean_prev_m3u_text:
-        log(f"Rollback guard triggered ({guard_details}); preserving clean previous playlist & merging verified updates.")
-        _, prev_clean_entries = parse_m3u_to_channel_dicts(clean_prev_m3u_text, latency_lookup=latency_lookup)
-        _, new_entries_chk = parse_m3u_to_channel_dicts(new_m3u_text, latency_lookup=latency_lookup)
-        seen_u_chk = {str(e.get("norm_url") or "") for e in prev_clean_entries if e.get("norm_url")}
-        merged_lines = [clean_prev_m3u_text.rstrip()]
-        added_from_new = 0
-        for e in new_entries_chk:
-            nu = str(e.get("norm_url") or "")
-            if nu and nu not in seen_u_chk:
-                seen_u_chk.add(nu)
-                merged_lines.append(str(e.get("extinf") or f'#EXTINF:-1 group-title="{e.get("group", "General")}",{e.get("name", "Channel")}'))
-                merged_lines.append(str(e["url"]))
-                added_from_new += 1
-        if added_from_new:
-            log(f"Merged {added_from_new} newly verified stream(s) into preserved playlist.")
-        effective_m3u_text = "\n".join(merged_lines) + "\n"
-    else:
-        effective_m3u_text = new_m3u_text
+            log(f"Rollback guard triggered ({guard_details}); preserving clean previous playlist & merging verified updates.")
+            _, prev_clean_entries = parse_m3u_to_channel_dicts(clean_prev_m3u_text, latency_lookup=latency_lookup)
+            _, new_entries_chk = parse_m3u_to_channel_dicts(new_m3u_text, latency_lookup=latency_lookup)
+            seen_u_chk = {str(e.get("norm_url") or "") for e in prev_clean_entries if e.get("norm_url")}
+            merged_lines = [clean_prev_m3u_text.rstrip()]
+            added_from_new = 0
+            for e in new_entries_chk:
+                nu = str(e.get("norm_url") or "")
+                if nu and nu not in seen_u_chk:
+                    seen_u_chk.add(nu)
+                    merged_lines.append(str(e.get("extinf") or f'#EXTINF:-1 group-title="{e.get("group", "General")}",{e.get("name", "Channel")}'))
+                    merged_lines.append(str(e["url"]))
+                    added_from_new += 1
+            if added_from_new:
+                log(f"Merged {added_from_new} newly verified stream(s) into preserved playlist.")
+            effective_m3u_text = "\n".join(merged_lines) + "\n"
+        else:
+            effective_m3u_text = new_m3u_text
         atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
 
         if time.monotonic() >= deadline_mono:
