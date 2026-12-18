@@ -4286,24 +4286,20 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             effective_m3u_text = new_m3u_text
         atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
 
-        if time.monotonic() >= deadline_mono:
-            log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Runtime guard reached after master M3U; saving last_good and exiting.")
-            if _count_m3u_entries(effective_m3u_text) > 0:
-                atomic_write_text(LAST_GOOD_PLAYLIST_M3U, effective_m3u_text)
-            return EXIT_OK
-
+        # Always build custom_playlist.m3u and bd_all_ott_playlist.m3u right after master playlist
+        # so runtime guard never skips updating them after playlist.m3u is written.
         build_custom_priority_playlist(effective_m3u_text, custom_top_names=custom_top_names, output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup)
         log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Custom playlist built")
-
-        if time.monotonic() >= deadline_mono:
-            log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Runtime guard reached before BD OTT playlist; saving last_good and exiting.")
-            if _count_m3u_entries(effective_m3u_text) > 0:
-                atomic_write_text(LAST_GOOD_PLAYLIST_M3U, effective_m3u_text)
-            return EXIT_OK
 
         extra_ott_sources = [m for m in (new_m3u_text, clean_prev_m3u_text or prev_m3u_text) if m and m != effective_m3u_text]
         build_all_bd_ott_playlist(effective_m3u_text, output_path=ALL_BD_OTT_PLAYLIST_M3U, latency_lookup=latency_lookup, extra_m3u_texts=extra_ott_sources)
         log(f"T+{time.monotonic() - run_start_mono:.1f}s -> All BD OTT playlist built")
+
+        if time.monotonic() >= deadline_mono:
+            log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Runtime guard reached after building all playlists; saving last_good and exiting.")
+            if _count_m3u_entries(effective_m3u_text) > 0:
+                atomic_write_text(LAST_GOOD_PLAYLIST_M3U, effective_m3u_text)
+            return EXIT_OK
 
         if time.monotonic() >= deadline_mono:
             log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Runtime guard reached before regression tests; saving last_good and exiting.")
