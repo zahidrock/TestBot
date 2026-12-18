@@ -2385,7 +2385,6 @@ def _validate_url_ssrf(url: str) -> str:
     return safe_u
 
 
-
 class _SSRFSafeRedirectHandler(urllib.request.HTTPRedirectHandler):
     max_redirections = 4
 
@@ -3324,7 +3323,8 @@ def validate_playlist_content(path: Path, min_entries: int = 1, required_categor
     details["valid_url_count"] = valid_urls
     details["invalid_urls"] = invalid_urls[:10]
     details["entry_count"] = len(entries)
-    details["extinf_url_pairs_ok"] = (extinf_count == len(entries) == valid_urls)
+    sampled_urls_ok = (valid_urls == details["url_count"])
+    details["extinf_url_pairs_ok"] = (extinf_count == len(entries) and sampled_urls_ok)
 
     if required_categories:
         cat_mismatches = [
@@ -3338,7 +3338,13 @@ def validate_playlist_content(path: Path, min_entries: int = 1, required_categor
         details["category_integrity_ok"] = len(cat_mismatches) == 0
 
     details["min_entries_met"] = len(entries) >= min_entries
-    is_valid = has_header and len(entries) >= min_entries and valid_urls == len(entries) and extinf_count == len(entries) and details["category_integrity_ok"]
+    is_valid = (
+        has_header
+        and len(entries) >= min_entries
+        and sampled_urls_ok
+        and extinf_count == len(entries)
+        and details["category_integrity_ok"]
+    )
     details["error"] = None if is_valid else "validation_failed"
     return is_valid, details
 
@@ -4244,94 +4250,51 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     if _json_changed(SOURCE_HEALTH_JSON, health_report):
         atomic_write_json(SOURCE_HEALTH_JSON, health_report)
 
-    create_pre_update_snapshot(MASTER_PLAYLIST_M3U, SNAPSHOT_DIR)
-    create_pre_update_snapshot(LAST_GOOD_PLAYLIST_M3U, SNAPSHOT_DIR)
-
-    if time.monotonic() >= deadline_mono:
-        log(
-            f"T+{time.monotonic() - run_start_mono:.1f}s -> Runtime guard ({MAX_PIPELINE_RUNTIME_SEC}s) reached "
-            "before master M3U rendering; restoring pre-run state and exiting cleanly."
-        )
-        restore_published_state(pre_run_state)
-        return EXIT_OK
-
-    log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Rendering master M3U & sanitizing previous playlist")
+    create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
     new_m3u_text = render_master_m3u(final_approved, priority_names=custom_top_names)
-    clean_prev_m3u_text = sanitize_m3u_text(prev_m3u_text, priority_names=custom_top_names) if (prev_m3u_text and time.monotonic() < deadline_mono) else ""
-    guard_ok, guard_details = evaluate_smart_rollback_guard(clean_prev_m3u_text or prev_m3u_text, new_m3u_text)
-    log(
-        f"T+{time.monotonic() - run_start_mono:.1f}s -> Rollback guard evaluated "
-        f"(guard_ok={guard_ok}, details={guard_details})"
-    )
+    clean_prev_m3u_text = sanitize_m3u_text(prev_m3u_text, priority_names=custom_top_names) if prev_m3u_text else ""
 
-    try:
-        if not guard_ok and clean_prev_m3u_text:
-            log(f"Rollback guard triggered ({guard_details}); preserving clean previous playlist & merging verified updates.")
-            _, prev_clean_entries = parse_m3u_to_channel_dicts(clean_prev_m3u_text, latency_lookup=latency_lookup)
-            _, new_entries_chk = parse_m3u_to_channel_dicts(new_m3u_text, latency_lookup=latency_lookup)
-            seen_u_chk = {str(e.get("norm_url") or "") for e in prev_clean_entries if e.get("norm_url")}
+    guard_ok, guard_details = evaluate_smart_rollback_guard(clean_prev_m3u_text, new_m3u_text)
+    if guard_ok:
+        atomic_write_text(MASTER_PLAYLIST_M3U, new_m3u_text)
+        atomic_write_text(LAST_GOOD_PLAYLIST_M3U, new_m3u_text)
+        active_base_m3u = new_m3u_text
+        log(f"Smart Rollback Guard PASSED -> {guard_details}")
+    else:
+        log(f"Smart Rollback Guard TRIGGERED -> preserving previous valid playlist. Details: {guard_details}")
+        if clean_prev_m3u_text:
+            _, prev_entries_chk = parse_m3u_to_channel_dicts(clean_prev_m3u_text)
+            _, new_entries_chk = parse_m3u_to_channel_dicts(new_m3u_text)
+            existing_urls = {normalize_url_key(str(e.get("url") or "")) for e in prev_entries_chk}
             merged_lines = [clean_prev_m3u_text.rstrip()]
-            added_from_new = 0
-            for e in new_entries_chk:
-                nu = str(e.get("norm_url") or "")
-                if nu and nu not in seen_u_chk:
-                    seen_u_chk.add(nu)
-                    merged_lines.append(str(e.get("extinf") or f'#EXTINF:-1 group-title="{e.get("group", "General")}",{e.get("name", "Channel")}'))
-                    merged_lines.append(str(e["url"]))
-                    added_from_new += 1
-            if added_from_new:
-                log(f"Merged {added_from_new} newly verified stream(s) into preserved playlist.")
-            effective_m3u_text = "\n".join(merged_lines) + "\n"
+            added_new = 0
+            for ne in new_entries_chk:
+                u_norm = normalize_url_key(str(ne.get("url") or ""))
+                if u_norm and u_norm not in existing_urls:
+                    existing_urls.add(u_norm)
+                    merged_lines.append(str(ne.get("extinf") or f'#EXTINF:-1 group-title="{ne.get("group", "General")}",{ne.get("name", "Channel")}'))
+                    merged_lines.append(str(ne.get("url")))
+                    added_new += 1
+            active_base_m3u = ("\n".join(merged_lines) + "\n") if added_new else clean_prev_m3u_text
+            if added_new:
+                log(f"Merged {added_new} new verified stream(s) into preserved playlist.")
+            atomic_write_text(MASTER_PLAYLIST_M3U, active_base_m3u)
+            atomic_write_text(LAST_GOOD_PLAYLIST_M3U, active_base_m3u)
         else:
-            effective_m3u_text = new_m3u_text
-        atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
+            active_base_m3u = new_m3u_text
 
-        # Always build custom_playlist.m3u and bd_all_ott_playlist.m3u right after master playlist
-        # so runtime guard never skips updating them after playlist.m3u is written.
-        build_custom_priority_playlist(effective_m3u_text, custom_top_names=custom_top_names, output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup)
-        log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Custom playlist built")
+    build_custom_priority_playlist(active_base_m3u, custom_top_names=custom_top_names, output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup)
+    extra_bd_sources: List[str] = [p.read_text(encoding="utf-8", errors="ignore") for p in (LAST_GOOD_PLAYLIST_M3U, DISCOVERED_IMPORTED_M3U) if p.exists()]
+    build_all_bd_ott_playlist(active_base_m3u, output_path=ALL_BD_OTT_PLAYLIST_M3U, dedup_by_name=True, latency_lookup=latency_lookup, extra_m3u_texts=extra_bd_sources)
 
-        extra_ott_sources = [m for m in (new_m3u_text, clean_prev_m3u_text or prev_m3u_text) if m and m != effective_m3u_text]
-        build_all_bd_ott_playlist(effective_m3u_text, output_path=ALL_BD_OTT_PLAYLIST_M3U, latency_lookup=latency_lookup, extra_m3u_texts=extra_ott_sources)
-        log(f"T+{time.monotonic() - run_start_mono:.1f}s -> All BD OTT playlist built")
-
-        if time.monotonic() >= deadline_mono:
-            log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Runtime guard reached after building all playlists; saving last_good and exiting.")
-            if _count_m3u_entries(effective_m3u_text) > 0:
-                atomic_write_text(LAST_GOOD_PLAYLIST_M3U, effective_m3u_text)
-            return EXIT_OK
-
-        if time.monotonic() >= deadline_mono:
-            log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Runtime guard reached before regression tests; saving last_good and exiting.")
-            if _count_m3u_entries(effective_m3u_text) > 0:
-                atomic_write_text(LAST_GOOD_PLAYLIST_M3U, effective_m3u_text)
-            return EXIT_OK
-
-        reg_ok, reg_report = run_automated_regression_tests(allow_missing_last_good=not had_last_good)
-        log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Regression tests finished (reg_ok={reg_ok})")
-    except Exception:
+    reg_passed, reg_report = run_automated_regression_tests(allow_missing_last_good=not had_last_good)
+    log(f"Automated Regression Tests -> passed={reg_passed}, details={reg_report}")
+    if not reg_passed:
+        log("REGRESSION FAILED -> restoring pre-run playlist files.")
         restore_published_state(pre_run_state)
-        raise
-
-    if not reg_ok:
-        restore_published_state(pre_run_state)
-        emit_ci_status(False, reg_report)
-        return EXIT_REGRESSION_FAILED
-
-    if _count_m3u_entries(effective_m3u_text) > 0:
-        atomic_write_text(LAST_GOOD_PLAYLIST_M3U, effective_m3u_text)
-
-    emit_ci_status(True, reg_report)
-    log(
-        f"Done in {time.monotonic() - run_start_mono:.1f}s -> "
-        f"approved={len(approved_channels)}, total_playlist={_count_m3u_entries(effective_m3u_text)}"
-    )
-    return EXIT_OK
-
-
-def main() -> int:
-    return run_auto_update()
+    emit_ci_status(reg_passed, reg_report)
+    return EXIT_OK if reg_passed else EXIT_REGRESSION_FAILED
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run_auto_update())
