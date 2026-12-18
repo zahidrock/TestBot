@@ -20,7 +20,7 @@ on:
       max_verify_streams:
         description: "Batch limit for stream verification in this run"
         required: false
-        default: "1500"
+        default: "1200"
         type: string
       batch_size:
         description: "Number of candidates to verify per run"
@@ -38,11 +38,12 @@ concurrency:
 env:
   PYTHONUNBUFFERED: "1"
   TZ: "UTC"
-  MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1500' }}
+  MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1200' }}
   BATCH_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '150' }}
-  MAX_PIPELINE_RUNTIME_SEC: "600"
-  UPDATE_WORKERS: "12"
-  HTTP_TIMEOUT: "4.0"
+  # Must stay BELOW the verify step timeout-minutes (with headroom for playlist render/commit)
+  MAX_PIPELINE_RUNTIME_SEC: "900"
+  UPDATE_WORKERS: "10"
+  HTTP_TIMEOUT: "3.5"
   MIN_KEEP_RATIO: "0.75"
   MIN_IDENTITY_KEEP_RATIO: "0.70"
   MIN_CATEGORY_KEEP_RATIO: "0.65"
@@ -314,7 +315,7 @@ jobs:
   verify_and_update:
     name: Verify Batch Streams & Update Playlists
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 28
     needs: discover
     if: >-
       always() && !cancelled() &&
@@ -392,11 +393,14 @@ jobs:
       - name: Run batched stream verification and playlist update
         id: bot
         continue-on-error: false
-        timeout-minutes: 25
+        # Keep this above MAX_PIPELINE_RUNTIME_SEC (900s≈15m) so Python runtime guard exits first
+        timeout-minutes: 18
         env:
           BATCH_SIZE: ${{ env.BATCH_SIZE }}
           MAX_VERIFY_STREAMS: ${{ env.MAX_VERIFY_STREAMS }}
           MAX_PIPELINE_RUNTIME_SEC: ${{ env.MAX_PIPELINE_RUNTIME_SEC }}
+          UPDATE_WORKERS: ${{ env.UPDATE_WORKERS }}
+          HTTP_TIMEOUT: ${{ env.HTTP_TIMEOUT }}
         run: |-
           python auto_update.py
           python - <<'PY'
