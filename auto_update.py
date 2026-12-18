@@ -3816,7 +3816,16 @@ def build_custom_priority_playlist(
         fallback_url = clean_url(spec.get("fallback_url", ""))
         matched_candidates = [ch for ch in entries_sorted if _matches_priority_name(ch, raw_target) and not _is_already_used(ch, strict_exact_only=True)]
         if matched_candidates:
-            best_ch = min(matched_candidates, key=lambda c: (_custom_source_priority_tier(c), -float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999))))
+            best_ch = dict(min(matched_candidates, key=lambda c: (_custom_source_priority_tier(c), -float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999)))))
+            if raw_target:
+                best_ch["name"] = raw_target
+                best_ch["norm_name"] = normalize_channel_key(raw_target)
+                ext_old = str(best_ch.get("extinf") or "")
+                if "," in ext_old:
+                    prefix = ext_old.rsplit(",", 1)[0]
+                    best_ch["extinf"] = f"{prefix},{raw_target}"
+                else:
+                    best_ch["extinf"] = f'#EXTINF:-1 group-title="{best_ch.get("group", "General")}",{raw_target}'
             _register_keys(best_ch)
             final_channels.append(best_ch)
             top_added += 1
