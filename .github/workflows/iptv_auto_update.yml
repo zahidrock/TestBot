@@ -25,7 +25,7 @@ on:
       batch_size:
         description: "Number of candidates to verify per run"
         required: false
-        default: "250"
+        default: "150"
         type: string
 
 permissions:
@@ -39,7 +39,8 @@ env:
   PYTHONUNBUFFERED: "1"
   TZ: "UTC"
   MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1500' }}
-  BATCH_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '250' }}
+  BATCH_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '150' }}
+  MAX_PIPELINE_RUNTIME_SEC: "600"
   UPDATE_WORKERS: "12"
   HTTP_TIMEOUT: "4.0"
   MIN_KEEP_RATIO: "0.75"
@@ -57,7 +58,7 @@ jobs:
   discover:
     name: Discover Sources (Quota-Aware & Rotated)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     if: >-
       github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && inputs.run_mode != 'update_only')
@@ -293,7 +294,7 @@ jobs:
   verify_and_update:
     name: Verify Batch Streams & Update Playlists
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     needs: discover
     if: >-
       always() && !cancelled() &&
@@ -371,7 +372,10 @@ jobs:
       - name: Run batched stream verification and playlist update
         id: bot
         continue-on-error: false
-        timeout-minutes: 30
+        timeout-minutes: 15
+        env:
+          BATCH_SIZE: "150"
+          MAX_PIPELINE_RUNTIME_SEC: "600"
         run: |-
           python auto_update.py
           python - <<'PY'
@@ -457,7 +461,7 @@ jobs:
   generate_reports:
     name: Generate Reports from Verified Cache
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     needs: discover
     if: >-
       always() && !cancelled() &&
@@ -519,11 +523,11 @@ jobs:
       - name: Run generate-only mode (skip verification, use verified cache)
         id: generator
         continue-on-error: false
-        timeout-minutes: 30
+        timeout-minutes: 15
         env:
           GENERATE_ONLY: "true"
         run: |-
-          python auto_update.py
+          python auto_update.py --generate-only
           python - <<'PY'
           import json
           from pathlib import Path
