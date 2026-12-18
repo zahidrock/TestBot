@@ -3052,35 +3052,44 @@ def ingest_discovered_candidates(
     api_urls = list(rot_api["selected_sources"])
 
     if pl_urls or api_urls:
-        with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, 16)) as fpool:
+        fpool = ThreadPoolExecutor(max_workers=min(MAX_WORKERS, 16))
+        try:
             pl_fmap = {fpool.submit(_parse_m3u_feed_items, p_url, "Bangla"): p_url for p_url in pl_urls}
             api_fmap = {fpool.submit(_parse_json_api_items, j_url, "JSON API"): j_url for j_url in api_urls}
 
-            for fut in as_completed(pl_fmap, timeout=60):
-                p_url = pl_fmap[fut]
-                try:
-                    ok, p_items, feed_rsn = fut.result(timeout=8)
-                except Exception as exc:
-                    ok, p_items, feed_rsn = False, [], f"error:{type(exc).__name__}"
-                source_metrics[p_url] = {
-                    "source_type": "playlist", "feed_ok": ok, "feed_reason": feed_rsn,
-                    "extracted_urls": len(p_items), "playable_streams": 0, "allowed_category_matches": 0,
-                }
-                for it in p_items:
-                    add_discovered(it)
+            try:
+                for fut in as_completed(pl_fmap, timeout=60):
+                    p_url = pl_fmap[fut]
+                    try:
+                        ok, p_items, feed_rsn = fut.result(timeout=8)
+                    except Exception as exc:
+                        ok, p_items, feed_rsn = False, [], f"error:{type(exc).__name__}"
+                    source_metrics[p_url] = {
+                        "source_type": "playlist", "feed_ok": ok, "feed_reason": feed_rsn,
+                        "extracted_urls": len(p_items), "playable_streams": 0, "allowed_category_matches": 0,
+                    }
+                    for it in p_items:
+                        add_discovered(it)
+            except FuturesTimeoutError:
+                log("Playlist feed fetch timeout reached; proceeding with fetched feeds.")
 
-            for fut in as_completed(api_fmap, timeout=60):
-                j_url = api_fmap[fut]
-                try:
-                    ok, j_items, api_rsn = fut.result(timeout=8)
-                except Exception as exc:
-                    ok, j_items, api_rsn = False, [], f"error:{type(exc).__name__}"
-                source_metrics[j_url] = {
-                    "source_type": "json_api_stream", "feed_ok": ok, "feed_reason": api_rsn,
-                    "extracted_urls": len(j_items), "playable_streams": 0, "allowed_category_matches": 0,
-                }
-                for it in j_items:
-                    add_discovered(it)
+            try:
+                for fut in as_completed(api_fmap, timeout=60):
+                    j_url = api_fmap[fut]
+                    try:
+                        ok, j_items, api_rsn = fut.result(timeout=8)
+                    except Exception as exc:
+                        ok, j_items, api_rsn = False, [], f"error:{type(exc).__name__}"
+                    source_metrics[j_url] = {
+                        "source_type": "json_api_stream", "feed_ok": ok, "feed_reason": api_rsn,
+                        "extracted_urls": len(j_items), "playable_streams": 0, "allowed_category_matches": 0,
+                    }
+                    for it in j_items:
+                        add_discovered(it)
+            except FuturesTimeoutError:
+                log("JSON API fetch timeout reached; proceeding with fetched APIs.")
+        finally:
+            fpool.shutdown(wait=False, cancel_futures=True)
 
     for d_url in sched_dir["active_sources"]:
         source_metrics[d_url] = {
@@ -4018,8 +4027,9 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]] = {}
     stage_reject_counts: Dict[str, int] = {}
 
-    if probe_slice:
-        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+    if probe_slice and not ARGS.generate_only:
+        pool = ThreadPoolExecutor(max_workers=MAX_WORKERS)
+        try:
             fmap = {}
             for item in probe_slice:
                 if time.monotonic() >= deadline_mono:
@@ -4049,6 +4059,8 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
                         break
             except FuturesTimeoutError:
                 log("Batch verification deadline reached; proceeding with completed results.")
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     approved_channels: List[Dict[str, Any]] = []
     allowed_channels: List[Dict[str, Any]] = []
@@ -4195,19 +4207,24 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     create_pre_update_snapshot(MASTER_PLAYLIST_M3U, SNAPSHOT_DIR)
     create_pre_update_snapshot(LAST_GOOD_PLAYLIST_M3U, SNAPSHOT_DIR)
 
+    log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Rendering master M3U & sanitizing previous playlist")
     new_m3u_text = render_master_m3u(final_approved, priority_names=custom_top_names)
     clean_prev_m3u_text = sanitize_m3u_text(prev_m3u_text, priority_names=custom_top_names) if prev_m3u_text else ""
     guard_ok, _ = evaluate_smart_rollback_guard(clean_prev_m3u_text or prev_m3u_text, new_m3u_text)
+    log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Rollback guard evaluated (guard_ok={guard_ok})")
 
     try:
         effective_m3u_text = new_m3u_text if guard_ok else (clean_prev_m3u_text or new_m3u_text)
         atomic_write_text(MASTER_PLAYLIST_M3U, effective_m3u_text)
 
         build_custom_priority_playlist(effective_m3u_text, custom_top_names=custom_top_names, output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup)
+        log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Custom playlist built")
         raw_approved_m3u = render_master_m3u(approved_channels, priority_names=custom_top_names)
         build_all_bd_ott_playlist(effective_m3u_text, output_path=ALL_BD_OTT_PLAYLIST_M3U, latency_lookup=latency_lookup, extra_m3u_texts=[new_m3u_text, raw_approved_m3u, clean_prev_m3u_text or prev_m3u_text])
+        log(f"T+{time.monotonic() - run_start_mono:.1f}s -> All BD OTT playlist built")
 
         reg_ok, reg_report = run_automated_regression_tests(allow_missing_last_good=not had_last_good)
+        log(f"T+{time.monotonic() - run_start_mono:.1f}s -> Regression tests finished (reg_ok={reg_ok})")
     except Exception:
         restore_published_state(pre_run_state)
         raise
