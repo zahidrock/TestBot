@@ -118,7 +118,7 @@ RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC",
 CONNECT_TIMEOUT = max(1.0, min(6.0, float(os.getenv("CONNECT_TIMEOUT", "1.8"))))
 READ_TIMEOUT = max(1.0, min(8.0, float(os.getenv("READ_TIMEOUT", "2.5"))))
 TOTAL_TIMEOUT = max(2.0, min(12.0, float(os.getenv("TOTAL_TIMEOUT", "4.0"))))
-MAX_PIPELINE_RUNTIME_SEC = max(120, min(1680, int(os.getenv("MAX_PIPELINE_RUNTIME_SEC", "1200"))))  # 20m guard
+MAX_PIPELINE_RUNTIME_SEC = max(120, min(1680, int(os.getenv("MAX_PIPELINE_RUNTIME_SEC", "1200"))))  # hard runtime budget; CI should set this
 MAX_RETRIES = max(0, min(3, int(os.getenv("MAX_RETRIES", "1"))))
 RETRY_CODES = {int(c) for c in os.getenv("RETRY_CODES", "429,502,503,504").split(",") if c.strip()}
 DEFAULT_MAX_WORKERS = max(4, min(50, int(os.getenv("UPDATE_WORKERS", "16"))))
@@ -4094,36 +4094,54 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     stage_reject_counts: Dict[str, int] = {}
 
     if probe_slice and not ARGS.generate_only:
-        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-            fmap = {}
+        # Reserve ~20% of remaining budget for playlist render / rollback / regression.
+        verify_deadline = min(deadline_mono, run_start_mono + max(60.0, MAX_PIPELINE_RUNTIME_SEC * 0.80))
+        pool = ThreadPoolExecutor(max_workers=MAX_WORKERS)
+        fmap = {}
+        try:
             for item in probe_slice:
-                if time.monotonic() >= deadline_mono:
+                if time.monotonic() >= verify_deadline:
                     log(f"Runtime guard reached ({MAX_PIPELINE_RUNTIME_SEC}s); stopping new task submissions.")
                     break
                 u_item = item.get("url", "")
                 if not u_item or u_item in fmap.values():
                     continue
                 norm_url = normalize_url_for_dedup(u_item)
-                if norm_url and is_url_in_cooldown(norm_url, cooldown_sec=VERIFIED_POOL_TTL_SEC, force=bool(getattr(ARGS, "force", False)), cache_snapshot=verified_pool):
+                if norm_url and is_url_in_cooldown(
+                    norm_url,
+                    cooldown_sec=VERIFIED_POOL_TTL_SEC,
+                    force=bool(getattr(ARGS, "force", False)),
+                    cache_snapshot=verified_pool,
+                ):
                     continue
                 fmap[pool.submit(evaluate_candidate_pipeline, item, stream_stats)] = u_item
 
-            rem_total = max(0.5, deadline_mono - time.monotonic())
+            rem_total = max(0.5, verify_deadline - time.monotonic())
             try:
                 for fut in as_completed(fmap, timeout=rem_total):
                     u = fmap[fut]
-                    rem_item = max(0.1, deadline_mono - time.monotonic())
+                    rem_item = max(0.1, verify_deadline - time.monotonic())
                     try:
-                        pipeline_results[u] = fut.result(timeout=min(10.0, rem_item))
+                        pipeline_results[u] = fut.result(timeout=min(8.0, rem_item))
                     except FuturesTimeoutError:
                         pipeline_results[u] = (False, None, "stage_accessibility:future_timeout")
                     except Exception as exc:
                         pipeline_results[u] = (False, None, f"pipeline_error:{type(exc).__name__}")
-                    if time.monotonic() >= deadline_mono:
-                        log("Runtime guard reached while draining futures; proceeding to save state & playlists.")
+                    if time.monotonic() >= verify_deadline:
+                        log("Runtime guard reached while draining futures; cancelling remaining tasks.")
                         break
             except FuturesTimeoutError:
-                log("Batch verification deadline reached; proceeding with completed results.")
+                log("Batch verification deadline reached; cancelling remaining tasks.")
+        finally:
+            # Critical: do NOT wait for slow in-flight HTTP probes (prevents CI job timeout).
+            try:
+                pool.shutdown(wait=False, cancel_futures=True)
+            except TypeError:
+                # Python < 3.9 fallback
+                pool.shutdown(wait=False)
+            pending = [f for f in fmap if not f.done()]
+            if pending:
+                log(f"Cancelled/abandoned {len(pending)} in-flight verification task(s) after deadline.")
 
     approved_channels: List[Dict[str, Any]] = []
     allowed_channels: List[Dict[str, Any]] = []
@@ -4267,6 +4285,9 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     if _json_changed(SOURCE_HEALTH_JSON, health_report):
         atomic_write_json(SOURCE_HEALTH_JSON, health_report)
 
+    elapsed = time.monotonic() - run_start_mono
+    log(f"Post-verify phase starting (elapsed={elapsed:.1f}s / budget={MAX_PIPELINE_RUNTIME_SEC}s); approved={len(final_approved)}")
+
     create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
     new_m3u_text = render_master_m3u(final_approved, priority_names=custom_top_names)
     clean_prev_m3u_text = sanitize_m3u_text(prev_m3u_text, priority_names=custom_top_names) if prev_m3u_text else ""
@@ -4301,11 +4322,15 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
             active_base_m3u = new_m3u_text
 
     build_custom_priority_playlist(active_base_m3u, custom_top_names=custom_top_names, output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup)
+    log(f"Custom playlist built (elapsed={time.monotonic() - run_start_mono:.1f}s)")
+
     extra_bd_sources: List[str] = [p.read_text(encoding="utf-8", errors="ignore") for p in (LAST_GOOD_PLAYLIST_M3U, DISCOVERED_IMPORTED_M3U) if p.exists()]
     build_all_bd_ott_playlist(active_base_m3u, output_path=ALL_BD_OTT_PLAYLIST_M3U, dedup_by_name=True, latency_lookup=latency_lookup, extra_m3u_texts=extra_bd_sources)
+    log(f"BD OTT playlist built (elapsed={time.monotonic() - run_start_mono:.1f}s)")
 
     reg_passed, reg_report = run_automated_regression_tests(allow_missing_last_good=not had_last_good)
     log(f"Automated Regression Tests -> passed={reg_passed}, details={reg_report}")
+    log(f"Pipeline finished in {time.monotonic() - run_start_mono:.1f}s (budget={MAX_PIPELINE_RUNTIME_SEC}s)")
     if not reg_passed:
         log("REGRESSION FAILED -> restoring pre-run playlist files.")
         restore_published_state(pre_run_state)
