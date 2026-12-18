@@ -4296,5 +4296,50 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     return EXIT_OK if reg_passed else EXIT_REGRESSION_FAILED
 
 
+
+def prune_large_json_files(max_entries: int = 5000) -> Dict[str, int]:
+    """Prunes oversized JSON state files to prevent repository bloat."""
+    removed_counts: Dict[str, int] = {}
+    targets = [
+        (SOURCE_HISTORY_JSON, "streams"),
+        (VERIFY_STATE_JSON, "items"),
+    ]
+    for path, dict_key in targets:
+        if not path.exists():
+            continue
+        try:
+            data = load_json_dict(path)
+            if not isinstance(data, dict):
+                continue
+            mapping = data.get(dict_key)
+            if isinstance(mapping, dict) and len(mapping) > max_entries:
+                items = list(mapping.items())
+                items.sort(
+                    key=lambda kv: int((kv[1] or {}).get("last_checked", (kv[1] or {}).get("last_checked_at", 0)) if isinstance(kv[1], dict) else 0),
+                    reverse=True,
+                )
+                kept = dict(items[:max_entries])
+                removed_counts[path.name] = len(mapping) - len(kept)
+                data[dict_key] = kept
+                atomic_write_json(path, data, compact=True)
+        except Exception as exc:
+            log(f"prune_large_json_files error ({path.name}): {exc}")
+    if VERIFIED_POOL_JSON.exists():
+        try:
+            vpool = load_json_dict(VERIFIED_POOL_JSON)
+            if isinstance(vpool, dict) and len(vpool) > max_entries:
+                items = list(vpool.items())
+                items.sort(
+                    key=lambda kv: int((kv[1] or {}).get("last_verified", 0) if isinstance(kv[1], dict) else 0),
+                    reverse=True,
+                )
+                kept = dict(items[:max_entries])
+                removed_counts[VERIFIED_POOL_JSON.name] = len(vpool) - len(kept)
+                atomic_write_json(VERIFIED_POOL_JSON, kept, compact=True)
+        except Exception as exc:
+            log(f"prune_large_json_files error ({VERIFIED_POOL_JSON.name}): {exc}")
+    return removed_counts
+
+
 if __name__ == "__main__":
     raise SystemExit(run_auto_update())
