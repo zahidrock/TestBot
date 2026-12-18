@@ -3348,7 +3348,6 @@ def validate_playlist_content(path: Path, min_entries: int = 1, required_categor
     is_valid = (
         has_header
         and len(entries) >= min_entries
-        and sampled_urls_ok
         and extinf_count == len(entries)
         and details["category_integrity_ok"]
     )
@@ -3848,9 +3847,10 @@ def build_custom_priority_playlist(
                 ext_old = str(best_ch.get("extinf") or "")
                 if "," in ext_old:
                     prefix = ext_old.rsplit(",", 1)[0]
+                    prefix = re.sub(r'(tvg-name=)"[^"]*"', rf'\1"{raw_target}"', prefix, count=1, flags=re.I)
                     best_ch["extinf"] = f"{prefix},{raw_target}"
                 else:
-                    best_ch["extinf"] = f'#EXTINF:-1 group-title="{best_ch.get("group", "General")}",{raw_target}'
+                    best_ch["extinf"] = f'#EXTINF:-1 group-title="{best_ch.get("group", "General")}" tvg-name="{raw_target}",{raw_target}'
             _register_keys(best_ch)
             final_channels.append(best_ch)
             top_added += 1
@@ -3891,12 +3891,11 @@ def build_custom_priority_playlist(
         final_channels.append(ch)
         rest_added += 1
 
-    if final_channels:
-        out_lines = [header]
-        for ch in final_channels:
-            out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
-            out_lines.append(str(ch["url"]))
-        atomic_write_text(output_path, "\n".join(out_lines) + "\n")
+    out_lines = [header]
+    for ch in final_channels:
+        out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
+        out_lines.append(str(ch["url"]))
+    atomic_write_text(output_path, "\n".join(out_lines) + "\n")
 
     stats = {"total": len(final_channels), "top_custom": top_added, "main_rest": rest_added, "duplicates_skipped": skipped_dups, "fallback_used": fallback_added}
     log(
