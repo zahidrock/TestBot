@@ -45,8 +45,6 @@ http://c0.cdn.trinity-tv.net/stream/nh9u54a7sfnc2hwzxr2zwykwkqm43bgyyzsm68ybbbnj
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/chunklist_b2628000.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="sony movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Movies
 https://a-cdn.klowdtv.com/live1/smc_720p/playlist.m3u8
-#EXTINF:-1 group-title="Unclassified" tvg-id="action 24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Action 24
-http://actionlive.siliconweb.com/actionabr/actiontv/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="nickelodeon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Nickelodeon
 https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="nickelodeon" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="71.0" tvg-latency="3000" tvg-source="stored_backup_pool",Nickelodeon
@@ -1499,8 +1497,6 @@ https://s1.iptv-24.net/1496/index.m3u8
 https://live.msnetworks.net/a-sports/master.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="adventure sports network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Adventure Sports Network
 https://d1si3n1st4nkgb.cloudfront.net/10502/88826004/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88826004&ads.xumo_streamId=88826004&ads.channelId=88826004&ads.caid=adventuresportsnetworkitaly&ads.csid=samsungtvplus_it_adventuresportsnetworkit_ssai&ads._fw_coppa=0&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Sports,Sport,SE,SN&ads._fw_content_rating=tv-g&ads._fw_content_language=it&ads._fw_gdpr=1&ads.xumo_contentId=3894&ads.xumo_contentName=adventuresportsnetworkit&ads.xumo_providerId=3894&ads.xumo_providerName=adventuresportsnetworkit&ads.xumo_channelName=adventuresportsnetworkit&ads.tpcl=MIDROLL&ads.xumo_adsystem=mediatailor&ads.sfid=&ads.afid=&ads.xumo_platform=samsung&ads._fw_is_lat=%7BTARGETOPT%7D&ads._fw_us_privacy=1---&ads._fw_did=%7BPSID%7D&ads._fw_deviceMake=samsung&ads._fw_gdpr_consent=%7BTC_STRING%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.appName=%7BAPP_NAME%7D&ads._fw_app_store_url=%7BAPP_DOMAIN%7D&ads._fw_h_x_country=[H_X_COUNTRY]&ads.appVersion=[APP_VERSION]&ads._fw_device_model=[DEVICE_MODEL
-#EXTINF:-1 group-title="Sports" tvg-id="astrakhan ru sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Astrakhan RU Sport
-http://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="astrakhan sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Astrakhan Sport (Rusia)
 http://streaming.astrakhan.ru/astrakhanrusporthd/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="astro cricket" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Astro Cricket
@@ -1881,8 +1877,6 @@ https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
 https://tracetv-tracesportsstar-lgbr.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="trace sport stars geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Sport Stars (CH) Geo (Backup 2)
 https://trace-sportstars-lg-ch.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="trace sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Sports
-http://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="trace sports stars" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Sports Stars
 https://trace-sportstars-samsungnz.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="trace sports stars alt" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Sports Stars alt
@@ -2131,8 +2125,6 @@ https://6ac1df44090d4f089c8077fbff43f558.mediatailor.us-east-1.amazonaws.com/v1/
 https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8
 #EXTINF:-1 group-title="Informative" tvg-id="cgtn documentary china en" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",CGTN Documentary China EN
 https://english-livebkali.cgtn.com/live/doccgtn.m3u8
-#EXTINF:-1 group-title="Informative" tvg-id="cgtn documentary en" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",CGTN Documentary EN
-http://english-livebkali.cgtn.com/live/doccgtn.m3u8
 #EXTINF:-1 group-title="Informative" tvg-id="cgtn documentary audio china" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",CGTN Documentary TV audio 伴音 - China
 https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY-mp4a_128000_eng=20000.m3u8
 #EXTINF:-1 group-title="Informative" tvg-id="chaos on cam" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Chaos on Cam [SamsungTV]
@@ -2937,8 +2929,6 @@ https://cbsn-2.cbsnstream.cbsnews.com/out/v1/a6a897e8f4f74cfc896223dfd822482f/ma
 https://amd-mediator-eolq3tk4la-uk.a.run.app/cbs/map.m3u8?imafw__fw_us_privacy=1YNY&am.originUrl=https%3A%2F%2Fdai.google.com%2Flinear%2Fhls%2Fevent%2FogzLhRCkRbG3lFHHJwqaNw%2Fmaster.m3u8&imafw_csid=desktop_web&imafw__fw_did=&imafw__fw_is_lat=&imafw__fw_vcid2=&imafw__fw_app_bundle=&ua=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&width=1920&app_version=0.0.0&height=1080&ip_addr=187.14.239.54&page_url=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal
 #EXTINF:-1 group-title="English / News" tvg-id="cgtn news china en" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",CGTN News China EN
 https://english-livebkali.cgtn.com/live/encgtn.m3u8
-#EXTINF:-1 group-title="English / News" tvg-id="cgtn news en" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",CGTN News EN
-http://english-livebkali.cgtn.com/live/encgtn.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="cgtn news english" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",CGTN news english
 https://english-livebkali.cgtn.com/live/encgtn_0.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="news asia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Channel News Asia
@@ -2995,8 +2985,6 @@ https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8
 https://dwamdstream101.akamaized.net/hls/live/2015524/dwstream101/index.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="dw english" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DW English
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8?v=1
-#EXTINF:-1 group-title="English / News" tvg-id="dw europe" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",DW Europe
-http://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="dw noticias" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dw Noticias
 https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/stream01/streamPlaylist.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="dw asia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dw TV Asia
@@ -5239,8 +5227,6 @@ http://45.5.118.152:8000/play/a0eb/index.m3u8
 https://bc3b628e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9BZnJpY2FuTmV3c0VuZ2xpc2hfSExT/playlist.m3u8?ads.wurl_channel=1152&ads.wurl_name=AfricanNewsEnglish&ads.coppa=0&ads.device_id=e66ed8a7-d469-4013-9236-0c4d1a35f972&ads.dnt=0&ads.lmt=&ads.us_privacy=1YNN&ads.gdpr=0&ads.consent=&ads.app_name=Whale+TV%2B&ads.app_store=Browser&ads.url=&ads.device_make=&ads.device_model=&ads.tv_language=&ads.tv_vendor=&ads.brand_name=&ads.tv_model=&ads.language=&ads.gender=F%2CM&ads.age=18-20%2C21-24%2C25-29%2C30-34%2C35-39%2C40-44%2C45-49%2C50-54%2C55-59&ads.duration=&ads.content_producer_name=WURL_Euronews_Africanews&ads.content_custom_1_param=WURL&ads.rlaxx_session_id=&ads.height=&ads.width=&ads.rlaxx_iab_category=IAB1&ads.rlaxx_content_category=IAB12%2CIAB12-1%2CIAB12-2%2CIAB12-3&ads.rlaxx_genre=News&ads.rlaxx_rating=12%2B&ads.livestream=1&ads.max_ad_duration=30&ads.min_ad_duration=5&ads.tag_id=106465&ads.channel_number=0155&ads.placement=1&ads.autoplay=1&ads.mute=0&ads.skip=0
 #EXTINF:-1 group-title="English Entertainment" tvg-id="afrobeat" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Afrobeat
 https://stream.ecable.tv/afrobeats/index.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="afrobeats" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Afrobeats
-http://stream.ecable.tv/afrobeats/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="afroland" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AfroLandTV
 https://alt-al.otteravision.com/alt/al/al.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="after foot" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",After Foot TV
@@ -6491,8 +6477,6 @@ https://amg18477-mycode-amg18477c1-vizio-us-9644.playouts.now.amagi.tv/playlist.
 https://amg00514-noseybaxterllc-realnosey-cineverse-tqbpv.amagi.tv/playlist/amg00514-noseybaxterllc-realnosey-cineverse/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="justice central" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Justice Central.TV
 https://a-cdn.klowdtv.com/live2/justicecentral_720p/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="juvenal english" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Juvenal English
-http://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="k content by cj enm" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",K-Content by CJ ENM
 https://d2q0mzb9bm4w5z.cloudfront.net/68fee8e1_605a_437b_b968_244c3c0d5f24/hls/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="k24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",K24
@@ -7881,8 +7865,6 @@ https://addfd2a7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tapesh 2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Tapesh 2
 https://maxtvhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="tapesh" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Tapesh TV (US)
-http://iptv.tapesh.tv/tapesh/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tastemade" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Tastemade
 https://pb-rlo4if9lnjthw.akamaized.net/Tastemade.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="tattoo fixers" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Tattoo Fixers
