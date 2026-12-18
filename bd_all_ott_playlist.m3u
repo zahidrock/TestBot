@@ -1,163 +1,43 @@
 #EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"
-#EXTINF:-1 group-title="Bangladesh / News" tvg-id="jamuna" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8",Jamuna TV (Backup 1)
-https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / News" tvg-id="ekattor" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/EWDrV5Qskaeryhajhjhjh/index.m3u8",Ekattor TV (Backup 1)
-https://tvsen6.aynaott.com/EWDrV5Qskaeryhajhjhjh/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / News" tvg-id="dbc news" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8",DBC News (Backup 2)
-https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="deepto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Deepto TV
 https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="banglavision" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8",Bangla Vision
-https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="desh tv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/ryFkXfhmcgjfhfhfnf/index.m3u8",Desh TV (Backup 3)
-https://tvsen6.aynaott.com/ryFkXfhmcgjfhfhfnf/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="atn" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8",ATN Bangla (Backup 6)
-https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="boishakhi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/cvnhkyoetRtWZM57/index.m3u8",Boishakhi TV (Backup 2)
-https://tvsen6.aynaott.com/cvnhkyoetRtWZM57/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="bangla tv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8",Bangla TV
-https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="iqra" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",Iqra Bangla
-https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="kolkata" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/kolkatatv/tracks-v1a1/mono.ts.m3u8",kolkata TV (Backup 5)
-https://tvsen6.aynaott.com/kolkatatv/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 group-title="India / Entertainment" tvg-id="bollywood old" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://vods2.aynaott.com/hindimovies/tracks-v1a1/mono.ts.m3u8",Bollywood OLD
-https://vods2.aynaott.com/hindimovies/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="mono ts" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",Mono Ts
+https://tvsen3.aynaott.com/EuEy5mBW/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="duronto tv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Duronto TV
 https://tvsen5.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.fmp4.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen5.aynaott.com/cartoonnetwork/tracks-v1a1/mono.ts.m3u8",Cartoon Network (Backup 11)
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Cartoon Network
 https://tvsen5.aynaott.com/cartoonnetwork/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="t sports" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",T Sports
-https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="bbc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",BBC (Backup 10)
 https://tvsen1.aynaott.com/shn6jGTk/index.m3u8
-#EXTINF:-1 group-title="English / News" tvg-id="somoy news" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen5.aynaott.com/somoytv/tracks-v1a1/mono.m3u8",Somoy News TV
-https://tvsen5.aynaott.com/somoytv/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="n" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen5.aynaott.com/JHPxHAWonztVucyc4GzF/index.m3u8",NTV (Backup 4)
-https://tvsen5.aynaott.com/JHPxHAWonztVucyc4GzF/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="ekhon" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8",Ekhon TV (Backup 5)
-https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="sa" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8",Sa TV (Backup 4)
-https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="global" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/y0q9eFAuquAfgjxdfhdhh/index.m3u8",Global TV (Backup 10)
-https://tvsen6.aynaott.com/y0q9eFAuquAfgjxdfhdhh/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="nexus" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/xdfhdjhfjjxxdxfjfgj/index.m3u8",Nexus TV
-https://tvsen6.aynaott.com/xdfhdjhfjjxxdxfjfgj/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="r" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/rtv/tracks-v1a1/mono.ts.m3u8",RTV (Backup 10)
-https://tvsen6.aynaott.com/rtv/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="bijoy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8",Bijoy TV
-https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="9 volna" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/kajlsd57jnzxyo/index.m3u8",9 Volna
-https://tvsen6.aynaott.com/kajlsd57jnzxyo/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="drama 24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://vods2.aynaott.com/gseriesDrama/index.m3u8",Drama 24
-https://vods2.aynaott.com/gseriesDrama/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="g series drama" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8",G Series Drama
-https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="islam" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen1.aynaott.com/bB3A5dyq/index.m3u8",Islam TV
-https://tvsen1.aynaott.com/bB3A5dyq/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="kbsv 23 1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8",KBSV 23.1
-https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="national" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://tvsen5.aynaott.com/xV4jEfdbtundrhurntd/index.m3u8",National TV (Backup 3)
-https://tvsen5.aynaott.com/xV4jEfdbtundrhurntd/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="channel i" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/tracks-v1a1/mono.m3u8",Channel I
-https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="ekushey" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/index.m3u8",Ekushey TV
-http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/index.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="atn uk" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8",ATN Bangla UK (Backup 4)
-https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="1 kbr" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel1bd.stream/playlist.m3u8",1 KBR
-http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel1bd.stream/playlist.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="prime" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/primetv.stream/tracks-v1a1/mono.m3u8",Prime
-https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/primetv.stream/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Bangladesh / News" tvg-id="independent tv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/independent_tv.m3u8",Independent TV
-https://drk6xq0vhn.gpcdn.net/hls/independent_tv.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="zee" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Zee Bangla (Backup 1)
 https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="maasranga" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://nkafmbewiff.gpcdn.net/tile_4/master.m3u8",Maasranga TV (Backup 1)
-https://nkafmbewiff.gpcdn.net/tile_4/master.m3u8
-#EXTINF:-1 group-title="Bangladesh / Movies" tvg-id="movie" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/movie_bangla.m3u8",Movie Bangla (Backup 2)
-https://drk6xq0vhn.gpcdn.net/hls/movie_bangla.m3u8
 #EXTINF:-1 group-title="India / Hindi Movies" tvg-id="sony max" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Sony Max (Backup 1)
 https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s.m3u8
 #EXTINF:-1 group-title="India / Hindi Movies" tvg-id="zee cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Zee Bangla Cinema
 https://drk6xq0vhn.gpcdn.net/hls/zee_cinema_hd_t4tm1xp7lv5fd9z.m3u8
 #EXTINF:-1 group-title="India / Hindi Music" tvg-id="zing" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Zing!
 https://drk6xq0vhn.gpcdn.net/hls/zing_r2wp8mv4kq1yt6m.m3u8
-#EXTINF:-1 group-title="India / Entertainment" tvg-id="sony max 2" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/sony_max_2_h2gn8bv4sk6tp9m.m3u8",Sony Max 2 (Backup 3)
-https://drk6xq0vhn.gpcdn.net/hls/sony_max_2_h2gn8bv4sk6tp9m.m3u8
-#EXTINF:-1 group-title="India / Entertainment" tvg-id="zee action" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/zee_action_y1kb7mn3xd8vr5w.m3u8",Zee Action (Backup 2)
-https://drk6xq0vhn.gpcdn.net/hls/zee_action_y1kb7mn3xd8vr5w.m3u8
-#EXTINF:-1 group-title="India / Entertainment" tvg-id="b4u music" tvg-quality="STD" tvg-role="backup-5" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/b4u_music.m3u8",B4U Music (Backup 5)
-https://drk6xq0vhn.gpcdn.net/hls/b4u_music.m3u8
-#EXTINF:-1 group-title="India / Entertainment" tvg-id="sony aath" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8",Sony Aath (Backup 1)
-https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="sony pix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Pix
+#EXTINF:-1 group-title="English / Movies" tvg-id="sony pix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1186" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8",Sony Pix
 https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="sony ten 5" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1080" tvg-source="playlist.last_good.m3u",Sony Ten 5
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="eurosport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Eurosport
 https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="sony ten 5" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Ten 5
-https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="dw asia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dw TV Asia
 https://drk6xq0vhn.gpcdn.net/hls/dw_tv_asia.m3u8
-#EXTINF:-1 group-title="English / News" tvg-id="al jazeera" tvg-quality="STD" tvg-role="backup-2" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://j6nfugukcl.gpcdn.net/tile_7/master.m3u8",Al Jazeera (Backup 3)
-https://j6nfugukcl.gpcdn.net/tile_7/master.m3u8
-#EXTINF:-1 group-title="English / News" tvg-id="euro news" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/euro_news.m3u8",Euro News
-https://drk6xq0vhn.gpcdn.net/hls/euro_news.m3u8
 #EXTINF:-1 group-title="India" tvg-id="sony sab" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony SAB
 https://drk6xq0vhn.gpcdn.net/hls/sony_sab_b3rt8lp1kx9fm6y.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="kbs world" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",KBS World
 https://drk6xq0vhn.gpcdn.net/hls/kbs_world.m3u8
 #EXTINF:-1 group-title="India" tvg-id="zee anmol" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Zee Anmol
 https://drk6xq0vhn.gpcdn.net/hls/zee_anmol_h8tq4lm2rv6wz1p.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="mohona" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/mohona_tv.m3u8",Mohona TV (Backup 1)
-https://drk6xq0vhn.gpcdn.net/hls/mohona_tv.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="asian" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8",Asian TV
-https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="rajdhani" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/rajdhani_tv.m3u8",Rajdhani TV (Backup 1)
-https://drk6xq0vhn.gpcdn.net/hls/rajdhani_tv.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="and picture" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/and_pictures_hd_c9wk5vb2rp8my3t.m3u8",And Picture
-https://drk6xq0vhn.gpcdn.net/hls/and_pictures_hd_c9wk5vb2rp8my3t.m3u8
-#EXTINF:-1 group-title="India" tvg-id="and" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/and_tv_hd_s6vz2lp9tw5nm3k.m3u8",And TV
-https://drk6xq0vhn.gpcdn.net/hls/and_tv_hd_s6vz2lp9tw5nm3k.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="b national" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://nkafmbewiff.gpcdn.net/tile_2/master.m3u8",BTV National
-https://nkafmbewiff.gpcdn.net/tile_2/master.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="id" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/id_hd.m3u8",ID
-https://drk6xq0vhn.gpcdn.net/hls/id_hd.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="islamic" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/islamic_tv.m3u8",Islamic TV
-https://drk6xq0vhn.gpcdn.net/hls/islamic_tv.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="lotus macau" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/lotus_macau_hd.m3u8",Lotus Macau
-https://drk6xq0vhn.gpcdn.net/hls/lotus_macau_hd.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="manifest" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://vhx9nfhlsy.gpcdn.net/transcoded/2025/07/13/1052221/1/3/1835/manifest.m3u8",Manifest
-https://vhx9nfhlsy.gpcdn.net/transcoded/2025/07/13/1052221/1/3/1835/manifest.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="program promo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://7lsc33jopp.gpcdn.net/bpk-tv/1720/output/index.m3u8",Program Promo
-https://7lsc33jopp.gpcdn.net/bpk-tv/1720/output/index.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="rtr planeta" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/rtr_planeta.m3u8",RTR-Planeta
-https://drk6xq0vhn.gpcdn.net/hls/rtr_planeta.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="sony entertainmaint" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8",Sony Entertainmaint SD
-https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8
-#EXTINF:-1 group-title="India" tvg-id="sony entertainment" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8",Sony Entertainment (Backup 2)
-https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="locale du choletais" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/tlc_hd.m3u8",Television Locale du Choletais
-https://drk6xq0vhn.gpcdn.net/hls/tlc_hd.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="turbo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/discovery_turbo.m3u8",Turbo
-https://drk6xq0vhn.gpcdn.net/hls/discovery_turbo.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="tv5 monde" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://drk6xq0vhn.gpcdn.net/hls/tv5_monde.m3u8",TV5 Monde
-https://drk6xq0vhn.gpcdn.net/hls/tv5_monde.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="plus" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://live-stream.utkalbongo.com/hls/livebanglatvstream.m3u8",Bangla Plus (Backup 5)
-https://live-stream.utkalbongo.com/hls/livebanglatvstream.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="sananda" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://live-stream.utkalbongo.com/utkalbongo/stream9/hls/sanandanewslive.m3u8",Sananda (Backup 2)
-https://live-stream.utkalbongo.com/utkalbongo/stream9/hls/sanandanewslive.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="fast sports f am" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="84.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Fast Sports FHD AM
+#EXTINF:-1 group-title="Sports" tvg-id="fast sports f am" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="675" tvg-source="http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/30199/index.m3u8",Fast Sports FHD AM
 http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/30199/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="kuwait sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Kuwait TV Sports
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="racer international" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="https://amg00378-mavtv-amg00378c3-sportstribal-emea-1325.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetworkint-sportstribalemea/playlist.m3u8",RACER International
-https://amg00378-mavtv-amg00378c3-sportstribal-emea-1325.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetworkint-sportstribalemea/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="sportsgrid" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",SportsGrid
 https://sportsgrid-klowdtv.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="sportsgrid geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sportsgrid (CA) Geo (Backup 1)
 https://sportsgrid-lg-ca.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="sportsnet one" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sportsnet One
 http://fortv.cc:8080/live/PsGv7bTEpB/b2MQgWBBxg/10247.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="matribhumi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="50.0" tvg-latency="999999" tvg-source="http://27.124.71.27/T-Sports/index.m3u8",Matribhumi TV
-http://27.124.71.27/T-Sports/index.m3u8
