@@ -286,10 +286,30 @@ jobs:
             echo "Deferring git commit to downstream update job to avoid push conflict."
             exit 0
           fi
-          bash .github/scripts/commit_push.sh \
-            "chore(discovery): rotate sources and update discovery state [skip ci]" \
-            discovered_imported.m3u synthesized_verified_streams.txt \
-            mined_scraper_patterns.json domain_headers.json
+
+          shopt -s nullglob
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for f in discovered_imported.m3u synthesized_verified_streams.txt mined_scraper_patterns.json domain_headers.json; do
+            [ -e "$f" ] && git add -- "$f"
+          done
+
+          if git diff --cached --quiet; then
+            echo "No discovery state changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(discovery): rotate sources and update discovery state [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD; then
+              echo "Pushed discovery state on attempt $attempt."
+              exit 0
+            fi
+            echo "Push failed on attempt $attempt; rebasing and retrying..."
+            git pull --rebase --autostash origin HEAD || true
+          done
+          exit 1
 
   verify_and_update:
     name: Verify Batch Streams & Update Playlists
@@ -374,8 +394,9 @@ jobs:
         continue-on-error: false
         timeout-minutes: 15
         env:
-          BATCH_SIZE: "150"
-          MAX_PIPELINE_RUNTIME_SEC: "600"
+          BATCH_SIZE: ${{ env.BATCH_SIZE }}
+          MAX_VERIFY_STREAMS: ${{ env.MAX_VERIFY_STREAMS }}
+          MAX_PIPELINE_RUNTIME_SEC: ${{ env.MAX_PIPELINE_RUNTIME_SEC }}
         run: |-
           python auto_update.py
           python - <<'PY'
@@ -435,7 +456,7 @@ jobs:
           if hasattr(auto_update, "prune_large_json_files"):
               removed = auto_update.prune_large_json_files()
               for fname, count in removed.items():
-                  print(f'Pruned {fname}: removed {count} entries')
+                  print(f"Pruned {fname}: removed {count} entries")
           else:
               print("prune_large_json_files not present; skipping.")
           PY
@@ -449,14 +470,37 @@ jobs:
         if: steps.bot.outcome == 'success'
         run: |-
           shopt -s nullglob
-          bash .github/scripts/commit_push.sh \
-            "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]" \
-            playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u \
-            discovered_imported.m3u synthesized_verified_streams.txt \
-            mined_scraper_patterns.json domain_headers.json \
-            dashboard.md README.md verify_state.json verified_pool.json \
-            performance_dashboard.json performance_history.json \
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          targets=(
+            playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u
+            discovered_imported.m3u synthesized_verified_streams.txt
+            mined_scraper_patterns.json domain_headers.json
+            dashboard.md README.md verify_state.json verified_pool.json
+            performance_dashboard.json performance_history.json
             *.db *.sqlite *.sqlite3
+          )
+
+          for f in "${targets[@]}"; do
+            [ -e "$f" ] && git add -- "$f"
+          done
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD; then
+              echo "Pushed playlist & state updates on attempt $attempt."
+              exit 0
+            fi
+            echo "Push failed on attempt $attempt; rebasing and retrying..."
+            git pull --rebase --autostash origin HEAD || true
+          done
+          exit 1
 
   generate_reports:
     name: Generate Reports from Verified Cache
@@ -556,6 +600,26 @@ jobs:
       - name: Commit generated reports
         if: steps.generator.outcome == 'success'
         run: |-
-          bash .github/scripts/commit_push.sh \
-            "chore(iptv): generate reports from verified cache [skip ci]" \
-            dashboard.md synthesized_verified_streams.txt
+          shopt -s nullglob
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for f in dashboard.md synthesized_verified_streams.txt; do
+            [ -e "$f" ] && git add -- "$f"
+          done
+
+          if git diff --cached --quiet; then
+            echo "No generated report changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(iptv): generate reports from verified cache [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD; then
+              echo "Pushed generated reports on attempt $attempt."
+              exit 0
+            fi
+            echo "Push failed on attempt $attempt; rebasing and retrying..."
+            git pull --rebase --autostash origin HEAD || true
+          done
+          exit 1
