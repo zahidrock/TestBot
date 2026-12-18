@@ -357,12 +357,12 @@ def log(msg: str) -> None:
 
 
 def _json_changed(path: Path, new_payload: Dict[str, Any], compact: bool = False) -> bool:
+    if not path.exists():
+        return True
     existing = load_json_dict(path)
-    indent = None if compact else 2
-    seps = (",", ":") if compact else None
-    new_text = json.dumps(new_payload, ensure_ascii=False, indent=indent, separators=seps)
-    old_text = json.dumps(existing, ensure_ascii=False, indent=indent, separators=seps) if isinstance(existing, dict) else ""
-    return new_text != old_text
+    if not isinstance(existing, dict):
+        return True
+    return existing != new_payload
 
 
 def normalize_url(url: str) -> str:
@@ -392,8 +392,15 @@ def format_utc_timestamp(ts: int) -> str:
 def atomic_write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
-    tmp_path.write_text(content, encoding="utf-8")
-    os.replace(tmp_path, path)
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except Exception:
+                pass
 
 
 def atomic_write_bytes(path: Path, data: bytes) -> None:
@@ -2185,7 +2192,7 @@ def partition_sources_by_schedule(
     deduplicated_due_probes: List[Tuple[int, str]] = []
     for score, url in due_probes:
         norm = normalize_url_for_dedup(url)
-        if not norm or is_url_in_cooldown(norm, cooldown_sec=STALE_SOURCE_AGE_SEC, force=ARGS.force, cache_snapshot=verified_cache_snapshot) or norm in seen_norm:
+        if not norm or is_url_in_cooldown(norm, cooldown_sec=STALE_SOURCE_AGE_SEC, force=bool(getattr(ARGS, "force", False)), cache_snapshot=verified_cache_snapshot) or norm in seen_norm:
             continue
         seen_norm.add(norm)
         deduplicated_due_probes.append((score, url))
@@ -3465,7 +3472,14 @@ def normalize_url_key(url: str) -> str:
     parsed = safe_urlparse(u)
     if not parsed:
         return u.lower()
-    return urllib.parse.urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), re.sub(r"/+", "/", parsed.path), "", parsed.query, ""))
+    scheme = "https" if parsed.scheme.lower() == "http" else parsed.scheme.lower()
+    host = (parsed.hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    port = parsed.port
+    netloc = f"{host}:{port}" if port and not ((scheme == "https" and port == 443) or (scheme == "http" and port == 80)) else host
+    clean_path = re.sub(r"/+", "/", parsed.path or "/")
+    return urllib.parse.urlunparse((scheme, netloc, clean_path, "", parsed.query, ""))
 
 
 def parse_m3u_to_channel_dicts(m3u_text: str, latency_lookup: Optional[Dict[str, int]] = None) -> Tuple[str, List[Dict[str, Any]]]:
@@ -3589,7 +3603,11 @@ def load_custom_channel_specs(
                 if nm:
                     raw_entries.append((nm, fb))
         elif json_path.exists():
-            data = json.loads(json_path.read_text(encoding="utf-8-sig"))
+            try:
+                data = json.loads(json_path.read_text(encoding="utf-8-sig"))
+            except Exception as exc:
+                log(f"Failed reading {json_path}: {exc}")
+                data = {}
             candidates_list = data if isinstance(data, list) else (data.get("custom_channels") or data.get("top_channels") or data.get("channels") or [])
             for row in candidates_list:
                 if isinstance(row, dict):
@@ -3851,7 +3869,7 @@ def build_custom_priority_playlist(
                         "norm_name": normalize_channel_key(raw_target), "core_name": normalize_core_channel_key(raw_target),
                         "group": fb_group, "url": valid_fb, "norm_url": fb_norm_u,
                         "extinf": f'#EXTINF:-1 group-title="{fb_group}" tvg-quality="{fb_qual}" tvg-source="custom-fallback",{raw_target}',
-                        "latency_ms": int(latency_lookup.get(valid_fb, latency_lookup.get(fb_norm_u, 999999)) if latency_lookup else 999999),
+                        "latency_ms": int(latency_lookup.get(valid_fb, latency_lookup.get(fb_norm_u, 999999)) if isinstance(latency_lookup, dict) else 999999),
                         "rank_score": 50.0,
                     }
                     _register_keys(fb_entry)
@@ -4076,7 +4094,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     pipeline_results: Dict[str, Tuple[bool, Optional[Dict[str, Any]], str]] = {}
     stage_reject_counts: Dict[str, int] = {}
 
-    if probe_slice:
+    if probe_slice and not ARGS.generate_only:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             fmap = {}
             for item in probe_slice:
@@ -4087,7 +4105,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
                 if not u_item or u_item in fmap.values():
                     continue
                 norm_url = normalize_url_for_dedup(u_item)
-                if norm_url and is_url_in_cooldown(norm_url, cooldown_sec=VERIFIED_POOL_TTL_SEC, force=ARGS.force, cache_snapshot=verified_pool):
+                if norm_url and is_url_in_cooldown(norm_url, cooldown_sec=VERIFIED_POOL_TTL_SEC, force=bool(getattr(ARGS, "force", False)), cache_snapshot=verified_pool):
                     continue
                 fmap[pool.submit(evaluate_candidate_pipeline, item, stream_stats)] = u_item
 
@@ -4292,6 +4310,9 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     if not reg_passed:
         log("REGRESSION FAILED -> restoring pre-run playlist files.")
         restore_published_state(pre_run_state)
+    pruned = prune_large_json_files()
+    if pruned:
+        log(f"Pruned oversized JSON state files: {pruned}")
     emit_ci_status(reg_passed, reg_report)
     return EXIT_OK if reg_passed else EXIT_REGRESSION_FAILED
 
