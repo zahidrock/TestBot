@@ -231,7 +231,27 @@ def main():
                         all_verified.append(vu)
         summ = db.summary()
         db.record_run(summ["sources_discovered_total"], summ["stream_urls_extracted_latest"], len(all_verified), revived_count)
-        Path("synthesized_verified_streams.txt").write_text("\n".join(all_verified) + ("\n" if all_verified else ""), encoding="utf-8")
+        output_path = Path("synthesized_verified_streams.txt")
+        previous_verified = []
+        if output_path.exists():
+            try:
+                previous_verified = [
+                    line.strip() for line in output_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+                    if line.strip().startswith(("http://", "https://"))
+                ]
+            except OSError as exc:
+                log(f"[SynthesizedScraper] Warning: could not read previous verified stream file: {exc}")
+
+        # Keep previously verified URLs when a temporary source outage yields zero new streams.
+        merged_verified = list(dict.fromkeys(previous_verified + all_verified))
+        if merged_verified:
+            tmp_path = output_path.with_name(output_path.name + ".tmp")
+            tmp_path.write_text("\n".join(merged_verified) + "\n", encoding="utf-8")
+            tmp_path.replace(output_path)
+        elif not output_path.exists():
+            output_path.write_text("", encoding="utf-8")
+        else:
+            log("[SynthesizedScraper] No new verified streams; preserving previous verified stream file.")
         ver_cnt = len(all_verified)
         h_cnt = summ["healthy_sources_count"]
         t_cnt = summ["sources_discovered_total"]
