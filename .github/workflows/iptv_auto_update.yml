@@ -545,7 +545,7 @@ jobs:
   generate_reports:
     name: Generate Reports from Verified Cache
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     needs: discover
     if: >-
       always() && !cancelled() &&
@@ -607,9 +607,10 @@ jobs:
       - name: Run generate-only mode (skip verification, use verified cache)
         id: generator
         continue-on-error: false
-        timeout-minutes: 15
+        timeout-minutes: 25
         env:
           GENERATE_ONLY: "true"
+          MAX_PIPELINE_RUNTIME_SEC: "1200"
         run: |-
           python auto_update.py --generate-only
           python - <<'PY'
