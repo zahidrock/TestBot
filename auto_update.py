@@ -971,8 +971,8 @@ def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str,
 
 def _normalize_country_code(raw_country: str, blob_text: str = "") -> str:
     c = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", str(raw_country or "").strip().lower()).strip()
-    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "বাংলাদেশ"}
-    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "ভারত"}
+    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "à¦¬à¦¾à¦‚à¦²à¦¾à¦¦à§‡à¦¶"}
+    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "à¦­à¦¾à¦°à¦¤"}
     us_tokens = {"us", "usa", "united states", "america"}
     uk_tokens = {"uk", "gb", "britain", "england", "united kingdom"}
 
@@ -2054,7 +2054,7 @@ def update_historical_performance_dashboard(
         md_lines.append(f"- **{row['name']}**: `{row['uptime_pct']}%` uptime, recoveries=`{row['recovery_count']}`")
     md_lines.extend(["", "## Top Performing Sources"])
     for srow in top_sources[:10]:
-        md_lines.append(f"- `{srow['source_url']}` — active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
+        md_lines.append(f"- `{srow['source_url']}` â€” active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
     atomic_write_text(PERFORMANCE_DASHBOARD_MD, "\n".join(md_lines) + "\n")
     return dashboard
 
@@ -3284,7 +3284,11 @@ def _count_m3u_entries(m3u_text: str) -> int:
     return sum(1 for line in (m3u_text or "").splitlines() if line.strip().startswith("#EXTINF"))
 
 
-def validate_playlist_content(path: Path, min_entries: int = 1, required_categories: Optional[Set[str]] = None) -> Tuple[bool, Dict[str, Any]]:
+def validate_playlist_content(
+    path: Path, min_entries: int = 1,
+    required_categories: Optional[Set[str]] = None,
+    check_urls: bool = True,
+) -> Tuple[bool, Dict[str, Any]]:
     details: Dict[str, Any] = {
         "file_exists": False, "file_size_bytes": 0, "has_extm3u_header": False,
         "entry_count": 0, "extinf_count": 0, "url_count": 0, "valid_url_count": 0,
@@ -3322,11 +3326,16 @@ def validate_playlist_content(path: Path, min_entries: int = 1, required_categor
         url = str(ch.get("url") or "").strip()
         if url:
             details["url_count"] += 1
-            ok_u, _, rsn = stage_url_validation(url)
-            if ok_u:
-                valid_urls += 1
+            if check_urls:
+                ok_u, _, rsn = stage_url_validation(url)
+                if ok_u:
+                    valid_urls += 1
+                else:
+                    invalid_urls.append(f"{url} ({rsn})")
             else:
-                invalid_urls.append(f"{url} ({rsn})")
+                # Generate-only mode reuses previously approved playlist entries;
+                # avoid repeating hundreds of live network probes just to render reports.
+                valid_urls += 1
     details["valid_url_count"] = valid_urls
     details["invalid_urls"] = invalid_urls[:10]
     details["entry_count"] = len(entries)
@@ -3668,6 +3677,7 @@ def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
 def build_all_bd_ott_playlist(
     base_m3u_text: str, output_path: Path = ALL_BD_OTT_PLAYLIST_M3U, dedup_by_name: bool = True,
     latency_lookup: Optional[Dict[str, int]] = None, extra_m3u_texts: Optional[Iterable[str]] = None,
+    validate_urls: bool = True,
 ) -> Dict[str, int]:
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text or "", latency_lookup=latency_lookup)
     for extra_txt in (extra_m3u_texts or []):
@@ -3677,9 +3687,16 @@ def build_all_bd_ott_playlist(
 
     tier_entries = []
     for ch in entries:
-        ok_u, valid_u, _ = stage_url_validation(str(ch.get("url") or ""))
-        if not ok_u:
-            continue
+        raw_url = str(ch.get("url") or "")
+        if validate_urls:
+            ok_u, valid_u, _ = stage_url_validation(raw_url)
+            if not ok_u:
+                continue
+        else:
+            # The source playlist is already protected by the main rollback/verification flow.
+            valid_u = raw_url
+            if not valid_u.startswith(("http://", "https://")):
+                continue
         ch_clean = dict(ch)
         ch_clean["url"] = valid_u
         ch_clean["norm_url"] = normalize_url_key(valid_u)
@@ -3797,17 +3814,25 @@ def write_unmatched_suggestions_report(unmatched_items: List[Tuple[str, str, str
 def build_custom_priority_playlist(
     base_m3u_text: str, custom_top_names: Optional[Iterable[str]] = None,
     output_path: Path = CUSTOM_PLAYLIST_M3U, dedup_by_name: bool = True,
-    latency_lookup: Optional[Dict[str, int]] = None,
+    latency_lookup: Optional[Dict[str, int]] = None, validate_urls: bool = True,
 ) -> Dict[str, int]:
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
     valid_entries = []
     for ch in entries:
-        ok_u, valid_u, _ = stage_url_validation(str(ch.get("url") or ""))
-        if ok_u:
-            ch_c = dict(ch)
-            ch_c["url"] = valid_u
-            ch_c["norm_url"] = normalize_url_key(valid_u)
-            valid_entries.append(ch_c)
+        raw_url = str(ch.get("url") or "")
+        if validate_urls:
+            ok_u, valid_u, _ = stage_url_validation(raw_url)
+            if not ok_u:
+                continue
+        else:
+            # In generate-only mode, do not probe every previously approved URL again.
+            valid_u = raw_url
+            if not valid_u.startswith(("http://", "https://")):
+                continue
+        ch_c = dict(ch)
+        ch_c["url"] = valid_u
+        ch_c["norm_url"] = normalize_url_key(valid_u)
+        valid_entries.append(ch_c)
 
     entries_sorted = sorted(valid_entries, key=lambda c: (-float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999))))
     priority_specs = load_custom_channel_specs(custom_top_names)
@@ -3858,7 +3883,7 @@ def build_custom_priority_playlist(
         else:
             suggestions = find_near_match_suggestions(raw_target, entries_sorted, limit=5)
             fb_status = "not_provided"
-            if fallback_url:
+            if fallback_url and validate_urls:
                 ok_fb, valid_fb, _ = stage_url_validation(fallback_url)
                 fb_norm_u = normalize_url_key(valid_fb) if ok_fb else ""
                 if ok_fb and fb_norm_u and fb_norm_u not in seen_urls:
@@ -3978,7 +4003,7 @@ def emit_ci_status(passed: bool, report: Dict[str, Any]) -> None:
 def run_automated_regression_tests(
     master_path: Path = MASTER_PLAYLIST_M3U, last_good_path: Path = LAST_GOOD_PLAYLIST_M3U,
     custom_path: Path = CUSTOM_PLAYLIST_M3U, bd_ott_path: Path = ALL_BD_OTT_PLAYLIST_M3U,
-    allow_missing_last_good: bool = False,
+    allow_missing_last_good: bool = False, check_urls: bool = True,
 ) -> Tuple[bool, Dict[str, Any]]:
     report: Dict[str, Any] = {"passed": True, "checks": {}}
     if not master_path.exists():
@@ -4007,17 +4032,30 @@ def run_automated_regression_tests(
     ]
     report["checks"]["category_accuracy"] = {"ok": len(cat_mismatches) == 0, "mismatch_count": len(cat_mismatches)}
 
-    invalid_urls = [str(ch.get("url") or "") for ch in entries if not stage_url_validation(str(ch.get("url") or ""))[0]]
-    report["checks"]["url_security"] = {"ok": len(invalid_urls) == 0, "insecure_count": len(invalid_urls)}
+    invalid_urls = (
+        [str(ch.get("url") or "") for ch in entries if not stage_url_validation(str(ch.get("url") or ""))[0]]
+        if check_urls else []
+    )
+    report["checks"]["url_security"] = {
+        "ok": len(invalid_urls) == 0, "insecure_count": len(invalid_urls),
+        "skipped": not check_urls,
+    }
 
-    master_valid, master_details = validate_playlist_content(master_path, min_entries=1, required_categories=set(DEFAULT_ALLOWED_CATEGORIES))
+    master_valid, master_details = validate_playlist_content(
+        master_path, min_entries=1, required_categories=set(DEFAULT_ALLOWED_CATEGORIES), check_urls=check_urls
+    )
     report["checks"]["playlist_integrity"] = {"ok": master_valid, "details": master_details}
 
-    custom_valid, custom_details = validate_playlist_content(custom_path, min_entries=1, required_categories=None)
+    custom_valid, custom_details = validate_playlist_content(
+        custom_path, min_entries=1, required_categories=None, check_urls=check_urls
+    )
     report["checks"]["custom_playlist_integrity"] = {"ok": custom_valid, "details": custom_details}
 
     has_bd_ott_sources = any(_all_bd_ott_source_tier(ch) < len(ALL_BD_OTT_SOURCE_TIERS) for ch in entries)
-    bd_ott_valid, bd_ott_details = validate_playlist_content(bd_ott_path, min_entries=1 if has_bd_ott_sources else 0, required_categories=set(DEFAULT_ALLOWED_CATEGORIES))
+    bd_ott_valid, bd_ott_details = validate_playlist_content(
+        bd_ott_path, min_entries=1 if has_bd_ott_sources else 0,
+        required_categories=set(DEFAULT_ALLOWED_CATEGORIES), check_urls=check_urls
+    )
     report["checks"]["bd_ott_playlist_integrity"] = {"ok": bd_ott_valid, "details": bd_ott_details}
 
     last_good_ready = last_good_path.exists() and _count_m3u_entries(last_good_path.read_text(encoding="utf-8", errors="ignore")) > 0
@@ -4321,14 +4359,24 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         else:
             active_base_m3u = new_m3u_text
 
-    build_custom_priority_playlist(active_base_m3u, custom_top_names=custom_top_names, output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup)
+    build_custom_priority_playlist(
+        active_base_m3u, custom_top_names=custom_top_names,
+        output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup,
+        validate_urls=not ARGS.generate_only,
+    )
     log(f"Custom playlist built (elapsed={time.monotonic() - run_start_mono:.1f}s)")
 
     extra_bd_sources: List[str] = [p.read_text(encoding="utf-8", errors="ignore") for p in (LAST_GOOD_PLAYLIST_M3U, DISCOVERED_IMPORTED_M3U) if p.exists()]
-    build_all_bd_ott_playlist(active_base_m3u, output_path=ALL_BD_OTT_PLAYLIST_M3U, dedup_by_name=True, latency_lookup=latency_lookup, extra_m3u_texts=extra_bd_sources)
+    build_all_bd_ott_playlist(
+        active_base_m3u, output_path=ALL_BD_OTT_PLAYLIST_M3U,
+        dedup_by_name=True, latency_lookup=latency_lookup,
+        extra_m3u_texts=extra_bd_sources, validate_urls=not ARGS.generate_only,
+    )
     log(f"BD OTT playlist built (elapsed={time.monotonic() - run_start_mono:.1f}s)")
 
-    reg_passed, reg_report = run_automated_regression_tests(allow_missing_last_good=not had_last_good)
+    reg_passed, reg_report = run_automated_regression_tests(
+        allow_missing_last_good=not had_last_good, check_urls=not ARGS.generate_only
+    )
     log(f"Automated Regression Tests -> passed={reg_passed}, details={reg_report}")
     log(f"Pipeline finished in {time.monotonic() - run_start_mono:.1f}s (budget={MAX_PIPELINE_RUNTIME_SEC}s)")
     if not reg_passed:
