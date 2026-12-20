@@ -1,62 +1,112 @@
-#!/usr/bin/env python3
-"""Merge output/aynaott_live.m3u into discovered_imported.m3u safely."""
+from __future__ import annotations
 
+import configparser
+import os
+import re
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent
 
-def parse_entries(path: Path):
-    entries = []
-    if not path.exists():
-        return entries
 
-    lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
-    i = 0
-    while i < len(lines):
-        line = lines[i].strip()
+def load_output_paths() -> tuple[Path, Path]:
+    cfg_path = ROOT / "config.ini"
+    m3u_rel = os.getenv("AYNAOTT_M3U_FILE", "").strip()
+    json_rel = os.getenv("AYNAOTT_JSON_FILE", "").strip()
+
+    if cfg_path.exists():
+        cp = configparser.ConfigParser()
+        cp.read(cfg_path, encoding="utf-8")
+        if not m3u_rel:
+            m3u_rel = cp.get("output", "m3u_file", fallback="aynaott_live.m3u").strip()
+        if not json_rel:
+            json_rel = cp.get("output", "json_file", fallback="aynaott_live.json").strip()
+
+    m3u_path = Path(m3u_rel or "aynaott_live.m3u")
+    json_path = Path(json_rel or "aynaott_live.json")
+    if not m3u_path.is_absolute():
+        m3u_path = ROOT / m3u_path
+    if not json_path.is_absolute():
+        json_path = ROOT / json_path
+    return m3u_path, json_path
+
+
+def resolve_source_m3u(configured_m3u: Path) -> Path | None:
+    candidates = [
+        configured_m3u,
+        ROOT / "aynaott_live.m3u",
+        ROOT / "output" / "aynaott_live.m3u",
+    ]
+    seen: set[Path] = set()
+    for cand in candidates:
+        resolved = cand.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        if cand.exists() and cand.is_file() and cand.stat().st_size > 0:
+            return cand
+    return None
+
+
+def parse_m3u_entries(text: str) -> list[tuple[str, str]]:
+    entries: list[tuple[str, str]] = []
+    lines = text.splitlines()
+    current_extinf: str | None = None
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
         if line.startswith("#EXTINF"):
-            extinf = lines[i].rstrip()
-            url = ""
-            j = i + 1
-            while j < len(lines):
-                cand = lines[j].strip()
-                if cand and not cand.startswith("#"):
-                    url = cand
-                    break
-                j += 1
-            if url:
-                entries.append((extinf, url))
-            i = j
-        i += 1
+            current_extinf = line
+        elif line.startswith("#"):
+            continue
+        else:
+            extinf = current_extinf or "#EXTINF:-1 group-title=\"Bangladesh TV\",AynaOTT Channel"
+            entries.append((extinf, line))
+            current_extinf = None
     return entries
 
 
-def main():
-    ayna_path = Path("output/aynaott_live.m3u")
-    imported_path = Path("discovered_imported.m3u")
+def normalize_url_key(url: str) -> str:
+    return re.sub(r"\s+", "", url.strip())
 
-    ayna_entries = parse_entries(ayna_path)
-    if not ayna_entries:
-        print("AynaOTT M3U empty or missing; skipping merge to protect existing state.")
+
+def main() -> int:
+    configured_m3u, _ = load_output_paths()
+    ayna_path = resolve_source_m3u(configured_m3u)
+    if ayna_path is None:
+        print("AynaOTT M3U not found or empty; skipping merge.")
         return 0
 
-    existing_entries = parse_entries(imported_path)
-    seen_urls = {url for _, url in existing_entries}
+    imported_path = ROOT / "discovered_imported.m3u"
+    existing_text = imported_path.read_text(encoding="utf-8", errors="ignore") if imported_path.exists() else ""
+    existing_entries = parse_m3u_entries(existing_text)
+    seen_urls = {normalize_url_key(url) for _, url in existing_entries}
 
+    ayna_entries = parse_m3u_entries(ayna_path.read_text(encoding="utf-8", errors="ignore"))
     added = 0
-    merged = list(existing_entries)
+    merged_entries = list(existing_entries)
+
     for extinf, url in ayna_entries:
-        if url not in seen_urls:
-            seen_urls.add(url)
-            merged.append((extinf, url))
-            added += 1
+        key = normalize_url_key(url)
+        if not key or key in seen_urls:
+            continue
+        seen_urls.add(key)
+        merged_entries.append((extinf, url))
+        added += 1
 
     out_lines = ["#EXTM3U"]
-    for extinf, url in merged:
+    for extinf, url in merged_entries:
         out_lines.append(extinf)
         out_lines.append(url)
 
-    imported_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8", newline="\n")
-    print(f"Merged AynaOTT into {imported_path}: added {added}, total {len(merged)}")
+    tmp_path = imported_path.with_suffix(".m3u.tmp")
+    tmp_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    os.replace(tmp_path, imported_path)
+
+    print(
+        f"Merged AynaOTT ({ayna_path.name}) into discovered_imported.m3u: "
+        f"added {added}, total {len(merged_entries)}"
+    )
     return 0
 
 
