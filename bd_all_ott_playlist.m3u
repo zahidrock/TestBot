@@ -19,10 +19,10 @@ https://drk6xq0vhn.gpcdn.net/hls/zee_cinema_hd_t4tm1xp7lv5fd9z.m3u8
 https://drk6xq0vhn.gpcdn.net/hls/zing_r2wp8mv4kq1yt6m.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="sony pix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Pix
 https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="sony ten 5" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Ten 5
-https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="eurosport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Eurosport
 https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="sony ten 5" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Ten 5
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="dw asia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Dw TV Asia
 https://drk6xq0vhn.gpcdn.net/hls/dw_tv_asia.m3u8
 #EXTINF:-1 group-title="India" tvg-id="sony sab" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony SAB
