@@ -4375,23 +4375,34 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         else:
             active_base_m3u = new_m3u_text
 
+    # Every URL in active_base_m3u has already passed the main verification
+    # pipeline or comes from the protected last-good playlist. Re-probing all
+    # ~4,000 entries here duplicates network work and can consume the CI timeout.
+    # Keep a cheap HTTP(S)-structure check in the renderers instead.
     build_custom_priority_playlist(
         active_base_m3u, custom_top_names=custom_top_names,
         output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup,
-        validate_urls=not ARGS.generate_only,
+        validate_urls=False,
     )
     log(f"Custom playlist built (elapsed={time.monotonic() - run_start_mono:.1f}s)")
 
-    extra_bd_sources: List[str] = [p.read_text(encoding="utf-8", errors="ignore") for p in (LAST_GOOD_PLAYLIST_M3U, DISCOVERED_IMPORTED_M3U) if p.exists()]
+    # Only reuse the protected last-good playlist as an additional source.
+    # DISCOVERED_IMPORTED_M3U may contain candidates not yet approved by the
+    # verifier, so it must not bypass verification by entering this output.
+    extra_bd_sources: List[str] = [
+        LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore")
+    ] if LAST_GOOD_PLAYLIST_M3U.exists() else []
     build_all_bd_ott_playlist(
         active_base_m3u, output_path=ALL_BD_OTT_PLAYLIST_M3U,
         dedup_by_name=True, latency_lookup=latency_lookup,
-        extra_m3u_texts=extra_bd_sources, validate_urls=not ARGS.generate_only,
+        extra_m3u_texts=extra_bd_sources, validate_urls=False,
     )
     log(f"BD OTT playlist built (elapsed={time.monotonic() - run_start_mono:.1f}s)")
 
+    # URL liveness/security checks were already performed during stream
+    # verification. Regression stage checks playlist structure and integrity.
     reg_passed, reg_report = run_automated_regression_tests(
-        allow_missing_last_good=not had_last_good, check_urls=not ARGS.generate_only
+        allow_missing_last_good=not had_last_good, check_urls=False
     )
     log(f"Automated Regression Tests -> passed={reg_passed}, details={reg_report}")
     log(f"Pipeline finished in {time.monotonic() - run_start_mono:.1f}s (budget={MAX_PIPELINE_RUNTIME_SEC}s)")
