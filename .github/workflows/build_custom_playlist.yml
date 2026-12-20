@@ -56,6 +56,7 @@ jobs:
           ALLOW_UNMATCHED_FALLBACK: ${{ inputs.allow_unmatched_fallback }}
         run: |-
           python - <<'PY'
+          import difflib
           import os
           import re
           from pathlib import Path
@@ -105,19 +106,24 @@ jobs:
 
           exact_map = {}
           norm_map = {}
+          candidate_names = []
+          candidate_norm_to_raw = {}
+
           for name, nkey, extinf, url in pool:
               el = name.lower().strip()
               if el and el not in exact_map:
                   exact_map[el] = (extinf, url)
               if nkey and nkey not in norm_map:
                   norm_map[nkey] = (extinf, url)
+                  candidate_norm_to_raw[nkey] = name
+              if name and name not in candidate_names:
+                  candidate_names.append(name)
 
           specs = []
           for raw in channels_path.read_text(encoding="utf-8", errors="ignore").splitlines():
               line = raw.strip()
               if not line or line.startswith("#"):
                   continue
-              # Support optional "1|Channel Name" or "1. Channel Name"
               cleaned = re.sub(r"^\s*\d+\s*[\|\.\:-]\s*", "", line).strip()
               if cleaned:
                   specs.append(cleaned)
@@ -128,6 +134,7 @@ jobs:
           out_lines = ["#EXTM3U"]
           matched = 0
           unmatched = []
+          suggestion_lines = []
 
           for idx, spec in enumerate(specs, start=1):
               key_exact = spec.lower().strip()
@@ -147,15 +154,58 @@ jobs:
                   matched += 1
               else:
                   unmatched.append(f"{idx}. {spec}")
+
+                  norm_matches = difflib.get_close_matches(
+                      key_norm or key_exact,
+                      list(norm_map.keys()),
+                      n=3,
+                      cutoff=0.45,
+                  )
+                  raw_matches = difflib.get_close_matches(
+                      spec,
+                      candidate_names,
+                      n=3,
+                      cutoff=0.45,
+                  )
+
+                  suggestions = []
+                  seen = set()
+                  for nk in norm_matches:
+                      raw_name = candidate_norm_to_raw.get(nk, nk)
+                      ratio = difflib.SequenceMatcher(None, key_norm or key_exact, nk).ratio()
+                      label = f"{raw_name} ({ratio:.2f})"
+                      if label not in seen:
+                          seen.add(label)
+                          suggestions.append(label)
+                  for rn in raw_matches:
+                      ratio = difflib.SequenceMatcher(None, key_exact, rn.lower()).ratio()
+                      label = f"{rn} ({ratio:.2f})"
+                      if label not in seen:
+                          seen.add(label)
+                          suggestions.append(label)
+
+                  if suggestions:
+                      suggestion_lines.append(f"{idx}. {spec} -> " + " | ".join(suggestions[:5]))
+                  else:
+                      suggestion_lines.append(f"{idx}. {spec} -> (no close match found)")
+
                   if allow_fallback:
                       out_lines.append(f'#EXTINF:-1 tvg-id="" group-title="Custom Unmatched",{spec}')
                       out_lines.append("https://0.0.0.0/unmatched.m3u8")
 
           output_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
-          Path("custom_unmatched.txt").write_text("\n".join(unmatched) + ("\n" if unmatched else ""), encoding="utf-8")
+          Path("custom_unmatched.txt").write_text(
+              "\n".join(unmatched) + ("\n" if unmatched else ""),
+              encoding="utf-8",
+          )
+          Path("custom_unmatched_suggestions.txt").write_text(
+              "\n".join(suggestion_lines) + ("\n" if suggestion_lines else ""),
+              encoding="utf-8",
+          )
 
           print(f"Specs: {len(specs)} | Matched: {matched} | Unmatched: {len(unmatched)}")
           print(f"Wrote {output_path} ({output_path.stat().st_size} bytes)")
+          print(f"Wrote custom_unmatched_suggestions.txt ({len(suggestion_lines)} lines)")
           PY
 
       - name: Commit and push custom playlist
@@ -172,7 +222,7 @@ jobs:
           fi
           git merge --abort 2>/dev/null || true
 
-          git add -- "$OUTPUT_FILE" custom_unmatched.txt 2>/dev/null || true
+          git add -- "$OUTPUT_FILE" custom_unmatched.txt custom_unmatched_suggestions.txt 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
@@ -199,7 +249,7 @@ jobs:
             else
               git rebase --abort 2>/dev/null || true
               git reset --soft origin/main
-              git add -- "$OUTPUT_FILE" custom_unmatched.txt 2>/dev/null || true
+              git add -- "$OUTPUT_FILE" custom_unmatched.txt custom_unmatched_suggestions.txt 2>/dev/null || true
               git diff --cached --quiet || git commit -m "chore(custom): rebuild ${OUTPUT_FILE} from custom_channels.txt [skip ci]"
             fi
             ATTEMPT=$((ATTEMPT + 1))
