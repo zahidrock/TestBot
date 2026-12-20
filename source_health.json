@@ -1,70 +1,70 @@
 {
-  "updated_at": 1797742021,
-  "updated_at_utc": "2026-12-20 04:47:01 UTC",
+  "updated_at": 1797745620,
+  "updated_at_utc": "2026-12-20 05:47:00 UTC",
   "stream_metrics": {
-    "updated_at_epoch": 1797742021,
-    "updated_at_utc": "2026-12-20 04:47:01 UTC",
-    "active_streams": 1328,
-    "unique_primary_channels": 1245,
-    "unique_channel_identities": 1245,
-    "unique_playable_stream_urls": 1328,
-    "verified_streams": 1328,
-    "recently_verified_streams": 145,
+    "updated_at_epoch": 1797745620,
+    "updated_at_utc": "2026-12-20 05:47:00 UTC",
+    "active_streams": 1386,
+    "unique_primary_channels": 1311,
+    "unique_channel_identities": 1311,
+    "unique_playable_stream_urls": 1386,
+    "verified_streams": 1386,
+    "recently_verified_streams": 288,
     "recently_verified_window_hours": 24.0,
-    "temporarily_unavailable_streams": 1,
-    "permanently_dead_streams": 2,
+    "temporarily_unavailable_streams": 6,
+    "permanently_dead_streams": 1,
     "drm_protected_streams": 0,
-    "auth_required_streams": 2,
+    "auth_required_streams": 0,
     "fast_premium_brand_streams": {
-      "verified_count": 292,
+      "verified_count": 325,
       "verification_criteria": "Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list",
-      "verified_at_epoch": 1797742021,
-      "verified_at_utc": "2026-12-20 04:47:01 UTC"
+      "verified_at_epoch": 1797745620,
+      "verified_at_utc": "2026-12-20 05:47:00 UTC"
     }
   },
   "channel_intelligence_summary": {
-    "unique_channel_identities": 296,
-    "active_channel_identities": 296,
-    "raw_verified_urls_grouped": 145,
-    "dedup_compression_ratio": 1.03
+    "unique_channel_identities": 435,
+    "active_channel_identities": 435,
+    "raw_verified_urls_grouped": 143,
+    "dedup_compression_ratio": 1.02
   },
   "rotation_summary": {
-    "retry_pending_due": 12,
+    "retry_pending_due": 25,
     "permanent_recovery_probes": 0,
     "deferred_temporary": 0,
     "skipped_permanent": 0,
-    "rotation_playlist_new": 50,
-    "rotation_playlist_retested_failed": 0,
-    "rotation_api_new": 41,
-    "rotation_api_retested_failed": 0,
-    "rotation_novel_domains": 16,
+    "rotation_playlist_new": 24,
+    "rotation_playlist_retested_failed": 11,
+    "rotation_api_new": 13,
+    "rotation_api_retested_failed": 3,
+    "rotation_novel_domains": 9,
     "rotation_stale_rechecked": 0,
-    "rotation_rotated_known": 9,
+    "rotation_rotated_known": 49,
     "fair_probe_limit": 1200,
-    "fair_probe_cut_candidates": 20435,
-    "fair_probe_sources_covered": 190,
-    "fair_probe_new_source_items": 564,
-    "fair_probe_carryover_items": 442
+    "fair_probe_cut_candidates": 20563,
+    "fair_probe_sources_covered": 179,
+    "fair_probe_new_source_items": 328,
+    "fair_probe_carryover_items": 456
   },
   "failure_management": {
-    "updated_at": 1797742021,
+    "updated_at": 1797745620,
     "counts": {
-      "healthy": 10947,
-      "temporary_failure": 15,
-      "retry_pending": 736,
-      "permanent_failure": 0,
-      "total_failed": 751
+      "healthy": 10968,
+      "temporary_failure": 23,
+      "retry_pending": 725,
+      "permanent_failure": 6,
+      "total_failed": 754
     },
     "recovery_stats": {
-      "total_recoveries": 4,
-      "recovered_from_temporary": 4,
+      "total_recoveries": 8,
+      "recovered_from_temporary": 8,
       "recovered_from_permanent": 0,
-      "last_recovery_at": 1797742021,
-      "last_recovered_source": "https://mumbai-edge.smartplaytv.in/AnjaliTV/index.m3u8"
+      "last_recovery_at": 1797745620,
+      "last_recovered_source": "https://freem3u.xyz/api/live/play.m3u8?vid=255"
     },
     "top_failure_reasons": {
-      "network_error": 654,
-      "http_404": 60,
+      "network_error": 653,
+      "http_404": 64,
       "http_403": 24,
       "http_401": 5,
       "http_509": 3,
@@ -74,78 +74,49 @@
     }
   },
   "channel_recovery": {
-    "active": 141,
-    "degraded_grace": 1104,
-    "pending": 3679,
-    "newly_queued": 63,
-    "recovered": 130,
-    "backups_promoted": 15
+    "active": 140,
+    "degraded_grace": 1170,
+    "pending": 3634,
+    "newly_queued": 74,
+    "recovered": 119,
+    "backups_promoted": 10
   },
   "summary": {
-    "discovered_candidates": 21635,
+    "discovered_candidates": 21763,
     "candidates_evaluated": 150,
-    "approved_channels": 145,
-    "post_recovery_channels": 1587,
-    "unique_canonical_channels": 1245,
-    "auto_corrected_categories": 15,
+    "approved_channels": 143,
+    "post_recovery_channels": 1646,
+    "unique_canonical_channels": 1311,
+    "auto_corrected_categories": 23,
     "rejection_breakdown": {
-      "stage_accessibility:http_404": 2,
-      "stage_accessibility:http_403": 2,
-      "stage_accessibility:network_unreachable": 1
+      "stage_accessibility:http_400": 2,
+      "stage_accessibility:blocked_content_type:text/html": 2,
+      "stage_accessibility:text_content_type:text/vnd.trolltech.linguist": 2,
+      "stage_accessibility:http_404": 1
     }
   },
   "sources": {
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/1280x720_2657600/index.m3u8": {
+    "https://live.stream.cdn.pamirtv.com/ptv/d0dbe915091d400bd8ee7f27f0791303.sdp/index.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 2,
-      "allowed_category_matches": 2,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://iptv-org.github.io/iptv/index.m3u": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 8763,
-      "playable_streams": 2,
-      "allowed_category_matches": 2,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b6295740bc5f37037f88b85fae6b53c4d60b962d2cdafec034682e5a5b9e0e5de3a25daa9daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af653d25054c60179cd4ef1af70e10a5a55c5e6218af7911535847/119/1280x720_2657600/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 2,
-      "allowed_category_matches": 2,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/1920x1080_5060000/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 2,
-      "allowed_category_matches": 2,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://iptv-org.github.io/iptv/categories/movies.m3u": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 777,
+      "extracted_urls": 8,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/1920x1080_4716800/index.m3u8": {
+    "http://103.135.253.32:8080/T-SPORTS-FULL-HD/tracks-v1a1/mono.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "network_error",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv/cgtn-fr-rakuten/playlist480p.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -155,17 +126,47 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b47a034ab95137547f88b85fae6b53c4d60b96777f8effc0373f74080bcc5908e7a15aa79daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566ae62349c8494743a840a05b32a82193751b1e3f31e26c3f840b3/68/1920x1080_4716800/index.m3u8": {
+    "http://152.237.230.18/live/testlivestream/testlivestream/31.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "http_404",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "permanent_failure",
+      "recovery_count": 0
+    },
+    "https://5ed325193d4e1.streamlock.net:444/LiveTV/KTVHD/chunklist.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
-      "extracted_urls": 10,
+      "extracted_urls": 8,
       "playable_streams": 2,
       "allowed_category_matches": 2,
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8": {
+    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/ts-eu-w1-n2/playlist/amg01329-otterainc-toongoggles-samsungau/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584c843eb02f5616b150235334d8ee44ac7704c49d038d7d7f96a9db623b2f590eca095eeda23cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee78abe5182bc213838519dea1e6651750d57611bfeb54c6534/3/640x360_1126400/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "network_error",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/ts-eu-w1-n2/playlist/amg01329-otterainc-toongoggles-samsungau/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584c843eb02f5616b150235334d8ee44ac7704c49d038d7d7f96a9db623b2f590eca095eeda23cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee78abe5182bc213838519dea1e6651750d57611bfeb54c6534/3/1280x720_3071200/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "network_error",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://afrafhls.wns.live/hls/stream.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -175,21 +176,51 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb543d19796c64899bd43e65cef043a3f97d1fde1d6988693eb5518975d1073184bdfad39112b12d148f57d667656b554477ba599e2054a08b28d308706312779d86b17dc9ea4a4bed855a352bb17a0e32af5844927c4c278abe545bd37ff12c0416ec0c6c0e66c0b80ba5714fc4815c8a627b8da8df7c3b7b5e0c985a5dedf35ef2a9830d7ff054704ad17abf1d2084907fac8a45ffd5804bfd07d732a457bfbacab9ad61a21b45ae9b7d8f1a064a3675d9a17496db54b5dbe00973fc236e2e963297205605ea7c0665632560cc487a9eeb2b6ec34aa06d32a9099b4ecb138262a908a0ee74a1c790f24d5b30a8c85a2e72eeb5e0c2c36462e626d7abe7c86b3c81ae4247119d2498033b289cf8fc1186e81c82f976d6e3274e6e80b24d8992bf86a0e1df1adc16cbc1f58a340d1b30534cd50bd0fd07be05d476bdd669481e2a60a8895ed089c95452361966e18660dea3df0efaad27e4274f336f154792b7344c9a/46/960x540_884000/index.m3u8": {
+    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/ts-eu-w1-n2/playlist/amg01329-otterainc-toongoggles-samsungau/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584c843eb02f5616b150235334d8ee44ac7704c49d038d7d7f96a9db623b2f590eca095eeda23cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee78abe5182bc213838519dea1e6651750d57611bfeb54c6534/3/960x540_1927200/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "network_error",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/ts-eu-w1-n2/playlist/amg01329-otterainc-toongoggles-samsungau/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779e67d5d12bf5e3c507f88b85fa96b53c4d60b96767f8dafc037687d095bcc5c55b1f10fa39daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af653a24054c55159cd4efa6bad071141224a07a3cf4dfee40518f/168/1280x720_3071200/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "network_error",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://iptv-org.github.io/iptv/categories/sports.m3u": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 1,
-      "allowed_category_matches": 1,
+      "extracted_urls": 537,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b47a034ab95137547f88b85fae6b53c4d60b96777f8effc0373f74080bcc5908e7a15aa79daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566ae62349c8494743a840a05b32a82193751b1e3f31e26c3f840b3/68/1280x720_2657600/index.m3u8": {
+    "http://mtv.sunplex.live/MAASRANGA-TV/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "http_404",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "permanent_failure",
+      "recovery_count": 0
+    },
+    "http://sad265724.sadrip.com/files/aa/VIRnwOW82DzsTPUrMw3nA9gEZ1Y9yqCwkFp.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
-      "extracted_urls": 10,
+      "extracted_urls": 1466,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
@@ -205,47 +236,17 @@
       "failure_state": "temporary_failure",
       "recovery_count": 0
     },
-    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb543d19796c678e9cd43e66d2ef49a6f97d1fde1d6988693eb5518975d1073184bdfad39112b12d148f57d667656b554477ba599e2054a08b28d308706312779d86b17dc9ea4a4bed855a352bb17a0e32af5844927c4c278abe545bd37ff1785c44bb5a3a0433c0b808fe254fc4815c8a627b8ba9d87c30285d5a980e55e6a456f2ad83357ff1540e6a8c79bf1d3295907cac8a45ffd5804be51ad821a54bc0b0d1b1e165e7a60db7646598522c4d3072898503f3833de49ef2e15eed10962477bf398ab3876594e11ab869272081d240ea01c19920ce4c38b5049741be31e0408706bde842acacf48a0c1179ecfc0a307ce0c9a984ee2d73a53ead9dbf893a3cb8e6047442fe68da09222cdfa89843ca9043d6952b97bb64187791c315dbaeb385eea28405c9769d89a7ce4f252406280b8848bae004994ef97dbbc5072e4c4727fccf0624e739dcf8da29ec6c29317480dc5fb02bc7a0aa426f59/153/1280x720_1599000/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://5e85d90130e77.streamlock.net/6010/ngrp:6010_all/chunklist_w1890510547_b1256000.m3u8": {
+    "http://103.190.133.68:1935/news21live/live/chunklist_w870394000.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
       "extracted_urls": 3,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/ts-eu-w1-n2/playlist/amg01329-otterainc-toongoggles-samsungau/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584c843eb02f5616b150235334d8ee44ac7704c49d038d7d7f96a9db623b2f590eca095eeda23cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee78abe5182bc213838519dea1e6651750d57611bfeb54c6534/3/960x540_1927200/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": false,
-      "feed_reason": "network_error",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "temporary_failure",
-      "recovery_count": 0
-    },
-    "https://iptv-org.github.io/iptv/categories/news.m3u": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 1084,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://stream.spicefmbd.com/stream.m3u8": {
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b6295740bc5f37037f88b85fae6b53c4d60b962d2cdafec034682e5a5b9e0e5de3a25daa9daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af653d25054c60179cd4ef1af70e10a5a55c5e6218af7911535847/119/1280x720_2657600/index.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -255,107 +256,147 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://200.189.113.201/hls/tve.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 7,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://abr.de1se01.v2beat.live/live/live6/chunks.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/140/640x360_1057680/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb543d19796c678e9cd43e66d2ef49a6f97d1fde1d6988693eb5518975d1073184bdfad39112b12d148f57d667656b554477ba599e2054a08b28d308706312779d86b17dc9ea4a4bed855a352bb17a0e32af5844927c4c278abe545bd37ff1215d46b80c3a5766c0b808fe254fc4815c8a6220deaed47c382c5f5d9b0e0ce7a75fa6ab83357ff1540e6a8c79bf1d3295907cac8a45ffd5804be51ad821a54bc0b0d1b1e165e7a60db7646598522c4d3072898503f3833de49ef2e15eed10962477bf398ab3876594e11ab869272081d240ea01c19920ce4c38b5049741be31e0408706bde842acacf48a0c1179ecfc0a307ce0c9a984ee2d73a53ead9dbf893a3cb8e6047442fe68da09222cdfa89843ca9043d6952b97bb64187791c315dbaeb385eea28405c9769d89a7ce4f252406280b8848bae004994ef97dbbc5072e4c4726f4ccb5a52e58968804d7cf2d09e73444686b65b31a839088cb/96/1280x720_3329040/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://account23.livebox.co.in/Mnsnewshls/live.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 12,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/640x360_871200/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://hz1.teleport.cc/HLS/HD.m3u8": {
+    "http://wms.shared.streamshow.it:1935/supertv/supertv/chunklist_w576569944.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
       "extracted_urls": 3,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://stream.pardesitv.online/pardesi/tracks-v1a1/mono.m3u8": {
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/1280x720_1599000/index.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
+      "extracted_urls": 27,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://ptuf.ridsys.in/riptv/live/GEMINI_TV/index.m3u8": {
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/640x360_1020800/index.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
-      "extracted_urls": 90,
+      "extracted_urls": 10,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/1920x1080_4716800/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/ts-eu-w1-n2/playlist/amg01329-otterainc-toongoggles-samsungau/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779e67d5d12bf5e3c507f88b85fa96b53c4d60b96767f8dafc037687d095bcc5c55b1f10fa39daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af653a24054c55159cd4efa6bad071141224a07a3cf4dfee40518f/168/1280x720_3071200/index.m3u8": {
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/156/1920x1080_2790000/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 24,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/1920x1080_5060000/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/140/1920x1080_6046040/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b6780016ed5f3e507f88b85fae6b53c4d60b9677218dfbc0653f2c5c09975559e3f35faa9daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392e054c12149cd4ef0898a8d2c3e370b12714c2da749b05f8/152/1920x1080_6046040/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/426x240_470800/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 2,
+      "allowed_category_matches": 2,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://tvsen5.aynaott.com/banglavision/index.m3u8": {
       "source_type": "playlist",
       "feed_ok": false,
-      "feed_reason": "network_error",
+      "feed_reason": "http_404",
       "extracted_urls": 0,
       "playable_streams": 0,
       "allowed_category_matches": 0,
-      "failure_state": "temporary_failure",
+      "failure_state": "permanent_failure",
       "recovery_count": 0
     },
-    "https://4kuhls.persiana.live/hls/stream.m3u8": {
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b47a034ab95137547f88b85fae6b53c4d60b96777f8effc0373f74080bcc5908e7a15aa79daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566ae62349c8494743a840a05b32a82193751b1e3f31e26c3f840b3/68/1920x1080_4716800/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://iptv-org.github.io/iptv/index.m3u": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 8763,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/469e66fc-bf14-4510-a26d-62cc0eb945f1/1.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 1,
+      "allowed_category_matches": 1,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/1280x720_2657600/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -365,7 +406,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/848x480_1249600/index.m3u8": {
+    "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -375,7 +416,17 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/1280x720_2657600/index.m3u8": {
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb543d19796c64899bd43e65cef043a3f97d1fde1d6988693eb5518975d1073184bdfad39112b12d148f57d667656b554477ba599e2054a08b28d308706312779d86b17dc9ea4a4bed855a352bb17a0e32af5844927c4c278abe545bd37ff12c0416ec0c6c0e66c0b80ba5714fc4815c8a627b8da8df7c3b7b5e0c985a5dedf35ef2a9830d7ff054704ad17abf1d2084907fac8a45ffd5804bfd07d732a457bfbacab9ad61a21b45ae9b7d8f1a064a3675d9a17496db54b5dbe00973fc236e2e963297205605ea7c0665632560cc487a9eeb2b6ec34aa06d32a9099b4ecb138262a908a0ee74a1c790f24d5b30a8c85a2e72eeb5e0c2c36462e626d7abe7c86b3c81ae4247119d2498033b289cf8fc1186e81c82f976d6e3274e6e80b24d8992bf86a0e1df1adc16cbc1f58a340d1b30534cd50bd0fd07be05d476bdd669481e2a60a8895ed089c95452361966e18660dea3df0efaad27e4274f336f154792b7344c9a/46/960x540_884000/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 27,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b47a034ab95137547f88b85fae6b53c4d60b96777f8effc0373f74080bcc5908e7a15aa79daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566ae62349c8494743a840a05b32a82193751b1e3f31e26c3f840b3/68/1280x720_2657600/index.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -385,7 +436,17 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/960x540_884000/index.m3u8": {
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/1280x720_3000800/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/140/848x480_1686360/index.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -405,17 +466,37 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/ts-eu-w1-n2/playlist/amg01329-otterainc-toongoggles-samsungau/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584c843eb02f5616b150235334d8ee44ac7704c49d038d7d7f96a9db623b2f590eca095eeda23cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee78abe5182bc213838519dea1e6651750d57611bfeb54c6534/3/640x360_1126400/index.m3u8": {
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/848x480_1249600/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 10,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/atnmusic.stream/playlist.m3u8": {
       "source_type": "playlist",
       "feed_ok": false,
-      "feed_reason": "network_error",
+      "feed_reason": "http_404",
       "extracted_urls": 0,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "temporary_failure",
       "recovery_count": 0
     },
-    "https://59ef525c24caa.streamlock.net/tvurbano/tvurbano/chunklist_w248233257.m3u8": {
+    "https://iptv-org.github.io/iptv/categories/movies.m3u": {
+      "source_type": "playlist",
+      "feed_ok": true,
+      "feed_reason": "feed_ok",
+      "extracted_urls": 777,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://5e85d90130e77.streamlock.net/6010/ngrp:6010_all/chunklist_w1890510547_b1256000.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -425,11 +506,21 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://acceso.mediosdecostarica.com:3569/live/punto9tvlive.m3u8": {
+    "http://mdstrm.com/live-stream-playlist/57b4dc126338448314449d0c.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "http_403",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://highmedia.livebox.co.in/HIGHNEWShls/LIVE.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
-      "extracted_urls": 20,
+      "extracted_urls": 12,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
@@ -445,67 +536,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://7.innovatestream.pe:19360/megatvjaen/megatvjaen.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 6,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb553d19796c648698d43d64d4ef41a7da2419fc087a8d6933fb4b926bc10f41edbdf0c8fd37b63619d70f96690c0257597edb689e3c5d92b92ffa2a6d380871999fac78df896151f087527f35b2781e419d5f4381670a3d8cba4d46d66bf73d514ab15e6b0533def00fad725bd8810bdd7e34daaadf63242c58099c085bb1a70ca0f6e13f26e248995588caa40f74cdb036bcc62bccd59606cf1dcf54d02eafe795ab4fc44fb4bb55dc12f03b195d581dd3e02bd7a1d5d1ab54d1068a5eee6f3e2c8e6fefc44aa7c4670931ddead9b075fa5cec8c378d69398101f264a93f9062a605a6ae1beefdfb977a1068ff84776829b5fde092a3630ceb32b2e2c8cd63709cc1117a6cc0799777786fdeae9d54a7cb0799bb26cae53b4d78f390439a8fbbccbae3da04cf73b8a09efd114b40761c78ef1fc5be68c822c977b8c471790aad255f31f87ce0cb28deae2ccbdc2bc85f56f9bb51f548/86/1280x720_3329040/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://iptv-org.github.io/iptv/languages/hin.m3u": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 337,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/320x180_212000/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b6780016ed5f3e507f88b85fae6b53c4d60b9677218dfbc0653f2c5c09975559e3f35faa9daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392e054c12149cd4ef0898a8d2c3e370b12714c2da749b05f8/152/1280x720_3329040/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/ts-eu-w1-n2/playlist/amg01329-otterainc-toongoggles-samsungau/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584c843eb02f5616b150235334d8ee44ac7704c49d038d7d7f96a9db623b2f590eca095eeda23cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee78abe5182bc213838519dea1e6651750d57611bfeb54c6534/3/1280x720_3071200/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": false,
-      "feed_reason": "network_error",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "temporary_failure",
-      "recovery_count": 0
-    },
-    "http://hz1.teleport.cc/HLS/SD.m3u8": {
+    "http://media.neuquen.gov.ar/rtn/television/chunklist_w1330236482.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -515,47 +546,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b6295740bc5f37037f88b85fae6b53c4d60b962d2cdafec034682e5a5b9e0e5de3a25daa9daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af653d25054c60179cd4ef1af70e10a5a55c5e6218af7911535847/119/1920x1080_4716800/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": true,
-      "feed_reason": "feed_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://152.237.230.18/live/testlivestream/testlivestream/31.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": false,
-      "feed_reason": "http_404",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "temporary_failure",
-      "recovery_count": 0
-    },
-    "https://tvsen5.aynaott.com/banglavision/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": false,
-      "feed_reason": "http_404",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "temporary_failure",
-      "recovery_count": 0
-    },
-    "http://mtv.sunplex.live/MAASRANGA-TV/index.m3u8": {
-      "source_type": "playlist",
-      "feed_ok": false,
-      "feed_reason": "http_404",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "temporary_failure",
-      "recovery_count": 0
-    },
-    "https://2-fss-1.streamhoster.com/pl_122/206858-4412976-1/chunklist.m3u8": {
+    "https://abr.de1se01.v2beat.live/live/live6/chunks.m3u8": {
       "source_type": "playlist",
       "feed_ok": true,
       "feed_reason": "feed_ok",
@@ -563,6 +554,16 @@
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://tvsen5.aynascope.net/atnbangla/index.m3u8": {
+      "source_type": "playlist",
+      "feed_ok": false,
+      "feed_reason": "network_error",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
       "recovery_count": 0
     },
     "http://tvsen5.aynascope.net/maasrangatv/index.m3u8": {
@@ -585,7 +586,7 @@
       "failure_state": "temporary_failure",
       "recovery_count": 0
     },
-    "http://tvsen5.aynascope.net/atnbangla/index.m3u8": {
+    "http://tvn3.chowdhury-shaheb.com/dbc/index.m3u8": {
       "source_type": "playlist",
       "feed_ok": false,
       "feed_reason": "network_error",
@@ -595,11 +596,71 @@
       "failure_state": "temporary_failure",
       "recovery_count": 0
     },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=194": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://aynaott.com/api/window.location.reload(": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_404",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "permanent_failure",
+      "recovery_count": 0
+    },
     "https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
       "extracted_urls": 15,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://qmcconnect.qa/api/StreamServices/arabictvsyria2/master.m3u8": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_403",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://bongobd.com/api/streams": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_403",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://www.aynaott.com/api/window.location.reload(": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_404",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "permanent_failure",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=181": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
@@ -615,7 +676,57 @@
       "failure_state": "temporary_failure",
       "recovery_count": 0
     },
-    "https://livetv.grabdeal.xyz/api/context.beginPath(": {
+    "https://playout.vidiyo.com/api/v1/streams/5102dc262c0f002feeae12cb460b930e92c05996e6aab9a08d48a72b103759df/playlist/480p.m3u8": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_404",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "permanent_failure",
+      "recovery_count": 0
+    },
+    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US200001137&channel_id=newid_350&tp=samsung_tvplus": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 3,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://bongobd.com/api/live": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_403",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=178": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://bongobd.com/api/channels": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_403",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://obiramtvlive.pages.dev/api/channels": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
@@ -623,6 +734,46 @@
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
+      "recovery_count": 1
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=91": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiIzMDEiLCJjaGFpbiI6InIyIiwidHMiOjE3OTUzODk4NjYzODB9": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_503",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB1700007PK&channel_id=newid_343&tp=samsung_tvplus": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 3,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiIyOTgiLCJjaGFpbiI6InIyIiwiZWdyZXNzSWQiOiIxOTVfNjNfMTlfMjUwXzEzMzkiLCJ0cyI6MTc5NjkzMzAxOTc3NH0": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_503",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
       "recovery_count": 0
     },
     "https://livetv.grabdeal.xyz/api/TimeUpdate(": {
@@ -635,91 +786,11 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://feeds.intoday.in/aajtak/api/master.m3u8": {
+    "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI2NjUiLCJjaGFpbiI6ImNhc3QiLCJlZ3Jlc3NJZCI6IjIxN18xODFfOTVfMTMyXzEzMzkiLCJ0cyI6MTc5NjkzMzM0NTkwMH0": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
-      "extracted_urls": 10,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://api-tv.ipnet.ua/api/v1/manifest/2118742505.m3u8": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://livetv.grabdeal.xyz/api/context.stroke(": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://livetv.grabdeal.xyz/api/ResizeCanvas(": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://livetv.grabdeal.xyz/api/particles[i].history.shift(": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://livetv.grabdeal.xyz/api/Initialize(": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://playerservices.streamtheworld.com/api/livestream-redirect/SUNSHINE_106_8.mp3": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI2NTIiLCJjaGFpbiI6InIyIiwidHMiOjE3OTQ4Njc4ODI0MDR9": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 7,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://norcast-weather.streamology.live/api/v1/streams/c1b5b114698e1ad4687153c4402d5ef0/live.m3u8": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
+      "extracted_urls": 8,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
@@ -735,7 +806,157 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
+    "https://livetv.grabdeal.xyz/api/ResizeCanvas(": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_403",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://livetv.grabdeal.xyz/api/Initialize(": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=179": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=216": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://livetv.grabdeal.xyz/api/particles[i].history.shift(": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://livetv.grabdeal.xyz/api/context.beginPath(": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_403",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://livetv.grabdeal.xyz/api/context.stroke(": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI2NTIiLCJjaGFpbiI6InIyIiwidHMiOjE3OTQ4Njc4ODI0MDR9": {
+      "source_type": "json_api_stream",
+      "feed_ok": false,
+      "feed_reason": "http_503",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "temporary_failure",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=9855": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 1
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=53": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 1
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=9901": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=106": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=112": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
     "https://ssai.aniview.com/api/v1/hls/stream.m3u8?&AVS_SSAIID=6a018358bef4d2cefe00ad63": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=255": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 0,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 1
+    },
+    "https://playerservices.streamtheworld.com/api/livestream-redirect/SUNSHINE_106_8.mp3": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
@@ -765,41 +986,11 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=178": {
+    "https://api-tv.ipnet.ua/api/v1/manifest/2118742505.m3u8": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=91": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=194": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=179": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
+      "extracted_urls": 1,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
@@ -815,217 +1006,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=181": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=216": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://bongobd.com/api/streams": {
-      "source_type": "json_api_stream",
-      "feed_ok": false,
-      "feed_reason": "http_403",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "temporary_failure",
-      "recovery_count": 0
-    },
-    "https://bongobd.com/api/live": {
-      "source_type": "json_api_stream",
-      "feed_ok": false,
-      "feed_reason": "http_403",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "temporary_failure",
-      "recovery_count": 0
-    },
-    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US2000012KX&channel_id=newid_351&tp=samsung_tvplus": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 3,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=USAJ30000122O&channel_id=newid_342&tp=samsung_tvplus": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 3,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://iptv-org.github.io/api/streams.json": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 957,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB1700007PK&channel_id=newid_343&tp=samsung_tvplus": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 3,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
     "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US17000208H&channel_id=newid_346&tp=samsung_tvplus": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 3,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 12,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=9901": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US1700017NM&channel_id=newid_271&tp=samsung_tvplus": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 3,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=111": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=106": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://ssai.aniview.com/api/v1/hls/stream.m3u8?AVS_SSAIID=67c0c39764ad6f7dab07aa0b&AV_APPNAME=[ADS.APP_NAME]&AV_APPPKGNAME=[ADS.APP_BUNDLE]&AV_APPSTOREURL=[ADS.APP_STORE_URL]&AV_CCPA=[ADS.US_PRIVACY]&AV_CLIENT_SECTION=ftv_secrets&AV_CONSENT=[ADS.GDPR_CONSENT]&AV_CONTENT_CAT=IAB7&AV_CONTENT_CHANNEL=&AV_CONTENT_CONTEXT=&AV_CONTENT_EPISODE=&AV_CONTENT_GENRE=fashion+and+lifestyle&AV_CONTENT_ID=[ADS.VIDAA_ADS_CONTENTID]&AV_CONTENT_KEYWORDS=&AV_CONTENT_LANGUAGE=en&AV_CONTENT_LENGTH=&AV_CONTENT_NETWORK=&AV_CONTENT_PROVIDER=FTV&AV_CONTENT_RATING=R&AV_CONTENT_SEASON=&AV_CONTENT_SERIES=&AV_CONTENT_TITLE=&AV_CONTENT_URL=&AV_DNT=[ADS.DNT]&AV_GDPR=[ADS.GDPR]&AV_HEIGHT=[ADS.H]&AV_IDFA=[ADS.IFA]&AV_IFA_TYPE=[ADS.IFA_TYPE]&AV_LANGUAGE=[ADS.DEVICE_LANGUAGE]&AV_OSVERS=[ADS.DEVICE_OSV]&AV_RTB_DEVICE_TYPE=[ADS.DEVICE_TYPE]&AV_VAUTH=[ADS.VAUTH]&AV_WIDTH=[ADS.W]&Content_Id=[ADS.ADS_CONTENTID]&ads.vidaa_ads_param=1191723366&cb=[CACHEBUSTER]&content_channel_name=ftv+-fashiontv+Secrets&content_livestream=1": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiIzODkiLCJjaGFpbiI6ImNhc3QiLCJlZ3Jlc3NJZCI6IjE5NV82M18zXzYzXzEzMzkiLCJ0cyI6MTc5NjkzMzY5NTk4MX0": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 8,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=112": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=215": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=10007": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 2,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 1
-    },
-    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB17000088V&channel_id=newid_086&tp=samsung_tvplus": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
@@ -1045,11 +1026,41 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://api-tv.ipnet.ua/api/v1/manifest/2118742539.m3u8": {
+    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US2000012KX&channel_id=newid_351&tp=samsung_tvplus": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
-      "extracted_urls": 1,
+      "extracted_urls": 3,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://feeds.intoday.in/aajtak/api/master.m3u8": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 10,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=USAJ30000122O&channel_id=newid_342&tp=samsung_tvplus": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 3,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://freem3u.xyz/api/live/play.m3u8?vid=111": {
+      "source_type": "json_api_stream",
+      "feed_ok": true,
+      "feed_reason": "json_api_ok",
+      "extracted_urls": 4,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
@@ -1065,27 +1076,17 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=9856": {
+    "https://freem3u.xyz/api/live/play.m3u8?vid=10007": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
-      "extracted_urls": 4,
+      "extracted_urls": 2,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
-      "recovery_count": 0
+      "recovery_count": 1
     },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=99": {
-      "source_type": "json_api_stream",
-      "feed_ok": true,
-      "feed_reason": "json_api_ok",
-      "extracted_urls": 0,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://freem3u.xyz/api/live/play.m3u8?vid=96": {
+    "https://freem3u.xyz/api/live/play.m3u8?vid=215": {
       "source_type": "json_api_stream",
       "feed_ok": true,
       "feed_reason": "json_api_ok",
@@ -1135,107 +1136,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://115.187.41.216:8080/hls/amardigital/index.m3u8#fb:M3U_World_4K": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://cdn.live247stream.com/atvusa/tv/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://45.228.234.30:16000/play/a00y/index.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://181.78.12.119:16123/play/ch55/index.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://173.225.32.123/Cozi-2358/index.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#fb:M3U_World_4K": {
+    "http://live.playmax.live/matribhumi/index.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1255,7 +1156,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://live.playmax.live/matribhumi/index.m3u8": {
+    "http://cdn.live247stream.com/atvusa/tv/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1265,7 +1166,97 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://stream.mediawork.cz/retrotv//retrotvHQ1/playlist.m3u8": {
+    "http://181.78.12.119:16123/play/ch55/index.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://45.228.234.30:16000/play/a00y/index.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://173.225.32.123/Cozi-2358/index.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#fb:M3U_World_4K": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://115.187.41.216:8080/hls/amardigital/index.m3u8#fb:M3U_World_4K": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1285,7 +1276,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://team-tv.co:81/milan/index.m3u8": {
+    "http://stream.mediawork.cz/retrotv//retrotvHQ1/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1305,7 +1296,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8": {
+    "http://team-tv.co:81/milan/index.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1325,7 +1316,47 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv/playlist/amg01412-xiaomiasia-zeebusiness-xiaomi/playlist.m3u8": {
+    "https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/playlist/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-distrotvus/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00966-anthem-tnawrestling-freelivesportsemea/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg00841-aenetworksukane-mysterytv-samsunguk-mggb7.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-mysterytv-samsunguk/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1355,27 +1386,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg00841-aenetworksukane-mysterytv-samsunguk-mggb7.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-mysterytv-samsunguk/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/playlist/amg01329-otterainc-toongoggles-samsungau/playlist.m3u8": {
+    "https://amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv/playlist/amg01412-xiaomiasia-sagamusicharyanvi-xiaomi/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1395,47 +1406,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg00841-aenetworksukane-worldwartv-samsunguk-fiod1.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-worldwartv-samsunguk/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00966-anthem-tnawrestling-freelivesportsemea/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/playlist/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv/playlist/amg01412-xiaomiasia-sagamusicharyanvi-xiaomi/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8": {
+    "https://amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv/playlist/amg01412-xiaomiasia-zeebusiness-xiaomi/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1446,16 +1417,6 @@
       "recovery_count": 0
     },
     "https://amg01444-tennischannelth-tennischannelnl-samsungnl-x3dq1.amagi.tv/playlist/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "https://amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-distrotvus/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1485,7 +1446,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHW1AJU1EECQpWCAVWUwYFBlRRVVxXAFcJUgMACwtRXVEbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQEHClJcBAUBAV8JBlRTBAJXCVABAlxWBwsCUlIAAwBWGxg=": {
+    "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1495,7 +1456,27 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/playlist/amg01448-samsungin-tv9bangla-samsungin/playlist.m3u8": {
+    "https://amg00841-aenetworksukane-worldwartv-samsunguk-fiod1.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-worldwartv-samsunguk/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/playlist/amg01329-otterainc-toongoggles-samsungau/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1515,7 +1496,17 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWwZdBgZTXAkFCVVeV1EHBVZVVFVWCgRSVVELAgAGClAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdaWhVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFWVgxdDgcMVQJWAV8EAwJSDAcFVFtUBl0CAApSBw1XAxEe": {
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/playlist/amg01448-samsungin-tv9bangla-samsungin/playlist.m3u8": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHW1AJU1EECQpWCAVWUwYFBlRRVVxXAFcJUgMACwtRXVEbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQEHClJcBAUBAV8JBlRTBAJXCVABAlxWBwsCUlIAAwBWGxg=": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1526,6 +1517,16 @@
       "recovery_count": 0
     },
     "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHWlVeVAIEDV0IAgdQV1xQAQdVBQRQV1MCBgEBAwFVCFYbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAEBHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwJRUQZHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUAdRVARXRh8QREVdVhEJQQ1SW1AOVVVQAAsCUwZfDAAAAFIDUwNTBQsJVQwBCgdVGxg=": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://1716770.3259760803.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/98882.ts?token=ShJcU0BbQQNHWwZdBgZTXAkFCVVeV1EHBVZVVFVWCgRSVVELAgAGClAbGBpEF0dcWF1vWQIXXlgJWloFSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWwFcVgcDAAUYEENaBxtfGwcMAlACCBscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUwdaWhVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWWQZWUhVJRkZHWFQWCBFWVgxdDgcMVQJWAV8EAwJSDAcFVFtUBl0CAApSBw1XAxEe": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1585,16 +1586,6 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://1716770.2734259971.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/151.ts?token=ShJcU0BbQQNHXwdeAAIMWAkGAgJVA1ZZVFpVVV1XBVYCBFUBAFdVAV0bGBpEF0dcWF1vWQIXXlAEU04VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwVRVQIEHRJEW1cRWRtWAAIND1QAGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rc1xRTl1dHQBWCBsYGlUKQUtYRFUSXBdQVAFAThUGC0ZcRUJNEAkRNmpHFRZdTxdQV0pZX15ED0YVQkBOFQwXbEBUQ0BAVlIOXBcbDhoHQRkbVFFIbwVaCg9UARZeCgpAEAsSBRAfEQ5WC1BAV0U8RVBdEgoSVAJQUwhVVxVJRkZHWFQWCBECVVwBCARbBFFRX11WUlJRUAEFUABVVVUCUgFVCAAEABEe": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
     "http://1716770.3259760735.gulfnova.co/live/1Aoen7elp5/IgMJ60tmAa/198.ts?token=ShJcU0BbQQNHCQcPBgFTDw5WB1MAV1BWB1ZWBwZcBgsICAUGBwUCAVwbGBpEF0dcWF1vWQIXXlAIWk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwVRVQIHHRJEW1cRWRtUCgMBBlEGGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rc1xRTl1dHQBWCBsYGlUKQUtYRFUSXBdVVgZQQBtHB1xHX0RGSxEJQWw2GxgaUhtBXFdDWV8IF15DRRFAG0cNQG1DVUdGQVYCVABLFgIVUxcVG11RSDlWCw9fBwFDDAtdQRMKFgMRH0FUClddTFgRaklQVBIKRANcUAVWUhVJRkZHWFQWCBEHUV9UX1UMBwEAAQ4IA1ICVFEAA1daVQZXCwRVU1BTBhEe": {
       "source_type": "direct_stream",
       "feed_ok": true,
@@ -1605,47 +1596,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://1716770.2734260009.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/355253.ts?token=ShJcU0BbQQNHWgIMVFMFXF8HAwdXVlxSAgBSD1xSUgACVgJWA1cCAFwbGBpEF0dcWF1vWQIXXlIEV1ACVkgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAECHhFDCl1HAxYOB1IGCAsSHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwNRUwdHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUABaVgdTXBEeE0VBW1cRWRtXXw1cAAIHXA8CVAVTBQcECVMABlZTAwYBAlcCAwECDkdE": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://192.142.25.252:80/live/play/VDNsRU5qSm9ZekJqVVZaclNrSk5iR2x3YjB0VGVUSmxiMU5OYVd0VVkxUTFSazlGWkZaRmNHeFFRVDA9/78382": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://1716770.3464203307.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/144.ts?token=ShJcU0BbQQNHXAMJAAUHDlpVAlJeBwZXAQcDB1IHBVNUCQFTClZXC1wbGBpEF0dcWF1vWQIXXlAFVk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwVRVQIHHRJEW1cRWRtQAQMABlUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0ZyX1BKW1wdUAxURxUWWl4XR1hNVRIKRAdXUwBAThUGC0ZcRUJNEAkRNmpHFRZdTxdQV0pZX15ED0YVQkBOFQwXbEBUQ0BAVlIOXBcbDhoHQRkbVFFIbwVaCg9UARZeCgpAEAsSBRAfEQ5WC1BAV0U8RVBdEgoSVwZSVwhWVRVJRkZHWFQWCBEEVw0EAQNcVFUBD10BAgkFB1wEB1tbVgdUBQcHCQwKUhEe": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://192.142.25.252:80/live/play/ZVUxQ1JIWktSMGN2UnpCTmVEWlhXWE41VkVKMFRsUm1hRVpPVUVSVlNIRjZVVVJqWWt4V1ZEZHRRVDA9/78383": {
-      "source_type": "direct_stream",
-      "feed_ok": true,
-      "feed_reason": "direct_stream_seed",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
-    "http://45.184.109.11:80/auth/P7uSOWh4796q7KXTF86Y611zo_K3InyopWj9pgUVOSEwXnL4WPOH_Cqyj6XXX4AG6ECuWlH3DEpgocbkC4AiPPgHVtus_2z5oj4q6cM_EZLBX1Abb-gWi71XVpRaZQEvHQixlQy8AdmKfJpWgMDXfM4A1xzpyeFVUeoi5yTIb-g5-ZRS25bX-JYSZ0leYALeBpV_0YzX7CeeEadnmP7Nar8TCn3g3pwuSFx9wFIei_u87U3hxMspQX7KDaWCUzCx1RqlCCAYwpYN1u9Ys5P7qttUBKtjBXYDgaharEhD7GToAJRNhnjWK8LT6YyZg5yxOKGdpi3MM8FlW_Dbhf5s9I8mf2JZQmnoaCLGtg3tOeMRhrUCkgtz-MYlDGBQMUdkCGzi-Ak1sx6rmuKYFOPqo7oQB5Og48uddJI3yMp7smlkd8xRApXILw5fYLqx6jXmajaS4EO-eGXBzf0a3o-I9mgzqgJbqd7Utyk2FQr4ZirqfuKbbUA8QUT1B7WDkxumGmIIkreNybO0FdUaxBTuZsXx88mBoznYfCgWHUCEDyWm55VnXclHJf9HjznpNtlwsU5CuYICl9OxYZwjvVX7RPWKlSrt9c_X4H0dzzwg3GE": {
+    "http://1716770.2734259971.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/151.ts?token=ShJcU0BbQQNHXwdeAAIMWAkGAgJVA1ZZVFpVVV1XBVYCBFUBAFdVAV0bGBpEF0dcWF1vWQIXXlAEU04VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwVRVQIEHRJEW1cRWRtWAAIND1QAGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rc1xRTl1dHQBWCBsYGlUKQUtYRFUSXBdQVAFAThUGC0ZcRUJNEAkRNmpHFRZdTxdQV0pZX15ED0YVQkBOFQwXbEBUQ0BAVlIOXBcbDhoHQRkbVFFIbwVaCg9UARZeCgpAEAsSBRAfEQ5WC1BAV0U8RVBdEgoSVAJQUwhVVxVJRkZHWFQWCBECVVwBCARbBFFRX11WUlJRUAEFUABVVVUCUgFVCAAEABEe": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1665,7 +1616,47 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
+    "http://45.184.109.11:80/auth/P7uSOWh4796q7KXTF86Y611zo_K3InyopWj9pgUVOSEwXnL4WPOH_Cqyj6XXX4AG6ECuWlH3DEpgocbkC4AiPPgHVtus_2z5oj4q6cM_EZLBX1Abb-gWi71XVpRaZQEvHQixlQy8AdmKfJpWgMDXfM4A1xzpyeFVUeoi5yTIb-g5-ZRS25bX-JYSZ0leYALeBpV_0YzX7CeeEadnmP7Nar8TCn3g3pwuSFx9wFIei_u87U3hxMspQX7KDaWCUzCx1RqlCCAYwpYN1u9Ys5P7qttUBKtjBXYDgaharEhD7GToAJRNhnjWK8LT6YyZg5yxOKGdpi3MM8FlW_Dbhf5s9I8mf2JZQmnoaCLGtg3tOeMRhrUCkgtz-MYlDGBQMUdkCGzi-Ak1sx6rmuKYFOPqo7oQB5Og48uddJI3yMp7smlkd8xRApXILw5fYLqx6jXmajaS4EO-eGXBzf0a3o-I9mgzqgJbqd7Utyk2FQr4ZirqfuKbbUA8QUT1B7WDkxumGmIIkreNybO0FdUaxBTuZsXx88mBoznYfCgWHUCEDyWm55VnXclHJf9HjznpNtlwsU5CuYICl9OxYZwjvVX7RPWKlSrt9c_X4H0dzzwg3GE": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
     "https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/ts-us-e2-n2/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8?route_version=v2": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://192.142.25.252:80/live/play/VDNsRU5qSm9ZekJqVVZaclNrSk5iR2x3YjB0VGVUSmxiMU5OYVd0VVkxUTFSazlGWkZaRmNHeFFRVDA9/78382": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://192.142.25.252:80/live/play/ZVUxQ1JIWktSMGN2UnpCTmVEWlhXWE41VkVKMFRsUm1hRVpPVUVSVlNIRjZVVVJqWWt4V1ZEZHRRVDA9/78383": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
+    "http://1716770.2734260009.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/355253.ts?token=ShJcU0BbQQNHWgIMVFMFXF8HAwdXVlxSAgBSD1xSUgACVgJWA1cCAFwbGBpEF0dcWF1vWQIXXlIEV1ACVkgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEGAAECHhFDCl1HAxYOB1IGCAsSHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBNxWVNJXA0XBlZZGhtBV1BNQlFEAxdeQwNRUwdHSBFRXkVaRkFKQQNHbGcaG0FQQU1VXkMPWgpDC0AWREdIEVtCb0ZXQEcRXARUUUoVWRcJGxwSXQdNOwJeDAxSBhBaXV9DFggRAkEVR1RbVl4XWktmQFlURA9GUABaVgdTXBEeE0VBW1cRWRtXXw1cAAIHXA8CVAVTBQcECVMABlZTAwYBAlcCAwECDkdE": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1685,7 +1676,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://amg01412-xiaomiasia-zeewion-xiaomi-nkzot.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-zeewion-xiaomi/playlist.m3u8": {
+    "http://1716770.3464203307.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/144.ts?token=ShJcU0BbQQNHXAMJAAUHDlpVAlJeBwZXAQcDB1IHBVNUCQFTClZXC1wbGBpEF0dcWF1vWQIXXlAFVk4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghUWwVRVQIHHRJEW1cRWRtQAQMABlUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0ZyX1BKW1wdUAxURxUWWl4XR1hNVRIKRAdXUwBAThUGC0ZcRUJNEAkRNmpHFRZdTxdQV0pZX15ED0YVQkBOFQwXbEBUQ0BAVlIOXBcbDhoHQRkbVFFIbwVaCg9UARZeCgpAEAsSBRAfEQ5WC1BAV0U8RVBdEgoSVwZSVwhWVRVJRkZHWFQWCBEEVw0EAQNcVFUBD10BAgkFB1wEB1tbVgdUBQcHCQwKUhEe": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1695,7 +1686,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://www.cloudflare-terms-of-service-abuse.com/stream.ts": {
+    "https://amg01412-xiaomiasia-zeewion-xiaomi-nkzot.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-zeewion-xiaomi/playlist.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -1715,6 +1706,16 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
+    "http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43": {
+      "source_type": "direct_stream",
+      "feed_ok": true,
+      "feed_reason": "direct_stream_seed",
+      "extracted_urls": 1,
+      "playable_streams": 0,
+      "allowed_category_matches": 0,
+      "failure_state": "healthy",
+      "recovery_count": 0
+    },
     "http://htvajyalint.mada.ps:8888/ajyalint/index.m3u8": {
       "source_type": "direct_stream",
       "feed_ok": true,
@@ -1725,7 +1726,7 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43": {
+    "https://www.cloudflare-terms-of-service-abuse.com/stream.ts": {
       "source_type": "direct_stream",
       "feed_ok": true,
       "feed_reason": "direct_stream_seed",
@@ -2375,16 +2376,6 @@
       "failure_state": "healthy",
       "recovery_count": 0
     },
-    "https://server.zillarbarta.com/zbcatun/video.m3u8": {
-      "source_type": "synthesized_ott",
-      "feed_ok": true,
-      "feed_reason": "synthesized_ott_ok",
-      "extracted_urls": 1,
-      "playable_streams": 0,
-      "allowed_category_matches": 0,
-      "failure_state": "healthy",
-      "recovery_count": 0
-    },
     "https://stream.ottlive.co.in/aajkikhabar/index.m3u8": {
       "source_type": "synthesized_ott",
       "feed_ok": true,
@@ -2859,7 +2850,7 @@
       "source_type": "discovered_imported",
       "feed_ok": true,
       "feed_reason": "discovered_imported_m3u_ok",
-      "extracted_urls": 18965,
+      "extracted_urls": 19171,
       "playable_streams": 0,
       "allowed_category_matches": 0,
       "failure_state": "healthy",
