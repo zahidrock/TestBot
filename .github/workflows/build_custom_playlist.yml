@@ -68,12 +68,30 @@ jobs:
           if not channels_path.exists():
               raise SystemExit(f"Missing channel spec file: {channels_path}")
 
+          def extract_attr(extinf: str, attr: str) -> str:
+              m = re.search(rf'{re.escape(attr)}="([^"]*)"', extinf)
+              return m.group(1).strip() if m else ""
+
           def norm_name(text: str) -> str:
               text = text.lower().strip()
               text = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", text)
-              text = re.sub(r"\b(hd|fhd|uhd|4k|sd|bd|in|india|bangla|bengali|tv|channel)\b", " ", text)
-              text = re.sub(r"[^a-z0-9]+", " ", text)
+              text = re.sub(
+                  r"\b(hd|fhd|uhd|4k|sd|bd|in|india|bangla|bengali|tv|channel|live)\b",
+                  " ",
+                  text,
+              )
+              text = re.sub(r"[^\w\s]+", " ", text, flags=re.UNICODE)
               return re.sub(r"\s+", " ", text).strip()
+
+          def url_priority(url: str) -> int:
+              u = url.lower()
+              if "aynaott" in u:
+                  return 0
+              if "jagobd" in u:
+                  return 1
+              if "gpcdn" in u or "grameenphone" in u:
+                  return 2
+              return 3
 
           def parse_m3u(path: Path):
               entries = []
@@ -95,13 +113,21 @@ jobs:
                           j += 1
                       if url:
                           name = extinf.split(",", 1)[1].strip() if "," in extinf else ""
-                          entries.append((name, norm_name(name), extinf, url))
+                          tvg_id = extract_attr(extinf, "tvg-id")
+                          tvg_logo = extract_attr(extinf, "tvg-logo")
+                          entries.append((name, norm_name(name), extinf, url, tvg_id, tvg_logo))
                       i = j
                   i += 1
               return entries
 
+          sources = (
+              "aynaott_live.m3u",
+              "playlist.m3u",
+              "playlist.last_good.m3u",
+              "discovered_imported.m3u",
+          )
           pool = []
-          for src in ("playlist.m3u", "playlist.last_good.m3u", "discovered_imported.m3u"):
+          for src in sources:
               pool.extend(parse_m3u(Path(src)))
 
           exact_map = {}
@@ -109,13 +135,18 @@ jobs:
           candidate_names = []
           candidate_norm_to_raw = {}
 
-          for name, nkey, extinf, url in pool:
+          for name, nkey, extinf, url, tvg_id, tvg_logo in pool:
+              record = (extinf, url, tvg_id, tvg_logo)
               el = name.lower().strip()
-              if el and el not in exact_map:
-                  exact_map[el] = (extinf, url)
-              if nkey and nkey not in norm_map:
-                  norm_map[nkey] = (extinf, url)
-                  candidate_norm_to_raw[nkey] = name
+              if el:
+                  prev = exact_map.get(el)
+                  if prev is None or url_priority(url) < url_priority(prev[1]):
+                      exact_map[el] = record
+              if nkey:
+                  prev_n = norm_map.get(nkey)
+                  if prev_n is None or url_priority(url) < url_priority(prev_n[1]):
+                      norm_map[nkey] = record
+                      candidate_norm_to_raw[nkey] = name
               if name and name not in candidate_names:
                   candidate_names.append(name)
 
@@ -132,24 +163,46 @@ jobs:
               raise SystemExit(f"No channel entries found in {channels_path}")
 
           out_lines = ["#EXTM3U"]
+          used_urls = set()
           matched = 0
+          dups_skipped = 0
           unmatched = []
           suggestion_lines = []
+
+          def pick_unused(candidates):
+              for rec in candidates:
+                  if rec and rec[1] not in used_urls:
+                      return rec
+              return None
 
           for idx, spec in enumerate(specs, start=1):
               key_exact = spec.lower().strip()
               key_norm = norm_name(spec)
 
-              hit = exact_map.get(key_exact) or norm_map.get(key_norm)
-              if not hit and key_norm:
-                  for nkey, val in norm_map.items():
-                      if key_norm in nkey or nkey in key_norm:
-                          hit = val
-                          break
+              candidates = []
+              if key_exact in exact_map:
+                  candidates.append(exact_map[key_exact])
+              if key_norm in norm_map:
+                  candidates.append(norm_map[key_norm])
+              if key_norm:
+                  substring_hits = [
+                      val for nkey, val in norm_map.items()
+                      if key_norm in nkey or nkey in key_norm
+                  ]
+                  substring_hits.sort(key=lambda r: url_priority(r[1]))
+                  candidates.extend(substring_hits[:5])
+
+              hit = pick_unused(candidates)
+              if hit is None and candidates:
+                  dups_skipped += 1
 
               if hit:
-                  _, url = hit
-                  out_lines.append(f'#EXTINF:-1 tvg-id="" group-title="Custom",{spec}')
+                  _, url, tvg_id, tvg_logo = hit
+                  used_urls.add(url)
+                  logo_part = f' tvg-logo="{tvg_logo}"' if tvg_logo else ""
+                  out_lines.append(
+                      f'#EXTINF:-1 tvg-id="{tvg_id}"{logo_part} group-title="Custom",{spec}'
+                  )
                   out_lines.append(url)
                   matched += 1
               else:
@@ -193,7 +246,10 @@ jobs:
                       out_lines.append(f'#EXTINF:-1 tvg-id="" group-title="Custom Unmatched",{spec}')
                       out_lines.append("https://0.0.0.0/unmatched.m3u8")
 
-          output_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+          tmp_out = output_path.with_suffix(output_path.suffix + ".tmp")
+          tmp_out.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+          os.replace(tmp_out, output_path)
+
           Path("custom_unmatched.txt").write_text(
               "\n".join(unmatched) + ("\n" if unmatched else ""),
               encoding="utf-8",
@@ -203,7 +259,10 @@ jobs:
               encoding="utf-8",
           )
 
-          print(f"Specs: {len(specs)} | Matched: {matched} | Unmatched: {len(unmatched)}")
+          print(
+              f"Specs: {len(specs)} | Matched: {matched} | Unmatched: {len(unmatched)} "
+              f"| Dups skipped: {dups_skipped}"
+          )
           print(f"Wrote {output_path} ({output_path.stat().st_size} bytes)")
           print(f"Wrote custom_unmatched_suggestions.txt ({len(suggestion_lines)} lines)")
           PY
@@ -222,7 +281,13 @@ jobs:
           fi
           git merge --abort 2>/dev/null || true
 
-          git add -- "$OUTPUT_FILE" custom_unmatched.txt custom_unmatched_suggestions.txt 2>/dev/null || true
+          stage_targets() {
+            for f in "$OUTPUT_FILE" custom_unmatched.txt custom_unmatched_suggestions.txt; do
+              [ -e "$f" ] && git add -f -- "$f"
+            done
+          }
+
+          stage_targets
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
@@ -249,7 +314,7 @@ jobs:
             else
               git rebase --abort 2>/dev/null || true
               git reset --soft origin/main
-              git add -- "$OUTPUT_FILE" custom_unmatched.txt custom_unmatched_suggestions.txt 2>/dev/null || true
+              stage_targets
               git diff --cached --quiet || git commit -m "chore(custom): rebuild ${OUTPUT_FILE} from custom_channels.txt [skip ci]"
             fi
             ATTEMPT=$((ATTEMPT + 1))
