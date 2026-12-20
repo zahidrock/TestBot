@@ -3365,8 +3365,6 @@ https://cgentertainment-cgtv-1-it.samsung.wurl.tv/playlist.m3u8
 http://185.105.4.236:1935/live/ngrp:livestream_all/live.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="christmas pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="42" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Christmas – Pluto TV
 https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/612e05b885183d0007958101/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="ck 1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="387" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",CK 1
-http://cdn10.live-tv.od.ua:8081/sk1zt/sk1zt-abr/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="company" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="346" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Company Tv
 https://company.fluid.stream/CompanyTV/smil:Company_ALL.smil/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="consulenze illegali pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="38" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Consulenze illegali – Pluto TV
@@ -4727,8 +4725,6 @@ https://cdn4.skygo.mn/live/disk1/Moviebox/HLSv3-FTA/Moviebox.m3u8
 https://best-str.umn.cdn.united.cloud/stream?stream=sp1400&sp=n1info&channel=n1hrv&u=n1info&p=n1Sh4redSecre7iNf0&player=m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="osje ka televizija" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1487" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Osječka televizija (OSTV) Ⓢ
 https://live.osjecka.com/live/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="pervyy gorodskoy odessa" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1027" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Pervyy gorodskoy Odessa
-https://live.1tv.od.ua/stream1/channel1/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="seven" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1475" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Seven Channel
 https://cdn4.skygo.mn/live/disk1/TV7/HLS-FTA/TV7.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tele ritmo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1158" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Tele Ritmo
@@ -5025,8 +5021,6 @@ https://285abc3a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2
 http://hz1.teleport.cc/HLS/HD.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="abc7 us" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Abc7 HD Us
 http://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/1087/index.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="c8" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",C8
-http://cdn10.live-tv.od.ua:8081/itvrv/720p/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="espnu" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ESPNU
 http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="euronews georgia ge" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Euronews Georgia HD GE
@@ -8595,8 +8589,6 @@ https://tv.city.bg/play/tshls/citytv/index.m3u8
 https://citytv.hu/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="gems" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://lo3.gemporia.com/abrgemporiaukgfx/smil:livestream.smil/playlist.m3u8",GemsTV Ⓢ
 https://lo3.gemporia.com/abrgemporiaukgfx/smil:livestream.smil/playlist.m3u8
-#EXTINF:-1 group-title="Bangladesh" tvg-id="i" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8",ITV
-http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="now 80s" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://lightning-now80s-samsunguk.amagi.tv/playlist.m3u8",Now 80s
 https://lightning-now80s-samsunguk.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-id="rds social" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://stream.rdstv.radio/index.m3u8",RDS Social TV
