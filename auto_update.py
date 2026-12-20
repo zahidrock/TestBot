@@ -193,7 +193,6 @@ MULTI_SOURCE_SEEDS: Dict[str, List[str]] = {
         "https://iptv-org.github.io/api/channels.json",
     ],
     "public_ott_endpoints": [
-        "https://aynaott.com/",
         "https://www.jagobd.com/",
         "https://toffeelive.com/",
         "https://www.tsports.com/",
@@ -971,8 +970,8 @@ def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str,
 
 def _normalize_country_code(raw_country: str, blob_text: str = "") -> str:
     c = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", str(raw_country or "").strip().lower()).strip()
-    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€šÃ Â¦Â²Ã Â¦Â¾Ã Â¦Â¦Ã Â§â€¡Ã Â¦Â¶"}
-    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "Ã Â¦Â­Ã Â¦Â¾Ã Â¦Â°Ã Â¦Â¤"}
+    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "Ãƒ Ã‚Â¦Ã‚Â¬Ãƒ Ã‚Â¦Ã‚Â¾Ãƒ Ã‚Â¦Ã¢â‚¬Å¡Ãƒ Ã‚Â¦Ã‚Â²Ãƒ Ã‚Â¦Ã‚Â¾Ãƒ Ã‚Â¦Ã‚Â¦Ãƒ Ã‚Â§Ã¢â‚¬Â¡Ãƒ Ã‚Â¦Ã‚Â¶"}
+    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "Ãƒ Ã‚Â¦Ã‚Â­Ãƒ Ã‚Â¦Ã‚Â¾Ãƒ Ã‚Â¦Ã‚Â°Ãƒ Ã‚Â¦Ã‚Â¤"}
     us_tokens = {"us", "usa", "united states", "america"}
     uk_tokens = {"uk", "gb", "britain", "england", "united kingdom"}
 
@@ -2054,7 +2053,7 @@ def update_historical_performance_dashboard(
         md_lines.append(f"- **{row['name']}**: `{row['uptime_pct']}%` uptime, recoveries=`{row['recovery_count']}`")
     md_lines.extend(["", "## Top Performing Sources"])
     for srow in top_sources[:10]:
-        md_lines.append(f"- `{srow['source_url']}` Ã¢â‚¬â€ active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
+        md_lines.append(f"- `{srow['source_url']}` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
     atomic_write_text(PERFORMANCE_DASHBOARD_MD, "\n".join(md_lines) + "\n")
     return dashboard
 
