@@ -254,6 +254,7 @@ jobs:
                   print(f"Copied SQLite DB fallback: {src_db} ({exc})")
 
           state_files = [
+              "aynaott_live.m3u",
               "discovered_sources.json",
               "discovered_imported.m3u",
               "synthesized_verified_streams.txt",
@@ -315,8 +316,8 @@ jobs:
           fi
           git merge --abort 2>/dev/null || true
 
-          for f in discovered_imported.m3u synthesized_verified_streams.txt mined_scraper_patterns.json domain_headers.json; do
-            [ -e "$f" ] && git add -- "$f"
+          for f in aynaott_live.m3u discovered_imported.m3u synthesized_verified_streams.txt mined_scraper_patterns.json domain_headers.json; do
+            [ -e "$f" ] && git add -f -- "$f"
           done
 
           if git diff --cached --quiet; then
@@ -545,13 +546,13 @@ jobs:
         if: steps.bot.outcome == 'success'
         run: |-
           echo "=== Playlist Timestamps & Sizes ==="
-          ls -la --time-style=full-iso playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u 2>/dev/null || true
+          ls -la --time-style=full-iso aynaott_live.m3u playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u 2>/dev/null || true
           echo "=== Git Ignore Check ==="
-          git check-ignore -v custom_playlist.m3u || echo "custom_playlist.m3u is NOT ignored."
+          git check-ignore -v aynaott_live.m3u custom_playlist.m3u || echo "Playlists are NOT ignored."
           echo "=== Git Diff Stat ==="
-          git diff --stat -- playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
+          git diff --stat -- aynaott_live.m3u playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
           echo "=== Git Status ==="
-          git status --short -- playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
+          git status --short -- aynaott_live.m3u playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
 
       - name: Clean temp files before commit
         if: steps.bot.outcome == 'success'
@@ -574,6 +575,7 @@ jobs:
           git merge --abort 2>/dev/null || true
 
           targets=(
+            aynaott_live.m3u
             playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u
             discovered_imported.m3u synthesized_verified_streams.txt
             mined_scraper_patterns.json domain_headers.json
@@ -581,7 +583,7 @@ jobs:
           )
 
           for f in "${targets[@]}"; do
-            [ -e "$f" ] && git add -- "$f"
+            [ -e "$f" ] && git add -f -- "$f"
           done
 
           if git diff --cached --quiet; then
