@@ -1,0 +1,259 @@
+name: Build Custom Playlist (Manual Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      channels_file:
+        description: "Source channel list file"
+        required: true
+        default: "custom_channels.txt"
+        type: string
+      output_file:
+        description: "Output M3U playlist file"
+        required: true
+        default: "custom_playlist.m3u"
+        type: string
+      allow_unmatched_fallback:
+        description: "Keep placeholder #EXTINF entry for unmatched channels"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iptv-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  TZ: "UTC"
+
+jobs:
+  build_custom_playlist:
+    name: Build custom_playlist.m3u from custom_channels.txt
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build custom_playlist.m3u preserving order and names
+        env:
+          CHANNELS_FILE: ${{ inputs.channels_file }}
+          OUTPUT_FILE: ${{ inputs.output_file }}
+          ALLOW_UNMATCHED_FALLBACK: ${{ inputs.allow_unmatched_fallback }}
+        run: |-
+          python - <<'PY'
+          import difflib
+          import os
+          import re
+          from pathlib import Path
+
+          channels_path = Path(os.environ["CHANNELS_FILE"])
+          output_path = Path(os.environ["OUTPUT_FILE"])
+          allow_fallback = os.environ["ALLOW_UNMATCHED_FALLBACK"].lower() == "true"
+
+          if not channels_path.exists():
+              raise SystemExit(f"Missing channel spec file: {channels_path}")
+
+          def norm_name(text: str) -> str:
+              text = text.lower().strip()
+              text = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", text)
+              text = re.sub(r"\b(hd|fhd|uhd|4k|sd|bd|in|india|bangla|bengali|tv|channel)\b", " ", text)
+              text = re.sub(r"[^a-z0-9]+", " ", text)
+              return re.sub(r"\s+", " ", text).strip()
+
+          def parse_m3u(path: Path):
+              entries = []
+              if not path.exists():
+                  return entries
+              lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+              i = 0
+              while i < len(lines):
+                  line = lines[i].strip()
+                  if line.startswith("#EXTINF"):
+                      extinf = lines[i].rstrip()
+                      url = ""
+                      j = i + 1
+                      while j < len(lines):
+                          cand = lines[j].strip()
+                          if cand and not cand.startswith("#"):
+                              url = cand
+                              break
+                          j += 1
+                      if url:
+                          name = extinf.split(",", 1)[1].strip() if "," in extinf else ""
+                          entries.append((name, norm_name(name), extinf, url))
+                      i = j
+                  i += 1
+              return entries
+
+          pool = []
+          for src in ("playlist.m3u", "playlist.last_good.m3u", "discovered_imported.m3u"):
+              pool.extend(parse_m3u(Path(src)))
+
+          exact_map = {}
+          norm_map = {}
+          candidate_names = []
+          candidate_norm_to_raw = {}
+
+          for name, nkey, extinf, url in pool:
+              el = name.lower().strip()
+              if el and el not in exact_map:
+                  exact_map[el] = (extinf, url)
+              if nkey and nkey not in norm_map:
+                  norm_map[nkey] = (extinf, url)
+                  candidate_norm_to_raw[nkey] = name
+              if name and name not in candidate_names:
+                  candidate_names.append(name)
+
+          specs = []
+          for raw in channels_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+              line = raw.strip()
+              if not line or line.startswith("#"):
+                  continue
+              cleaned = re.sub(r"^\s*\d+\s*[\|\.\:-]\s*", "", line).strip()
+              if cleaned:
+                  specs.append(cleaned)
+
+          if not specs:
+              raise SystemExit(f"No channel entries found in {channels_path}")
+
+          out_lines = ["#EXTM3U"]
+          matched = 0
+          unmatched = []
+          suggestion_lines = []
+
+          for idx, spec in enumerate(specs, start=1):
+              key_exact = spec.lower().strip()
+              key_norm = norm_name(spec)
+
+              hit = exact_map.get(key_exact) or norm_map.get(key_norm)
+              if not hit and key_norm:
+                  for nkey, val in norm_map.items():
+                      if key_norm in nkey or nkey in key_norm:
+                          hit = val
+                          break
+
+              if hit:
+                  _, url = hit
+                  out_lines.append(f'#EXTINF:-1 tvg-id="" group-title="Custom",{spec}')
+                  out_lines.append(url)
+                  matched += 1
+              else:
+                  unmatched.append(f"{idx}. {spec}")
+
+                  norm_matches = difflib.get_close_matches(
+                      key_norm or key_exact,
+                      list(norm_map.keys()),
+                      n=3,
+                      cutoff=0.45,
+                  )
+                  raw_matches = difflib.get_close_matches(
+                      spec,
+                      candidate_names,
+                      n=3,
+                      cutoff=0.45,
+                  )
+
+                  suggestions = []
+                  seen = set()
+                  for nk in norm_matches:
+                      raw_name = candidate_norm_to_raw.get(nk, nk)
+                      ratio = difflib.SequenceMatcher(None, key_norm or key_exact, nk).ratio()
+                      label = f"{raw_name} ({ratio:.2f})"
+                      if label not in seen:
+                          seen.add(label)
+                          suggestions.append(label)
+                  for rn in raw_matches:
+                      ratio = difflib.SequenceMatcher(None, key_exact, rn.lower()).ratio()
+                      label = f"{rn} ({ratio:.2f})"
+                      if label not in seen:
+                          seen.add(label)
+                          suggestions.append(label)
+
+                  if suggestions:
+                      suggestion_lines.append(f"{idx}. {spec} -> " + " | ".join(suggestions[:5]))
+                  else:
+                      suggestion_lines.append(f"{idx}. {spec} -> (no close match found)")
+
+                  if allow_fallback:
+                      out_lines.append(f'#EXTINF:-1 tvg-id="" group-title="Custom Unmatched",{spec}')
+                      out_lines.append("https://0.0.0.0/unmatched.m3u8")
+
+          output_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+          Path("custom_unmatched.txt").write_text(
+              "\n".join(unmatched) + ("\n" if unmatched else ""),
+              encoding="utf-8",
+          )
+          Path("custom_unmatched_suggestions.txt").write_text(
+              "\n".join(suggestion_lines) + ("\n" if suggestion_lines else ""),
+              encoding="utf-8",
+          )
+
+          print(f"Specs: {len(specs)} | Matched: {matched} | Unmatched: {len(unmatched)}")
+          print(f"Wrote {output_path} ({output_path.stat().st_size} bytes)")
+          print(f"Wrote custom_unmatched_suggestions.txt ({len(suggestion_lines)} lines)")
+          PY
+
+      - name: Commit and push custom playlist
+        env:
+          OUTPUT_FILE: ${{ inputs.output_file }}
+          GH_TOKEN: ${{ secrets.MY_GH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |-
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+            git rebase --abort || true
+          fi
+          git merge --abort 2>/dev/null || true
+
+          git add -- "$OUTPUT_FILE" custom_unmatched.txt custom_unmatched_suggestions.txt 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(custom): rebuild ${OUTPUT_FILE} from custom_channels.txt [skip ci]"
+
+          MAX_RETRIES=4
+          ATTEMPT=1
+          while [ "$ATTEMPT" -le "$MAX_RETRIES" ]; do
+            git checkout -B main
+            if git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/main; then
+              echo "Pushed ${OUTPUT_FILE} on attempt $ATTEMPT."
+              exit 0
+            fi
+
+            echo "Push failed on attempt $ATTEMPT; syncing with origin/main..."
+            git rebase --abort 2>/dev/null || true
+            git merge --abort 2>/dev/null || true
+            git fetch origin main --depth=1
+
+            if git rebase origin/main; then
+              :
+            else
+              git rebase --abort 2>/dev/null || true
+              git reset --soft origin/main
+              git add -- "$OUTPUT_FILE" custom_unmatched.txt custom_unmatched_suggestions.txt 2>/dev/null || true
+              git diff --cached --quiet || git commit -m "chore(custom): rebuild ${OUTPUT_FILE} from custom_channels.txt [skip ci]"
+            fi
+            ATTEMPT=$((ATTEMPT + 1))
+          done
+
+          echo "Failed to push ${OUTPUT_FILE} after $MAX_RETRIES attempts."
+          exit 1
