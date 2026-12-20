@@ -3653,23 +3653,39 @@ def load_custom_top_channels(explicit_names: Optional[Iterable[Any]] = None) -> 
 CUSTOM_SOURCE_PRIORITY_TIERS: Tuple[Tuple[str, ...], ...] = (
     ("aynaott", "ayna ott", "ayna"), ("jagobd", "jago bd", "jago"), ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp"),
 )
+# Only recognized Bangladesh OTT/CDN hostnames are accepted here.
+# Do not classify by channel name or EXTINF text: those can mention a provider
+# even when the actual stream is hosted on an unrelated/foreign server.
 ALL_BD_OTT_SOURCE_TIERS: Tuple[Tuple[str, ...], ...] = (
-    ("aynaott", "ayna ott", "ayna-ott", "ayna.tv", "ayna/", "ayna_"),
-    ("jagobd", "jago bd", "jago-bd", "jagobd.com", "jago.tv", "jago/"),
-    ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp/", "gp_"),
-    ("toffeelive", "toffee-live", "toffee.live", "toffeelive.com", "toffee"),
-    ("bioscopelive", "bioscope-live", "bioscopelive.com", "bioscope"),
-    ("bongobd", "bongo-bd", "bongobd.com", "bongo.tv", "bongo"),
-    ("tsports", "t sports", "t-sports", "tsports.com", "tsportsbd"),
-    ("rabbitholebd", "rabbithole", "rabbit hole", "rabbit-hole", "rabbitholebd.com"),
-    ("bd ott", "bd-ott", "bdott", "bdotts", "bd_ott", "bd-cdn", "bdcdn", "bdflix", "bd-live", "bdlive", "bd-tv", "bd tv"),
+    ("aynaott", "ayna.tv"),
+    ("jagobd", "jagobd.com", "jago.tv"),
+    ("gpcdn", "gpcnd", "gp-cdn", "grameenphone"),
+    ("toffeelive", "toffee.live", "toffeelive.com"),
+    ("bioscopelive", "bioscopelive.com"),
+    ("bongobd", "bongobd.com", "bongo.tv"),
+    ("tsports", "tsports.com", "tsportsbd"),
+    ("rabbitholebd", "rabbitholebd.com"),
 )
 
 
 def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
-    blob = " ".join(str(entry.get(k) or "") for k in ("source_url", "url", "source_type", "group", "name", "extinf")).lower()
+    # Classify by the actual playable stream URL only. A foreign channel name
+    # is NOT a reason to exclude it: if its stream is hosted by a recognized
+    # Bangladesh OTT/CDN server, it belongs in the BD OTT playlist. Conversely,
+    # source_url may only describe where a playlist was discovered; it must not
+    # whitelist a stream whose actual URL is hosted elsewhere.
+    raw = str(entry.get("url") or "").strip()
+    if not raw:
+        return len(ALL_BD_OTT_SOURCE_TIERS)
+    parsed = safe_urlparse(raw)
+    host = (parsed.hostname or "").lower().strip(".") if parsed else ""
+    if not host:
+        return len(ALL_BD_OTT_SOURCE_TIERS)
+
     for tier_idx, tokens in enumerate(ALL_BD_OTT_SOURCE_TIERS):
-        if any(tok in blob for tok in tokens):
+        # Match a complete hostname label or a subdomain suffix, never an
+        # arbitrary substring in a channel title/path/query.
+        if any(host == token or host.endswith("." + token) or token in host.split(".") for token in tokens):
             return tier_idx
     return len(ALL_BD_OTT_SOURCE_TIERS)
 
