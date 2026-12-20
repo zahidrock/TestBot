@@ -1,7 +1,7 @@
 {
-  "cursor": 1350,
-  "total_verified": 96,
-  "last_batch_at": 1797806946,
+  "cursor": 1500,
+  "total_verified": 89,
+  "last_batch_at": 1797809086,
   "_version": 2,
   "items": {
     "https://mediaserver.abnvideos.com/streams/abnsat.m3u8": {
@@ -12746,8 +12746,8 @@
     },
     "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1398934027": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_accessibility:http_429",
       "meta": {
         "group": "Movies",
@@ -12756,8 +12756,8 @@
     },
     "https://edge01.cdn.omxx.net/live/fr/fr/unit/cine_emotion_hd/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_accessibility:http_403",
       "meta": {
         "group": "Movies",
@@ -12766,8 +12766,8 @@
     },
     "https://edge01.cdn.omxx.net/live/fr/fr/unit/cine_frisson_hd/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_accessibility:http_403",
       "meta": {
         "group": "Movies",
@@ -12776,8 +12776,8 @@
     },
     "https://200.50.155.180:8010/play/a0h12/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_playability:hls_no_playable_segment",
       "meta": {
         "group": "Movies",
@@ -12826,8 +12826,8 @@
     },
     "https://168.196.127.137:6001/play/a08o/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_playability:hls_no_playable_segment",
       "meta": {
         "group": "Movies",
@@ -12836,8 +12836,8 @@
     },
     "https://edge01.cdn.omxx.net/live/ar/ae/osn/cinema_1/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_accessibility:http_403",
       "meta": {
         "group": "Movies",
@@ -12846,8 +12846,8 @@
     },
     "https://edge01.cdn.omxx.net/live/ar/ae/osn/cinema_2/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_accessibility:http_403",
       "meta": {
         "group": "Movies",
@@ -12856,8 +12856,8 @@
     },
     "https://cdn4.skygo.mn/live/disk1/CinemaTV/DASH-FTA/CinemaTV.mpd": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_playability:dash_xml_error",
       "meta": {
         "group": "Movies",
@@ -12866,8 +12866,8 @@
     },
     "https://flussonic.linkintel.ru/cinema/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_accessibility:network_unreachable",
       "meta": {
         "group": "Movies",
@@ -12876,8 +12876,8 @@
     },
     "https://live.colatvromania.com/cinemaraton/manifest": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
       "last_error": "stage_accessibility:http_429",
       "meta": {
         "group": "Movies",
@@ -12916,14 +12916,1334 @@
     },
     "https://rundle.tv/proxy5.php?src=https://cronos.mangora1.cfd/xmas2/usergendxt1v8klq6rnd.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
+      "last_checked_at": 1797809086,
+      "fail_count": 2,
+      "last_error": "stage_url_validation:non_media_extension",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://193.33.39.108:9009/play/a024": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://streaming.sattvgo.com.br/CINEMAX/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://88.212.15.50/live/test_cinemax_hd_hevc/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / News",
+        "name": "Cinemax (Czech Republic)"
+      }
+    },
+    "https://rundle.tv/proxy5.php?src=https://cronos.mangora1.cfd/xmas1/usergendx27y41s0rnd.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
       "fail_count": 1,
       "last_error": "stage_url_validation:non_media_extension",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
       }
+    },
+    "https://23.237.104.106:8080/USA_CINEMAX_WEST/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "Cinemax (United States) West (720p)"
+      }
+    },
+    "https://tinyurl.com/44efw2rx": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/107/107.mpd": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_playability:dash_xml_error",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://125.227.210.55:1001/VideoInput/play.ts": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://antm.dynu.net:14285/rtp/232.84.1.20:8094": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Cinemax Asia Vietnam (720p)"
+      }
+    },
+    "https://193.33.39.108:9023/play/a01b": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://23.237.104.106:8080/USA_5STARMAX/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English Movies",
+        "name": "Cinemax Classics (1080p)"
+      }
+    },
+    "https://23.237.104.106:8080/USA_MOREMAX/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English Movies",
+        "name": "Cinemax Hits (1080p)"
+      }
+    },
+    "https://streaming.onnethn.com/CINEMAX/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Cinemax Latin America (720p)"
+      }
+    },
+    "https://cdnbarinas.tvzamora.com/cinemax/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English Entertainment",
+        "name": "Cinemax Latin America HD (1080p)"
+      }
+    },
+    "https://213.91.179.28:8000/play/a05h": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "CineStar 1 Bulgaria"
+      }
+    },
+    "https://213.91.179.28:8000/play/a06b": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "CineStar Action Bulgaria"
+      }
+    },
+    "https://gsn-cinevault-80s-2-us.roku.wurl.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Cinevault 80s (540p) [Geo-blocked]"
+      }
+    },
+    "https://hls01ns.antenaplay.ro/hls/cinewow-sd/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "CineWow (576i)"
+      }
+    },
+    "https://cityeden.catcast.tv/content/41333/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_503",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cityeden.catcast.tv/content/38398/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_503",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cityeden.catcast.tv/content/34393/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_503",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cityeden.catcast.tv/content/41327/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_503",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cityeden.catcast.tv/content/45269/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_503",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cityeden.catcast.tv/content/45268/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:host_blocked",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cityeden.catcast.tv/content/34185/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:host_blocked",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cityeden.catcast.tv/content/41331/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:host_blocked",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://cityeden.catcast.tv/content/40783/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:host_blocked",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://v2.catcast.tv/content/38128/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_503",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://45.171.64.30:6060/play/a039/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "Claro Cinema (1080p)"
+      }
+    },
+    "https://rpn.bozztv.com/gusa/gusa-classiccinema/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English Movies",
+        "name": "Classic Cinema (240p) [Not 24/7]"
+      }
+    },
+    "https://jmp2.uk/plu-61f33318210549000806a530.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Classic Movie Westerns"
+      }
+    },
+    "https://jmp2.uk/plu-561c5b0dada51f8004c4d855.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Classic Movies Channel"
+      }
+    },
+    "https://stmv1.srvif.com/classique/classique/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Classique TV (360p)"
+      }
+    },
+    "https://live2.rxip.sc96655.com/live/zxs_4000.m3u8?A=&E=&K=&P=&S=&U=": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "Colors Cineplex (576p)"
+      }
+    },
+    "https://tv.mediacp.eu:19360/cosmos/cosmos.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Cosmos Tv"
+      }
+    },
+    "https://canaletaplus.com:3922/live/cosmoslive.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Cosmos Tv SD"
+      }
+    },
+    "https://movies.ctbperth.net.au/hls/stream.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://15.204.196.147:22880/RECEPCION-DPELICULA-LATAM-FHD/video.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "De Pelicula Latin America (1080p)"
+      }
+    },
+    "https://200.115.120.1:8000/play/ca030/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "De Pelicula Plus (1080p)"
+      }
+    },
+    "https://138.121.15.230:9002/DEPELICULA/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English Entertainment",
+        "name": "De Pelicula US (720p)"
+      }
+    },
+    "https://213.91.179.28:8000/play/a045": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Diema"
+      }
+    },
+    "https://88.212.15.50/live/test_dom_kino/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_503",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://fs.uplink.kz/dom_kino/mono.m3u8?token=onlinetv": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://31.148.48.15/Dom_Kino_Premium_HD/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://fs.uplink.kz/dom_kino_premium/mono.m3u8?token=onlinetv": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://fs.uplink.kz/dorama/mono.m3u8?token=onlinetv": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Dorama (576p)"
+      }
+    },
+    "https://dqi7ayt2o24fn.cloudfront.net/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "DUST (1080p)"
+      }
+    },
+    "https://111.59.139.85:11888/tsfile/live/1217_1.m3u8?key=txiptv": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://pb-6csswagmy4nat.akamaized.net/Ebony_TV_by_Lionsgate.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Ebony TV by Lionsgate (1080p) [Geo-blocked]"
+      }
+    },
+    "https://rpn.bozztv.com/ebstv/ebscinema/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English Movies",
+        "name": "EBS Cinema (720p)"
+      }
+    },
+    "https://rakutenaa-zylo-emotional-rakuten-r1zkm.amagi.tv/playlist/rakutenAA-zylo-emotional-rakuten/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Emotion L (1080p)"
+      }
+    },
+    "https://fta.ektv.in/live/467/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Epic Bhojpuri (576p)"
+      }
+    },
+    "https://cc-8hy4a26pz2uos.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8hy4a26pz2uos/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Epic Bhojpuri Digital (1080p)"
+      }
+    },
+    "https://yupplivegcpusa.yuppcdn.net/100823/smil:etvcinema.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "ETV Cinema (396p)"
+      }
+    },
+    "https://d1z9okhs5q5o80.cloudfront.net/e8903f8e970841deb594cc7c7f11bc8a/etv6N316.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "ETV Cinema HD (1080p)"
+      }
+    },
+    "https://176.118.197.101/Evrokino/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_404",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://31.148.48.15/Fan/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Animation;Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://31.148.48.15/Feniks_plus_kino/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://88.212.7.14/live/film4_hun/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English Movies",
+        "name": "Film4"
+      }
+    },
+    "https://200.115.120.1:8000/play/ca131/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "Film & Arts (1080p)"
+      }
+    },
+    "https://88.212.7.14/live/film_cafe/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "Film Cafe"
+      }
+    },
+    "https://rundle.tv/proxy5.php?src=https://atlantida1.aquax001.shop/cofyfilm/usergendxn8lzrnd.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_url_validation:non_media_extension",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://live.colatvromania.com/filmmania/manifest": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_429",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://rundle.tv/proxy5.php?src=https://thor1.syndula001.cfd/df/usergendlg1ks0t2n.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_url_validation:non_media_extension",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://88.212.15.50/live/test_film_plus_25p/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / News",
+        "name": "Film+ (Czech Republic)"
+      }
+    },
+    "https://88.212.7.14/live/film_plus_hun_atk/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "Film+ (Hungary)"
+      }
+    },
+    "https://s3.ideationtec.live/Filmax/Filmax.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://103.250.28.74:8000/play/a02k/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://88.212.15.50/live/test_filmbox_family_atk_1200/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Comedy Czechia"
+      }
+    },
+    "https://88.212.15.50/live/test_filmbox_family_hun_atk_1200/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Comedy Magyar (576p)"
+      }
+    },
+    "https://nosignal1.antenaplay.ro/hls/fb-comedy-hd/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "FILMBOX+ Comedy Romania"
+      }
+    },
+    "https://webtvstream.bhtelecom.ba/filmbox_extra.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Emotion Adria (720p)"
+      }
+    },
+    "https://213.91.179.28:8000/play/a04r": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Emotion Bulgaria"
+      }
+    },
+    "https://88.212.15.50/live/test_film_boxextra_hd_hevc/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Emotion Czechia"
+      }
+    },
+    "https://88.212.15.50/live/test_filmbox_extra_hd_hun_atk_1200/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Emotion Hungary (1080p)"
+      }
+    },
+    "https://dash3.antik.sk/live/test_filmbox_arthouse_atk_1200/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Festival"
+      }
+    },
+    "https://nosignal1.antenaplay.ro/hls/fb-festival-hd/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "FILMBOX+ Festival HD (1080p)"
+      }
+    },
+    "https://cdn.bulgariatv.workers.dev/filmboxplus.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_429",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://webtvstream.bhtelecom.ba/filmbox_premium.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Hits Adria (720p)"
+      }
+    },
+    "https://88.212.15.50/live/test_film_boxpremium_hd_hevc/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Hits Czechia"
+      }
+    },
+    "https://88.212.7.14/live/fb_premium_hungary/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "FILMBOX+ Hits Hungary"
+      }
+    },
+    "https://nosignal1.antenaplay.ro/hls/fb-hits-sd/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "FILMBOX+ Hits Romania (576p)"
+      }
+    },
+    "https://88.212.15.50/live/test_filmbox_plus_atk_1200/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Love & Crime"
+      }
+    },
+    "https://webtvstream.bhtelecom.ba/filmbox_stars.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Love & Crime Adria (720p)"
+      }
+    },
+    "https://213.91.179.28:8000/play/a066": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Love & Crime Bulgaria"
+      }
+    },
+    "https://88.212.7.14/live/test_filmbox_plus_hun_atk_1200/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ Love & Crime Magyar"
+      }
+    },
+    "https://nosignal1.antenaplay.ro/hls/fb-love-and-crime-sd/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "FILMBOX+ Love & Crime Romania"
+      }
+    },
+    "https://213.91.179.28:8000/play/a06i": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ One Bulgaria"
+      }
+    },
+    "https://88.212.15.50/live/test_filmbox/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FILMBOX+ One Czechia"
+      }
+    },
+    "https://88.212.7.14/live/filmbox_hungary/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "FILMBOX+ One Magyar"
+      }
+    },
+    "https://46.149.191.219:9100/play/a015": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://nosignal1.antenaplay.ro/hls/fb-one-sd/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "FILMBOX+ One Romania (576p)"
+      }
+    },
+    "https://s70378.cdn.ngenix.net/filmbox/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-5f171d3442a0500007362f22.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Filmes Suspense"
+      }
+    },
+    "https://filmex-filmex-xumo.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Filmex (1080p) [Geo-blocked]"
+      }
+    },
+    "https://filmex-filmexclasico-xumo.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Filmex Clasico (1080p) [Geo-blocked]"
+      }
+    },
+    "https://pb-x9qsxrudiq9d2.akamaized.net/webvtt/v1/18584c3f3a2a4df8/88886014/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FilmRise Forensic Files (720p) [Geo-blocked]"
+      }
+    },
+    "https://dash2.antik.sk/live/test_film_life_atktv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_404",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://dash2.antik.sk/live/test_film_drama_atktv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FilmUADrama"
+      }
+    },
+    "https://jmp2.uk/plu-58e55b14ad8e9c364d55f717.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Flicks of Fury"
+      }
+    },
+    "https://45.186.254.75:8000/play/a07j/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_404",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_10/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies 10 Stars"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_action/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Action"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_comedy/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Comedy"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_drama/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Drama"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_family/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Family"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/feel_good/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Feel Good"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_horror/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Horror"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_israeli_movies/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Israeli"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_romance/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Romantic"
+      }
+    },
+    "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_thriller/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FreeTV Movies Thriller"
+      }
+    },
+    "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2229": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "FrightFlix (720p)"
+      }
+    },
+    "https://proxy-v.rctiplus.id/live/web/galaxyprem/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_url_validation:ssrf_blocked_private_or_local_host",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://stmv.video.expressolider.com.br/ghostv/ghostv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-66ba1e4446762a000855cd87.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Girlfriends Films"
+      }
+    },
+    "https://moviethls.wns.live/hls/stream.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Gold Star"
+      }
+    },
+    "https://200.57.28.141:8540/play/a0lo": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://200.57.28.141:8540/play/a0ln": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://mumt03.tangotv.in/Dsly5z3HGOLDMINES2/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "India / Entertainment",
+        "name": "Goldmines (576p)"
+      }
+    },
+    "https://fta.ektv.in/live/584/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Goldmines Action (576p)"
+      }
+    },
+    "https://mumt03.tangotv.in/Dsly5z3HGOLDMINESBOLLYWOOD/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797809086,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://mumt04.tangotv.in/m18aqlK4GOLDMINEMOVIES/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "India / Entertainment",
+        "name": "Goldmines Movies (576p)"
+      }
+    },
+    "https://gcinemahls.wns.live/hls/stream.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Grand Cinema"
+      }
+    },
+    "https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Gravitas Movies (1080p)"
+      }
+    },
+    "https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "GREAT! movies (1080p)"
+      }
+    },
+    "https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "GREAT! romance (1080p)"
+      }
+    },
+    "https://amogonetworx-grjngo-3-dk.samsung.wurl.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Grjngo Western Movies (720p)"
+      }
+    },
+    "https://web.onair-radio.eu:1935/groovytv/groovytv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Groovy TV (360p)"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "Hallmark Movies & More (1080p)"
+      }
+    },
+    "https://41.205.93.154/HALLMARK/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797809086,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "Hallmark Mystery (720p) [Geo-blocked]"
+      }
     }
   },
-  "total_candidates": 21896
+  "total_candidates": 21839
 }
