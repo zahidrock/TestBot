@@ -149,6 +149,22 @@ jobs:
             echo "discover_sources.py not found; skipping standalone discovery script."
           fi
 
+      - name: Run AynaOTT standalone scraper (best-effort)
+        continue-on-error: true
+        run: |-
+          if [ -f aynaott_scraper.py ]; then
+            python aynaott_scraper.py
+          else
+            echo "aynaott_scraper.py not found; skipping."
+          fi
+
+      - name: Merge AynaOTT output into discovered_imported.m3u
+        continue-on-error: true
+        run: |-
+          if [ -f merge_aynaott_into_imported.py ]; then
+            python merge_aynaott_into_imported.py
+          fi
+
       - name: Validate discover_sources output
         run: |-
           python - <<'PY'
