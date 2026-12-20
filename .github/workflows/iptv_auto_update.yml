@@ -149,22 +149,6 @@ jobs:
             echo "discover_sources.py not found; skipping standalone discovery script."
           fi
 
-      - name: Run AynaOTT standalone scraper (best-effort)
-        continue-on-error: true
-        run: |-
-          if [ -f aynaott_scraper.py ]; then
-            python aynaott_scraper.py
-          else
-            echo "aynaott_scraper.py not found; skipping."
-          fi
-
-      - name: Merge AynaOTT output into discovered_imported.m3u
-        continue-on-error: true
-        run: |-
-          if [ -f merge_aynaott_into_imported.py ]; then
-            python merge_aynaott_into_imported.py
-          fi
-
       - name: Validate discover_sources output
         run: |-
           python - <<'PY'
@@ -221,6 +205,15 @@ jobs:
               print("Note: synthesized_verified_streams.txt not found.")
           PY
 
+      - name: Run AynaOTT single-file discovery and merge (best-effort)
+        continue-on-error: true
+        run: |-
+          if [ -f aynaott_single_discovery.py ]; then
+            python aynaott_single_discovery.py
+          else
+            echo "aynaott_single_discovery.py not found; skipping AynaOTT discovery."
+          fi
+
       - name: Checkpoint SQLite databases and package scraper-learning state
         run: |-
           python - <<'PY'
@@ -254,7 +247,8 @@ jobs:
                   print(f"Copied SQLite DB fallback: {src_db} ({exc})")
 
           state_files = [
-              "aynaott_live.m3u",
+              "output/aynaott_live.m3u",
+              "output/aynaott_live.json",
               "discovered_sources.json",
               "discovered_imported.m3u",
               "synthesized_verified_streams.txt",
@@ -276,7 +270,9 @@ jobs:
           for fname in state_files:
               p = Path(fname)
               if p.exists() and p.is_file():
-                  shutil.copy2(p, stage_dir / p.name)
+                  staged_path = stage_dir / fname
+                  staged_path.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(p, staged_path)
 
           archive_path = Path("discovery_state_bundle.tar.gz")
           with tarfile.open(archive_path, "w:gz") as tar:
@@ -316,7 +312,7 @@ jobs:
           fi
           git merge --abort 2>/dev/null || true
 
-          for f in aynaott_live.m3u discovered_imported.m3u synthesized_verified_streams.txt mined_scraper_patterns.json domain_headers.json; do
+          for f in output/aynaott_live.m3u output/aynaott_live.json discovered_imported.m3u synthesized_verified_streams.txt mined_scraper_patterns.json domain_headers.json; do
             [ -e "$f" ] && git add -f -- "$f"
           done
 
@@ -417,11 +413,14 @@ jobs:
           state_src = extract_dir / "state"
           if state_src.exists():
               restored = 0
-              for item in state_src.iterdir():
+              for item in state_src.rglob("*"):
                   if item.is_file():
-                      shutil.copy2(item, Path(item.name))
+                      relative_path = item.relative_to(state_src)
+                      destination = Path(relative_path)
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(item, destination)
                       restored += 1
-                      print(f"Restored: {item.name}")
+                      print(f"Restored: {destination}")
               print(f"Restored {restored} file(s).")
           shutil.rmtree(extract_dir, ignore_errors=True)
           PY
@@ -546,13 +545,13 @@ jobs:
         if: steps.bot.outcome == 'success'
         run: |-
           echo "=== Playlist Timestamps & Sizes ==="
-          ls -la --time-style=full-iso aynaott_live.m3u playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u 2>/dev/null || true
+          ls -la --time-style=full-iso output/aynaott_live.m3u output/aynaott_live.json playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u 2>/dev/null || true
           echo "=== Git Ignore Check ==="
-          git check-ignore -v aynaott_live.m3u custom_playlist.m3u || echo "Playlists are NOT ignored."
+          git check-ignore -v output/aynaott_live.m3u output/aynaott_live.json custom_playlist.m3u || echo "AynaOTT outputs/custom playlist are NOT ignored."
           echo "=== Git Diff Stat ==="
-          git diff --stat -- aynaott_live.m3u playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
+          git diff --stat -- output/aynaott_live.m3u output/aynaott_live.json playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
           echo "=== Git Status ==="
-          git status --short -- aynaott_live.m3u playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
+          git status --short -- output/aynaott_live.m3u output/aynaott_live.json playlist.m3u custom_playlist.m3u bd_all_ott_playlist.m3u || true
 
       - name: Clean temp files before commit
         if: steps.bot.outcome == 'success'
@@ -575,7 +574,7 @@ jobs:
           git merge --abort 2>/dev/null || true
 
           targets=(
-            aynaott_live.m3u
+            output/aynaott_live.m3u output/aynaott_live.json
             playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u
             discovered_imported.m3u synthesized_verified_streams.txt
             mined_scraper_patterns.json domain_headers.json
