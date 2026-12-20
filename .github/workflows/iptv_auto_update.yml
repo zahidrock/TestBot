@@ -282,7 +282,9 @@ jobs:
       - name: Commit discovery state updates if changed
         env:
           RUN_UPDATE: ${{ steps.plan.outputs.run_update }}
+          GH_TOKEN: ${{ secrets.MY_GH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |-
+          set -euo pipefail
           if [ "$RUN_UPDATE" = "true" ]; then
             echo "Deferring git commit to downstream update job to avoid push conflict."
             exit 0
@@ -291,6 +293,11 @@ jobs:
           shopt -s nullglob
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+            git rebase --abort || true
+          fi
+          git merge --abort 2>/dev/null || true
 
           for f in discovered_imported.m3u synthesized_verified_streams.txt mined_scraper_patterns.json domain_headers.json; do
             [ -e "$f" ] && git add -- "$f"
@@ -302,14 +309,41 @@ jobs:
           fi
 
           git commit -m "chore(discovery): rotate sources and update discovery state [skip ci]"
-          for attempt in 1 2 3; do
-            if git push origin HEAD; then
-              echo "Pushed discovery state on attempt $attempt."
+
+          MAX_RETRIES=4
+          ATTEMPT=1
+          while [ "$ATTEMPT" -le "$MAX_RETRIES" ]; do
+            git checkout -B main
+            if git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/main; then
+              echo "Pushed discovery state on attempt $ATTEMPT."
               exit 0
             fi
-            echo "Push failed on attempt $attempt; rebasing and retrying..."
-            git pull --rebase --autostash origin HEAD || true
+
+            echo "Push failed on attempt $ATTEMPT; fetching origin/main and syncing..."
+            git rebase --abort 2>/dev/null || true
+            git merge --abort 2>/dev/null || true
+            git fetch origin main --depth=1
+
+            if git rebase origin/main; then
+              :
+            elif git diff --name-only --diff-filter=U | grep -qx "discovered_imported.m3u"; then
+              git checkout --ours -- discovered_imported.m3u
+              git add discovered_imported.m3u
+              GIT_EDITOR=true git rebase --continue || {
+                git rebase --abort 2>/dev/null || true
+                git reset --soft origin/main
+                git add -A
+                git diff --cached --quiet || git commit -m "chore(discovery): rotate sources and update discovery state [skip ci]"
+              }
+            else
+              git rebase --abort 2>/dev/null || true
+              git reset --soft origin/main
+              git add -A
+              git diff --cached --quiet || git commit -m "chore(discovery): rotate sources and update discovery state [skip ci]"
+            fi
+            ATTEMPT=$((ATTEMPT + 1))
           done
+          echo "Failed to push discovery state after $MAX_RETRIES attempts."
           exit 1
 
   verify_and_update:
@@ -510,10 +544,18 @@ jobs:
 
       - name: Commit updated playlists, dashboard, and learning state
         if: steps.bot.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.MY_GH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |-
+          set -euo pipefail
           shopt -s nullglob
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+            git rebase --abort || true
+          fi
+          git merge --abort 2>/dev/null || true
 
           targets=(
             playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u
@@ -532,14 +574,41 @@ jobs:
           fi
 
           git commit -m "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]"
-          for attempt in 1 2 3; do
-            if git push origin HEAD; then
-              echo "Pushed playlist & state updates on attempt $attempt."
+
+          MAX_RETRIES=4
+          ATTEMPT=1
+          while [ "$ATTEMPT" -le "$MAX_RETRIES" ]; do
+            git checkout -B main
+            if git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/main; then
+              echo "Pushed playlist & state updates on attempt $ATTEMPT."
               exit 0
             fi
-            echo "Push failed on attempt $attempt; rebasing and retrying..."
-            git pull --rebase --autostash origin HEAD || true
+
+            echo "Push failed on attempt $ATTEMPT; fetching origin/main and syncing..."
+            git rebase --abort 2>/dev/null || true
+            git merge --abort 2>/dev/null || true
+            git fetch origin main --depth=1
+
+            if git rebase origin/main; then
+              :
+            elif git diff --name-only --diff-filter=U | grep -qx "discovered_imported.m3u"; then
+              git checkout --ours -- discovered_imported.m3u
+              git add discovered_imported.m3u
+              GIT_EDITOR=true git rebase --continue || {
+                git rebase --abort 2>/dev/null || true
+                git reset --soft origin/main
+                git add -A
+                git diff --cached --quiet || git commit -m "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]"
+              }
+            else
+              git rebase --abort 2>/dev/null || true
+              git reset --soft origin/main
+              git add -A
+              git diff --cached --quiet || git commit -m "chore(iptv): update verified playlists, dashboard, and essential state [skip ci]"
+            fi
+            ATTEMPT=$((ATTEMPT + 1))
           done
+          echo "Failed to push playlist & state updates after $MAX_RETRIES attempts."
           exit 1
 
   generate_reports:
@@ -641,10 +710,18 @@ jobs:
 
       - name: Commit generated reports
         if: steps.generator.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.MY_GH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |-
+          set -euo pipefail
           shopt -s nullglob
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+            git rebase --abort || true
+          fi
+          git merge --abort 2>/dev/null || true
 
           for f in dashboard.md synthesized_verified_streams.txt custom_playlist.m3u bd_all_ott_playlist.m3u; do
             [ -e "$f" ] && git add -- "$f"
@@ -656,12 +733,39 @@ jobs:
           fi
 
           git commit -m "chore(iptv): generate reports from verified cache [skip ci]"
-          for attempt in 1 2 3; do
-            if git push origin HEAD; then
-              echo "Pushed generated reports on attempt $attempt."
+
+          MAX_RETRIES=4
+          ATTEMPT=1
+          while [ "$ATTEMPT" -le "$MAX_RETRIES" ]; do
+            git checkout -B main
+            if git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/main; then
+              echo "Pushed generated reports on attempt $ATTEMPT."
               exit 0
             fi
-            echo "Push failed on attempt $attempt; rebasing and retrying..."
-            git pull --rebase --autostash origin HEAD || true
+
+            echo "Push failed on attempt $ATTEMPT; fetching origin/main and syncing..."
+            git rebase --abort 2>/dev/null || true
+            git merge --abort 2>/dev/null || true
+            git fetch origin main --depth=1
+
+            if git rebase origin/main; then
+              :
+            elif git diff --name-only --diff-filter=U | grep -qx "discovered_imported.m3u"; then
+              git checkout --ours -- discovered_imported.m3u
+              git add discovered_imported.m3u
+              GIT_EDITOR=true git rebase --continue || {
+                git rebase --abort 2>/dev/null || true
+                git reset --soft origin/main
+                git add -A
+                git diff --cached --quiet || git commit -m "chore(iptv): generate reports from verified cache [skip ci]"
+              }
+            else
+              git rebase --abort 2>/dev/null || true
+              git reset --soft origin/main
+              git add -A
+              git diff --cached --quiet || git commit -m "chore(iptv): generate reports from verified cache [skip ci]"
+            fi
+            ATTEMPT=$((ATTEMPT + 1))
           done
+          echo "Failed to push generated reports after $MAX_RETRIES attempts."
           exit 1
