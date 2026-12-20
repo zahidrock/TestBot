@@ -1,7 +1,7 @@
 {
-  "cursor": 900,
+  "cursor": 1050,
   "total_verified": 0,
-  "last_batch_at": 1797761021,
+  "last_batch_at": 1797781166,
   "_version": 2,
   "items": {
     "https://mediaserver.abnvideos.com/streams/abnsat.m3u8": {
@@ -8623,7 +8623,1507 @@
         "group": "Bangla",
         "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/640x360_467000/index.m3u8"
       }
+    },
+    "https://playout.pegasus.funkechannels.de/api/v1/platforms/019fcd98-a710-7649-840b-7a5fac9dd2b3/platformChannels/01a10de8-b3f1-7264-b3ae-55c2bcbc5c3c/master.m3u8?country=de": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://9dfad5cc.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/VENMVFZQbHVzX1RlcnJhTWF0ZXJXSUxERU5fSExT/playlist.m3u8?ads.app_bundle=%7BAPP_BUNDLE%7D&ads.app_name=%7BAPP_NAME%7D&ads.app_store_url=%7BAPP_STORE_URL%7D&ads.consent=&ads.coppa=0&ads.custom=&ads.device_id=%7BDEVICE_ID%7D&ads.device_make=%7BDEVICE_MAKE%7D&ads.device_model=%7BDEVICE_MODEL%7D&ads.dnt=%7BDNT%7D&ads.gdpr=0&ads.givn=&ads.ifa_type=%7BIFA_TYPE%7D&ads.language=%7BLANGUAGE%7D&ads.u_paln=&ads.us_privacy=1YN-&ads.wurl_channel=2303&ads.wurl_name=TerraMaterWILDEN": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-6400c281dff38e00083f59da.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-6400c228498393000878a9b7.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://d18an2yrr1zv25.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-kxs9pdt56ts0g/TerraX_DE.m3u8?ads.ssai_vendor=SSSLIVE&ads.service_id=DEBC3000003IG": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00111-amg00111c1-tclideo-na-3218.playouts.now.amagi.tv/playlist/amg00111-hearstmediafast-jackhanna-tclideona/playlist.m3u8?ap=1&app_bundle=REPLACE_ME&app_name=REPLACE_ME&app_store_url=REPLACE_ME&brand_name=TCL&cb=1796666433&channel_name=The+Jack+Hanna+Channel&coppa=0&device%5Bdid%5D=REPLACE_ME&device%5Bdnt%5D=REPLACE_ME&device_make=REPLACE_ME&device_model=REPLACE_ME&gdpr=0&gdpr_consent=0&gender=REPLACE_ME&genre=REPLACE_ME&ic=IAB16-5%2CIAB16-6&ifa_type=REPLACEME&mute=0&network_name=TCL&placement=1&schain=REPLACE_ME&skip=0&url=REPLACE_ME&us_privacy=1YN-": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-65c69bbfd77d450008c7ffee.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies;Series",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-695c32e61ca20bb8ca802eb9.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies;Series",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951262/hls/playlist.m3u8?ads.xumo_channelId=99951262": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00136-wbd-amg00136c77-vizio-us-9193.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-therepairshop-vizious/playlist.m3u8?app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&dnt=%7bDNT%7d&did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&coppa=%7bCOPPA%7d&skip=%7bSKIPPABLE%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDYwODc2MzA3MX0": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-693ade4d569386f93f235bb6.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies;Series",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-693add137e308621c051e733.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies;Series",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://playout.pegasus.funkechannels.de/api/v1/platforms/019fcd98-a710-7649-840b-7a5fac9dd2b3/platformChannels/01a13eff-7e38-7c95-a15b-de0ca6569755/master.m3u8?country=de": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00136-wbd-amg00136c59-firetv-us-10241.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-693addd62bf6cf7414c4b2fc.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies;Series",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-634dacf51d90320007fcd5fa.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies;Series",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://bamca-crimetime-lg.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://travelxp-travelxp-5-eu.xiaomi.wurl.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starvijayuk.smil/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Entertainment",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://85.237.89.159:3342/ar-s/STAR-World-HD/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Undefined",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://travelxp-travelxp-1-eu.rakuten.wurl.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://travelxp-travelxp-1-nz.samsung.wurl.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://23.237.104.27:8080/USA_STARZ/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://travelxp-travelxp-1-eu.rakuten.wurl.tv/3000.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99991650/hls/playlist.m3u8?ads.xumo_channelId=99991650&ads._fw_ifa_type=&ads._fw_did=3137c694-2a2a-4a3b-9c35-2380f5c4e623&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=TrueHistory&ads.csid=xumo_web_TrueHistory_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=2773&ads.xumo_contentName=TrueHistory&ads.xumo_providerId=2773&ads.xumo_providerName=TrueHistory&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991650&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://23.237.104.106:8080/USA_STARZ_COMEDY/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Comedy",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://23.237.104.106:8080/USA_STARZ_FAMILY/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Kids",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://7c2bd3bc.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fVFZPbmVDcmltZUp1c3RpY2VfSExT/playlist.m3u8?ads.wurl_channel=2117&ads.wurl_name=TVOneCrime%26Justice&ads.coppa=0&ads.psid=%7bADID%7d&ads.targetopt=%7bTARGETOPT%7d&ads.us_privacy=%7bUSPRIVACY%7d&ads.ifa_type=%7bIFATYPE%7d&ads.lmt=%7bLMT%7d&ads.app_bundle=%7bAPP_BUNDLE%7d&ads.app_name=%7bAPP_NAME%7d&ads.app_store_url=%7bAPP_STORE_URL%7d&ads.url=%7bDOMAIN%7d&ads.w=%7bWIDTH%7d&ads.h=%7bHEIGHT%7d&ads.device_make=%7bDEVICE_MAKE%7d&ads.vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&ads.vizdartoken=eyJhdWQiOiI5OCIsIndmcGNpZCI6NDY3OTU2MjUyM30": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg26269-dogtv-amg26269c2-orkatv-us-11261.playouts.now.amagi.tv/ts-us-w2-n1/playlist/amg26269-dogtv-unleashedbydogtv-orkatvus/playlist.m3u8?cb=1776194442&ip=104.23.198.47&did=[DID]&ifa_type=ppid&lat=34.2666&lon=-118.7643&country=US&region=CA&ua=Mozilla%2F5.0+%28Windows%3B+U%3B+Windows+NT+6.1%3B+en-US%29+AppleWebKit%2F533.20.25+%28KHTML%2C+like+Gecko%29+Version%2F5.0.4+Safari%2F533.20.27&device_make=&device_model=&width=[W]&height=[H]&app_name=OrkaTV&app_bundle=tv.orka.watch.webclient&app_store_url=https%3A%2F%2Fwatch.orka.tv&app_domain=watch.orka.tv&content_livestream=1&channel_name=Unleashed+by+DOGTV&language=en&network_name=OrkaTV&publisher_id=99388254&publisher_name=OrkaTV&maxseq=3&pod_max_dur=POD_MAX_DUR&content_id=CONTENT_ID&content_genre=CONTENT_GENRE&content_rating=CONTENT_RATING&content_season=CONTENT_SEASON&content_episode=CONTENT_EPISODE&content_title=CONTENT_TITLE&iris_id=IRIS_ID&iris_context=IRIS_CONTEXT&dnt=0&gdpr_consent=&gdpr=0&us_privacy=1---&coppa=0&lmt=0&url=[URL": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://aka-live1050.delivery.roku.com/7572d640-7373-4137-8b14-a3afff395349/t2-origin/out/v1/live.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Music",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Music",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://d3f4oii5n0oeqi.cloudfront.net/11701/88884518/hls/master.m3u8?ads._fw_app_bundle=%5BTCL_APP_BUNDLE%5D&ads._fw_app_store_url=%5BTCL_APP_STORE_URL%5D&ads._fw_content_category=IAB1-7&ads._fw_content_genre=television&ads._fw_content_language=en&ads._fw_content_rating=pg-13&ads._fw_coppa=0&ads._fw_deviceMake=%5BDEVICE_MAKE%5D&ads._fw_device_model=%5BDEVICE_MODEL%5D&ads._fw_devicetype=3-Connected_TV&ads._fw_h_x_country=US&ads._fw_is_lat=%5BLMT%5D&ads._fw_player_height=1080&ads._fw_player_width=1920&ads._fw_us_privacy=1YN-&ads.appName=%5BAPP_NAME%5D&ads.appVersion=%5BAPP_VERSION%5D&ads.caid=ValorousTV&ads.csid=tcl2_us_valoroustv_ssai&ads.xumo_channelId=88884518&ads.xumo_channelName=ValorousTV&ads.xumo_contentId=3917&ads.xumo_contentName=ValorousTV&ads.xumo_ifa=%5BIFA%5D&ads.xumo_ifaType=%5BIFA_TYPE%5D&ads.xumo_providerId=3917&ads.xumo_providerName=ValorousTV&ads.xumo_streamId=88884518&declaredCC1Language=en&includeAssetTags=true": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://watchmojo-1-eu.xiaomi.wurl.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://lotus.stingray.com/manifest/classica-cla008-montreal/samsungtvplus/master.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Music",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://aka-live1050.delivery.roku.com/372c813e-1fb9-41d4-a4d0-5fbd803659c5/t2-origin/out/v1/live.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Music",
+        "source_url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+      }
+    },
+    "https://s6host2.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config8/master.m3u8?ads.cdnhost=s6host2.localnow.api.cms.amdvids.com&ads.playbackid=4D513963-AE23-4455-8E8F-D6E4FD90B3F1&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=4D513963-AE23-4455-8E8F-D6E4FD90B3F1&ads.n4=content_name&ads.v4=EPG%20%7C%20Waypoint%20TV&ads.n21=content_type&ads.v21=channel&ads.n22=content_livestream&ads.v22=1&ads.n23=device_model&ads.v23=&ads.n24=url&ads.v24=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n25=content_producer_name&ads.v25=Waypoint%20Communications%20INC&ads.n26=us_privacy&ads.v26=1NYY&ads.n27=pos&ads.v27=midroll&ads.n28=content_provider&ads.v28=waypoint-tv&ads.n29=gpp_sid&ads.v29=&ads.n30=channel_title&ads.v30=EPG%20%20Waypoint%20TV&ads.n31=channel_name&ads.v31=EPG%20%20Waypoint%20TV&ads.n32=network_name&ads.v32=waypoint-tv&ads.n33=channel_language&ads.v33=en&ads.n34=content_custom_1_param&ads.v34=4D513963-AE23-4455-8E8F-D6E4FD90B3F1&ads.n35=device_make&ads.v35=&ads.n36=w&ads.v36=1920&ads.n37=channel_corp&ads.v37=Waypoint%20Communications%20INC&ads.n38=channel_rating&ads.v38=TV-PG&ads.n39=app_store_url&ads.v39=&ads.n40=channel_ext_id&ads.v40=6201a9f4ffe14e726517c143&ads.n41=content_custom_3_param&ads.v41=channel&ads.n42=app_bundle&ads.v42=&ads.n43=app_version&ads.v43=0.0.0&ads.n44=cust_devicename&ads.v44=desktop_web&ads.n45=device_type&ads.v45=&ads.n46=ua&ads.v46=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n47=ip&ads.v47=187.14.239.54&ads.n48=did&ads.v48=&ads.n49=channel_genre&ads.v49=Travel&ads.n50=content_custom_2_param&ads.v50=AMDB012640&ads.n51=dnt&ads.v51=&ads.n52=h&ads.v52=1080&ads.n53=channel_company_id&ads.v53=AMDP500315&ads.n54=channel_id&ads.v54=4D513963-AE23-4455-8E8F-D6E4FD90B3F1&ads.n55=app_name&ads.v55=&ads.n56=gpp&ads.v56=&ads.n57=channel_brand_id&ads.v57=AMDB012640&ads.n58=ifa_type&ads.v58=": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://cc-ii7599ywyixac.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ii7599ywyixac/IQJW/WBD/WheelWorld_IN/WheelWorld_IN.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Informative",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://1716770.2734259971.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/2494.ts?token=ShJcU0BbQQNHXVYIAVcGX1gFUQYCBQBUVwBQU1JdCwoGVlAKVgUBCFUbGBpEF0dcWF1vWQIXXlMFW1YbRxFAV0NvXVYRCUEIUggCDwBTFxUbRFldAxdeUAZbVA5XUAIDBBwWQlpXQQNHCAQIBFYNARscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUARaURVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWVgVRVgdTRh8QREVdVhEJQQhWWgVeBVMHDgAAVlJVAVdZBFIABl0HVgIACAZWC1dbGxg=": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Direct TS",
+        "source_url": "http://1716770.2734259971.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/2494.ts?token=ShJcU0BbQQNHXVYIAVcGX1gFUQYCBQBUVwBQU1JdCwoGVlAKVgUBCFUbGBpEF0dcWF1vWQIXXlMFW1YbRxFAV0NvXVYRCUEIUggCDwBTFxUbRFldAxdeUAZbVA5XUAIDBBwWQlpXQQNHCAQIBFYNARscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUARaURVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdWVgVRVgdTRh8QREVdVhEJQQhWWgVeBVMHDgAAVlJVAVdZBFIABl0HVgIACAZWC1dbGxg="
+      }
+    },
+    "https://wowzasrv.chaco.gov.ar/Streamtv/chacotv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://cdn6.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTc4Njc1NzYsInRpbWUiOjE3OTc3ODExNzYsImNoYW5uZWwiOjIxMTg3NDI1MzksIm1hYyI6ImJyb3dzZXJfODY0MzA2NjUifQ.jkfPLTRHcHaDww-TqYX2RjhHXLXSJ4HkdULCabWzIdg/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742539.m3u8"
+      }
+    },
+    "https://ec02-pop1-hlc.tv360.vn/bpk-token/bidii2m6p25gstuwmdyawbuenefanbdj/bpk-tv/470/output/470-audio_198800_eng=196800-video=1067600.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=96"
+      }
+    },
+    "https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/f3cb6bce-82c1-43df-b332-fc1305c5da91/0.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US200001137&channel_id=newid_350&tp=samsung_tvplus"
+      }
+    },
+    "https://cdn6.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTc4Njc1NzgsInRpbWUiOjE3OTc3ODExNzgsImNoYW5uZWwiOjIxMTg3NDI1MDUsIm1hYyI6ImJyb3dzZXJfNzU2MDk0MzkifQ.LHzETg1uw9JjvpFTWf8tadLkEB61-jcsk9eiEVrAqLA/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742505.m3u8"
+      }
+    },
+    "https://playcom.trapemn.tv:1935/transcoderip/tvpublica.stream/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://ec02-pop1-hlc.tv360.vn/bpk-token/bidii2m6p25gstuwmdyawbuenefanbdj/bpk-tv/470/output/470-audio_198800_eng=196800-video=1884800.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=96"
+      }
+    },
+    "https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/f3cb6bce-82c1-43df-b332-fc1305c5da91/1.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US200001137&channel_id=newid_350&tp=samsung_tvplus"
+      }
+    },
+    "https://nrpus.bozztv.com/36bay2/gusa-racecentral/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://ec02-pop1-hlc.tv360.vn/bpk-token/bidii2m6p25gstuwmdyawbuenefanbdj/bpk-tv/470/output/470-audio_198800_eng=196800-video=3417600.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=96"
+      }
+    },
+    "https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/f3cb6bce-82c1-43df-b332-fc1305c5da91/2.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US200001137&channel_id=newid_350&tp=samsung_tvplus"
+      }
+    },
+    "https://nrpus.bozztv.com/36bay2/gusa-moviemagictv/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://ec02-pop1-hlc.tv360.vn/bpk-token/bidii2m6p25gstuwmdyawbuenefanbdj/bpk-tv/470/output/470-audio_198800_eng=196800-video=5256400.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=96"
+      }
+    },
+    "https://amg00627-amg00627c37-samsung-au-4294.playouts.now.amagi.tv/playlist/amg00627-banijayfast-8outof10cats-samsungau/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungau-rs69y.amagi.tv/playlist/amg01076-lightningintern-actionhollywood-samsungau/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://wtfn-bondivet-1-au.samsung.wurl.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://amg02703-leadstory-leadstory-samsungau-rr75f.amagi.tv/playlist/amg02703-leadstory-leadstory-samsungau/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://amg00654-itv-amg00654c2-samsung-au-925.playouts.now.amagi.tv/itv-cdwmug/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://amg00145-amg00145c11-samsung-au-6579.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://all3media-four-in-a-bed-1-au.samsung.wurl.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://amg00627-banijay-amg00627c8-samsung-au-1827.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://iptv-org.github.io/api/streams.json"
+      }
+    },
+    "https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/cc6e6c3c-eb3b-45b1-b8b9-91e008121ebd/0.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=USAJ3000013FJ&channel_id=newid_338&tp=samsung_tvplus"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415/aajtakhd/aajtakhdlive/live_180p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://cdn2.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTc4Njc1NzgsInRpbWUiOjE3OTc3ODExNzgsImNoYW5uZWwiOjIxMTg3NDI1OTQsIm1hYyI6ImJyb3dzZXJfMzYzNzgzNTgifQ.TjG_P_DYE29TSxYek99whcVlN4b-KX3v70D7aou8iXw/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8"
+      }
+    },
+    "https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/2fc0bae6-880d-4601-a96f-543900b2a0e1/0.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US1700017NM&channel_id=newid_271&tp=samsung_tvplus"
+      }
+    },
+    "https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/c06e6672-ba8f-4490-bed2-b812043c0d5d/0.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB17000088V&channel_id=newid_086&tp=samsung_tvplus"
+      }
+    },
+    "https://cdn4.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTc4Njc1NzksInRpbWUiOjE3OTc3ODExNzksImNoYW5uZWwiOjEyOTMyOTYzMDAsIm1hYyI6ImJyb3dzZXJfNjMxMzgzMDYifQ.Hr9tglRjw281gRPAy170yPck0N2DVovgA1JTsfESFlo/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8"
+      }
+    },
+    "https://ec02-pop1-hlc.tv360.vn/bpk-token/jp47ubwxqhcanf3id2puv6p2azf7t6qg/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=1064800.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=9856"
+      }
+    },
+    "https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/cc6e6c3c-eb3b-45b1-b8b9-91e008121ebd/1.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=USAJ3000013FJ&channel_id=newid_338&tp=samsung_tvplus"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415-b/aajtakhd/aajtakhdlive/live_180p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/2fc0bae6-880d-4601-a96f-543900b2a0e1/1.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US1700017NM&channel_id=newid_271&tp=samsung_tvplus"
+      }
+    },
+    "https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/c06e6672-ba8f-4490-bed2-b812043c0d5d/1.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB17000088V&channel_id=newid_086&tp=samsung_tvplus"
+      }
+    },
+    "https://ec02-pop1-hlc.tv360.vn/bpk-token/jp47ubwxqhcanf3id2puv6p2azf7t6qg/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=1882000.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=9856"
+      }
+    },
+    "https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/cc6e6c3c-eb3b-45b1-b8b9-91e008121ebd/2.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=USAJ3000013FJ&channel_id=newid_338&tp=samsung_tvplus"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415/aajtakhd/aajtakhdlive/live_234p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/2fc0bae6-880d-4601-a96f-543900b2a0e1/2.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=US1700017NM&channel_id=newid_271&tp=samsung_tvplus"
+      }
+    },
+    "https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/c06e6672-ba8f-4490-bed2-b812043c0d5d/2.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB17000088V&channel_id=newid_086&tp=samsung_tvplus"
+      }
+    },
+    "https://ec02-pop1-hlc.tv360.vn/bpk-token/jp47ubwxqhcanf3id2puv6p2azf7t6qg/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=3414800.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=9856"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415-b/aajtakhd/aajtakhdlive/live_234p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://ec02-pop1-hlc.tv360.vn/bpk-token/jp47ubwxqhcanf3id2puv6p2azf7t6qg/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=5254000.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://freem3u.xyz/api/live/play.m3u8?vid=9856"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415/aajtakhd/aajtakhdlive/live_360p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415-b/aajtakhd/aajtakhdlive/live_360p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415/aajtakhd/aajtakhdlive/live_404p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415-b/aajtakhd/aajtakhdlive/live_404p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415/aajtakhd/aajtakhdlive/live_720p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415-b/aajtakhd/aajtakhdlive/live_720p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415/aajtakhd/aajtakhdlive/live_1080p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415-b/aajtakhd/aajtakhdlive/live_1080p/chunks.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "JSON API",
+        "source_url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+      }
+    },
+    "https://103.99.249.139/anandatv/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://rangdhonulive.samiulislamabhi.workers.dev/duRANTo/tracks-v1a1/mono.ts.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1681.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1682.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uiktla0w9_b1928000_17565.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uiktla0w9_b1928000_17566.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://mumt03.tangotv.in/Dsly5z3HSOHAMTV/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Religious",
+        "source_url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+      }
+    },
+    "https://samitaorigin.tangotv.in/SONARBANGLA/SAMITAORIGIN/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+      }
+    },
+    "https://dbcanada.sonarbanglatv.com/azantv/atv/52297.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8"
+      }
+    },
+    "https://dbcanada.sonarbanglatv.com/azantv/atv/52298.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-um6fj5nls_b1928000_17565.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-um6fj5nls_b1928000_17566.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://banglajagotv.livebox.co.in/banglajagohls/24x7-388.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8"
+      }
+    },
+    "https://banglajagotv.livebox.co.in/banglajagohls/24x7-389.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8"
+      }
+    },
+    "https://v.viplime.fun/video/block.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://v.cdntv.online/video_error/block.m3u8"
+      }
+    },
+    "https://account19.livebox.co.in/Anandabarta2hls/live-126.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8"
+      }
+    },
+    "https://account19.livebox.co.in/Anandabarta2hls/live-127.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8"
+      }
+    },
+    "https://tvsen6.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1683.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1684.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uiktla0w9_b1928000_17567.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uiktla0w9_b1928000_17568.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://samitaorigin.tangotv.in/SONERICINEMA/SAMITAORIGIN/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+      }
+    },
+    "https://yuppnimrestreammum.akamaized.net/181224/smil:songdewtv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Music",
+        "source_url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+      }
+    },
+    "https://dbcanada.sonarbanglatv.com/azantv/atv/52299.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8"
+      }
+    },
+    "https://dbcanada.sonarbanglatv.com/azantv/atv/52300.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-um6fj5nls_b1928000_17567.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-um6fj5nls_b1928000_17568.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://banglajagotv.livebox.co.in/banglajagohls/24x7-390.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8"
+      }
+    },
+    "https://banglajagotv.livebox.co.in/banglajagohls/24x7-391.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8"
+      }
+    },
+    "https://account19.livebox.co.in/Anandabarta2hls/live-128.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8"
+      }
+    },
+    "https://account19.livebox.co.in/Anandabarta2hls/live-129.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8"
+      }
+    },
+    "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://tvsen5.aynaott.com/RtvHD/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1685.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1686.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uiktla0w9_b1928000_17569.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uiktla0w9_b1928000_17570.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://27.124.71.27/Sony_Aath/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Entertainment",
+        "source_url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+      }
+    },
+    "https://38.96.178.205/SONYHD/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Entertainment",
+        "source_url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-um6fj5nls_b1928000_17569.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-um6fj5nls_b1928000_17570.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://banglajagotv.livebox.co.in/banglajagohls/24x7-392.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8"
+      }
+    },
+    "https://banglajagotv.livebox.co.in/banglajagohls/24x7-393.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8"
+      }
+    },
+    "https://account19.livebox.co.in/Anandabarta2hls/live-130.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8"
+      }
+    },
+    "https://account19.livebox.co.in/Anandabarta2hls/live-131.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8"
+      }
+    },
+    "https://tvn3.chowdhury-shaheb.com/rtv/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://rangdhonulive.samiulislamabhi.workers.dev/TSportsSD/tracks-v1a1/mono.ts.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1687.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1688.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uiktla0w9_b1928000_17571.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-uiktla0w9_b1928000_17572.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+      }
+    },
+    "https://live20.bozztv.com/giatv/giatv-Infinittyott/Infinittyott/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Entertainment",
+        "source_url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-um6fj5nls_b1928000_17571.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-um6fj5nls_b1928000_17572.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8"
+      }
+    },
+    "https://banglajagotv.livebox.co.in/banglajagohls/24x7-394.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8"
+      }
+    },
+    "https://banglajagotv.livebox.co.in/banglajagohls/24x7-395.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8"
+      }
+    },
+    "https://account19.livebox.co.in/Anandabarta2hls/live-132.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8"
+      }
+    },
+    "https://account19.livebox.co.in/Anandabarta2hls/live-133.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8"
+      }
+    },
+    "https://vokta.raytahost.com/live/voktatv/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u"
+      }
+    },
+    "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/1689.ts": {
+      "status": "failed",
+      "last_checked_at": 1797781166,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
     }
   },
-  "total_candidates": 21821
+  "total_candidates": 21903
 }
