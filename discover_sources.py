@@ -106,8 +106,6 @@ DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
 }
 
 DEFAULT_SEED_DOMAINS_AND_FEEDS: List[str] = [
-    "https://aynaott.com",
-    "https://www.aynaott.com",
     "https://jagobd.com",
     "https://www.jagobd.com",
     "https://toffeelive.com",
@@ -135,7 +133,7 @@ DEFAULT_SEED_DOMAINS_AND_FEEDS: List[str] = [
 GITHUB_SCRAPER_QUERIES: List[str] = [
     "bangla iptv m3u8 scraper",
     "bd live tv m3u8 python",
-    "jagobd aynaott toffee m3u8",
+    "jagobd toffee m3u8",
     "bangladesh live tv playlist m3u",
     "bengali tv m3u8",
     "kolkata bangla live m3u",
@@ -236,7 +234,6 @@ DOMAIN_IPTV_KEYWORDS = (
     "bdix",
     "bangla",
     "jagobd",
-    "ayna",
     "toffee",
     "bongo",
     "bioscope",
@@ -359,7 +356,7 @@ def is_valid_stream_url(url: str) -> bool:
     if WEB_PAGE_EXT_RE.search(path_and_query):
         return False
 
-    # Reject bare domain homepage URLs (e.g. https://aynaott.com/ or https://www.jagobd.com/)
+    # Reject bare domain homepage URLs (e.g. https://www.jagobd.com/)
     clean_path = (parsed.path or "").strip("/")
     if not clean_path and not parsed.query:
         return False
