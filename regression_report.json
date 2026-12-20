@@ -1,30 +1,83 @@
 {
-  "passed": false,
+  "passed": true,
   "checks": {
-    "playlist_integrity": {
-      "ok": true,
-      "has_extm3u_header": true,
-      "total_entries": 5155
-    },
     "duplicate_detection": {
-      "ok": false,
-      "duplicate_urls": 66
+      "ok": true,
+      "duplicate_urls": 0,
+      "soft": false
     },
     "category_accuracy": {
-      "ok": false,
-      "mismatches": [
-        "zee bangla: got=Bangladesh / Entertainment, expected=India / Entertainment"
-      ]
+      "ok": true,
+      "mismatch_count": 0,
+      "soft": false
     },
     "url_security": {
-      "ok": false,
-      "insecure_count": 3
+      "ok": true,
+      "insecure_count": 0,
+      "skipped": true,
+      "soft": false
+    },
+    "playlist_integrity": {
+      "ok": true,
+      "details": {
+        "file_exists": true,
+        "file_size_bytes": 1656260,
+        "has_extm3u_header": true,
+        "entry_count": 4321,
+        "extinf_count": 4321,
+        "url_count": 400,
+        "valid_url_count": 400,
+        "invalid_urls": [],
+        "extinf_url_pairs_ok": true,
+        "category_integrity_ok": true,
+        "category_mismatches": [],
+        "min_entries_met": true,
+        "error": null
+      },
+      "soft": false
+    },
+    "custom_playlist_integrity": {
+      "ok": true,
+      "details": {
+        "file_exists": true,
+        "file_size_bytes": 1574107,
+        "has_extm3u_header": true,
+        "entry_count": 4149,
+        "extinf_count": 4149,
+        "url_count": 400,
+        "valid_url_count": 400,
+        "invalid_urls": [],
+        "extinf_url_pairs_ok": true,
+        "category_integrity_ok": true,
+        "category_mismatches": [],
+        "min_entries_met": true,
+        "error": null
+      },
+      "soft": false
+    },
+    "bd_ott_playlist_integrity": {
+      "ok": true,
+      "details": {
+        "file_exists": true,
+        "file_size_bytes": 4155,
+        "has_extm3u_header": true,
+        "entry_count": 16,
+        "extinf_count": 16,
+        "url_count": 16,
+        "valid_url_count": 16,
+        "invalid_urls": [],
+        "extinf_url_pairs_ok": true,
+        "category_integrity_ok": true,
+        "category_mismatches": [],
+        "min_entries_met": true,
+        "error": null
+      },
+      "soft": false
     },
     "backup_recovery": {
       "ok": true,
       "last_good_ready": true,
-      "custom_playlist_ready": true,
-      "bd_ott_playlist_ready": true
+      "soft": false
     }
   }
 }

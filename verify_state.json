@@ -1,7 +1,7 @@
 {
-  "cursor": 450,
-  "total_verified": 111,
-  "last_batch_at": 1797566352,
+  "cursor": 600,
+  "total_verified": 145,
+  "last_batch_at": 1797742021,
   "_version": 2,
   "items": {
     "https://mediaserver.abnvideos.com/streams/abnsat.m3u8": {
@@ -4123,7 +4123,1507 @@
         "group": "Sports",
         "name": "[Live] South Africa Vs Bangladesh - A SPORTS - AQ"
       }
+    },
+    "https://cc-bpss9asqfihqh.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-bpss9asqfihqh/scheduler/scheduleMaster/453.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Ir: Old Cricket Channel"
+      }
+    },
+    "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Kuwait Sport"
+      }
+    },
+    "https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.consent=%7BTC_STRING%7D&ads.ssai_vendor=SSSLIVE&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=FR200016Y5": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "L'Equipe"
+      }
+    },
+    "https://45.228.234.30:16000/play/a03h/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Liga"
+      }
+    },
+    "https://lockedonsports-atlanta-live.sports.tv/v1/master/758627660e995d43cdf594915ca608eac6cd36d6/DSP_66fadba6d1a5c0f8ea0746b3_lockedonsports-atlanta-live/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Locked on Atlanta"
+      }
+    },
+    "https://s9host4.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config11/dist/localnow/713/hls/master/playlist.m3u8?ads.cdnhost=s9host4.localnow.api.cms.amdvids.com&ads.playbackid=04935AA0-65BE-43C5-8E32-55C4304C64F0&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=04935AA0-65BE-43C5-8E32-55C4304C64F0&ads.n4=content_name&ads.v4=Locked%20On%20College%20Sports&ads.n21=w&ads.v21=1920&ads.n22=channel_genre&ads.v22=Sports&ads.n23=content_type&ads.v23=channel&ads.n24=app_version&ads.v24=0.0.0&ads.n25=app_store_url&ads.v25=&ads.n26=content_custom_2_param&ads.v26=AMDB013554&ads.n27=ip&ads.v27=187.14.239.54&ads.n28=h&ads.v28=1080&ads.n29=channel_language&ads.v29=en&ads.n30=content_livestream&ads.v30=1&ads.n31=device_make&ads.v31=&ads.n32=content_producer_name&ads.v32=Tegna%20INC&ads.n33=gpp_sid&ads.v33=&ads.n34=cust_devicename&ads.v34=desktop_web&ads.n35=channel_rating&ads.v35=TV-PG&ads.n36=app_name&ads.v36=&ads.n37=app_bundle&ads.v37=&ads.n38=did&ads.v38=&ads.n39=dnt&ads.v39=&ads.n40=pos&ads.v40=midroll&ads.n41=channel_title&ads.v41=Locked%20On%20College%20Sports&ads.n42=content_custom_3_param&ads.v42=channel&ads.n43=channel_ext_id&ads.v43=&ads.n44=url&ads.v44=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n45=ua&ads.v45=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n46=channel_brand_id&ads.v46=AMDB013554&ads.n47=gpp&ads.v47=&ads.n48=device_model&ads.v48=&ads.n49=device_type&ads.v49=&ads.n50=ifa_type&ads.v50=&ads.n51=content_provider&ads.v51=locked-on-sports-college-football&ads.n52=us_privacy&ads.v52=1NYY&ads.n53=channel_id&ads.v53=04935AA0-65BE-43C5-8E32-55C4304C64F0&ads.n54=content_custom_1_param&ads.v54=04935AA0-65BE-43C5-8E32-55C4304C64F0&ads.n55=channel_corp&ads.v55=Tegna%20INC&ads.n56=network_name&ads.v56=locked-on-sports-college-football&ads.n57=channel_company_id&ads.v57=AMDP500555&ads.n58=channel_name&ads.v58=Locked%20On%20College%20Sports": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Locked On College Sports"
+      }
+    },
+    "https://lockedonsports-losangeles-live.sports.tv/v1/master/758627660e995d43cdf594915ca608eac6cd36d6/DSP_66fae3bdc84b54939d0f5dc3_lockedonsports-losangeles-live/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Locked on Los Angeles"
+      }
+    },
+    "https://s9host4.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config11/dist/localnow/631/hls/master/playlist.m3u8?ads.cdnhost=s9host4.localnow.api.cms.amdvids.com&ads.playbackid=0809C39C-DE1C-464C-ACA0-87DF90E1DD17&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=0809C39C-DE1C-464C-ACA0-87DF90E1DD17&ads.n4=content_name&ads.v4=Locked%20On%20MLB&ads.n21=device_type&ads.v21=&ads.n22=channel_id&ads.v22=0809C39C-DE1C-464C-ACA0-87DF90E1DD17&ads.n23=channel_company_id&ads.v23=AMDP500555&ads.n24=channel_ext_id&ads.v24=&ads.n25=content_livestream&ads.v25=1&ads.n26=cust_devicename&ads.v26=desktop_web&ads.n27=pos&ads.v27=midroll&ads.n28=channel_corp&ads.v28=Tegna%20INC&ads.n29=app_bundle&ads.v29=&ads.n30=device_make&ads.v30=&ads.n31=channel_rating&ads.v31=TV-PG&ads.n32=device_model&ads.v32=&ads.n33=content_custom_2_param&ads.v33=AMDB013553&ads.n34=channel_title&ads.v34=Locked%20On%20MLB&ads.n35=content_custom_3_param&ads.v35=channel&ads.n36=h&ads.v36=1080&ads.n37=channel_brand_id&ads.v37=AMDB013553&ads.n38=app_store_url&ads.v38=&ads.n39=gpp&ads.v39=&ads.n40=app_name&ads.v40=&ads.n41=ip&ads.v41=187.14.239.54&ads.n42=ua&ads.v42=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n43=network_name&ads.v43=locked-on-sports-los-angeles&ads.n44=content_custom_1_param&ads.v44=0809C39C-DE1C-464C-ACA0-87DF90E1DD17&ads.n45=content_producer_name&ads.v45=Tegna%20INC&ads.n46=channel_language&ads.v46=en&ads.n47=app_version&ads.v47=0.0.0&ads.n48=content_type&ads.v48=channel&ads.n49=channel_genre&ads.v49=Sports&ads.n50=content_provider&ads.v50=locked-on-sports-los-angeles&ads.n51=dnt&ads.v51=&ads.n52=gpp_sid&ads.v52=&ads.n53=us_privacy&ads.v53=1NYY&ads.n54=url&ads.v54=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n55=ifa_type&ads.v55=&ads.n56=channel_name&ads.v56=Locked%20On%20MLB&ads.n57=w&ads.v57=1920&ads.n58=did&ads.v58=": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Locked On MLB"
+      }
+    },
+    "https://lockedonsports-nba-live.sports.tv/v1/master/758627660e995d43cdf594915ca608eac6cd36d6/DSP_66f5d246ebbf09a4b30b3e19_lockedonsports-nba-live/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Locked on NBA"
+      }
+    },
+    "https://s9host4.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config11/dist/localnow/722/hls/master/playlist.m3u8?ads.cdnhost=s9host4.localnow.api.cms.amdvids.com&ads.playbackid=4CE5A5DE-CDEC-460A-B520-C37E1ABB1813&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=4CE5A5DE-CDEC-460A-B520-C37E1ABB1813&ads.n4=content_name&ads.v4=Locked%20On%20Sports%20Today&ads.n21=device_make&ads.v21=&ads.n22=w&ads.v22=1920&ads.n23=app_version&ads.v23=0.0.0&ads.n24=ua&ads.v24=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n25=app_bundle&ads.v25=&ads.n26=url&ads.v26=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n27=content_producer_name&ads.v27=Tegna%20INC&ads.n28=ip&ads.v28=187.14.239.54&ads.n29=channel_language&ads.v29=en&ads.n30=content_custom_3_param&ads.v30=channel&ads.n31=gpp&ads.v31=&ads.n32=content_livestream&ads.v32=1&ads.n33=content_provider&ads.v33=locked-on-sports-today&ads.n34=content_custom_2_param&ads.v34=AMDB013555&ads.n35=content_type&ads.v35=channel&ads.n36=channel_ext_id&ads.v36=&ads.n37=gpp_sid&ads.v37=&ads.n38=channel_id&ads.v38=4CE5A5DE-CDEC-460A-B520-C37E1ABB1813&ads.n39=us_privacy&ads.v39=1NYY&ads.n40=channel_corp&ads.v40=Tegna%20INC&ads.n41=ifa_type&ads.v41=&ads.n42=pos&ads.v42=midroll&ads.n43=channel_rating&ads.v43=TV-PG&ads.n44=h&ads.v44=1080&ads.n45=did&ads.v45=&ads.n46=dnt&ads.v46=&ads.n47=channel_genre&ads.v47=Sports&ads.n48=channel_title&ads.v48=Locked%20On%20Sports%20Today&ads.n49=app_store_url&ads.v49=&ads.n50=content_custom_1_param&ads.v50=4CE5A5DE-CDEC-460A-B520-C37E1ABB1813&ads.n51=channel_brand_id&ads.v51=AMDB013555&ads.n52=device_type&ads.v52=&ads.n53=device_model&ads.v53=&ads.n54=network_name&ads.v54=locked-on-sports-today&ads.n55=channel_name&ads.v55=Locked%20On%20Sports%20Today&ads.n56=channel_company_id&ads.v56=AMDP500555&ads.n57=cust_devicename&ads.v57=desktop_web&ads.n58=app_name&ads.v58=": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Locked On Sports Today"
+      }
+    },
+    "https://1840769862.rsc.cdn77.org/FTF/LSN_SCTE.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "LSN - Lax Sports Network"
+      }
+    },
+    "https://lsm.eu.cdns-redge.media/livehls/o2/lsm-live/live/ltv7_pasaule/live.livx/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "LTV7"
+      }
+    },
+    "https://d1mdvi698umja9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-kuib43fy5umqi-ssai-prd/mgg.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Mgg E-Sport"
+      }
+    },
+    "https://playout.pegasus.funkechannels.de/api/v1/platforms/019fd0f8-ec27-7740-a8fc-e1f1d28a9e6e/platformChannels/01a0007d-2cc6-7fbc-9235-40f7fd5c5487/master.m3u8?ads%3Aamznbrmid&ads%3Aamznregion&ads%3Aamznslots&ads%3Aapp_bundle=&ads%3Aapp_store_url=rakuten.tv&ads%3Aapp_version&ads%3Abrand_name&ads%3Acontent_categories=IAB17&ads%3Acontent_classification=7&ads%3Acontent_genre=sports&ads%3Acontent_livestream=0&ads%3Adevice_type=web&ads%3Adevice_year&ads%3Afunke_channel_id=RAKB0032&ads%3Agam_correlator&ads%3Agoogle_ad_manager_nonce&ads%3Aifa_type&ads%3Ainv_partner_domain=rakuten.tv&ads%3Alanguage=en&ads%3Amarket=uk&ads%3Anetwork_name=RakutenTV&ads%3Aos_language&ads%3Aplacement=1&ads%3Aplayer_height&ads%3Aplayer_width&ads%3Apod_type=playerpage_midroll&ads%3Aprodq=1&ads%3Artv_channel_name=motorracing-english-feed_uk&ads%3Artv_content_id=4252&ads%3Astreaming_id=736f937d-6cc9-4a90-a553-b81b7b760a11&ads%3Atcf&ads%3Ativo_devcountry&ads%3Ativo_devmakedate&ads%3Ativo_mvpd&ads%3Ativo_platform&ads%3Ativo_usid&ads%3Ativo_uxloc&ads%3Auser_type=visitor&country=gb&optout=1&uid&vendor=rakuten": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Motor Racing"
+      }
+    },
+    "https://amg00136-wbd-amg00136c57-tablo-us-7176.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Motor Trend Fast TV"
+      }
+    },
+    "https://s2.bufaloweb.com/bufalo9/tracks-v4a1/mono.ts.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Mundial"
+      }
+    },
+    "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeStreams/StreamsTV-MX/mx_aym_sports_256fe359.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Mx Aym Sports"
+      }
+    },
+    "https://s1.iptv-24.net/2025/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Nasaf tv"
+      }
+    },
+    "https://amg00115-amg00115c1-freelivesports-emea-11215.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00115-nascar-nascar-freelivesportsemea/playlist.m3u8?channel_name=NASCAR&content_genre=Drag%20Racing,Motor%20Racing,Motorsport,Racing,Sport&ic=IAB17,IAB17-1&rating=PG&language=US&coppa=0&content_livestream=1&us_privacy=1NYN&gdpr=0&gdpr_consent=0&cb=1796490038891465&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F155.0.0.0%20Safari%2F537.36&ip=103.150.218.78&dnt=1&app_name=Free%20Live%20Sports&app_bundle=freelivesports.tv&app_store_url=&ifa_type=dpid&did=5d01d64ac5b0026957052f0330129fc6&lmt=1": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Nascar"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951569/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951569&ads.xumo_streamId=99951569&ads.channelId=99951569&ads.channelName=NESN&ads.caid=NESN&ads.csid=xumo_web_NESN_ssai&ads.genre=Sport,Sports,SA,SC,SE,SN&ads._fw_content_genre=Sport,Sports,SA,SC,SE,SN&ads._fw_coppa=0&ads.xumo_contentId=4483&ads.xumo_contentName=NESN&ads.xumo_providerId=4483&ads.xumo_providerName=NESN&ads.asnw=&ads.xumo_channelName=NESN&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=9c502eba-3aa6-47bc-8e36-0f4d0925ecb4&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Nesn Nation"
+      }
+    },
+    "https://149.100.11.235:8080/NileSport/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Nile Sport"
+      }
+    },
+    "https://wurlrainbowmedia.global.transmit.live/hls/68c49d5a192b2a4e99da1da4/v1/amc_overtime_1/lg_us/latest/main/hls/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797742021,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_404",
+      "meta": {
+        "group": "Sports",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg01444-tennischannel-amg01444c3-tennischannel-us-1912.playouts.now.amagi.tv/playlist/amg01444-tennischannelfast-pickleball-tennischannelus/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "PBTV Pickleball TV"
+      }
+    },
+    "https://fce26776.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U3BvcnRzVHJpYmFsLWV1X1BpY2tsZVRWX0hMUw/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Pickle TV"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951390/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951390&ads.xumo_streamId=99951390&ads.channelId=99951390&ads.channelName=SinclairTennisChannelPickleballTV&ads.caid=SinclairTennisChannelPickleballTV&ads.csid=xumo_web_SinclairTennisChannelPickleballTV_ssai&ads.genre=Sport,Sports,SA,SC,SE,SN&ads._fw_content_genre=Sport,Sports,SA,SC,SE,SN&ads._fw_coppa=0&ads.xumo_contentId=4198&ads.xumo_contentName=SinclairTennisChannelPickleballTV&ads.xumo_providerId=4198&ads.xumo_providerName=SinclairTennisChannelPickleballTV&ads.asnw=&ads.xumo_channelName=SinclairTennisChannelPickleballTV&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=997666ca-ef21-4d11-8dd0-ed11eae82158&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Pickleball TV"
+      }
+    },
+    "https://api-ott.tripleb.tv/loggingmediaurlpassthrough/a.m3u8?version=12&id=2801&partner=freelivesports&channel_name=Powersports%20World&content_genre=Motor%20Racing%2CMotorsport%2CRacing%2CSport&ic=IAB17%2CIAB17-1&provider=FreeLiveSports&us_privacy=1---&gdpr=0&gdpr_consent=&coppa=0&content_livestream=1&language=en&content_url=https%3A%2F%2Fwatch.freelivesports.tv%2Fpages%2Fdiscover%2Fe%2Flive-tv%3Fchannel%3D6675b91de1827c8af5d7a544&lmt=0&did=38NVIX.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Power Sports World"
+      }
+    },
+    "https://wurlpfl.global.transmit.live/hls/6aea51060782436c0cf0c540/v1/pfl_pflmma_1/sportstribal_gb/latest/main/hls/playlist.m3u8?ads.wurl_channel=1309&ads.wurl_name=PFLMMA&ads.channel_name=Professional%20Fighters%20League%20PFL&ads.content_genre=MMA,Martial%20Arts,Sport&ads.ic=IAB17,IAB17-20&ads.rating=PG-13&ads.language=US&ads.coppa=0&ads.content_livestream=1&ads.us_privacy=1NYN&ads.gdpr=0&ads.consent=0&ads.app_name=Free%20Live%20Sports&ads.app_bundle=freelivesports.tv&ads.app_store_url=&ads.ifa_type=dpid&ads.device_id=5d01d64ac5b0026957052f0330129fc6&ads.dnt=1": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Professional Fighters League PFL"
+      }
+    },
+    "https://linear-1129.frequency.stream/dist/tcl/1129/hls/master/playlist.m3u8?device_model=LiveTV-OPEN-MARKET&app_version=2.31.00_11429b2_250909&network_name=tinykernel&app_domain=tcl.com&app_cat=IAB1-22&dnt=1&TDID=LiveTV-OPEN-MARKET&gdpr=0&app_name=LiveTV&device_make=&coppa=0&app_bundle=com.tcl.livetv&app_store_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.tcl.livetv&us_privacy=1---&GdprConsent=&ifa_type=aaid&did=b3f9d1a6-728c-4e5b-9a4d-f1c2b3a4e5f6": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Racing America"
+      }
+    },
+    "https://racingvic-i.akamaized.net/hls/live/598695/racingvic/index_1.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Racing Victoria"
+      }
+    },
+    "https://dqw6u0upa8l21.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-0etl87ne2tj77/Hagerty.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "RACING | Hagerty"
+      }
+    },
+    "https://d6a3f626.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X1JhbGx5VFZGQVNUUGx1c19ITFM/playlist.m3u8?ads.amznbrmid&ads.amznregion&ads.amznslots&ads.app_bundle=&ads.app_store_url=rakuten.tv&ads.app_version&ads.brand_name&ads.content_categories=IAB17&ads.content_genre=sports&ads.content_livestream=0&ads.device_lmt=1&ads.device_make&ads.device_model&ads.device_type=web&ads.device_year&ads.env=prod&ads.extra_eids&ads.gam_correlator&ads.gdpr_consent&ads.ifa_type&ads.inv_partner_domain=rakuten.tv&ads.ip=51.89.194.151&ads.market=uk&ads.network_name=RakutenTV&ads.nonce&ads.os_language&ads.placement=1&ads.player_height&ads.player_width&ads.pod_type=playerpage_midroll&ads.ppid&ads.prodq=1&ads.rating=7&ads.rtv_channel_name=rally-tv-fast_uk&ads.rtv_content_id=7457&ads.rtv_content_language=en&ads.rtvid=271858&ads.streaming_id=b92dcdca-ce18-42a1-9ee2-7a24d38d7c30&ads.tivo_devcountry&ads.tivo_devmakedate&ads.tivo_mvpd&ads.tivo_platform&ads.tivo_usid&ads.tivo_uxloc&ads.user_type=visitor&ads.wurl_channel_id=2207": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Rally.TV FAST+"
+      }
+    },
+    "https://d2ydct4aeo80pt.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-nujfsre7s7fnn/RMC_MECANIC_FR.m3u8?ads.ads_cdn=cf&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.consent=%7BTC_STRING%7D&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=FR300003ZB&ads.ssai_vendor=SSSLIVE&pb_type=pb-nujfsre7s7fnn_cloudfront": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Rmc Mecanic"
+      }
+    },
+    "https://video07.logicahost.com.br/rsnews01/rsnews01/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "RS News"
+      }
+    },
+    "https://video03.logicahost.com.br/rssports5/rssports5/chunklist_w1908160722.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "RS News Sports"
+      }
+    },
+    "https://video03.logicahost.com.br/rspremiere/rspremiere/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Rs Premiere"
+      }
+    },
+    "https://88.212.7.11/live/test_rtvs_sport_hevc/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Rtvs Sport"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951373/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951373&ads.xumo_streamId=99951373&ads.channelId=99951373&ads.channelName=GameOnTotalSportsNetworkRYZSportsNetwork&ads.caid=GameOnTotalSportsNetworkRYZSportsNetwork&ads.csid=xumo_web_GameOnTotalSportsNetworkRYZSportsNetwork_ssai&ads.genre=Sport,Sports,SA,SC,SE,SN&ads._fw_content_genre=Sport,Sports,SA,SC,SE,SN&ads._fw_coppa=0&ads.xumo_contentId=4169&ads.xumo_contentName=GameOnTotalSportsNetworkRYZSportsNetwork&ads.xumo_providerId=4169&ads.xumo_providerName=GameOnTotalSportsNetworkRYZSportsNetwork&ads.asnw=&ads.xumo_channelName=GameOnTotalSportsNetworkRYZSportsNetwork&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=c281872a-eea4-4666-a717-6148da869e34&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Ryz Sports Network"
+      }
+    },
+    "https://s11host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config14/playlist.m3u8?ads.cdnhost=s11host3.localnow.api.cms.amdvids.com&ads.playbackid=2731FEB4-C4B5-4400-AE05-B6E8B10937F9&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=2731FEB4-C4B5-4400-AE05-B6E8B10937F9&ads.n4=content_name&ads.v4=Scripps%20Sports%20Network&ads.n21=device_model&ads.v21=&ads.n22=content_type&ads.v22=channel&ads.n23=content_livestream&ads.v23=1&ads.n24=ifa_type&ads.v24=&ads.n25=content_custom_1_param&ads.v25=2731FEB4-C4B5-4400-AE05-B6E8B10937F9&ads.n26=channel_rating&ads.v26=TV-PG&ads.n27=channel_brand_id&ads.v27=AMDB013712&ads.n28=app_bundle&ads.v28=&ads.n29=ip&ads.v29=187.14.239.54&ads.n30=channel_title&ads.v30=Scripps%20Sports%20Network&ads.n31=channel_company_id&ads.v31=AMDP500574&ads.n32=channel_name&ads.v32=Scripps%20Sports%20Network&ads.n33=ua&ads.v33=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n34=url&ads.v34=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n35=dnt&ads.v35=&ads.n36=network_name&ads.v36=scripps-sports-network&ads.n37=app_store_url&ads.v37=&ads.n38=content_provider&ads.v38=scripps-sports-network&ads.n39=gpp&ads.v39=&ads.n40=channel_genre&ads.v40=Sports&ads.n41=h&ads.v41=1080&ads.n42=pos&ads.v42=midroll&ads.n43=channel_id&ads.v43=2731FEB4-C4B5-4400-AE05-B6E8B10937F9&ads.n44=app_version&ads.v44=0.0.0&ads.n45=cust_devicename&ads.v45=desktop_web&ads.n46=channel_ext_id&ads.v46=&ads.n47=channel_corp&ads.v47=ION%20Media%20Networks&ads.n48=channel_language&ads.v48=en&ads.n49=device_type&ads.v49=&ads.n50=did&ads.v50=&ads.n51=w&ads.v51=1920&ads.n52=us_privacy&ads.v52=1NYY&ads.n53=content_custom_3_param&ads.v53=channel&ads.n54=app_name&ads.v54=&ads.n55=gpp_sid&ads.v55=&ads.n56=content_producer_name&ads.v56=ION%20Media%20Networks&ads.n57=content_custom_2_param&ads.v57=AMDB013712&ads.n58=device_make&ads.v58=": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Scripps Sports Network"
+      }
+    },
+    "https://217.174.225.146/hls/ch004_720/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Setanta Sport"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/29837/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Setanta Sport KZ"
+      }
+    },
+    "https://rr2.vip2ip.com/~301736870633659706B394B427A6F/63395/hls/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Setanta Sport Moldova"
+      }
+    },
+    "https://rr2.vip2ip.com/~301736870633659706B394B427A6F/82731/hls/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Setanta Sport Premium UA"
+      }
+    },
+    "https://rr2.vip2ip.com/~301736870633659706B394B427A6F/29837/hls/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Setanta Sport Qazaqstan"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/30727/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Setanta Sports+ Ukraine"
+      }
+    },
+    "https://s11host4.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config14/dist/localnow/1312/hls/master/playlist.m3u8?ads.cdnhost=s11host4.localnow.api.cms.amdvids.com&ads.playbackid=DAF8DC73-29E5-458C-87E1-8421786CBFD9&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=DAF8DC73-29E5-458C-87E1-8421786CBFD9&ads.n4=content_name&ads.v4=Shooting%20Sports%20Life&ads.n21=content_livestream&ads.v21=1&ads.n22=ua&ads.v22=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n23=ip&ads.v23=187.14.239.54&ads.n24=app_bundle&ads.v24=&ads.n25=content_type&ads.v25=channel&ads.n26=app_name&ads.v26=&ads.n27=device_model&ads.v27=&ads.n28=channel_ext_id&ads.v28=&ads.n29=channel_name&ads.v29=Shooting%20Sports%20Life&ads.n30=w&ads.v30=1920&ads.n31=content_custom_3_param&ads.v31=channel&ads.n32=content_provider&ads.v32=shooting-sports-life&ads.n33=ifa_type&ads.v33=&ads.n34=channel_id&ads.v34=DAF8DC73-29E5-458C-87E1-8421786CBFD9&ads.n35=channel_corp&ads.v35=Freefire%20Media%20LLC&ads.n36=channel_company_id&ads.v36=AMDP500579&ads.n37=app_store_url&ads.v37=&ads.n38=channel_language&ads.v38=en&ads.n39=cust_devicename&ads.v39=desktop_web&ads.n40=dnt&ads.v40=&ads.n41=channel_rating&ads.v41=TV-PG&ads.n42=network_name&ads.v42=shooting-sports-life&ads.n43=pos&ads.v43=midroll&ads.n44=url&ads.v44=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n45=us_privacy&ads.v45=1NYY&ads.n46=device_type&ads.v46=&ads.n47=content_custom_1_param&ads.v47=DAF8DC73-29E5-458C-87E1-8421786CBFD9&ads.n48=channel_genre&ads.v48=Sports&ads.n49=channel_brand_id&ads.v49=AMDB013726&ads.n50=did&ads.v50=&ads.n51=h&ads.v51=1080&ads.n52=content_custom_2_param&ads.v52=AMDB013726&ads.n53=gpp_sid&ads.v53=&ads.n54=app_version&ads.v54=0.0.0&ads.n55=channel_title&ads.v55=Shooting%20Sports%20Life&ads.n56=gpp&ads.v56=&ads.n57=device_make&ads.v57=&ads.n58=content_producer_name&ads.v58=Freefire%20Media%20LLC": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Shooting Sports Life"
+      }
+    },
+    "https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951601&ads.xumo_streamId=99951601&ads.channelId=99951601&ads.asnw=&ads.caid=MinuteMediaSITV&ads.csid=xumo_web_MinuteMediaSITV_ssai&ads._fw_coppa=0&ads.xumo_contentId=4542&ads.xumo_contentName=MinuteMediaSITV&ads.xumo_providerId=4542&ads.xumo_providerName=MinuteMediaSITV&ads.channelName=MinuteMediaSITV&ads._fw_ifa_type=&ads._fw_did=3eac6478-1a56-4fa9-8374-f212e54db58b&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Si TV"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951611/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951611&ads.xumo_streamId=99951611&ads.channelId=99951611&ads.channelName=C15SkiAndSnowboardWorldCup&ads.caid=C15SkiAndSnowboardWorldCup&ads.csid=xumo_web_C15SkiAndSnowboardWorldCup_ssai&ads.genre=Sports,Sport,SE,SN&ads._fw_content_genre=Sports,Sport,SE,SN&ads._fw_coppa=0&ads.xumo_contentId=4563&ads.xumo_contentName=C15SkiAndSnowboardWorldCup&ads.xumo_providerId=4563&ads.xumo_providerName=C15SkiAndSnowboardWorldCup&ads.asnw=&ads.xumo_channelName=C15SkiAndSnowboardWorldCup&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=749fd816-dcd8-41f9-bf55-20dc69379532&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Ski & Snowboard World Cup"
+      }
+    },
+    "https://m3u.tvcluboficial.com/free/oct/oct/1124.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sky Sports Bundesliga"
+      }
+    },
+    "https://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/7336/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sky Sports Football"
+      }
+    },
+    "https://45.171.64.30:2000/play/a08m/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sky Sports Gt"
+      }
+    },
+    "https://linear-502.frequency.stream/dist/plex/502/hls/master/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sn TV"
+      }
+    },
+    "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sony Ten 5"
+      }
+    },
+    "https://fb28e6da.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U3BvcnRzVHJpYmFsX1NwYXJ0YW5TcG9ydHNDaGFubmVsX0hMUw/playlist.m3u8?ads.wurl_channel=2297&ads.wurl_name=SpartanSportsChannel&ads.channel_name=Spartan%20Sports%20Channel&ads.content_genre=Health&Fitness,Sports&ads.ic=IAB7,IAB17&ads.rating=G&ads.language=US&ads.coppa=0&ads.content_livestream=1&ads.us_privacy=1NYN&ads.gdpr=0&ads.consent=0&ads.app_name=Free%20Live%20Sports&ads.app_bundle=freelivesports.tv&ads.app_store_url=&ads.ifa_type=dpid&ads.device_id=5d01d64ac5b0026957052f0330129fc6&ads.dnt=1": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Spartan Sports Channel"
+      }
+    },
+    "https://media1.skifnet.by/sporttv/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport"
+      }
+    },
+    "https://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/2548/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 1 LT"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/74904/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 1 UA"
+      }
+    },
+    "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 2 (Backup 1)"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63526/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 2 LT"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/81695/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 2 UA"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/33885/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 3 UA"
+      }
+    },
+    "https://live.lixe.net/hls/g3/Sport%20TV%204%20TV/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 4"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/41885/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 4 UA"
+      }
+    },
+    "https://live.lixe.net/hls/g3/Sport%20TV%205%20TV/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 5"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/43938/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 5 UA"
+      }
+    },
+    "https://live.lixe.net/hls/g3/Sport%20TV%206%20TV/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport 6"
+      }
+    },
+    "https://streams.sofast.tv/ptnr-yupptv/title-SPORT-FISHING-TV-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport Fishing TV"
+      }
+    },
+    "https://gto2000-sportoutdoortv-1-eu.xiaomi.wurl.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport Outdoor TV (EU)"
+      }
+    },
+    "https://streaming.astrakhan.ru/astrakhanrusporthd/tracks-v3a1/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport Ru"
+      }
+    },
+    "https://217.174.225.146/legacyhls/ch004.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "SPORT TV Türkmenistan"
+      }
+    },
+    "https://212.102.38.45/live/test_sport1_25p/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport1"
+      }
+    },
+    "https://212.102.38.45/live/test_sport_2/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport2"
+      }
+    },
+    "https://live.lixe.net/hls/g3/Sport%20TV%203%20TV/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sport3"
+      }
+    },
+    "https://d1jl8oqlli7412.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/SportsStudio-Passthrough-SportsConnect/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sports Connect"
+      }
+    },
+    "https://dai.google.com/linear/hls/event/9Lq0ERvoSR-z9AwvFS-xYA/master.m3u8?imafw__fw_app_bundle=%5BAPP+ID%5D&imafw__fw_did=%5Bidtype%3AdeviceID%5D&imafw__fw_is_lat=%5BLIMITED+AD+TRACKING%5D&imafw__fw_us_privacy=%5BCCPA+STRING%5D&imafw__fw_vcid2=%5Bunique_identifier%5D&imafw_csid=%5BSITE+SECTION%5D&is_lat=%5BLIMITED+AD+TRACKING%5D": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sports HQ"
+      }
+    },
+    "https://s11host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config14/dist/localnow/235/hls/master/playlist.m3u8?ads.cdnhost=s11host3.localnow.api.cms.amdvids.com&ads.playbackid=CC63F1D9-7CF2-41EB-B97D-984C1320E32B&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=CC63F1D9-7CF2-41EB-B97D-984C1320E32B&ads.n4=content_name&ads.v4=Sports%20Illustrated%20TV&ads.n21=app_version&ads.v21=0.0.0&ads.n22=content_producer_name&ads.v22=Navio%20Networks%20INC&ads.n23=us_privacy&ads.v23=1NYY&ads.n24=channel_brand_id&ads.v24=AMDB013682&ads.n25=channel_genre&ads.v25=Sports&ads.n26=channel_id&ads.v26=CC63F1D9-7CF2-41EB-B97D-984C1320E32B&ads.n27=gpp_sid&ads.v27=&ads.n28=app_store_url&ads.v28=&ads.n29=channel_rating&ads.v29=TV-PG&ads.n30=w&ads.v30=1920&ads.n31=content_type&ads.v31=channel&ads.n32=content_provider&ads.v32=sports-illustrated&ads.n33=app_bundle&ads.v33=&ads.n34=content_custom_1_param&ads.v34=CC63F1D9-7CF2-41EB-B97D-984C1320E32B&ads.n35=channel_language&ads.v35=en&ads.n36=channel_company_id&ads.v36=AMDP500508&ads.n37=network_name&ads.v37=sports-illustrated&ads.n38=dnt&ads.v38=&ads.n39=channel_ext_id&ads.v39=&ads.n40=device_make&ads.v40=&ads.n41=ifa_type&ads.v41=&ads.n42=ip&ads.v42=187.14.239.54&ads.n43=channel_corp&ads.v43=Navio%20Networks%20INC&ads.n44=device_type&ads.v44=&ads.n45=gpp&ads.v45=&ads.n46=device_model&ads.v46=&ads.n47=channel_title&ads.v47=Sports%20Illustrated%20TV&ads.n48=content_custom_2_param&ads.v48=AMDB013682&ads.n49=h&ads.v49=1080&ads.n50=channel_name&ads.v50=Sports%20Illustrated%20TV&ads.n51=cust_devicename&ads.v51=desktop_web&ads.n52=content_custom_3_param&ads.v52=channel&ads.n53=did&ads.v53=&ads.n54=content_livestream&ads.v54=1&ads.n55=ua&ads.v55=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n56=pos&ads.v56=midroll&ads.n57=url&ads.v57=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n58=app_name&ads.v58=": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Sports Illustrated TV"
+      }
+    },
+    "https://starsportshindiii.pages.dev/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Star Sports"
+      }
+    },
+    "https://ns5.vermantiagaming.com/opap/livesports/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Stix2"
+      }
+    },
+    "https://wurltripleb.global.transmit.live/hls/6aa9c16ffbc6fbb2f59d5455/v1/eleven_swactv_2/sportstribal_eu/latest/main/hls/swacbbb.m3u8?ads.wurl_channel=1360&ads.wurl_name=SWACTV&ads.channelname=SWACTV&ads.content_genre=Basketball,Football,Sport&ads.ic=IAB17,IAB17-12,IAB17-26&ads.rating=PG-13&ads.language=US&ads.coppa=0&ads.content_livestream=1&ads.us_privacy=1NYN&ads.gdpr=0&ads.consent=0&ads.app_name=Free%20Live%20Sports&ads.app_bundle=freelivesports.tv&ads.app_store_url=&ads.ifa_type=dpid&ads.device_id=5d01d64ac5b0026957052f0330129fc6&ads.dnt=1": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Swac TV"
+      }
+    },
+    "https://linear-1013.frequency.stream/dist/freelivesports/1013/hls/master/playlist.m3u8?ads.channel_name=Swerve%20Womens%20Sports&ads.content_genre=Sport&ads.iab_category=IAB17&ads.content_rating=PG&ads.language=US&ads.coppa=0&ads.content_livestream=1&ads.us_privacy=1NYN&ads.gdpr=0&ads.gdpr_consent=0&ads.app_name=Free%20Live%20Sports&ads.app_bundle=freelivesports.tv&ads.app_store_url=&ads.ifa_type=dpid&ads.device_id=5d01d64ac5b0026957052f0330129fc6&ads.lmt=1": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Swerve Women's Sports"
+      }
+    },
+    "https://tda-nnaa-drct-pa6dy.fast.nbcuni.com/live/master_2.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Tahora sports"
+      }
+    },
+    "https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Talent TV (Talent TV)"
+      }
+    },
+    "https://unlimited6-cl.dps.live/sportinghd/sportinghd.smil/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Teletrak"
+      }
+    },
+    "https://tennischannelintl-rakuten.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Tennis Channel"
+      }
+    },
+    "https://amg01470-amg01470c1-freelivesports-emea-9021.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg01470-atpmediaoperationsltdfast-tennistvclassics-freelivesportsemea/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Tennis TV Classics"
+      }
+    },
+    "https://dash3.antik.sk/live/test_golf_channel/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Test Golf Channel"
+      }
+    },
+    "https://amg00276-amg00276c19-tclideo-na-4453.playouts.now.amagi.tv/playlist/amg00276-aetelevisionnetworksfast-thejimromeshowall-tclideona/playlist.m3u8?ap=1&app_bundle=REPLACE_ME&app_name=REPLACE_ME&app_store_url=REPLACE_ME&brand_name=TCL&cb=1783332021&channel_name=The+Jim+Rome+Show&coppa=0&device%5Bdid%5D=REPLACE_ME&device%5Bdnt%5D=REPLACE_ME&device_make=REPLACE_ME&device_model=REPLACE_ME&gdpr=0&gdpr_consent=0&gender=REPLACE_ME&genre=REPLACE_ME&ic=IAB17%2CIAB1-7&ifa_type=REPLACEME&mute=0&network_name=TCL&placement=1&schain=REPLACE_ME&skip=0&url=REPLACE_ME&us_privacy=1YN-": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "The Jim Rome Show"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951383/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951383&ads.xumo_streamId=99951383&ads.channelId=99951383&ads.channelName=NBAFASTChannel&ads.caid=NBAFASTChannel&ads.csid=xumo_web_NBAFASTChannel_ssai&ads.genre=Sport,Sports,SA,SC,SE,SN&ads._fw_content_genre=Sport,Sports,SA,SC,SE,SN&ads._fw_coppa=0&ads.xumo_contentId=4185&ads.xumo_contentName=NBAFASTChannel&ads.xumo_providerId=4185&ads.xumo_providerName=NBAFASTChannel&ads.asnw=&ads.xumo_channelName=NBAFASTChannel&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=80887787-ec9a-4199-968e-94224634c51c&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "The NBA Channel"
+      }
+    },
+    "https://205.235.6.29:8000/play/a104/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "tnt sport premium"
+      }
+    },
+    "https://tracetv-tracesportsstar-lgbr.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Trace Sport Stars"
+      }
+    },
+    "https://trace-sportstars-lg-ch.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Trace Sport Stars (CH) Geo (Backup 2)"
+      }
+    },
+    "https://trace-sportstars-samsungnz.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Trace Sports Stars"
+      }
+    },
+    "https://tracetv-tracesportstars-xiaomi.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Trace Sports Stars alt"
+      }
+    },
+    "https://amg01131-tracetv-amg01131c2-stirr-us-4392.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Trace Sports Stars France"
+      }
+    },
+    "https://dbrb49pjoymg4.cloudfront.net/10001/99951531/hls/master.m3u8?ads.xumo_channelId=99951531&ads.xumo_streamId=99951531&ads.channelId=99951531&ads.channelName=C15TritonPoker_us&ads.caid=C15TritonPoker&ads.csid=xumo_web_C15TritonPoker_ssai&ads.genre=Sport,Sports,SC&ads._fw_content_genre=Sport,Sports,SC&ads._fw_coppa=0&ads.xumo_contentId=4404&ads.xumo_contentName=C15TritonPoker&ads.xumo_providerId=4404&ads.xumo_providerName=C15TritonPoker&ads._fw_ifa_type=&ads._fw_did=41956278-f38f-4c8b-9557-df82c58cb717&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=XumoPlay": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Triton Poker"
+      }
+    },
+    "https://astl-mainstr.qvixsolutions.com/asltvtu_ext/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Tu TV"
+      }
+    },
+    "https://217.174.225.146/legacyhls/ch004_720/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Turkmenistan Sport"
+      }
+    },
+    "https://59nyq4a2lwap-hls-live.mariatvcdn.it/tvlsport/79d485442e700b9ae37c4344c130998d.sdp/chunks.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "TVL Sport"
+      }
+    },
+    "https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "TVRI Sport"
+      }
+    },
+    "https://rpn.bozztv.com/gusa/gusa-tvs/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "TVS Classic Sports"
+      }
+    },
+    "https://rpn.bozztv.com/gusa/gusa-tvssportsbureau/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "TVS Sports Bureau"
+      }
+    },
+    "https://190.60.37.154:45000/play/a05a/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797742021,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_404",
+      "meta": {
+        "group": "Sports",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://dai.google.com/linear/hls/event/ydKcHHYQSt27vbSP38xMVw/master.m3u8?imafw__fw_app_bundle=%5BAPP+ID%5D&imafw__fw_did=%5Bidtype%3AdeviceID%5D&imafw__fw_is_lat=0&imafw__fw_us_privacy=1YN-&imafw__fw_vcid2=f7e3aa3aade73845bd8bc0fde097643d2e5b35d2&imafw_csid=vcbs_tcltvplus_ctv_googletv_live&is_lat=0": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "UEFA Champions League"
+      }
+    },
+    "https://linear-893.frequency.stream/dist/plex/893/hls/master/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "UFC"
+      }
+    },
+    "https://9ab4bcc639c845d2b682105f4e9afbf8.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/SportsTribal-eu_UnitedFightAlliance/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "United Fight Alliance"
+      }
+    },
+    "https://s7.iptv-24.net/1004/index.m3u8?scheme=https": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Uz Sport"
+      }
+    },
+    "https://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/12077/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "V Sport Golf SE"
+      }
+    },
+    "https://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/12104/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "V Sport Motor SE"
+      }
+    },
+    "https://38.226.49.253:8000/play/a042/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797742021,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:network_unreachable",
+      "meta": {
+        "group": "Sports",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://myott.top/stream/DT6QU63K5VX/102.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Viasat Sport"
+      }
+    },
+    "https://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/27941/hlsx/pl.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Vinter Sport"
+      }
+    },
+    "https://2-fss-2.streamhoster.com/pl_118/204972-2205186-1/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "W14Dk-D5"
+      }
+    },
+    "https://qogcuqhv.vexiumis.top/iptv/P4WXL3C2TK3U9F6FAY2VRASV/2471/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "We Sport TV MD"
+      }
+    },
+    "https://amg01269-amg01269c1-sportstribal-emea-5204.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg01269-willowtvfast-willowplus-sportstribalemea/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Willow Cricket"
+      }
+    },
+    "https://27.124.71.27/Willow_Extra/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Willow Extra"
+      }
+    },
+    "https://m3u.tvcluboficial.com/m/m/1039.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "win sport"
+      }
+    },
+    "https://181.78.71.71:18000/play/a03p/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Win Sports"
+      }
+    },
+    "https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-mainstreammediafreesportsintl-rakuten/CDN/master.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Wof 1"
+      }
+    },
+    "https://womensnetwork-vizio.amagi.tv/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Women's Sports Network"
+      }
+    },
+    "https://s8host2.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config10/dist/localnow/627/hls/master/playlist.m3u8?ads.cdnhost=s8host2.localnow.api.cms.amdvids.com&ads.playbackid=49FEA0F7-7177-48B1-A3B2-46FE867C214F&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=49FEA0F7-7177-48B1-A3B2-46FE867C214F&ads.n4=content_name&ads.v4=World%20Surf%20League&ads.n21=device_model&ads.v21=&ads.n22=ua&ads.v22=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n23=gpp&ads.v23=&ads.n24=content_producer_name&ads.v24=Navio%20Networks%20INC&ads.n25=content_livestream&ads.v25=1&ads.n26=channel_company_id&ads.v26=AMDP500508&ads.n27=device_make&ads.v27=&ads.n28=dnt&ads.v28=&ads.n29=content_custom_3_param&ads.v29=channel&ads.n30=content_custom_2_param&ads.v30=AMDB013378&ads.n31=channel_corp&ads.v31=Navio%20Networks%20INC&ads.n32=channel_language&ads.v32=en&ads.n33=ip&ads.v33=187.14.239.54&ads.n34=pos&ads.v34=midroll&ads.n35=channel_rating&ads.v35=TV-PG&ads.n36=channel_id&ads.v36=49FEA0F7-7177-48B1-A3B2-46FE867C214F&ads.n37=content_custom_1_param&ads.v37=49FEA0F7-7177-48B1-A3B2-46FE867C214F&ads.n38=app_version&ads.v38=0.0.0&ads.n39=w&ads.v39=1920&ads.n40=network_name&ads.v40=world-surf-league&ads.n41=h&ads.v41=1080&ads.n42=content_provider&ads.v42=world-surf-league&ads.n43=device_type&ads.v43=&ads.n44=channel_title&ads.v44=World%20Surf%20League&ads.n45=app_name&ads.v45=&ads.n46=app_store_url&ads.v46=&ads.n47=did&ads.v47=&ads.n48=gpp_sid&ads.v48=&ads.n49=cust_devicename&ads.v49=desktop_web&ads.n50=url&ads.v50=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n51=ifa_type&ads.v51=&ads.n52=channel_name&ads.v52=World%20Surf%20League&ads.n53=content_type&ads.v53=channel&ads.n54=us_privacy&ads.v54=1NYY&ads.n55=channel_brand_id&ads.v55=AMDB013378&ads.n56=channel_genre&ads.v56=Sports&ads.n57=app_bundle&ads.v57=&ads.n58=channel_ext_id&ads.v58=": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "World Surf League"
+      }
+    },
+    "https://linear-916.frequency.stream/dist/vizio/916/hls/master/playlist.m3u8?ads.did=%7bADID%7d&ads.us_privacy=%7bUSPRIVACY%7d&ads.lmt=%7bLMT%7d&ads.ifa_type=%7bIFATYPE%7d&vizdartoken=eyJhdWQiOiIxNDkiLCJ3ZnBjaWQiOjQ3ODQyNjYxMjB9": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "X Games TV"
+      }
+    },
+    "https://live.lixe.net/hls/g2/VIVO%209%20TV/index.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Xsports"
+      }
+    },
+    "https://live.yourtime.tv/hls/stream.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "YourTime TV"
+      }
+    },
+    "https://cc-vvkv6xjfc6w5v.akamaized.net/ogc/desi/desi.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "☆ Desimpedidos"
+      }
+    },
+    "https://amg12058-amg12058c6-vidaa-us-8734.playouts.now.amagi.tv/playlist/amg12058-c15medianetworkslimitedfast-dpworldtourgolf-vidaaus/playlist.m3u8?ads.did=REPLACEME&ads.dnt=REPLACEME&ads.gender=REPLACEME&ads.app_bundle=REPLACEME&ads.brand_name=REPLACEME&ads.ua=REPLACEME&ads.ifa=REPLACEME&ads.app_version=REPLACEME&ads.ifa_type=REPLACEME&ads.device_make=REPLACEME&ads.vauth=REPLACEME&ads.client_section=REPLACEME&ads.device_type=REPLACEME&ads.device_country=REPLACEME&ads.device_language=REPLACEME&ads.device_osv=REPLACEME&ads.client_id=REPLACEME&ads.app_name=REPLACEME&ads.app_store_url=REPLACEME&ads.url=REPLACEME&ads.us_privacy=REPLACEME&ads.gdpr=REPLACEME&ads.gdpr_consent=REPLACEME&ads.coppa=REPLACEME&ads.schain=REPLACEME&ads.w=REPLACEME&ads.h=REPLACEME&ads.vidaa_ads_contentType=600007&ads.vidaa_ads_contentId=9044": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "☆ DP World Tour Golf"
+      }
+    },
+    "https://amg12058-amg12058c8-vidaa-ca-8705.playouts.now.amagi.tv/playlist/amg12058-c15medianetworkslimitedfast-onechampionshipcc-vidaaca/playlist.m3u8?ads.dnt=REPLACEME&ads.app_bundle=REPLACEME&ads.brand_name=REPLACEME&ads.ifa=REPLACEME&ads.ifa_type=REPLACEME&ads.vauth=REPLACEME&ads.device_type=REPLACEME&ads.device_country=REPLACEME&ads.device_language=REPLACEME&ads.device_osv=REPLACEME&ads.app_name=REPLACEME&ads.app_store_url=REPLACEME&ads.us_privacy=REPLACEME&ads.gdpr=REPLACEME&ads.gdpr_consent=REPLACEME&ads.w=REPLACEME&ads.h=REPLACEME&ads.vidaa_ads_contentType=600007&ads.vidaa_ads_contentId=9047": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "☆ One Championship tv"
+      }
+    },
+    "https://c4a9b63a.wurl.com/TEctY2hfUEZMTU1BX0hMUw/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "☆ PFL Professional Fighters League"
+      }
+    },
+    "https://ubl-ut-samsung.otteravision.com/ubl/ut/ut.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "☆ Ubisoft tv"
+      }
+    },
+    "https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/67b6085e335d4f309d22a0b7070f48cd/playlist.m3u8?ap=2&app_bundle=%7B%7BAPP_BUNDLE%7D%7D&app_name=%7B%7BAPP_NAME%7D%7D&app_store_url=%7B%7BAPP_STORE_URL%7D%7D&app_version=%7B%7BAPP_VERSION%7D%7D&cb=%7B%7BCACHEBUSTER%7D%7D&channel_name=%7B%7BCHANNEL_NAME%7D%7D&content_categories=%7B%7BCONTENT_CATEGORIES%7D%7D&content_custom_1_param=FV831109&content_episode=%7B%7BCONTENT_EPISODE%7D%7D&content_genre=%7B%7BCONTENT_GENRE%7D%7D&content_id=%7B%7BCONTENT_ID%7D%7D&content_livestream=1&content_producer_name=%7B%7BCONTENT_PRODUCER_NAME%7D%7D&content_season=%7B%7BCONTENT_SEASON%7D%7D&content_series=%7B%7BCONTENT_SERIES%7D%7D&content_title=%7B%7BCONTENT_TITLE%7D%7D&coppa=%7B%7BCOPPA%7D%7D&device_make=%7B%7BDEVICE_MAKE%7D%7D&device_model=%7B%7BDEVICE_MODEL%7D%7D&device_partner=%7B%7BDEVICE_PARTNER%7D%7D&did=%7B%7BDEVICE_ID%7D%7D&dnt=%7B%7BDNT%7D%7D&dur=%7B%7BDURATION%7D%7D&gdpr=%7B%7BGDPR%7D%7D&gdpr_consent=%7B%7BCONSENT%7D%7D&ic=%7B%7BIAB_CATEGORY%7D%7D&ifa_type=%7B%7BIFA_TYPE%7D%7D&ip=%7B%7BIP%7D%7D&language=%7B%7BLANGUAGE%7D%7D&network_name=%7B%7BNETWORK_NAME%7D%7D&operating_system=%7B%7BOPERATING_SYSTEM%7D%7D&placement=1&rating=%7B%7BRATING%7D%7D&schain=%7B%7BSCHAIN%7D%7D&skip=0&timestamp=%7B%7BTIMESTAMP%7D%7D&tuid=%7B%7BTUID%7D%7D&ua=%7B%7BUSER_AGENT%7D%7D&url=%7B%7BDOMAIN%7D%7D&us_privacy=%7B%7BUS_PRIVACY%7D%7D": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "☆ Zona TUDN"
+      }
+    },
+    "https://epg.provider.plex.tv/library/parts/643054b1fc3be59477853717-65e0c8c6d899afe817b9d224/?X-Plex-Token=fh-sZQrCNqyEw7SARndx": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Cricket Gold"
+      }
+    },
+    "https://kalhurtv.s.gy/Sports": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Eurovision Sports"
+      }
+    },
+    "https://jmp2.uk/stvp-GB2200002CC": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "GFN Football"
+      }
+    },
+    "https://jmp2.uk/stvp-FR2000005YM": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "Journal Du Golf"
+      }
+    },
+    "https://jmp2.uk/stvp-CHBD2600011YG": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Sports",
+        "name": "More than Sports TV"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/1280x720_2657600?bcn=1&ca=0&cid=20-12-2026040000_thelightattheedgeoftheworld&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist720p_1229097.ts&seen-ad=1&seg_id=1229097&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist720p 1229097"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/1280x720_2657600?bcn=1&ca=0&cid=20-12-2026040000_thelightattheedgeoftheworld&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist720p_1229098.ts&seen-ad=1&seg_id=1229098&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist720p 1229098"
+      }
+    },
+    "https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Movies",
+        "name": "00s Replay"
+      }
+    },
+    "https://dash2.antik.sk/live/test_one_plus_one_int_tizen/playlist.m3u8": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "English / Entertainment",
+        "name": "1+1 International HD (720p)"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b6295740bc5f37037f88b85fae6b53c4d60b962d2cdafec034682e5a5b9e0e5de3a25daa9daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af653d25054c60179cd4ef1af70e10a5a55c5e6218af7911535847/1280x720_2657600?bcn=1&ca=0&cid=20-12-2026040000_thelightattheedgeoftheworld&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist720p_1229097.ts&seen-ad=1&seg_id=1229097&user_id=c0234695-ee63-11f1-b5ac-eac041c06239": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist720p 1229097"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b6295740bc5f37037f88b85fae6b53c4d60b962d2cdafec034682e5a5b9e0e5de3a25daa9daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af653d25054c60179cd4ef1af70e10a5a55c5e6218af7911535847/1280x720_2657600?bcn=1&ca=0&cid=20-12-2026040000_thelightattheedgeoftheworld&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist720p_1229098.ts&seen-ad=1&seg_id=1229098&user_id=c0234695-ee63-11f1-b5ac-eac041c06239": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist720p 1229098"
+      }
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/1920x1080_5060000?bcn=1&ca=0&cid=&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv%2Famg01106c1%2Fhls_amagi_standard_variant_1_common_1518364.ts&seen-ad=1&seg_id=1518364&user_id=57ea2158-ef53-11f1-997b-0a4ade8730d6": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Hls Amagi Standard Variant 1 Common 1518364"
+      }
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/1920x1080_5060000?bcn=1&ca=0&cid=&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv%2Famg01106c1%2Fhls_amagi_standard_variant_1_common_1518365.ts&seen-ad=1&seg_id=1518365&user_id=57ea2158-ef53-11f1-997b-0a4ade8730d6": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Hls Amagi Standard Variant 1 Common 1518365"
+      }
+    },
+    "https://109.169.87.42:8080/stream/22/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797742021,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://109.169.87.42:8080/stream/30/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797742021,
+      "fail_count": 1,
+      "last_error": "stage_accessibility:http_403",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026040000_thelightattheedgeoftheworld&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1229097.ts&seen-ad=1&seg_id=1229097&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist1080p 1229097"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026040000_thelightattheedgeoftheworld&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1229098.ts&seen-ad=1&seg_id=1229098&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist1080p 1229098"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b47a034ab95137547f88b85fae6b53c4d60b96777f8effc0373f74080bcc5908e7a15aa79daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566ae62349c8494743a840a05b32a82193751b1e3f31e26c3f840b3/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026040000_thelightattheedgeoftheworld&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1229097.ts&seen-ad=1&seg_id=1229097&user_id=acf9189b-ee63-11f1-8f5b-f69bdc4e2144": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist1080p 1229097"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b47a034ab95137547f88b85fae6b53c4d60b96777f8effc0373f74080bcc5908e7a15aa79daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566ae62349c8494743a840a05b32a82193751b1e3f31e26c3f840b3/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026040000_thelightattheedgeoftheworld&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1229098.ts&seen-ad=1&seg_id=1229098&user_id=acf9189b-ee63-11f1-8f5b-f69bdc4e2144": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Playlist1080p 1229098"
+      }
+    },
+    "https://stream.shariarsuvo.com/hls5/rajdhanicable-204699.ts": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Rajdhanicable 204699"
+      }
+    },
+    "https://stream.shariarsuvo.com/hls5/rajdhanicable-204700.ts": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "Rajdhanicable 204700"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb543d19796c64899bd43e65cef043a3f97d1fde1d6988693eb5518975d1073184bdfad39112b12d148f57d667656b554477ba599e2054a08b28d308706312779d86b17dc9ea4a4bed855a352bb17a0e32af5844927c4c278abe545bd37ff12c0416ec0c6c0e66c0b80ba5714fc4815c8a627b8da8df7c3b7b5e0c985a5dedf35ef2a9830d7ff054704ad17abf1d2084907fac8a45ffd5804bfd07d732a457bfbacab9ad61a21b45ae9b7d8f1a064a3675d9a17496db54b5dbe00973fc236e2e963297205605ea7c0665632560cc487a9eeb2b6ec34aa06d32a9099b4ecb138262a908a0ee74a1c790f24d5b30a8c85a2e72eeb5e0c2c36462e626d7abe7c86b3c81ae4247119d2498033b289cf8fc1186e81c82f976d6e3274e6e80b24d8992bf86a0e1df1adc16cbc1f58a340d1b30534cd50bd0fd07be05d476bdd669481e2a60a8895ed089c95452361966e18660dea3df0efaad27e4274f336f154792b7344c9a/960x540_884000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D658800-299623657.ts&seen-ad=1&seg_id=299623657&user_id=5aedeb84-eb87-11f1-b652-264c7708c0af": {
+      "status": "verified",
+      "last_checked_at": 1797742021,
+      "fail_count": 0,
+      "last_error": "",
+      "meta": {
+        "group": "Bangladesh / Entertainment",
+        "name": "News18 Nw18 Mob Audio 98835 Ben 98800 Video 658800 299623657"
+      }
     }
   },
-  "total_candidates": 21414
+  "total_candidates": 21635
 }
