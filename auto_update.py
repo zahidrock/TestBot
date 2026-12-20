@@ -971,8 +971,8 @@ def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str,
 
 def _normalize_country_code(raw_country: str, blob_text: str = "") -> str:
     c = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", str(raw_country or "").strip().lower()).strip()
-    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "à¦¬à¦¾à¦‚à¦²à¦¾à¦¦à§‡à¦¶"}
-    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "à¦­à¦¾à¦°à¦¤"}
+    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€šÃ Â¦Â²Ã Â¦Â¾Ã Â¦Â¦Ã Â§â€¡Ã Â¦Â¶"}
+    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "Ã Â¦Â­Ã Â¦Â¾Ã Â¦Â°Ã Â¦Â¤"}
     us_tokens = {"us", "usa", "united states", "america"}
     uk_tokens = {"uk", "gb", "britain", "england", "united kingdom"}
 
@@ -2054,7 +2054,7 @@ def update_historical_performance_dashboard(
         md_lines.append(f"- **{row['name']}**: `{row['uptime_pct']}%` uptime, recoveries=`{row['recovery_count']}`")
     md_lines.extend(["", "## Top Performing Sources"])
     for srow in top_sources[:10]:
-        md_lines.append(f"- `{srow['source_url']}` â€” active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
+        md_lines.append(f"- `{srow['source_url']}` Ã¢â‚¬â€ active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
     atomic_write_text(PERFORMANCE_DASHBOARD_MD, "\n".join(md_lines) + "\n")
     return dashboard
 
@@ -3778,13 +3778,28 @@ def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
 
 
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
+    """Match custom names safely: exact normalized name or a known registry alias.
+
+    Do not use the generic core-name fallback here. Removing words such as
+    'channel', 'tv', or country tags can make unrelated channels collide
+    (for example, a generic numbered channel and an unrelated '... 1').
+    """
     target_norm = normalize_channel_key(raw_target)
-    target_core = normalize_core_channel_key(raw_target)
     entry_norm = entry.get("norm_name") or normalize_channel_key(entry.get("name", ""))
-    entry_core = entry.get("core_name") or normalize_core_channel_key(entry.get("name", ""))
     if not target_norm or not entry_norm:
         return False
-    return (target_norm == entry_norm) or bool(target_core and entry_core and target_core == entry_core)
+    if target_norm == entry_norm:
+        return True
+
+    target_key, _, _ = resolve_canonical_channel(raw_target)
+    entry_key = str(entry.get("canonical_key") or "").strip().lower()
+    # Canonical alias matching is allowed only for identities explicitly
+    # present in the maintained registry on BOTH sides.
+    return bool(
+        target_key in CHANNEL_CANONICAL_REGISTRY
+        and entry_key in CHANNEL_CANONICAL_REGISTRY
+        and target_key == entry_key
+    )
 
 
 def find_near_match_suggestions(raw_target: str, entries: Iterable[Dict[str, Any]], limit: int = 5, min_ratio: float = 0.55) -> List[Tuple[str, float]]:
@@ -3857,6 +3872,9 @@ def build_custom_priority_playlist(
     final_channels: List[Dict[str, Any]] = []
     top_added = fallback_added = rest_added = skipped_dups = 0
     unmatched_report: List[Tuple[str, str, str, List[Tuple[str, float]]]] = []
+    # Prevent two aliases in the custom list from adding the same registered
+    # channel twice. Unknown names are tracked by exact normalized spelling.
+    custom_identities_used: Set[str] = set()
 
     def _register_keys(ch: Dict[str, Any]) -> None:
         u_key = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
@@ -3876,10 +3894,21 @@ def build_custom_priority_playlist(
             return bool(dedup_by_name and n_key and n_key in seen_names)
         return bool(dedup_by_name and ((n_key and n_key in seen_names) or (c_key and c_key in seen_names)))
 
-    for spec in priority_specs:
+    custom_section_lines: List[str] = ["# ===== CUSTOM CHANNELS (custom_channels.txt order) ====="]
+    for custom_index, spec in enumerate(priority_specs, start=1):
         raw_target = spec["name"]
         fallback_url = clean_url(spec.get("fallback_url", ""))
-        matched_candidates = [ch for ch in entries_sorted if _matches_priority_name(ch, raw_target) and not _is_already_used(ch, strict_exact_only=True)]
+        target_key, _, _ = resolve_canonical_channel(raw_target)
+        custom_identity = (
+            f"registry:{target_key}" if target_key in CHANNEL_CANONICAL_REGISTRY
+            else f"exact:{normalize_channel_key(raw_target)}"
+        )
+        matched_candidates = [
+            ch for ch in entries_sorted
+            if _matches_priority_name(ch, raw_target)
+            and custom_identity not in custom_identities_used
+            and not _is_already_used(ch, strict_exact_only=True)
+        ]
         if matched_candidates:
             best_ch = dict(min(matched_candidates, key=lambda c: (_custom_source_priority_tier(c), -float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999)))))
             if raw_target:
@@ -3894,6 +3923,8 @@ def build_custom_priority_playlist(
                     best_ch["extinf"] = f'#EXTINF:-1 group-title="{best_ch.get("group", "General")}" tvg-name="{raw_target}",{raw_target}'
             _register_keys(best_ch)
             final_channels.append(best_ch)
+            custom_section_lines.append(f"# CUSTOM {custom_index}: {raw_target}")
+            custom_identities_used.add(custom_identity)
             top_added += 1
             skipped_dups += max(0, len(matched_candidates) - 1)
         else:
@@ -3915,11 +3946,14 @@ def build_custom_priority_playlist(
                     }
                     _register_keys(fb_entry)
                     final_channels.append(fb_entry)
+                    custom_section_lines.append(f"# CUSTOM {custom_index}: {raw_target} (fallback URL)")
+                    custom_identities_used.add(custom_identity)
                     top_added += 1
                     fallback_added += 1
                     fb_status = "shown_in_custom_playlist"
                 else:
                     fb_status = "invalid_or_duplicate_url_skipped"
+            custom_section_lines.append(f"# CUSTOM {custom_index}: {raw_target} [MISSING - no verified matching stream]")
             unmatched_report.append((raw_target, fallback_url, fb_status, suggestions))
 
     write_unmatched_suggestions_report(unmatched_report, UNMATCHED_SUGGESTIONS_TXT)
@@ -3932,8 +3966,42 @@ def build_custom_priority_playlist(
         final_channels.append(ch)
         rest_added += 1
 
-    out_lines = [header]
-    for ch in final_channels:
+    # The custom section is always first and follows the current text-file
+    # order. Missing entries are represented by comments (not fake playable
+    # URLs), so the next custom channel never silently shifts into their slot.
+    custom_playable = top_added
+    out_lines = [header, "# ===== CUSTOM CHANNELS ====="]
+    final_custom_channels = final_channels[:custom_playable]
+    remaining_channels = final_channels[custom_playable:]
+
+    # Reconstruct the custom block in the exact input order, inserting the
+    # matching stream immediately after its corresponding slot marker.
+    custom_output_lines: List[str] = []
+    custom_entries_by_identity: Dict[str, Dict[str, Any]] = {}
+    for ch in final_custom_channels:
+        ck = str(ch.get("canonical_key") or "").strip().lower()
+        identity = f"registry:{ck}" if ck in CHANNEL_CANONICAL_REGISTRY else f"exact:{normalize_channel_key(ch.get('name', ''))}"
+        custom_entries_by_identity[identity] = ch
+
+    # custom_section_lines includes one marker per custom slot, in source order.
+    emitted_custom: Set[str] = set()
+    for marker in custom_section_lines[1:]:
+        custom_output_lines.append(marker)
+        m_custom = re.match(r"# CUSTOM \d+: (.*?)(?: \[MISSING.*)?$", marker)
+        if not m_custom or "[MISSING" in marker:
+            continue
+        slot_name = m_custom.group(1).replace(" (fallback URL)", "")
+        slot_key, _, _ = resolve_canonical_channel(slot_name)
+        slot_identity = f"registry:{slot_key}" if slot_key in CHANNEL_CANONICAL_REGISTRY else f"exact:{normalize_channel_key(slot_name)}"
+        ch = custom_entries_by_identity.get(slot_identity)
+        if ch is not None and slot_identity not in emitted_custom:
+            custom_output_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
+            custom_output_lines.append(str(ch["url"]))
+            emitted_custom.add(slot_identity)
+
+    out_lines.extend(custom_output_lines)
+    out_lines.append("# ===== OTHER DISCOVERED CHANNELS =====")
+    for ch in remaining_channels:
         out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
         out_lines.append(str(ch["url"]))
     atomic_write_text(output_path, "\n".join(out_lines) + "\n")
