@@ -1,7 +1,7 @@
 {
-  "cursor": 750,
-  "total_verified": 143,
-  "last_batch_at": 1797745620,
+  "cursor": 900,
+  "total_verified": 0,
+  "last_batch_at": 1797761021,
   "_version": 2,
   "items": {
     "https://mediaserver.abnvideos.com/streams/abnsat.m3u8": {
@@ -7123,7 +7123,1507 @@
         "group": "Bangladesh / Entertainment",
         "name": "epid=111269932:epdur=6375221:ct=M:tag=content:aid=220096935/df0b54ac464bf68667eca2f8019cdf80:td=18501"
       }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_hereford_worcester.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_humberside.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_kent.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_lancashire.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_leicester.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_lincolnshire.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_merseyside.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://vs-hls-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/t=3840/v=pv8/b=827008/a=pa4/b=128000/main.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://4fb3f38a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfQkJDTmV3cy0xX0hMUw/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_norfolk.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_northampton.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_nottingham.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv10/b=1604032/main.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00793-amg00793c29-samsung-it-4958.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcdramaitalysamsungit-samsungit/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_shropshire.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_solent.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_somerset_sound.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://as-hls-ww-live.akamaized.net/pool_53367543/live/ww/bbc_sounds_news/bbc_sounds_news.isml/bbc_sounds_news-audio=96000.norewind.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_stoke.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_suffolk.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_wiltshire.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://as-hls-ww-live.akamaized.net/pool_87948813/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio%3d96000.norewind.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://as-hls-ww-live.akamaized.net/pool_31623735/live/ww/bbc_world_service_east_asia/bbc_world_service_east_asia.isml/bbc_world_service_east_asia-audio%3d320000.norewind.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_york.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://redbox-blacknewschannel-xumo.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00803-cnnfast-amg00803c3-lg-es-5477.playouts.now.amagi.tv/playlist1080p.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c12-lg-ca-5921.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c14-lg-ca-5923.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c16-lg-ca-5925.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c13-lg-ca-5922.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c10-lg-ca-5529.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c18-lg-ca-5927.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c19-lg-ca-5928.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c11-lg-ca-5528.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c15-lg-ca-5924.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amg00788-cbc-amg00788c17-lg-ca-5926.playouts.now.amagi.tv/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://baya0f96heg.airspace-cdn.cbsivideo.com/live/manifest.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amd-mediator-eolq3tk4la-uk.a.run.app/cbs/map.m3u8?am.originUrl=https%3A%2F%2Fdai.google.com%2Flinear%2Fhls%2Fevent%2FdHA193vxQ_WqZNVoC-W5MA%2Fmaster.m3u8&imafw_csid=desktop_web&imafw__fw_did=&imafw__fw_is_lat=&imafw__fw_vcid2=&imafw__fw_app_bundle=&imafw__fw_us_privacy=1YNY&ua=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&width=1920&app_version=0.0.0&height=1080&ip_addr=187.14.239.54&page_url=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://chicad94bd07.airspace-cdn.cbsivideo.com/live/manifest.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://colorf2fd001.airspace-cdn.cbsivideo.com/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://detro3a34841.airspace-cdn.cbsivideo.com/live/manifest.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amd-mediator-eolq3tk4la-uk.a.run.app/cbs/map.m3u8?imafw__fw_vcid2=&imafw__fw_app_bundle=&imafw__fw_us_privacy=1YNY&am.originUrl=https%3A%2F%2Fdai.google.com%2Flinear%2Fhls%2Fevent%2FK_2aA7OVRTacJJli1oSi8w%2Fmaster.m3u8&imafw_csid=desktop_web&imafw__fw_did=&imafw__fw_is_lat=&page_url=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ua=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&width=1920&app_version=0.0.0&height=1080&ip_addr=187.14.239.54": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://minne3h5cdh7.airspace-cdn.cbsivideo.com/live/manifest.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://newyo9h67ea3.airspace-cdn.cbsivideo.com/live/manifest.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://amd-mediator-eolq3tk4la-uk.a.run.app/cbs/map.m3u8?imafw__fw_us_privacy=1YNY&am.originUrl=https%3A%2F%2Fdai.google.com%2Flinear%2Fhls%2Fevent%2FR2Kw0uvnQIW7fUmOseurzA%2Fmaster.m3u8&imafw_csid=desktop_web&imafw__fw_did=&imafw__fw_is_lat=&imafw__fw_vcid2=&imafw__fw_app_bundle=&height=1080&ip_addr=187.14.239.54&page_url=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ua=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&width=1920&app_version=0.0.0": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "English / News",
+        "source_url": "playlist.last_good.m3u"
+      }
+    },
+    "https://d7x8z4yuq42qn.cloudfront.net/index_7_18199716.ts?m=1685454710": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"
+      }
+    },
+    "https://d7x8z4yuq42qn.cloudfront.net/index_7_18199717.ts?m=1685454710": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"
+      }
+    },
+    "https://media4.tripsmarter.com:1935/LiveTV/KTVHD/media_w363623166_1787.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://media4.tripsmarter.com:1935/LiveTV/KTVHD/chunklist_w363623166.m3u8"
+      }
+    },
+    "https://media4.tripsmarter.com:1935/LiveTV/KTVHD/media_w363623166_1788.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://media4.tripsmarter.com:1935/LiveTV/KTVHD/chunklist_w363623166.m3u8"
+      }
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_76_92430000_67282.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://a-cdn.klowdtv.com/live1/smc_720p/chunks.m3u8"
+      }
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_76_92436000_67283.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://a-cdn.klowdtv.com/live1/smc_720p/chunks.m3u8"
+      }
+    },
+    "https://k3.usastreams.com/CableLatino/88stereo/media_w190584519_85395.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://k3.usastreams.com/CableLatino/88stereo/chunklist_w190584519.m3u8"
+      }
+    },
+    "https://k3.usastreams.com/CableLatino/88stereo/media_w190584519_85396.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://k3.usastreams.com/CableLatino/88stereo/chunklist_w190584519.m3u8"
+      }
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_535992000_89855.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8"
+      }
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_535998000_89856.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8"
+      }
+    },
+    "https://85.238.112.40:8810/hls_sec/239.33.16.32-15274.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8"
+      }
+    },
+    "https://85.238.112.40:8810/hls_sec/239.33.16.32-15275.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8"
+      }
+    },
+    "https://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8924685345.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq.m3u8"
+      }
+    },
+    "https://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8924685623.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/848x480_1249600?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist480p_1232295.ts&seen-ad=1&seg_id=1232295&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/848x480_1249600/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/848x480_1249600?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist480p_1232296.ts&seen-ad=1&seg_id=1232296&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/848x480_1249600/index.m3u8"
+      }
+    },
+    "https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Animation;Kids;Religious",
+        "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u"
+      }
+    },
+    "https://stream.4fun.tv:8889/hls/4fk.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Kids",
+        "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u"
+      }
+    },
+    "https://unlimited1-us.dps.live/canal2/canal2.smil/canal2/livestream1/l_6266383_1500185_250.ts?nimblesessionid=1213725647": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://unlimited1-us.dps.live/canal2/canal2.smil/canal2/livestream1/chunks.m3u8"
+      }
+    },
+    "https://unlimited1-us.dps.live/canal2/canal2.smil/canal2/livestream1/l_6266383_1506191_251.ts?nimblesessionid=1213725647": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://unlimited1-us.dps.live/canal2/canal2.smil/canal2/livestream1/chunks.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/1920x1080_2790000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D2293600-299626824.ts&seen-ad=1&seg_id=299626824&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/1920x1080_2790000/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/1920x1080_2790000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D2293600-299626825.ts&seen-ad=1&seg_id=299626825&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/1920x1080_2790000/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1232295.ts&seen-ad=1&seg_id=1232295&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/1920x1080_4716800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1232296.ts&seen-ad=1&seg_id=1232296&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/1920x1080_4716800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/640x360_1020800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist360p_1232296.ts&seen-ad=1&seg_id=1232296&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/640x360_1020800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/640x360_1020800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist360p_1232297.ts&seen-ad=1&seg_id=1232297&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/640x360_1020800/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/640x360_467000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D301200-299626824.ts&seen-ad=1&seg_id=299626824&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/640x360_467000/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/640x360_467000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D301200-299626825.ts&seen-ad=1&seg_id=299626825&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/640x360_467000/index.m3u8"
+      }
+    },
+    "https://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE-11909.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE.m3u8"
+      }
+    },
+    "https://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE-11910.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE.m3u8"
+      }
+    },
+    "https://rt-esp.rttv.com/live/rtesp/playlist_800Kb_227987.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://rt-esp.rttv.com/live/rtesp/playlist_800Kb.m3u8"
+      }
+    },
+    "https://rt-esp.rttv.com/live/rtesp/playlist_800Kb_227988.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://rt-esp.rttv.com/live/rtesp/playlist_800Kb.m3u8"
+      }
+    },
+    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/beacon/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/1280x720_3329040?bcn=1&ca=0&cid=MrBeanAnimatedSeason01_590338&dur=6.000000&media_type=M&redirect_url=https%3A%2F%2Famg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv%2F720p-cc-it%2Fseg_0378273.ts&seen-ad=1&seg_id=378273&user_id=36bc2a1d-ef53-11f1-b790-b60852cdaa6d": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/140/1280x720_3329040/index.m3u8"
+      }
+    },
+    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/beacon/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/1280x720_3329040?bcn=1&ca=0&cid=MrBeanAnimatedSeason01_590338&dur=6.000000&media_type=M&redirect_url=https%3A%2F%2Famg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv%2F720p-cc-it%2Fseg_0378274.ts&seen-ad=1&seg_id=378274&user_id=36bc2a1d-ef53-11f1-b790-b60852cdaa6d": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/140/1280x720_3329040/index.m3u8"
+      }
+    },
+    "https://fe.tring.al/delta/105/out/u/1200_1.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Albania",
+        "source_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+      }
+    },
+    "https://tv.a2news.com/live/smil:a2cnnweb.stream.smil/playlist.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Albania",
+        "source_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/1280x720_1599000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D1272000-299626824.ts&seen-ad=1&seg_id=299626824&user_id=e97587cf-ee63-11f1-84d3-228ce086e04c": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/156/1280x720_1599000/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/1280x720_1599000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D1272000-299626825.ts&seen-ad=1&seg_id=299626825&user_id=e97587cf-ee63-11f1-84d3-228ce086e04c": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/156/1280x720_1599000/index.m3u8"
+      }
+    },
+    "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p_10245811.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8"
+      }
+    },
+    "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p_10245812.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/854x480_1513600?bcn=1&ca=0&cid=&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv%2Famg01106c1%2Fhls_amagi_standard_variant_3_common_1521633.ts&seen-ad=1&seg_id=1521633&user_id=57ea2158-ef53-11f1-997b-0a4ade8730d6": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/854x480_1513600/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/854x480_1513600?bcn=1&ca=0&cid=&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv%2Famg01106c1%2Fhls_amagi_standard_variant_3_common_1521634.ts&seen-ad=1&seg_id=1521634&user_id=57ea2158-ef53-11f1-997b-0a4ade8730d6": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/854x480_1513600/index.m3u8"
+      }
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423783/117628370/8bb98cc112a1454d0677fef2d9950412/hls-v2/1200-00792.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/469e66fc-bf14-4510-a26d-62cc0eb945f1/0.m3u8"
+      }
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423783/117628370/8bb98cc112a1454d0677fef2d9950412/hls-v2/1200-00793.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/469e66fc-bf14-4510-a26d-62cc0eb945f1/0.m3u8"
+      }
+    },
+    "https://d7x8z4yuq42qn.cloudfront.net/index_7_18199718.ts?m=1685454710": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"
+      }
+    },
+    "https://d7x8z4yuq42qn.cloudfront.net/index_7_18199719.ts?m=1685454710": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"
+      }
+    },
+    "https://media4.tripsmarter.com:1935/LiveTV/KTVHD/media_w363623166_1789.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://media4.tripsmarter.com:1935/LiveTV/KTVHD/chunklist_w363623166.m3u8"
+      }
+    },
+    "https://media4.tripsmarter.com:1935/LiveTV/KTVHD/media_w363623166_1790.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://media4.tripsmarter.com:1935/LiveTV/KTVHD/chunklist_w363623166.m3u8"
+      }
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_76_92442000_67284.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://a-cdn.klowdtv.com/live1/smc_720p/chunks.m3u8"
+      }
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_76_92448000_67285.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://a-cdn.klowdtv.com/live1/smc_720p/chunks.m3u8"
+      }
+    },
+    "https://k3.usastreams.com/CableLatino/88stereo/media_w190584519_85397.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://k3.usastreams.com/CableLatino/88stereo/chunklist_w190584519.m3u8"
+      }
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_536004000_89857.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8"
+      }
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_536010000_89858.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8"
+      }
+    },
+    "https://85.238.112.40:8810/hls_sec/239.33.16.32-15276.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8"
+      }
+    },
+    "https://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8924685893.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq.m3u8"
+      }
+    },
+    "https://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8924686167.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/848x480_1249600?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist480p_1232297.ts&seen-ad=1&seg_id=1232297&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/848x480_1249600/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/848x480_1249600?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist480p_1232298.ts&seen-ad=1&seg_id=1232298&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/848x480_1249600/index.m3u8"
+      }
+    },
+    "https://edge01.cdn.omxx.net/live/ar/dz/xx/algerian_4kids/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Kids",
+        "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u"
+      }
+    },
+    "https://9now-livestreams.akamaized.net/hls/live/2008312/go-syd/master.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Entertainment;Kids",
+        "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u"
+      }
+    },
+    "https://unlimited1-us.dps.live/canal2/canal2.smil/canal2/livestream1/l_6266383_1512197_252.ts?nimblesessionid=1213725647": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://unlimited1-us.dps.live/canal2/canal2.smil/canal2/livestream1/chunks.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/1920x1080_2790000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D2293600-299626826.ts&seen-ad=1&seg_id=299626826&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/1920x1080_2790000/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/1920x1080_2790000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D2293600-299626827.ts&seen-ad=1&seg_id=299626827&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/1920x1080_2790000/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1232297.ts&seen-ad=1&seg_id=1232297&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/1920x1080_4716800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1232298.ts&seen-ad=1&seg_id=1232298&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/1920x1080_4716800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/640x360_1020800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist360p_1232298.ts&seen-ad=1&seg_id=1232298&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/640x360_1020800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/640x360_1020800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist360p_1232299.ts&seen-ad=1&seg_id=1232299&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/640x360_1020800/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/640x360_467000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D301200-299626826.ts&seen-ad=1&seg_id=299626826&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/640x360_467000/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/640x360_467000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D301200-299626827.ts&seen-ad=1&seg_id=299626827&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/640x360_467000/index.m3u8"
+      }
+    },
+    "https://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE-11911.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE.m3u8"
+      }
+    },
+    "https://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE-11912.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://highmedia.livebox.co.in:80/HIGHNEWShls/LIVE.m3u8"
+      }
+    },
+    "https://rt-esp.rttv.com/live/rtesp/playlist_800Kb_227989.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://rt-esp.rttv.com/live/rtesp/playlist_800Kb.m3u8"
+      }
+    },
+    "https://rt-esp.rttv.com/live/rtesp/playlist_800Kb_227990.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://rt-esp.rttv.com/live/rtesp/playlist_800Kb.m3u8"
+      }
+    },
+    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/beacon/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/1280x720_3329040?bcn=1&ca=0&cid=MrBeanAnimatedSeason01_590338&dur=6.000000&media_type=M&redirect_url=https%3A%2F%2Famg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv%2F720p-cc-it%2Fseg_0378275.ts&seen-ad=1&seg_id=378275&user_id=36bc2a1d-ef53-11f1-b790-b60852cdaa6d": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/140/1280x720_3329040/index.m3u8"
+      }
+    },
+    "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/beacon/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/1280x720_3329040?bcn=1&ca=0&cid=MrBeanAnimatedSeason01_590338&dur=6.000000&media_type=M&redirect_url=https%3A%2F%2Famg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv%2F720p-cc-it%2Fseg_0378276.ts&seen-ad=1&seg_id=378276&user_id=36bc2a1d-ef53-11f1-b790-b60852cdaa6d": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd66bb77a5712b90d235334d8ee44ac7704c49d588c762996ffdb613178580ccb0c0ce3f43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880a60822e5c71f96c7557c91b5ca5fe61a4c21c655a5713560e/140/1280x720_3329040/index.m3u8"
+      }
+    },
+    "https://twitch.tv/abcnewsal": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Albania",
+        "source_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+      }
+    },
+    "https://albportal.net/albkanalemusic.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Albania",
+        "source_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/1280x720_1599000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D1272000-299626826.ts&seen-ad=1&seg_id=299626826&user_id=e97587cf-ee63-11f1-84d3-228ce086e04c": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/156/1280x720_1599000/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/1280x720_1599000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D1272000-299626827.ts&seen-ad=1&seg_id=299626827&user_id=e97587cf-ee63-11f1-84d3-228ce086e04c": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/156/1280x720_1599000/index.m3u8"
+      }
+    },
+    "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p_10245813.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8"
+      }
+    },
+    "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p_10245814.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/854x480_1513600?bcn=1&ca=0&cid=&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv%2Famg01106c1%2Fhls_amagi_standard_variant_3_common_1521635.ts&seen-ad=1&seg_id=1521635&user_id=57ea2158-ef53-11f1-997b-0a4ade8730d6": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/854x480_1513600/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/854x480_1513600?bcn=1&ca=0&cid=&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv%2Famg01106c1%2Fhls_amagi_standard_variant_3_common_1521636.ts&seen-ad=1&seg_id=1521636&user_id=57ea2158-ef53-11f1-997b-0a4ade8730d6": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-tv9bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06ab0785742bd51235334d8ee44ac7704c49d0382787b96ad8c6568290f57985e5db1a63cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880968822e1471f96c7558151c67e20f00aa4e55d86de172cbde/178/854x480_1513600/index.m3u8"
+      }
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423783/117628370/8bb98cc112a1454d0677fef2d9950412/hls-v2/1200-00794.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/469e66fc-bf14-4510-a26d-62cc0eb945f1/0.m3u8"
+      }
+    },
+    "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/423783/117628370/8bb98cc112a1454d0677fef2d9950412/hls-v2/1200-00795.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/469e66fc-bf14-4510-a26d-62cc0eb945f1/0.m3u8"
+      }
+    },
+    "https://d7x8z4yuq42qn.cloudfront.net/index_7_18199720.ts?m=1685454710": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"
+      }
+    },
+    "https://d7x8z4yuq42qn.cloudfront.net/index_7_18199721.ts?m=1685454710": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"
+      }
+    },
+    "https://media4.tripsmarter.com:1935/LiveTV/KTVHD/media_w363623166_1791.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://media4.tripsmarter.com:1935/LiveTV/KTVHD/chunklist_w363623166.m3u8"
+      }
+    },
+    "https://media4.tripsmarter.com:1935/LiveTV/KTVHD/media_w363623166_1792.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://media4.tripsmarter.com:1935/LiveTV/KTVHD/chunklist_w363623166.m3u8"
+      }
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_76_92454000_67286.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://a-cdn.klowdtv.com/live1/smc_720p/chunks.m3u8"
+      }
+    },
+    "https://a-cdn.klowdtv.com/live1/smc_720p/l_76_92460000_67287.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://a-cdn.klowdtv.com/live1/smc_720p/chunks.m3u8"
+      }
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_536016000_89859.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8"
+      }
+    },
+    "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/l_536022000_89860.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8"
+      }
+    },
+    "https://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq/8924686441.ts": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_lq.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/848x480_1249600?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist480p_1232299.ts&seen-ad=1&seg_id=1232299&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/848x480_1249600/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/848x480_1249600?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist480p_1232300.ts&seen-ad=1&seg_id=1232300&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/848x480_1249600/index.m3u8"
+      }
+    },
+    "https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Kids",
+        "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u"
+      }
+    },
+    "https://jmp2.uk/plu-6452c814939a590008567a3b.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Kids",
+        "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/1920x1080_2790000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D2293600-299626828.ts&seen-ad=1&seg_id=299626828&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/1920x1080_2790000/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/1920x1080_2790000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D2293600-299626829.ts&seen-ad=1&seg_id=299626829&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/1920x1080_2790000/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1232299.ts&seen-ad=1&seg_id=1232299&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/1920x1080_4716800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/1920x1080_4716800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist1080p_1232300.ts&seen-ad=1&seg_id=1232300&user_id=2ba71a6f-ef53-11f1-9ed0-428e98650520": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/1920x1080_4716800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/640x360_1020800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist360p_1232300.ts&seen-ad=1&seg_id=1232300&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/640x360_1020800/index.m3u8"
+      }
+    },
+    "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/beacon/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/640x360_1020800?bcn=1&ca=0&cid=20-12-2026100000_thejunglebook&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Famg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv%2Fplaylist360p_1232301.ts&seen-ad=1&seg_id=1232301&user_id=1764d53d-ef53-11f1-b92b-d62dc9a1b445": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/640x360_1020800/index.m3u8"
+      }
+    },
+    "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/beacon/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/640x360_467000?bcn=1&ca=0&cid=amg-SH066125740000&dur=6.000000&media_type=C&redirect_url=https%3A%2F%2Fn18syndication-amagi.akamaized.net%2Fbpk-tv%2FNews18_Bangla_NW18_MOB%2Foutput01%2FNews18_Bangla_NW18_MOB-audio_98835_ben%3D98800-video%3D301200-299626828.ts&seen-ad=1&seg_id=299626828&user_id=5614ca09-ef53-11f1-9ca5-e63a5c23f184": {
+      "status": "failed",
+      "last_checked_at": 1797761021,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Bangla",
+        "source_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd06be42d0612b850235334d8ee44ac7704c49d03d82e2c96f8db626878095d9c0b5ceda43cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48d0ad003c07727e6b2789007a3967b9d11160a0a568db80437/44/640x360_467000/index.m3u8"
+      }
     }
   },
-  "total_candidates": 21763
+  "total_candidates": 21821
 }

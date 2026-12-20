@@ -122,10 +122,10 @@ Total unmatched custom names: 43
 
 18. Custom Name Not Found (Exact): EKHON TV
    -> Possible Match: OCN TV (similarity: 0.64)
+   -> Possible Match: 1KZN TV (576p) (similarity: 0.61)
    -> Possible Match: EWTN TV (similarity: 0.61)
    -> Possible Match: Homerun TV (similarity: 0.61)
    -> Possible Match: Hoop TV (similarity: 0.61)
-   -> Possible Match: Open TV (similarity: 0.61)
 
 19. Custom Name Not Found (Exact): SA TV
    -> Possible Match: CSat TV (similarity: 0.72)
