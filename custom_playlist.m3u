@@ -1,56 +1,119 @@
 #EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"
+# ===== CUSTOM CHANNELS =====
+# CUSTOM 1: Star Jalsha
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="star jalsha" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Star Jalsha
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="zee" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Zee Bangla
-https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8
+# CUSTOM 2: Zee Bangla
+# CUSTOM 3: Colors Bangla [MISSING - no verified matching stream]
+# CUSTOM 4: Jalsha Movies [MISSING - no verified matching stream]
+# CUSTOM 5: B Prime Bangla [MISSING - no verified matching stream]
+# CUSTOM 6: Gazi TV
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="gazi" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="397" tvg-source="https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u",Gazi TV
 https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8
+# CUSTOM 7: Nagorik TV [MISSING - no verified matching stream]
+# CUSTOM 8: Jamuna TV [MISSING - no verified matching stream]
+# CUSTOM 9: Somoy News TV [MISSING - no verified matching stream]
+# CUSTOM 10: Channel 24 [MISSING - no verified matching stream]
+# CUSTOM 11: Ekattor TV [MISSING - no verified matching stream]
+# CUSTOM 12: ATN News [MISSING - no verified matching stream]
+# CUSTOM 13: DBC News [MISSING - no verified matching stream]
+# CUSTOM 14: Independent TV [MISSING - no verified matching stream]
+# CUSTOM 15: Deepto TV
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="deepto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Deepto TV
 https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8
+# CUSTOM 16: Maasranga TV [MISSING - no verified matching stream]
+# CUSTOM 17: Jago News 24 [MISSING - no verified matching stream]
+# CUSTOM 18: Bangla Vision [MISSING - no verified matching stream]
+# CUSTOM 19: NTV
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="ntv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="86.0" tvg-latency="1360" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",NTV
 https://cdn4.skygo.mn/live/disk1/NTVHD/HLSv3-FTA/NTVHD.m3u8
+# CUSTOM 20: Channel I [MISSING - no verified matching stream]
+# CUSTOM 21: Desh TV [MISSING - no verified matching stream]
+# CUSTOM 22: EKHON TV [MISSING - no verified matching stream]
+# CUSTOM 23: SA TV [MISSING - no verified matching stream]
+# CUSTOM 24: GLOBAL TV [MISSING - no verified matching stream]
+# CUSTOM 25: ATN Bangla [MISSING - no verified matching stream]
+# CUSTOM 26: Mohona TV [MISSING - no verified matching stream]
+# CUSTOM 27: Asian TV [MISSING - no verified matching stream]
+# CUSTOM 28: Nexus TV [MISSING - no verified matching stream]
+# CUSTOM 29: RTV
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="rtv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",RTV
 http://iptv.rtv-ooe.at/stream.m3u8
-#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="1" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="91.8" tvg-latency="968" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Channel 1
-https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8
+# CUSTOM 30: Channel 1 [MISSING - no verified matching stream]
+# CUSTOM 31: Boishakhi TV [MISSING - no verified matching stream]
+# CUSTOM 32: Duronto TV
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="duronto tv" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Duronto TV
 https://tvsen5.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.fmp4.m3u8
+# CUSTOM 33: Bangla TV [MISSING - no verified matching stream]
+# CUSTOM 34: Bijoy TV [MISSING - no verified matching stream]
+# CUSTOM 35: Sananda TV [MISSING - no verified matching stream]
+# CUSTOM 36: RAJDHANI TV
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="rajdhani" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.0" tvg-latency="772" tvg-source="https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u",RAJDHANI TV
 https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8
+# CUSTOM 37: News 21 [MISSING - no verified matching stream]
+# CUSTOM 38: Deshi TV [MISSING - no verified matching stream]
+# CUSTOM 39: Channel 9 [MISSING - no verified matching stream]
+# CUSTOM 40: Ekushey TV [MISSING - no verified matching stream]
+# CUSTOM 41: Green TV
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="green" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Green TV
 https://greengold.cdn.runn.tv/greengold/stream/grngld/manifest/1.m3u8
+# CUSTOM 42: Sangeet Bangla
 #EXTINF:-1 group-title="Bangladesh / Music" tvg-id="sangeet" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Sangeet Bangla
 http://103.175.73.12:8080/live/379/379_0.m3u8
+# CUSTOM 43: T Sports [MISSING - no verified matching stream]
+# CUSTOM 44: Sony Max
 #EXTINF:-1 group-title="India / Hindi Movies" tvg-id="sony max" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Sony Max
 https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s.m3u8
+# CUSTOM 45: Zee Cinema
 #EXTINF:-1 group-title="India / Hindi Movies" tvg-id="zee cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Zee Cinema
 https://drk6xq0vhn.gpcdn.net/hls/zee_cinema_hd_t4tm1xp7lv5fd9z.m3u8
+# CUSTOM 46: South Station
 #EXTINF:-1 group-title="India" tvg-id="south station" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",South Station
 https://jmp2.uk/stvp-IN3800008CX
+# CUSTOM 47: Star Gold [MISSING - no verified matching stream]
+# CUSTOM 48: AND PICTURE [MISSING - no verified matching stream]
+# CUSTOM 49: All Time Movies [MISSING - no verified matching stream]
+# CUSTOM 50: Sony MAX 2 [MISSING - no verified matching stream]
+# CUSTOM 51: Star Gold Select
 #EXTINF:-1 group-title="India / Entertainment" tvg-id="star gold select" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Star Gold Select
 http://bostv.one:8080/6426606/7375565/85209.m3u8
+# CUSTOM 52: Star Gold Thrills [MISSING - no verified matching stream]
+# CUSTOM 53: ZEE ACTION [MISSING - no verified matching stream]
+# CUSTOM 54: HBO
 #EXTINF:-1 group-title="English / Movies" tvg-id="hbo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",HBO
 http://88.212.15.50/live/test_hbo_hd_hevc/playlist.m3u8
+# CUSTOM 55: Star Movies
 #EXTINF:-1 group-title="English / Movies" tvg-id="star movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Star Movies
 http://c0.cdn.trinity-tv.net/stream/nh9u54a7sfnc2hwzxr2zwykwkqm43bgyyzsm68ybbbnjei8kytwcgs3zm5gnw5c6efa5gr3fadzqe686w8gj2eaehrj89wvujvqza3kez78dtknwbbmnqf79yygmqqg7e9pnc3i3bpywjkiqrwke94yf.m3u8
+# CUSTOM 56: Sony Movies
 #EXTINF:-1 group-title="English / Movies" tvg-id="sony movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Movies
 https://a-cdn.klowdtv.com/live1/smc_720p/playlist.m3u8
+# CUSTOM 57: Cinemax [MISSING - no verified matching stream]
+# CUSTOM 58: Action 24 [MISSING - no verified matching stream]
+# CUSTOM 59: Nickelodeon (Nick)
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="nickelodeon" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Nickelodeon (Nick)
 https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8
+# CUSTOM 60: Pogo
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="pogo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Pogo
 https://puttyroot.github.io/attempt/m3u8/POGO.m3u8
+# CUSTOM 61: Cartoon Network
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="cartoon network" tvg-quality="STD" tvg-role="backup-4" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Cartoon Network
 https://tvsen5.aynaott.com/cartoonnetwork/tracks-v1a1/mono.ts.m3u8
+# CUSTOM 62: Hungama TV
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="hungama" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Hungama TV
 http://bostv.one:8080/6426606/7375565/92417.m3u8
-#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney channel" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="178" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Disney Channel
-http://185.227.34.179:8080/disney-channel-hd/index.m3u8
+# CUSTOM 63: Disney Channel [MISSING - no verified matching stream]
+# CUSTOM 64: Sony YAY!
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="sony yay" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony YAY!
 https://zindisorani.zaroktv.com.tr/hls/stream.m3u8
+# CUSTOM 65: Discovery Kids
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="discovery kids" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Discovery Kids
 http://181.78.49.113:9999/play/a06a/index.m3u8
+# CUSTOM 66: Nick Sonic [MISSING - no verified matching stream]
+# CUSTOM 67: Disney Junior
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney junior" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Disney Junior
 http://88.212.15.50/live/test_disney_junior/playlist.m3u8
+# ===== OTHER DISCOVERED CHANNELS =====
 #EXTINF:-1 group-title="Bangladesh / News" tvg-id="tv9" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="114" tvg-source="https://iptv-org.github.io/iptv/languages/ben.m3u",TV9 Bangla (1080p)
 https://amg01106-amg01106c1-amgplt0747.playout.now3.amagi.tv/amg01106c1/hls.m3u8
 #EXTINF:-1 group-title="Bangladesh / News" tvg-id="news 24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",News 24
@@ -61,6 +124,8 @@ https://streams.tangotv.in/RBANGLA/ORIGIN/index.m3u8
 https://wiselp.wiseplayout.com/9X_Jhakaas/master.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="playlist" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="93.0" tvg-latency="58" tvg-source="https://amg00841-amg00841c7-rakuten-uk-2820.playouts.now.amagi.tv/playlist/amg00841-aeemeafast-historyhuntersrakuten-rakutenuk/playlist.m3u8",Playlist
 https://amg00841-amg00841c7-rakuten-uk-2820.playouts.now.amagi.tv/playlist/amg00841-aeemeafast-historyhuntersrakuten-rakutenuk/playlist.m3u8
+#EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="1" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="91.8" tvg-latency="968" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Россия 1
+https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="6 telugu" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="78" tvg-source="https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",6 TV Telugu (576p)
 https://yuppparoriglin.akamaized.net/181224/smil:6tv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="master" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="127" tvg-source="https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/12587395-74c5-486b-ac40-5a2b2bd025a5:DLS/master.m3u8",Master
@@ -641,84 +706,84 @@ https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/608aa512d
 https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/608aa3c446d73500075f0e24/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel
 #EXTINF:-1 group-title="English / Movies" tvg-id="pluto comedy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="50" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Pluto TV Comedy
 http://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5a4d3a00ad95e4718ae8d8db/master.m3u8?terminate=false&deviceType=web&deviceMake=web&deviceModel=web&sid=57&deviceId=5a4d3a00ad95e4718ae8d8db&deviceVersion=DNT&appVersion=DNT&deviceDNT=0&userId=&advertisingId=&deviceLat=&deviceLon=&app_name=&appName=web&buildVersion=&appStoreUrl=&architecture=&includeExtendedEvents=false&marketingRegion=US&serverSideAds=false
-#EXTINF:-1 group-title="English / Movies" tvg-id="00s replay" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="148" tvg-source="https://iptv-org.github.io/iptv/index.m3u",00s Replay
-https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine western by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="164" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Western by Pluto TV
-https://jmp2.uk/plu-65cca3e2ec452d0008af3a65.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine catastrophe by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="169" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Catastrophe by Pluto TV
-https://jmp2.uk/plu-65a69ef53af63d000825e0ee.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine romance by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="171" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Romance by Pluto TV
-https://jmp2.uk/plu-60812fc8539963000707d1e1.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="great movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="172" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Great! Movies Ⓢ
-https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine terror latam" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="175" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Terror LatAm
-https://jmp2.uk/plu-5dcddf1ed95e740009fef7ab.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cine d asie by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="176" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine d'Asie by Pluto TV
 https://jmp2.uk/plu-62f3e2d000418d00070f7dbc.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine amor" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="186" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Amor
-https://jmp2.uk/plu-5f5136317aedfb0007016f93.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine terror br" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="189" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Terror BR
-https://jmp2.uk/plu-5f12111c9e6c2c00078ef3bb.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine sci fi by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="193" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Sci-Fi by Pluto TV
-https://jmp2.uk/plu-60c34592c911890007f29a73.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine adrenalina" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="195" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Adrenalina
-https://jmp2.uk/plu-5d8d164d92e97a5e107638d2.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="bet visionaries" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="197" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",BET Visionaries
-https://jmp2.uk/plu-663946c1b18d700008d9c168.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="bonanza ca" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="197" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Bonanza CA
-https://jmp2.uk/plu-696e647b07ea70192d49f6a5.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="199" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine by Pluto TV
-https://jmp2.uk/plu-5f8ed0f17564a300082b676a.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="bonanza" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="200" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Bonanza
-https://jmp2.uk/plu-68e9913c4a666b9054849832.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="00s replay" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="148" tvg-source="https://iptv-org.github.io/iptv/index.m3u",00s Replay
+https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="bet cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="201" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",BET Cinema
 https://jmp2.uk/plu-58af4c093a41ca9d4ecabe96.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine thrillers by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="201" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Thrillers by Pluto TV
-https://jmp2.uk/plu-60c3472a51a2050008dad272.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="bet comedy movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="203" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",BET Comedy Movies
-https://jmp2.uk/plu-68c32d88f56983aba40052bd.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="great movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="172" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Great! Movies Ⓢ
+https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cc 6" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="126" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",CCTV-6 电影
 http://69.30.245.50/live/cctv6.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine 666 by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="204" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine 666 by Pluto TV
-https://jmp2.uk/plu-6823648580b2665220d9e69a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine catastrophe by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="169" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Catastrophe by Pluto TV
+https://jmp2.uk/plu-65a69ef53af63d000825e0ee.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine thrillers by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="201" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Thrillers by Pluto TV
+https://jmp2.uk/plu-60c3472a51a2050008dad272.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cine horreur by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="236" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Horreur by Pluto TV
 https://jmp2.uk/plu-66e1978babec540008ce41ac.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="battlestar galactica" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="294" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Battlestar Galactica
-https://jmp2.uk/plu-69d7ebff029c431826bd328e.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine 666 by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="204" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine 666 by Pluto TV
+https://jmp2.uk/plu-6823648580b2665220d9e69a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="199" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine by Pluto TV
+https://jmp2.uk/plu-5f8ed0f17564a300082b676a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine terror latam" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="175" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Terror LatAm
+https://jmp2.uk/plu-5dcddf1ed95e740009fef7ab.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine sci fi by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="193" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Sci-Fi by Pluto TV
+https://jmp2.uk/plu-60c34592c911890007f29a73.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="bonanza ca" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="197" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Bonanza CA
+https://jmp2.uk/plu-696e647b07ea70192d49f6a5.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine amor" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="186" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Amor
+https://jmp2.uk/plu-5f5136317aedfb0007016f93.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cine terror" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="324" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Terror
 https://jmp2.uk/plu-5d8d180092e97a5e107638d3.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="bollygold" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="89.8" tvg-latency="1724" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Bollygold (1080p)
+#EXTINF:-1 group-title="English / Movies" tvg-id="battlestar galactica" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="294" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Battlestar Galactica
+https://jmp2.uk/plu-69d7ebff029c431826bd328e.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine terror br" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="189" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Terror BR
+https://jmp2.uk/plu-5f12111c9e6c2c00078ef3bb.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine western by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="164" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Western by Pluto TV
+https://jmp2.uk/plu-65cca3e2ec452d0008af3a65.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="bonanza" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="200" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Bonanza
+https://jmp2.uk/plu-68e9913c4a666b9054849832.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine adrenalina" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="195" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Adrenalina
+https://jmp2.uk/plu-5d8d164d92e97a5e107638d2.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine romance by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="171" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Romance by Pluto TV
+https://jmp2.uk/plu-60812fc8539963000707d1e1.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="bet visionaries" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="197" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",BET Visionaries
+https://jmp2.uk/plu-663946c1b18d700008d9c168.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="bet comedy movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="203" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",BET Comedy Movies
+https://jmp2.uk/plu-68c32d88f56983aba40052bd.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="bollygold" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="89.8" tvg-latency="1724" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Bollygold (1080p)
 https://jmp2.uk/stvp-IN4000600Q
-#EXTINF:-1 group-title="English / Movies" tvg-id="cafe film" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="448" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cafe Film
-https://cafefhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cine action by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="624" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Action by Pluto TV
 https://jmp2.uk/plu-5f8ed1ff5c39700007e2204a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cafe film" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="448" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cafe Film
+https://cafefhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cine premiere" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="681" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Premiere
 https://jmp2.uk/plu-5cf968040ab7d8f181e6a68b.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="axn latin america south" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="744" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN Latin America South
-http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/10.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="80s rewind" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="752" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",80s Rewind
 http://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ca525b650be2571e3943c63/master.m3u8?terminate=false&deviceType=web&deviceMake=web&deviceModel=web&sid=95&deviceId=5ca525b650be2571e3943c63&deviceVersion=DNT&appVersion=DNT&deviceDNT=0&userId=&advertisingId=&deviceLat=&deviceLon=&app_name=&appName=web&buildVersion=&appStoreUrl=&architecture=&includeExtendedEvents=false&marketingRegion=US&serverSideAds=false
+#EXTINF:-1 group-title="English / Movies" tvg-id="axn latin america south" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="744" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN Latin America South
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/10.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="849" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Cinema
 https://cdn4.skygo.mn/live/disk1/CinemaTV/HLSv3-FTA/CinemaTV.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="action hollywood movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="974" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Action Hollywood Movies
 https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="hot hbo" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="85.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Hot HBO HD
 http://myott.top/stream/DHZ4EYUYVF/381.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="axn asia vietnam" tvg-quality="HD" tvg-role="primary" tvg-type="ts" tvg-score="83.8" tvg-latency="1262" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN Asia Vietnam (720p)
-http://antm.dynu.net:14285/rtp/232.84.1.14:8058
-#EXTINF:-1 group-title="English / Movies" tvg-id="box hits" tvg-quality="HD" tvg-role="primary" tvg-type="ts" tvg-score="83.8" tvg-latency="1483" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Box Hits (720p)
-http://antm.dynu.net:14285/rtp/232.84.1.10:8034
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine sony" tvg-quality="HD" tvg-role="primary" tvg-type="ts" tvg-score="83.8" tvg-latency="1571" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Sony (720p)
-http://186.148.196.82:8001/play/a0a4
 #EXTINF:-1 group-title="English / Movies" tvg-id="cine retro by pluto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1713" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Retro by Pluto TV
 https://jmp2.uk/plu-5f8ed168f72fcd0007e56269.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="box hits" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1483" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Box Hits (720p)
+http://antm.dynu.net:14285/rtp/232.84.1.10:8034
+#EXTINF:-1 group-title="English / Movies" tvg-id="axn asia vietnam" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1262" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN Asia Vietnam (720p)
+http://antm.dynu.net:14285/rtp/232.84.1.14:8058
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine sony" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1571" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine Sony (720p)
+http://186.148.196.82:8001/play/a0a4
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc thrillers" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC Thrillers
 https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="artflix movie classics" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",ARTFLIX Movie Classics
-https://amogonetworx-artflix-1-nl.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cine romantico" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cine Romantico
 https://d1si3n1st4nkgb.cloudfront.net/10502/88886011/hls/master.m3u8?ads.xumo_channelId=88886011
+#EXTINF:-1 group-title="English / Movies" tvg-id="artflix movie classics" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",ARTFLIX Movie Classics
+https://amogonetworx-artflix-1-nl.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="african movie" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",African Movie Channel
 https://amc-amcespanol-1-us.plex.wurl.tv/1200.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC
@@ -801,13 +866,13 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951572/hls/playlist.m3u8?includeAss
 https://linear-1217.frequency.stream/dist/tcltv/1217/hls/master/playlist.m3u8?ads.app_bundle=APP_BUNDLE&ads.app_name=APP_NAME&ads.app_store_url=APP_STORE_URL&ads.brand_name=TCL&ads.coppa=0&ads.csid=CSID&ads.device_id=DID&ads.device_make=DEVICE_MAKE&ads.device_model=DEVICE_MODEL&ads.dnt=DNT&ads.duration=DURATION&ads.gdpr=0&ads.gdpr_consent=GDPR_CONSENT&ads.gpp=GPP&ads.gpp_sid=GPP_SID&ads.ic=IC&ads.ifa_type=IFA_TYPE&ads.lmt=LMT&ads.us_privacy=1YN-
 #EXTINF:-1 group-title="English / Movies" tvg-id="new k movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",NEW K.MOVIES
 https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB1700007PK&channel_id=newid_343&tp=samsung_tvplus
-#EXTINF:-1 group-title="English / Movies" tvg-id="b action" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="79.8" tvg-latency="1213" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",bTV Action
-http://213.91.179.28:8000/play/a04n
-#EXTINF:-1 group-title="English / Movies" tvg-id="b cinema" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="79.8" tvg-latency="1602" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",bTV Cinema
-http://213.91.179.28:8000/play/a04i
 #EXTINF:-1 group-title="English / Movies" tvg-id="asianet cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="79.8" tvg-latency="1695" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Asianet Cinema (576p)
 https://b-tr1.planetcast.in/asianet/master.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="b lady" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="79.8" tvg-latency="1854" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",bTV Lady
+#EXTINF:-1 group-title="English / Movies" tvg-id="b action" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="79.8" tvg-latency="1213" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",bTV Action
+http://213.91.179.28:8000/play/a04n
+#EXTINF:-1 group-title="English / Movies" tvg-id="b cinema" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="79.8" tvg-latency="1602" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",bTV Cinema
+http://213.91.179.28:8000/play/a04i
+#EXTINF:-1 group-title="English / Movies" tvg-id="b lady" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="79.8" tvg-latency="1854" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",bTV Lady
 http://213.91.179.28:8000/play/a05i
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc europe" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC Europe
 http://88.212.7.14/live/test_amc_25p/playlist.m3u8
@@ -893,15 +958,17 @@ http://103.175.73.12:8080/live/271/271_0.m3u8
 https://jmp2.uk/stvp-US200001137
 #EXTINF:-1 group-title="English / Movies" tvg-id="hallmark holiday favorites" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Hallmark Holiday Favorites
 https://jmp2.uk/stvp-USBD270001633
+#EXTINF:-1 group-title="English / Movies" tvg-id="cinemax 2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="73.8" tvg-latency="5330" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cinemax 2
+http://88.212.15.50/live/test_cinemax2_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="cinecanal south" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="73.8" tvg-latency="5737" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cinecanal South
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/17.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cinemaworld vietnam" tvg-quality="HD" tvg-role="primary" tvg-type="ts" tvg-score="73.8" tvg-latency="6214" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CinemaWorld Vietnam (720p)
+#EXTINF:-1 group-title="English / Movies" tvg-id="cinemaworld vietnam" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="73.8" tvg-latency="6214" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CinemaWorld Vietnam (720p)
 http://antm.dynu.net:14285/rtp/232.84.1.44:8244
 #EXTINF:-1 group-title="English / Movies" tvg-id="miramax movie" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Miramax Movie Channel
 https://jmp2.uk/stvp-US18000163F
-#EXTINF:-1 group-title="English / Movies" tvg-id="amc europe bulgary" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="69.8" tvg-latency="8437" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AMC Europe Bulgary
+#EXTINF:-1 group-title="English / Movies" tvg-id="amc europe bulgary" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.8" tvg-latency="8437" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AMC Europe Bulgary
 http://212.70.131.37:8000/play/a05k
-#EXTINF:-1 group-title="English / Movies" tvg-id="cine box" tvg-quality="STD" tvg-role="primary" tvg-type="ts" tvg-score="69.8" tvg-latency="10907" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",cine.box
+#EXTINF:-1 group-title="English / Movies" tvg-id="cine box" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.8" tvg-latency="10907" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",cine.box
 http://212.70.131.37:8000/play/a08b
 #EXTINF:-1 group-title="English / Movies" tvg-id="asianet movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="68.0" tvg-latency="169" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Asianet Movies (396p)
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/chunklist_b1928000.m3u8
@@ -1079,6 +1146,8 @@ http://103.175.73.12:8080/live/378/378_0.m3u8
 https://jmp2.uk/stvp-ESBD230000289
 #EXTINF:-1 group-title="English / Music" tvg-id="classic hits" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="66.8" tvg-latency="7821" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Classic Hits
 https://live-bauerie.sharp-stream.com/CLASSIC
+#EXTINF:-1 group-title="Kids & Cartoon" tvg-id="disney channel" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="178" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Disney Channel (Poland) HD (1080p)
+http://185.227.34.179:8080/disney-channel-hd/index.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="zb cartoon" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="92.0" tvg-latency="1080" tvg-source="https://iptv-org.github.io/iptv/languages/ben.m3u",ZB Cartoon (1080p)
 https://server.zillarbarta.com/zbcatun/video.m3u8
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="car city adventures" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="18" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Car City Adventures Ⓢ
@@ -2891,12 +2960,12 @@ https://amg14891-amg14891c5-amgplt0020.playout.now3.amagi.tv/playlist.m3u8
 https://amg00793-amg00793c41-rakuten-it-5445.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="gb news" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="275" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",GB News
 https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8
-#EXTINF:-1 group-title="English / News" tvg-id="axn cee czech republic" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="296" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN CEE Czech Republic
-http://88.212.15.50/live/test_axn/playlist.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="france 24 espa ol" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="298" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",France 24 Español
 https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="scripps news" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="313" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Scripps News
 https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8
+#EXTINF:-1 group-title="English / News" tvg-id="axn cee czech republic" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="296" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN CEE Czech Republic
+http://88.212.15.50/live/test_axn/playlist.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="nd india" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="349" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",NDTV India
 https://ndtvindiaelemarchana.akamaized.net/hls/live/2003679/ndtvindia/master.m3u8
 #EXTINF:-1 group-title="English / News" tvg-id="cbs news" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="354" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",CBS News
@@ -3471,10 +3540,10 @@ https://cdn01.aztv.pl/live_tvjaslo/live_tvjaslo.stream/playlist.m3u8
 https://stream14.polskieradio.pl/pr4_video/video_pr4.stream/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="regionalna lubin" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="451" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TV Regionalna Lubin (1080p)
 https://tvregfull.mailfull.pl/tvregfull/memfs/e64b3e05-649c-4939-9ff6-584e79285ccd.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="bollywood" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="456" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Bollywood HD (1080p)
-http://185.121.1.163:8083/Bollywood/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="puls" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="464" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TV Puls HD (1080p)
 https://edge06.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="bollywood" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="456" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Bollywood HD (1080p)
+http://185.121.1.163:8083/Bollywood/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ewtn poland" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="477" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",EWTN Poland (1080p)
 https://cdn3.wowza.com/1/ZHdrMWt1NjlDSzFu/bzdDVG10/hls/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="telewizja biznesowa" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="525" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Telewizja Biznesowa (1080p)
@@ -3825,8 +3894,6 @@ https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8
 https://streaming-live.rtp.pt/liverepeater/smil:rtpnHD.smil/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="televisa telenovelas" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="154" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Televisa Telenovelas
 https://televisa-televisa-1-it.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="atrescine" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="156" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Atrescine (1080i)
-http://138.59.177.78:9999/play/a0fv/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="quiero" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="158" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Quiero TV
 https://stream.ontvmx.com/ontv/ghxTYEQmKkB2UJyVuW/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="solo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="158" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",SoloTV
@@ -3937,6 +4004,8 @@ http://81.171.10.42:1935/liveD/DStream.sdp/chunklist_w819085920.m3u8
 https://d3pvma9xb2775h.cloudfront.net/live/omropfryslan/f8f68bd5/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="rtk 3" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="259" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",RTK 3
 https://gjirafa-video-live.gjirafa.net/gjvideo-livestream/rtk3/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="atrescine" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="156" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Atrescine (1080i)
+http://138.59.177.78:9999/play/a0fv/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="суспільне суми ⓢ" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="263" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Суспільне Суми Ⓢ
 http://cdnua05.hls.tv/630/hls/f62d71219200da4130d13b21d23fb23c/4798/stream.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="lombardia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="265" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Lombardia Tv
@@ -3997,8 +4066,6 @@ https://tvr-international.lg.mncdn.com/tvrinternational/smil:tvrinternational.sm
 https://telmaco.ascdn.broadpeak.io/nafteboriki/default/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="exitosa" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="290" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Exitosa (ex-Karibeña)
 http://190.93.224.42/EXITOSA/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="amc europe hungary" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="292" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AMC Europe Hungary
-http://88.212.7.14/live/amc_hun/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="cafe 24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="295" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Cafe Tv 24
 https://srvx1.selftv.video/cafe/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="alto adige" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="297" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Alto Adige Tv
@@ -4011,8 +4078,6 @@ https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-news5-cmaf-rakutenjp/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tele mantova" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="299" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Tele Mantova
 https://5ce9406b73c33.streamlock.net/TeleMantova/livestream/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="axn cee" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="299" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN CEE
-http://88.212.15.50/live/axn_hun/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="radioitalia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="300" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",RadioItaliaTV
 https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="nour al sharq" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="306" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Nour Al Sharq
@@ -4033,6 +4098,8 @@ https://live.iplanay.gob.mx/hls/nayarittv.m3u8
 http://cdnua05.hls.tv/648/hls/f62d71219200da4130d13b21d23fb23c/4786/stream.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="rtl 102 5 plus" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="312" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",RTL 102.5 + Plus
 https://streamcdng14-dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S82929343/cAcsSu4Wecc5/chunklist_b5256000.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="amc europe hungary" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="292" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AMC Europe Hungary
+http://88.212.7.14/live/amc_hun/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="trt avaz" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="313" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TRT Avaz
 https://tv-trtavaz.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="euronews hungarian" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="314" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Euronews Hungarian
@@ -4055,6 +4122,8 @@ https://rtcg-live-open.morescreens.com/RTCG_1_004/playlist.m3u8
 https://senato-live.morescreens.com/SENATO_1_001/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="alabbassia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="328" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Alabbassia TV
 https://stream.alabbassia.com/live/alabbassia/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="axn cee" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="299" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN CEE
+http://88.212.15.50/live/axn_hun/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="etna espresso" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="328" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Etna Espresso Channel
 https://5db313b643fd8.streamlock.net/Etnachannelponte/Etnachannelponte/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="rete mia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="328" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Rete Mia
@@ -4305,8 +4374,6 @@ https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.
 http://tvorbis.hugo.mk:1935/live/orbis/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="skai" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="424" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Skai TV
 http://skai-live.siliconweb.com/media/cambria4/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna amoral" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="429" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Amoral
-https://live.antenna-tv.com/amoral/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tgs telegiornale di sicilia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="431" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TGS Telegiornale di Sicilia
 https://stream9.xdevel.com/video1s975436-830/stream/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tele radio ercolano" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="432" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Tele Radio Ercolano
@@ -4367,12 +4434,8 @@ https://cretetvlive.siliconweb.com/cretetv/liveabr/playlist.m3u8
 https://stream10.xdevel.com/video14s975955-1911/stream/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="trc santeramo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="466" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TRC Santeramo
 https://stream7.livinlive.it/trc/trc/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna china and hong kong" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="466" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA China & Hong Kong
-https://live.antenna-tv.com/kitay/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ictv2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="467" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",ICTV2
 http://cdnua05.hls.tv/919/hls/8743361621b245838bee193c9ec28322/4835/stream.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna fantasy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="467" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Fantasy
-https://live.antenna-tv.com/fentezi/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="вести фм" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="468" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Вести ФМ
 https://stream.smotrim.ru/hls/vesti_fm/playlist.m3u8?entity=channel&id=199&sign=7a04ce47ac48dd9b7ee0a99025656417
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="folk club" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="470" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Folk Club TV
@@ -4401,8 +4464,6 @@ https://v0.trm.md/static/streaming-playlists/hls/9b79338b-1870-4cd7-91d4-0f6ce5c
 https://cdn2.streamshow.it/cloud-cremona1/cremona1/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="monacoinfo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="487" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",MonacoInfo
 https://webtv.monacoinfo.com/live/prod/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna war" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="488" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA War
-https://live.antenna-tv.com/voennye/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="kossuth r di" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="489" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Kossuth Rádió
 https://budapest-cache-1.antik.sk/live/kossuth_radio/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="rete 55" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="489" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Rete 55
@@ -4465,8 +4526,6 @@ https://5926fc9c7c5b2.streamlock.net/9094/9094/playlist.m3u8
 https://mcdn.br.de/br/fs/bfs_nord/hls/de/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="rts svet" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="523" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",RTS Svet
 https://webtvstream.bhtelecom.ba/rts_svet.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna westerns" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="525" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Westerns
-https://live.antenna-tv.com/vesterny/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="lepanto" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="526" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Lepanto
 https://fr.crystalweb.net:1936/lepantotv/lepantotv/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="kapos" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="527" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Kapos TV
@@ -4555,8 +4614,6 @@ https://845d8509d2cb4f249dd0b2ae5755b6c2.msvdn.net/rtv38/rtv38_live_main/mainabr
 https://635320cd397eb.streamlock.net/live/calabriaunolive/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="globovisi n" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="575" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Globovisión
 http://181.78.8.199:8000/play/a09k/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna epics and legends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="576" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Epics & Legends
-https://live.antenna-tv.com/epos/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="470 audio 198800 eng 196800 video 3417600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="577" tvg-source="https://freem3u.xyz/api/live/play.m3u8?vid=96",470 Audio 198800 Eng 196800 Video 3417600
 https://ec02-pop1-hlc.tv360.vn/bpk-token/ao4ekapcsfdqckfcksbqfocfaeb3qrib/bpk-tv/470/output/470-audio_198800_eng=196800-video=3417600.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="sb" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="579" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",SBTV
@@ -4579,8 +4636,6 @@ https://stream.rai.ua/rai/stream.m3u8
 http://103.175.73.12:8080/live/25/25_0.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="etv2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="591" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",ETV2 Ⓖ
 http://sb.err.ee/live/etv2.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna 2000s movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="592" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA 2000s Movies
-https://live.antenna-tv.com/2000s/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ndr schleswig holstein" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="595" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",NDR Schleswig-Holstein Ⓖ
 https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_sh/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="nr sr" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="599" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",NR SR
@@ -4601,8 +4656,6 @@ https://vod.tv7.fi/tv7-se/_definst_/smil:tv7-se.smil/playlist.m3u8
 https://w1.mediastreaming.it/calabriachannel/livestream/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="lychnos" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="612" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Lychnos
 https://thor.mental-media.gr:19360/imp/imp.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna new releases" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="614" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA New Releases
-https://live.antenna-tv.com/novinki/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="canal 1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="616" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Canal 1
 https://vid.canal1cr.com:3424/multi_live/play_720.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="kanizsa" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="616" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Kanizsa TV
@@ -4621,10 +4674,6 @@ https://webstream.multistream.it/memfs/a3195c96-f884-4c74-924f-2648814fc0b5.m3u8
 https://www.ntimedia.it/video/S0B/S0B_master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna adventure" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="623" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Adventure
 https://live.antenna-tv.com/priklyucheniya/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna crime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="623" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Crime
-https://live.antenna-tv.com/kriminal-film/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna detective" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="626" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Detective
-https://live.antenna-tv.com/detektivy/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="234 audio 198800 eng iv 1 196800 video iv 1 1067600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="627" tvg-source="https://ec04-pop1-hlc.tv360.vn/bpk-token/zxyhg7bk3bghyzezll6mz4dtptg7a434/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1067600.m3u8",234 Audio 198800 Eng Iv 1 196800 Video Iv 1 1067600
 https://ec04-pop1-hlc.tv360.vn/bpk-token/zxyhg7bk3bghyzezll6mz4dtptg7a434/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1067600.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="234 audio 198800 eng iv 1 196800 video iv 1 1884800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="627" tvg-source="https://ec04-pop1-hlc.tv360.vn/bpk-token/zxyhg7bk3bghyzezll6mz4dtptg7a434/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1884800.m3u8",234 Audio 198800 Eng Iv 1 196800 Video Iv 1 1884800
@@ -4673,6 +4722,8 @@ https://cmero-ott-live.ssl.cdn.cra.cz/channels/cme-ro-voyo-news/playlist.m3u8?of
 https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="91nrg" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="643" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",91NRG
 http://tv.nrg91.gr:1935/onweb/live/master.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="b4u movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="703" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",B4U Movies (576p)
+https://cdn.pishow.tv/ott/live/419/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="das erste" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="644" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Das Erste Ⓖ
 https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="video regione sicilia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="644" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Video Regione Sicilia
@@ -4681,8 +4732,6 @@ https://57214cb172d84f8cb311b91513952b03.msvdn.net/live/S40896499/ZuaLjACsWIL4/p
 https://ovp-live.akamaized.net/ac115_live/canale1.smil/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="video mediterraneo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="647" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Video Mediterraneo
 https://bfbe5f347ac4424faf719dda285bc39e.msvdn.net/live/S54897858/4gWO7tTzpK3N/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna martial arts" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="648" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Martial Arts
-https://live.antenna-tv.com/boevye-iskusstva/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="trg media" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="649" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TRG Media
 https://www.trgmedia.it/hls/livestreamHD.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="aristanis super" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="655" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Aristanis SuperTv
@@ -4743,10 +4792,14 @@ http://mirbelogorya.ru:8080/mirbelogorya/index.m3u8
 https://tvregfull.mailfull.pl/tvregfull/memfs/e64b3e05-649c-4939-9ff6-584e79285ccd_output_0.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="287 audio 143235 und iv 1 143200 video iv 1 1473600" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="700" tvg-source="https://ec03-pop1-hlc.tv360.vn/bpk-token/36thsb73qjyqpyhyt6in5jtza7p2m6ih/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1473600.m3u8",287 Audio 143235 Und Iv 1 143200 Video Iv 1 1473600
 https://ec03-pop1-hlc.tv360.vn/bpk-token/36thsb73qjyqpyhyt6in5jtza7p2m6ih/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1473600.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna epics and legends" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="576" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Epics & Legends
+https://live.antenna-tv.com/epos/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="wazobia max nigeria" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="702" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Wazobia Max TV Nigeria
 https://wazobia.live:8333/channel/wmax.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="b4u movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="703" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",B4U Movies (576p)
-https://cdn.pishow.tv/ott/live/419/master.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna mafia and gangsters" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="737" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Mafia & Gangsters
+https://live.antenna-tv.com/mafiya/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna fantasy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="467" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Fantasy
+https://live.antenna-tv.com/fentezi/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tv5 finland" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="704" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TV5 Finland
 https://live-fi.tvkaista.net/tv5/live.m3u8?src=freetv
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="bnt4" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="707" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",BNT4
@@ -4755,6 +4808,8 @@ https://shift03.isp.bg/BNT4_HD/index.m3u8
 https://live-fi.tvkaista.net/star-channel/live.m3u8?src=freetv
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="t l tchad" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="707" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Télé Tchad Ⓢ
 https://strhlslb01.streamakaci.tv/str_tchad_tchad/str_tchad_multi/playlist.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna crime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="623" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Crime
+https://live.antenna-tv.com/kriminal-film/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="bnt3" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="709" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",BNT3
 https://shift03.isp.bg/BNT3_HD/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ndr mecklenburg vorpommern" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="710" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",NDR Mecklenburg-Vorpommern Ⓖ
@@ -4787,8 +4842,6 @@ https://video.streams.ovh:1936/egnatiatv/egnatiatv/index.m3u
 https://hls.cdn.ua/tva.ua_live/livestream/chunklist_.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="peer alto adige" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="734" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Peer Tv Alto Adige
 https://iptv.peer.biz/live/peertv-it.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna mafia and gangsters" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="737" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Mafia & Gangsters
-https://live.antenna-tv.com/mafiya/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="kvf sj nvarp" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="741" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",KVF Sjónvarp
 https://w-live-edge1.kringvarp.fo/uttanlands/_definst_/smil:uttanlands.smil/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tele piadena" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="747" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Tele Piadena
@@ -4813,10 +4866,10 @@ https://cdn4.skygo.mn/live/disk1/VolumePlus/HLSv3-FTA/VolumePlus.m3u8
 https://cdn4.skygo.mn/live/disk1/Malchin/HLSv3-FTA/Malchin.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="nova" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="793" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TV Nova
 https://stream.agatin.hr:3727/live/tvnovalive.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna detective" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="626" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Detective
+https://live.antenna-tv.com/detektivy/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="alert" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="809" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Alert
 https://itv.streams.ovh/ALEERT/ALEERT/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna german cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="810" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA German Cinema
-https://live.antenna-tv.com/nemeckoe/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="radiofreccia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="812" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",RadioFreccia
 https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S3160845/0tuSetc8UFkF/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tlc finland" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="816" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TLC Finland
@@ -4895,6 +4948,8 @@ https://cdn4.skygo.mn/live/disk1/SoyonGegeeruulegch/HLSv3-FTA/SoyonGegeeruulegch
 https://alpha.tv.online.tm/hls/ch007.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="vouli" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="894" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Vouli TV
 https://diavlos-cache.cnt.grnet.gr/parltv/webtv-1b.sdp/playlist.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna westerns" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="525" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Westerns
+https://live.antenna-tv.com/vesterny/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="riigikogu" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="904" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Riigikogu
 https://router.euddn.net/862366dd346d6b6392d5231546f3d179/smil:rk_live_1.smil/playlist.m3u8?c=8005
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="zalaegerszeg" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="912" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Zalaegerszeg TV
@@ -4915,8 +4970,14 @@ https://alpha.tv.online.tm/hls/ch006.m3u8
 https://cdn4.skygo.mn/live/disk1/GTV/HLSv3-FTA/GTV.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ebs english" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="921" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",EBS English Ⓢ
 https://ebsonair.ebs.co.kr/plus3familypc/familypc1m/playlist.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna new releases" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="614" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA New Releases
+https://live.antenna-tv.com/novinki/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna china and hong kong" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="466" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA China & Hong Kong
+https://live.antenna-tv.com/kitay/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="jadran" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="924" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TV Jadran
 https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna war" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="488" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA War
+https://live.antenna-tv.com/voennye/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="nh nieuws" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="928" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",NH Nieuws
 https://rrr.sz.xlcdn.com/?account=nhnieuws&file=live&type=live&service=wowza&protocol=https&output=playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="siena" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="930" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Sienatv
@@ -4943,6 +5004,8 @@ https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv
 https://pull-live-156-1.global.ssl.fastly.net/pc5865dc25400thmb-ea6bf03b14fa318f7133/smil:pc1-jhrgyuoqe5865db-68tkgb14fa318f7133f03.smil/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tapahtuma eveo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="966" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TapahtumaTV Eveo
 https://live-fi.tvkaista.net/tapahtumatv-eveo/live.m3u8?src=freetv
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna amoral" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="429" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Amoral
+https://live.antenna-tv.com/amoral/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="158 audio 198800 eng iv 4 196800 video iv 4 5256400" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="977" tvg-source="https://ec05-pop1-hlc.tv360.vn/bpk-token/guvomkz6ahmsxe2dz6vtikxgfm2svzrl/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=5256400.m3u8",158 Audio 198800 Eng Iv 4 196800 Video Iv 4 5256400
 https://ec05-pop1-hlc.tv360.vn/bpk-token/guvomkz6ahmsxe2dz6vtikxgfm2svzrl/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=5256400.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="digital tv7 benevento" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="978" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Digital Tv7 Benevento
@@ -4957,6 +5020,8 @@ https://alpha.tv.online.tm/hls/ch001.m3u8
 https://cdn4.skygo.mn/live/disk1/AsianBOX/HLSv3-FTA/AsianBOX.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="telenorba" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="987" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Telenorba
 https://live-telenorba.cdn.netrw.it/telenorba/hls/ccr/telenorba/master.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna german cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="810" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA German Cinema
+https://live.antenna-tv.com/nemeckoe/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="tv8" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="1123" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TV8 HD
 https://cdn4.skygo.mn/live/disk1/TV8HD/HLSv3-FTA/TV8HD.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="zb music" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="1143" tvg-source="https://iptv-org.github.io/iptv/languages/ben.m3u",ZB Music (720p)
@@ -4965,6 +5030,10 @@ https://server.zillarbarta.com/zbmusic/index.m3u8
 https://legaseriea-live-prd.cdn.netrw.it/out/v1/s-prd/ch-01-prd-s-v2/hls-ch-01-prd-s-hd/index%2Em3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ubs" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="1350" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",UBS (720p)
 https://cdn4.skygo.mn/live/disk1/UBSHD/HLSv3-FTA/UBSHD.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna 2000s movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="592" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA 2000s Movies
+https://live.antenna-tv.com/2000s/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna martial arts" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="648" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Martial Arts
+https://live.antenna-tv.com/boevye-iskusstva/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="001" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="86.8" tvg-latency="148" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/001_1080p.ts",001
 https://cdn.vidiyo.com/slate/brand-v8/001_1080p.ts
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="003" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="86.8" tvg-latency="149" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/003_1080p.ts",003
@@ -4989,6 +5058,12 @@ https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/c
 https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00001.ts?pexp=1797560734&psig=52CD7ZWK5tcSXa-Vwvkh52jhDaPO8UeiIiXqShnZjkQ
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00000" tvg-quality="SD" tvg-role="primary" tvg-type="media" tvg-score="84.8" tvg-latency="369" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00000.ts?pexp=1797560728&psig=p0cIwgQr1YDquS0W5jI1mff2fMn8YkYrzkgwScAnQM0",Seg 00000
 https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/fb6e6013-c1e5-48cf-97e1-b51fa5b93948/h264-480p/seg_00000.ts?pexp=1797560728&psig=p0cIwgQr1YDquS0W5jI1mff2fMn8YkYrzkgwScAnQM0
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna korean cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1092" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Korean Cinema
+https://live.antenna-tv.com/koreyskoe/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna horror" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1092" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Horror
+https://live.antenna-tv.com/uzhasy/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna monsters and zombies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1026" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Monsters & Zombies
+https://live.antenna-tv.com/monstry/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="kanal 10 sverige" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1005" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Kanal 10 Sverige
 https://rrr.sz.xlcdn.com/?account=cn_kanal10media&file=live_transcoded&type=live&service=wowza&protocol=https&output=playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="camera dei deputati" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1014" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Camera dei Deputati Ⓢ
@@ -4997,8 +5072,6 @@ https://video-ar.radioradicale.it/diretta/camera2/playlist.m3u8
 https://cdn4.skygo.mn/live/disk1/MNB_World/HLSv3-FTA/MNB_World.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="j" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1025" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",JTV TV
 https://61ff3340258d2.streamlock.net/jtv_live/myStream/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna monsters and zombies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1026" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Monsters & Zombies
-https://live.antenna-tv.com/monstry/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna sud extra" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1037" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Antenna Sud Extra
 https://live-antennasud.cdn.netrw.it/antennasud/hls/ccr/extra/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="irib tamasha" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1051" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IRIB Tamasha
@@ -5023,10 +5096,6 @@ https://ec04-pop1-hlc.tv360.vn/bpk-token/nyjs23fphmjgzs32atwg6eznnrxbgllm/bpk-tv
 https://alpha.tv.online.tm/hls/ch003.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="263 audio 198800 eng iv 2 196800 video iv 2 1884800" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1090" tvg-source="https://ec04-pop1-hlc.tv360.vn/bpk-token/nyjs23fphmjgzs32atwg6eznnrxbgllm/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=1884800.m3u8",263 Audio 198800 Eng Iv 2 196800 Video Iv 2 1884800
 https://ec04-pop1-hlc.tv360.vn/bpk-token/nyjs23fphmjgzs32atwg6eznnrxbgllm/bpk-tv/263/output/263-audio_198800_eng_iv_2=196800-video_iv_2=1884800.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna horror" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1092" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Horror
-https://live.antenna-tv.com/uzhasy/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="antenna korean cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1092" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ANTENNA Korean Cinema
-https://live.antenna-tv.com/koreyskoe/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="n1 hrvatska" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1119" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",N1 Hrvatska
 https://best-str.umn.cdn.united.cloud/stream?stream=sp1400&sp=n1info&channel=n1hrv&u=n1info&p=n1Sh4redSecre7iNf0&player=m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="14" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1123" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",ערוץ 14
@@ -5133,16 +5202,16 @@ https://hls02ns.antenaplay.ro/hls/cinemaraton-plus-hd/index.m3u8
 https://onic.dublin.live.stream.broadcasting.news/stream-fm104
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="sunshine 106 8" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="76.8" tvg-latency="1467" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Sunshine 106.8
 https://playerservices.streamtheworld.com/api/livestream-redirect/SUNSHINE_106_8.mp3
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="allo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Allo
-https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinewestern es" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cinewestern Es
+https://d2nq34q0i1r3la.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-awohw8g217ho8/CineWestern_ES.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="cinefriki es" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cinefriki Es
 https://d2mr4fu91mjx9m.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rb0tx75ojbc5u/CineFriki_ES.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="352" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",352
 https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinewestern es" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cinewestern Es
-https://d2nq34q0i1r3la.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-awohw8g217ho8/CineWestern_ES.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="145" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",145
 https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="allo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Allo
+https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="c1cd2ed0 3b2b 4c25 af98 a7fb0b1eb130" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",C1cd2ed0 3b2b 4c25 Af98 A7fb0b1eb130
 https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="diemasport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Diemasport
@@ -5389,8 +5458,6 @@ https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco.m3u8
 https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="billiard" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Billiard TV
 https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="cinecanal" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cinecanal
-http://138.121.15.230:9002/CINECANAL/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="cozi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cozi TV
 http://173.225.32.123/Cozi-2358/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="game show network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Game Show Network
@@ -5453,12 +5520,14 @@ https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/13b5735d-52c3-4be0-853d-e0ec0127e708/manifest.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="trace latina" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Latina
 https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="cinecanal" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Cinecanal
+http://138.121.15.230:9002/CINECANAL/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="amc latin america" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC Latin America
 http://138.121.15.230:9002/AMC/index.m3u8
-#EXTINF:-1 group-title="English Movies" tvg-id="axn crime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AXN Crime
-http://88.212.7.14/live/viasat_film/index.m3u8
 #EXTINF:-1 group-title="English Movies" tvg-id="axn movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AXN Movies
 http://50.7.120.34:8080/AXN_BLACK/index.m3u8
+#EXTINF:-1 group-title="English Movies" tvg-id="axn crime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AXN Crime
+http://88.212.7.14/live/viasat_film/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="1989 talk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",1989 Talk
 https://488f4ce4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfVGFsa19ITFM/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="30a" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",30A TV
