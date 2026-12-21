@@ -13,13 +13,13 @@ except ImportError:
     print("Install dependency: pip install requests")
     sys.exit(2)
 
-VERSION = "1.0"
+VERSION = "1.1"
 CDNS = ("cloudfront.net", "akamaized.net", "akamaihd.net", "fastly.net",
         "cloudflarestream.com", "googlevideo.com", "b-cdn.net", "cdn77.org",
         "gcorelabs.com", "edgecastcdn.net", "llnwd.net", "azureedge.net")
-URL_RE = re.compile(r"(?i)(?:https?:)?//[^\\s\\\"'<>\\\\]+")
-MANIFEST_RE = re.compile(r"(?i)\\.(?:m3u8?|mpd)(?:[?#][^\\s\\\"'<>]*)?$")
-ATTR_RE = re.compile(r'([A-Z0-9_-]+)="([^"]*)"')
+URL_RE = re.compile(r"(?i)(?:https?:)?//[^\s\"'<>\\]+")
+MANIFEST_RE = re.compile(r"(?i)\.(?:m3u8?|mpd)(?:[?#][^\s\"'<>]*)?$")
+ATTR_RE = re.compile(r'([A-Z0-9_-]+)="([^"]*)"', re.I)
 QUERIES = ("iptv m3u playlist", "public tv m3u8 playlist", "live tv m3u8 github",
            "cloudfront m3u8 playlist", "cloudfront iptv playlist",
            "akamaized m3u8 live tv", "fastly m3u8 live stream", "b-cdn m3u8 tv")
@@ -64,19 +64,38 @@ def extract(text, base=""):
             result.add(url)
     return sorted(result)
 
+def infer_group(name, url=""):
+    """Infer a useful broad category when a source playlist has no group metadata."""
+    value = f"{name} {url}".lower()
+    rules = [
+        ("Sports", ("sport", "cricket", "football", "soccer", "tennis", "bein", "espn", "match", "odi", "ipl", "racing", "formula")),
+        ("Kids", ("kids", "children", "cartoon", "baby", "nick", "nickelodeon", "disney junior", "pogo", "anim")),
+        ("Movies", ("movie", "cinema", "film", "hbo", "cinemax", "star movies", "zee cinema", "sony pix")),
+        ("Music", ("music", "mtv", "vh1", "9xm", "b4u music", "sound", "radio")),
+        ("News", ("news", "cnn", "bbc", "dw", "wion", "euronews", "bloomberg", "cnbc", "al jazeera", " france 24", "news nation")),
+        (("Bangladesh"), ("bangla", "bangladesh", "bd ", "jamuna", "somoy", "ekattor", "channel i", "ntv", "atn", "gazi", "maasranga", "bijoy")),
+        ("Documentary", ("documentary", "discovery", "animal planet", "nat geo", "national geographic", "history", "wild", "nature", "earth")),
+    ]
+    for group, terms in rules:
+        if any(term in value for term in terms):
+            return group
+    return "General"
+
 def parse_playlist(text, source):
     result, name, group, logo, country = [], "", "Uncategorized", "", ""
     for raw in text.replace("\\ufeff", "").splitlines():
         line = raw.strip()
         if line.upper().startswith("#EXTINF"):
             attrs = {k.upper(): v for k, v in ATTR_RE.findall(line)}
-            group, logo = attrs.get("GROUP-TITLE", "Uncategorized"), attrs.get("TVG-LOGO", "")
+            group, logo = attrs.get("GROUP-TITLE", "").strip(), attrs.get("TVG-LOGO", "")
             country = attrs.get("TVC-COUNTRY", attrs.get("COUNTRY", ""))
             name = line.split(",", 1)[1].strip() if "," in line else attrs.get("TVG-NAME", "Unknown channel")
         elif line and not line.startswith("#"):
             url = clean(line, source)
             if url and candidate(url):
-                result.append({"name": name or "Unknown channel", "url": url, "group": group,
+                channel_name = name or "Unknown channel"
+                final_group = group if group and group.lower() != "uncategorized" else infer_group(channel_name, url)
+                result.append({"name": channel_name, "url": url, "group": final_group,
                                "country": country, "logo": logo, "cdn": cdn(url), "source": source})
             name = ""
     return result
@@ -95,7 +114,7 @@ class Discovery:
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": "UniversalCDNDiscovery/1.0", "Accept": "*/*"})
         self.channels, self.sources = {}, []
-        self.stats = {"repositories_seen": 0, "files_checked": 0, "errors": 0, "verified": 0, "failed": 0}
+        self.stats = {"repositories_seen": 0, "files_checked": 0, "errors": 0, "verified": 0, "failed": 0, "restricted": 0, "unconfirmed": 0}
         self.db = sqlite3.connect(self.out / "cloudfront_learning.db")
         self.db.execute("CREATE TABLE IF NOT EXISTS discoveries(url TEXT PRIMARY KEY,name TEXT,cdn TEXT,source TEXT,status TEXT,first_seen TEXT,last_seen TEXT)")
         self.db.commit()
@@ -111,7 +130,7 @@ class Discovery:
         else:
             for url in extract(text, base):
                 self.channels.setdefault(url, {"name": urlparse(url).path.rsplit("/", 1)[-1] or "Unknown",
-                    "url": url, "group": "Uncategorized", "country": "", "logo": "",
+                    "url": url, "group": infer_group(urlparse(url).path.rsplit("/", 1)[-1], url), "country": "", "logo": "",
                     "cdn": cdn(url), "source": source})
 
     def indexes(self):
@@ -239,6 +258,7 @@ class Discovery:
             body, ctype = r.content[:65536], r.headers.get("Content-Type", "").lower()
             if r.status_code in (401, 403):
                 row.update(status="restricted", note="Access denied; no bypass attempted.")
+                self.stats["restricted"] += 1
             elif not r.ok:
                 row.update(status="failed", note=f"HTTP {r.status_code}")
                 self.stats["failed"] += 1
@@ -250,7 +270,7 @@ class Discovery:
                 self.stats["verified"] += 1
             else:
                 row.update(status="unconfirmed", note="Response received; manifest signature not detected.")
-                self.stats["failed"] += 1
+                self.stats["unconfirmed"] += 1
         except requests.RequestException as e:
             row.update(status="failed", note=str(e)[:180])
             self.stats["failed"] += 1
@@ -284,8 +304,15 @@ class Discovery:
         (self.out / "cloudfront_channels.m3u").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
         if self.cfg.getboolean("discovery", "merge_into_imported", fallback=True):
             self.merge(rows)
+        status_counts = {}
+        category_counts = {}
+        for x in rows:
+            status_counts[x["status"]] = status_counts.get(x["status"], 0) + 1
+            category_counts[x["group"]] = category_counts.get(x["group"], 0) + 1
         dump("cloudfront_stats.json", {"version": VERSION, "updated_at": stamp(),
-             **self.stats, "total_unique_candidates": len(rows)})
+             **self.stats, "status_counts": status_counts, "category_counts": category_counts,
+             "total_unique_candidates": len(rows),
+             "not_verified_total": sum(1 for x in rows if x["status"] != "verified_manifest")})
 
     def merge(self, rows):
         target = self.root / "discovered_imported.m3u"
