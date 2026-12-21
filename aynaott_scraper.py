@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import quote, urljoin
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -142,11 +143,11 @@ def load_config():
     return {
         "base_url": get_str(s, "base_url", "https://web.aynaott.com").rstrip("/"),
         "tenant_id": get_str(s, "tenant_id", "").strip(),
-        "per_page": get_int(s, "per_page", 100),
-        "max_pages": get_int(s, "max_pages", 100),
-        "max_workers": get_int(net, "max_workers", 15),
-        "timeout": get_int(net, "timeout", 15),
-        "retries": get_int(net, "retries", 3),
+        "per_page": max(1, min(200, get_int(s, "per_page", 100))),
+        "max_pages": max(1, min(500, get_int(s, "max_pages", 100))),
+        "max_workers": max(1, min(32, get_int(net, "max_workers", 15))),
+        "timeout": max(3, min(60, get_int(net, "timeout", 15))),
+        "retries": max(1, min(8, get_int(net, "retries", 3))),
         "retry_delay": get_float(net, "retry_delay", 2.0),
         "verify_ssl": get_bool(net, "verify_ssl", False),
         "user_agent": get_str(
@@ -277,7 +278,7 @@ class AynaOTTScraper:
 
             except KeyboardInterrupt:
                 raise
-            except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, Exception) as exc:
+            except Exception as exc:
                 if attempt < self.cfg["retries"]:
                     delay = self.cfg["retry_delay"] * attempt
                     print(
@@ -355,7 +356,7 @@ class AynaOTTScraper:
         if thumbnail and not thumbnail.startswith(("http://", "https://")):
             thumbnail = f"{self.cfg['base_url']}{thumbnail}"
 
-        url = f"{self.cfg['base_url']}/api/v5/browse/live-tvs/{slug}"
+        url = f"{self.cfg['base_url']}/api/v5/browse/live-tvs/{quote(slug, safe='')}"
         data = self.fetch_json(url)
         if not data:
             return None
@@ -378,6 +379,23 @@ class AynaOTTScraper:
 
         if not stream_url:
             return None
+        stream_url = urljoin(self.cfg["base_url"] + "/", stream_url)
+
+        # Some API responses include playback headers. Preserve the safe,
+        # player-relevant ones in the M3U rather than silently dropping them.
+        stream_headers = {}
+        if isinstance(stream, dict) and isinstance(stream.get("headers"), dict):
+            stream_headers.update(stream.get("headers") or {})
+        if isinstance(rec.get("headers"), dict):
+            stream_headers.update(rec.get("headers") or {})
+        referer = str(
+            stream_headers.get("Referer") or stream_headers.get("referer")
+            or rec.get("referer") or rec.get("referrer") or ""
+        ).strip()
+        stream_user_agent = str(
+            stream_headers.get("User-Agent") or stream_headers.get("user-agent")
+            or rec.get("user_agent") or ""
+        ).strip()
 
         taxonomies = rec.get("taxonomies", {})
         categories = []
@@ -403,6 +421,8 @@ class AynaOTTScraper:
             "description": description,
             "logo": thumbnail,
             "stream_url": stream_url,
+            "referer": referer,
+            "user_agent": stream_user_agent,
             "access_level": access,
             "categories": categories,
             "nav_path": f"{self.cfg['base_url']}/live-tvs/{slug}",
@@ -509,6 +529,12 @@ def generate_m3u(channels, cfg):
         lines.append(
             f'#EXTINF:-1 {" ".join(attrs)} group-title="{group}",{display_title}'
         )
+        referer = str(ch.get("referer") or "").replace("\r", "").replace("\n", "").strip()
+        user_agent = str(ch.get("user_agent") or "").replace("\r", "").replace("\n", "").strip()
+        if referer:
+            lines.append(f"#EXTVLCOPT:http-referrer={referer}")
+        if user_agent:
+            lines.append(f"#EXTVLCOPT:http-user-agent={user_agent}")
         lines.append(ch["stream_url"])
         lines.append("")
 
@@ -565,8 +591,17 @@ def main():
         m3u = generate_m3u(channels, cfg)
         data = generate_json(channels, cfg)
 
-        m3u_path = cfg["output_dir"] / cfg["m3u_file"]
-        json_path = cfg["output_dir"] / cfg["json_file"]
+        def output_path(filename):
+            path = Path(filename)
+            if path.is_absolute():
+                return path
+            output_rel = cfg["output_dir"].relative_to(BASE_DIR)
+            if output_rel.parts and path.parts[: len(output_rel.parts)] == output_rel.parts:
+                return BASE_DIR / path
+            return cfg["output_dir"] / path
+
+        m3u_path = output_path(cfg["m3u_file"])
+        json_path = output_path(cfg["json_file"])
 
         atomic_write(m3u_path, m3u)
         atomic_write(json_path, json.dumps(data, ensure_ascii=False, indent=2))
