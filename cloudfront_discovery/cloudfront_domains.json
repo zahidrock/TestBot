@@ -17,7 +17,7 @@
   },
   "dbcanada.sonarbanglatv.com": {
     "cdn": "other",
-    "total": 61,
+    "total": 74,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -25,7 +25,7 @@
   },
   "boishakhi.sonarbanglatv.com": {
     "cdn": "other",
-    "total": 51,
+    "total": 61,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -57,7 +57,7 @@
   },
   "deshitv.deshitv24.net": {
     "cdn": "other",
-    "total": 101,
+    "total": 121,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -137,7 +137,7 @@
   },
   "103.190.133.68": {
     "cdn": "other",
-    "total": 17,
+    "total": 20,
     "verified_manifest": 2,
     "failed": 0,
     "attempts": 2,
@@ -169,7 +169,7 @@
   },
   "stream.shariarsuvo.com": {
     "cdn": "other",
-    "total": 103,
+    "total": 123,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -185,7 +185,7 @@
   },
   "da86m1sqpm3o0.cloudfront.net": {
     "cdn": "cloudfront.net",
-    "total": 124,
+    "total": 140,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -201,7 +201,7 @@
   },
   "raw.githubusercontent.com": {
     "cdn": "other",
-    "total": 13477,
+    "total": 24701,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -265,7 +265,7 @@
   },
   "mumt07.tangotv.in": {
     "cdn": "other",
-    "total": 46,
+    "total": 47,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -313,7 +313,7 @@
   },
   "d3qs3d2rkhfqrt.cloudfront.net": {
     "cdn": "cloudfront.net",
-    "total": 91,
+    "total": 101,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -417,7 +417,7 @@
   },
   "account19.livebox.co.in": {
     "cdn": "other",
-    "total": 47,
+    "total": 49,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -553,7 +553,7 @@
   },
   "banglajagotv.livebox.co.in": {
     "cdn": "other",
-    "total": 63,
+    "total": 75,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -617,7 +617,7 @@
   },
   "jmp2.uk": {
     "cdn": "other",
-    "total": 4964,
+    "total": 5013,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -777,7 +777,7 @@
   },
   "edge01.cdn.omxx.net": {
     "cdn": "other",
-    "total": 220,
+    "total": 223,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -1097,7 +1097,7 @@
   },
   "highmedia.livebox.co.in": {
     "cdn": "other",
-    "total": 122,
+    "total": 146,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -1361,7 +1361,7 @@
   },
   "stmv6.voxtvhd.com.br": {
     "cdn": "other",
-    "total": 10,
+    "total": 12,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -1417,7 +1417,7 @@
   },
   "183.giatvcdn.com": {
     "cdn": "other",
-    "total": 46,
+    "total": 47,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -1457,7 +1457,7 @@
   },
   "dai.google.com": {
     "cdn": "other",
-    "total": 18,
+    "total": 19,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -1545,7 +1545,7 @@
   },
   "amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv": {
     "cdn": "other",
-    "total": 501,
+    "total": 601,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -1825,7 +1825,7 @@
   },
   "live20.bozztv.com": {
     "cdn": "other",
-    "total": 54,
+    "total": 57,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -1873,7 +1873,7 @@
   },
   "drk6xq0vhn.gpcdn.net": {
     "cdn": "other",
-    "total": 49,
+    "total": 69,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -1937,7 +1937,7 @@
   },
   "ptuf.ridsys.in": {
     "cdn": "other",
-    "total": 451,
+    "total": 541,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -2473,7 +2473,7 @@
   },
   "aajtaklive-amd.akamaized.net": {
     "cdn": "akamaized.net",
-    "total": 60,
+    "total": 70,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3361,7 +3361,7 @@
   },
   "88.212.7.14": {
     "cdn": "other",
-    "total": 83,
+    "total": 84,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3409,7 +3409,7 @@
   },
   "d7x8z4yuq42qn.cloudfront.net": {
     "cdn": "cloudfront.net",
-    "total": 36,
+    "total": 42,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3449,15 +3449,15 @@
   },
   "200.189.113.201": {
     "cdn": "other",
-    "total": 35,
-    "verified_manifest": 0,
+    "total": 43,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "85.238.112.40": {
     "cdn": "other",
-    "total": 18,
+    "total": 21,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3473,7 +3473,7 @@
   },
   "144.31.201.45": {
     "cdn": "other",
-    "total": 50,
+    "total": 60,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3481,7 +3481,7 @@
   },
   "hls.tmacaraibes.com": {
     "cdn": "other",
-    "total": 12,
+    "total": 15,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3489,7 +3489,7 @@
   },
   "hz1.teleport.cc": {
     "cdn": "other",
-    "total": 17,
+    "total": 18,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3497,7 +3497,7 @@
   },
   "k3.usastreams.com": {
     "cdn": "other",
-    "total": 17,
+    "total": 20,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3505,7 +3505,7 @@
   },
   "live.stream.cdn.pamirtv.com": {
     "cdn": "other",
-    "total": 41,
+    "total": 49,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3513,7 +3513,7 @@
   },
   "media.neuquen.gov.ar": {
     "cdn": "other",
-    "total": 14,
+    "total": 17,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3521,7 +3521,7 @@
   },
   "media4.tripsmarter.com": {
     "cdn": "other",
-    "total": 45,
+    "total": 53,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3529,7 +3529,7 @@
   },
   "ocko-live.ssl.cdn.cra.cz": {
     "cdn": "other",
-    "total": 32,
+    "total": 37,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3537,7 +3537,7 @@
   },
   "rt-esp.rttv.com": {
     "cdn": "other",
-    "total": 33,
+    "total": 39,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3553,7 +3553,7 @@
   },
   "stream.pardesitv.online": {
     "cdn": "other",
-    "total": 22,
+    "total": 26,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3561,7 +3561,7 @@
   },
   "stream.spicefmbd.com": {
     "cdn": "other",
-    "total": 52,
+    "total": 62,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3569,7 +3569,7 @@
   },
   "unlimited1-us.dps.live": {
     "cdn": "other",
-    "total": 31,
+    "total": 34,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3577,7 +3577,7 @@
   },
   "web.onair-radio.eu": {
     "cdn": "other",
-    "total": 22,
+    "total": 25,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3585,7 +3585,7 @@
   },
   "wms.shared.streamshow.it": {
     "cdn": "other",
-    "total": 47,
+    "total": 53,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3593,7 +3593,7 @@
   },
   "2-fss-1.streamhoster.com": {
     "cdn": "other",
-    "total": 38,
+    "total": 42,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3601,7 +3601,7 @@
   },
   "4kuhls.persiana.live": {
     "cdn": "other",
-    "total": 101,
+    "total": 121,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3609,7 +3609,7 @@
   },
   "59ef525c24caa.streamlock.net": {
     "cdn": "other",
-    "total": 24,
+    "total": 27,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3617,7 +3617,7 @@
   },
   "5e85d90130e77.streamlock.net": {
     "cdn": "other",
-    "total": 23,
+    "total": 26,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3625,7 +3625,7 @@
   },
   "5ed325193d4e1.streamlock.net": {
     "cdn": "other",
-    "total": 45,
+    "total": 53,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3633,7 +3633,7 @@
   },
   "7.innovatestream.pe": {
     "cdn": "other",
-    "total": 36,
+    "total": 42,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3641,7 +3641,7 @@
   },
   "autentic-autentichistory-1-eu.rlaxxtv.wurl.tv": {
     "cdn": "other",
-    "total": 100,
+    "total": 120,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3649,7 +3649,7 @@
   },
   "a-cdn.klowdtv.com": {
     "cdn": "other",
-    "total": 124,
+    "total": 135,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3657,7 +3657,7 @@
   },
   "abr.de1se01.v2beat.live": {
     "cdn": "other",
-    "total": 22,
+    "total": 26,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3665,7 +3665,7 @@
   },
   "acceso.mediosdecostarica.com": {
     "cdn": "other",
-    "total": 108,
+    "total": 128,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3673,7 +3673,7 @@
   },
   "account23.livebox.co.in": {
     "cdn": "other",
-    "total": 61,
+    "total": 73,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3681,7 +3681,7 @@
   },
   "afrafhls.wns.live": {
     "cdn": "other",
-    "total": 101,
+    "total": 121,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3689,7 +3689,7 @@
   },
   "amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv": {
     "cdn": "other",
-    "total": 474,
+    "total": 564,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3705,7 +3705,7 @@
   },
   "amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv": {
     "cdn": "other",
-    "total": 664,
+    "total": 794,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3713,7 +3713,7 @@
   },
   "amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv": {
     "cdn": "other",
-    "total": 51,
+    "total": 61,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3721,7 +3721,7 @@
   },
   "amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv": {
     "cdn": "other",
-    "total": 52,
+    "total": 62,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3729,7 +3729,7 @@
   },
   "amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv": {
     "cdn": "other",
-    "total": 251,
+    "total": 301,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3761,10 +3761,10 @@
   },
   "176.118.197.101": {
     "cdn": "other",
-    "total": 13,
+    "total": 14,
     "verified_manifest": 0,
-    "failed": 6,
-    "attempts": 6,
+    "failed": 7,
+    "attempts": 7,
     "successes": 0
   },
   "cdn.freevisiontv.co.za": {
@@ -3802,14 +3802,14 @@
   "185.9.2.18": {
     "cdn": "other",
     "total": 17,
-    "verified_manifest": 3,
-    "failed": 4,
-    "attempts": 7,
-    "successes": 3
+    "verified_manifest": 4,
+    "failed": 5,
+    "attempts": 9,
+    "successes": 4
   },
   "edge02.cdn.omxx.net": {
     "cdn": "other",
-    "total": 78,
+    "total": 80,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3889,7 +3889,7 @@
   },
   "directes-tv-cat.3catdirectes.cat": {
     "cdn": "other",
-    "total": 13,
+    "total": 14,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -3994,10 +3994,10 @@
   "158.69.124.9": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 1,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 1,
-    "successes": 1
+    "attempts": 2,
+    "successes": 2
   },
   "45.184.109.10": {
     "cdn": "other",
@@ -4273,11 +4273,11 @@
   },
   "186.33.57.100": {
     "cdn": "other",
-    "total": 43,
-    "verified_manifest": 0,
+    "total": 44,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "rtvelivestream.rtve.es": {
     "cdn": "other",
@@ -4305,7 +4305,7 @@
   },
   "cdn15.live-tv.cloud": {
     "cdn": "other",
-    "total": 13,
+    "total": 14,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -4313,7 +4313,7 @@
   },
   "fs.uplink.kz": {
     "cdn": "other",
-    "total": 65,
+    "total": 70,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -4417,11 +4417,11 @@
   },
   "200.59.191.177": {
     "cdn": "other",
-    "total": 8,
-    "verified_manifest": 0,
+    "total": 9,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "hls.247box.live": {
     "cdn": "other",
@@ -4465,7 +4465,7 @@
   },
   "dash3.antik.sk": {
     "cdn": "other",
-    "total": 20,
+    "total": 21,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -4481,7 +4481,7 @@
   },
   "cpbr.appflux.com.br": {
     "cdn": "other",
-    "total": 2,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -4522,14 +4522,14 @@
   "178.134.1.158": {
     "cdn": "other",
     "total": 7,
-    "verified_manifest": 5,
+    "verified_manifest": 6,
     "failed": 0,
-    "attempts": 5,
-    "successes": 5
+    "attempts": 6,
+    "successes": 6
   },
   "31.148.48.15": {
     "cdn": "other",
-    "total": 76,
+    "total": 84,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -4537,7 +4537,7 @@
   },
   "88.212.15.50": {
     "cdn": "other",
-    "total": 79,
+    "total": 80,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -4617,11 +4617,11 @@
   },
   "138.121.15.230": {
     "cdn": "other",
-    "total": 39,
-    "verified_manifest": 12,
+    "total": 40,
+    "verified_manifest": 16,
     "failed": 0,
-    "attempts": 12,
-    "successes": 12
+    "attempts": 16,
+    "successes": 16
   },
   "51.222.9.192": {
     "cdn": "other",
@@ -4857,7 +4857,7 @@
   },
   "cdn-ue1-prod.tsv2.amagi.tv": {
     "cdn": "other",
-    "total": 31,
+    "total": 34,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -4963,8 +4963,8 @@
     "cdn": "other",
     "total": 30,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "ssh101stream.ssh101.com": {
@@ -5185,7 +5185,7 @@
   },
   "cdn.jmvstream.com": {
     "cdn": "other",
-    "total": 11,
+    "total": 14,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -5530,10 +5530,10 @@
   "186.219.52.187": {
     "cdn": "other",
     "total": 11,
-    "verified_manifest": 2,
+    "verified_manifest": 7,
     "failed": 0,
-    "attempts": 2,
-    "successes": 2
+    "attempts": 7,
+    "successes": 7
   },
   "45.177.114.115": {
     "cdn": "other",
@@ -5778,10 +5778,10 @@
   "185.105.4.151": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "live.alissahost.net": {
     "cdn": "other",
@@ -6545,7 +6545,7 @@
   },
   "alpha.tv.online.tm": {
     "cdn": "other",
-    "total": 13,
+    "total": 14,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -6690,18 +6690,18 @@
   "200.50.155.180": {
     "cdn": "other",
     "total": 7,
-    "verified_manifest": 0,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 2,
+    "successes": 2
   },
   "190.93.224.42": {
     "cdn": "other",
     "total": 30,
-    "verified_manifest": 3,
+    "verified_manifest": 17,
     "failed": 0,
-    "attempts": 3,
-    "successes": 3
+    "attempts": 17,
+    "successes": 17
   },
   "live.gideo.video": {
     "cdn": "other",
@@ -6905,7 +6905,7 @@
   },
   "46.32.176.50": {
     "cdn": "other",
-    "total": 4,
+    "total": 6,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -6921,7 +6921,7 @@
   },
   "streaming.sattvgo.com.br": {
     "cdn": "other",
-    "total": 35,
+    "total": 37,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -7025,7 +7025,7 @@
   },
   "bantel-cdn1.iptvperu.tv": {
     "cdn": "other",
-    "total": 37,
+    "total": 38,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -7297,7 +7297,7 @@
   },
   "video05.logicahost.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 8,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -7306,14 +7306,14 @@
   "1.rtmp.org": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "cdn.live.br1.jmvstream.com": {
     "cdn": "other",
-    "total": 8,
+    "total": 14,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -7457,7 +7457,7 @@
   },
   "live-gtrk.smotrim.ru": {
     "cdn": "other",
-    "total": 25,
+    "total": 29,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -7673,7 +7673,7 @@
   },
   "cdn4.skygo.mn": {
     "cdn": "other",
-    "total": 91,
+    "total": 92,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -7841,7 +7841,7 @@
   },
   "45.5.117.57": {
     "cdn": "other",
-    "total": 3,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -7961,7 +7961,7 @@
   },
   "cdn.streamhispanatv.net": {
     "cdn": "other",
-    "total": 14,
+    "total": 15,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -8050,10 +8050,10 @@
   "190.60.41.52": {
     "cdn": "other",
     "total": 9,
-    "verified_manifest": 5,
+    "verified_manifest": 6,
     "failed": 0,
-    "attempts": 5,
-    "successes": 5
+    "attempts": 6,
+    "successes": 6
   },
   "45.70.201.81": {
     "cdn": "other",
@@ -8113,11 +8113,11 @@
   },
   "170.83.16.50": {
     "cdn": "other",
-    "total": 22,
-    "verified_manifest": 3,
+    "total": 23,
+    "verified_manifest": 14,
     "failed": 0,
-    "attempts": 3,
-    "successes": 3
+    "attempts": 14,
+    "successes": 14
   },
   "188.115.15.121": {
     "cdn": "other",
@@ -8178,10 +8178,10 @@
   "185.227.34.179": {
     "cdn": "other",
     "total": 11,
-    "verified_manifest": 8,
+    "verified_manifest": 11,
     "failed": 0,
-    "attempts": 8,
-    "successes": 8
+    "attempts": 11,
+    "successes": 11
   },
   "92.83.151.161": {
     "cdn": "other",
@@ -8234,10 +8234,10 @@
   "168.196.127.137": {
     "cdn": "other",
     "total": 20,
-    "verified_manifest": 6,
+    "verified_manifest": 7,
     "failed": 1,
-    "attempts": 7,
-    "successes": 6
+    "attempts": 8,
+    "successes": 7
   },
   "v1.tustreaming.cl": {
     "cdn": "other",
@@ -8250,18 +8250,18 @@
   "15.204.196.147": {
     "cdn": "other",
     "total": 7,
-    "verified_manifest": 1,
-    "failed": 0,
-    "attempts": 1,
-    "successes": 1
+    "verified_manifest": 2,
+    "failed": 2,
+    "attempts": 4,
+    "successes": 2
   },
   "200.115.120.1": {
     "cdn": "other",
     "total": 15,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "15.204.142.109": {
     "cdn": "other",
@@ -8410,10 +8410,10 @@
   "185.121.1.163": {
     "cdn": "other",
     "total": 19,
-    "verified_manifest": 6,
+    "verified_manifest": 10,
     "failed": 0,
-    "attempts": 6,
-    "successes": 6
+    "attempts": 10,
+    "successes": 10
   },
   "badentv-stream2.siebnich.info": {
     "cdn": "other",
@@ -8913,7 +8913,7 @@
   },
   "video09.logicahost.com.br": {
     "cdn": "other",
-    "total": 7,
+    "total": 11,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -9209,7 +9209,7 @@
   },
   "dethich.pw": {
     "cdn": "other",
-    "total": 17,
+    "total": 19,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -9257,7 +9257,7 @@
   },
   "stmv1.transmissaodigital.com": {
     "cdn": "other",
-    "total": 2,
+    "total": 7,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -9345,7 +9345,7 @@
   },
   "shift03.isp.bg": {
     "cdn": "other",
-    "total": 8,
+    "total": 11,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -9681,7 +9681,7 @@
   },
   "59825a54e4454.streamlock.net": {
     "cdn": "other",
-    "total": 4,
+    "total": 5,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -9793,11 +9793,11 @@
   },
   "181.78.211.244": {
     "cdn": "other",
-    "total": 9,
-    "verified_manifest": 4,
+    "total": 10,
+    "verified_manifest": 5,
     "failed": 0,
-    "attempts": 4,
-    "successes": 4
+    "attempts": 5,
+    "successes": 5
   },
   "59f2354c05961.streamlock.net": {
     "cdn": "other",
@@ -9810,10 +9810,10 @@
   "102.129.186.182": {
     "cdn": "other",
     "total": 8,
-    "verified_manifest": 3,
+    "verified_manifest": 5,
     "failed": 0,
-    "attempts": 3,
-    "successes": 3
+    "attempts": 5,
+    "successes": 5
   },
   "videoserver.tmcreativos.com": {
     "cdn": "other",
@@ -9929,7 +9929,7 @@
   },
   "stream.ads.ottera.tv": {
     "cdn": "other",
-    "total": 102,
+    "total": 103,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -10009,7 +10009,7 @@
   },
   "stmv1.voxtvhd.com.br": {
     "cdn": "other",
-    "total": 8,
+    "total": 10,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -10169,7 +10169,7 @@
   },
   "stmv4.voxtvhd.com.br": {
     "cdn": "other",
-    "total": 4,
+    "total": 10,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -10330,10 +10330,10 @@
   "168.228.44.241": {
     "cdn": "other",
     "total": 12,
-    "verified_manifest": 2,
+    "verified_manifest": 3,
     "failed": 1,
-    "attempts": 3,
-    "successes": 2
+    "attempts": 4,
+    "successes": 3
   },
   "srv2.zcast.com.br": {
     "cdn": "other",
@@ -10353,11 +10353,11 @@
   },
   "15.204.246.24": {
     "cdn": "other",
-    "total": 34,
-    "verified_manifest": 12,
+    "total": 35,
+    "verified_manifest": 24,
     "failed": 1,
-    "attempts": 13,
-    "successes": 12
+    "attempts": 25,
+    "successes": 24
   },
   "stream-207963.castr.net": {
     "cdn": "other",
@@ -10441,7 +10441,7 @@
   },
   "stmv2.voxtvhd.com.br": {
     "cdn": "other",
-    "total": 4,
+    "total": 5,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -10754,10 +10754,10 @@
   "187.102.210.46": {
     "cdn": "other",
     "total": 9,
-    "verified_manifest": 2,
+    "verified_manifest": 5,
     "failed": 0,
-    "attempts": 2,
-    "successes": 2
+    "attempts": 5,
+    "successes": 5
   },
   "vuvuu-geil-m3u8.yaskar661.workers.dev": {
     "cdn": "other",
@@ -10809,7 +10809,7 @@
   },
   "stmv5.samcast.com.br": {
     "cdn": "other",
-    "total": 3,
+    "total": 8,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -10865,7 +10865,7 @@
   },
   "38.134.250.110": {
     "cdn": "other",
-    "total": 10,
+    "total": 11,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -10985,7 +10985,7 @@
   },
   "liveingesta118.cdnmedia.tv": {
     "cdn": "other",
-    "total": 3,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -11290,18 +11290,18 @@
   "176.65.153.40": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "212.5.144.156": {
     "cdn": "other",
     "total": 16,
-    "verified_manifest": 0,
+    "verified_manifest": 10,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 10,
+    "successes": 10
   },
   "103.148.210.190": {
     "cdn": "other",
@@ -11393,7 +11393,7 @@
   },
   "5b33b873179a2.streamlock.net": {
     "cdn": "other",
-    "total": 3,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -11722,10 +11722,10 @@
   "198.204.240.250": {
     "cdn": "other",
     "total": 4,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "live.eac-news.com": {
     "cdn": "other",
@@ -11738,14 +11738,14 @@
   "192.151.150.154": {
     "cdn": "other",
     "total": 125,
-    "verified_manifest": 0,
+    "verified_manifest": 9,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 9,
+    "successes": 9
   },
   "38.75.136.137": {
     "cdn": "other",
-    "total": 368,
+    "total": 377,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -11929,7 +11929,7 @@
   },
   "srv4.zcast.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -12105,7 +12105,7 @@
   },
   "op-group1-swiftservehd-1.dens.tv": {
     "cdn": "other",
-    "total": 34,
+    "total": 35,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -12113,7 +12113,7 @@
   },
   "streaming.thestream.cyou": {
     "cdn": "other",
-    "total": 25,
+    "total": 26,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -12225,7 +12225,7 @@
   },
   "play1-qk.nmtv.cn": {
     "cdn": "other",
-    "total": 7,
+    "total": 8,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -12289,7 +12289,7 @@
   },
   "5c483b9d1019c.streamlock.net": {
     "cdn": "other",
-    "total": 3,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -12449,7 +12449,7 @@
   },
   "hls01ns.antenaplay.ro": {
     "cdn": "other",
-    "total": 11,
+    "total": 12,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -12633,7 +12633,7 @@
   },
   "stmv1.srvif.com": {
     "cdn": "other",
-    "total": 8,
+    "total": 19,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -12937,7 +12937,7 @@
   },
   "stmv2.srvif.com": {
     "cdn": "other",
-    "total": 6,
+    "total": 10,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -13217,7 +13217,7 @@
   },
   "streaming.televizor-24-tochka.ru": {
     "cdn": "other",
-    "total": 32,
+    "total": 33,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -13721,7 +13721,7 @@
   },
   "stmv1.samcast.com.br": {
     "cdn": "other",
-    "total": 3,
+    "total": 11,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -13777,7 +13777,7 @@
   },
   "cdn.rostelekom-tv.xyz": {
     "cdn": "other",
-    "total": 5,
+    "total": 7,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -13994,10 +13994,10 @@
   "190.14.10.19": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 1,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 1,
-    "successes": 1
+    "attempts": 2,
+    "successes": 2
   },
   "111.88.7.92": {
     "cdn": "other",
@@ -14329,7 +14329,7 @@
   },
   "barinaslive1.boldmss.com": {
     "cdn": "other",
-    "total": 14,
+    "total": 15,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -14474,10 +14474,10 @@
   "185.23.80.23": {
     "cdn": "other",
     "total": 7,
-    "verified_manifest": 6,
+    "verified_manifest": 7,
     "failed": 0,
-    "attempts": 6,
-    "successes": 6
+    "attempts": 7,
+    "successes": 7
   },
   "atechgroupuk.site": {
     "cdn": "other",
@@ -14745,7 +14745,7 @@
   },
   "stmv3.voxtvhd.com.br": {
     "cdn": "other",
-    "total": 2,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -15746,10 +15746,10 @@
   "1hskrdto.rocketcdn.com": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "reflect-fcpublicmedia.cablecast.tv": {
     "cdn": "other",
@@ -16145,7 +16145,7 @@
   },
   "59fb88a1b1108.streamlock.net": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -16609,7 +16609,7 @@
   },
   "chunk.tvnow247.today": {
     "cdn": "other",
-    "total": 38,
+    "total": 46,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -17537,11 +17537,11 @@
   },
   "190.124.20.69": {
     "cdn": "other",
-    "total": 1,
-    "verified_manifest": 0,
+    "total": 2,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "reflect-hudsonctv.cablecast.tv": {
     "cdn": "other",
@@ -18801,11 +18801,11 @@
   },
   "192.99.186.30": {
     "cdn": "other",
-    "total": 1,
-    "verified_manifest": 0,
+    "total": 2,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "bdd9b4ef.wurl.com": {
     "cdn": "other",
@@ -19025,7 +19025,7 @@
   },
   "video01.brascast.com": {
     "cdn": "other",
-    "total": 2,
+    "total": 9,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -19690,10 +19690,10 @@
   "197.243.19.131": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 0,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 2,
+    "successes": 2
   },
   "reflect-kcat-live.cablecast.tv": {
     "cdn": "other",
@@ -19705,7 +19705,7 @@
   },
   "cdn-apse1-prod.tsv2.amagi.tv": {
     "cdn": "other",
-    "total": 18,
+    "total": 19,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -19841,7 +19841,7 @@
   },
   "w1.manasat.com": {
     "cdn": "other",
-    "total": 13,
+    "total": 15,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -20234,10 +20234,10 @@
   "195.23.211.179": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "static.am.mediaoutcast.com": {
     "cdn": "other",
@@ -20513,7 +20513,7 @@
   },
   "a.cdni.live": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -20802,10 +20802,10 @@
   "193.225.32.62": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "chankillo.agenciastreaming.com": {
     "cdn": "other",
@@ -21073,7 +21073,7 @@
   },
   "playout.vidiyo.com": {
     "cdn": "other",
-    "total": 72,
+    "total": 87,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -21443,13 +21443,13 @@
     "cdn": "other",
     "total": 6,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 5,
+    "attempts": 5,
     "successes": 0
   },
   "lana.psm.mv": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -21466,10 +21466,10 @@
   "212.42.111.152": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "play.once.net.ec": {
     "cdn": "other",
@@ -21617,7 +21617,7 @@
   },
   "video03.logicahost.com.br": {
     "cdn": "other",
-    "total": 9,
+    "total": 11,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -22185,7 +22185,7 @@
   },
   "video01.logicahost.com.br": {
     "cdn": "other",
-    "total": 9,
+    "total": 23,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -22433,7 +22433,7 @@
   },
   "stream.smotrim.ru": {
     "cdn": "other",
-    "total": 53,
+    "total": 55,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -22497,7 +22497,7 @@
   },
   "dm5q5evajzvnz.cloudfront.net": {
     "cdn": "cloudfront.net",
-    "total": 13,
+    "total": 16,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -22723,8 +22723,8 @@
     "cdn": "other",
     "total": 4,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "op-group1-densxvisionhd-1.dens.tv": {
@@ -22899,8 +22899,8 @@
     "cdn": "other",
     "total": 3,
     "verified_manifest": 0,
-    "failed": 1,
-    "attempts": 1,
+    "failed": 2,
+    "attempts": 2,
     "successes": 0
   },
   "flash1.bogulus1.cfd": {
@@ -23465,7 +23465,7 @@
   },
   "x1colegal.com": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -23786,10 +23786,10 @@
   "185.19.191.171": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "nrk-live-no.akamaized.net": {
     "cdn": "akamaized.net",
@@ -25209,7 +25209,7 @@
   },
   "video04.logicahost.com.br": {
     "cdn": "other",
-    "total": 2,
+    "total": 15,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -25650,14 +25650,14 @@
   "200.194.238.229": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "cdn.40mediagroup.com": {
     "cdn": "other",
-    "total": 6,
+    "total": 7,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -26154,10 +26154,10 @@
   "178.32.140.155": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "stream.radio350.nl": {
     "cdn": "other",
@@ -26209,7 +26209,7 @@
   },
   "56b50ada2d659.streamlock.net": {
     "cdn": "other",
-    "total": 3,
+    "total": 5,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -26218,10 +26218,10 @@
   "185.81.77.4": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "portalstream.cl": {
     "cdn": "other",
@@ -26618,10 +26618,10 @@
   "204.199.3.2": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "streaming.rtvc.gov.co": {
     "cdn": "other",
@@ -26833,7 +26833,7 @@
   },
   "online-video.rbc.ru": {
     "cdn": "other",
-    "total": 4,
+    "total": 5,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -26873,7 +26873,7 @@
   },
   "stmv.webtvninjas.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -27097,7 +27097,7 @@
   },
   "maystreaming.cloudecast.com": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -27113,7 +27113,7 @@
   },
   "isaocorp.cloudecast.com": {
     "cdn": "other",
-    "total": 1,
+    "total": 7,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -27121,7 +27121,7 @@
   },
   "tv02.logicahost.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -27129,7 +27129,7 @@
   },
   "tv01.zas.media": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -27641,7 +27641,7 @@
   },
   "rt-rtd.rttv.com": {
     "cdn": "other",
-    "total": 2,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -27858,10 +27858,10 @@
   "212.200.230.50": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 0,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 2,
+    "successes": 2
   },
   "rtv21.tv": {
     "cdn": "other",
@@ -28522,10 +28522,10 @@
   "122.155.12.107": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "live.leveex.hr": {
     "cdn": "other",
@@ -28985,7 +28985,7 @@
   },
   "znty.dyndns.org": {
     "cdn": "other",
-    "total": 12,
+    "total": 13,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -28993,7 +28993,7 @@
   },
   "parecisfmlive.brasilstream.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -30522,10 +30522,10 @@
   "181.224.255.210": {
     "cdn": "other",
     "total": 3,
-    "verified_manifest": 1,
+    "verified_manifest": 3,
     "failed": 0,
-    "attempts": 1,
-    "successes": 1
+    "attempts": 3,
+    "successes": 3
   },
   "amg01438-amg01438c12-vizio-us-10904.playouts.now.amagi.tv": {
     "cdn": "other",
@@ -30713,7 +30713,7 @@
   },
   "live.azenagroup.com": {
     "cdn": "other",
-    "total": 2,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -30929,7 +30929,7 @@
   },
   "5ad482a77183d.streamlock.net": {
     "cdn": "other",
-    "total": 2,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -31081,7 +31081,7 @@
   },
   "stmv7.voxtvhd.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 7,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -31137,7 +31137,7 @@
   },
   "cdn.tvmatic.net": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -31419,8 +31419,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "live.prostream.al": {
@@ -31489,7 +31489,7 @@
   },
   "stream.mcquack.net": {
     "cdn": "other",
-    "total": 98,
+    "total": 99,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -31713,7 +31713,7 @@
   },
   "br5093.streamingdevideo.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -31723,8 +31723,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "rnw-rn.otteravision.com": {
@@ -31737,7 +31737,7 @@
   },
   "video08.logicahost.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 8,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -32123,8 +32123,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "31.146.5.178": {
@@ -32689,7 +32689,7 @@
   },
   "stream.cp.ets-sistemi.it": {
     "cdn": "other",
-    "total": 2,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -33195,8 +33195,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "video.wifi4all.it": {
@@ -33499,8 +33499,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "1.245.74.5": {
@@ -33930,10 +33930,10 @@
   "217.173.176.107": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "live-ch1.trwam.cf.insyscd.net": {
     "cdn": "other",
@@ -34219,8 +34219,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "al-ekhbaria-prod-dub.shahid.net": {
@@ -34267,8 +34267,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "directos.divinity.es": {
@@ -34393,7 +34393,7 @@
   },
   "directes-tv-es.3catdirectes.cat": {
     "cdn": "other",
-    "total": 3,
+    "total": 5,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -34459,8 +34459,8 @@
     "cdn": "other",
     "total": 2,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 2,
+    "attempts": 2,
     "successes": 0
   },
   "tv-trt1.medya.trt.com.tr": {
@@ -34595,8 +34595,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "live.blaze.tv": {
@@ -34699,8 +34699,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "95.67.106.242": {
@@ -36059,13 +36059,13 @@
     "cdn": "other",
     "total": 7,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "l.cztvcloud.com": {
     "cdn": "other",
-    "total": 122,
+    "total": 126,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -36073,7 +36073,7 @@
   },
   "ali-m-l.cztv.com": {
     "cdn": "other",
-    "total": 47,
+    "total": 48,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -36450,10 +36450,10 @@
   "222.179.155.21": {
     "cdn": "other",
     "total": 4,
-    "verified_manifest": 0,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 2,
+    "successes": 2
   },
   "live.lyg1.com": {
     "cdn": "other",
@@ -42321,7 +42321,7 @@
   },
   "zabava-htlive.cdn.ngenix.net": {
     "cdn": "other",
-    "total": 186,
+    "total": 187,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -42538,10 +42538,10 @@
   "194.143.148.28": {
     "cdn": "other",
     "total": 7,
-    "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "verified_manifest": 1,
+    "failed": 3,
+    "attempts": 4,
+    "successes": 1
   },
   "shls-live-enc.edgenextcdn.net": {
     "cdn": "other",
@@ -42923,8 +42923,8 @@
     "cdn": "other",
     "total": 3,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "brlive-lh.akamaihd.net": {
@@ -43393,7 +43393,7 @@
   },
   "1011154949.vnns.net": {
     "cdn": "other",
-    "total": 5,
+    "total": 6,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -44353,7 +44353,7 @@
   },
   "5ffab78b24f94.streamlock.net": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -45482,10 +45482,10 @@
   "104.143.4.5": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "stream.esradioecuador.com": {
     "cdn": "other",
@@ -46617,7 +46617,7 @@
   },
   "pb-8ftp3uztlzool.akamaized.net": {
     "cdn": "akamaized.net",
-    "total": 15,
+    "total": 18,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46633,7 +46633,7 @@
   },
   "pb-s11w9pzw0qfu9.akamaized.net": {
     "cdn": "akamaized.net",
-    "total": 12,
+    "total": 15,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46641,7 +46641,7 @@
   },
   "pb-pcvv8cuhtjvhz.akamaized.net": {
     "cdn": "akamaized.net",
-    "total": 15,
+    "total": 18,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46649,7 +46649,7 @@
   },
   "d3sp12rkfenklh.cloudfront.net": {
     "cdn": "cloudfront.net",
-    "total": 15,
+    "total": 18,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46657,7 +46657,7 @@
   },
   "ec04-pop1-hlc.tv360.vn": {
     "cdn": "other",
-    "total": 70,
+    "total": 78,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46665,7 +46665,7 @@
   },
   "cdn6.ipnet.ua": {
     "cdn": "other",
-    "total": 11,
+    "total": 13,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46673,7 +46673,7 @@
   },
   "d1b65xiaowu9wd.cloudfront.net": {
     "cdn": "cloudfront.net",
-    "total": 15,
+    "total": 18,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46681,7 +46681,7 @@
   },
   "cdn4.ipnet.ua": {
     "cdn": "other",
-    "total": 12,
+    "total": 13,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46697,7 +46697,7 @@
   },
   "ec01-pop1-hlc.tv360.vn": {
     "cdn": "other",
-    "total": 16,
+    "total": 20,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46705,7 +46705,7 @@
   },
   "ec03-pop1-hlc.tv360.vn": {
     "cdn": "other",
-    "total": 78,
+    "total": 80,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46721,7 +46721,7 @@
   },
   "d3fo5l6kdk2w79.cloudfront.net": {
     "cdn": "cloudfront.net",
-    "total": 15,
+    "total": 18,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -46761,10 +46761,10 @@
   },
   "103.151.60.162": {
     "cdn": "other",
-    "total": 20,
+    "total": 21,
     "verified_manifest": 0,
-    "failed": 20,
-    "attempts": 20,
+    "failed": 21,
+    "attempts": 21,
     "successes": 0
   },
   "103.157.248.140": {
@@ -46937,11 +46937,11 @@
   },
   "112.27.5.218": {
     "cdn": "other",
-    "total": 9,
-    "verified_manifest": 9,
+    "total": 10,
+    "verified_manifest": 10,
     "failed": 0,
-    "attempts": 9,
-    "successes": 9
+    "attempts": 10,
+    "successes": 10
   },
   "112.92.129.96": {
     "cdn": "other",
@@ -47193,19 +47193,19 @@
   },
   "120.70.60.179": {
     "cdn": "other",
-    "total": 2,
-    "verified_manifest": 2,
+    "total": 3,
+    "verified_manifest": 3,
     "failed": 0,
-    "attempts": 2,
-    "successes": 2
+    "attempts": 3,
+    "successes": 3
   },
   "120.76.248.139": {
     "cdn": "other",
-    "total": 32,
-    "verified_manifest": 31,
+    "total": 34,
+    "verified_manifest": 33,
     "failed": 1,
-    "attempts": 32,
-    "successes": 31
+    "attempts": 34,
+    "successes": 33
   },
   "121.199.48.54": {
     "cdn": "other",
@@ -47275,8 +47275,8 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "124.90.45.52": {
@@ -47530,18 +47530,18 @@
   "173.208.212.130": {
     "cdn": "other",
     "total": 133,
-    "verified_manifest": 23,
+    "verified_manifest": 24,
     "failed": 0,
-    "attempts": 23,
-    "successes": 23
+    "attempts": 24,
+    "successes": 24
   },
   "173.208.234.146": {
     "cdn": "other",
     "total": 36,
-    "verified_manifest": 17,
+    "verified_manifest": 20,
     "failed": 0,
-    "attempts": 17,
-    "successes": 17
+    "attempts": 20,
+    "successes": 20
   },
   "175.155.106.72": {
     "cdn": "other",
@@ -47610,10 +47610,10 @@
   "180.165.12.42": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "181.118.153.15": {
     "cdn": "other",
@@ -47714,26 +47714,26 @@
   "183.11.239.36": {
     "cdn": "other",
     "total": 24,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "183.222.248.153": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "183.250.156.180": {
     "cdn": "other",
     "total": 7,
-    "verified_manifest": 0,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 2,
+    "successes": 2
   },
   "183.64.174.171": {
     "cdn": "other",
@@ -47746,10 +47746,10 @@
   "183.94.146.79": {
     "cdn": "other",
     "total": 6,
-    "verified_manifest": 0,
+    "verified_manifest": 6,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 6,
+    "successes": 6
   },
   "185.105.4.193": {
     "cdn": "other",
@@ -47802,10 +47802,10 @@
   "185.57.68.33": {
     "cdn": "other",
     "total": 3,
-    "verified_manifest": 2,
+    "verified_manifest": 3,
     "failed": 0,
-    "attempts": 2,
-    "successes": 2
+    "attempts": 3,
+    "successes": 3
   },
   "185.76.10.53": {
     "cdn": "other",
@@ -47977,34 +47977,34 @@
   },
   "194.26.229.213": {
     "cdn": "other",
-    "total": 5,
-    "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "total": 6,
+    "verified_manifest": 5,
+    "failed": 1,
+    "attempts": 6,
+    "successes": 5
   },
   "195.154.182.197": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "195.189.60.253": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "196.28.226.121": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "198.144.149.206": {
@@ -48019,17 +48019,17 @@
     "cdn": "other",
     "total": 2,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 2,
+    "attempts": 2,
     "successes": 0
   },
   "198.204.228.26": {
     "cdn": "other",
-    "total": 115,
-    "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "total": 117,
+    "verified_manifest": 17,
+    "failed": 1,
+    "attempts": 18,
+    "successes": 17
   },
   "200.10.30.241": {
     "cdn": "other",
@@ -48059,8 +48059,8 @@
     "cdn": "other",
     "total": 28,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 28,
+    "attempts": 28,
     "successes": 0
   },
   "201.240.104.137": {
@@ -48083,144 +48083,144 @@
     "cdn": "other",
     "total": 6,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 6,
+    "attempts": 6,
     "successes": 0
   },
   "202.43.109.144": {
     "cdn": "other",
     "total": 3,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 3,
+    "attempts": 3,
     "successes": 0
   },
   "202.43.109.145": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "202.44.228.201": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "202.70.146.135": {
     "cdn": "other",
     "total": 2,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 2,
+    "attempts": 2,
     "successes": 0
   },
   "202.80.222.170": {
     "cdn": "other",
     "total": 2,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 2,
+    "attempts": 2,
     "successes": 0
   },
   "202.80.222.171": {
     "cdn": "other",
     "total": 2,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 2,
+    "attempts": 2,
     "successes": 0
   },
   "202.80.222.174": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "202.80.222.175": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "202.80.222.178": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "202.80.222.179": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "202.80.222.182": {
     "cdn": "other",
     "total": 2,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 2,
+    "attempts": 2,
     "successes": 0
   },
   "202.93.133.3": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "203.150.107.30": {
     "cdn": "other",
     "total": 4,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 4,
+    "attempts": 4,
     "successes": 0
   },
   "203.207.56.228": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "204.12.221.218": {
     "cdn": "other",
-    "total": 68,
-    "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "total": 69,
+    "verified_manifest": 7,
+    "failed": 1,
+    "attempts": 8,
+    "successes": 7
   },
   "208.86.19.13": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "210.210.155.35": {
     "cdn": "other",
     "total": 10,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 10,
+    "attempts": 10,
     "successes": 0
   },
   "210.210.155.37": {
@@ -48235,17 +48235,17 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "210.4.72.204": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "212.102.38.45": {
     "cdn": "other",
@@ -48258,10 +48258,10 @@
   "212.102.60.80": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "217.174.225.146": {
     "cdn": "other",
@@ -48283,25 +48283,25 @@
     "cdn": "other",
     "total": 3,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 3,
+    "attempts": 3,
     "successes": 0
   },
   "218.104.239.114": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 0,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 2,
+    "successes": 2
   },
   "218.13.139.26": {
     "cdn": "other",
     "total": 4,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "218.13.170.98": {
     "cdn": "other",
@@ -48314,42 +48314,42 @@
   "218.77.84.102": {
     "cdn": "other",
     "total": 9,
-    "verified_manifest": 0,
+    "verified_manifest": 4,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 4,
+    "successes": 4
   },
   "218.84.127.245": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 0,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 2,
+    "successes": 2
   },
   "220.180.124.18": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "221.7.175.154": {
     "cdn": "other",
     "total": 13,
-    "verified_manifest": 0,
+    "verified_manifest": 2,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 2,
+    "successes": 2
   },
   "222.179.42.129": {
     "cdn": "other",
     "total": 2,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "222.223.41.27": {
     "cdn": "other",
@@ -48881,7 +48881,7 @@
   },
   "61.221.215.25": {
     "cdn": "other",
-    "total": 10,
+    "total": 11,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -48913,7 +48913,7 @@
   },
   "63.141.230.178": {
     "cdn": "other",
-    "total": 91,
+    "total": 108,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -49057,7 +49057,7 @@
   },
   "92.180.26.103": {
     "cdn": "other",
-    "total": 1,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -49673,7 +49673,7 @@
   },
   "example.com": {
     "cdn": "other",
-    "total": 6,
+    "total": 7,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -50193,7 +50193,7 @@
   },
   "ls.qingting.fm": {
     "cdn": "other",
-    "total": 29,
+    "total": 31,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -50785,7 +50785,7 @@
   },
   "s7.merlive.am": {
     "cdn": "other",
-    "total": 12,
+    "total": 13,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -50801,7 +50801,7 @@
   },
   "sagrad.org": {
     "cdn": "other",
-    "total": 41,
+    "total": 42,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -50857,7 +50857,7 @@
   },
   "shangyan-livod-cdn.cmsrict.com": {
     "cdn": "other",
-    "total": 41,
+    "total": 42,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -51233,7 +51233,7 @@
   },
   "tv.mediacdn.ru": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -51337,7 +51337,7 @@
   },
   "tvpull.dxhmt.cn": {
     "cdn": "other",
-    "total": 7,
+    "total": 8,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -51409,7 +51409,7 @@
   },
   "video-auth1.iol.pt": {
     "cdn": "other",
-    "total": 218,
+    "total": 224,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -51953,7 +51953,7 @@
   },
   "5b7f3c45ab7c2.streamlock.net": {
     "cdn": "other",
-    "total": 2,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -51969,7 +51969,7 @@
   },
   "5c65286fc6ace.streamlock.net": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -52073,7 +52073,7 @@
   },
   "644398c.ha.azioncdn.net": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -53825,7 +53825,7 @@
   },
   "amg01935-amg01935c1-amgplt0007.playout.now3.amagi.tv": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -54977,7 +54977,7 @@
   },
   "cdn-fundacao-2110.ciclano.io": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -55225,7 +55225,7 @@
   },
   "cfvod.kaltura.com": {
     "cdn": "other",
-    "total": 69,
+    "total": 70,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -56897,7 +56897,7 @@
   },
   "epg.pw": {
     "cdn": "other",
-    "total": 4,
+    "total": 6,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -58745,7 +58745,7 @@
   },
   "livedelta.cdn.antel.net.uy": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -59241,7 +59241,7 @@
   },
   "mursor.ottiptv.cc": {
     "cdn": "other",
-    "total": 10,
+    "total": 11,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -60049,7 +60049,7 @@
   },
   "prod-linear-media.toffeelive.com": {
     "cdn": "other",
-    "total": 64,
+    "total": 85,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -61209,7 +61209,7 @@
   },
   "rundle.tv": {
     "cdn": "other",
-    "total": 8,
+    "total": 12,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -61609,7 +61609,7 @@
   },
   "sitetv.brasilstream.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -61777,7 +61777,7 @@
   },
   "srv3.zcast.com.br": {
     "cdn": "other",
-    "total": 3,
+    "total": 7,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -61785,7 +61785,7 @@
   },
   "srv5.zcast.com.br": {
     "cdn": "other",
-    "total": 2,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -62209,7 +62209,7 @@
   },
   "stream8.cinerama.uz": {
     "cdn": "other",
-    "total": 36,
+    "total": 37,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -63017,7 +63017,7 @@
   },
   "tv02.zas.media": {
     "cdn": "other",
-    "total": 2,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -63073,7 +63073,7 @@
   },
   "tvbrasilinternacional-stream.ebc.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -63521,7 +63521,7 @@
   },
   "video02.logicahost.com.br": {
     "cdn": "other",
-    "total": 3,
+    "total": 5,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -63529,7 +63529,7 @@
   },
   "video07.logicahost.com.br": {
     "cdn": "other",
-    "total": 7,
+    "total": 8,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -63537,7 +63537,7 @@
   },
   "video10.logicahost.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 12,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -63545,7 +63545,7 @@
   },
   "video11.logicahost.com.br": {
     "cdn": "other",
-    "total": 1,
+    "total": 7,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -64209,7 +64209,7 @@
   },
   "pb-ktic7f8njkskz.akamaized.net": {
     "cdn": "akamaized.net",
-    "total": 12,
+    "total": 15,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -64233,7 +64233,7 @@
   },
   "cdn2.ipnet.ua": {
     "cdn": "other",
-    "total": 2,
+    "total": 4,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -64251,17 +64251,17 @@
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,
-    "failed": 0,
-    "attempts": 0,
+    "failed": 1,
+    "attempts": 1,
     "successes": 0
   },
   "210.210.155.69": {
     "cdn": "other",
     "total": 1,
-    "verified_manifest": 0,
+    "verified_manifest": 1,
     "failed": 0,
-    "attempts": 0,
-    "successes": 0
+    "attempts": 1,
+    "successes": 1
   },
   "40.160.24.55": {
     "cdn": "other",
@@ -68193,7 +68193,7 @@
   },
   "v3.mediacast.hk": {
     "cdn": "other",
-    "total": 1,
+    "total": 2,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -69041,7 +69041,7 @@
   },
   "cdn.jsdelivr.net": {
     "cdn": "other",
-    "total": 2,
+    "total": 3,
     "verified_manifest": 0,
     "failed": 0,
     "attempts": 0,
@@ -69744,6 +69744,566 @@
     "successes": 0
   },
   "zedhls.wns.live": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "119.39.9.8": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 1,
+    "failed": 0,
+    "attempts": 1,
+    "successes": 1
+  },
+  "190.197.41.183": {
+    "cdn": "other",
+    "total": 2,
+    "verified_manifest": 0,
+    "failed": 2,
+    "attempts": 2,
+    "successes": 0
+  },
+  "217.114.191.150": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 1,
+    "failed": 0,
+    "attempts": 1,
+    "successes": 1
+  },
+  "223.110.243.171": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "23.133.220.149": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "88.212.15.17": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "utv1.hqtvzb.com": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "40gtv-aovivo.nuvemplay.live": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "duckkota.github.io": {
+    "cdn": "other",
+    "total": 439,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "amg00090-amgnaturetimeemea-rakuten.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "amg00090-blueantllc-lovenatureau-samsungnz-r3iaz.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "amg00327-coxmediagroup-wftvbreaking-ono-hec7b.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "amg01515-amg01515c20-amgplt0022-zs.playout.now3.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "amg01515-amg01515c26-xumo-us-4765.playouts.now.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "amg01576-blueskyeenterta-lovepetsemea-samsunguk-32fso.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "amg01821-lovetv-amg01821c8-xumo-us-3443.playouts.now.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "aovivo.ribeiraowebnews.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "app.tvufop.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "bamus-klowdtv.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "bob.x1colegal.com": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "braziliantimes.nuvemplay.live": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "brglobalstation.duckdns.org": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "canalteste.duckdns.org": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "d1daq1khzqxpku.cloudfront.net": {
+    "cdn": "cloudfront.net",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "d31r8y66tn175.cloudfront.net": {
+    "cdn": "cloudfront.net",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "edge22.358598.ir.cdn.ir": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "iman-py.github.io": {
+    "cdn": "other",
+    "total": 579,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "live.tvinterior.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "loganettv.github.io": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "mardomhls.wns.live": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "media.example": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "negociostv-negociostv-samsunges.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "nhk.lls.pbs.org": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "player.twitch.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "pop.uniquetv.com.br": {
+    "cdn": "other",
+    "total": 3,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "s1.tvr.ovh": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "sbtnews.maissbt.com": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "server420.ziboplay.info": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "sistemavrt2023.vrtchannel.tv.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "srv1.zcast.com.br": {
+    "cdn": "other",
+    "total": 3,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "stmv.jnbhost.com.br": {
+    "cdn": "other",
+    "total": 4,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "stmv1.liveplushd.com.br": {
+    "cdn": "other",
+    "total": 2,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "stmv1.paineldevideo.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "stmv2.samcast.com.br": {
+    "cdn": "other",
+    "total": 5,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "stmv2.webtvninjas.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "stmv3.webtvninjas.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "stmv8.samcast.com.br": {
+    "cdn": "other",
+    "total": 6,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "stream.ecast.com.br": {
+    "cdn": "other",
+    "total": 2,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "streamusmptv.ddns.net": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "tkx.mp.lura.live": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "trun.suyaitv.cl": {
+    "cdn": "other",
+    "total": 2,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "tv.rbti.tv.br": {
+    "cdn": "other",
+    "total": 3,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "tv03.zas.media": {
+    "cdn": "other",
+    "total": 3,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "tvchannel.tvr.ovh": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "tvconquistalrv.duckdns.org": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "tvditv.acessaradios.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "tvgrandenatalhdtv.duckdns.org": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "tvorb.net": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "uiptv.do.am": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "umatv.nuvemplay.live": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "unotvstreaming.nuvemplay.live": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "utvitv.acessaradios.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "v01.taaqui.org": {
+    "cdn": "other",
+    "total": 2,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "verso.coopcom.cl": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "videostreamingserver.septecloud.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "vizioaaaa-blueantmedia-usa-vizio-pghll.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "wildearth-ono.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "wildearth-xumo.amagi.tv": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "www.latinasat.com.br": {
+    "cdn": "other",
+    "total": 1,
+    "verified_manifest": 0,
+    "failed": 0,
+    "attempts": 0,
+    "successes": 0
+  },
+  "x1co.com.br": {
     "cdn": "other",
     "total": 1,
     "verified_manifest": 0,

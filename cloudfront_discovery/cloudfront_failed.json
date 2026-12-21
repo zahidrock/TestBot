@@ -1,5 +1,18 @@
 [
   {
+    "name": "You Man Cartoon Channel",
+    "url": "http://183.207.249.15/PLTV/4/224/3221225933/index.m3u8",
+    "group": "Animation;Kids",
+    "country": "",
+    "logo": "https://i.imgur.com/GZInf2W.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/animation.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T10:39:54+00:00",
+    "http_status": 0,
+    "note": "HTTPConnectionPool(host='183.207.249.15', port=80): Max retries exceeded with url: /PLTV/4/224/3221225933/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='183.207.24"
+  },
+  {
     "name": "Ciudad Magazine (1080p)",
     "url": "http://190.7.19.197:232/play/a04l/index.m3u8",
     "group": "Bangladesh",
@@ -11,6 +24,19 @@
     "checked_at": "2026-12-21T10:43:45+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='190.7.19.197', port=232): Max retries exceeded with url: /play/a04l/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.7.19.197', port=232"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://211.220.195.200:1935/live/mp4:KnnTV.sdp/playlist.m3u8",
+    "group": "Bangladesh",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:22:21+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='211.220.195.200', port=1935): Max retries exceeded with url: /live/mp4:KnnTV.sdp/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='211.220"
   },
   {
     "name": "தமிழ்மகன்டிவி",
@@ -37,6 +63,110 @@
     "checked_at": "2026-12-21T07:35:07+00:00",
     "http_status": 403,
     "note": "Access denied; no bypass attempted."
+  },
+  {
+    "name": "RBK-TV",
+    "url": "http://176.118.197.101/RBK/index.m3u8",
+    "group": "Business",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/business.m3u",
+    "checked_at": "2026-12-21T16:09:42+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
+    "name": "TNT Sports Premium HD",
+    "url": "http://205.235.6.29:8000/play/a104/index.m3u8",
+    "group": "Chile",
+    "country": "",
+    "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/tnt-sports-1.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/DuckKota/iptv/main/config/discovered.m3u",
+    "checked_at": "2026-12-21T16:19:34+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
+  },
+  {
+    "name": "Masala TV",
+    "url": "http://103.250.28.74:8000/play/a02x/index.m3u8",
+    "group": "Cooking",
+    "country": "",
+    "logo": "logos/masala-tv.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/cooking.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T07:16:13+00:00",
+    "http_status": 0,
+    "note": "HTTPConnectionPool(host='103.250.28.74', port=8000): Max retries exceeded with url: /play/a02x/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.250.28.74', port="
+  },
+  {
+    "name": "Medeniyyet TV",
+    "url": "http://185.32.44.154/medeniyyet/index.m3u8",
+    "group": "Culture",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/culture.m3u",
+    "checked_at": "2026-12-21T16:10:09+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='185.32.44.154', port=80): Max retries exceeded with url: /medeniyyet/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='185.32.44.154', port=8"
+  },
+  {
+    "name": "Mega 2",
+    "url": "http://15.204.196.147:22880/MEGA2-MEGAMEDIA-EE.UU-PROVEEDOR/index.m3u8",
+    "group": "Culture",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/culture.m3u",
+    "checked_at": "2026-12-21T16:09:38+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Mehran TV",
+    "url": "http://103.250.28.74:8000/play/a00m/index.m3u8",
+    "group": "Culture",
+    "country": "",
+    "logo": "logos/mehran-tv.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/culture.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T07:14:43+00:00",
+    "http_status": 0,
+    "note": "HTTPConnectionPool(host='103.250.28.74', port=8000): Max retries exceeded with url: /play/a00m/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.250.28.74', port="
+  },
+  {
+    "name": "Nei Monggol TV 2 Mongolian Culture Channel",
+    "url": "http://1.24.190.98:10080/hls/40/index.m3u8",
+    "group": "Culture",
+    "country": "",
+    "logo": "https://i.imgur.com/kpsjahG.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/culture.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T07:13:39+00:00",
+    "http_status": 0,
+    "note": "HTTPConnectionPool(host='1.24.190.98', port=10080): Max retries exceeded with url: /hls/40/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='1.24.190.98', port=10080)"
+  },
+  {
+    "name": "UMSA TVU LP",
+    "url": "http://190.181.61.93:8000/play/a00s/index.m3u8",
+    "group": "Culture;Education;News",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/culture.m3u",
+    "checked_at": "2026-12-21T16:10:42+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
   },
   {
     "name": "Kinojam 2",
@@ -325,6 +455,19 @@
     "note": "Access denied; no bypass attempted."
   },
   {
+    "name": "CND Film Discovery Channel",
+    "url": "http://125.210.152.18:9090/live/FXZL_750.m3u8",
+    "group": "Documentary",
+    "country": "",
+    "logo": "https://i.imgur.com/2FJfPDx.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/documentary.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T07:25:14+00:00",
+    "http_status": 0,
+    "note": "HTTPConnectionPool(host='125.210.152.18', port=9090): Max retries exceeded with url: /live/FXZL_750.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='125.210.152.18', port="
+  },
+  {
     "name": "Discovery Bangla",
     "url": "http://103.180.212.191:3500/live/573.m3u8",
     "group": "Documentary",
@@ -349,6 +492,45 @@
     "checked_at": "2026-12-21T06:25:38+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='103.180.212.191', port=3500): Max retries exceeded with url: /live/3428.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.180.212.191', port=35"
+  },
+  {
+    "name": "MWD Documentary",
+    "url": "http://203.81.84.130/hls/mwd_document/index.m3u8",
+    "group": "Documentary",
+    "country": "",
+    "logo": "logos/mwd-documentary-fbdc0a1ba5.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/documentary.m3u",
+    "checked_at": "2026-12-21T16:19:32+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
+    "name": "National Geographic HD",
+    "url": "http://202.70.146.135:8000/play/a05o/index.m3u8",
+    "group": "Documentary",
+    "country": "",
+    "logo": "https://imglink.cc/cdn/eEZmseF3Tb.jpg",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/channels.m3u8",
+    "checked_at": "2026-12-21T16:15:31+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
+  },
+  {
+    "name": "viju History",
+    "url": "http://178.124.179.122:8080/HistoryHD/index.m3u8",
+    "group": "Documentary",
+    "country": "",
+    "logo": "logos/viju-history-c9d26c5d87.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/categories/documentary.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T10:36:24+00:00",
+    "http_status": 400,
+    "note": "HTTP 400"
   },
   {
     "name": "312 ТВ (406p)",
@@ -388,6 +570,110 @@
     "checked_at": "2026-12-21T07:33:48+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='161.0.157.9', port=80): Max retries exceeded with url: /PLTV/88888888/224/3221226843/01.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='161.0.157"
+  },
+  {
+    "name": "01.m3u8",
+    "url": "http://210.210.155.35/qwr9ew/s/s08/01.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:19:35+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /qwr9ew/s/s08/01.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='210.210.155.35', port="
+  },
+  {
+    "name": "01.m3u8",
+    "url": "http://210.210.155.35/qwr9ew/s/s100/01.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:19:50+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /qwr9ew/s/s100/01.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='210.210.155.35', port"
+  },
+  {
+    "name": "01.m3u8",
+    "url": "http://210.210.155.35/qwr9ew/s/s103/01.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:20:05+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /qwr9ew/s/s103/01.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='210.210.155.35', port"
+  },
+  {
+    "name": "01.m3u8",
+    "url": "http://210.210.155.35/qwr9ew/s/s23/01.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:20:20+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /qwr9ew/s/s23/01.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='210.210.155.35', port="
+  },
+  {
+    "name": "01.m3u8",
+    "url": "http://210.210.155.35/qwr9ew/s/s24/01.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:20:35+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /qwr9ew/s/s24/01.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='210.210.155.35', port="
+  },
+  {
+    "name": "01.m3u8",
+    "url": "http://210.210.155.35/session/0d216142-f3f5-11e8-ab67-89df93dc8d44/dr9445/h/h02/01.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:20:50+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /session/0d216142-f3f5-11e8-ab67-89df93dc8d44/dr9445/h/h02/01.m3u8 (Caused by ConnectTimeoutError"
+  },
+  {
+    "name": "01.m3u8",
+    "url": "http://210.210.155.35/session/69e800f6-97c0-11e9-888f-b82a72d63267/qwr9ew/s/s107/01.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:21:20+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /session/69e800f6-97c0-11e9-888f-b82a72d63267/qwr9ew/s/s107/01.m3u8 (Caused by ConnectTimeoutErro"
+  },
+  {
+    "name": "02.m3u8",
+    "url": "http://210.210.155.35/session/2892c0cc-30c4-11e9-af8c-c81f66f89318/dr9445/h/h16/02.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:21:05+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /session/2892c0cc-30c4-11e9-af8c-c81f66f89318/dr9445/h/h16/02.m3u8 (Caused by ConnectTimeoutError"
   },
   {
     "name": "03.m3u8",
@@ -468,6 +754,19 @@
     "note": "HTTPConnectionPool(host='103.47.132.164', port=80): Max retries exceeded with url: /PLTV/888888888/224/322122611/04.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.47"
   },
   {
+    "name": "A24 (720p)",
+    "url": "http://200.91.32.158:8080/a24/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:41+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
     "name": "Abu Dhabi TV",
     "url": "http://185.9.2.18/chid_326/index.m3u8",
     "group": "General",
@@ -492,6 +791,45 @@
     "checked_at": "2026-12-21T10:41:47+00:00",
     "http_status": 404,
     "note": "HTTP 404"
+  },
+  {
+    "name": "America TV (720p)",
+    "url": "http://200.91.32.158:8080/americahd/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:41+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "C5N (720p)",
+    "url": "http://200.91.32.158:8080/c5n/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:42+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Canal Rural (576p)",
+    "url": "http://200.91.32.158:8080/rural/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:44+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
   },
   {
     "name": "Caras TV",
@@ -520,6 +858,32 @@
     "note": "HTTPConnectionPool(host='154.62.74.29', port=1935): Max retries exceeded with url: /live/barza/chunklist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='154.62.74.29', po"
   },
   {
+    "name": "chunklist_b714000_slpor.m3u8",
+    "url": "http://196.28.226.121:1935/live/smil:Channel2.smil/chunklist_b714000_slpor.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/bermufine/dcmp/main/README.md",
+    "checked_at": "2026-12-21T16:11:51+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='196.28.226.121', port=1935): Max retries exceeded with url: /live/smil:Channel2.smil/chunklist_b714000_slpor.m3u8 (Caused by ConnectTimeoutError(<HTTPConne"
+  },
+  {
+    "name": "chunklist_w752720676.m3u8",
+    "url": "http://202.93.133.3:1935/svr2/tic.com.stream_720p/chunklist_w752720676.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:18:02+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.93.133.3', port=1935): Max retries exceeded with url: /svr2/tic.com.stream_720p/chunklist_w752720676.m3u8 (Caused by ConnectTimeoutError(<HTTPConnectio"
+  },
+  {
     "name": "chunklist_w929463259.m3u8",
     "url": "http://170.178.189.66:1935/live/Stream1/chunklist_w929463259.m3u8",
     "group": "General",
@@ -531,6 +895,45 @@
     "checked_at": "2026-12-21T07:34:51+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='170.178.189.66', port=1935): Max retries exceeded with url: /live/Stream1/chunklist_w929463259.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='17"
+  },
+  {
+    "name": "Cine.Ar (576p)",
+    "url": "http://200.91.32.158:8080/cinear/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:42+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Cronica TV (720p)",
+    "url": "http://200.91.32.158:8080/cronica/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:42+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "DeporTV (720p)",
+    "url": "http://200.91.32.158:8080/deportv/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:42+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
   },
   {
     "name": "Disney Channel Latin America Mexico (576p)",
@@ -598,6 +1001,19 @@
     "note": "HTTPConnectionPool(host='190.11.225.124', port=5000): Max retries exceeded with url: /live/disney_jr_hd/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.11.22"
   },
   {
+    "name": "Disney Jr. Latin America South (576p)",
+    "url": "http://200.91.32.158:8080/disneyjr/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:43+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
     "name": "Disney Jr. Latin America South HD (1080p)",
     "url": "http://179.60.51.134:8888/DISNEY-JR/index.m3u8",
     "group": "General",
@@ -650,6 +1066,45 @@
     "note": "HTTPConnectionPool(host='177.245.131.133', port=8080): Max retries exceeded with url: /GOURMET/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='177.245.131.133', por"
   },
   {
+    "name": "El Gourmet South (720p)",
+    "url": "http://200.91.32.158:8080/gourmet/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:44+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "El Nueve (720p)",
+    "url": "http://200.91.32.158:8080/canal9/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:42+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Encuentro (720p)",
+    "url": "http://200.91.32.158:8080/encuentro/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:43+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
     "name": "equinoxetv.m3u8",
     "url": "http://178.33.237.146/equinoxetv.m3u8",
     "group": "General",
@@ -674,6 +1129,19 @@
     "checked_at": "2026-12-21T10:39:13+00:00",
     "http_status": 404,
     "note": "HTTP 404"
+  },
+  {
+    "name": "Europa Europa (720p)",
+    "url": "http://200.91.32.158:8080/europa/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:43+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
   },
   {
     "name": "index.m3u8",
@@ -819,6 +1287,227 @@
     "note": "HTTPConnectionPool(host='161.0.157.9', port=80): Max retries exceeded with url: /PLTV/88888888/224/322126843/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='161.0.1"
   },
   {
+    "name": "index.m3u8",
+    "url": "http://168.197.104.22/FUTURA/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/lists/brazil.md",
+    "checked_at": "2026-12-21T16:09:39+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://176.61.157.250/NovaTV/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/lists/croatia.md",
+    "checked_at": "2026-12-21T16:09:42+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://195.154.182.197:8000/play/a02p/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/bermufine/dcmp/main/README.md",
+    "checked_at": "2026-12-21T16:11:50+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='195.154.182.197', port=8000): Max retries exceeded with url: /play/a02p/index.m3u8 (Caused by NewConnectionError(\"HTTPConnection(host='195.154.182.197', po"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.170/000001/2/ch00000090990000001716/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:15:32+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.170', port=80): Max retries exceeded with url: /000001/2/ch00000090990000001716/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.170/000001/2/ch00000090990000001723/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:15:47+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.170', port=80): Max retries exceeded with url: /000001/2/ch00000090990000001723/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.171/000001/2/ch14041511111714365733/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:16:02+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.171', port=80): Max retries exceeded with url: /000001/2/ch14041511111714365733/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.171/000001/2/ch14041511532707866226/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:16:17+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.171', port=80): Max retries exceeded with url: /000001/2/ch14041511532707866226/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.174/000001/2/ch14041511552652254306/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:16:32+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.174', port=80): Max retries exceeded with url: /000001/2/ch14041511552652254306/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.175/000001/2/ch14041511505498448705/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:16:47+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.175', port=80): Max retries exceeded with url: /000001/2/ch14041511505498448705/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.178/000001/2/ch15010918464887721048/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:17:02+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.178', port=80): Max retries exceeded with url: /000001/2/ch15010918464887721048/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.179/000001/2/ch15051810235326945512/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:17:17+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.179', port=80): Max retries exceeded with url: /000001/2/ch15051810235326945512/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.182/000001/2/ch000000909990000001730/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:17:32+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.182', port=80): Max retries exceeded with url: /000001/2/ch000000909990000001730/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Con"
+  },
+  {
+    "name": "index.m3u8",
+    "url": "http://202.80.222.182/000001/2/ch14061215030555428637/index.m3u8?virtualDomain=000001.live_hls.zte.com",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:17:47+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.80.222.182', port=80): Max retries exceeded with url: /000001/2/ch14061215030555428637/index.m3u8?virtualDomain=000001.live_hls.zte.com (Caused by Conn"
+  },
+  {
+    "name": "index1.m3u8",
+    "url": "http://210.210.155.35/session/f438f266-7bf0-11e8-b712-b82a72d63267/uq2663/h/h19/index1.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:21:50+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /session/f438f266-7bf0-11e8-b712-b82a72d63267/uq2663/h/h19/index1.m3u8 (Caused by ConnectTimeoutE"
+  },
+  {
+    "name": "index2.m3u8",
+    "url": "http://210.210.155.35/session/83bc2526-da69-11e8-881b-c81f66f89318/dr9445/h/h144/index2.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:21:35+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.210.155.35', port=80): Max retries exceeded with url: /session/83bc2526-da69-11e8-881b-c81f66f89318/dr9445/h/h144/index2.m3u8 (Caused by ConnectTimeout"
+  },
+  {
+    "name": "iptv005.m3u8",
+    "url": "http://203.207.56.228/live/iptv005.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Khairul180101/iptv2/main/README.md",
+    "checked_at": "2026-12-21T16:19:17+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='203.207.56.228', port=80): Max retries exceeded with url: /live/iptv005.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='203.207.56.228', port=80)"
+  },
+  {
+    "name": "La Nacion + (720p)",
+    "url": "http://200.91.32.158:8080/lnmas/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:44+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
     "name": "NET TV",
     "url": "http://190.7.19.197:232/play/a095/index.m3u8",
     "group": "General",
@@ -830,6 +1519,19 @@
     "checked_at": "2026-12-21T10:44:15+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='190.7.19.197', port=232): Max retries exceeded with url: /play/a095/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.7.19.197', port=232"
+  },
+  {
+    "name": "Pakapaka (720p)",
+    "url": "http://200.91.32.158:8080/pakapaka/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:44+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
   },
   {
     "name": "playlist.m3u8",
@@ -962,6 +1664,71 @@
     "note": "HTTPConnectionPool(host='178.33.11.6', port=8696): Max retries exceeded with url: /live/rtshshqip/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='178.33.11.6', p"
   },
   {
+    "name": "Sony Channel (720p)",
+    "url": "http://200.91.32.158:8080/sony/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:45+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "TEC TV (576p)",
+    "url": "http://200.91.32.158:8080/tectv/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:45+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Telefe (720p)",
+    "url": "http://200.91.32.158:8080/telefehd/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:45+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Television Publica (720p)",
+    "url": "http://200.91.32.158:8080/tvpublica/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:45+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "TN (720p)",
+    "url": "http://200.91.32.158:8080/tn/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:45+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
     "name": "TYC",
     "url": "http://190.60.37.154:45000/play/a05a/index.m3u8",
     "group": "General",
@@ -982,9 +1749,9 @@
     "logo": "",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "status": "failed",
     "checked_at": "2026-12-21T13:17:27+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='1.245.74.5', port=1935): Max retries exceeded with url: /live/tv/.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='1.245.74.5', port=1935) at 0x7f"
   },
   {
@@ -995,10 +1762,36 @@
     "logo": "",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "status": "failed",
     "checked_at": "2026-12-21T13:17:42+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='102.131.58.110', port=80): Max retries exceeded with url: /out_1/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='102.131.58.110', port=80) "
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://176.65.146.100:8047/play/a074/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:09:42+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='176.65.146.100', port=8047): Max retries exceeded with url: /play/a074/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='176.65.146.100', por"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://181.78.109.48:8000/play/a00l/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:10:00+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='181.78.109.48', port=8000): Max retries exceeded with url: /play/a00l/index.m3u8 (Caused by NewConnectionError(\"HTTPConnection(host='181.78.109.48', port=8"
   },
   {
     "name": "Unknown channel",
@@ -1015,6 +1808,45 @@
   },
   {
     "name": "Unknown channel",
+    "url": "http://185.62.75.22:1935/trend/myStream/playlist.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:10:24+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='185.62.75.22', port=1935): Max retries exceeded with url: /trend/myStream/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='185.62.75.22',"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://190.2.155.162/RSI1/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:11:13+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='190.2.155.162', port=80): Max retries exceeded with url: /RSI1/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.2.155.162', port=80) at "
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://190.2.155.162/RSI2/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:11:28+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='190.2.155.162', port=80): Max retries exceeded with url: /RSI2/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.2.155.162', port=80) at "
+  },
+  {
+    "name": "Unknown channel",
     "url": "http://190.92.10.66:4000/play/a003/index.m3u8",
     "group": "General",
     "country": "",
@@ -1025,6 +1857,84 @@
     "checked_at": "2026-12-21T10:44:30+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='190.92.10.66', port=4000): Max retries exceeded with url: /play/a003/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.92.10.66', port=40"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://193.107.168.98:7006/play/508/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:11:46+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://193.46.58.239:8080/Channel5/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:11:47+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://194.26.229.213/matc-futbol-2/index.m3u8?token=Panda",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/bermufine/sports/main/README.md",
+    "checked_at": "2026-12-21T16:11:49+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://198.244.188.94/panorama/livestream/playlist.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:12:38+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://1se1.troydesign.eu/np_teleoltre/_definst_/channel1_np_teleoltre/playlist.m3u8?ext=.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:12:39+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='1se1.troydesign.eu', port=80): Max retries exceeded with url: /np_teleoltre/_definst_/channel1_np_teleoltre/playlist.m3u8?ext=.m3u8 (Caused by NameResoluti"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://212.0.211.102:9999/play/a00b/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/.github/checker-history/failed.txt",
+    "checked_at": "2026-12-21T16:22:36+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='212.0.211.102', port=9999): Max retries exceeded with url: /play/a00b/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='212.0.211.102', port="
   },
   {
     "name": "Unknown channel",
@@ -1626,19 +2536,6 @@
   },
   {
     "name": "Unknown channel",
-    "url": "http://185.9.2.18/chid_247/index.m3u8",
-    "group": "General",
-    "country": "",
-    "logo": "",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/dhasap/dhanytv/main/update-script/blocklist.txt",
-    "status": "failed",
-    "checked_at": "2026-12-21T10:41:48+00:00",
-    "http_status": 404,
-    "note": "HTTP 404"
-  },
-  {
-    "name": "Unknown channel",
     "url": "http://190.11.225.124:5000/live/fs1_hd/playlist.m3u8",
     "group": "General",
     "country": "",
@@ -1677,6 +2574,45 @@
     "note": "HTTPConnectionPool(host='190.211.140.89', port=8081): Max retries exceeded with url: /SVTranscoder/SOLTVabr.stream/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host"
   },
   {
+    "name": "video.m3u8",
+    "url": "http://15.204.196.147:22880/MEGANOTICIA-MEGAMEDIA-EE.UU-PROVEEDOR/video.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Free-TV/IPTV/master/lists/chile.md",
+    "checked_at": "2026-12-21T16:09:38+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Volver (576p)",
+    "url": "http://200.91.32.158:8080/volver/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:46+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "WIN",
+    "url": "http://217.26.190.76:8888/play/a06a/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "checked_at": "2026-12-21T16:22:54+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
     "name": "win+",
     "url": "http://190.60.37.154:45000/play/a00q/index.m3u8",
     "group": "General",
@@ -1701,6 +2637,19 @@
     "checked_at": "2026-12-21T07:28:49+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='147.135.114.221', port=8001): Max retries exceeded with url: /play/a00u/index.m3u8 (Caused by NewConnectionError(\"HTTPConnection(host='147.135.114.221', po"
+  },
+  {
+    "name": "মাই টিভি",
+    "url": "http://116.204.149.16/mytv/index.m3u8",
+    "group": "General",
+    "country": "",
+    "logo": "logos/my-tv.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "status": "failed",
+    "checked_at": "2026-12-21T06:33:15+00:00",
+    "http_status": 0,
+    "note": "HTTPConnectionPool(host='116.204.149.16', port=80): Max retries exceeded with url: /mytv/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='116.204.149.16', port=80) a"
   },
   {
     "name": "Trans7 HD",
@@ -1781,19 +2730,6 @@
     "note": "HTTPConnectionPool(host='103.255.15.222', port=1935): Max retries exceeded with url: /tv/jitv_720p/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.255.15.222"
   },
   {
-    "name": "JTV (1080p)",
-    "url": "http://122.248.43.242:1935/JTVKEDIRI/_definst_/myStream/playlist.m3u8",
-    "group": "Indonesia | Umum",
-    "country": "",
-    "logo": "https://i.imgur.com/mIDWIQk.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/aditamaput/aptron-iptv-engine/main/playlists/indonesia-all.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T07:23:05+00:00",
-    "http_status": 404,
-    "note": "HTTP 404"
-  },
-  {
     "name": "JTV (720p)",
     "url": "http://122.248.43.242:1935/JTVSURABAYA/_definst_/myStream/playlist.m3u8",
     "group": "Indonesia | Umum",
@@ -1844,6 +2780,19 @@
     "checked_at": "2026-12-21T10:36:06+00:00",
     "http_status": 404,
     "note": "HTTP 404"
+  },
+  {
+    "name": "BBC News Asia Pacific",
+    "url": "http://103.151.60.162:2122/play/a0fl/index.m3u8?hls",
+    "group": "International",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/DuckKota/iptv/main/config/discovered.m3u",
+    "checked_at": "2026-12-21T16:09:02+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
   },
   {
     "name": "CNNj (1080p)",
@@ -1950,6 +2899,19 @@
     "note": "HTTPConnectionPool(host='162.250.201.58', port=6211): Max retries exceeded with url: /pk/ONEGOLF/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='162.250.201.58', po"
   },
   {
+    "name": "Star Sports Select 2 HD",
+    "url": "http://208.86.19.13:81/737.stream/index.m3u8",
+    "group": "KÊNH THỂ THAO",
+    "country": "",
+    "logo": "https://i.ibb.co/F768qJN/star-sports-select-hd-2-BEARTV.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:19:35+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
     "name": "Hollywood Classics",
     "url": "http://123.21.223.9:8081/sctv/s1.edge.cdn.sctvonline.vn/cdn-cgi/edge/v2/e4.endpoint.cdn.sctvonline.vn/nginx.s1.edge.cdn.sctvonline.vn/hls/hollywood/index.m3u8",
     "group": "MOVIE",
@@ -1961,6 +2923,71 @@
     "checked_at": "2026-12-21T07:24:10+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='123.21.223.9', port=8081): Max retries exceeded with url: /sctv/s1.edge.cdn.sctvonline.vn/cdn-cgi/edge/v2/e4.endpoint.cdn.sctvonline.vn/nginx.s1.edge.cdn.s"
+  },
+  {
+    "name": "Film & Arts (720p)",
+    "url": "http://200.91.32.158:8080/filmarts/index.m3u8",
+    "group": "Movies",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:43+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Jalsha Movies",
+    "url": "http://198.195.239.50:8095/JalshaMovies/tracks-v1a1/mono.m3u8",
+    "group": "Movies",
+    "country": "",
+    "logo": "https://imglink.cc/cdn/hEzUhoTW3x.jpg",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/channels.m3u8",
+    "checked_at": "2026-12-21T16:12:07+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='198.195.239.50', port=8095): Max retries exceeded with url: /JalshaMovies/tracks-v1a1/mono.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='198.19"
+  },
+  {
+    "name": "OSN Movies Action (1080p)",
+    "url": "http://116.90.120.151:8000/play/a0ax/index.m3u8",
+    "group": "Movies",
+    "country": "",
+    "logo": "logos/verified-osn-movies-action-1080p-96ca44b7bc.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ae.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T06:38:33+00:00",
+    "http_status": 0,
+    "note": "HTTPConnectionPool(host='116.90.120.151', port=8000): Max retries exceeded with url: /play/a0ax/index.m3u8 (Caused by NewConnectionError(\"HTTPConnection(host='116.90.120.151', port"
+  },
+  {
+    "name": "Star Gold",
+    "url": "http://198.195.239.50:8095/StarGold/index.m3u8",
+    "group": "Movies",
+    "country": "",
+    "logo": "https://imglink.cc/cdn/Nkj7hqlPz-.jpg",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/channels.m3u8",
+    "checked_at": "2026-12-21T16:12:22+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='198.195.239.50', port=8095): Max retries exceeded with url: /StarGold/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='198.195.239.50', port"
+  },
+  {
+    "name": "CM El Canal de la Musica (720p)",
+    "url": "http://200.91.32.158:8080/cm/index.m3u8",
+    "group": "Music",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:42+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
   },
   {
     "name": "Quiero Musica en mi Idioma (1080p)",
@@ -2730,19 +3757,6 @@
     "note": "HTTPConnectionPool(host='116.204.149.16', port=80): Max retries exceeded with url: /maasranga/tracks-v1a1/mono.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='116.204.149"
   },
   {
-    "name": "Masala TV",
-    "url": "http://103.250.28.74:8000/play/a02x/index.m3u8",
-    "group": "Review",
-    "country": "",
-    "logo": "logos/masala-tv.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T07:16:13+00:00",
-    "http_status": 0,
-    "note": "HTTPConnectionPool(host='103.250.28.74', port=8000): Max retries exceeded with url: /play/a02x/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.250.28.74', port="
-  },
-  {
     "name": "Match4",
     "url": "http://141.94.193.53/Match4_HD/index.m3u8",
     "group": "Review",
@@ -2819,19 +3833,6 @@
     "checked_at": "2026-12-21T10:40:55+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='185.228.163.146', port=8000): Max retries exceeded with url: /play/a00g/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='185.228.163.146', p"
-  },
-  {
-    "name": "Mehran TV",
-    "url": "http://103.250.28.74:8000/play/a00m/index.m3u8",
-    "group": "Review",
-    "country": "",
-    "logo": "logos/mehran-tv.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T07:14:43+00:00",
-    "http_status": 0,
-    "note": "HTTPConnectionPool(host='103.250.28.74', port=8000): Max retries exceeded with url: /play/a00m/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.250.28.74', port="
   },
   {
     "name": "Mei Ah Movie Channel",
@@ -2990,19 +3991,6 @@
     "note": "Access denied; no bypass attempted."
   },
   {
-    "name": "My TV",
-    "url": "http://116.204.149.16/mytv/index.m3u8",
-    "group": "Review",
-    "country": "",
-    "logo": "logos/my-tv.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T06:33:15+00:00",
-    "http_status": 0,
-    "note": "HTTPConnectionPool(host='116.204.149.16', port=80): Max retries exceeded with url: /mytv/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='116.204.149.16', port=80) a"
-  },
-  {
     "name": "Nat Geo TV",
     "url": "http://103.135.253.32:8080/NATGEO-HD/index.m3u8",
     "group": "Review",
@@ -3066,19 +4054,6 @@
     "checked_at": "2026-12-21T10:36:24+00:00",
     "http_status": 400,
     "note": "HTTP 400"
-  },
-  {
-    "name": "OSN Movies Action",
-    "url": "http://116.90.120.151:8000/play/a0ax/index.m3u8",
-    "group": "Review",
-    "country": "",
-    "logo": "logos/verified-osn-movies-action-1080p-96ca44b7bc.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T06:38:33+00:00",
-    "http_status": 0,
-    "note": "HTTPConnectionPool(host='116.90.120.151', port=8000): Max retries exceeded with url: /play/a0ax/index.m3u8 (Caused by NewConnectionError(\"HTTPConnection(host='116.90.120.151', port"
   },
   {
     "name": "Paighan TV",
@@ -3783,19 +4758,6 @@
     "note": "Access denied; no bypass attempted."
   },
   {
-    "name": "viju History",
-    "url": "http://178.124.179.122:8080/HistoryHD/index.m3u8",
-    "group": "Review",
-    "country": "",
-    "logo": "logos/viju-history-c9d26c5d87.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T10:36:24+00:00",
-    "http_status": 400,
-    "note": "HTTP 400"
-  },
-  {
     "name": "Waseb TV",
     "url": "http://103.250.28.74:8000/play/a04k/index.m3u8",
     "group": "Review",
@@ -3978,6 +4940,19 @@
     "note": "HTTPConnectionPool(host='151.80.18.177', port=86): Max retries exceeded with url: /Eurosport_2_HD/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='151.80.18.177', po"
   },
   {
+    "name": "America Sports (720p)",
+    "url": "http://200.91.32.158:8080/americasports/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:41+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
     "name": "beIN Sports 2 🇫🇷 France",
     "url": "http://145.239.5.177:80/559/index.m3u8",
     "group": "Sports",
@@ -4028,6 +5003,19 @@
     "checked_at": "2026-12-21T07:35:46+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='177.10.184.193', port=8000): Max retries exceeded with url: /play/a0fc/index.m3u8 (Caused by NewConnectionError(\"HTTPConnection(host='177.10.184.193', port"
+  },
+  {
+    "name": "DSports (Opción 12)",
+    "url": "http://217.26.190.76:8888/play/a0co/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "checked_at": "2026-12-21T16:22:55+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
   },
   {
     "name": "DSports (Opción 2)",
@@ -4095,6 +5083,19 @@
     "note": "HTTP 404"
   },
   {
+    "name": "DSPORTS +",
+    "url": "http://217.26.190.76:8888/play/a0jb/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "checked_at": "2026-12-21T16:22:55+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
     "name": "ESPN",
     "url": "http://181.118.158.103:8000/play/a038/index.m3u8",
     "group": "Sports",
@@ -4106,6 +5107,19 @@
     "checked_at": "2026-12-21T10:38:28+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='181.118.158.103', port=8000): Max retries exceeded with url: /play/a038/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='181.118.158.103', p"
+  },
+  {
+    "name": "espn",
+    "url": "http://205.235.6.29:8000/play/a0zf/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/espn.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "checked_at": "2026-12-21T16:19:34+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
   },
   {
     "name": "ESPN (Brazil)",
@@ -4173,6 +5187,19 @@
     "note": "HTTPConnectionPool(host='181.118.158.103', port=8000): Max retries exceeded with url: /play/a03c/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='181.118.158.103', p"
   },
   {
+    "name": "espn 7",
+    "url": "http://205.235.6.29:8000/play/a0zv/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/espn-7-latin-america-3a4d413a781020f658a6.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "checked_at": "2026-12-21T16:19:34+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
+  },
+  {
     "name": "ESPN 7 (Principal)",
     "url": "http://181.118.153.15:8000/play/rq26/index.m3u8",
     "group": "Sports",
@@ -4183,6 +5210,19 @@
     "status": "failed",
     "checked_at": "2026-12-21T10:38:28+00:00",
     "http_status": 404,
+    "note": "HTTP 404"
+  },
+  {
+    "name": "espn premium",
+    "url": "http://205.235.6.29:8000/play/a0pz/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "checked_at": "2026-12-21T16:19:34+00:00",
+    "http_status": 404,
+    "status": "failed",
     "note": "HTTP 404"
   },
   {
@@ -4197,6 +5237,123 @@
     "checked_at": "2026-12-21T10:43:30+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='190.7.19.197', port=232): Max retries exceeded with url: /play/a038/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.7.19.197', port=232"
+  },
+  {
+    "name": "Football World Cup 2026 1",
+    "url": "http://202.70.146.135:8000/play/a06s/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "checked_at": "2026-12-21T16:15:32+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
+    "name": "Fox Sports (720p)",
+    "url": "http://200.91.32.158:8080/foxsports/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:43+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Fox Sports 2 (720p)",
+    "url": "http://200.91.32.158:8080/foxsports2/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:43+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "Fox Sports 3 (720p)",
+    "url": "http://200.91.32.158:8080/foxsports3/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:44+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "mono.m3u8",
+    "url": "http://202.44.228.201:1935/aslive/skynetsports4/mono.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/bermufine/dcmp/main/README.md",
+    "checked_at": "2026-12-21T16:15:16+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.44.228.201', port=1935): Max retries exceeded with url: /aslive/skynetsports4/mono.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.44.228"
+  },
+  {
+    "name": "Premier Football HD 1",
+    "url": "http://203.150.107.30:8081/tested2iptv/core101/playlist.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "https://www.we-play.tv/wp-content/uploads/2019/07/true-epl-1.jpg",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ajonx/Ambyar-TV/master/Sports.m3u",
+    "checked_at": "2026-12-21T16:18:17+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='203.150.107.30', port=8081): Max retries exceeded with url: /tested2iptv/core101/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='203.150"
+  },
+  {
+    "name": "Premier Football HD 2",
+    "url": "http://203.150.107.30:8081/tested2iptv/core102/playlist.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "https://www.we-play.tv/wp-content/uploads/2019/07/true-epl-2.jpg",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ajonx/Ambyar-TV/master/Sports.m3u",
+    "checked_at": "2026-12-21T16:18:32+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='203.150.107.30', port=8081): Max retries exceeded with url: /tested2iptv/core102/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='203.150"
+  },
+  {
+    "name": "Premier Football HD 3",
+    "url": "http://203.150.107.30:8081/tested2iptv/core103/playlist.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "https://www.we-play.tv/wp-content/uploads/2019/07/true-epl-3.jpg",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ajonx/Ambyar-TV/master/Sports.m3u",
+    "checked_at": "2026-12-21T16:18:47+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='203.150.107.30', port=8081): Max retries exceeded with url: /tested2iptv/core103/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='203.150"
+  },
+  {
+    "name": "Premier Football HD 4",
+    "url": "http://203.150.107.30:8081/tested2iptv/core104/playlist.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "https://www.we-play.tv/wp-content/uploads/2019/07/true-epl-4.jpg",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ajonx/Ambyar-TV/master/Sports.m3u",
+    "checked_at": "2026-12-21T16:19:02+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='203.150.107.30', port=8081): Max retries exceeded with url: /tested2iptv/core104/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='203.150"
   },
   {
     "name": "RTSH Sport (1080p)",
@@ -4238,13 +5395,13 @@
     "note": "Access denied; no bypass attempted."
   },
   {
-    "name": "T Sports HD (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4)",
+    "name": "T Sports HD",
     "url": "http://103.135.253.32:8080/T-SPORTS-FULL-HD/tracks-v1a1/mono.m3u8",
     "group": "Sports",
     "country": "",
     "logo": "https://raw.githubusercontent.com/abusaeeidx/T-Sports-Playlist-Auto-Update/refs/heads/main/images/images%20(6)%20(9).jpeg",
     "cdn": "other",
-    "source": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
+    "source": "https://raw.githubusercontent.com/tunnabri-ops/BDIX-IPTV/main/bdix/playlist.m3u",
     "status": "failed",
     "checked_at": "2026-12-21T06:24:50+00:00",
     "http_status": 0,
@@ -4264,6 +5421,19 @@
     "note": "HTTP 404"
   },
   {
+    "name": "tnt sport",
+    "url": "http://205.235.6.29:8000/play/a0xa/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/codewithrabbi/bdix-iptv/main/120%2B%20FIFA%20LIVE.m3u8",
+    "checked_at": "2026-12-21T16:19:34+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
+  },
+  {
     "name": "TNT Sport 1",
     "url": "http://103.205.133.70/TntSports1HD/index.m3u8",
     "group": "Sports",
@@ -4275,6 +5445,32 @@
     "checked_at": "2026-12-21T06:27:54+00:00",
     "http_status": 403,
     "note": "Access denied; no bypass attempted."
+  },
+  {
+    "name": "TyC Sports (720p)",
+    "url": "http://200.91.32.158:8080/tychd/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:46+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
+  },
+  {
+    "name": "TyC Sports 2 (720p)",
+    "url": "http://200.91.32.158:8080/tyc2hd/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/shovo127/IPTV-By-Shovo/main/streams/ar.m3u",
+    "checked_at": "2026-12-21T16:12:45+00:00",
+    "http_status": 400,
+    "status": "failed",
+    "note": "HTTP 400"
   },
   {
     "name": "TYC SPORTS Internacional",
@@ -4327,6 +5523,45 @@
     "checked_at": "2026-12-21T10:40:28+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='185.189.225.157', port=80): Max retries exceeded with url: /EuroSport1/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='185.189.225.157', po"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://194.143.148.28/MatchArena/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/bermufine/sports/main/README.md",
+    "checked_at": "2026-12-21T16:11:47+00:00",
+    "http_status": 403,
+    "status": "restricted",
+    "note": "Access denied; no bypass attempted."
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://194.143.148.28/MatchFutbol1/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/bermufine/sports/main/README.md",
+    "checked_at": "2026-12-21T16:11:48+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
+    "name": "Unknown channel",
+    "url": "http://194.143.148.28/MatchHD/index.m3u8",
+    "group": "Sports",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/bermufine/sports/main/README.md",
+    "checked_at": "2026-12-21T16:11:48+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
   },
   {
     "name": "Unknown channel",
@@ -4472,6 +5707,32 @@
     "note": "HTTPConnectionPool(host='103.87.105.51', port=8080): Max retries exceeded with url: /acpisaioli/acpisaioli.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.87.105.51',"
   },
   {
+    "name": "Fox (United States) WSVN",
+    "url": "http://190.197.41.183/Fox/index.m3u8",
+    "group": "United States",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/DuckKota/iptv/main/config/discovered.m3u",
+    "checked_at": "2026-12-21T16:10:43+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='190.197.41.183', port=80): Max retries exceeded with url: /Fox/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.197.41.183', port=80) at"
+  },
+  {
+    "name": "NBC WTLV",
+    "url": "http://190.197.41.183/NBC/index.m3u8",
+    "group": "United States",
+    "country": "",
+    "logo": "",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/DuckKota/iptv/main/config/discovered.m3u",
+    "checked_at": "2026-12-21T16:10:58+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='190.197.41.183', port=80): Max retries exceeded with url: /NBC/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='190.197.41.183', port=80) at"
+  },
+  {
     "name": "tvg-id=\"vtvcab10hd\" group-title=\"VTVCAB\" tvg-logo=\"https://tchiphuong.github.io/iptv/images/vtvcab-oncine.png\" catchup=\"append\" catchup-days=\"2\" catchup-source=\"https://code.vthanhtivi.pw/xemlai/vieon2/f7aaa051-d67c-4131-a486-98699d4c9863/dvr-${start}-${offset}.m3u8\",VTVcab10 - ON CINE",
     "url": "http://123.21.223.9:8081/sctv/s1.edge.cdn.sctvonline.vn/cdn-cgi/edge/v2/e3.endpoint.cdn.sctvonline.vn/nginx.s1.edge.cdn.sctvonline.vn/hls/vtvcab10/index.m3u8",
     "group": "VTVCAB",
@@ -4589,6 +5850,19 @@
     "note": "HTTP 404"
   },
   {
+    "name": "Tây Ninh HD",
+    "url": "http://202.43.109.142:1935/ttv11/tntv/chunklist_w563759063.m3u8",
+    "group": "Địa Phương",
+    "country": "",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Logo_TTV11_Tay_Ninh_TV_25-02-2020.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/Hannstcott/SunshineTr/main/sunshinetv.m3u",
+    "checked_at": "2026-12-21T16:13:46+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.142', port=1935): Max retries exceeded with url: /ttv11/tntv/chunklist_w563759063.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202."
+  },
+  {
     "name": "Đồng Tháp 2",
     "url": "http://123.21.223.9:8081/sctv/s5.edge.cdn.sctvonline.vn/cdn-cgi/edge/v2/e8.endpoint.cdn.sctvonline.vn/nginx.s7.edge.cdn.sctvonline.vn/hls/thdt2/index.m3u8",
     "group": "Địa Phương",
@@ -4609,9 +5883,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:00+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -4635,9 +5909,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%BE%BD%E5%AE%81%E4%BD%93%E8%82%B2.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:18:35+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='119.29.233.26', port=1234): Max retries exceeded with url: /962067526 (Caused by ConnectTimeoutError(<HTTPConnection(host='119.29.233.26', port=1234) at 0x"
   },
   {
@@ -4648,9 +5922,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8C%97%E5%B0%91%E5%84%BF%E7%A7%91%E6%95%99.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:10+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -4661,9 +5935,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8C%97%E5%B0%91%E5%84%BF%E7%A7%91%E6%95%99.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:10+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -4674,9 +5948,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%8D%97%E5%B0%91%E5%84%BF.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:11+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -4687,23 +5961,10 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%8D%97%E5%B0%91%E5%84%BF.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:11+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
-  },
-  {
-    "name": "CND Film Discovery Channel (576p)",
-    "url": "http://125.210.152.18:9090/live/FXZL_750.m3u8",
-    "group": "内地频道",
-    "country": "",
-    "logo": "https://i.imgur.com/2FJfPDx.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/playlist_full.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T07:25:14+00:00",
-    "http_status": 0,
-    "note": "HTTPConnectionPool(host='125.210.152.18', port=9090): Max retries exceeded with url: /live/FXZL_750.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='125.210.152.18', port="
   },
   {
     "name": "Dunhuang TV (1080p)",
@@ -4784,19 +6045,6 @@
     "note": "HTTPConnectionPool(host='118.122.2.29', port=9999): Max retries exceeded with url: /hls/47/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='118.122.2.29', port=9999)"
   },
   {
-    "name": "Nei Monggol TV 2 Mongolian Culture Channel",
-    "url": "http://1.24.190.98:10080/hls/40/index.m3u8",
-    "group": "内地频道",
-    "country": "",
-    "logo": "https://i.imgur.com/kpsjahG.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/playlist_full.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T07:13:39+00:00",
-    "http_status": 0,
-    "note": "HTTPConnectionPool(host='1.24.190.98', port=10080): Max retries exceeded with url: /hls/40/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='1.24.190.98', port=10080)"
-  },
-  {
     "name": "QTV-1",
     "url": "http://119.166.53.110:85/tsfile/live/1000_1.m3u8?authid=0&key=txiptv&playlive=1",
     "group": "内地频道",
@@ -4862,19 +6110,6 @@
     "note": "HTTPConnectionPool(host='110.153.180.106', port=55555): Max retries exceeded with url: /out_2/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='110.153.180.106', port"
   },
   {
-    "name": "You Man Cartoon Channel (576p)",
-    "url": "http://183.207.249.15/PLTV/4/224/3221225933/index.m3u8",
-    "group": "内地频道",
-    "country": "",
-    "logo": "https://i.imgur.com/GZInf2W.png",
-    "cdn": "other",
-    "source": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/playlist_full.m3u",
-    "status": "failed",
-    "checked_at": "2026-12-21T10:39:54+00:00",
-    "http_status": 0,
-    "note": "HTTPConnectionPool(host='183.207.249.15', port=80): Max retries exceeded with url: /PLTV/4/224/3221225933/index.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='183.207.24"
-  },
-  {
     "name": "三沙卫视",
     "url": "http://121.199.48.54/live1/hitv.m3u8?id=ssws&usign=v86cak0v3OACGPqNp9J4Nw",
     "group": "卫视频道",
@@ -4882,9 +6117,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%89%E6%B2%99%E5%8D%AB%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:12+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -4908,9 +6143,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8D%97%E5%8D%AB%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:17:59+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='38.49.214.220', port=8082): Max retries exceeded with url: /live/haws-720p.m3u8?u=40.86.12.45&t=1797859079&k=ba336f2397632ed7d9bb097c28cb4967 (Caused by Ne"
   },
   {
@@ -4921,9 +6156,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8D%97%E5%8D%AB%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:08+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -4934,9 +6169,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%B3%A1%E5%8D%AB%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -4947,9 +6182,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%B4%B5%E5%B7%9E%E5%8D%AB%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:04+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -4999,9 +6234,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%90%89%E6%9E%97%E4%B9%A1%E6%9D%91.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:20+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5012,9 +6247,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%90%89%E6%9E%97%E4%B9%A1%E6%9D%91.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:20+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5025,9 +6260,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%90%89%E6%9E%97%E7%94%9F%E6%B4%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:19+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5038,9 +6273,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%90%89%E6%9E%97%E7%94%9F%E6%B4%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:20+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5051,9 +6286,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%90%89%E6%9E%97%E9%83%BD%E5%B8%82.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:19+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5064,10 +6299,36 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%90%89%E6%9E%97%E9%83%BD%E5%B8%82.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:19+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
+  },
+  {
+    "name": "万州三峡移民",
+    "url": "http://123.146.162.24:8017/c2F0hmi/1000/live.m3u8",
+    "group": "地方频道",
+    "country": "",
+    "logo": "https://www.xn--rgv465a.top/tvlogo/万州三峡移民.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/iptv4.m3u",
+    "checked_at": "2026-12-21T16:09:07+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='123.146.162.24', port=8017): Max retries exceeded with url: /c2F0hmi/1000/live.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='123.146.162.24', p"
+  },
+  {
+    "name": "兵团八师石河子新闻综合",
+    "url": "http://124.88.144.73:1935/live/xwzh/playlist.m3u8?zxinjd",
+    "group": "地方频道",
+    "country": "",
+    "logo": "https://livecdn.zbds.org/logo/兵团八师石河子新闻综合.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/iptv4.m3u",
+    "checked_at": "2026-12-21T16:09:22+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='124.88.144.73', port=1935): Max retries exceeded with url: /live/xwzh/playlist.m3u8?zxinjd (Caused by ConnectTimeoutError(<HTTPConnection(host='124.88.144."
   },
   {
     "name": "CCTV14",
@@ -5090,9 +6351,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV5%2B.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:00+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5103,9 +6364,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%A4%AE%E8%A7%86%E5%8F%B0%E7%90%83.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:19:39+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.19.109', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226611/10000100000000060000000001611741_0.smil/01.m3u8?fmt=ts2hls,244,01.m3"
   },
   {
@@ -5116,9 +6377,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%A4%AE%E8%A7%86%E5%8F%B0%E7%90%83.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:20:54+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.4.25', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226611/10000100000000060000000001611741_0.smil/01.m3u8?fmt=ts2hls,363,01.m3u8"
   },
   {
@@ -5129,9 +6390,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%A4%AE%E8%A7%86%E6%96%87%E5%8C%96%E7%B2%BE%E5%93%81.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:20:24+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.19.109', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226630/10000100000000060000000001611768_0.smil/01.m3u8?fmt=ts2hls,244,01.m3"
   },
   {
@@ -5142,9 +6403,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%A5%B3%E6%80%A7%E6%97%B6%E5%B0%9A.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:19:54+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.19.109', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226621/10000100000000060000000001611740_0.smil/01.m3u8?fmt=ts2hls,244,01.m3"
   },
   {
@@ -5155,9 +6416,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%A5%B3%E6%80%A7%E6%97%B6%E5%B0%9A.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:21:24+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.4.9', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226621/10000100000000060000000001611740_0.smil/01.m3u8?fmt=ts2hls,123,01.m3u8,"
   },
   {
@@ -5168,9 +6429,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%94%B5%E8%A7%86%E6%8C%87%E5%8D%97.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:20:09+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.19.109', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226624/10000100000000060000000001611738_0.smil/01.m3u8?fmt=ts2hls,244,01.m3"
   },
   {
@@ -5181,9 +6442,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%94%B5%E8%A7%86%E6%8C%87%E5%8D%97.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:21:39+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.4.9', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226624/10000100000000060000000001611738_0.smil/01.m3u8?fmt=ts2hls,123,01.m3u8,"
   },
   {
@@ -5194,9 +6455,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%AB%98%E5%B0%94%E5%A4%AB%E7%BD%91%E7%90%83.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:19:24+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.19.109', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226608/10000100000000060000000001611736_0.smil/01.m3u8?fmt=ts2hls,244,01.m3"
   },
   {
@@ -5207,9 +6468,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%AB%98%E5%B0%94%E5%A4%AB%E7%BD%91%E7%90%83.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:21:09+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.4.9', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226608/10000100000000060000000001611736_0.smil/01.m3u8?fmt=ts2hls,123,01.m3u8,"
   },
   {
@@ -5220,9 +6481,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BA%B3%E5%B7%9E%E5%86%9C%E6%9D%91%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:57+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5233,9 +6494,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BA%B3%E5%B7%9E%E5%86%9C%E6%9D%91%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:57+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5246,9 +6507,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BA%B3%E5%B7%9E%E5%86%9C%E6%9D%91%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:57+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5259,9 +6520,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BA%B3%E5%B7%9E%E5%86%9C%E6%9D%91%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:58+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5272,9 +6533,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%8D%97%E9%99%B5%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:17+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5285,9 +6546,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%8D%97%E9%99%B5%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:17+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5298,9 +6559,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B7%AE%E5%8D%97%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:58+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5311,9 +6572,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B7%AE%E5%8D%97%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:58+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5324,9 +6585,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%BB%81%E5%B7%9E%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:58+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5337,9 +6598,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%BB%81%E5%B7%9E%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:58+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5350,9 +6611,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%8A%9C%E6%B9%96%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:17+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5363,9 +6624,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%8A%9C%E6%B9%96%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:18+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5376,9 +6637,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%8A%9C%E6%B9%96%E7%94%9F%E6%B4%BB%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:18+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5389,9 +6650,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%8A%9C%E6%B9%96%E7%94%9F%E6%B4%BB%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:18+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5402,9 +6663,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%BB%84%E5%B1%B1%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:59+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5415,9 +6676,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%BB%84%E5%B1%B1%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:59+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5428,9 +6689,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%97%A5%E7%85%A7%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:20+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5441,9 +6702,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%97%A5%E7%85%A7%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:21+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5454,9 +6715,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BD%9B%E5%B1%B1%E5%85%AC%E5%85%B1.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5467,9 +6728,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BD%9B%E5%B1%B1%E5%85%AC%E5%85%B1.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:03+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5480,9 +6741,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BD%9B%E5%B1%B1%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:20:39+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.19.109', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221226668/10000100000000060000000002162264_0.smil/01.m3u8?fmt=ts2hls,244,01.m3"
   },
   {
@@ -5493,9 +6754,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BD%9B%E5%B1%B1%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5506,9 +6767,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BD%9B%E5%B1%B1%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5519,9 +6780,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%B9%BF%E4%B8%9C%E7%8F%A0%E6%B1%9F.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:18:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5532,9 +6793,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%B9%BF%E5%B7%9E%E6%96%B0%E9%97%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:03+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5545,9 +6806,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%B9%BF%E5%B7%9E%E6%96%B0%E9%97%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:03+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5558,9 +6819,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%B9%BF%E5%B7%9E%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:03+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5571,9 +6832,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B1%95%E5%A4%B4%E7%BB%8F%E6%B5%8E.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:04+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5584,9 +6845,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B1%95%E5%A4%B4%E7%BB%8F%E6%B5%8E.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:04+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5597,9 +6858,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B1%95%E5%A4%B4%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:03+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5610,9 +6871,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B1%95%E5%A4%B4%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:04+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5623,9 +6884,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%A2%A8%E5%9B%AD.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:06+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5636,9 +6897,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8C%97%E9%83%BD%E5%B8%82.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:10+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5649,9 +6910,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8C%97%E9%83%BD%E5%B8%82.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:10+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5662,9 +6923,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%91%A8%E5%8F%A3%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:08+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5675,9 +6936,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%91%A8%E5%8F%A3%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:08+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5688,9 +6949,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%BC%80%E5%B0%81%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:06+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5701,9 +6962,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%BC%80%E5%B0%81%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:06+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5714,9 +6975,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8D%97%E6%B0%91%E7%94%9F.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:07+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5727,9 +6988,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8D%97%E6%B0%91%E7%94%9F.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:08+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5740,9 +7001,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8D%97%E9%83%BD%E5%B8%82.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:07+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5753,9 +7014,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B2%B3%E5%8D%97%E9%83%BD%E5%B8%82.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:07+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5766,9 +7027,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B4%9B%E9%98%B3%E7%BB%BC%E5%90%88%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:07+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5779,9 +7040,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B4%9B%E9%98%B3%E7%BB%BC%E5%90%88%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:07+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5792,9 +7053,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%8E%E6%BA%90%E7%94%B5%E8%A7%86%E4%B8%80%E5%A5%97.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:05+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5805,9 +7066,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%8E%E6%BA%90%E7%94%B5%E8%A7%86%E4%B8%80%E5%A5%97.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:05+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5818,9 +7079,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%BF%AE%E9%98%B3%E5%85%AC%E5%85%B1%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:55+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5831,9 +7092,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%BF%AE%E9%98%B3%E5%85%AC%E5%85%B1%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:55+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5844,9 +7105,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%84%A6%E4%BD%9C%E7%BB%BC%E5%90%88%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:05+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5857,9 +7118,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%84%A6%E4%BD%9C%E7%BB%BC%E5%90%88%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:06+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5870,9 +7131,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%B9%A4%E5%A3%81%E7%BB%BC%E5%90%88%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:05+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5883,9 +7144,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%B9%A4%E5%A3%81%E7%BB%BC%E5%90%88%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:05+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5896,9 +7157,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%B0%E6%BA%AA%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:56+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5909,9 +7170,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%B0%E6%BA%AA%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:56+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5922,9 +7183,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%B5%8A%E6%B3%97%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:00+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5935,9 +7196,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%B5%8A%E6%B3%97%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:00+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5948,9 +7209,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%96%B0%E6%98%8C%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:56+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5961,9 +7222,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%96%B0%E6%98%8C%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:57+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5974,9 +7235,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%99%AE%E9%99%80%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:59+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -5987,9 +7248,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%99%AE%E9%99%80%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:59+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6000,9 +7261,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%A1%90%E5%BA%90%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:56+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6013,9 +7274,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%A1%90%E5%BA%90%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:56+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6026,9 +7287,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%8D%97%E6%96%87%E6%97%85.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:11+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6039,9 +7300,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%8D%97%E6%96%87%E6%97%85.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:12+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6052,9 +7313,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%8D%97%E6%96%B0%E9%97%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:11+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6065,9 +7326,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%8D%97%E6%96%B0%E9%97%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:11+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6078,9 +7339,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%8D%97%E8%87%AA%E8%B4%B8.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:12+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6091,9 +7352,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B5%B7%E5%8D%97%E8%87%AA%E8%B4%B8.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:12+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6104,9 +7365,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/TVBPearl.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:18:19+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='116.77.33.98', port=44330): Read timed out. (read timeout=15)"
   },
   {
@@ -6117,9 +7378,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BA%91%E6%A2%A6%E7%BB%BC%E5%90%88%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:09+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6130,9 +7391,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BA%91%E6%A2%A6%E7%BB%BC%E5%90%88%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:09+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6143,9 +7404,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BB%99%E6%A1%83%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:09+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6156,9 +7417,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BB%99%E6%A1%83%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:09+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6169,9 +7430,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BF%9D%E5%BA%B7%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:09+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6182,9 +7443,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8C%97%E5%9E%84%E4%B8%8A.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:18:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6195,9 +7456,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8C%97%E5%BD%B1%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:18:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6208,9 +7469,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8C%97%E6%95%99%E8%82%B2.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:18:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6221,9 +7482,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8C%97%E7%94%9F%E6%B4%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:18:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6234,9 +7495,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8C%97%E7%BB%8F%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:18:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6247,9 +7508,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8C%97%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:18:02+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6260,9 +7521,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%8D%86%E9%97%A8%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:19+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6273,9 +7534,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%8D%86%E9%97%A8%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:19+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6286,9 +7547,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E5%9B%BD%E9%99%85.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:15+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6299,9 +7560,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E5%9B%BD%E9%99%85.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:15+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6312,9 +7573,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E5%A8%B1%E4%B9%90.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:16+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6325,9 +7586,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E7%88%B1%E6%99%9A.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:15+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6338,9 +7599,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E7%94%B5%E5%BD%B1.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:15+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6351,9 +7612,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E7%94%B5%E5%BD%B1.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:15+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6364,9 +7625,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E7%94%B5%E8%A7%86%E5%89%A7.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:14+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6377,9 +7638,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E7%94%B5%E8%A7%86%E5%89%A7.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:14+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6390,9 +7651,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E7%BB%8F%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:16+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6403,9 +7664,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E7%BB%8F%E8%A7%86.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:16+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6416,9 +7677,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B9%96%E5%8D%97%E9%83%BD%E5%B8%82.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:14+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6429,9 +7690,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%9B%8A%E9%98%B3%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:17+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6442,9 +7703,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%9B%8A%E9%98%B3%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:17+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6455,9 +7716,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%A1%A1%E9%98%B3%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:13+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6468,9 +7729,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%A1%A1%E9%98%B3%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:13+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6481,9 +7742,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%87%91%E9%B9%B0%E7%BA%AA%E5%AE%9E.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "failed",
     "checked_at": "2026-12-21T13:19:09+00:00",
     "http_status": 0,
-    "status": "failed",
     "note": "HTTPConnectionPool(host='120.87.19.109', port=80): Max retries exceeded with url: /PLTV/88888973/224/3221225755/10000100000000060000000000334608_0.smil/01.m3u8?fmt=ts2hls,244,01.m3"
   },
   {
@@ -6494,9 +7755,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%87%91%E9%B9%B0%E7%BA%AA%E5%AE%9E.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:16+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6507,9 +7768,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%95%BF%E6%B2%99%E6%94%BF%E6%B3%95%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:13+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6520,9 +7781,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%95%BF%E6%B2%99%E6%94%BF%E6%B3%95%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:14+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6533,9 +7794,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%95%BF%E6%B2%99%E6%96%B0%E9%97%BB%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:13+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6546,9 +7807,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%95%BF%E6%B2%99%E6%96%B0%E9%97%BB%E9%A2%91%E9%81%93.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:13+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6559,9 +7820,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%99%8B%E6%B1%9F%E7%94%B5%E8%A7%86%E5%8F%B0.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:21+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6572,9 +7833,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%99%8B%E6%B1%9F%E7%94%B5%E8%A7%86%E5%8F%B0.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:21+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6585,9 +7846,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%BC%B3%E5%B7%9E%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:54+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6598,9 +7859,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%BC%B3%E5%B7%9E%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:54+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6611,9 +7872,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%BC%B3%E6%B5%A6%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:55+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6624,9 +7885,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%BC%B3%E6%B5%A6%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:21:55+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6637,9 +7898,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%9F%B3%E7%8B%AE%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:18+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6650,9 +7911,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%A6%8F%E5%BB%BA%E5%B0%91%E5%84%BF.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:00+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6663,9 +7924,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%A6%8F%E5%BB%BA%E5%B0%91%E5%84%BF.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:01+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6676,9 +7937,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%A6%8F%E5%BB%BA%E6%96%B0%E9%97%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:01+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6689,9 +7950,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%A6%8F%E5%BB%BA%E6%96%B0%E9%97%BB.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:01+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6702,9 +7963,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%A6%8F%E5%BB%BA%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:01+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6715,9 +7976,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%A6%8F%E5%BB%BA%E7%BB%BC%E5%90%88.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:22:01+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6728,9 +7989,9 @@
     "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E8%BE%BD%E5%AE%81%E5%8C%97%E6%96%B9.png",
     "cdn": "other",
     "source": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "status": "unconfirmed",
     "checked_at": "2026-12-21T13:19:01+00:00",
     "http_status": 200,
-    "status": "unconfirmed",
     "note": "Response received; manifest signature not detected."
   },
   {
@@ -6916,6 +8177,32 @@
     "note": "HTTPConnectionPool(host='103.130.141.67', port=81): Max retries exceeded with url: /live/37/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='103.130.141.67', port"
   },
   {
+    "name": "المصرية ⚠️",
+    "url": "http://185.9.2.18/chid_247/index.m3u8",
+    "group": "🇪🇬 قنوات مصر",
+    "country": "",
+    "logo": "https://i.ibb.co/Kx7wmXCQ/almasriya.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/arabic_all.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T10:41:48+00:00",
+    "http_status": 404,
+    "note": "HTTP 404"
+  },
+  {
+    "name": "المغربية ⚠️",
+    "url": "http://185.9.2.18/chid_205/index.m3u8",
+    "group": "🇲🇦 قنوات المغرب العربي",
+    "country": "",
+    "logo": "https://i.imgur.com/7GaahYh.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/arabic_all.m3u",
+    "checked_at": "2026-12-21T16:10:39+00:00",
+    "http_status": 404,
+    "status": "failed",
+    "note": "HTTP 404"
+  },
+  {
     "name": "BGTV HD | TH Bắc Giang",
     "url": "http://103.90.220.236/bgtvlive/tv1live.m3u8",
     "group": "🇻🇳| Địa phương",
@@ -6966,6 +8253,19 @@
     "checked_at": "2026-12-21T06:31:34+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='113.163.216.23', port=1935): Max retries exceeded with url: /live/tv2.stream/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='113.163.216"
+  },
+  {
+    "name": "BTV HD | TH Bình Thuận",
+    "url": "http://202.43.109.144:1935/thbttv/bttv/chunklist.m3u8",
+    "group": "🇻🇳| Địa phương",
+    "country": "",
+    "logo": "https://cdn.hqth.me/logo/thumbs/124.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:14:31+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.144', port=1935): Max retries exceeded with url: /thbttv/bttv/chunklist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43.109.144"
   },
   {
     "name": "DRT HD | TH Đắk Lắk",
@@ -7044,6 +8344,19 @@
     "checked_at": "2026-12-21T06:29:44+00:00",
     "http_status": 404,
     "note": "HTTP 404"
+  },
+  {
+    "name": "NTV HD | TH Ninh Thuận",
+    "url": "http://202.43.109.142:1935/NTV/ntvtv/chunklist.m3u8",
+    "group": "🇻🇳| Địa phương",
+    "country": "",
+    "logo": "https://cdn.hqth.me/logo/thumbs/162.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:12:46+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.142', port=1935): Max retries exceeded with url: /NTV/ntvtv/chunklist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43.109.142',"
   },
   {
     "name": "QRTV HD | TH Quảng Trị",
@@ -7150,6 +8463,71 @@
     "note": "HTTPConnectionPool(host='118.69.169.41', port=1935): Max retries exceeded with url: /THDT/thdttv/chunklist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='118.69.169.41',"
   },
   {
+    "name": "THĐT2 | TH Đồng Tháp",
+    "url": "http://202.43.109.145:1935/thdt2/thdt2/chunklist.m3u8",
+    "group": "🇻🇳| Địa phương",
+    "country": "",
+    "logo": "https://cdn.hqth.me/logo/thumbs/137.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:15:01+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.145', port=1935): Max retries exceeded with url: /thdt2/thdt2/chunklist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43.109.145"
+  },
+  {
+    "name": "TTV11 HD | TH Tây Ninh",
+    "url": "http://202.43.109.142:1935/ttv11/tntv/playlist.m3u8",
+    "group": "🇻🇳| Địa phương",
+    "country": "",
+    "logo": "https://cdn.hqth.me/logo/thumbs/174.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:14:01+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.142', port=1935): Max retries exceeded with url: /ttv11/tntv/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43.109.142',"
+  },
+  {
+    "name": "🇮🇩 JTV Kediri [Not 24/7]",
+    "url": "http://122.248.43.242:1935/JTVKEDIRI/_definst_/myStream/playlist.m3u8",
+    "group": "🌐 قنوات عالمية",
+    "country": "",
+    "logo": "https://i.imgur.com/mIDWIQk.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/global_all.m3u",
+    "status": "failed",
+    "checked_at": "2026-12-21T07:23:05+00:00",
+    "http_status": 404,
+    "note": "HTTP 404"
+  },
+  {
+    "name": "天元围棋",
+    "url": "http://204.12.221.218:8181/3m1080p/gztywq.m3u8",
+    "group": "🏀体育频道",
+    "country": "",
+    "logo": "https://www.xn--rgv465a.top/tvlogo/天元围棋.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/goplay-source/IPTV-tools/main/channel.m3u",
+    "checked_at": "2026-12-21T16:19:33+00:00",
+    "http_status": 200,
+    "status": "unconfirmed",
+    "note": "Response received; manifest signature not detected."
+  },
+  {
+    "name": "CETV-3",
+    "url": "http://198.204.228.26/live/cetv3.m3u8",
+    "group": "📺央视频道",
+    "country": "",
+    "logo": "https://www.xn--rgv465a.top/tvlogo/CETV-3.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/goplay-source/IPTV-tools/main/channel.m3u",
+    "checked_at": "2026-12-21T16:12:37+00:00",
+    "http_status": 200,
+    "status": "unconfirmed",
+    "note": "Response received; manifest signature not detected."
+  },
+  {
     "name": "Bà Rịa Vũng Tàu",
     "url": "http://113.163.216.23:1935/live/radio1.sdp_audio/playlist.m3u8",
     "group": "📻| Radio",
@@ -7161,6 +8539,19 @@
     "checked_at": "2026-12-21T06:31:18+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='113.163.216.23', port=1935): Max retries exceeded with url: /live/radio1.sdp_audio/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='113.1"
+  },
+  {
+    "name": "Bình Thuận",
+    "url": "http://202.43.109.142:1935/thbtradio/btradio/chunklist.m3u8",
+    "group": "📻| Radio",
+    "country": "",
+    "logo": "https://cdn.hqth.me/logo/thumbs/124.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:13:31+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.142', port=1935): Max retries exceeded with url: /thbtradio/btradio/chunklist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43.1"
   },
   {
     "name": "Bắc Giang",
@@ -7241,6 +8632,19 @@
     "note": "HTTP 404"
   },
   {
+    "name": "Khánh Hòa",
+    "url": "http://210.245.20.94/hls/radio.m3u8",
+    "group": "📻| Radio",
+    "country": "",
+    "logo": "https://cdn.hqth.me/logo/thumbs/150.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:22:05+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='210.245.20.94', port=80): Max retries exceeded with url: /hls/radio.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='210.245.20.94', port=80) at 0"
+  },
+  {
     "name": "Lâm Đồng",
     "url": "http://118.107.85.4:1935/radio/lamdong_aac/playlist.m3u8",
     "group": "📻| Radio",
@@ -7278,6 +8682,19 @@
     "checked_at": "2026-12-21T06:29:44+00:00",
     "http_status": 404,
     "note": "HTTP 404"
+  },
+  {
+    "name": "Ninh Thuận",
+    "url": "http://202.43.109.142:1935/NTVR/ntvradio/playlist.m3u8",
+    "group": "📻| Radio",
+    "country": "",
+    "logo": "https://quantri.ninhthuantv.vn/wp-content/uploads/2021/12/5.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:13:01+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.142', port=1935): Max retries exceeded with url: /NTVR/ntvradio/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43.109.14"
   },
   {
     "name": "Phú Yên",
@@ -7371,6 +8788,32 @@
     "note": "HTTP 404"
   },
   {
+    "name": "Trà Vinh",
+    "url": "http://202.43.109.144:1935/TV/tvaudio/playlist.m3u8",
+    "group": "📻| Radio",
+    "country": "",
+    "logo": "https://quantri.travinhtv.vn/wp-content/uploads/2022/03/HINH-NEN-WEB-RADIO.jpg",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:14:16+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.144', port=1935): Max retries exceeded with url: /TV/tvaudio/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43.109.144',"
+  },
+  {
+    "name": "Tây Ninh",
+    "url": "http://202.43.109.142:1935/radio11/tnradio/chunklist.m3u8",
+    "group": "📻| Radio",
+    "country": "",
+    "logo": "https://cdn.hqth.me/logo/thumbs/174.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:13:16+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.142', port=1935): Max retries exceeded with url: /radio11/tnradio/chunklist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43.109"
+  },
+  {
     "name": "Đồng Nai",
     "url": "http://118.107.85.5:1935/radio/dongnai_aac/playlist.m3u8",
     "group": "📻| Radio",
@@ -7382,5 +8825,18 @@
     "checked_at": "2026-12-21T07:20:20+00:00",
     "http_status": 0,
     "note": "HTTPConnectionPool(host='118.107.85.5', port=1935): Max retries exceeded with url: /radio/dongnai_aac/playlist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='118.107.85."
+  },
+  {
+    "name": "Đồng Tháp",
+    "url": "http://202.43.109.144:1935/thdtradio/thdtradio/chunklist.m3u8",
+    "group": "📻| Radio",
+    "country": "",
+    "logo": "http://www.thdt.vn/wp-content/uploads/2018/11/logo2-1.png",
+    "cdn": "other",
+    "source": "https://raw.githubusercontent.com/PHONGPK1/phongpk1/main/README.md",
+    "checked_at": "2026-12-21T16:14:46+00:00",
+    "http_status": 0,
+    "status": "failed",
+    "note": "HTTPConnectionPool(host='202.43.109.144', port=1935): Max retries exceeded with url: /thdtradio/thdtradio/chunklist.m3u8 (Caused by ConnectTimeoutError(<HTTPConnection(host='202.43"
   }
 ]
