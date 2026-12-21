@@ -1267,6 +1267,10 @@ http://213.91.179.28:8000/play/a066
 http://213.91.179.28:8000/play/a06i
 #EXTINF:-1 group-title="English / Movies" tvg-id="asianet movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="68.0" tvg-latency="169" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Asianet Movies (396p)
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/chunklist_b1928000.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cinemaraton" tvg-quality="SD" tvg-role="primary" tvg-type="media" tvg-score="66.0" tvg-latency="317" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CineMaraton (480p)
+https://live.colatvromania.com/cinemaraton/manifest
+#EXTINF:-1 group-title="English / Movies" tvg-id="film mania romania" tvg-quality="SD" tvg-role="primary" tvg-type="media" tvg-score="66.0" tvg-latency="318" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Film Mania Romania (480p)
+https://live.colatvromania.com/filmmania/manifest
 #EXTINF:-1 group-title="English / Movies" tvg-id="anmol cinema 2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="65.0" tvg-latency="488" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Anmol Cinema 2 (576p)
 http://103.175.73.12:8080/live/257/257_0.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8",Movies!
@@ -3951,6 +3955,8 @@ https://d3svnrf3rmq619.cloudfront.net/krgv-live/smil:krgv-live.smil/playlist.m3u
 https://emisja.btb.j00r.us/iptv/session/1/live.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="btb" tvg-quality="FHD" tvg-role="backup-1" tvg-type="hls" tvg-score="85.8" tvg-latency="1008" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",BTB (1080p)
 https://emisja.btb.j00r.us/iptv/session/1/hls.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinema one" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="185" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cinema One (720p)
+http://edge02.cdn.omxx.net/live/ar/ae/osn/c1/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="failarmy poland" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="206" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",FailArmy Poland (720p)
 https://bd93cfed.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZhaWxBcm15X0hMUw/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="glory kickboxing poland" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="214" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Glory Kickboxing Poland (720p)
@@ -5529,6 +5535,8 @@ http://cdnua05.hls.tv/643/hls/f62d71219200da4130d13b21d23fb23c/4790/stream.m3u8
 http://cdnua05.hls.tv/645/hls/f62d71219200da4130d13b21d23fb23c/4791/stream.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ショップチャンネル" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="569" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",ショップチャンネル
 https://stream3.shopch.jp/HLS/master.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinelatino" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.0" tvg-latency="134" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CineLatino (720p)
+http://168.196.127.137:6001/play/a08o/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="000" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="86.8" tvg-latency="244" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/000_1080p.ts",000
 https://cdn.vidiyo.com/slate/brand-v8/000_1080p.ts
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="001" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="86.8" tvg-latency="148" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/001_1080p.ts",001
@@ -5747,6 +5755,8 @@ https://dzkyvlfyge.fdc.ercdn.net/boauvytocq/PeaceTvBangla/tracks-v1a1/2026/12/14
 https://dzkyvlfyge.fdc.ercdn.net/boauvytocq/PeaceTvBangla/tracks-v1a1/2026/12/14/10/17/20-06000.ts?sid=gpIWpxn0ok6Vbh9cbQxPXg&bvr_flags=1&bvr_ch=PeaceTvBangla&bvr_bw=6200000
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="20 06000" tvg-quality="STD" tvg-role="backup-2" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://dzkyvlfyge.fdc.ercdn.net/boauvytocq/PeaceTvBangla/tracks-v3a1/2026/12/12/06/45/20-06000.ts?sid=HN5iLBxh8kyuca-nVgE0nQ&bvr_flags=1&bvr_ch=PeaceTvBangla&bvr_bw=1630000",20 06000
 https://dzkyvlfyge.fdc.ercdn.net/boauvytocq/PeaceTvBangla/tracks-v3a1/2026/12/12/06/45/20-06000.ts?sid=HN5iLBxh8kyuca-nVgE0nQ&bvr_flags=1&bvr_ch=PeaceTvBangla&bvr_bw=1630000
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cine ar" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="74.0" tvg-latency="286" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine.Ar (1080p)
+http://200.50.155.180:8010/play/a0h12/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="index 4 18098545" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Index 4 18098545
 https://d2dsoyvkr33m05.cloudfront.net/index_4_18098545.ts?m=1688380915
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="livestream2num10478" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Livestream2num10478
@@ -5791,6 +5801,8 @@ https://d1rc86nwwc9fag.cloudfront.net/260723/smil:zeebangla.smil/media-u5atc2g2q
 https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-38-s0q3576v1-v1-a1.ts
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="segment 80 s0q3576v1 v1 a1" tvg-quality="STD" tvg-role="backup-1" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-80-s0q3576v1-v1-a1.ts",Segment 80 S0q3576v1 V1 A1
 https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-80-s0q3576v1-v1-a1.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cine classic" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="67.0" tvg-latency="1362" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine+ Classic (1080p)
+https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1398934027
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="dank r di" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="66.8" tvg-latency="17186" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Dankó Rádió
 https://icast.connectmedia.hu/4747/mr7.aac
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="newstalk" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="66.8" tvg-latency="8048" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Newstalk
@@ -9501,15 +9513,3 @@ http://serv24.vintera.tv:8081/vetta/vetta_office/playlist.m3u8
 https://stream.smotrim.ru/hls/moscow_24/playlist.m3u8?entity=channel&id=76&sign=e8e1bc15ce94ee7718ef8948500e5d21
 #EXTINF:-1 group-title="India" tvg-id="24" tvg-quality="STD" tvg-role="backup-5" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://live-vestinn.cdnvideo.ru/vestinn/nn24-khl/playlist.m3u8",Нижний Новгород 24
 https://live-vestinn.cdnvideo.ru/vestinn/nn24-khl/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="cinemaraton" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="66.0" tvg-latency="317" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CineMaraton (480p)
-https://live.colatvromania.com/cinemaraton/manifest
-#EXTINF:-1 group-title="English / Movies" tvg-id="film mania romania" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="66.0" tvg-latency="318" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Film Mania Romania (480p)
-https://live.colatvromania.com/filmmania/manifest
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinema one" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="185" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cinema One (720p)
-http://edge02.cdn.omxx.net/live/ar/ae/osn/c1/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinelatino" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.0" tvg-latency="134" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CineLatino (720p)
-http://168.196.127.137:6001/play/a08o/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="cine ar" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="74.0" tvg-latency="286" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine.Ar (1080p)
-http://200.50.155.180:8010/play/a0h12/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="cine classic" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="67.0" tvg-latency="1362" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine+ Classic (1080p)
-https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1398934027

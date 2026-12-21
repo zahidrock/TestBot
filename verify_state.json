@@ -1,7 +1,7 @@
 {
-  "cursor": 1800,
-  "total_verified": 60,
-  "last_batch_at": 1797833393,
+  "cursor": 1950,
+  "total_verified": 0,
+  "last_batch_at": 1797854361,
   "_version": 2,
   "items": {
     "https://mediaserver.abnvideos.com/streams/abnsat.m3u8": {
@@ -12226,9 +12226,9 @@
     },
     "https://xykt-fix.github.io/cinerama_edge01/hls/BOLLYWOOD_RU/Movie009.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_playability:hls_no_playable_segment",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12346,9 +12346,9 @@
     },
     "https://edge01.cdn.omxx.net/live/ru/ru/unit/hollywood_hd/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12356,9 +12356,9 @@
     },
     "https://46.149.191.219:9106/play/a01g": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12366,9 +12366,9 @@
     },
     "https://151.80.18.177:86/Canal+_Family_HD/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12376,9 +12376,9 @@
     },
     "https://edge01.cdn.omxx.net/live/fr/fr/unit/canal_box_office/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12386,9 +12386,9 @@
     },
     "https://live.eac-news.com/CCTV/streams/cctv6.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_523",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12426,9 +12426,9 @@
     },
     "https://103.58.160.157:8278/720-CELESTIALMOVIES/playlist.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12446,9 +12446,9 @@
     },
     "https://39.134.19.68/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226465/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12466,9 +12466,9 @@
     },
     "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(b6)/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_url_validation:ssrf_blocked_private_or_local_host",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12476,9 +12476,9 @@
     },
     "https://live02-seg.msf.cdn.mediaset.net/live/ch-b6/b6-clr.isml/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12556,9 +12556,9 @@
     },
     "https://bantel-cdn1.iptvperu.tv:1935/btnscrtn/cinefamiliar.stream/playlist.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12576,9 +12576,9 @@
     },
     "https://bantel-cdn1.iptvperu.tv:1935/btnscrtn/cinehispano.stream/playlist.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12616,9 +12616,9 @@
     },
     "https://bantel-cdn1.iptvperu.tv:1935/btnscrtn/cinepremium.stream/playlist.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797806946,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12746,9 +12746,9 @@
     },
     "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1398934027": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_accessibility:http_429",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12756,9 +12756,9 @@
     },
     "https://edge01.cdn.omxx.net/live/fr/fr/unit/cine_emotion_hd/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12766,9 +12766,9 @@
     },
     "https://edge01.cdn.omxx.net/live/fr/fr/unit/cine_frisson_hd/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12776,9 +12776,9 @@
     },
     "https://200.50.155.180:8010/play/a0h12/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_playability:hls_no_playable_segment",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12826,9 +12826,9 @@
     },
     "https://168.196.127.137:6001/play/a08o/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_playability:hls_no_playable_segment",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12836,9 +12836,9 @@
     },
     "https://edge01.cdn.omxx.net/live/ar/ae/osn/cinema_1/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12846,9 +12846,9 @@
     },
     "https://edge01.cdn.omxx.net/live/ar/ae/osn/cinema_2/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12856,9 +12856,9 @@
     },
     "https://cdn4.skygo.mn/live/disk1/CinemaTV/DASH-FTA/CinemaTV.mpd": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_playability:dash_xml_error",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12866,9 +12866,9 @@
     },
     "https://flussonic.linkintel.ru/cinema/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12876,9 +12876,9 @@
     },
     "https://live.colatvromania.com/cinemaraton/manifest": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_accessibility:http_429",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12916,9 +12916,9 @@
     },
     "https://rundle.tv/proxy5.php?src=https://cronos.mangora1.cfd/xmas2/usergendxt1v8klq6rnd.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 2,
-      "last_error": "stage_url_validation:non_media_extension",
+      "last_checked_at": 1797854361,
+      "fail_count": 3,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12926,9 +12926,9 @@
     },
     "https://193.33.39.108:9009/play/a024": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12936,9 +12936,9 @@
     },
     "https://streaming.sattvgo.com.br/CINEMAX/playlist.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12956,9 +12956,9 @@
     },
     "https://rundle.tv/proxy5.php?src=https://cronos.mangora1.cfd/xmas1/usergendx27y41s0rnd.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_url_validation:non_media_extension",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12976,9 +12976,9 @@
     },
     "https://tinyurl.com/44efw2rx": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12986,9 +12986,9 @@
     },
     "https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/107/107.mpd": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_playability:dash_xml_error",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -12996,9 +12996,9 @@
     },
     "https://125.227.210.55:1001/VideoInput/play.ts": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13016,9 +13016,9 @@
     },
     "https://193.33.39.108:9023/play/a01b": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13106,9 +13106,9 @@
     },
     "https://cityeden.catcast.tv/content/41333/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_503",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13116,9 +13116,9 @@
     },
     "https://cityeden.catcast.tv/content/38398/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_503",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13126,9 +13126,9 @@
     },
     "https://cityeden.catcast.tv/content/34393/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_503",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13136,9 +13136,9 @@
     },
     "https://cityeden.catcast.tv/content/41327/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_503",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13146,9 +13146,9 @@
     },
     "https://cityeden.catcast.tv/content/45269/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_503",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13156,9 +13156,9 @@
     },
     "https://cityeden.catcast.tv/content/45268/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:host_blocked",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13166,9 +13166,9 @@
     },
     "https://cityeden.catcast.tv/content/34185/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:host_blocked",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13176,9 +13176,9 @@
     },
     "https://cityeden.catcast.tv/content/41331/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:host_blocked",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13186,9 +13186,9 @@
     },
     "https://cityeden.catcast.tv/content/40783/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:host_blocked",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13196,9 +13196,9 @@
     },
     "https://v2.catcast.tv/content/38128/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_503",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13256,9 +13256,9 @@
     },
     "https://live2.rxip.sc96655.com/live/zxs_4000.m3u8?A=&E=&K=&P=&S=&U=": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13296,9 +13296,9 @@
     },
     "https://movies.ctbperth.net.au/hls/stream.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13346,9 +13346,9 @@
     },
     "https://88.212.15.50/live/test_dom_kino/playlist.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_503",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13356,9 +13356,9 @@
     },
     "https://fs.uplink.kz/dom_kino/mono.m3u8?token=onlinetv": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13366,9 +13366,9 @@
     },
     "https://31.148.48.15/Dom_Kino_Premium_HD/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13376,9 +13376,9 @@
     },
     "https://fs.uplink.kz/dom_kino_premium/mono.m3u8?token=onlinetv": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13406,9 +13406,9 @@
     },
     "https://111.59.139.85:11888/tsfile/live/1217_1.m3u8?key=txiptv": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13486,9 +13486,9 @@
     },
     "https://176.118.197.101/Evrokino/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_404",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13496,9 +13496,9 @@
     },
     "https://31.148.48.15/Fan/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Animation;Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13506,9 +13506,9 @@
     },
     "https://31.148.48.15/Feniks_plus_kino/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13546,9 +13546,9 @@
     },
     "https://rundle.tv/proxy5.php?src=https://atlantida1.aquax001.shop/cofyfilm/usergendxn8lzrnd.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_url_validation:non_media_extension",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13556,9 +13556,9 @@
     },
     "https://live.colatvromania.com/filmmania/manifest": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_429",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13566,9 +13566,9 @@
     },
     "https://rundle.tv/proxy5.php?src=https://thor1.syndula001.cfd/df/usergendlg1ks0t2n.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_url_validation:non_media_extension",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13596,9 +13596,9 @@
     },
     "https://s3.ideationtec.live/Filmax/Filmax.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:http_403",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -13606,9 +13606,9 @@
     },
     "https://103.250.28.74:8000/play/a02k/index.m3u8": {
       "status": "failed",
-      "last_checked_at": 1797809086,
-      "fail_count": 1,
-      "last_error": "stage_accessibility:network_unreachable",
+      "last_checked_at": 1797854361,
+      "fail_count": 2,
+      "last_error": "not_evaluated",
       "meta": {
         "group": "Movies",
         "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
@@ -16583,7 +16583,17 @@
         "group": "Sports",
         "name": "Zona DAZN (1080p)"
       }
+    },
+    "https://edge02.cdn.omxx.net/live/ar/ae/osn/c1/index.m3u8": {
+      "status": "failed",
+      "last_checked_at": 1797854361,
+      "fail_count": 1,
+      "last_error": "not_evaluated",
+      "meta": {
+        "group": "Movies",
+        "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      }
     }
   },
-  "total_candidates": 21802
+  "total_candidates": 22148
 }

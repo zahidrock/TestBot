@@ -1,29 +1,29 @@
 # IPTV Historical Performance Dashboard
 
-- **Updated At:** `2026-12-21 10:45:32 UTC` (`1797849932`)
+- **Updated At:** `2026-12-21 11:59:21 UTC` (`1797854361`)
 
 ## Granular Stream & Identity Breakdown
 
 | Metric | Count | Notes / Scope |
 | :--- | :---: | :--- |
-| **Active Streams** | `69` | Current playlist entries |
-| **Unique Primary Channels** | `58` | Distinct primary channels selected |
-| **Unique Channel Identities** | `58` | Distinct canonical channel IDs |
-| **Unique Playable Stream URLs** | `69` | Deduplicated playable stream URLs |
-| **Verified Streams** | `69` | Passed full verification pipeline |
-| **Recently Verified Streams** | `246` | Verified within `24.0h` window |
-| **Temporarily Unavailable Streams** | `22` | Transient errors, timeouts, or backoff |
-| **Permanently Dead Streams** | `18` | Dead / 404 / 410 / malformed streams |
+| **Active Streams** | `68` | Current playlist entries |
+| **Unique Primary Channels** | `57` | Distinct primary channels selected |
+| **Unique Channel Identities** | `57` | Distinct canonical channel IDs |
+| **Unique Playable Stream URLs** | `68` | Deduplicated playable stream URLs |
+| **Verified Streams** | `68` | Passed full verification pipeline |
+| **Recently Verified Streams** | `244` | Verified within `24.0h` window |
+| **Temporarily Unavailable Streams** | `0` | Transient errors, timeouts, or backoff |
+| **Permanently Dead Streams** | `0` | Dead / 404 / 410 / malformed streams |
 | **DRM-Protected Streams** | `0` | Widevine / PlayReady / Sample-AES / CENC |
-| **Authentication-Required Streams** | `13` | Auth / login / token / 401 / 403 required |
+| **Authentication-Required Streams** | `0` | Auth / login / token / 401 / 403 required |
 
 ## FAST Premium-Brand Verification Audit
 - **Verified FAST Premium-Brand Streams:** `26`
 - **Verification Criteria:** Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list
-- **Last Verified Timestamp:** `2026-12-21 10:45:32 UTC`
+- **Last Verified Timestamp:** `2026-12-21 11:59:21 UTC`
 
 ## Rolling Window Averages
-- **7-Day Avg Active Channels:** `970.3` (15 runs)
+- **7-Day Avg Active Channels:** `815.1` (14 runs)
 - **30-Day Avg Active Channels:** `614.8` (29 runs)
 - **90-Day Avg Active Channels:** `614.8` (29 runs)
 
@@ -47,8 +47,8 @@
 - **Mono**: `89.7%` uptime, recoveries=`5`
 
 ## Top Performing Sources
-- `https://iptv-org.github.io/iptv/categories/sports.m3u` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`24`, reliability=`62.5%`, active_days=`1.21`
-- `https://iptv-org.github.io/iptv/categories/movies.m3u` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`12`, reliability=`71.4%`, active_days=`1.25`
+- `https://iptv-org.github.io/iptv/categories/sports.m3u` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`24`, reliability=`62.5%`, active_days=`1.26`
+- `https://iptv-org.github.io/iptv/categories/movies.m3u` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`6`, reliability=`71.4%`, active_days=`1.3`
 - `https://livestream.telvue.com/riflecmttv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`3`, reliability=`100.0%`, active_days=`0.0`
 - `https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`2`, reliability=`78.6%`, active_days=`3.46`
 - `https://30a-tv.com/feeds/vidaa/golf.m3u8` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`1`, reliability=`100.0%`, active_days=`2.79`
