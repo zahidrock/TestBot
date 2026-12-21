@@ -1,71 +1,71 @@
 {
-  "updated_at": 1797809086,
-  "updated_at_utc": "2026-12-20 23:24:46 UTC",
+  "updated_at": 1797825639,
+  "updated_at_utc": "2026-12-21 04:00:39 UTC",
   "stream_metrics": {
-    "updated_at_epoch": 1797809086,
-    "updated_at_utc": "2026-12-20 23:24:46 UTC",
-    "active_streams": 179,
-    "unique_primary_channels": 173,
-    "unique_channel_identities": 173,
-    "unique_playable_stream_urls": 179,
-    "verified_streams": 179,
+    "updated_at_epoch": 1797825639,
+    "updated_at_utc": "2026-12-21 04:00:39 UTC",
+    "active_streams": 169,
+    "unique_primary_channels": 164,
+    "unique_channel_identities": 164,
+    "unique_playable_stream_urls": 169,
+    "verified_streams": 169,
     "recently_verified_streams": 472,
     "recently_verified_window_hours": 24.0,
-    "temporarily_unavailable_streams": 35,
-    "permanently_dead_streams": 7,
+    "temporarily_unavailable_streams": 0,
+    "permanently_dead_streams": 0,
     "drm_protected_streams": 0,
-    "auth_required_streams": 13,
+    "auth_required_streams": 0,
     "fast_premium_brand_streams": {
       "verified_count": 27,
       "verification_criteria": "Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list",
-      "verified_at_epoch": 1797809086,
-      "verified_at_utc": "2026-12-20 23:24:46 UTC"
+      "verified_at_epoch": 1797825639,
+      "verified_at_utc": "2026-12-21 04:00:39 UTC"
     }
   },
   "windows": {
     "7d": {
       "window_days": 7,
-      "runs_recorded": 13,
-      "avg_active_channels": 1113.9,
+      "runs_recorded": 14,
+      "avg_active_channels": 1046.1,
       "top_reliable_channels": [
         {
           "canonical_key": "0",
           "name": "0",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "chunks",
           "name": "Chunks",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "index",
           "name": "Index",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "mono",
           "name": "Mono",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "1",
           "name": "Россия 1",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         }
       ],
@@ -73,184 +73,184 @@
         {
           "canonical_key": "9xm",
           "name": "9XM",
-          "uptime_pct": 76.9,
+          "uptime_pct": 71.4,
           "active_runs": 10,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "dd",
           "name": "DD Bangla",
-          "uptime_pct": 76.9,
+          "uptime_pct": 71.4,
           "active_runs": 10,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "sangeet",
           "name": "Sangeet Bangla",
-          "uptime_pct": 76.9,
+          "uptime_pct": 71.4,
           "active_runs": 10,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "playlist",
           "name": "Playlist",
-          "uptime_pct": 84.6,
+          "uptime_pct": 78.6,
           "active_runs": 11,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "zee",
           "name": "Zee Bangla (Backup 1)",
-          "uptime_pct": 84.6,
+          "uptime_pct": 78.6,
           "active_runs": 11,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "0",
           "name": "0",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "1",
           "name": "Россия 1",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "chunks",
           "name": "Chunks",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "index",
           "name": "Index",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "mono",
           "name": "Mono",
-          "uptime_pct": 100.0,
+          "uptime_pct": 92.9,
           "active_runs": 13,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 5
         },
         {
           "canonical_key": "dhoom music",
           "name": "Dhoom Music",
-          "uptime_pct": 69.2,
+          "uptime_pct": 64.3,
           "active_runs": 9,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 4
         },
         {
           "canonical_key": "rupasi",
           "name": "Rupasi Bangla",
-          "uptime_pct": 69.2,
+          "uptime_pct": 64.3,
           "active_runs": 9,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 4
         },
         {
           "canonical_key": "star jalsha",
           "name": "Jalsha Bangla BD",
-          "uptime_pct": 69.2,
+          "uptime_pct": 64.3,
           "active_runs": 9,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 4
         },
         {
           "canonical_key": "espntheocho",
           "name": "Espntheocho",
-          "uptime_pct": 76.9,
+          "uptime_pct": 71.4,
           "active_runs": 10,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 4
         },
         {
           "canonical_key": "cartoon network",
           "name": "Cartoon Network",
-          "uptime_pct": 84.6,
+          "uptime_pct": 78.6,
           "active_runs": 11,
-          "total_runs": 13,
+          "total_runs": 14,
           "recovery_count": 4
         }
       ]
     },
     "30d": {
       "window_days": 30,
-      "runs_recorded": 26,
-      "avg_active_channels": 671.9,
+      "runs_recorded": 27,
+      "avg_active_channels": 653.1,
       "top_reliable_channels": [
         {
           "canonical_key": "0",
           "name": "0",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "chunks",
           "name": "Chunks",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "index",
           "name": "Index",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "mono",
           "name": "Mono",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "1",
           "name": "Россия 1",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "playlist",
           "name": "Playlist",
-          "uptime_pct": 92.3,
+          "uptime_pct": 88.9,
           "active_runs": 24,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "2",
           "name": "2",
-          "uptime_pct": 88.5,
+          "uptime_pct": 85.2,
           "active_runs": 23,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 2
         }
       ],
@@ -258,184 +258,184 @@
         {
           "canonical_key": "9xm",
           "name": "9XM",
-          "uptime_pct": 46.2,
+          "uptime_pct": 44.4,
           "active_runs": 12,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "dd",
           "name": "DD Bangla",
-          "uptime_pct": 46.2,
+          "uptime_pct": 44.4,
           "active_runs": 12,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "sangeet",
           "name": "Sangeet Bangla",
-          "uptime_pct": 46.2,
+          "uptime_pct": 44.4,
           "active_runs": 12,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "zee",
           "name": "Zee Bangla (Backup 1)",
-          "uptime_pct": 50.0,
+          "uptime_pct": 48.1,
           "active_runs": 13,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "playlist",
           "name": "Playlist",
-          "uptime_pct": 92.3,
+          "uptime_pct": 88.9,
           "active_runs": 24,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "0",
           "name": "0",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "1",
           "name": "Россия 1",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "chunks",
           "name": "Chunks",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "index",
           "name": "Index",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "mono",
           "name": "Mono",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "dhoom music",
           "name": "Dhoom Music",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         },
         {
           "canonical_key": "rupasi",
           "name": "Rupasi Bangla",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         },
         {
           "canonical_key": "star jalsha",
           "name": "Jalsha Bangla BD",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         },
         {
           "canonical_key": "cartoon network",
           "name": "Cartoon Network",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         },
         {
           "canonical_key": "maverick black cinema",
           "name": "Maverick Black Cinema",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         }
       ]
     },
     "90d": {
       "window_days": 90,
-      "runs_recorded": 26,
-      "avg_active_channels": 671.9,
+      "runs_recorded": 27,
+      "avg_active_channels": 653.1,
       "top_reliable_channels": [
         {
           "canonical_key": "0",
           "name": "0",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "chunks",
           "name": "Chunks",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "index",
           "name": "Index",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "mono",
           "name": "Mono",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "1",
           "name": "Россия 1",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "playlist",
           "name": "Playlist",
-          "uptime_pct": 92.3,
+          "uptime_pct": 88.9,
           "active_runs": 24,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "2",
           "name": "2",
-          "uptime_pct": 88.5,
+          "uptime_pct": 85.2,
           "active_runs": 23,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 2
         }
       ],
@@ -443,121 +443,121 @@
         {
           "canonical_key": "9xm",
           "name": "9XM",
-          "uptime_pct": 46.2,
+          "uptime_pct": 44.4,
           "active_runs": 12,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "dd",
           "name": "DD Bangla",
-          "uptime_pct": 46.2,
+          "uptime_pct": 44.4,
           "active_runs": 12,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "sangeet",
           "name": "Sangeet Bangla",
-          "uptime_pct": 46.2,
+          "uptime_pct": 44.4,
           "active_runs": 12,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "zee",
           "name": "Zee Bangla (Backup 1)",
-          "uptime_pct": 50.0,
+          "uptime_pct": 48.1,
           "active_runs": 13,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "playlist",
           "name": "Playlist",
-          "uptime_pct": 92.3,
+          "uptime_pct": 88.9,
           "active_runs": 24,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "0",
           "name": "0",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "1",
           "name": "Россия 1",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "chunks",
           "name": "Chunks",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "index",
           "name": "Index",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "mono",
           "name": "Mono",
-          "uptime_pct": 100.0,
+          "uptime_pct": 96.3,
           "active_runs": 26,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 5
         },
         {
           "canonical_key": "dhoom music",
           "name": "Dhoom Music",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         },
         {
           "canonical_key": "rupasi",
           "name": "Rupasi Bangla",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         },
         {
           "canonical_key": "star jalsha",
           "name": "Jalsha Bangla BD",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         },
         {
           "canonical_key": "cartoon network",
           "name": "Cartoon Network",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         },
         {
           "canonical_key": "maverick black cinema",
           "name": "Maverick Black Cinema",
-          "uptime_pct": 42.3,
+          "uptime_pct": 40.7,
           "active_runs": 11,
-          "total_runs": 26,
+          "total_runs": 27,
           "recovery_count": 4
         }
       ]
@@ -566,10 +566,10 @@
   "top_performing_sources": [
     {
       "source_url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
-      "active_channels": 93,
-      "dead_channels": 685,
-      "active_days": 0.78,
-      "reliability_pct": 50.0,
+      "active_channels": 29,
+      "dead_channels": 759,
+      "active_days": 0.97,
+      "reliability_pct": 60.0,
       "new_channels_found": 72
     },
     {
