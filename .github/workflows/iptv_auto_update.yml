@@ -91,6 +91,15 @@ jobs:
           echo "event=$EVENT mode=$MODE schedule='$SCHED' -> run_update=$RUN_UPDATE"
           echo "run_update=$RUN_UPDATE" >> "$GITHUB_OUTPUT"
 
+      - name: Restore Universal CDN learning database
+        uses: actions/cache@v4
+        with:
+          path: cloudfront_discovery/cloudfront_learning.db
+          key: universal-cdn-learning-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            universal-cdn-learning-${{ github.ref_name }}-
+            universal-cdn-learning-
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -102,6 +111,12 @@ jobs:
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
           fi
+          python -m pip install requests pytest
+
+      - name: Run Python syntax and regression tests
+        run: |-
+          python -m compileall -q auto_update.py aynaott_scraper.py merge_aynaott_into_imported.py discover_sources.py script_analyzer_builder.py synthesized_channel_scraper.py universal_cdn_discovery.py prune_playlist.py scripts tests
+          python -m pytest -q tests
 
       - name: Check GitHub API quota and set discovery intensity
         id: quota
@@ -205,14 +220,26 @@ jobs:
               print("Note: synthesized_verified_streams.txt not found.")
           PY
 
-      - name: Run AynaOTT single-file discovery and merge (best-effort)
+      - name: Run AynaOTT scraper and merge into imported playlist
+        id: aynaott
         continue-on-error: true
+        timeout-minutes: 15
         run: |-
-          if [ -f aynaott_single_discovery.py ]; then
-            python aynaott_single_discovery.py
-          else
-            echo "aynaott_single_discovery.py not found; skipping AynaOTT discovery."
-          fi
+          set -euo pipefail
+          test -f aynaott_scraper.py
+          test -f merge_aynaott_into_imported.py
+          python aynaott_scraper.py
+          python merge_aynaott_into_imported.py
+
+      - name: Run Universal CDN Discovery (best-effort)
+        id: universal_cdn
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |-
+          test -f universal_cdn_discovery.py
+          python universal_cdn_discovery.py
 
       - name: Checkpoint SQLite databases and package scraper-learning state
         run: |-
@@ -227,13 +254,15 @@ jobs:
 
           db_files = []
           for pat in ("*.db", "*.sqlite", "*.sqlite3"):
-              db_files.extend(glob.glob(pat))
+              db_files.extend(Path(".").glob(pat))
+          cloudfront_db = Path("cloudfront_discovery/cloudfront_learning.db")
+          if cloudfront_db.exists():
+              db_files.append(cloudfront_db)
+          db_files = [p for p in set(db_files) if p.is_file()]
 
-          for db_str in sorted(set(db_files)):
-              src_db = Path(db_str)
-              if not src_db.is_file():
-                  continue
-              dst_db = stage_dir / src_db.name
+          for src_db in sorted(db_files):
+              dst_db = stage_dir / src_db
+              dst_db.parent.mkdir(parents=True, exist_ok=True)
               try:
                   src_conn = sqlite3.connect(str(src_db))
                   src_conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
@@ -249,6 +278,13 @@ jobs:
           state_files = [
               "output/aynaott_live.m3u",
               "output/aynaott_live.json",
+              "cloudfront_discovery/cloudfront_channels.json",
+              "cloudfront_discovery/cloudfront_working.json",
+              "cloudfront_discovery/cloudfront_failed.json",
+              "cloudfront_discovery/cloudfront_domains.json",
+              "cloudfront_discovery/cloudfront_sources.json",
+              "cloudfront_discovery/cloudfront_stats.json",
+              "cloudfront_discovery/cloudfront_channels.m3u",
               "discovered_sources.json",
               "discovered_imported.m3u",
               "synthesized_verified_streams.txt",
@@ -312,7 +348,7 @@ jobs:
           fi
           git merge --abort 2>/dev/null || true
 
-          for f in output/aynaott_live.m3u output/aynaott_live.json discovered_imported.m3u synthesized_verified_streams.txt mined_scraper_patterns.json domain_headers.json; do
+          for f in output/aynaott_live.m3u output/aynaott_live.json discovered_imported.m3u synthesized_verified_streams.txt mined_scraper_patterns.json domain_headers.json cloudfront_discovery/cloudfront_channels.json cloudfront_discovery/cloudfront_working.json cloudfront_discovery/cloudfront_failed.json cloudfront_discovery/cloudfront_domains.json cloudfront_discovery/cloudfront_sources.json cloudfront_discovery/cloudfront_stats.json cloudfront_discovery/cloudfront_channels.m3u; do
             [ -e "$f" ] && git add -f -- "$f"
           done
 
@@ -409,7 +445,7 @@ jobs:
               shutil.rmtree(extract_dir)
           extract_dir.mkdir(parents=True, exist_ok=True)
           with tarfile.open(bundle_path, "r:gz") as tar:
-              tar.extractall(path=extract_dir)
+              tar.extractall(path=extract_dir, filter="data")
           state_src = extract_dir / "state"
           if state_src.exists():
               restored = 0
@@ -575,6 +611,10 @@ jobs:
 
           targets=(
             output/aynaott_live.m3u output/aynaott_live.json
+            cloudfront_discovery/cloudfront_channels.json cloudfront_discovery/cloudfront_working.json
+            cloudfront_discovery/cloudfront_failed.json cloudfront_discovery/cloudfront_domains.json
+            cloudfront_discovery/cloudfront_sources.json cloudfront_discovery/cloudfront_stats.json
+            cloudfront_discovery/cloudfront_channels.m3u
             playlist.m3u playlist.last_good.m3u custom_playlist.m3u bd_all_ott_playlist.m3u
             discovered_imported.m3u synthesized_verified_streams.txt
             mined_scraper_patterns.json domain_headers.json
@@ -677,15 +717,18 @@ jobs:
               shutil.rmtree(extract_dir)
           extract_dir.mkdir(parents=True, exist_ok=True)
           with tarfile.open(bundle_path, "r:gz") as tar:
-              tar.extractall(path=extract_dir)
+              tar.extractall(path=extract_dir, filter="data")
           state_src = extract_dir / "state"
           if state_src.exists():
               restored = 0
-              for item in state_src.iterdir():
+              for item in state_src.rglob("*"):
                   if item.is_file():
-                      shutil.copy2(item, Path(item.name))
+                      relative = item.relative_to(state_src)
+                      destination = Path(relative)
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(item, destination)
                       restored += 1
-                      print(f"Restored: {item.name}")
+                      print(f"Restored: {relative}")
               print(f"Restored {restored} file(s).")
           shutil.rmtree(extract_dir, ignore_errors=True)
           PY
@@ -740,7 +783,7 @@ jobs:
           fi
           git merge --abort 2>/dev/null || true
 
-          for f in dashboard.md synthesized_verified_streams.txt custom_playlist.m3u bd_all_ott_playlist.m3u; do
+          for f in dashboard.md synthesized_verified_streams.txt custom_playlist.m3u bd_all_ott_playlist.m3u cloudfront_discovery/cloudfront_channels.json cloudfront_discovery/cloudfront_working.json cloudfront_discovery/cloudfront_failed.json cloudfront_discovery/cloudfront_domains.json cloudfront_discovery/cloudfront_sources.json cloudfront_discovery/cloudfront_stats.json cloudfront_discovery/cloudfront_channels.m3u; do
             [ -e "$f" ] && git add -- "$f"
           done
 
