@@ -36,7 +36,7 @@ except ImportError:
     raise SystemExit(2)
 
 
-VERSION = "1.3"
+VERSION = "1.3.2"
 CDNS = (
     "cloudfront.net", "akamaized.net", "akamaihd.net", "fastly.net",
     "cloudflarestream.com", "googlevideo.com", "b-cdn.net", "cdn77.org",
@@ -204,6 +204,7 @@ class Discovery:
         self.ssl = cfg.getboolean("discovery", "verify_ssl", fallback=False)
         self.do_verify = cfg.getboolean("discovery", "verify_streams", fallback=True) and not no_verify
         self.recheck_hours = cfg.getint("discovery", "recheck_hours", fallback=24)
+        self.max_checks_per_run = cfg.getint("discovery", "max_checks_per_run", fallback=300)
         self.max_repos = cfg.getint("discovery", "max_repositories_per_provider", fallback=15)
         self.max_files = cfg.getint("discovery", "max_files_per_repository", fallback=25)
         self.max_per_domain = cfg.getint("discovery", "max_candidates_per_domain", fallback=500)
@@ -506,7 +507,12 @@ class Discovery:
     def due_for_check(self, db_row):
         if not self.do_verify:
             return False
-        last = self.parse_time(db_row["last_checked"] or "")
+        last_value = db_row["last_checked"] or ""
+        # Existing playlist entries are seeded as not_checked. Use their fixed
+        # first_seen time so last_seen updates do not postpone verification forever.
+        if not last_value and db_row.get("source") == "existing_playlist_import":
+            last_value = db_row.get("first_seen") or ""
+        last = self.parse_time(last_value)
         if last is None:
             return True
         age = (datetime.now(timezone.utc) - last.astimezone(timezone.utc)).total_seconds()
@@ -550,6 +556,55 @@ class Discovery:
         row["_did_check"] = True
         self.stats[row["status"]] += 1
         return row
+
+    def seed_existing_playlist(self):
+        """Import existing M3U entries into SQLite without probing thousands at once."""
+        playlist = self.root / "discovered_imported.m3u"
+        if not playlist.exists():
+            return 0
+
+        stamp = now()
+        added = 0
+        name, group, logo, country = "", "", "", ""
+        with playlist.open("r", encoding="utf-8", errors="ignore") as handle, self.db:
+            for raw in handle:
+                line = raw.strip()
+                if not line:
+                    continue
+                if line.upper().startswith("#EXTINF"):
+                    attrs = {key.upper(): value for key, value in ATTR_RE.findall(line)}
+                    group = attrs.get("GROUP-TITLE", "")
+                    logo = attrs.get("TVG-LOGO", "")
+                    country = attrs.get("TVC-COUNTRY", attrs.get("COUNTRY", ""))
+                    name = line.split(",", 1)[1].strip() if "," in line else attrs.get("TVG-NAME", "Unknown")
+                    continue
+                if line.startswith("#"):
+                    continue
+
+                url = clean_url(line)
+                if not url:
+                    name = ""
+                    continue
+
+                channel_name = name or (urlparse(url).path.rsplit("/", 1)[-1] or "Unknown")
+                channel_group = group if group and group.lower() != "uncategorized" else infer_group(channel_name, url)
+                cursor = self.db.execute("""
+                    INSERT OR IGNORE INTO discoveries
+                    (url,name,cdn,source,status,first_seen,last_seen,group_name,country,logo,
+                     attempts,successes,failures,last_checked,last_http_status,last_note)
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                """, (
+                    url, channel_name[:200], cdn_name(url), "existing_playlist_import",
+                    "not_checked", stamp, stamp, channel_group, country, logo,
+                    0, 0, 0, "", 0, "Imported from existing playlist; pending scheduled verification.",
+                ))
+                added += cursor.rowcount
+                name = ""
+
+        if added:
+            logging.info("Seeded %d existing playlist URLs into learning database.", added)
+        self.stats["existing_playlist_seeded"] += added
+        return added
 
     def load_history(self):
         history = {}
@@ -614,33 +669,60 @@ class Discovery:
         ))
 
     def backup_outputs(self):
+        """Create consistent backups before replacing generated output files."""
         if self.backup_count <= 0:
             return
         backup_dir = self.out / "backups"
         backup_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-        for filename in (
+
+        # Back up generated outputs and the source playlist before any merge.
+        filenames = (
             "cloudfront_channels.json", "cloudfront_working.json",
             "cloudfront_channels.m3u", "cloudfront_stats.json",
-        ):
+            "cloudfront_domains.json", "cloudfront_failed.json",
+        )
+        for filename in filenames:
             source = self.out / filename
             if source.exists() and source.stat().st_size:
                 target = backup_dir / f"{source.stem}_{stamp}{source.suffix}"
                 shutil.copy2(source, target)
-        backups = sorted(backup_dir.glob("*"), key=lambda p: p.stat().st_mtime, reverse=True)
-        for old in backups[self.backup_count * 4:]:
+
+        imported = self.root / "discovered_imported.m3u"
+        if imported.exists() and imported.stat().st_size:
+            target = backup_dir / f"discovered_imported_{stamp}.m3u"
+            shutil.copy2(imported, target)
+
+        # SQLite's backup API safely includes committed WAL content.
+        if self.db_path.exists():
+            db_backup = backup_dir / f"cloudfront_learning_{stamp}.db"
+            target_db = sqlite3.connect(db_backup)
+            try:
+                self.db.backup(target_db)
+            finally:
+                target_db.close()
+
+        backups = sorted(
+            (item for item in backup_dir.iterdir() if item.is_file()),
+            key=lambda item: item.stat().st_mtime,
+            reverse=True,
+        )
+        # Up to eight artifacts are produced per run (six outputs, playlist, DB).
+        for old in backups[self.backup_count * 8:]:
             try:
                 old.unlink()
             except OSError:
                 logging.warning("Could not remove old backup: %s", old)
 
     def save(self):
+        # Import old M3U entries first, so the learning DB retains the existing set.
+        self.seed_existing_playlist()
         history = self.load_history()
         current_urls = set(self.channels)
         rows_by_url = {}
 
-        # Rehydrate previous discoveries first so a small/failed discovery run
-        # does not erase the historical candidate set.
+        # Rehydrate all historical candidates. Do not discard them because of
+        # export/domain limits; the database is the complete source of truth.
         for url, old in history.items():
             row = {
                 "name": old.get("name") or "Unknown",
@@ -661,27 +743,50 @@ class Discovery:
         for url, row in self.channels.items():
             rows_by_url.setdefault(url, row.copy())
 
-        # Apply per-domain cap to the combined current + historical set.
-        limited, per_domain = {}, Counter()
-        for url, row in rows_by_url.items():
-            host = (urlparse(url).hostname or "").lower()
+        # Domain cap controls generated/export files only. Every candidate is
+        # still saved to SQLite, preventing the old DB-vs-stats data loss.
+        export_items, per_domain = {}, Counter()
+        ordered_for_export = sorted(
+            rows_by_url.items(),
+            key=lambda item: (item[0] not in current_urls, item[0]),
+        )
+        for url, row in ordered_for_export:
+            host = (urlparse(url).hostname or "unknown").lower()
             if per_domain[host] >= self.max_per_domain:
                 self.stats["domain_cap_skipped"] += 1
                 continue
             per_domain[host] += 1
-            limited[url] = row
+            export_items[url] = row
 
-        output_rows = []
+        # Verify newly discovered URLs first, then due historical URLs. The
+        # verification budget applies globally, not just to exported URLs.
+        ordered_for_storage = sorted(
+            rows_by_url.items(),
+            key=lambda item: (item[0] not in current_urls, item[0]),
+        )
+        export_rows = []
+        checks_done = 0
         self.backup_outputs()
 
         with self.db:
-            for url, row in limited.items():
+            for url, row in ordered_for_storage:
                 previous = history.get(url)
                 is_new = previous is None
                 rediscovered = url in current_urls
                 due = is_new or self.due_for_check(previous or {})
-                if self.do_verify and due:
+
+                if self.do_verify and due and checks_done < self.max_checks_per_run:
                     checked_row = self.verify(row.copy())
+                    checks_done += 1
+                elif self.do_verify and due:
+                    checked_row = row.copy()
+                    checked_row.update({
+                        "status": (previous or {}).get("status") or "not_checked",
+                        "checked_at": (previous or {}).get("last_checked") or "",
+                        "http_status": (previous or {}).get("last_http_status") or 0,
+                        "note": "Verification deferred by max_checks_per_run.",
+                    })
+                    self.stats["verification_deferred"] += 1
                 elif previous:
                     checked_row = row.copy()
                     checked_row.update({
@@ -697,14 +802,16 @@ class Discovery:
                         "status": "not_checked", "checked_at": "",
                         "http_status": 0, "note": "Verification disabled.",
                     })
+
                 if rediscovered:
                     self.stats["rediscovered"] += 1
                 self.save_database_row(checked_row, previous)
                 checked_row.pop("_did_check", None)
-                output_rows.append(checked_row)
+                if url in export_items:
+                    export_rows.append(checked_row)
 
         self.db.commit()
-        output_rows.sort(key=lambda item: (
+        export_rows.sort(key=lambda item: (
             item.get("status") != "verified_manifest",
             item.get("group", "General"),
             item.get("name", "").lower(),
@@ -714,36 +821,35 @@ class Discovery:
             content = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
             atomic_write(self.out / filename, content)
 
-        dump("cloudfront_channels.json", output_rows)
+        dump("cloudfront_channels.json", export_rows)
         dump("cloudfront_sources.json", self.sources)
         dump("cloudfront_working.json", [
-            item for item in output_rows if item["status"] == "verified_manifest"
+            item for item in export_rows if item["status"] == "verified_manifest"
         ])
         dump("cloudfront_failed.json", [
-            item for item in output_rows
+            item for item in export_rows
             if item["status"] in ("failed", "restricted", "unconfirmed")
         ])
 
+        # Domain report covers the full persistent database, not only the
+        # domain-capped export subset.
         domains = {}
-        for row in output_rows:
-            host = urlparse(row["url"]).hostname or "unknown"
+        db_rows = self.db.execute("SELECT url,cdn,status,attempts,successes FROM discoveries")
+        for db_row in db_rows:
+            host = urlparse(db_row["url"]).hostname or "unknown"
             item = domains.setdefault(host, {
-                "cdn": row["cdn"], "total": 0, "verified_manifest": 0,
+                "cdn": db_row["cdn"], "total": 0, "verified_manifest": 0,
                 "failed": 0, "attempts": 0, "successes": 0,
             })
             item["total"] += 1
-            item["verified_manifest"] += int(row["status"] == "verified_manifest")
-            item["failed"] += int(row["status"] in ("failed", "restricted", "unconfirmed"))
-            old = history.get(row["url"], {})
-            item["attempts"] += int(old.get("attempts") or 0) + (
-                1 if row.get("checked_at") and row.get("checked_at") != old.get("last_checked") else 0
-            )
-            item["successes"] += int(old.get("successes") or 0)
-
+            item["verified_manifest"] += int(db_row["status"] == "verified_manifest")
+            item["failed"] += int(db_row["status"] in ("failed", "restricted", "unconfirmed"))
+            item["attempts"] += int(db_row["attempts"] or 0)
+            item["successes"] += int(db_row["successes"] or 0)
         dump("cloudfront_domains.json", domains)
 
         playlist = ["#EXTM3U"]
-        for row in output_rows:
+        for row in export_rows:
             if row["status"] == "verified_manifest":
                 name = str(row.get("name", "Unknown")).replace("\r", " ").replace("\n", " ")
                 group = str(row.get("group", "General")).replace('"', "'")
@@ -755,21 +861,39 @@ class Discovery:
         atomic_write(self.out / "cloudfront_channels.m3u", "\n".join(playlist) + "\n")
 
         if self.cfg.getboolean("discovery", "merge_into_imported", fallback=True):
-            self.merge(output_rows)
+            self.merge(export_rows)
 
-        status_counts = dict(Counter(item["status"] for item in output_rows))
-        category_counts = dict(Counter(item.get("group", "General") for item in output_rows))
+        # Stats are queried from SQLite after writes. They now report actual
+        # database totals separately from the domain-capped exported subset.
+        db_total = self.db.execute("SELECT COUNT(*) FROM discoveries").fetchone()[0]
+        db_status_counts = {
+            row["status"] or "not_checked": row["count"]
+            for row in self.db.execute(
+                "SELECT status, COUNT(*) AS count FROM discoveries GROUP BY status"
+            )
+        }
+        db_category_counts = {
+            row["group_name"] or "General": row["count"]
+            for row in self.db.execute(
+                "SELECT group_name, COUNT(*) AS count FROM discoveries GROUP BY group_name"
+            )
+        }
+        exported_status_counts = dict(Counter(item["status"] for item in export_rows))
         dump("cloudfront_stats.json", {
             "version": VERSION,
             "updated_at": now(),
             "new_candidates_this_run": len(current_urls - set(history)),
             "rediscovered_this_run": len(current_urls & set(history)),
-            "total_unique_candidates_in_database": len(history) + len(current_urls - set(history)),
-            "exported_candidates": len(output_rows),
-            "unique_domains": len(domains),
-            "status_counts": status_counts,
-            "category_counts": category_counts,
+            "total_unique_candidates_in_database": db_total,
+            "exported_candidates": len(export_rows),
+            "domain_cap_skipped_from_export": len(rows_by_url) - len(export_items),
+            "unique_domains_in_database": len(domains),
+            "status_counts": db_status_counts,
+            "category_counts": db_category_counts,
+            "exported_status_counts": exported_status_counts,
             "database": str(self.db_path),
+            "max_checks_per_run": self.max_checks_per_run,
+            "verification_checks_this_run": checks_done,
             **dict(self.stats),
         })
 
