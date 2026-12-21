@@ -31,10 +31,24 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Restore learning database
+        uses: actions/cache@v4
+        with:
+          path: cloudfront_discovery/cloudfront_learning.db
+          key: universal-cdn-learning-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            universal-cdn-learning-${{ github.ref_name }}-
+            universal-cdn-learning-
+
       - name: Install dependencies
         run: python -m pip install --upgrade pip requests
 
+      - name: Check required script exists
+        run: test -f universal_cdn_discovery.py
+
       - name: Run Universal CDN Discovery
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "${{ inputs.verify_streams }}" = "true" ]; then
             python universal_cdn_discovery.py
