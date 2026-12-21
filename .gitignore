@@ -32,3 +32,6 @@ __pycache__/
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Local/CI safety backups created before AynaOTT playlist merges
+discovered_imported.before_aynaott_*.m3u
