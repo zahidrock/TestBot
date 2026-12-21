@@ -36,7 +36,7 @@ except ImportError:
     raise SystemExit(2)
 
 
-VERSION = "1.3.1"
+VERSION = "1.3"
 CDNS = (
     "cloudfront.net", "akamaized.net", "akamaihd.net", "fastly.net",
     "cloudflarestream.com", "googlevideo.com", "b-cdn.net", "cdn77.org",
@@ -204,7 +204,6 @@ class Discovery:
         self.ssl = cfg.getboolean("discovery", "verify_ssl", fallback=False)
         self.do_verify = cfg.getboolean("discovery", "verify_streams", fallback=True) and not no_verify
         self.recheck_hours = cfg.getint("discovery", "recheck_hours", fallback=24)
-        self.max_checks_per_run = cfg.getint("discovery", "max_checks_per_run", fallback=300)
         self.max_repos = cfg.getint("discovery", "max_repositories_per_provider", fallback=15)
         self.max_files = cfg.getint("discovery", "max_files_per_repository", fallback=25)
         self.max_per_domain = cfg.getint("discovery", "max_candidates_per_domain", fallback=500)
@@ -507,12 +506,7 @@ class Discovery:
     def due_for_check(self, db_row):
         if not self.do_verify:
             return False
-        last_value = db_row["last_checked"] or ""
-        # Existing playlist entries are seeded as not_checked. Use their fixed
-        # first_seen time so last_seen updates do not postpone verification forever.
-        if not last_value and db_row.get("source") == "existing_playlist_import":
-            last_value = db_row.get("first_seen") or ""
-        last = self.parse_time(last_value)
+        last = self.parse_time(db_row["last_checked"] or "")
         if last is None:
             return True
         age = (datetime.now(timezone.utc) - last.astimezone(timezone.utc)).total_seconds()
@@ -556,55 +550,6 @@ class Discovery:
         row["_did_check"] = True
         self.stats[row["status"]] += 1
         return row
-
-    def seed_existing_playlist(self):
-        """Import existing M3U entries into SQLite without probing thousands at once."""
-        playlist = self.root / "discovered_imported.m3u"
-        if not playlist.exists():
-            return 0
-
-        stamp = now()
-        added = 0
-        name, group, logo, country = "", "", "", ""
-        with playlist.open("r", encoding="utf-8", errors="ignore") as handle, self.db:
-            for raw in handle:
-                line = raw.strip()
-                if not line:
-                    continue
-                if line.upper().startswith("#EXTINF"):
-                    attrs = {key.upper(): value for key, value in ATTR_RE.findall(line)}
-                    group = attrs.get("GROUP-TITLE", "")
-                    logo = attrs.get("TVG-LOGO", "")
-                    country = attrs.get("TVC-COUNTRY", attrs.get("COUNTRY", ""))
-                    name = line.split(",", 1)[1].strip() if "," in line else attrs.get("TVG-NAME", "Unknown")
-                    continue
-                if line.startswith("#"):
-                    continue
-
-                url = clean_url(line)
-                if not url:
-                    name = ""
-                    continue
-
-                channel_name = name or (urlparse(url).path.rsplit("/", 1)[-1] or "Unknown")
-                channel_group = group if group and group.lower() != "uncategorized" else infer_group(channel_name, url)
-                cursor = self.db.execute("""
-                    INSERT OR IGNORE INTO discoveries
-                    (url,name,cdn,source,status,first_seen,last_seen,group_name,country,logo,
-                     attempts,successes,failures,last_checked,last_http_status,last_note)
-                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-                """, (
-                    url, channel_name[:200], cdn_name(url), "existing_playlist_import",
-                    "not_checked", stamp, stamp, channel_group, country, logo,
-                    0, 0, 0, "", 0, "Imported from existing playlist; pending scheduled verification.",
-                ))
-                added += cursor.rowcount
-                name = ""
-
-        if added:
-            logging.info("Seeded %d existing playlist URLs into learning database.", added)
-        self.stats["existing_playlist_seeded"] += added
-        return added
 
     def load_history(self):
         history = {}
@@ -690,9 +635,6 @@ class Discovery:
                 logging.warning("Could not remove old backup: %s", old)
 
     def save(self):
-        # The previous release retained the M3U file but did not seed its URLs
-        # into SQLite. Import those existing entries before loading history.
-        self.seed_existing_playlist()
         history = self.load_history()
         current_urls = set(self.channels)
         rows_by_url = {}
@@ -731,32 +673,15 @@ class Discovery:
 
         output_rows = []
         self.backup_outputs()
-        checks_done = 0
-        # New candidates get priority; historical backlog is processed in
-        # bounded batches so a large imported playlist cannot cause a huge run.
-        ordered_items = sorted(
-            limited.items(),
-            key=lambda item: (item[0] not in current_urls, item[0]),
-        )
 
         with self.db:
-            for url, row in ordered_items:
+            for url, row in limited.items():
                 previous = history.get(url)
                 is_new = previous is None
                 rediscovered = url in current_urls
                 due = is_new or self.due_for_check(previous or {})
-                if self.do_verify and due and checks_done < self.max_checks_per_run:
+                if self.do_verify and due:
                     checked_row = self.verify(row.copy())
-                    checks_done += 1
-                elif self.do_verify and due:
-                    checked_row = row.copy()
-                    checked_row.update({
-                        "status": (previous or {}).get("status") or "not_checked",
-                        "checked_at": (previous or {}).get("last_checked") or "",
-                        "http_status": (previous or {}).get("last_http_status") or 0,
-                        "note": "Verification deferred by max_checks_per_run.",
-                    })
-                    self.stats["verification_deferred"] += 1
                 elif previous:
                     checked_row = row.copy()
                     checked_row.update({
@@ -845,8 +770,6 @@ class Discovery:
             "status_counts": status_counts,
             "category_counts": category_counts,
             "database": str(self.db_path),
-            "max_checks_per_run": self.max_checks_per_run,
-            "verification_checks_this_run": checks_done,
             **dict(self.stats),
         })
 
