@@ -11,10 +11,10 @@ https://tvsen5.aynaott.com/cartoonnetwork/tracks-v1a1/mono.ts.m3u8
 https://tvsen1.aynaott.com/shn6jGTk/index.m3u8
 #EXTINF:-1 group-title="Bangladesh / Entertainment" tvg-id="zee" tvg-quality="STD" tvg-role="backup-3" tvg-type="hls" tvg-score="69.0" tvg-latency="3500" tvg-source="stored_backup_pool",Zee Bangla (Backup 1)
 https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8
+#EXTINF:-1 group-title="India / Hindi Movies" tvg-id="zee cinema" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="92.0" tvg-latency="1010" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Zee Cinema HD (1080p)
+https://j6nfugukcl.gpcdn.net/tile_5/master.m3u8
 #EXTINF:-1 group-title="India / Hindi Movies" tvg-id="sony max" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Sony Max (Backup 1)
 https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s.m3u8
-#EXTINF:-1 group-title="India / Hindi Movies" tvg-id="zee cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Zee Bangla Cinema
-https://drk6xq0vhn.gpcdn.net/hls/zee_cinema_hd_t4tm1xp7lv5fd9z.m3u8
 #EXTINF:-1 group-title="India / Hindi Music" tvg-id="zing" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="76.0" tvg-latency="2500" tvg-source="playlist.last_good.m3u",Zing!
 https://drk6xq0vhn.gpcdn.net/hls/zing_r2wp8mv4kq1yt6m.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="sony pix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Sony Pix
