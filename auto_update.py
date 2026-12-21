@@ -466,7 +466,9 @@ def extract_domain(url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
-def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, str]:
+def get_headers_for_url(
+    url: str, referer: Optional[str] = None, user_agent: Optional[str] = None,
+) -> Dict[str, str]:
     headers: Dict[str, str] = {
         "User-Agent": USER_AGENT,
         "Accept": "*/*",
@@ -479,8 +481,10 @@ def get_headers_for_url(url: str, referer: Optional[str] = None) -> Dict[str, st
             if host == dom_suffix or host.endswith("." + dom_suffix):
                 headers.update(prof)
                 break
-    if referer and "Referer" not in headers:
+    if referer:
         headers["Referer"] = referer
+    if user_agent:
+        headers["User-Agent"] = user_agent
     return headers
 
 
@@ -1040,7 +1044,7 @@ def build_advanced_channel_identity(
             can_key, disp_name, auth_cat = epg_ck, epg_disp, epg_cat
 
     if tvg_id:
-        base_epg = re.split(r"[.@]", tvg_id, 1)[0]
+        base_epg = re.split(r"[.@]", tvg_id, maxsplit=1)[0]
         epg_id_ck, epg_id_disp, epg_id_cat = resolve_canonical_channel(base_epg, stream_url)
         if epg_id_cat or epg_id_ck in CHANNEL_CANONICAL_REGISTRY:
             can_key, disp_name, auth_cat = epg_id_ck, epg_id_disp, epg_id_cat
@@ -2452,12 +2456,13 @@ def http_get(
     read_timeout: float = READ_TIMEOUT,
     total_timeout: float = TOTAL_TIMEOUT,
     referer: Optional[str] = None,
+    user_agent: Optional[str] = None,
 ) -> Tuple[int, Dict[str, str], bytes, str]:
     if not safe_urlparse(url) or not _validate_url_ssrf(url) or GUARD.is_host_blocked(url):
         return 0, {}, b"", url
 
     GUARD.wait_if_rate_limited()
-    headers = get_headers_for_url(url, referer=referer)
+    headers = get_headers_for_url(url, referer=referer, user_agent=user_agent)
     eff_timeout = max(1.0, min(float(total_timeout), float(connect_timeout) + float(read_timeout) + 1.5))
 
     try:
@@ -2540,14 +2545,24 @@ def stage_accessibility_check(
     connect_timeout: float = CONNECT_TIMEOUT,
     read_timeout: float = READ_TIMEOUT,
     total_timeout: float = TOTAL_TIMEOUT,
+    referer: Optional[str] = None,
+    user_agent: Optional[str] = None,
 ) -> Tuple[bool, Dict[str, str], bytes, str, int, str]:
     t0 = time.monotonic()
-    st, hdrs, data, final_url = http_get(url, max_bytes=262144, connect_timeout=connect_timeout, read_timeout=read_timeout, total_timeout=total_timeout)
+    st, hdrs, data, final_url = http_get(
+        url, max_bytes=262144, connect_timeout=connect_timeout,
+        read_timeout=read_timeout, total_timeout=total_timeout,
+        referer=referer, user_agent=user_agent,
+    )
     latency_ms = int((time.monotonic() - t0) * 1000)
 
     if st not in (200, 206):
         if st in RETRY_CODES and MAX_RETRIES > 0 and not GUARD.is_host_blocked(url):
-            st, hdrs, data, final_url = http_get(url, max_bytes=262144, connect_timeout=connect_timeout, read_timeout=read_timeout, total_timeout=min(total_timeout, 3.0))
+            st, hdrs, data, final_url = http_get(
+                url, max_bytes=262144, connect_timeout=connect_timeout,
+                read_timeout=read_timeout, total_timeout=min(total_timeout, 3.0),
+                referer=referer, user_agent=user_agent,
+            )
             latency_ms = int((time.monotonic() - t0) * 1000)
         if st not in (200, 206):
             return False, hdrs, b"", final_url or url, latency_ms, f"http_{st}" if st else "network_unreachable"
@@ -2672,7 +2687,10 @@ def validate_hls_manifest(manifest_text: str) -> Tuple[bool, str]:
     return True, "valid_hls_manifest"
 
 
-def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[bool, str]:
+def verify_hls(
+    manifest_text: str, manifest_url: str, depth: int = 0,
+    user_agent: Optional[str] = None,
+) -> Tuple[bool, str]:
     valid_manifest, m_reason = validate_hls_manifest(manifest_text)
     if not valid_manifest:
         return False, m_reason
@@ -2709,7 +2727,10 @@ def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[b
         next_is_variant = False
 
     for seg in segments[:2]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=32768, referer=manifest_url, total_timeout=min(TOTAL_TIMEOUT, 3.0))
+        st, hdrs, seg_bytes, _ = http_get(
+            seg, max_bytes=32768, referer=manifest_url,
+            user_agent=user_agent, total_timeout=min(TOTAL_TIMEOUT, 3.0),
+        )
         if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
             ok_seg, seg_rsn = is_valid_media_segment(seg_bytes, hdrs)
             if ok_seg:
@@ -2717,14 +2738,20 @@ def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[b
 
     if depth < 1:
         for var in variants[:2]:
-            st, hdrs, var_bytes, final_var = http_get(var, max_bytes=131072, referer=manifest_url, total_timeout=min(TOTAL_TIMEOUT, 3.0))
+            st, hdrs, var_bytes, final_var = http_get(
+                var, max_bytes=131072, referer=manifest_url,
+                user_agent=user_agent, total_timeout=min(TOTAL_TIMEOUT, 3.0),
+            )
             if st in (200, 206) and not is_empty_or_tiny_response(var_bytes, min_bytes=16):
                 var_txt = var_bytes.decode("utf-8", errors="ignore")
                 is_exp, _ = detect_expired_stream(final_var or var, var_txt, hdrs)
                 if is_exp or has_drm(var_txt):
                     continue
                 if "#extm3u" in var_txt.lower():
-                    ok, rsn = verify_hls(var_txt, final_var or var, depth=depth + 1)
+                    ok, rsn = verify_hls(
+                        var_txt, final_var or var, depth=depth + 1,
+                        user_agent=user_agent,
+                    )
                     if ok:
                         return True, f"verified_hls_variant:{rsn}"
                 else:
@@ -2735,7 +2762,9 @@ def verify_hls(manifest_text: str, manifest_url: str, depth: int = 0) -> Tuple[b
     return False, "hls_no_playable_segment"
 
 
-def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
+def verify_dash(
+    mpd_text: str, mpd_url: str, user_agent: Optional[str] = None,
+) -> Tuple[bool, str]:
     low = (mpd_text or "").lower()
     if "<mpd" not in low:
         return False, "invalid_dash_manifest"
@@ -2768,7 +2797,10 @@ def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
             break
 
     for seg in seg_urls[:3]:
-        st, hdrs, seg_bytes, _ = http_get(seg, max_bytes=65536, referer=mpd_url, total_timeout=min(TOTAL_TIMEOUT, 3.0))
+        st, hdrs, seg_bytes, _ = http_get(
+            seg, max_bytes=65536, referer=mpd_url,
+            user_agent=user_agent, total_timeout=min(TOTAL_TIMEOUT, 3.0),
+        )
         if st in (200, 206) and not is_empty_or_tiny_response(seg_bytes, min_bytes=16):
             ok_seg, _ = is_valid_media_segment(seg_bytes, hdrs)
             if ok_seg:
@@ -2777,7 +2809,10 @@ def verify_dash(mpd_text: str, mpd_url: str) -> Tuple[bool, str]:
     return False, "dash_segment_failed"
 
 
-def stage_playability_check(final_url: str, headers: Dict[str, str], data: bytes, stream_kind: str, manifest_text: str) -> Tuple[bool, str]:
+def stage_playability_check(
+    final_url: str, headers: Dict[str, str], data: bytes,
+    stream_kind: str, manifest_text: str, user_agent: Optional[str] = None,
+) -> Tuple[bool, str]:
     txt = manifest_text or data.decode("utf-8", errors="ignore")
     low = txt.lstrip().lower()
     if any(tok in low[:2048] for tok in HTML_MARKERS) or low.startswith(("<!doctype html", "<html", "<head", "<body", "<script", "<form")):
@@ -2788,9 +2823,9 @@ def stage_playability_check(final_url: str, headers: Dict[str, str], data: bytes
     if has_drm(txt):
         return False, "drm_protected"
     if stream_kind == "hls":
-        return verify_hls(txt, final_url)
+        return verify_hls(txt, final_url, user_agent=user_agent)
     if stream_kind == "dash":
-        return verify_dash(txt, final_url)
+        return verify_dash(txt, final_url, user_agent=user_agent)
     if stream_kind == "ts":
         ok = is_valid_mpeg_ts_segment(data)
         return ok, "verified_mpeg_ts" if ok else "invalid_ts_segment"
@@ -2821,12 +2856,18 @@ def evaluate_candidate_pipeline(item: Dict[str, str], stream_stats: Dict[str, An
     if GUARD.is_host_blocked(valid_url):
         return False, None, "stage_accessibility:host_blocked"
 
-    acc_ok, hdrs, data, final_url, latency_ms, acc_rsn = stage_accessibility_check(valid_url)
+    acc_ok, hdrs, data, final_url, latency_ms, acc_rsn = stage_accessibility_check(
+        valid_url, referer=item.get("referer") or None,
+        user_agent=item.get("user_agent") or None,
+    )
     if not acc_ok:
         return False, None, f"stage_accessibility:{acc_rsn}"
 
     stream_kind, manifest_txt = stage_stream_type_detection(final_url, hdrs, data)
-    play_ok, play_rsn = stage_playability_check(final_url, hdrs, data, stream_kind, manifest_txt)
+    play_ok, play_rsn = stage_playability_check(
+        final_url, hdrs, data, stream_kind, manifest_txt,
+        user_agent=item.get("user_agent") or None,
+    )
     if not play_ok:
         return False, None, f"stage_playability:{play_rsn}"
 
@@ -2854,6 +2895,7 @@ def evaluate_candidate_pipeline(item: Dict[str, str], stream_stats: Dict[str, An
         "url": valid_url, "final_url": final_url, "source_domain": extract_domain(final_url or valid_url),
         "kind": stream_kind, "reason": play_rsn, "latency_ms": latency_ms,
         "source_url": item.get("source_url", ""), "status": "APPROVED_CHANNEL",
+        "referer": item.get("referer", ""), "user_agent": item.get("user_agent", ""),
     }
     approved_channel["rank_score"] = compute_stream_rank_score(approved_channel, stream_stats, host_blocked=GUARD.is_host_blocked(valid_url))
     return True, approved_channel, f"approved:{play_rsn}"
@@ -2878,6 +2920,8 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
     pending_name = ""
     pending_group = default_group
     pending_extinf = ""
+    pending_referer = ""
+    pending_user_agent = ""
     for raw_line in txt.splitlines():
         line = raw_line.strip()
         if not line or line.upper().startswith("#EXTM3U"):
@@ -2886,6 +2930,8 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
             pending_extinf = line
             pending_name = ""
             pending_group = default_group
+            pending_referer = ""
+            pending_user_agent = ""
             if "," in line:
                 pending_name = line.rsplit(",", 1)[1].strip()
             if not pending_name:
@@ -2898,6 +2944,14 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
                 if g_val:
                     pending_group = g_val
             continue
+        if line.upper().startswith("#EXTVLCOPT:"):
+            option = line.split(":", 1)[1]
+            key, sep, value = option.partition("=")
+            if sep and key.strip().lower() in ("http-referrer", "http-referer", "http-origin"):
+                pending_referer = value.strip().strip('"').strip()
+            elif sep and key.strip().lower() == "http-user-agent":
+                pending_user_agent = value.strip().strip('"').strip()
+            continue
         if line.startswith("#"):
             continue
         u = clean_url(line, final_url or feed_url)
@@ -2908,10 +2962,13 @@ def _parse_m3u_feed_items(feed_url: str, default_group: str = "Bangla") -> Tuple
                 "name": pending_name, "tvg_id": ext_meta.get("tvg_id", ""), "epg_name": epg_val,
                 "language": ext_meta.get("tvg_language", ""), "country": ext_meta.get("tvg_country", ""),
                 "group": pending_group or default_group, "url": u, "source_url": feed_url, "source_type": "playlist",
+                "referer": pending_referer, "user_agent": pending_user_agent,
             })
         pending_name = ""
         pending_group = default_group
         pending_extinf = ""
+        pending_referer = ""
+        pending_user_agent = ""
     return True, items, "feed_ok"
 
 
@@ -3371,6 +3428,17 @@ def _resolve_final_category(disp_name: str, raw_group: str, url: str, can_key: s
     return reg_entry[2] if reg_entry else group
 
 
+def _m3u_request_directives(channel: Dict[str, Any]) -> List[str]:
+    directives: List[str] = []
+    referer = str(channel.get("referer") or "").replace("\r", "").replace("\n", "").strip()
+    user_agent = str(channel.get("user_agent") or "").replace("\r", "").replace("\n", "").strip()
+    if referer:
+        directives.append(f"#EXTVLCOPT:http-referrer={referer}")
+    if user_agent:
+        directives.append(f"#EXTVLCOPT:http-user-agent={user_agent}")
+    return directives
+
+
 def render_master_m3u(channels: Iterable[Dict[str, Any]], priority_names: Optional[Iterable[str]] = None) -> str:
     lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"']
     seen_url_keys: Set[str] = set()
@@ -3430,6 +3498,7 @@ def render_master_m3u(channels: Iterable[Dict[str, Any]], priority_names: Option
                 f'tvg-quality="{qual}" tvg-role="{role}" tvg-type="{kind}" '
                 f'tvg-score="{rscore:.1f}" tvg-latency="{lat}" tvg-source="{src_tag}",{ch["name"]}'
             )
+            lines.extend(_m3u_request_directives(ch))
             lines.append(ch["url"])
 
     if dropped_duplicate or dropped_invalid:
@@ -3450,6 +3519,7 @@ def sanitize_m3u_text(m3u_text: str, priority_names: Optional[Iterable[str]] = N
         sanitized_channels.append({
             "name": nm, "canonical_key": ck, "quality": item.get("quality") or "STD", "group": grp,
             "url": valid_u, "source_url": item.get("source_url") or valid_u,
+            "referer": item.get("referer", ""), "user_agent": item.get("user_agent", ""),
             "latency_ms": int(item.get("latency_ms", 999999)), "rank_score": float(item.get("rank_score", 50.0)),
             "kind": "hls" if ".m3u8" in valid_u.lower() else ("dash" if ".mpd" in valid_u.lower() else "media"),
             "status": "APPROVED_CHANNEL",
@@ -3493,6 +3563,8 @@ def parse_m3u_to_channel_dicts(m3u_text: str, latency_lookup: Optional[Dict[str,
     header = '#EXTM3U url-tvg="" x-tvg-url=""'
     items: List[Dict[str, Any]] = []
     pending_extinf = ""
+    pending_referer = ""
+    pending_user_agent = ""
     lat_map = latency_lookup or {}
 
     for raw_line in (m3u_text or "").splitlines():
@@ -3504,6 +3576,29 @@ def parse_m3u_to_channel_dicts(m3u_text: str, latency_lookup: Optional[Dict[str,
             continue
         if line.upper().startswith("#EXTINF"):
             pending_extinf = line
+            pending_referer = ""
+            pending_user_agent = ""
+            continue
+        if line.upper().startswith("#EXTVLCOPT:"):
+            option = line.split(":", 1)[1]
+            key, sep, value = option.partition("=")
+            if sep and key.strip().lower() in ("http-referrer", "http-referer", "http-origin"):
+                pending_referer = value.strip().strip('"').strip()
+            elif sep and key.strip().lower() == "http-user-agent":
+                pending_user_agent = value.strip().strip('"').strip()
+            continue
+        if line.upper().startswith("#EXTHTTP:"):
+            try:
+                import json as _json
+                hdr_obj = _json.loads(line.split(":", 1)[1])
+                if isinstance(hdr_obj, dict):
+                    for h_key, h_value in hdr_obj.items():
+                        if str(h_key).lower() in ("referer", "referrer", "origin"):
+                            pending_referer = str(h_value).strip()
+                        elif str(h_key).lower() == "user-agent":
+                            pending_user_agent = str(h_value).strip()
+            except (ValueError, TypeError):
+                pass
             continue
         if line.startswith("#"):
             continue
@@ -3540,8 +3635,11 @@ def parse_m3u_to_channel_dicts(m3u_text: str, latency_lookup: Optional[Dict[str,
             "quality": qual, "norm_name": normalize_channel_key(name), "core_name": can_key or normalize_core_channel_key(name),
             "group": group, "raw_group": group, "url": url, "norm_url": norm_u,
             "source_url": parsed_src_url or url, "extinf": extinf, "latency_ms": lat_ms, "rank_score": rank_score,
+            "referer": pending_referer, "user_agent": pending_user_agent,
         })
         pending_extinf = ""
+        pending_referer = ""
+        pending_user_agent = ""
     return header, items
 
 
@@ -3743,6 +3841,7 @@ def build_all_bd_ott_playlist(
     out_lines = [header]
     for ch in selected:
         out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
+        out_lines.extend(_m3u_request_directives(ch))
         out_lines.append(str(ch["url"]))
 
     final_m3u_content = "\n".join(out_lines) + "\n"
@@ -3995,6 +4094,7 @@ def build_custom_priority_playlist(
         ch = custom_entries_by_identity.get(slot_identity)
         if ch is not None and slot_identity not in emitted_custom:
             custom_output_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
+            custom_output_lines.extend(_m3u_request_directives(ch))
             custom_output_lines.append(str(ch["url"]))
             emitted_custom.add(slot_identity)
 
@@ -4002,6 +4102,7 @@ def build_custom_priority_playlist(
     out_lines.append("# ===== OTHER DISCOVERED CHANNELS =====")
     for ch in remaining_channels:
         out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
+        out_lines.extend(_m3u_request_directives(ch))
         out_lines.append(str(ch["url"]))
     atomic_write_text(output_path, "\n".join(out_lines) + "\n")
 
@@ -4432,6 +4533,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
                 if u_norm and u_norm not in existing_urls:
                     existing_urls.add(u_norm)
                     merged_lines.append(str(ne.get("extinf") or f'#EXTINF:-1 group-title="{ne.get("group", "General")}",{ne.get("name", "Channel")}'))
+                    merged_lines.extend(_m3u_request_directives(ne))
                     merged_lines.append(str(ne.get("url")))
                     added_new += 1
             active_base_m3u = ("\n".join(merged_lines) + "\n") if added_new else clean_prev_m3u_text
