@@ -826,6 +826,8 @@ https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_comedy/live.liv
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_family/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="free movies feel good" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1258" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",FreeTV Movies Feel Good
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/feel_good/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="axn asia vietnam" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1262" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN Asia Vietnam (720p)
+http://antm.dynu.net:14285/rtp/232.84.1.14:8058
 #EXTINF:-1 group-title="English / Movies" tvg-id="free movies thriller" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1281" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",FreeTV Movies Thriller
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_thriller/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="free movies romantic" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1303" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",FreeTV Movies Romantic
@@ -852,8 +854,6 @@ http://186.148.196.82:8001/play/a0a4
 https://jmp2.uk/plu-5f8ed168f72fcd0007e56269.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="epic bhojpuri" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1759" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Epic Bhojpuri (576p)
 https://fta.ektv.in/live/467/master.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="axn asia vietnam" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="83.8" tvg-latency="1262" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AXN Asia Vietnam (720p)
-http://antm.dynu.net:14285/rtp/232.84.1.14:8058
 #EXTINF:-1 group-title="English / Movies" tvg-id="cinemax latin america" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="4543" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cinemax Latin America (720p)
 https://streaming.onnethn.com/CINEMAX/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="african movie" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",African Movie Channel
@@ -1084,6 +1084,10 @@ http://212.70.131.37:8000/play/a05k
 http://212.70.131.37:8000/play/a08b
 #EXTINF:-1 group-title="English / Movies" tvg-id="asianet movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="68.0" tvg-latency="169" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Asianet Movies (396p)
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/chunklist_b1928000.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="cinemaraton" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="66.0" tvg-latency="317" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CineMaraton (480p)
+https://live.colatvromania.com/cinemaraton/manifest
+#EXTINF:-1 group-title="English / Movies" tvg-id="film mania romania" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="66.0" tvg-latency="318" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Film Mania Romania (480p)
+https://live.colatvromania.com/filmmania/manifest
 #EXTINF:-1 group-title="English / Movies" tvg-id="anmol cinema 2" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="65.0" tvg-latency="488" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Anmol Cinema 2 (576p)
 http://103.175.73.12:8080/live/257/257_0.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8",Movies!
@@ -1814,12 +1818,12 @@ https://livetvgo.ru:25600/play/p1G-rYbr9vM1JTwO_1cLPDBJFNLZD2sq_xGAgPCcU3VIcSaqg
 https://jmp2.uk/stvp-DE1400005LS
 #EXTINF:-1 group-title="Kids & Cartoon" tvg-id="super toons" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Super Toons
 https://jmp2.uk/stvp-GBBD5100001HL
+#EXTINF:-1 group-title="Sports" tvg-id="world poker tour poland" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="35" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",World Poker Tour Poland (1080p)
+https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/playlist.m3u8?ads.xumo_channelId=88883102
 #EXTINF:-1 group-title="Sports" tvg-id="tivibu spor" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="81" tvg-source="https://iptv-org.github.io/iptv/categories/sports.m3u",Tivibu Spor (1080p)
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tivibusporhd.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="racer international" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="98" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",RACER International (1080p)
 https://amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-rakutenus/playlist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="world poker tour poland" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="35" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",World Poker Tour Poland (1080p)
-https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/playlist.m3u8?ads.xumo_channelId=88883102
 #EXTINF:-1 group-title="Sports" tvg-id="willow sports" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="184" tvg-source="https://iptv-org.github.io/iptv/categories/sports.m3u",Willow Sports (1080p)
 https://d36r8jifhgsk5j.cloudfront.net/Willow_TV1080p.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="win sports" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="194" tvg-source="https://iptv-org.github.io/iptv/categories/sports.m3u",Win Sports (1080p)
@@ -1910,9 +1914,9 @@ https://cdn4.skygo.mn/live/disk1/ONTV/HLSv3-FTA/ONTV.m3u8
 https://dethich.pw/vtv6/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="vinh long 4" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="2225" tvg-source="https://iptv-org.github.io/iptv/categories/sports.m3u",Vinh Long TV 4 (720p)
 https://dethich.pw/thvl4/index.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="trace sport stars" tvg-quality="SD" tvg-role="backup-1" tvg-type="hls" tvg-score="85.8" tvg-latency="640" tvg-source="https://iptv-org.github.io/iptv/categories/sports.m3u",Trace Sport Stars SD
+#EXTINF:-1 group-title="Sports" tvg-id="trace sport stars" tvg-quality="SD" tvg-role="primary" tvg-type="hls" tvg-score="85.8" tvg-latency="640" tvg-source="https://iptv-org.github.io/iptv/categories/sports.m3u",Trace Sport Stars SD
 https://channels.trace.plus/Traceprod/TRACE_SPORT_STARS_sd/index.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="tnt sports premium argentina" tvg-quality="FHD" tvg-role="primary" tvg-type="ts" tvg-score="85.8" tvg-latency="1267" tvg-source="https://iptv-org.github.io/iptv/categories/sports.m3u",TNT Sports Premium ArgentinaHD (1080p)
+#EXTINF:-1 group-title="Sports" tvg-id="tnt sports premium argentina" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="85.8" tvg-latency="1267" tvg-source="https://iptv-org.github.io/iptv/categories/sports.m3u",TNT Sports Premium ArgentinaHD (1080p)
 http://181.78.79.131:8000/play/a0q9
 #EXTINF:-1 group-title="Sports" tvg-id="espn" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="85.0" tvg-latency="2500" tvg-source="recovery_grace_cache",ESPN
 http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8
@@ -1976,34 +1980,6 @@ https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho_1.m3u8
 http://team-tv.co:81/milan/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="ru sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Ru Sport
 https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="tudn" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TUDN
-https://streaming-live-fcdn.api.prd.univisionnow.com/tudn/tudn.isml/hls/tudn.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="tyc sports argentina" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TyC Sports Argentina
-https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="world poker tour" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World Poker Tour
-https://d2e00kr7m9coe4.cloudfront.net/scheduler/scheduleMaster/406.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="talksport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",talkSPORT
-https://af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/playlist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="unbeaten" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Unbeaten
-https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="world of freesports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World of Freesports
-https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="tsn the ocho" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TSN The Ocho
-https://d3pnbvng3bx2nj.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rds8g35qfqrnv/TSN_The_Ocho.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="trace sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Sport
-https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="w sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",W-Sport
-http://88.212.7.14/live/wsport_atk/index.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="vinx" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Vinx TV
-https://live.enfoque.media:5443/live/streams/vinxtv.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="tvs bowling network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Bowling Network
-https://rpn.bozztv.com/gusa/gusa-tvsbowling/index.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="tvs boxing" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Boxing
-https://rpn.bozztv.com/gusa/gusa-tvsboxing/index.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="tvs women sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Women Sports
-https://rpn.bozztv.com/gusa/gusa-tvswsn/index.m3u8
-#EXTINF:-1 group-title="Sports" tvg-id="tvs turbo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Turbo
-https://rpn.bozztv.com/gusa/gusa-tvsturbo/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="1tv sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",1TV Sport
 https://tv.cdn.xsg.ge/gpb-2tv/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="5sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",5Sport
@@ -2364,6 +2340,8 @@ https://linear-1013.frequency.stream/dist/freelivesports/1013/hls/master/playlis
 https://tda-nnaa-drct-pa6dy.fast.nbcuni.com/live/master_2.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="talent" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Talent TV (Talent TV)
 https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="talksport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",talkSPORT
+https://af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="teletrak" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Teletrak
 http://unlimited6-cl.dps.live/sportinghd/sportinghd.smil/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="tennis germany" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Tennis Channel Germany
@@ -2380,6 +2358,8 @@ https://amg00276-amg00276c19-tclideo-na-4453.playouts.now.amagi.tv/playlist/amg0
 https://dbrb49pjoymg4.cloudfront.net/10001/99951383/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951383&ads.xumo_streamId=99951383&ads.channelId=99951383&ads.channelName=NBAFASTChannel&ads.caid=NBAFASTChannel&ads.csid=xumo_web_NBAFASTChannel_ssai&ads.genre=Sport,Sports,SA,SC,SE,SN&ads._fw_content_genre=Sport,Sports,SA,SC,SE,SN&ads._fw_coppa=0&ads.xumo_contentId=4185&ads.xumo_contentName=NBAFASTChannel&ads.xumo_providerId=4185&ads.xumo_providerName=NBAFASTChannel&ads.asnw=&ads.xumo_channelName=NBAFASTChannel&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=80887787-ec9a-4199-968e-94224634c51c&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo
 #EXTINF:-1 group-title="Sports" tvg-id="tnt sport premium" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",tnt sport premium
 http://205.235.6.29:8000/play/a104/index.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="trace sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Sport
+https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="trace sport stars geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Sport Stars (CH) Geo (Backup 2)
 https://trace-sportstars-lg-ch.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="trace sports stars" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Sports Stars
@@ -2390,26 +2370,42 @@ https://tracetv-tracesportstars-xiaomi.amagi.tv/playlist.m3u8
 https://amg01131-tracetv-amg01131c2-stirr-us-4392.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="triton poker" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Triton Poker
 https://dbrb49pjoymg4.cloudfront.net/10001/99951531/hls/master.m3u8?ads.xumo_channelId=99951531&ads.xumo_streamId=99951531&ads.channelId=99951531&ads.channelName=C15TritonPoker_us&ads.caid=C15TritonPoker&ads.csid=xumo_web_C15TritonPoker_ssai&ads.genre=Sport,Sports,SC&ads._fw_content_genre=Sport,Sports,SC&ads._fw_coppa=0&ads.xumo_contentId=4404&ads.xumo_contentName=C15TritonPoker&ads.xumo_providerId=4404&ads.xumo_providerName=C15TritonPoker&ads._fw_ifa_type=&ads._fw_did=41956278-f38f-4c8b-9557-df82c58cb717&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=XumoPlay
+#EXTINF:-1 group-title="Sports" tvg-id="tsn the ocho" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TSN The Ocho
+https://d3pnbvng3bx2nj.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rds8g35qfqrnv/TSN_The_Ocho.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="tu" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Tu TV
 https://astl-mainstr.qvixsolutions.com/asltvtu_ext/index.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="tudn" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TUDN
+https://streaming-live-fcdn.api.prd.univisionnow.com/tudn/tudn.isml/hls/tudn.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="turkmenistan sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Turkmenistan Sport
 http://217.174.225.146/legacyhls/ch004_720/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="tvl sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVL Sport
 https://59nyq4a2lwap-hls-live.mariatvcdn.it/tvlsport/79d485442e700b9ae37c4344c130998d.sdp/chunks.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="tvri sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVRI Sport
 https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="tvs bowling network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Bowling Network
+https://rpn.bozztv.com/gusa/gusa-tvsbowling/index.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="tvs boxing" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Boxing
+https://rpn.bozztv.com/gusa/gusa-tvsboxing/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="tvs classic sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Classic Sports
 http://rpn.bozztv.com/gusa/gusa-tvs/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="tvs sports bureau" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Sports Bureau
 http://rpn.bozztv.com/gusa/gusa-tvssportsbureau/index.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="tvs turbo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Turbo
+https://rpn.bozztv.com/gusa/gusa-tvsturbo/index.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="tvs women sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TVS Women Sports
+https://rpn.bozztv.com/gusa/gusa-tvswsn/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="tyc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TYC
 http://190.60.37.154:45000/play/a05a/index.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="tyc sports argentina" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",TyC Sports Argentina
+https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="u and transport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",U&Transport
 https://amg00886-uktvmedialimite-uktvplayfullthrottle-samsunguk-36uja.amagi.tv/playlist/amg00886-uktvmedialimite-uktvplayfullthrottle-samsunguk/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="uefa champions league" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",UEFA Champions League
 https://dai.google.com/linear/hls/event/ydKcHHYQSt27vbSP38xMVw/master.m3u8?imafw__fw_app_bundle=%5BAPP+ID%5D&imafw__fw_did=%5Bidtype%3AdeviceID%5D&imafw__fw_is_lat=0&imafw__fw_us_privacy=1YN-&imafw__fw_vcid2=f7e3aa3aade73845bd8bc0fde097643d2e5b35d2&imafw_csid=vcbs_tcltvplus_ctv_googletv_live&is_lat=0
 #EXTINF:-1 group-title="Sports" tvg-id="ufc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",UFC
 https://linear-893.frequency.stream/dist/plex/893/hls/master/playlist.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="unbeaten" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Unbeaten
+https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="united fight alliance" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",United Fight Alliance
 https://9ab4bcc639c845d2b682105f4e9afbf8.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/SportsTribal-eu_UnitedFightAlliance/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="uz sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Uz Sport
@@ -2424,6 +2420,10 @@ http://38.226.49.253:8000/play/a042/index.m3u8
 http://myott.top/stream/DT6QU63K5VX/102.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="vinter sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Vinter Sport
 http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/27941/hlsx/pl.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="vinx" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Vinx TV
+https://live.enfoque.media:5443/live/streams/vinxtv.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="w sport" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",W-Sport
+http://88.212.7.14/live/wsport_atk/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="w14dk d5" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",W14Dk-D5
 https://2-fss-2.streamhoster.com/pl_118/204972-2205186-1/playlist.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="we sport md" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",We Sport TV MD
@@ -2438,6 +2438,10 @@ http://m3u.tvcluboficial.com/m/m/1039.m3u8
 https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-mainstreammediafreesportsintl-rakuten/CDN/master.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="women s sports network" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Women's Sports Network
 https://womensnetwork-vizio.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="world of freesports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World of Freesports
+https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="Sports" tvg-id="world poker tour" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World Poker Tour
+https://d2e00kr7m9coe4.cloudfront.net/scheduler/scheduleMaster/406.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="world surf league" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",World Surf League
 https://s8host2.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config10/dist/localnow/627/hls/master/playlist.m3u8?ads.cdnhost=s8host2.localnow.api.cms.amdvids.com&ads.playbackid=49FEA0F7-7177-48B1-A3B2-46FE867C214F&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=49FEA0F7-7177-48B1-A3B2-46FE867C214F&ads.n4=content_name&ads.v4=World%20Surf%20League&ads.n21=device_model&ads.v21=&ads.n22=ua&ads.v22=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n23=gpp&ads.v23=&ads.n24=content_producer_name&ads.v24=Navio%20Networks%20INC&ads.n25=content_livestream&ads.v25=1&ads.n26=channel_company_id&ads.v26=AMDP500508&ads.n27=device_make&ads.v27=&ads.n28=dnt&ads.v28=&ads.n29=content_custom_3_param&ads.v29=channel&ads.n30=content_custom_2_param&ads.v30=AMDB013378&ads.n31=channel_corp&ads.v31=Navio%20Networks%20INC&ads.n32=channel_language&ads.v32=en&ads.n33=ip&ads.v33=187.14.239.54&ads.n34=pos&ads.v34=midroll&ads.n35=channel_rating&ads.v35=TV-PG&ads.n36=channel_id&ads.v36=49FEA0F7-7177-48B1-A3B2-46FE867C214F&ads.n37=content_custom_1_param&ads.v37=49FEA0F7-7177-48B1-A3B2-46FE867C214F&ads.n38=app_version&ads.v38=0.0.0&ads.n39=w&ads.v39=1920&ads.n40=network_name&ads.v40=world-surf-league&ads.n41=h&ads.v41=1080&ads.n42=content_provider&ads.v42=world-surf-league&ads.n43=device_type&ads.v43=&ads.n44=channel_title&ads.v44=World%20Surf%20League&ads.n45=app_name&ads.v45=&ads.n46=app_store_url&ads.v46=&ads.n47=did&ads.v47=&ads.n48=gpp_sid&ads.v48=&ads.n49=cust_devicename&ads.v49=desktop_web&ads.n50=url&ads.v50=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n51=ifa_type&ads.v51=&ads.n52=channel_name&ads.v52=World%20Surf%20League&ads.n53=content_type&ads.v53=channel&ads.n54=us_privacy&ads.v54=1NYY&ads.n55=channel_brand_id&ads.v55=AMDB013378&ads.n56=channel_genre&ads.v56=Sports&ads.n57=app_bundle&ads.v57=&ads.n58=channel_ext_id&ads.v58=
 #EXTINF:-1 group-title="Sports" tvg-id="wwe superstar central" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",WWE Superstar Central
@@ -2482,10 +2486,10 @@ https://jmp2.uk/stvp-FR12000040D
 https://jmp2.uk/stvp-US1400008DW
 #EXTINF:-1 group-title="Sports" tvg-id="your sports news" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Your Sports News
 https://jmp2.uk/stvp-GB2000016YM
-#EXTINF:-1 group-title="Sports" tvg-id="tvs sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://rpn.bozztv.com/gusa/gusa-tvssports/index.m3u8",TVS Sports
-https://rpn.bozztv.com/gusa/gusa-tvssports/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-id="live" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="0.0" tvg-latency="999999" tvg-source="http://tv.cloudcdn.me/live.ts?channelId=132160&uid=10223&deviceMac=00%3A1A%3A79%3A07%3A07%3A43",live
 http://tv.cloudcdn.me/live.ts?channelId=132160&uid=10223&deviceMac=00%3A1A%3A79%3A07%3A07%3A43
+#EXTINF:-1 group-title="Sports" tvg-id="tvs sports" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://rpn.bozztv.com/gusa/gusa-tvssports/index.m3u8",TVS Sports
+https://rpn.bozztv.com/gusa/gusa-tvssports/index.m3u8
 #EXTINF:-1 group-title="Informative" tvg-id="polsat viasat history" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="177" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Polsat Viasat History (1080p)
 http://185.227.34.179:8080/polsat-viasat-history-hd/index.m3u8
 #EXTINF:-1 group-title="Informative" tvg-id="alterna" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="91.8" tvg-latency="908" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AlternaTV (720p) [Not 24/7]
@@ -3706,6 +3710,8 @@ https://da9c49fa.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://6b88cde9.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0xvbmVTdGFyX0hMUw/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="3abn canada" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="173" tvg-source="https://iptv-org.github.io/iptv/languages/eng.m3u",3ABN Canada (720p)
 https://3abn.bozztv.com/3abncanada/3ABN/master.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinema one" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="185" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cinema One (720p)
+http://edge02.cdn.omxx.net/live/ar/ae/osn/c1/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="3abn international" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="190" tvg-source="https://iptv-org.github.io/iptv/languages/eng.m3u",3ABN International (720p)
 https://3abn.bozztv.com/3abn2/Int_live/smil:Int_live.smil/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="failarmy poland" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="94.8" tvg-latency="206" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",FailArmy Poland (720p)
@@ -4830,6 +4836,8 @@ https://ec02-pop1-hlc.tv360.vn/bpk-token/db6cycghkuxaralhhwfbs7bmbamhylai/bpk-tv
 https://vstream-cdn.ch/hls/teleticino_720p/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="191 audio 214835 und iv 1 214800 video iv 1 1882000" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="584" tvg-source="https://freem3u.xyz/api/live/play.m3u8?vid=9856",191 Audio 214835 Und Iv 1 214800 Video Iv 1 1882000
 https://ec02-pop1-hlc.tv360.vn/bpk-token/db6cycghkuxaralhhwfbs7bmbamhylai/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=1882000.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="teleromagna 24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="584" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Teleromagna 24
+https://livetr.teleromagna.it/mia/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ndr hamburg" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="585" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",NDR Hamburg Ⓖ
 https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_hh/master.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="teatro" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="586" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Teatro Tv
@@ -5156,8 +5164,6 @@ https://cdn4.skygo.mn/live/disk1/SoyonGegeeruulegch/HLSv3-FTA/SoyonGegeeruulegch
 https://alpha.tv.online.tm/hls/ch007.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="vouli" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="894" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Vouli TV
 https://diavlos-cache.cnt.grnet.gr/parltv/webtv-1b.sdp/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="teleromagna 24" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="584" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Teleromagna 24
-https://livetr.teleromagna.it/mia/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="riigikogu" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="904" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Riigikogu
 https://router.euddn.net/862366dd346d6b6392d5231546f3d179/smil:rk_live_1.smil/playlist.m3u8?c=8005
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="zalaegerszeg" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="912" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Zalaegerszeg TV
@@ -5192,6 +5198,8 @@ https://cdn3.wowza.com/5/OE5HREpIcEkySlNT/alhayat-live/ngrp:livestream_all/playl
 https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=1882000.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="teleformula" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="938" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",TeleFormula
 https://mdstrm.com/live-stream-playlist/62f2c855f7981b5a5a2d8763.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="t rkmen sporty" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="938" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Türkmen Sporty
+https://alpha.tv.online.tm/hls/ch004.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="армія тб" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="938" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Армія ТБ
 https://api-tv.ipnet.ua/api/v1/manifest/2118742632.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="467 audio 222822 eng iv 1 214800 video iv 1 5254000" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="943" tvg-source="https://ec01-pop1-hlc.tv360.vn/bpk-token/4hqgyvb2yrsfjwn6rlb6bydmktq6a3cu/bpk-tv/467/output/467-audio_222822_eng_iv_1=214800-video_iv_1=5254000.m3u8",467 Audio 222822 Eng Iv 1 214800 Video Iv 1 5254000
@@ -5222,12 +5230,12 @@ https://live-telenorba.cdn.netrw.it/telenorba/hls/ccr/telenorba/master.m3u8
 https://cdn4.skygo.mn/live/disk1/TV8HD/HLSv3-FTA/TV8HD.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="zb music" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="1143" tvg-source="https://iptv-org.github.io/iptv/languages/ben.m3u",ZB Music (720p)
 https://server.zillarbarta.com/zbmusic/index.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="t rkmen sporty" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="938" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Türkmen Sporty
-https://alpha.tv.online.tm/hls/ch004.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="radio serie a" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="87.8" tvg-latency="1236" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Radio TV Serie A
 https://legaseriea-live-prd.cdn.netrw.it/out/v1/s-prd/ch-01-prd-s-v2/hls-ch-01-prd-s-hd/index%2Em3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ubs" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="1350" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",UBS (720p)
 https://cdn4.skygo.mn/live/disk1/UBSHD/HLSv3-FTA/UBSHD.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cinelatino" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="87.0" tvg-latency="134" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CineLatino (720p)
+http://168.196.127.137:6001/play/a08o/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="001" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="86.8" tvg-latency="148" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/001_1080p.ts",001
 https://cdn.vidiyo.com/slate/brand-v8/001_1080p.ts
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="003" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="86.8" tvg-latency="149" tvg-source="https://cdn.vidiyo.com/slate/brand-v8/003_1080p.ts",003
@@ -5322,6 +5330,8 @@ https://ncdn.telewebion.ir/quran/live/playlist.m3u8
 https://best-str.umn.cdn.united.cloud/stream?stream=hp1400&sp=idjtv&u=idjtv&p=In$trum300na765ta&channel=idjhd&player=m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="irib pooya and nahal" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1226" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IRIB Pooya & Nahal
 https://ncdn.telewebion.ir/pooya/live/playlist.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="irib varzesh" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1233" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IRIB Varzesh
+https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="c1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1267" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",C1
 https://cdn4.skygo.mn/live/disk1/C1/HLSv3-FTA/C1.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ubc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1279" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",UBC TV
@@ -5366,8 +5376,6 @@ https://live.osjecka.com/live/index.m3u8
 https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="ebs 1" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1591" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",EBS 1 Ⓢ
 https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8
-#EXTINF:-1 group-title="English / Entertainment" tvg-id="irib varzesh" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1233" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IRIB Varzesh
-https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="irib mostanad" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1671" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",IRIB Mostanad
 https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="kbc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="83.8" tvg-latency="1692" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",KBC TV
@@ -5432,6 +5440,8 @@ https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/c
 https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/31fec1a0-7d40-4ce6-90e2-ab1c744bfc68/h264-1080p/seg_00083.ts?pexp=1797172992&psig=pplZFUpXgfzu7vWNhGXjeR1aXx6c7OjkyYRjncu_tcU
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="seg 00084 f" tvg-quality="FHD" tvg-role="primary" tvg-type="media" tvg-score="75.0" tvg-latency="2500" tvg-source="https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8",Seg 00084 FHD
 https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/seg/cdn.vidiyo.com/renditions/31fec1a0-7d40-4ce6-90e2-ab1c744bfc68/h264-1080p/seg_00084.ts?pexp=1797172992&psig=JHmbd7mxiq2USgc1PL3WbR6RWNTe1DzNr9eZm4JMV_w
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cine ar" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="74.0" tvg-latency="286" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine.Ar (1080p)
+http://200.50.155.180:8010/play/a0h12/index.m3u8
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="20 06000" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",20 06000
 https://dzkyvlfyge.fdc.ercdn.net/boauvytocq/PeaceTvBangla/tracks-v1a1/2026/12/14/03/23/26-06000.ts?sid=_1p4ukCc1U-AOBDaloB6Mg&bvr_flags=1&bvr_ch=PeaceTvBangla&bvr_bw=5950000
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="index 4 18098545" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="74.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Index 4 18098545
@@ -5466,6 +5476,8 @@ https://ekusheyserver.com/hls-live/streams/livepkgr/events/_definst_/liveevent/l
 https://d1rc86nwwc9fag.cloudfront.net/260723/smil:zeebangla.smil/media-u5atc2g2q_b2628000_178370.ts
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="segment 80 s0q3576v1 v1 a1" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Segment 80 S0q3576v1 V1 A1
 https://571561.gvideo.io/videos/571561_M1CCGBzEhDVO1kZN/segment-38-s0q3576v1-v1-a1.ts
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="cine classic" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="67.0" tvg-latency="1362" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cine+ Classic (1080p)
+https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1398934027
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="newstalk" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="66.8" tvg-latency="8048" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Newstalk
 https://live-bauerie.sharp-stream.com/NT
 #EXTINF:-1 group-title="English / Entertainment" tvg-id="dank r di" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="66.8" tvg-latency="17186" tvg-source="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",Dankó Rádió
@@ -5736,8 +5748,6 @@ https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/13b5735d-52c3-4be0-853d-e0ec0127e708/manifest.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="trace latina" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Trace Latina
 https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="cowboy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cowboy Channel
-https://amg17292-amg17292c1-distrotv-us-4170.playouts.now.amagi.tv/playlist/amg17292-tetonridgellc-tetonridgefast-distrotvus/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="1989 talk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",1989 Talk
 https://488f4ce4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfVGFsa19ITFM/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="30a" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",30A TV
@@ -6326,6 +6336,8 @@ https://2-fss-1.themediacdn.com/pl_122/206280-3059514-1/chunklist.m3u8
 https://bbb-aclco-freelivesports.otteravision.com/bbb/aclco/aclco.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="court" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Court TV
 https://wurlewscripps.global.transmit.live/hls/6913ad861e71ac7d1225dd7c/v1/scripps_courttv_2/vizio_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 group-title="English Entertainment" tvg-id="cowboy" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cowboy Channel
+https://amg17292-amg17292c1-distrotv-us-4170.playouts.now.amagi.tv/playlist/amg17292-tetonridgellc-tetonridgefast-distrotvus/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="cowboy classics" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Cowboy Classics
 https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/9dcb2576bccd428fb4d0ee509222ebf4/playlist.m3u8?device_model=LiveTV-OPEN-MARKET&app_version=2.31.00_11429b2_250909&network_name=tinykernel&app_domain=tcl.com&app_cat=IAB1-22&dnt=1&TDID=LiveTV-OPEN-MARKET&gdpr=0&app_name=LiveTV&device_make=&coppa=0&app_bundle=com.tcl.livetv&app_store_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.tcl.livetv&us_privacy=1---&GdprConsent=&ifa_type=aaid&did=b3f9d1a6-728c-4e5b-9a4d-f1c2b3a4e5f6
 #EXTINF:-1 group-title="English Entertainment" tvg-id="coza" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Coza TV
