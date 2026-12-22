@@ -224,3 +224,85 @@ jobs:
           if [ -f merge_aynaott_into_imported.py ]; then
             python merge_aynaott_into_imported.py
           fi
+
+      - name: Commit and push discovery outputs
+        run: |-
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for f in             discovered_sources.json             mined_scraper_patterns.json             discovered_imported.m3u             cloudfront_discovery/cloudfront_channels.m3u             cloudfront_discovery/cloudfront_channels.json             cloudfront_discovery/cloudfront_working.json             cloudfront_discovery/cloudfront_failed.json             cloudfront_discovery/cloudfront_domains.json             cloudfront_discovery/cloudfront_sources.json             cloudfront_discovery/cloudfront_stats.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+
+          if git diff --cached --quiet; then
+            echo "No discovery output changes to commit."
+          else
+            git commit -m "chore: update discovery outputs [skip ci]"
+            git push
+          fi
+
+  verify_and_update:
+    name: Verify Streams & Update Playlists
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    if: >-
+      (always() && needs.discover.outputs.run_update == 'true') ||
+      (github.event_name == 'workflow_dispatch' && inputs.run_mode == 'update_only')
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |-
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+          python -m pip install requests pytest
+
+      - name: Run auto_update.py
+        env:
+          MAX_VERIFY_STREAMS: ${{ env.MAX_VERIFY_STREAMS }}
+          BATCH_SIZE: ${{ env.BATCH_SIZE }}
+          MAX_PIPELINE_RUNTIME_SEC: ${{ env.MAX_PIPELINE_RUNTIME_SEC }}
+          UPDATE_WORKERS: ${{ env.UPDATE_WORKERS }}
+          HTTP_TIMEOUT: ${{ env.HTTP_TIMEOUT }}
+          MIN_KEEP_RATIO: ${{ env.MIN_KEEP_RATIO }}
+          MIN_IDENTITY_KEEP_RATIO: ${{ env.MIN_IDENTITY_KEEP_RATIO }}
+          MIN_CATEGORY_KEEP_RATIO: ${{ env.MIN_CATEGORY_KEEP_RATIO }}
+          ROTATION_BATCH_SIZE: ${{ env.ROTATION_BATCH_SIZE }}
+          FAILED_RETEST_QUOTA: ${{ env.FAILED_RETEST_QUOTA }}
+          NEW_DOMAIN_QUOTA: ${{ env.NEW_DOMAIN_QUOTA }}
+          STALE_RECHECK_QUOTA: ${{ env.STALE_RECHECK_QUOTA }}
+          STALE_SOURCE_AGE_SEC: ${{ env.STALE_SOURCE_AGE_SEC }}
+          FAIR_PROBE_CARRYOVER_RATIO: ${{ env.FAIR_PROBE_CARRYOVER_RATIO }}
+          FAIR_PROBE_NEW_RESERVE_RATIO: ${{ env.FAIR_PROBE_NEW_RESERVE_RATIO }}
+        run: |-
+          if [ -f auto_update.py ]; then
+            python auto_update.py
+          else
+            echo "auto_update.py not found; skipping."
+          fi
+
+      - name: Commit and push updated playlists
+        run: |-
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No playlist updates to commit."
+          else
+            git commit -m "chore: update verified playlists [skip ci]"
+            git push
+          fi
