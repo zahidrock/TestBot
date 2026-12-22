@@ -101,6 +101,30 @@ def clean_url(raw, base=""):
         return ""
 
 
+
+
+def normalize_url_key(url):
+    """Normalize URL for reliable deduplication (lowercase host, https, no fragment)."""
+    cleaned = clean_url(url)
+    if not cleaned:
+        return ""
+    try:
+        parsed = urlparse(cleaned)
+        scheme = "https" if parsed.scheme.lower() == "http" else parsed.scheme.lower()
+        host = (parsed.hostname or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        port = parsed.port
+        netloc = f"{host}:{port}" if port and not (
+            (scheme == "https" and port == 443) or (scheme == "http" and port == 80)
+        ) else host
+        path = re.sub(r"/+", "/", parsed.path or "/").rstrip("/") or "/"
+        query = parsed.query
+        return f"{scheme}://{netloc}{path}" + (f"?{query}" if query else "")
+    except (ValueError, TypeError):
+        return cleaned.lower()
+
+
 def cdn_name(url):
     host = (urlparse(url).hostname or "").lower()
     for suffix in CDNS:
@@ -121,9 +145,9 @@ def infer_group(name, url=""):
     value = f"{name} {url}".lower()
     rules = [
         ("Bangladesh", ("bangla", "bangladesh", "jamuna", "somoy", "ekattor",
-                        "channel i", "ntv", "atn", "gazi", "maasranga", "bijoy")),
+                        "channel i", "ntv", "atn", "gazi", "gtv", "maasranga", "bijoy", "deepto", "boishakhi", "desh tv", "nagorik", "dbc", "news 24", "channel 24")),
         ("Sports", ("sport", "cricket", "football", "soccer", "tennis", "bein",
-                    "espn", "match", "odi", "ipl", "racing", "formula")),
+                    "espn", "match", "odi", "ipl", "racing", "formula", "t sports", "tsports", "gtv")),
         ("Kids", ("kids", "children", "cartoon", "nickelodeon", "disney junior", "pogo")),
         ("Movies", ("movie", "cinema", "film", "hbo", "cinemax", "star movies", "zee cinema")),
         ("Music", ("music", "mtv", "vh1", "9xm", "b4u music", "radio")),
@@ -141,7 +165,7 @@ def infer_group(name, url=""):
 
 
 def parse_playlist(text, source):
-    rows, name, group, logo, country = [], "", "", "", ""
+    rows, name, group, logo, country, referer, user_agent = [], "", "", "", "", "", ""
     for raw in text.replace("\ufeff", "").splitlines():
         line = raw.strip()
         if line.upper().startswith("#EXTINF"):
@@ -150,6 +174,15 @@ def parse_playlist(text, source):
             logo = attrs.get("TVG-LOGO", "")
             country = attrs.get("TVC-COUNTRY", attrs.get("COUNTRY", ""))
             name = line.split(",", 1)[1].strip() if "," in line else attrs.get("TVG-NAME", "Unknown")
+            referer = ""
+            user_agent = ""
+        elif line.upper().startswith("#EXTVLCOPT:"):
+            option = line.split(":", 1)[1]
+            key, sep, value = option.partition("=")
+            if sep and key.strip().lower() in ("http-referrer", "http-referer", "http-origin"):
+                referer = value.strip().strip('"').strip()
+            elif sep and key.strip().lower() == "http-user-agent":
+                user_agent = value.strip().strip('"').strip()
         elif line and not line.startswith("#"):
             url = clean_url(line, source)
             if url and is_candidate(url):
@@ -161,10 +194,14 @@ def parse_playlist(text, source):
                              else infer_group(channel, url),
                     "country": country,
                     "logo": logo,
+                    "referer": referer,
+                    "user_agent": user_agent,
                     "cdn": cdn_name(url),
                     "source": source,
                 })
             name = ""
+            referer = ""
+            user_agent = ""
     return rows
 
 
@@ -702,17 +739,23 @@ class Discovery:
             finally:
                 target_db.close()
 
-        backups = sorted(
-            (item for item in backup_dir.iterdir() if item.is_file()),
-            key=lambda item: item.stat().st_mtime,
-            reverse=True,
+        all_prefixes = (
+            "cloudfront_channels", "cloudfront_working", "cloudfront_stats",
+            "cloudfront_domains", "cloudfront_failed", "discovered_imported",
+            "cloudfront_learning",
         )
-        # Up to eight artifacts are produced per run (six outputs, playlist, DB).
-        for old in backups[self.backup_count * 8:]:
-            try:
-                old.unlink()
-            except OSError:
-                logging.warning("Could not remove old backup: %s", old)
+        for prefix in all_prefixes:
+            matching = sorted(
+                (item for item in backup_dir.iterdir()
+                 if item.is_file() and item.name.startswith(prefix + "_")),
+                key=lambda item: item.stat().st_mtime,
+                reverse=True,
+            )
+            for old in matching[self.backup_count:]:
+                try:
+                    old.unlink()
+                except OSError:
+                    logging.warning("Could not remove old backup: %s", old)
 
     def save(self):
         # Import old M3U entries first, so the learning DB retains the existing set.
@@ -904,23 +947,35 @@ class Discovery:
             if target.exists() else ["#EXTM3U"]
         )
         known = {
-            clean_url(line) for line in old
+            normalize_url_key(line) for line in old
             if line.strip() and not line.lstrip().startswith("#")
         }
+        known.discard("")
         extra = []
+        added_count = 0
         for row in rows:
-            if row["status"] == "verified_manifest" and row["url"] not in known:
-                name = str(row.get("name", "Unknown")).replace("\r", " ").replace("\n", " ")
-                group = str(row.get("group", "General")).replace('"', "'")
-                extra.extend([
-                    f'#EXTINF:-1 group-title="{group}",{name}',
-                    row["url"],
-                ])
+            if row["status"] != "verified_manifest":
+                continue
+            norm_u = normalize_url_key(row["url"])
+            if not norm_u or norm_u in known:
+                continue
+            known.add(norm_u)
+            name = str(row.get("name", "Unknown")).replace("\r", " ").replace("\n", " ")
+            group = str(row.get("group", "General")).replace('"', "'")
+            extra.append(f'#EXTINF:-1 group-title="{group}",{name}')
+            ref = str(row.get("referer") or "").replace("\r", "").replace("\n", "").strip()
+            ua = str(row.get("user_agent") or "").replace("\r", "").replace("\n", "").strip()
+            if ref:
+                extra.append(f"#EXTVLCOPT:http-referrer={ref}")
+            if ua:
+                extra.append(f"#EXTVLCOPT:http-user-agent={ua}")
+            extra.append(row["url"])
+            added_count += 1
         if extra:
             if not any(line.strip().upper() == "#EXTM3U" for line in old):
                 old.insert(0, "#EXTM3U")
             atomic_write(target, "\n".join(old + extra) + "\n")
-            self.stats["merged_new_channels"] += len(extra) // 2
+            self.stats["merged_new_channels"] += added_count
 
     def run(self):
         logging.info(
