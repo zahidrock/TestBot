@@ -15,6 +15,10 @@ source_history.json
 source_rotation_state.json
 source_failure_state.json
 source_intelligence.json
+synthesized_endpoints.json
+synthesized_channels.json
+synthesized_channels.m3u
+mined_scraper_patterns.json
 
 # Temporary directories and archives
 .state_transfer_stage
@@ -22,12 +26,13 @@ source_intelligence.json
 .artifact_extracted
 .ci_backup
 discovery_state_bundle.tar.gz
-__pycache__/
 
-# Python bytecode
-*.pyc
+# Python bytecode & build artifacts
 __pycache__/
+*.py[cod]
 *$py.class
+*.egg-info/
+.pytest_cache/
 
 # OS specific
 .DS_Store
