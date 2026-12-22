@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Universal CDN IPTV Discovery v1.3
+Universal CDN IPTV Discovery v1.4.1 (Standalone / No config.ini)
 
 Discovers publicly available playlist/manifest URLs and maintains a persistent
 SQLite history. It does not bypass DRM, authentication, paywalls, signed-URL
 expiry, geo restrictions, or access controls.
 
-Important:
-- "verified_manifest" means a manifest signature was detected, not that playback
-  is guaranteed.
-- Previous discoveries are retained in SQLite and exported on later runs.
-- Existing SSL behavior is preserved: verify_ssl defaults to False.
+Upgrades in v1.4.1 (No config.ini):
+- Expanded curated QUERIES covering general CDN playlists, Bangla/Kolkata
+  regional public streams, sports, and movies/entertainment public playlists.
+- Zero config.ini dependency: all defaults are built into SETTINGS and can
+  optionally be overridden via CLI flags or environment variables
+  (GITHUB_TOKEN, GITLAB_TOKEN).
+- Canonical URL deduplication using normalize_url_key() across in-memory
+  discovery, SQLite history loading, and playlist merging.
+- Two-stage manifest verification: checks master/variant playlists (#EXTM3U /
+  #EXT-X-STREAM-INF / <MPD) and probes one child variant/segment for stronger
+  liveness confidence.
+- Bounded concurrent verification via ThreadPoolExecutor.
+- Failure cooldown/backoff: repeatedly failing URLs wait longer before recheck.
+- Rate-limit (403/429) fast-stop handling for GitHub, GitLab, and Codeberg APIs.
+- Public-IP / SSRF guard on URLs and redirects.
+- SSL verification enabled by default (verify_ssl=True).
 """
 
 import argparse
-import configparser
+import ipaddress
 import json
 import logging
 import os
 import re
 import shutil
 import sqlite3
-import sys
-import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
@@ -36,7 +46,30 @@ except ImportError:
     raise SystemExit(2)
 
 
-VERSION = "1.3.2"
+VERSION = "1.4.1"
+
+# Built-in defaults (no config.ini required)
+SETTINGS = {
+    "output_dir": "cloudfront_discovery",
+    "request_timeout": 15,
+    "verify_ssl": True,
+    "verify_streams": True,
+    "deep_verify_child": True,
+    "verify_workers": 8,
+    "recheck_hours": 24,
+    "max_checks_per_run": 300,
+    "max_repositories_per_provider": 15,
+    "max_files_per_repository": 25,
+    "max_candidates_per_domain": 500,
+    "max_search_pages": 2,
+    "backup_count": 5,
+    "merge_into_imported": True,
+    "enable_github": True,
+    "enable_gitlab": True,
+    "enable_codeberg": True,
+    "public_index_urls": (),
+}
+
 CDNS = (
     "cloudfront.net", "akamaized.net", "akamaihd.net", "fastly.net",
     "cloudflarestream.com", "googlevideo.com", "b-cdn.net", "cdn77.org",
@@ -45,11 +78,29 @@ CDNS = (
 URL_RE = re.compile(r"""(?i)(?:https?:)?//[^\s"'<>\\]+""")
 MANIFEST_RE = re.compile(r"(?i)\.(?:m3u8?|mpd)(?:[?#].*)?$")
 ATTR_RE = re.compile(r'([A-Z0-9_-]+)="([^"]*)"', re.I)
+
+# Curated queries for public IPTV & CDN manifests (regional + genre + CDN)
 QUERIES = (
-    "iptv m3u playlist", "public tv m3u8 playlist", "live tv m3u8 github",
-    "cloudfront m3u8 playlist", "cloudfront iptv playlist",
-    "akamaized m3u8 live tv", "fastly m3u8 live stream", "b-cdn m3u8 tv",
+    # Core public IPTV & CDN
+    "iptv m3u playlist",
+    "public tv m3u8 playlist",
+    "live tv m3u8 github",
+    "cloudfront m3u8 playlist",
+    "akamaized m3u8 live tv",
+    "hls live stream cloudfront",
+    "m3u8 playlist akamaized",
+    # Regional: Bangladesh & Kolkata
+    "bangla iptv m3u8",
+    "bengali live tv m3u8",
+    "kolkata tv m3u8",
+    # Genre: Sports, Movies & Entertainment
+    "sports iptv m3u8",
+    "live sports m3u8 playlist",
+    "cricket football m3u8",
+    "movies iptv m3u8",
+    "entertainment live m3u8",
 )
+
 DB_COLUMNS = {
     "group_name": "TEXT DEFAULT 'General'",
     "country": "TEXT DEFAULT ''",
@@ -60,6 +111,7 @@ DB_COLUMNS = {
     "last_checked": "TEXT DEFAULT ''",
     "last_http_status": "INTEGER DEFAULT 0",
     "last_note": "TEXT DEFAULT ''",
+    "norm_key": "TEXT DEFAULT ''",
 }
 
 
@@ -81,6 +133,27 @@ def atomic_write(path, content, binary=False):
     os.replace(temp, path)
 
 
+def is_safe_public_host(host):
+    """Reject localhost, .local, and private/loopback/reserved IP literals."""
+    if not host:
+        return False
+    low = host.strip().lower().rstrip(".")
+    if low in ("localhost", "ip6-localhost") or low.endswith(".local"):
+        return False
+    try:
+        ip = ipaddress.ip_address(low)
+        return not (
+            ip.is_private
+            or ip.is_loopback
+            or ip.is_link_local
+            or ip.is_multicast
+            or ip.is_reserved
+            or ip.is_unspecified
+        )
+    except ValueError:
+        return True
+
+
 def clean_url(raw, base=""):
     raw = str(raw).strip().strip("`'\"<>[](){};,")
     if raw.startswith("//"):
@@ -90,17 +163,13 @@ def clean_url(raw, base=""):
     try:
         parsed = urlparse(raw)
         host = (parsed.hostname or "").lower()
-        if parsed.scheme not in ("http", "https") or not host:
-            return ""
-        if host in ("localhost", "127.0.0.1", "0.0.0.0") or host.endswith(".local"):
+        if parsed.scheme not in ("http", "https") or not is_safe_public_host(host):
             return ""
         if any(x in host for x in ("doubleclick.net", "googlesyndication.com")):
             return ""
         return raw
     except (ValueError, TypeError):
         return ""
-
-
 
 
 def normalize_url_key(url):
@@ -145,7 +214,8 @@ def infer_group(name, url=""):
     value = f"{name} {url}".lower()
     rules = [
         ("Bangladesh", ("bangla", "bangladesh", "jamuna", "somoy", "ekattor",
-                        "channel i", "ntv", "atn", "gazi", "gtv", "maasranga", "bijoy", "deepto", "boishakhi", "desh tv", "nagorik", "dbc", "news 24", "channel 24")),
+                        "channel i", "ntv", "atn", "gazi", "gtv", "maasranga", "bijoy",
+                        "deepto", "boishakhi", "desh tv", "nagorik", "dbc", "news 24", "channel 24")),
         ("Sports", ("sport", "cricket", "football", "soccer", "tennis", "bein",
                     "espn", "match", "odi", "ipl", "racing", "formula", "t sports", "tsports", "gtv")),
         ("Kids", ("kids", "children", "cartoon", "nickelodeon", "disney junior", "pogo")),
@@ -230,23 +300,41 @@ def extract_json_urls(text, source):
     return found
 
 
+def extract_first_child_url(manifest_text, base_url):
+    """Return the first non-comment child playlist or media segment URL from an HLS manifest."""
+    for raw in manifest_text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        child = clean_url(line, base_url)
+        if child:
+            return child
+    return ""
+
+
 class Discovery:
-    def __init__(self, cfg, root, no_verify=False):
-        self.cfg, self.root = cfg, Path(root)
-        self.out = self.root / cfg.get("discovery", "output_dir",
-                                       fallback="cloudfront_discovery")
+    def __init__(self, root, settings=None, no_verify=False):
+        self.root = Path(root)
+        cfg = dict(SETTINGS)
+        if settings:
+            cfg.update(settings)
+        self.settings = cfg
+
+        self.out = self.root / str(cfg["output_dir"])
         self.out.mkdir(parents=True, exist_ok=True)
-        self.timeout = cfg.getint("discovery", "request_timeout", fallback=15)
-        # Preserve the previous behavior unless config.ini explicitly enables SSL verification.
-        self.ssl = cfg.getboolean("discovery", "verify_ssl", fallback=False)
-        self.do_verify = cfg.getboolean("discovery", "verify_streams", fallback=True) and not no_verify
-        self.recheck_hours = cfg.getint("discovery", "recheck_hours", fallback=24)
-        self.max_checks_per_run = cfg.getint("discovery", "max_checks_per_run", fallback=300)
-        self.max_repos = cfg.getint("discovery", "max_repositories_per_provider", fallback=15)
-        self.max_files = cfg.getint("discovery", "max_files_per_repository", fallback=25)
-        self.max_per_domain = cfg.getint("discovery", "max_candidates_per_domain", fallback=500)
-        self.max_pages = cfg.getint("discovery", "max_search_pages", fallback=2)
-        self.backup_count = cfg.getint("discovery", "backup_count", fallback=5)
+        self.timeout = int(cfg["request_timeout"])
+        self.ssl = bool(cfg["verify_ssl"])
+        self.do_verify = bool(cfg["verify_streams"]) and not no_verify
+        self.deep_verify = bool(cfg["deep_verify_child"])
+        self.verify_workers = max(1, int(cfg["verify_workers"]))
+        self.recheck_hours = int(cfg["recheck_hours"])
+        self.max_checks_per_run = int(cfg["max_checks_per_run"])
+        self.max_repos = int(cfg["max_repositories_per_provider"])
+        self.max_files = int(cfg["max_files_per_repository"])
+        self.max_per_domain = int(cfg["max_candidates_per_domain"])
+        self.max_pages = int(cfg["max_search_pages"])
+        self.backup_count = int(cfg["backup_count"])
+
         self.s = requests.Session()
         self.s.headers.update({
             "User-Agent": f"UniversalCDNDiscovery/{VERSION}",
@@ -280,6 +368,7 @@ class Discovery:
                 self.db.execute(f"ALTER TABLE discoveries ADD COLUMN {column} {definition}")
         self.db.execute("CREATE INDEX IF NOT EXISTS idx_discoveries_status ON discoveries(status)")
         self.db.execute("CREATE INDEX IF NOT EXISTS idx_discoveries_cdn ON discoveries(cdn)")
+        self.db.execute("CREATE INDEX IF NOT EXISTS idx_discoveries_norm_key ON discoveries(norm_key)")
         self.db.commit()
 
     def get(self, url, **kwargs):
@@ -288,18 +377,26 @@ class Discovery:
             allow_redirects=True, **kwargs
         )
 
+    def _add_candidate(self, row):
+        norm = normalize_url_key(row.get("url", ""))
+        if not norm:
+            return
+        if norm not in self.channels:
+            row["norm_key"] = norm
+            self.channels[norm] = row
+
     def add(self, text, source, base=""):
         rows = parse_playlist(text, base or source)
         if rows:
             for row in rows:
-                self.channels.setdefault(row["url"], row)
+                self._add_candidate(row)
             return
 
         text = text.replace("\\\\/", "/").replace("&amp;", "&")
         json_items = extract_json_urls(text, base or source)
         for key, url in json_items:
             name = str(key or urlparse(url).path.rsplit("/", 1)[-1] or "Unknown")
-            self.channels.setdefault(url, {
+            self._add_candidate({
                 "name": name[:200], "url": url, "group": infer_group(name, url),
                 "country": "", "logo": "", "cdn": cdn_name(url), "source": source,
             })
@@ -308,14 +405,14 @@ class Discovery:
             url = clean_url(item, base)
             if url and is_candidate(url):
                 name = urlparse(url).path.rsplit("/", 1)[-1] or "Unknown"
-                self.channels.setdefault(url, {
+                self._add_candidate({
                     "name": name[:200], "url": url, "group": infer_group(name, url),
                     "country": "", "logo": "", "cdn": cdn_name(url), "source": source,
                 })
 
     def indexes(self):
-        for url in self.cfg.get("public_indexes", "urls", fallback="").splitlines():
-            url = url.strip()
+        for url in self.settings.get("public_index_urls", ()):
+            url = str(url).strip()
             if not url or url.startswith("#"):
                 continue
             try:
@@ -333,12 +430,12 @@ class Discovery:
                 logging.warning("Index failed %s: %s", url, exc)
 
     def github(self):
-        if not self.cfg.getboolean("github", "enabled", fallback=True):
+        if not self.settings.get("enable_github", True):
             return
         headers = {"Accept": "application/vnd.github+json"}
-        token = os.getenv("GITHUB_TOKEN") or self.cfg.get("github", "token", fallback="")
-        if token.strip():
-            headers["Authorization"] = "Bearer " + token.strip()
+        token = os.getenv("GITHUB_TOKEN", "").strip()
+        if token:
+            headers["Authorization"] = "Bearer " + token
 
         for query in QUERIES:
             for page in range(1, self.max_pages + 1):
@@ -349,6 +446,11 @@ class Discovery:
                                 "per_page": self.max_repos, "page": page},
                         headers=headers,
                     )
+                    if response.status_code in (403, 429):
+                        self.stats["rate_limited"] += 1
+                        logging.info("GitHub rate limited (HTTP %s); stopping GitHub scan.",
+                                     response.status_code)
+                        return
                     if not response.ok:
                         self.stats["provider_errors"] += 1
                         logging.info("GitHub search HTTP %s for %s", response.status_code, query)
@@ -366,6 +468,9 @@ class Discovery:
                                 f"{quote(branch, safe='')}?recursive=1",
                                 headers=headers,
                             )
+                            if tree.status_code in (403, 429):
+                                self.stats["rate_limited"] += 1
+                                return
                             if not tree.ok:
                                 self.stats["provider_errors"] += 1
                                 continue
@@ -403,9 +508,9 @@ class Discovery:
                     break
 
     def gitlab(self):
-        if not self.cfg.getboolean("gitlab", "enabled", fallback=True):
+        if not self.settings.get("enable_gitlab", True):
             return
-        token = self.cfg.get("gitlab", "token", fallback="").strip()
+        token = os.getenv("GITLAB_TOKEN", "").strip()
         headers = {"PRIVATE-TOKEN": token} if token else {}
         for query in QUERIES[:5]:
             for page in range(1, self.max_pages + 1):
@@ -416,6 +521,11 @@ class Discovery:
                                 "per_page": min(self.max_repos, 20), "page": page},
                         headers=headers,
                     )
+                    if response.status_code in (403, 429):
+                        self.stats["rate_limited"] += 1
+                        logging.info("GitLab rate limited (HTTP %s); stopping GitLab scan.",
+                                     response.status_code)
+                        return
                     if not response.ok:
                         self.stats["provider_errors"] += 1
                         break
@@ -432,6 +542,9 @@ class Discovery:
                                         "per_page": 100, "page": 1},
                                 headers=headers,
                             )
+                            if tree.status_code in (403, 429):
+                                self.stats["rate_limited"] += 1
+                                return
                             if not tree.ok:
                                 self.stats["provider_errors"] += 1
                                 continue
@@ -470,7 +583,7 @@ class Discovery:
                     break
 
     def codeberg(self):
-        if not self.cfg.getboolean("codeberg", "enabled", fallback=True):
+        if not self.settings.get("enable_codeberg", True):
             return
         for query in QUERIES[:5]:
             for page in range(1, self.max_pages + 1):
@@ -479,10 +592,11 @@ class Discovery:
                         "https://codeberg.org/api/v1/repos/search",
                         params={"q": query, "limit": self.max_repos, "page": page},
                     )
-                    if response.status_code == 429:
+                    if response.status_code in (403, 429):
                         self.stats["rate_limited"] += 1
-                        logging.info("Codeberg rate limited; stopping this query.")
-                        break
+                        logging.info("Codeberg rate limited (HTTP %s); stopping Codeberg scan.",
+                                     response.status_code)
+                        return
                     if not response.ok:
                         self.stats["provider_errors"] += 1
                         break
@@ -497,6 +611,9 @@ class Discovery:
                                 f"https://codeberg.org/api/v1/repos/{full}/git/trees/{quote(branch, safe='')}",
                                 params={"recursive": "true"},
                             )
+                            if tree.status_code in (403, 429):
+                                self.stats["rate_limited"] += 1
+                                return
                             if not tree.ok:
                                 self.stats["provider_errors"] += 1
                                 continue
@@ -544,55 +661,141 @@ class Discovery:
     def due_for_check(self, db_row):
         if not self.do_verify:
             return False
-        last_value = db_row["last_checked"] or ""
-        # Existing playlist entries are seeded as not_checked. Use their fixed
-        # first_seen time so last_seen updates do not postpone verification forever.
+        last_value = db_row.get("last_checked") or ""
         if not last_value and db_row.get("source") == "existing_playlist_import":
             last_value = db_row.get("first_seen") or ""
         last = self.parse_time(last_value)
         if last is None:
             return True
-        age = (datetime.now(timezone.utc) - last.astimezone(timezone.utc)).total_seconds()
-        return age >= max(1, self.recheck_hours) * 3600
 
-    def verify(self, row):
-        row.update({
-            "checked_at": now(), "http_status": 0,
-            "status": "not_checked", "note": "", "_did_check": False,
+        failures = int(db_row.get("failures") or 0)
+        successes = int(db_row.get("successes") or 0)
+        base_hours = max(1, self.recheck_hours)
+        if failures >= 5 and successes == 0:
+            required_hours = min(base_hours * 7, 168)
+        elif failures >= 3:
+            required_hours = min(base_hours * 3, 72)
+        else:
+            required_hours = base_hours
+
+        age = (datetime.now(timezone.utc) - last.astimezone(timezone.utc)).total_seconds()
+        return age >= required_hours * 3600
+
+    def _verify_worker(self, row):
+        """Two-stage verification executed inside a worker thread."""
+        result = row.copy()
+        result.update({
+            "checked_at": now(),
+            "http_status": 0,
+            "status": "not_checked",
+            "note": "",
+            "_did_check": False,
         })
         if not self.do_verify:
-            return row
+            return result
+
+        url = result.get("url", "")
+        if not clean_url(url):
+            result.update(status="failed", note="Blocked by URL safety guard.", _did_check=True)
+            return result
+
+        headers = {"User-Agent": f"UniversalCDNDiscovery/{VERSION}", "Range": "bytes=0-65535"}
+        if result.get("user_agent"):
+            headers["User-Agent"] = result["user_agent"]
+        if result.get("referer"):
+            headers["Referer"] = result["referer"]
+
         try:
-            response = self.get(row["url"], headers={"Range": "bytes=0-65535"})
-            row["http_status"] = response.status_code
-            body = response.content[:65536]
-            content_type = response.headers.get("Content-Type", "").lower()
-            if response.status_code in (401, 403):
-                row.update(status="restricted", note="Access denied; no bypass attempted.")
-            elif not response.ok:
-                row.update(status="failed", note=f"HTTP {response.status_code}")
-            elif b"#EXTM3U" in body or "mpegurl" in content_type:
-                row.update(
-                    status="verified_manifest",
-                    note="HLS manifest detected; playback not guaranteed.",
-                )
-            elif ".mpd" in row["url"].lower() and (
-                b"<MPD" in body or "dash+xml" in content_type
-            ):
-                row.update(
-                    status="verified_manifest",
-                    note="DASH manifest detected; playback not guaranteed.",
-                )
-            else:
-                row.update(
-                    status="unconfirmed",
-                    note="Response received; manifest signature not detected.",
-                )
+            with requests.get(
+                url,
+                headers=headers,
+                timeout=self.timeout,
+                verify=self.ssl,
+                allow_redirects=True,
+            ) as response:
+                final_host = (urlparse(response.url).hostname or "").lower()
+                if not is_safe_public_host(final_host):
+                    result.update(
+                        http_status=response.status_code,
+                        status="failed",
+                        note="Redirected to unsafe host; blocked.",
+                    )
+                elif response.status_code in (401, 403):
+                    result.update(
+                        http_status=response.status_code,
+                        status="restricted",
+                        note="Access denied; no bypass attempted.",
+                    )
+                elif not response.ok:
+                    result.update(
+                        http_status=response.status_code,
+                        status="failed",
+                        note=f"HTTP {response.status_code}",
+                    )
+                else:
+                    body = response.content[:65536]
+                    content_type = response.headers.get("Content-Type", "").lower()
+                    result["http_status"] = response.status_code
+
+                    if b"#EXTM3U" in body or "mpegurl" in content_type:
+                        if self.deep_verify:
+                            text = body.decode("utf-8", errors="ignore")
+                            child_url = extract_first_child_url(text, response.url)
+                            if child_url:
+                                try:
+                                    with requests.get(
+                                        child_url,
+                                        headers={"User-Agent": headers["User-Agent"],
+                                                 "Range": "bytes=0-16383"},
+                                        timeout=min(self.timeout, 10),
+                                        verify=self.ssl,
+                                        allow_redirects=True,
+                                    ) as child_resp:
+                                        if child_resp.ok:
+                                            result.update(
+                                                status="verified_manifest",
+                                                note="HLS manifest + child probe OK.",
+                                            )
+                                        elif child_resp.status_code in (401, 403):
+                                            result.update(
+                                                status="restricted",
+                                                note=f"Manifest OK, child restricted (HTTP {child_resp.status_code}).",
+                                            )
+                                        else:
+                                            result.update(
+                                                status="unconfirmed",
+                                                note=f"Manifest OK, child HTTP {child_resp.status_code}.",
+                                            )
+                                except requests.RequestException as exc:
+                                    result.update(
+                                        status="unconfirmed",
+                                        note=f"Manifest OK, child probe failed: {str(exc)[:100]}",
+                                    )
+                            else:
+                                result.update(
+                                    status="verified_manifest",
+                                    note="HLS manifest detected; no child URL found.",
+                                )
+                        else:
+                            result.update(
+                                status="verified_manifest",
+                                note="HLS manifest detected; playback not guaranteed.",
+                            )
+                    elif ".mpd" in url.lower() and (b"<MPD" in body or "dash+xml" in content_type):
+                        result.update(
+                            status="verified_manifest",
+                            note="DASH manifest detected; playback not guaranteed.",
+                        )
+                    else:
+                        result.update(
+                            status="unconfirmed",
+                            note="Response received; manifest signature not detected.",
+                        )
         except requests.RequestException as exc:
-            row.update(status="failed", note=str(exc)[:180])
-        row["_did_check"] = True
-        self.stats[row["status"]] += 1
-        return row
+            result.update(status="failed", note=str(exc)[:180])
+
+        result["_did_check"] = True
+        return result
 
     def seed_existing_playlist(self):
         """Import existing M3U entries into SQLite without probing thousands at once."""
@@ -623,17 +826,19 @@ class Discovery:
                     name = ""
                     continue
 
+                norm = normalize_url_key(url)
                 channel_name = name or (urlparse(url).path.rsplit("/", 1)[-1] or "Unknown")
                 channel_group = group if group and group.lower() != "uncategorized" else infer_group(channel_name, url)
                 cursor = self.db.execute("""
                     INSERT OR IGNORE INTO discoveries
                     (url,name,cdn,source,status,first_seen,last_seen,group_name,country,logo,
-                     attempts,successes,failures,last_checked,last_http_status,last_note)
-                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                     attempts,successes,failures,last_checked,last_http_status,last_note,norm_key)
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 """, (
                     url, channel_name[:200], cdn_name(url), "existing_playlist_import",
                     "not_checked", stamp, stamp, channel_group, country, logo,
                     0, 0, 0, "", 0, "Imported from existing playlist; pending scheduled verification.",
+                    norm,
                 ))
                 added += cursor.rowcount
                 name = ""
@@ -644,9 +849,22 @@ class Discovery:
         return added
 
     def load_history(self):
+        """Load DB rows deduplicated by canonical normalized URL key."""
         history = {}
         for record in self.db.execute("SELECT * FROM discoveries"):
-            history[record["url"]] = dict(record)
+            data = dict(record)
+            norm = data.get("norm_key") or normalize_url_key(data["url"])
+            if not norm:
+                norm = data["url"]
+            data["norm_key"] = norm
+            if norm not in history:
+                history[norm] = data
+            else:
+                prev = history[norm]
+                if (int(data.get("successes") or 0), data.get("last_checked") or "") > (
+                    int(prev.get("successes") or 0), prev.get("last_checked") or ""
+                ):
+                    history[norm] = data
         return history
 
     def save_database_row(self, row, previous=None):
@@ -676,12 +894,13 @@ class Discovery:
         note = row.get("note", "") if checked else (
             previous.get("last_note", "") if previous else ""
         )
+        norm = row.get("norm_key") or normalize_url_key(row["url"])
 
         self.db.execute("""
             INSERT INTO discoveries
             (url,name,cdn,source,status,first_seen,last_seen,group_name,country,logo,
-             attempts,successes,failures,last_checked,last_http_status,last_note)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             attempts,successes,failures,last_checked,last_http_status,last_note,norm_key)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             ON CONFLICT(url) DO UPDATE SET
                 name=excluded.name,
                 cdn=excluded.cdn,
@@ -696,13 +915,14 @@ class Discovery:
                 failures=excluded.failures,
                 last_checked=excluded.last_checked,
                 last_http_status=excluded.last_http_status,
-                last_note=excluded.last_note
+                last_note=excluded.last_note,
+                norm_key=excluded.norm_key
         """, (
             row["url"], row.get("name", "Unknown"), row.get("cdn", "other"),
             row.get("source", ""), row.get("status", "not_checked"),
             first_seen, stamp, row.get("group", "General"), row.get("country", ""),
             row.get("logo", ""), attempts, successes, failures, last_checked,
-            http_status, note,
+            http_status, note, norm,
         ))
 
     def backup_outputs(self):
@@ -713,7 +933,6 @@ class Discovery:
         backup_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
-        # Back up generated outputs and the source playlist before any merge.
         filenames = (
             "cloudfront_channels.json", "cloudfront_working.json",
             "cloudfront_channels.m3u", "cloudfront_stats.json",
@@ -730,7 +949,6 @@ class Discovery:
             target = backup_dir / f"discovered_imported_{stamp}.m3u"
             shutil.copy2(imported, target)
 
-        # SQLite's backup API safely includes committed WAL content.
         if self.db_path.exists():
             db_backup = backup_dir / f"cloudfront_learning_{stamp}.db"
             target_db = sqlite3.connect(db_backup)
@@ -758,102 +976,129 @@ class Discovery:
                     logging.warning("Could not remove old backup: %s", old)
 
     def save(self):
-        # Import old M3U entries first, so the learning DB retains the existing set.
         self.seed_existing_playlist()
         history = self.load_history()
-        current_urls = set(self.channels)
-        rows_by_url = {}
+        current_keys = set(self.channels)
+        rows_by_key = {}
 
-        # Rehydrate all historical candidates. Do not discard them because of
-        # export/domain limits; the database is the complete source of truth.
-        for url, old in history.items():
+        for norm, old in history.items():
             row = {
                 "name": old.get("name") or "Unknown",
-                "url": url,
-                "group": old.get("group_name") or infer_group(old.get("name", ""), url),
+                "url": old["url"],
+                "norm_key": norm,
+                "group": old.get("group_name") or infer_group(old.get("name", ""), old["url"]),
                 "country": old.get("country") or "",
                 "logo": old.get("logo") or "",
-                "cdn": old.get("cdn") or cdn_name(url),
+                "cdn": old.get("cdn") or cdn_name(old["url"]),
                 "source": old.get("source") or "database_history",
             }
-            if url in current_urls:
-                fresh = self.channels[url]
+            if norm in current_keys:
+                fresh = self.channels[norm]
                 for key in ("name", "group", "country", "logo", "cdn", "source"):
                     if fresh.get(key):
                         row[key] = fresh[key]
-            rows_by_url[url] = row
+            rows_by_key[norm] = row
 
-        for url, row in self.channels.items():
-            rows_by_url.setdefault(url, row.copy())
+        for norm, row in self.channels.items():
+            rows_by_key.setdefault(norm, row.copy())
 
-        # Domain cap controls generated/export files only. Every candidate is
-        # still saved to SQLite, preventing the old DB-vs-stats data loss.
         export_items, per_domain = {}, Counter()
-        ordered_for_export = sorted(
-            rows_by_url.items(),
-            key=lambda item: (item[0] not in current_urls, item[0]),
+        ordered_keys = sorted(
+            rows_by_key.keys(),
+            key=lambda k: (k not in current_keys, k),
         )
-        for url, row in ordered_for_export:
-            host = (urlparse(url).hostname or "unknown").lower()
+        for norm in ordered_keys:
+            row = rows_by_key[norm]
+            host = (urlparse(row["url"]).hostname or "unknown").lower()
             if per_domain[host] >= self.max_per_domain:
                 self.stats["domain_cap_skipped"] += 1
                 continue
             per_domain[host] += 1
-            export_items[url] = row
+            export_items[norm] = row
 
-        # Verify newly discovered URLs first, then due historical URLs. The
-        # verification budget applies globally, not just to exported URLs.
-        ordered_for_storage = sorted(
-            rows_by_url.items(),
-            key=lambda item: (item[0] not in current_urls, item[0]),
-        )
-        export_rows = []
+        to_verify = []
+        final_rows = {}
+        checks_budget = self.max_checks_per_run if self.do_verify else 0
+
+        for norm in ordered_keys:
+            row = rows_by_key[norm]
+            previous = history.get(norm)
+            is_new = previous is None
+            rediscovered = norm in current_keys
+            if rediscovered:
+                self.stats["rediscovered"] += 1
+
+            due = is_new or self.due_for_check(previous or {})
+            if self.do_verify and due and len(to_verify) < checks_budget:
+                to_verify.append((norm, row, previous))
+            elif self.do_verify and due:
+                deferred = row.copy()
+                deferred.update({
+                    "status": (previous or {}).get("status") or "not_checked",
+                    "checked_at": (previous or {}).get("last_checked") or "",
+                    "http_status": (previous or {}).get("last_http_status") or 0,
+                    "note": "Verification deferred by max_checks_per_run.",
+                    "_did_check": False,
+                })
+                self.stats["verification_deferred"] += 1
+                final_rows[norm] = (deferred, previous)
+            elif previous:
+                retained = row.copy()
+                retained.update({
+                    "status": previous.get("status") or "not_checked",
+                    "checked_at": previous.get("last_checked") or "",
+                    "http_status": previous.get("last_http_status") or 0,
+                    "note": previous.get("last_note") or "Retained from discovery history.",
+                    "_did_check": False,
+                })
+                self.stats["retained_without_recheck"] += 1
+                final_rows[norm] = (retained, previous)
+            else:
+                disabled = row.copy()
+                disabled.update({
+                    "status": "not_checked", "checked_at": "",
+                    "http_status": 0, "note": "Verification disabled.",
+                    "_did_check": False,
+                })
+                final_rows[norm] = (disabled, previous)
+
         checks_done = 0
-        self.backup_outputs()
-
-        with self.db:
-            for url, row in ordered_for_storage:
-                previous = history.get(url)
-                is_new = previous is None
-                rediscovered = url in current_urls
-                due = is_new or self.due_for_check(previous or {})
-
-                if self.do_verify and due and checks_done < self.max_checks_per_run:
-                    checked_row = self.verify(row.copy())
+        if to_verify:
+            logging.info("Verifying %d candidates with %d worker(s) (deep_verify=%s)...",
+                         len(to_verify), self.verify_workers, self.deep_verify)
+            with ThreadPoolExecutor(max_workers=self.verify_workers) as pool:
+                future_map = {
+                    pool.submit(self._verify_worker, row): (norm, previous)
+                    for norm, row, previous in to_verify
+                }
+                for future in as_completed(future_map):
+                    norm, previous = future_map[future]
+                    try:
+                        checked_row = future.result()
+                    except Exception as exc:
+                        checked_row = rows_by_key[norm].copy()
+                        checked_row.update({
+                            "checked_at": now(),
+                            "http_status": 0,
+                            "status": "failed",
+                            "note": str(exc)[:180],
+                            "_did_check": True,
+                        })
                     checks_done += 1
-                elif self.do_verify and due:
-                    checked_row = row.copy()
-                    checked_row.update({
-                        "status": (previous or {}).get("status") or "not_checked",
-                        "checked_at": (previous or {}).get("last_checked") or "",
-                        "http_status": (previous or {}).get("last_http_status") or 0,
-                        "note": "Verification deferred by max_checks_per_run.",
-                    })
-                    self.stats["verification_deferred"] += 1
-                elif previous:
-                    checked_row = row.copy()
-                    checked_row.update({
-                        "status": previous.get("status") or "not_checked",
-                        "checked_at": previous.get("last_checked") or "",
-                        "http_status": previous.get("last_http_status") or 0,
-                        "note": previous.get("last_note") or "Retained from discovery history.",
-                    })
-                    self.stats["retained_without_recheck"] += 1
-                else:
-                    checked_row = row.copy()
-                    checked_row.update({
-                        "status": "not_checked", "checked_at": "",
-                        "http_status": 0, "note": "Verification disabled.",
-                    })
+                    self.stats[checked_row["status"]] += 1
+                    final_rows[norm] = (checked_row, previous)
 
-                if rediscovered:
-                    self.stats["rediscovered"] += 1
+        self.backup_outputs()
+        export_rows = []
+        with self.db:
+            for norm in ordered_keys:
+                checked_row, previous = final_rows[norm]
                 self.save_database_row(checked_row, previous)
                 checked_row.pop("_did_check", None)
-                if url in export_items:
+                if norm in export_items:
                     export_rows.append(checked_row)
-
         self.db.commit()
+
         export_rows.sort(key=lambda item: (
             item.get("status") != "verified_manifest",
             item.get("group", "General"),
@@ -874,8 +1119,6 @@ class Discovery:
             if item["status"] in ("failed", "restricted", "unconfirmed")
         ])
 
-        # Domain report covers the full persistent database, not only the
-        # domain-capped export subset.
         domains = {}
         db_rows = self.db.execute("SELECT url,cdn,status,attempts,successes FROM discoveries")
         for db_row in db_rows:
@@ -903,11 +1146,9 @@ class Discovery:
                 ])
         atomic_write(self.out / "cloudfront_channels.m3u", "\n".join(playlist) + "\n")
 
-        if self.cfg.getboolean("discovery", "merge_into_imported", fallback=True):
+        if self.settings.get("merge_into_imported", True):
             self.merge(export_rows)
 
-        # Stats are queried from SQLite after writes. They now report actual
-        # database totals separately from the domain-capped exported subset.
         db_total = self.db.execute("SELECT COUNT(*) FROM discoveries").fetchone()[0]
         db_status_counts = {
             row["status"] or "not_checked": row["count"]
@@ -925,17 +1166,19 @@ class Discovery:
         dump("cloudfront_stats.json", {
             "version": VERSION,
             "updated_at": now(),
-            "new_candidates_this_run": len(current_urls - set(history)),
-            "rediscovered_this_run": len(current_urls & set(history)),
+            "new_candidates_this_run": len(current_keys - set(history)),
+            "rediscovered_this_run": len(current_keys & set(history)),
             "total_unique_candidates_in_database": db_total,
             "exported_candidates": len(export_rows),
-            "domain_cap_skipped_from_export": len(rows_by_url) - len(export_items),
+            "domain_cap_skipped_from_export": len(rows_by_key) - len(export_items),
             "unique_domains_in_database": len(domains),
             "status_counts": db_status_counts,
             "category_counts": db_category_counts,
             "exported_status_counts": exported_status_counts,
             "database": str(self.db_path),
             "max_checks_per_run": self.max_checks_per_run,
+            "verify_workers": self.verify_workers,
+            "deep_verify_child": self.deep_verify,
             "verification_checks_this_run": checks_done,
             **dict(self.stats),
         })
@@ -979,8 +1222,8 @@ class Discovery:
 
     def run(self):
         logging.info(
-            "Universal CDN Discovery v%s | SSL verify=%s | stream verify=%s",
-            VERSION, self.ssl, self.do_verify,
+            "Universal CDN Discovery v%s (standalone) | SSL verify=%s | stream verify=%s | deep=%s | workers=%d | queries=%d",
+            VERSION, self.ssl, self.do_verify, self.deep_verify, self.verify_workers, len(QUERIES),
         )
         try:
             self.indexes()
@@ -1002,24 +1245,33 @@ class Discovery:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Discover public CDN IPTV manifests and retain discovery history."
+        description="Discover public CDN IPTV manifests and retain discovery history (no config.ini needed)."
     )
-    parser.add_argument("--config", default="config.ini")
-    parser.add_argument("--no-verify", action="store_true")
+    parser.add_argument("--no-verify", action="store_true",
+                        help="Skip stream verification checks.")
+    parser.add_argument("--no-deep-verify", action="store_true",
+                        help="Skip probing the first child variant/segment URL.")
+    parser.add_argument("--workers", type=int, default=SETTINGS["verify_workers"],
+                        help="Number of concurrent verification workers (default: 8).")
+    parser.add_argument("--max-checks", type=int, default=SETTINGS["max_checks_per_run"],
+                        help="Maximum verification checks per run (default: 300).")
+    parser.add_argument("--output-dir", default=SETTINGS["output_dir"],
+                        help="Output directory (default: cloudfront_discovery).")
     args = parser.parse_args()
 
     logging.basicConfig(
         level=logging.INFO,
         format="[%(asctime)s] [%(levelname)s] %(message)s",
     )
-    cfg = configparser.ConfigParser()
-    cfg.read(args.config, encoding="utf-8")
-    for section in ("discovery", "github", "gitlab", "codeberg", "public_indexes"):
-        if not cfg.has_section(section):
-            cfg.add_section(section)
+
+    runtime_settings = dict(SETTINGS)
+    runtime_settings["deep_verify_child"] = not args.no_deep_verify
+    runtime_settings["verify_workers"] = max(1, args.workers)
+    runtime_settings["max_checks_per_run"] = max(0, args.max_checks)
+    runtime_settings["output_dir"] = args.output_dir
 
     try:
-        Discovery(cfg, Path.cwd(), args.no_verify).run()
+        Discovery(Path.cwd(), settings=runtime_settings, no_verify=args.no_verify).run()
     except KeyboardInterrupt:
         logging.warning("Interrupted by user.")
         raise SystemExit(130)
