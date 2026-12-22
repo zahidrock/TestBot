@@ -61,6 +61,7 @@ CHANNEL_INTELLIGENCE_JSON = Path(os.getenv("CHANNEL_INTELLIGENCE_JSON", "channel
 FAILURE_STATE_JSON = Path(os.getenv("SOURCE_FAILURE_STATE_JSON", "source_failure_state.json"))
 RECOVERY_QUEUE_JSON = Path(os.getenv("CHANNEL_RECOVERY_QUEUE_JSON", "channel_recovery_queue.json"))
 DISCOVERED_IMPORTED_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
+AYNAOTT_LIVE_M3U = Path(os.getenv("AYNAOTT_LIVE_M3U", "output/aynaott_live.m3u"))
 PERFORMANCE_HISTORY_JSON = Path(os.getenv("PERFORMANCE_HISTORY_JSON", "performance_history.json"))
 PERFORMANCE_DASHBOARD_JSON = Path(os.getenv("PERFORMANCE_DASHBOARD_JSON", "performance_dashboard.json"))
 PERFORMANCE_DASHBOARD_MD = Path(os.getenv("PERFORMANCE_DASHBOARD_MD", "dashboard.md"))
@@ -3207,6 +3208,29 @@ def ingest_discovered_candidates(
                 })
         except Exception as exc:
             log(f"Failed ingesting {DISCOVERED_IMPORTED_M3U}: {exc}")
+
+    if AYNAOTT_LIVE_M3U.exists():
+        try:
+            ayna_text = AYNAOTT_LIVE_M3U.read_text(encoding="utf-8", errors="ignore")
+            _, ayna_entries = parse_m3u_to_channel_dicts(ayna_text)
+            ayna_source_key = str(AYNAOTT_LIVE_M3U)
+            source_metrics.setdefault(ayna_source_key, {
+                "source_type": "aynaott_live", "feed_ok": bool(ayna_entries),
+                "feed_reason": "aynaott_live_m3u_ok" if ayna_entries else "empty_aynaott_live_m3u",
+                "extracted_urls": len(ayna_entries), "playable_streams": 0, "allowed_category_matches": 0,
+            })
+            for ae in ayna_entries:
+                src_u = str(ae.get("source_url") or "").strip()
+                if not src_u or src_u == ae.get("url"):
+                    src_u = ayna_source_key
+                add_discovered({
+                    "name": ae.get("name") or "", "tvg_id": ae.get("canonical_key") or "",
+                    "epg_name": ae.get("name") or "", "group": ae.get("group") or "Bangladesh / Entertainment",
+                    "url": ae["url"], "source_url": src_u, "source_type": "aynaott_live",
+                    "referer": ae.get("referer", ""), "user_agent": ae.get("user_agent", ""),
+                })
+        except Exception as exc:
+            log(f"Failed ingesting {AYNAOTT_LIVE_M3U}: {exc}")
 
     if LAST_GOOD_PLAYLIST_M3U.exists():
         _, prev_entries = parse_m3u_to_channel_dicts(LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
