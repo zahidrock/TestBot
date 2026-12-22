@@ -206,9 +206,11 @@ jobs:
 
       - name: Run Universal CDN discovery (best-effort)
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |-
           if [ -f universal_cdn_discovery.py ]; then
-            python universal_cdn_discovery.py
+            python universal_cdn_discovery.py --workers 6 --max-checks 250
           else
             echo "universal_cdn_discovery.py not found; skipping."
           fi
