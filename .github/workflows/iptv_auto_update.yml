@@ -54,6 +54,9 @@ env:
   STALE_SOURCE_AGE_SEC: "604800"
   FAIR_PROBE_CARRYOVER_RATIO: "0.35"
   FAIR_PROBE_NEW_RESERVE_RATIO: "0.20"
+  AYNAOTT_ENABLED: "true"
+  AYNAOTT_MAX_WORKERS: "12"
+  AYNAOTT_INCLUDE_PAID: "true"
 
 jobs:
   discover:
@@ -115,7 +118,7 @@ jobs:
 
       - name: Run Python syntax and regression tests
         run: |-
-          python -m compileall -q auto_update.py aynaott_scraper.py merge_aynaott_into_imported.py discover_sources.py script_analyzer_builder.py synthesized_channel_scraper.py universal_cdn_discovery.py prune_playlist.py scripts tests
+          python -m compileall -q auto_update.py discover_sources.py script_analyzer_builder.py synthesized_channel_scraper.py universal_cdn_discovery.py prune_playlist.py scripts tests
           python -m pytest -q tests
 
       - name: Check GitHub API quota and set discovery intensity
@@ -215,22 +218,22 @@ jobs:
             echo "universal_cdn_discovery.py not found; skipping."
           fi
 
-      - name: Run AynaOTT scraper and merge into imported playlist
-        continue-on-error: true
-        run: |-
-          if [ -f aynaott_scraper.py ]; then
-            python aynaott_scraper.py
-          fi
-          if [ -f merge_aynaott_into_imported.py ]; then
-            python merge_aynaott_into_imported.py
-          fi
-
       - name: Commit and push discovery outputs
         run: |-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          for f in             discovered_sources.json             mined_scraper_patterns.json             discovered_imported.m3u             cloudfront_discovery/cloudfront_channels.m3u             cloudfront_discovery/cloudfront_channels.json             cloudfront_discovery/cloudfront_working.json             cloudfront_discovery/cloudfront_failed.json             cloudfront_discovery/cloudfront_domains.json             cloudfront_discovery/cloudfront_sources.json             cloudfront_discovery/cloudfront_stats.json; do
+          for f in \
+            discovered_sources.json \
+            mined_scraper_patterns.json \
+            discovered_imported.m3u \
+            cloudfront_discovery/cloudfront_channels.m3u \
+            cloudfront_discovery/cloudfront_channels.json \
+            cloudfront_discovery/cloudfront_working.json \
+            cloudfront_discovery/cloudfront_failed.json \
+            cloudfront_discovery/cloudfront_domains.json \
+            cloudfront_discovery/cloudfront_sources.json \
+            cloudfront_discovery/cloudfront_stats.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
@@ -287,6 +290,9 @@ jobs:
           STALE_SOURCE_AGE_SEC: ${{ env.STALE_SOURCE_AGE_SEC }}
           FAIR_PROBE_CARRYOVER_RATIO: ${{ env.FAIR_PROBE_CARRYOVER_RATIO }}
           FAIR_PROBE_NEW_RESERVE_RATIO: ${{ env.FAIR_PROBE_NEW_RESERVE_RATIO }}
+          AYNAOTT_ENABLED: ${{ env.AYNAOTT_ENABLED }}
+          AYNAOTT_MAX_WORKERS: ${{ env.AYNAOTT_MAX_WORKERS }}
+          AYNAOTT_INCLUDE_PAID: ${{ env.AYNAOTT_INCLUDE_PAID }}
         run: |-
           if [ -f auto_update.py ]; then
             python auto_update.py
