@@ -26,6 +26,7 @@ import os
 import re
 import socket
 import sqlite3
+import threading
 import ssl
 import time
 import urllib.error
@@ -562,10 +563,18 @@ def save_bad_url_blocklist(blocked: Set[str], path: Path = BAD_URLS_JSON) -> Non
 BAD_URL_BLOCKLIST: Set[str] = load_bad_url_blocklist()
 
 
+MAX_BAD_URL_CACHE = 10000
+
+
 def record_bad_url(url: str) -> None:
     u = (url or "").strip()
-    if u:
-        BAD_URL_BLOCKLIST.add(u)
+    if not u:
+        return
+    if len(BAD_URL_BLOCKLIST) >= MAX_BAD_URL_CACHE:
+        # Evict oldest arbitrary slice to keep memory bounded
+        for old_u in list(BAD_URL_BLOCKLIST)[:2000]:
+            BAD_URL_BLOCKLIST.discard(old_u)
+    BAD_URL_BLOCKLIST.add(u)
 
 
 def is_blocked_url(url: str) -> bool:
@@ -580,8 +589,16 @@ def is_blocked_url(url: str) -> bool:
 def atomic_write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
-    tmp_path.write_text(content, encoding="utf-8")
-    os.replace(tmp_path, path)
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    except Exception:
+        try:
+            if tmp_path.exists():
+                tmp_path.unlink()
+        except OSError:
+            pass
+        raise
 
 
 def atomic_write_json(path: Path, payload: Dict[str, Any], compact: bool = False) -> None:
@@ -879,7 +896,8 @@ def http_get_sample(
 class DiscoveryLearningStore:
     def __init__(self, db_path: Path = DISCOVERY_DB_PATH) -> None:
         self.db_path = db_path
-        self.conn = sqlite3.connect(str(self.db_path), timeout=30.0)
+        self._lock = threading.Lock()
+        self.conn = sqlite3.connect(str(self.db_path), timeout=30.0, check_same_thread=False)
         self.conn.execute("PRAGMA journal_mode=WAL;")
         self.conn.execute("PRAGMA synchronous=NORMAL;")
         self._init_schema()
@@ -1068,13 +1086,21 @@ class DiscoveryLearningStore:
             "high_trust_sources": int(high_trust),
         }
 
+    def commit(self) -> None:
+        with self._lock:
+            try:
+                self.conn.commit()
+            except Exception:
+                pass
+
     def close(self) -> None:
-        try:
-            self.conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
-            self.conn.commit()
-            self.conn.close()
-        except Exception:
-            pass
+        with self._lock:
+            try:
+                self.conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
+                self.conn.commit()
+                self.conn.close()
+            except Exception:
+                pass
 
 
 def _decode_hidden_base64_urls(txt: str, base_url: str) -> List[str]:
@@ -1754,6 +1780,8 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
     entries: List[Dict[str, str]] = []
     pending_extinf = ""
     pending_group = default_group
+    pending_referer = ""
+    pending_ua = ""
 
     for raw_line in lines:
         line = raw_line.strip()
@@ -1762,15 +1790,30 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
         if contains_html_markup(line):
             pending_extinf = ""
             pending_group = default_group
+            pending_referer = ""
+            pending_ua = ""
             continue
         if line.upper().startswith("#EXTINF"):
             pending_extinf = line
             pending_group = default_group
+            pending_referer = ""
+            pending_ua = ""
             m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', line, re.I)
             if m_grp:
                 g_val = html.unescape((m_grp.group(1) if m_grp.group(1) is not None else m_grp.group(2) or "")).strip()
                 if g_val and not contains_html_markup(g_val):
                     pending_group = g_val
+            continue
+        if line.upper().startswith("#EXTVLCOPT:"):
+            opt_body = line.split(":", 1)[1]
+            opt_k, sep, opt_v = opt_body.partition("=")
+            if sep:
+                k_low = opt_k.strip().lower()
+                v_clean = opt_v.strip().strip('"').strip()
+                if k_low in ("http-referrer", "http-referer", "http-origin"):
+                    pending_referer = v_clean
+                elif k_low == "http-user-agent":
+                    pending_ua = v_clean
             continue
         if line.startswith("#"):
             continue
@@ -1781,26 +1824,37 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
                 record_bad_url(stream_u)
             pending_extinf = ""
             pending_group = default_group
+            pending_referer = ""
+            pending_ua = ""
             continue
 
         # Only accept if preceded by #EXTINF or if stream URL clearly looks like a media/playlist stream
         if not pending_extinf and not is_likely_media_or_playlist_url(stream_u):
             pending_group = default_group
+            pending_referer = ""
+            pending_ua = ""
             continue
 
         name = _extract_name_from_extinf(pending_extinf, stream_u)
         if contains_html_markup(name):
             name = _infer_channel_name_from_url(stream_u, "Playlist")
 
-        entries.append({
+        entry_obj: Dict[str, str] = {
             "name": name,
             "group": pending_group or default_group,
             "url": stream_u,
             "source_type": "playlist",
             "source_url": feed_url,
-        })
+        }
+        if pending_referer:
+            entry_obj["referer"] = pending_referer
+        if pending_ua:
+            entry_obj["user_agent"] = pending_ua
+        entries.append(entry_obj)
         pending_extinf = ""
         pending_group = default_group
+        pending_referer = ""
+        pending_ua = ""
 
     # If the feed URL itself is a valid M3U8 master/media playlist with #EXTM3U but yielded 0 sub-entries
     if not entries and has_m3u_header and not is_html_document(txt[:1024], ctype):
@@ -1862,7 +1916,7 @@ def _extract_streams_from_json_obj(
             val = obj.get(key)
             if isinstance(val, str):
                 u = clean_url(val, base_url)
-                if u and not is_blocked_url(u) and is_valid_stream_url(u):
+                if u and not is_blocked_url(u) and is_likely_media_or_playlist_url(u):
                     ch_name = own_name if (own_name and not contains_html_markup(own_name)) else _infer_channel_name_from_url(u, "API Stream")
                     grp_clean = own_group if (own_group and not contains_html_markup(own_group)) else "JSON API"
                     out.append((ch_name, grp_clean, u))
@@ -2020,6 +2074,9 @@ def import_typed_discovery_into_main(
     m3u_text = render_imported_m3u(imported_entries)
     atomic_write_text(out_m3u_path, m3u_text)
     save_bad_url_blocklist(BAD_URL_BLOCKLIST, BAD_URLS_JSON)
+
+    if store is not None:
+        store.commit()
 
     summary = {
         "updated_at": int(time.time()),
