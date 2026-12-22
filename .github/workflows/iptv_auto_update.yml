@@ -197,4 +197,28 @@ jobs:
       - name: Run synthesized channel scraper
         run: |-
           if [ -f synthesized_channel_scraper.py ]; then
-            
+            python synthesized_channel_scraper.py
+          elif [ -f synthesized_ott_scraper.py ]; then
+            python synthesized_ott_scraper.py
+          else
+            echo "synthesized_channel_scraper.py not found; skipping."
+          fi
+
+      - name: Run Universal CDN discovery (best-effort)
+        continue-on-error: true
+        run: |-
+          if [ -f universal_cdn_discovery.py ]; then
+            python universal_cdn_discovery.py
+          else
+            echo "universal_cdn_discovery.py not found; skipping."
+          fi
+
+      - name: Run AynaOTT scraper and merge into imported playlist
+        continue-on-error: true
+        run: |-
+          if [ -f aynaott_scraper.py ]; then
+            python aynaott_scraper.py
+          fi
+          if [ -f merge_aynaott_into_imported.py ]; then
+            python merge_aynaott_into_imported.py
+          fi
