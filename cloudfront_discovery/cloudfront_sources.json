@@ -1,6 +1,26 @@
 [
   {
     "provider": "github",
+    "repository": "saeidrahmanbd/BDIX-IPTV",
+    "url": "https://github.com/saeidrahmanbd/BDIX-IPTV"
+  },
+  {
+    "provider": "github",
+    "repository": "xyzs996/iptv-doctor",
+    "url": "https://github.com/xyzs996/iptv-doctor"
+  },
+  {
+    "provider": "github",
+    "repository": "AlCHi4/F",
+    "url": "https://github.com/AlCHi4/F"
+  },
+  {
+    "provider": "github",
+    "repository": "trvny/tvpi",
+    "url": "https://github.com/trvny/tvpi"
+  },
+  {
+    "provider": "github",
     "repository": "sulthanpamenan/IPTV_Master",
     "url": "https://github.com/sulthanpamenan/IPTV_Master"
   },
@@ -11,18 +31,103 @@
   },
   {
     "provider": "github",
+    "repository": "kf129378/iptv-playlist",
+    "url": "https://github.com/kf129378/iptv-playlist"
+  },
+  {
+    "provider": "github",
+    "repository": "stonearro/iptv-playlist",
+    "url": "https://github.com/stonearro/iptv-playlist"
+  },
+  {
+    "provider": "github",
+    "repository": "KlipaTV/klipa-desktop",
+    "url": "https://github.com/KlipaTV/klipa-desktop"
+  },
+  {
+    "provider": "github",
+    "repository": "CCSH/IPTV",
+    "url": "https://github.com/CCSH/IPTV"
+  },
+  {
+    "provider": "github",
+    "repository": "abusaeeidx/Mrgify-BDIX-IPTV",
+    "url": "https://github.com/abusaeeidx/Mrgify-BDIX-IPTV"
+  },
+  {
+    "provider": "github",
+    "repository": "Knikt/APL-TV",
+    "url": "https://github.com/Knikt/APL-TV"
+  },
+  {
+    "provider": "github",
+    "repository": "iqbal8846/sports-iptv",
+    "url": "https://github.com/iqbal8846/sports-iptv"
+  },
+  {
+    "provider": "github",
+    "repository": "bdlivetv24/Bangladesh-BDIX-IPTV-M3U",
+    "url": "https://github.com/bdlivetv24/Bangladesh-BDIX-IPTV-M3U"
+  },
+  {
+    "provider": "github",
+    "repository": "nandakumarjobs9090-png/Alagu_TV",
+    "url": "https://github.com/nandakumarjobs9090-png/Alagu_TV"
+  },
+  {
+    "provider": "github",
+    "repository": "LITUATUI/M3UPT",
+    "url": "https://github.com/LITUATUI/M3UPT"
+  },
+  {
+    "provider": "github",
+    "repository": "ashik4u/mrgify-clean",
+    "url": "https://github.com/ashik4u/mrgify-clean"
+  },
+  {
+    "provider": "github",
+    "repository": "sultanarabi161/filoox-bdix",
+    "url": "https://github.com/sultanarabi161/filoox-bdix"
+  },
+  {
+    "provider": "github",
+    "repository": "Mrbotrx/BDXI_KB",
+    "url": "https://github.com/Mrbotrx/BDXI_KB"
+  },
+  {
+    "provider": "github",
+    "repository": "MPadberg-svg/SetPlay",
+    "url": "https://github.com/MPadberg-svg/SetPlay"
+  },
+  {
+    "provider": "github",
+    "repository": "JonaDev2026/xvb-playlists",
+    "url": "https://github.com/JonaDev2026/xvb-playlists"
+  },
+  {
+    "provider": "github",
     "repository": "Free-TV/IPTV",
     "url": "https://github.com/Free-TV/IPTV"
   },
   {
     "provider": "github",
-    "repository": "saeidrahmanbd/BDIX-IPTV",
-    "url": "https://github.com/saeidrahmanbd/BDIX-IPTV"
+    "repository": "walidplayx-debug/streamtv",
+    "url": "https://github.com/walidplayx-debug/streamtv"
   },
   {
     "provider": "github",
-    "repository": "Alteernative/altertv",
-    "url": "https://github.com/Alteernative/altertv"
+    "repository": "tunnabri-ops/BDIX-IPTV",
+    "url": "https://github.com/tunnabri-ops/BDIX-IPTV"
+  },
+  {
+    "provider": "github",
+    "repository": "raymondchanzip-cell/IPTV-Auto-Update",
+    "url": "https://github.com/raymondchanzip-cell/IPTV-Auto-Update"
+  },
+  {
+    "provider": "github",
+    "repository": "DuckKota/iptv",
+    "url": "https://github.com/DuckKota/iptv"
   },
   {
     "provider": "github",
@@ -33,101 +138,6 @@
     "provider": "github",
     "repository": "Diljan707/new",
     "url": "https://github.com/Diljan707/new"
-  },
-  {
-    "provider": "github",
-    "repository": "4gray/iptvnator",
-    "url": "https://github.com/4gray/iptvnator"
-  },
-  {
-    "provider": "github",
-    "repository": "xiaotian112233/iptv-m3u",
-    "url": "https://github.com/xiaotian112233/iptv-m3u"
-  },
-  {
-    "provider": "github",
-    "repository": "ashrafnsali-bit/iptv",
-    "url": "https://github.com/ashrafnsali-bit/iptv"
-  },
-  {
-    "provider": "github",
-    "repository": "nandakumarjobs9090-png/Alagu_TV",
-    "url": "https://github.com/nandakumarjobs9090-png/Alagu_TV"
-  },
-  {
-    "provider": "github",
-    "repository": "Mrbotrx/BD-OTT-PLAYLIST",
-    "url": "https://github.com/Mrbotrx/BD-OTT-PLAYLIST"
-  },
-  {
-    "provider": "github",
-    "repository": "walidplayx-debug/streamtv",
-    "url": "https://github.com/walidplayx-debug/streamtv"
-  },
-  {
-    "provider": "github",
-    "repository": "indroze/IPTV-Indonesia",
-    "url": "https://github.com/indroze/IPTV-Indonesia"
-  },
-  {
-    "provider": "github",
-    "repository": "yositapjani/iptv-indonesia",
-    "url": "https://github.com/yositapjani/iptv-indonesia"
-  },
-  {
-    "provider": "github",
-    "repository": "CCSH/IPTV",
-    "url": "https://github.com/CCSH/IPTV"
-  },
-  {
-    "provider": "github",
-    "repository": "LITUATUI/M3UPT",
-    "url": "https://github.com/LITUATUI/M3UPT"
-  },
-  {
-    "provider": "github",
-    "repository": "ashik4u/iptv-m3u-bot",
-    "url": "https://github.com/ashik4u/iptv-m3u-bot"
-  },
-  {
-    "provider": "github",
-    "repository": "Mrbotrx/BDXI_KB",
-    "url": "https://github.com/Mrbotrx/BDXI_KB"
-  },
-  {
-    "provider": "github",
-    "repository": "UniqueIptvPlayer-art/unique-iptv-player",
-    "url": "https://github.com/UniqueIptvPlayer-art/unique-iptv-player"
-  },
-  {
-    "provider": "github",
-    "repository": "Mrbotrx/VIP-m3u-playlist",
-    "url": "https://github.com/Mrbotrx/VIP-m3u-playlist"
-  },
-  {
-    "provider": "github",
-    "repository": "jvonscheidt/m3u-viewer",
-    "url": "https://github.com/jvonscheidt/m3u-viewer"
-  },
-  {
-    "provider": "github",
-    "repository": "time2shine/Rokon-IPTV",
-    "url": "https://github.com/time2shine/Rokon-IPTV"
-  },
-  {
-    "provider": "github",
-    "repository": "Mrbotrx/Tvbox_KB",
-    "url": "https://github.com/Mrbotrx/Tvbox_KB"
-  },
-  {
-    "provider": "github",
-    "repository": "tariktech7/dado-player",
-    "url": "https://github.com/tariktech7/dado-player"
-  },
-  {
-    "provider": "github",
-    "repository": "babywbx/Kiln",
-    "url": "https://github.com/babywbx/Kiln"
   },
   {
     "provider": "github",
