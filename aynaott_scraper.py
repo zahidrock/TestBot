@@ -3,7 +3,7 @@
 AynaOTT Live TV Scraper
 - Normalizes channel titles and groups (BD vs Kolkata/Indian Bangla).
 - Prioritizes core Bangladeshi channels in a predictable order.
-- Fetches stream details concurrently.
+- Fetches stream details concurrently and deduplicates stream URLs.
 - Writes M3U + JSON atomically.
 - Loads configuration from config.ini with safe defaults/fallbacks.
 """
@@ -18,9 +18,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 from urllib.parse import quote, urljoin
+from urllib.request import Request, urlopen
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -186,6 +185,18 @@ def make_ssl_context(verify_ssl):
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
     return ctx
+
+
+def sanitize_line(value):
+    return str(value or "").replace("\r", "").replace("\n", "").strip()
+
+
+def attr_escape(value):
+    return str(value or "").replace('"', "'").replace("\r", " ").replace("\n", " ").strip()
+
+
+def normalize_url_key(url):
+    return "".join(str(url or "").strip().split())
 
 
 def normalize_title(raw_title: str) -> str:
@@ -368,34 +379,32 @@ class AynaOTTScraper:
         stream = rec.get("stream", {})
         stream_url = ""
         if isinstance(stream, dict):
-            stream_url = str(stream.get("url", "") or "").strip()
+            stream_url = sanitize_line(stream.get("url", ""))
 
         if not stream_url:
             for key in ("stream_url", "hls", "dash", "m3u8", "mpd"):
                 value = rec.get(key)
                 if value:
-                    stream_url = str(value).strip()
+                    stream_url = sanitize_line(value)
                     break
 
         if not stream_url:
             return None
-        stream_url = urljoin(self.cfg["base_url"] + "/", stream_url)
+        stream_url = sanitize_line(urljoin(self.cfg["base_url"] + "/", stream_url))
 
-        # Some API responses include playback headers. Preserve the safe,
-        # player-relevant ones in the M3U rather than silently dropping them.
         stream_headers = {}
         if isinstance(stream, dict) and isinstance(stream.get("headers"), dict):
             stream_headers.update(stream.get("headers") or {})
         if isinstance(rec.get("headers"), dict):
             stream_headers.update(rec.get("headers") or {})
-        referer = str(
+        referer = sanitize_line(
             stream_headers.get("Referer") or stream_headers.get("referer")
             or rec.get("referer") or rec.get("referrer") or ""
-        ).strip()
-        stream_user_agent = str(
+        )
+        stream_user_agent = sanitize_line(
             stream_headers.get("User-Agent") or stream_headers.get("user-agent")
             or rec.get("user_agent") or ""
-        ).strip()
+        )
 
         taxonomies = rec.get("taxonomies", {})
         categories = []
@@ -441,6 +450,7 @@ class AynaOTTScraper:
             raise RuntimeError("No channels found from AynaOTT catalog.")
 
         results = []
+        seen_urls = set()
         total = len(catalog)
         completed = 0
 
@@ -460,12 +470,15 @@ class AynaOTTScraper:
 
                 if result:
                     if self.cfg["include_paid"] or result["access_level"] != "subscription":
-                        results.append(result)
+                        url_key = normalize_url_key(result["stream_url"])
+                        if url_key and url_key not in seen_urls:
+                            seen_urls.add(url_key)
+                            results.append(result)
 
                 if completed == total or completed % 25 == 0:
                     print(
                         f"[{timestamp()}] Progress: {completed}/{total} | "
-                        f"valid streams: {len(results)}"
+                        f"unique valid streams: {len(results)}"
                     )
 
         if self.cfg["sort_bd_first"]:
@@ -489,12 +502,8 @@ class AynaOTTScraper:
         for number, channel in enumerate(results, start=self.cfg["number_start"]):
             channel["channel_number"] = number
 
-        print(f"[{timestamp()}] Scraping complete: {len(results)} streams")
+        print(f"[{timestamp()}] Scraping complete: {len(results)} unique streams")
         return results
-
-
-def attr_escape(value):
-    return str(value).replace('"', "'").replace("\r", " ").replace("\n", " ").strip()
 
 
 def generate_m3u(channels, cfg):
@@ -522,20 +531,21 @@ def generate_m3u(channels, cfg):
         if cfg["add_channel_number"]:
             attrs.append(f'tvg-chno="{ch["channel_number"]}"')
 
-        display_title = ch["title"].replace("\r", " ").replace("\n", " ").strip()
+        display_title = sanitize_line(ch["title"])
         if ch["access_level"] == "subscription":
             display_title += cfg["paid_label"]
 
         lines.append(
             f'#EXTINF:-1 {" ".join(attrs)} group-title="{group}",{display_title}'
         )
-        referer = str(ch.get("referer") or "").replace("\r", "").replace("\n", "").strip()
-        user_agent = str(ch.get("user_agent") or "").replace("\r", "").replace("\n", "").strip()
+        referer = sanitize_line(ch.get("referer"))
+        user_agent = sanitize_line(ch.get("user_agent"))
+        stream_url = sanitize_line(ch.get("stream_url"))
         if referer:
             lines.append(f"#EXTVLCOPT:http-referrer={referer}")
         if user_agent:
             lines.append(f"#EXTVLCOPT:http-user-agent={user_agent}")
-        lines.append(ch["stream_url"])
+        lines.append(stream_url)
         lines.append("")
 
     return "\n".join(lines)
@@ -577,6 +587,19 @@ def atomic_write(path, content):
     os.replace(temp, path)
 
 
+def resolve_output_path(filename, output_dir):
+    path = Path(filename)
+    if path.is_absolute():
+        return path
+    try:
+        output_rel = output_dir.relative_to(BASE_DIR)
+    except ValueError:
+        output_rel = Path()
+    if output_rel.parts and path.parts[: len(output_rel.parts)] == output_rel.parts:
+        return BASE_DIR / path
+    return output_dir / path
+
+
 def main():
     try:
         cfg = load_config()
@@ -591,17 +614,8 @@ def main():
         m3u = generate_m3u(channels, cfg)
         data = generate_json(channels, cfg)
 
-        def output_path(filename):
-            path = Path(filename)
-            if path.is_absolute():
-                return path
-            output_rel = cfg["output_dir"].relative_to(BASE_DIR)
-            if output_rel.parts and path.parts[: len(output_rel.parts)] == output_rel.parts:
-                return BASE_DIR / path
-            return cfg["output_dir"] / path
-
-        m3u_path = output_path(cfg["m3u_file"])
-        json_path = output_path(cfg["json_file"])
+        m3u_path = resolve_output_path(cfg["m3u_file"], cfg["output_dir"])
+        json_path = resolve_output_path(cfg["json_file"], cfg["output_dir"])
 
         atomic_write(m3u_path, m3u)
         atomic_write(json_path, json.dumps(data, ensure_ascii=False, indent=2))
