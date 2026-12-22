@@ -1,5 +1,5 @@
 """
-Synthesized OTT & Scraper Analyzer Builder (V2.4)
+Synthesized OTT & Scraper Analyzer Builder (V2.5)
 -------------------------------------------------
 - Absorbs candidate endpoints from `discovered_sources.json`, `mined_scraper_patterns.json`,
   and existing `synthesized_endpoints.json` without deleting older working endpoints.
@@ -40,6 +40,7 @@ PROBE_TIMEOUT = max(2.5, min(20.0, float(os.getenv("SYNTH_PROBE_TIMEOUT", "7.0")
 PROBE_WORKERS = max(4, min(24, int(os.getenv("SYNTH_PROBE_WORKERS", "12"))))
 MAX_CANDIDATE_ENDPOINTS = max(10, min(500, int(os.getenv("SYNTH_MAX_CANDIDATES", "180"))))
 MAX_STREAMS_PER_ENDPOINT = max(1, min(20, int(os.getenv("SYNTH_STREAMS_PER_EP", "6"))))
+VERIFY_SSL = os.getenv("SYNTH_VERIFY_SSL", "1").strip().lower() not in ("0", "false", "no", "off")
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -56,9 +57,16 @@ DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
     "rabbitholebd.com": {"Referer": "https://www.rabbitholebd.com/", "Origin": "https://www.rabbitholebd.com"},
 }
 
-SSL_CTX = ssl.create_default_context()
-SSL_CTX.check_hostname = False
-SSL_CTX.verify_mode = ssl.CERT_NONE
+
+def _build_ssl_context() -> ssl.SSLContext:
+    ctx = ssl.create_default_context()
+    if not VERIFY_SSL:
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+
+SSL_CTX = _build_ssl_context()
 
 _DNS_CACHE_LOCK = threading.Lock()
 _DNS_PUBLIC_CACHE: Dict[str, Tuple[float, bool]] = {}
@@ -85,13 +93,13 @@ HTML_MARKERS = (
 
 
 def log(msg: str) -> None:
-    print(f"[SynthBuilderV2.4] {msg}", flush=True)
+    print(f"[SynthBuilderV2.5] {msg}", flush=True)
 
 
 def load_json_dict(path: Path) -> Dict[str, Any]:
     try:
         if path.exists():
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8", errors="ignore"))
             if isinstance(data, dict):
                 return data
     except Exception as exc:
@@ -106,8 +114,10 @@ def load_domain_header_profiles() -> Dict[str, Dict[str, str]]:
         if isinstance(hdrs, dict):
             clean_dom = str(dom or "").strip().lower().lstrip(".")
             if clean_dom:
-                base = profiles.get(clean_dom, {})
-                base.update({str(hk): str(hv) for hk, hv in hdrs.items() if hk and hv})
+                base = dict(profiles.get(clean_dom, {}))
+                for hk, hv in hdrs.items():
+                    if hk and hv is not None:
+                        base[str(hk)] = str(hv)
                 profiles[clean_dom] = base
     return profiles
 
@@ -215,10 +225,16 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
     if not u or u.startswith(("#", "javascript:", "data:", "mailto:")):
         return ""
     if u.startswith(("http://", "https://")):
-        return u
-    if base_url:
-        return urllib.parse.urljoin(base_url, u)
-    return ""
+        resolved = u
+    elif base_url:
+        resolved = urllib.parse.urljoin(base_url, u)
+    else:
+        return ""
+
+    parsed = urllib.parse.urlparse(resolved)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return ""
+    return resolved
 
 
 def http_get_bytes(
@@ -241,7 +257,7 @@ def http_get_bytes(
                 str(k).lower(): str(v)
                 for k, v in (resp.headers.items() if resp.headers else [])
             }
-            data = resp.read(max_bytes) if max_bytes > 0 else resp.read()
+            data = resp.read(max_bytes) if max_bytes > 0 else resp.read(262144)
             return status, hdrs, data or b"", final_url
     except urllib.error.HTTPError as exc:
         hdrs = {
@@ -582,14 +598,23 @@ def probe_candidate_endpoint(endpoint_url: str) -> Dict[str, Any]:
 
 def atomic_write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
-    tmp_path.write_text(content, encoding="utf-8")
-    os.replace(tmp_path, path)
+    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    except Exception:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+        raise
 
 
 def atomic_write_json(path: Path, payload: Dict[str, Any], compact: bool = False) -> None:
     indent = None if compact else 2
-    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=indent, separators=(',', ':') if compact else None))
+    separators = (",", ":") if compact else None
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=indent, separators=separators))
 
 
 def collect_candidate_endpoints(
@@ -607,7 +632,14 @@ def collect_candidate_endpoints(
             seen.add(u)
             urls.append(u)
 
-    for key in ("playlists", "direct_streams", "json_api_streams", "discovered_api_routes", "all_bot_playlists", "all_upstream_sources"):
+    for key in (
+        "playlists",
+        "direct_streams",
+        "json_api_streams",
+        "discovered_api_routes",
+        "all_bot_playlists",
+        "all_upstream_sources",
+    ):
         items = discovered.get(key)
         if isinstance(items, list):
             for x in items:
@@ -637,7 +669,9 @@ def collect_candidate_endpoints(
     return sorted(urls, key=endpoint_rank, reverse=True)[:MAX_CANDIDATE_ENDPOINTS]
 
 
-def generate_synthesized_scraper_module(endpoints_map: Dict[str, Dict[str, Any]], out_py: Path = SYNTH_SCRAPER_PY) -> None:
+def generate_synthesized_scraper_module(
+    endpoints_map: Dict[str, Dict[str, Any]], out_py: Path = SYNTH_SCRAPER_PY
+) -> None:
     healthy_urls = sorted(
         ep_url
         for ep_url, rec in endpoints_map.items()
@@ -646,7 +680,7 @@ def generate_synthesized_scraper_module(endpoints_map: Dict[str, Dict[str, Any]]
     code_lines = [
         '"""',
         "Auto-Synthesized OTT & IPTV Scraper Module",
-        "Generated automatically by script_analyzer_builder.py (V2.4)",
+        "Generated automatically by script_analyzer_builder.py (V2.5)",
         '"""',
         "from __future__ import annotations",
         "from typing import Dict, List",
