@@ -119,7 +119,7 @@ RECENT_VERIFIED_WINDOW_SEC = max(60, int(os.getenv("RECENT_VERIFIED_WINDOW_SEC",
 CONNECT_TIMEOUT = max(1.0, min(6.0, float(os.getenv("CONNECT_TIMEOUT", "1.8"))))
 READ_TIMEOUT = max(1.0, min(8.0, float(os.getenv("READ_TIMEOUT", "2.5"))))
 TOTAL_TIMEOUT = max(2.0, min(12.0, float(os.getenv("TOTAL_TIMEOUT", "4.0"))))
-MAX_PIPELINE_RUNTIME_SEC = max(120, min(1680, int(os.getenv("MAX_PIPELINE_RUNTIME_SEC", "1200"))))  # hard runtime budget; CI should set this
+MAX_PIPELINE_RUNTIME_SEC = max(120, min(1680, int(os.getenv("MAX_PIPELINE_RUNTIME_SEC", "1200"))))
 MAX_RETRIES = max(0, min(3, int(os.getenv("MAX_RETRIES", "1"))))
 RETRY_CODES = {int(c) for c in os.getenv("RETRY_CODES", "429,502,503,504").split(",") if c.strip()}
 DEFAULT_MAX_WORKERS = max(4, min(50, int(os.getenv("UPDATE_WORKERS", "16"))))
@@ -329,7 +329,7 @@ CHANNEL_CANONICAL_REGISTRY: Dict[str, Tuple[str, str, str]] = {
 }
 
 URL_RE = re.compile(r"https?://[^\s'\"<>()\]]+", re.I)
-DRM_MARKERS = ("widevine", "playready", "sample-aes", "cenc:default_kid", "keyformat=\"urn:uuid:")
+DRM_MARKERS = ("widevine", "playready", "sample-aes", "cenc:default_kid", 'keyformat="urn:uuid:')
 HTML_MARKERS = (
     "<!doctype html", "<html", "<head", "<body", "<form", "<input",
     "<title>404", "<title>403", "<title>error", "not found", "page not found",
@@ -406,13 +406,21 @@ def atomic_write_text(path: Path, content: str) -> None:
 def atomic_write_bytes(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
-    tmp_path.write_bytes(data)
-    os.replace(tmp_path, path)
+    try:
+        tmp_path.write_bytes(data)
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except Exception:
+                pass
 
 
 def atomic_write_json(path: Path, payload: Dict[str, Any], compact: bool = False) -> None:
     indent = None if compact else 2
-    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=indent, separators=(',', ':') if compact else None))
+    separators = (",", ":") if compact else None
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=indent, separators=separators))
 
 
 def load_json_dict(path: Path) -> Dict[str, Any]:
@@ -527,12 +535,10 @@ def expand_multi_source_discovery(existing_discovery: Dict[str, Any]) -> Dict[st
         cu = clean_url(u)
         if cu:
             playlists.add(cu)
-
     for u in MULTI_SOURCE_SEEDS["public_json_apis"]:
         cu = clean_url(u)
         if cu:
             json_apis.add(cu)
-
     for u in MULTI_SOURCE_SEEDS["public_ott_endpoints"]:
         cu = clean_url(u)
         if cu:
@@ -975,8 +981,8 @@ def resolve_canonical_channel(raw_name: str, stream_url: str = "") -> Tuple[str,
 
 def _normalize_country_code(raw_country: str, blob_text: str = "") -> str:
     c = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", str(raw_country or "").strip().lower()).strip()
-    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "Ãƒ Ã‚Â¦Ã‚Â¬Ãƒ Ã‚Â¦Ã‚Â¾Ãƒ Ã‚Â¦Ã¢â‚¬Å¡Ãƒ Ã‚Â¦Ã‚Â²Ãƒ Ã‚Â¦Ã‚Â¾Ãƒ Ã‚Â¦Ã‚Â¦Ãƒ Ã‚Â§Ã¢â‚¬Â¡Ãƒ Ã‚Â¦Ã‚Â¶"}
-    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "Ãƒ Ã‚Â¦Ã‚Â­Ãƒ Ã‚Â¦Ã‚Â¾Ãƒ Ã‚Â¦Ã‚Â°Ãƒ Ã‚Â¦Ã‚Â¤"}
+    bd_tokens = {"bd", "bgd", "bangladesh", "dhaka", "বাংলাদেশ"}
+    in_tokens = {"in", "ind", "india", "kolkata", "mumbai", "delhi", "ভারত"}
     us_tokens = {"us", "usa", "united states", "america"}
     uk_tokens = {"uk", "gb", "britain", "england", "united kingdom"}
 
@@ -2058,7 +2064,7 @@ def update_historical_performance_dashboard(
         md_lines.append(f"- **{row['name']}**: `{row['uptime_pct']}%` uptime, recoveries=`{row['recovery_count']}`")
     md_lines.extend(["", "## Top Performing Sources"])
     for srow in top_sources[:10]:
-        md_lines.append(f"- `{srow['source_url']}` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
+        md_lines.append(f"- `{srow['source_url']}` — active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
     atomic_write_text(PERFORMANCE_DASHBOARD_MD, "\n".join(md_lines) + "\n")
     return dashboard
 
@@ -2427,10 +2433,13 @@ def _thread_aware_create_connection(address, *args, **kwargs):
     return _ORIG_CREATE_CONNECTION((hop_ips[0], port), *args, **kwargs)
 
 
-socket.create_connection = _thread_aware_create_connection
+def install_ssrf_socket_guard() -> None:
+    if socket.create_connection is not _thread_aware_create_connection:
+        socket.create_connection = _thread_aware_create_connection
 
 
 def _ssrf_safe_urlopen(req: urllib.request.Request, timeout: float, ssl_ctx: ssl.SSLContext):
+    install_ssrf_socket_guard()
     target_url = req.full_url
     safe_u, pinned_ips = _resolve_and_validate_ssrf(target_url)
     if not safe_u or not pinned_ips:
@@ -3416,8 +3425,6 @@ def validate_playlist_content(
                 else:
                     invalid_urls.append(f"{url} ({rsn})")
             else:
-                # Generate-only mode reuses previously approved playlist entries;
-                # avoid repeating hundreds of live network probes just to render reports.
                 valid_urls += 1
     details["valid_url_count"] = valid_urls
     details["invalid_urls"] = invalid_urls[:10]
@@ -3426,13 +3433,17 @@ def validate_playlist_content(
     details["extinf_url_pairs_ok"] = (extinf_count == len(entries) and sampled_urls_ok)
 
     if required_categories:
-        cat_mismatches = [
-            f"{ch.get('canonical_key')}: got={ch.get('raw_group') or ch.get('group')}, expected={_resolve_final_category(str(ch.get('name') or ''), str(ch.get('raw_group') or ch.get('group') or ''), str(ch.get('url') or ''), str(ch.get('canonical_key') or ''))}"
-            for ch in entries
-            if str(ch.get("canonical_key") or "") in CHANNEL_CANONICAL_REGISTRY
-            and str(ch.get("raw_group") or ch.get("group") or "").strip() != CHANNEL_CANONICAL_REGISTRY[ch["canonical_key"]][2]
-            and str(ch.get("raw_group") or ch.get("group") or "").strip() not in set(CATEGORY_PRIORITY_ORDER)
-        ]
+        allowed_lower = {c.lower() for c in required_categories}
+        cat_mismatches = []
+        for ch in entries:
+            ck = str(ch.get("canonical_key") or "")
+            got_grp = str(ch.get("raw_group") or ch.get("group") or "").strip()
+            if ck in CHANNEL_CANONICAL_REGISTRY:
+                expected_grp = CHANNEL_CANONICAL_REGISTRY[ck][2]
+                if got_grp != expected_grp and got_grp.lower() not in allowed_lower:
+                    cat_mismatches.append(f"{ck}: got={got_grp}, expected={expected_grp}")
+            elif got_grp and got_grp.lower() not in allowed_lower:
+                cat_mismatches.append(f"{ck or ch.get('name')}: got={got_grp}")
         details["category_mismatches"] = cat_mismatches[:25]
         details["category_integrity_ok"] = len(cat_mismatches) == 0
 
@@ -3637,8 +3648,7 @@ def parse_m3u_to_channel_dicts(m3u_text: str, latency_lookup: Optional[Dict[str,
             continue
         if line.upper().startswith("#EXTHTTP:"):
             try:
-                import json as _json
-                hdr_obj = _json.loads(line.split(":", 1)[1])
+                hdr_obj = json.loads(line.split(":", 1)[1])
                 if isinstance(hdr_obj, dict):
                     for h_key, h_value in hdr_obj.items():
                         if str(h_key).lower() in ("referer", "referrer", "origin"):
@@ -3798,9 +3808,6 @@ def load_custom_top_channels(explicit_names: Optional[Iterable[Any]] = None) -> 
 CUSTOM_SOURCE_PRIORITY_TIERS: Tuple[Tuple[str, ...], ...] = (
     ("aynaott", "ayna ott", "ayna"), ("jagobd", "jago bd", "jago"), ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp"),
 )
-# Only recognized Bangladesh OTT/CDN hostnames are accepted here.
-# Do not classify by channel name or EXTINF text: those can mention a provider
-# even when the actual stream is hosted on an unrelated/foreign server.
 ALL_BD_OTT_SOURCE_TIERS: Tuple[Tuple[str, ...], ...] = (
     ("aynaott", "ayna.tv"),
     ("jagobd", "jagobd.com", "jago.tv"),
@@ -3814,11 +3821,6 @@ ALL_BD_OTT_SOURCE_TIERS: Tuple[Tuple[str, ...], ...] = (
 
 
 def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
-    # Classify by the actual playable stream URL only. A foreign channel name
-    # is NOT a reason to exclude it: if its stream is hosted by a recognized
-    # Bangladesh OTT/CDN server, it belongs in the BD OTT playlist. Conversely,
-    # source_url may only describe where a playlist was discovered; it must not
-    # whitelist a stream whose actual URL is hosted elsewhere.
     raw = str(entry.get("url") or "").strip()
     if not raw:
         return len(ALL_BD_OTT_SOURCE_TIERS)
@@ -3828,8 +3830,6 @@ def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
         return len(ALL_BD_OTT_SOURCE_TIERS)
 
     for tier_idx, tokens in enumerate(ALL_BD_OTT_SOURCE_TIERS):
-        # Match a complete hostname label or a subdomain suffix, never an
-        # arbitrary substring in a channel title/path/query.
         if any(host == token or host.endswith("." + token) or token in host.split(".") for token in tokens):
             return tier_idx
     return len(ALL_BD_OTT_SOURCE_TIERS)
@@ -3854,7 +3854,6 @@ def build_all_bd_ott_playlist(
             if not ok_u:
                 continue
         else:
-            # The source playlist is already protected by the main rollback/verification flow.
             valid_u = raw_url
             if not valid_u.startswith(("http://", "https://")):
                 continue
@@ -3894,11 +3893,9 @@ def build_all_bd_ott_playlist(
 
     final_m3u_content = "\n".join(out_lines) + "\n"
     target_out = Path(output_path).resolve()
-    target_out.parent.mkdir(parents=True, exist_ok=True)
-    target_out.write_text(final_m3u_content, encoding="utf-8")
+    atomic_write_text(target_out, final_m3u_content)
     if target_out != ALL_BD_OTT_PLAYLIST_M3U:
-        ALL_BD_OTT_PLAYLIST_M3U.parent.mkdir(parents=True, exist_ok=True)
-        ALL_BD_OTT_PLAYLIST_M3U.write_text(final_m3u_content, encoding="utf-8")
+        atomic_write_text(ALL_BD_OTT_PLAYLIST_M3U, final_m3u_content)
 
     stats = {
         "total": len(selected), "aynaott": tier_counts.get(0, 0), "jagobd": tier_counts.get(1, 0),
@@ -3924,12 +3921,6 @@ def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
 
 
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
-    """Match custom names safely: exact normalized name or a known registry alias.
-
-    Do not use the generic core-name fallback here. Removing words such as
-    'channel', 'tv', or country tags can make unrelated channels collide
-    (for example, a generic numbered channel and an unrelated '... 1').
-    """
     target_norm = normalize_channel_key(raw_target)
     entry_norm = entry.get("norm_name") or normalize_channel_key(entry.get("name", ""))
     if not target_norm or not entry_norm:
@@ -3939,8 +3930,6 @@ def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
 
     target_key, _, _ = resolve_canonical_channel(raw_target)
     entry_key = str(entry.get("canonical_key") or "").strip().lower()
-    # Canonical alias matching is allowed only for identities explicitly
-    # present in the maintained registry on BOTH sides.
     return bool(
         target_key in CHANNEL_CANONICAL_REGISTRY
         and entry_key in CHANNEL_CANONICAL_REGISTRY
@@ -3989,7 +3978,6 @@ def write_unmatched_suggestions_report(unmatched_items: List[Tuple[str, str, str
 
 
 def _is_junk_or_beacon_entry(entry: Dict[str, Any]) -> bool:
-    """Reject ad-tracking beacons, raw segment URLs, and generic placeholder names."""
     url = str(entry.get("url") or "").lower()
     name = str(entry.get("name") or "").strip().lower()
     if any(tok in url for tok in ("/beacon/", "bcn=1", "seen-ad=", "redirect_url=", "seg_id=")):
@@ -4015,7 +4003,6 @@ def build_custom_priority_playlist(
             if not ok_u:
                 continue
         else:
-            # In generate-only mode, do not probe every previously approved URL again.
             valid_u = raw_url
             if not valid_u.startswith(("http://", "https://")):
                 continue
@@ -4033,8 +4020,6 @@ def build_custom_priority_playlist(
     final_channels: List[Dict[str, Any]] = []
     top_added = fallback_added = rest_added = skipped_dups = 0
     unmatched_report: List[Tuple[str, str, str, List[Tuple[str, float]]]] = []
-    # Prevent two aliases in the custom list from adding the same registered
-    # channel twice. Unknown names are tracked by exact normalized spelling.
     custom_identities_used: Set[str] = set()
 
     def _register_keys(ch: Dict[str, Any]) -> None:
@@ -4055,7 +4040,7 @@ def build_custom_priority_playlist(
             return bool(dedup_by_name and n_key and n_key in seen_names)
         return bool(dedup_by_name and ((n_key and n_key in seen_names) or (c_key and c_key in seen_names)))
 
-    custom_section_lines: List[str] = ["# ===== CUSTOM CHANNELS (custom_channels.txt order) ====="]
+    custom_slots: List[Tuple[int, str, Optional[Dict[str, Any]], bool]] = []
     for custom_index, spec in enumerate(priority_specs, start=1):
         raw_target = spec["name"]
         fallback_url = clean_url(spec.get("fallback_url", ""))
@@ -4084,15 +4069,16 @@ def build_custom_priority_playlist(
                     best_ch["extinf"] = f'#EXTINF:-1 group-title="{best_ch.get("group", "General")}" tvg-name="{raw_target}",{raw_target}'
             _register_keys(best_ch)
             final_channels.append(best_ch)
-            custom_section_lines.append(f"# CUSTOM {custom_index}: {raw_target}")
+            custom_slots.append((custom_index, raw_target, best_ch, False))
             custom_identities_used.add(custom_identity)
             top_added += 1
             skipped_dups += max(0, len(matched_candidates) - 1)
         else:
             suggestions = find_near_match_suggestions(raw_target, entries_sorted, limit=5)
             fb_status = "not_provided"
-            if fallback_url and validate_urls:
-                ok_fb, valid_fb, _ = stage_url_validation(fallback_url)
+            picked_fb: Optional[Dict[str, Any]] = None
+            if fallback_url:
+                ok_fb, valid_fb, _ = stage_url_validation(fallback_url) if validate_urls else (True, fallback_url, "ok")
                 fb_norm_u = normalize_url_key(valid_fb) if ok_fb else ""
                 if ok_fb and fb_norm_u and fb_norm_u not in seen_urls:
                     _, fb_can_key, fb_qual, _ = stage_channel_identification(raw_target, valid_fb)
@@ -4107,73 +4093,52 @@ def build_custom_priority_playlist(
                     }
                     _register_keys(fb_entry)
                     final_channels.append(fb_entry)
-                    custom_section_lines.append(f"# CUSTOM {custom_index}: {raw_target} (fallback URL)")
+                    picked_fb = fb_entry
                     custom_identities_used.add(custom_identity)
                     top_added += 1
                     fallback_added += 1
                     fb_status = "shown_in_custom_playlist"
                 else:
                     fb_status = "invalid_or_duplicate_url_skipped"
-            custom_section_lines.append(f"# CUSTOM {custom_index}: {raw_target} [MISSING - no verified matching stream]")
+            custom_slots.append((custom_index, raw_target, picked_fb, picked_fb is not None))
             unmatched_report.append((raw_target, fallback_url, fb_status, suggestions))
 
     write_unmatched_suggestions_report(unmatched_report, UNMATCHED_SUGGESTIONS_TXT)
 
+    remaining_channels: List[Dict[str, Any]] = []
     for ch in sorted(entries_sorted, key=lambda c: (_category_priority_index(c.get("group", "")), -float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999)))):
         if _is_already_used(ch):
             skipped_dups += 1
             continue
         _register_keys(ch)
         final_channels.append(ch)
+        remaining_channels.append(ch)
         rest_added += 1
 
-    # The custom section is always first and follows the current text-file
-    # order. Missing entries are represented by comments (not fake playable
-    # URLs), so the next custom channel never silently shifts into their slot.
-    custom_playable = top_added
-    out_lines = [header, "# ===== CUSTOM CHANNELS ====="]
-    final_custom_channels = final_channels[:custom_playable]
-    remaining_channels = final_channels[custom_playable:]
-
-    # Reconstruct the custom block in the exact input order, inserting the
-    # matching stream immediately after its corresponding slot marker.
-    custom_output_lines: List[str] = []
-    custom_entries_by_name: Dict[str, Dict[str, Any]] = {}
-    custom_entries_by_identity: Dict[str, Dict[str, Any]] = {}
-    for ch in final_custom_channels:
-        nm_key = normalize_channel_key(ch.get("name", ""))
-        if nm_key:
-            custom_entries_by_name[nm_key] = ch
-        ck = str(ch.get("canonical_key") or "").strip().lower()
-        identity = f"registry:{ck}" if ck in CHANNEL_CANONICAL_REGISTRY else f"exact:{nm_key}"
-        custom_entries_by_identity[identity] = ch
-
-    # custom_section_lines includes one marker per custom slot, in source order.
+    out_lines = [header, "# ===== CUSTOM CHANNELS (custom_channels.txt order) ====="]
     emitted_urls: Set[str] = set()
-    for marker in custom_section_lines[1:]:
-        custom_output_lines.append(marker)
-        m_custom = re.match(r"# CUSTOM \d+: (.*?)(?: \[MISSING.*)?$", marker)
-        if not m_custom or "[MISSING" in marker:
-            continue
-        slot_name = m_custom.group(1).replace(" (fallback URL)", "").strip()
-        slot_norm = normalize_channel_key(slot_name)
-        slot_key, _, _ = resolve_canonical_channel(slot_name)
-        slot_identity = f"registry:{slot_key}" if slot_key in CHANNEL_CANONICAL_REGISTRY else f"exact:{slot_norm}"
-        ch = custom_entries_by_name.get(slot_norm) or custom_entries_by_identity.get(slot_identity)
+    for custom_index, raw_target, ch, is_fb in custom_slots:
         if ch is not None:
+            suffix = " (fallback URL)" if is_fb else ""
+            out_lines.append(f"# CUSTOM {custom_index}: {raw_target}{suffix}")
             ch_url = str(ch.get("url") or "")
             if ch_url and ch_url not in emitted_urls:
-                custom_output_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
-                custom_output_lines.extend(_m3u_request_directives(ch))
-                custom_output_lines.append(ch_url)
+                out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
+                out_lines.extend(_m3u_request_directives(ch))
+                out_lines.append(ch_url)
                 emitted_urls.add(ch_url)
+        else:
+            out_lines.append(f"# CUSTOM {custom_index}: {raw_target} [MISSING - no verified matching stream]")
 
-    out_lines.extend(custom_output_lines)
     out_lines.append("# ===== OTHER DISCOVERED CHANNELS =====")
     for ch in remaining_channels:
+        ch_url = str(ch.get("url") or "")
+        if not ch_url or ch_url in emitted_urls:
+            continue
         out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
         out_lines.extend(_m3u_request_directives(ch))
-        out_lines.append(str(ch["url"]))
+        out_lines.append(ch_url)
+        emitted_urls.add(ch_url)
     atomic_write_text(output_path, "\n".join(out_lines) + "\n")
 
     stats = {"total": len(final_channels), "top_custom": top_added, "main_rest": rest_added, "duplicates_skipped": skipped_dups, "fallback_used": fallback_added}
@@ -4278,12 +4243,17 @@ def run_automated_regression_tests(
         seen_u.add(uk)
     report["checks"]["duplicate_detection"] = {"ok": dup_urls == 0, "duplicate_urls": dup_urls}
 
-    cat_mismatches = [
-        f"{ch['canonical_key']}: got={ch.get('raw_group') or ch.get('group')}, expected={CHANNEL_CANONICAL_REGISTRY[ch['canonical_key']][2]}"
-        for ch in entries
-        if str(ch.get("canonical_key") or "") in CHANNEL_CANONICAL_REGISTRY
-        and str(ch.get("raw_group") or ch.get("group") or "") != CHANNEL_CANONICAL_REGISTRY[ch["canonical_key"]][2]
-    ]
+    allowed_lower = {c.lower() for c in DEFAULT_ALLOWED_CATEGORIES}
+    cat_mismatches = []
+    for ch in entries:
+        ck = str(ch.get("canonical_key") or "")
+        got_grp = str(ch.get("raw_group") or ch.get("group") or "").strip()
+        if ck in CHANNEL_CANONICAL_REGISTRY:
+            expected_grp = CHANNEL_CANONICAL_REGISTRY[ck][2]
+            if got_grp != expected_grp and got_grp.lower() not in allowed_lower:
+                cat_mismatches.append(f"{ck}: got={got_grp}, expected={expected_grp}")
+        elif got_grp and got_grp.lower() not in allowed_lower:
+            cat_mismatches.append(f"{ck or ch.get('name')}: got={got_grp}")
     report["checks"]["category_accuracy"] = {"ok": len(cat_mismatches) == 0, "mismatch_count": len(cat_mismatches)}
 
     invalid_urls = (
@@ -4328,6 +4298,7 @@ def run_automated_regression_tests(
 # MAIN PIPELINE
 # =====================================================================
 def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
+    install_ssrf_socket_guard()
     run_start_mono = time.monotonic()
     deadline_mono = run_start_mono + MAX_PIPELINE_RUNTIME_SEC
     now_ts = int(time.time())
@@ -4386,7 +4357,6 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     stage_reject_counts: Dict[str, int] = {}
 
     if probe_slice and not ARGS.generate_only:
-        # Reserve ~20% of remaining budget for playlist render / rollback / regression.
         verify_deadline = min(deadline_mono, run_start_mono + max(60.0, MAX_PIPELINE_RUNTIME_SEC * 0.80))
         pool = ThreadPoolExecutor(max_workers=MAX_WORKERS)
         fmap = {}
@@ -4399,309 +4369,166 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
                 if not u_item or u_item in fmap.values():
                     continue
                 norm_url = normalize_url_for_dedup(u_item)
-                if norm_url and is_url_in_cooldown(
-                    norm_url,
-                    cooldown_sec=VERIFIED_POOL_TTL_SEC,
-                    force=bool(getattr(ARGS, "force", False)),
-                    cache_snapshot=verified_pool,
-                ):
-                    continue
-                fmap[pool.submit(evaluate_candidate_pipeline, item, stream_stats)] = u_item
+                if norm_url and is_url_in_cooldown(norm_url, cooldown_sec=12 * 3600, force=ARGS.force, cache_snapshot=verified_pool):
+                    cached_entry = verified_pool.get(norm_url)
+                    if isinstance(cached_entry, dict) and cached_entry.get("channel"):
+                        ch_cached = dict(cached_entry["channel"])
+                        ch_cached["status"] = "APPROVED_CHANNEL"
+                        pipeline_results[u_item] = (True, ch_cached, "approved:verified_pool_cache")
+                        continue
+                fut = pool.submit(evaluate_candidate_pipeline, item, stream_stats)
+                fmap[fut] = u_item
 
-            rem_total = max(0.5, verify_deadline - time.monotonic())
+            remaining_sec = max(1.0, verify_deadline - time.monotonic())
             try:
-                for fut in as_completed(fmap, timeout=rem_total):
-                    u = fmap[fut]
-                    rem_item = max(0.1, verify_deadline - time.monotonic())
+                for fut in as_completed(fmap, timeout=remaining_sec):
+                    u_item = fmap[fut]
                     try:
-                        pipeline_results[u] = fut.result(timeout=min(8.0, rem_item))
-                    except FuturesTimeoutError:
-                        pipeline_results[u] = (False, None, "stage_accessibility:future_timeout")
+                        ok, ch_obj, rsn = fut.result(timeout=TOTAL_TIMEOUT + 2.0)
                     except Exception as exc:
-                        pipeline_results[u] = (False, None, f"pipeline_error:{type(exc).__name__}")
-                    if time.monotonic() >= verify_deadline:
-                        log("Runtime guard reached while draining futures; cancelling remaining tasks.")
-                        break
+                        ok, ch_obj, rsn = False, None, f"worker_error:{type(exc).__name__}"
+                    pipeline_results[u_item] = (ok, ch_obj, rsn)
+                    if not ok:
+                        stage_key = rsn.split(":", 1)[0]
+                        stage_reject_counts[stage_key] = stage_reject_counts.get(stage_key, 0) + 1
             except FuturesTimeoutError:
-                log("Batch verification deadline reached; cancelling remaining tasks.")
+                pending_count = sum(1 for f in fmap if not f.done())
+                log(f"Verification budget reached; skipping {pending_count} remaining futures.")
+                for f, u_item in fmap.items():
+                    if u_item not in pipeline_results:
+                        pipeline_results[u_item] = (False, None, "verification_timeout_skipped")
+                        stage_reject_counts["verification_timeout_skipped"] = stage_reject_counts.get("verification_timeout_skipped", 0) + 1
         finally:
-            # Critical: do NOT wait for slow in-flight HTTP probes (prevents CI job timeout).
-            try:
-                pool.shutdown(wait=False, cancel_futures=True)
-            except TypeError:
-                # Python < 3.9 fallback
-                pool.shutdown(wait=False)
-            pending = [f for f in fmap if not f.done()]
-            if pending:
-                log(f"Cancelled/abandoned {len(pending)} in-flight verification task(s) after deadline.")
+            pool.shutdown(wait=False, cancel_futures=True)
 
     approved_channels: List[Dict[str, Any]] = []
-    allowed_channels: List[Dict[str, Any]] = []
-    seen_approved: Set[str] = set()
-    latency_lookup: Dict[str, int] = {}
     stream_outcomes: Dict[str, bool] = {}
-    auto_corrected_categories = 0
-    verify_items = load_verification_items(progress)
-    cooldown_window = VERIFIED_POOL_TTL_SEC
+    items_map = load_verification_items(progress)
 
-    for item in probe_slice:
-        u = item["url"]
-        src_u = item.get("source_url", "")
-        norm_url = normalize_url_key(u)
-        item_state = verify_items.get(norm_url, {})
-
-        if not ARGS.force and item_state.get("status") == "verified":
-            if now_ts - int(item_state.get("last_checked_at", 0) or 0) < cooldown_window:
-                continue
-
-        is_approved, ch_obj, outcome_rsn = pipeline_results.get(u, (False, None, "not_evaluated"))
-        stream_outcomes[u] = bool(is_approved and ch_obj)
-
-        if not is_approved or not ch_obj:
-            stage_reject_counts[outcome_rsn] = stage_reject_counts.get(outcome_rsn, 0) + 1
-            record_verification_item_in_memory(
-                verify_items,
-                norm_url,
-                status="failed",
-                now_ts=now_ts,
-                fail_count=int(item_state.get("fail_count", 0) or 0) + 1,
-                last_error=outcome_rsn,
-                meta={"group": item.get("group", ""), "source_url": src_u},
-            )
+    for item in discovered_candidates:
+        u = item.get("url", "")
+        if not u:
             continue
+        norm_url = normalize_url_for_dedup(u)
+        if u in pipeline_results:
+            ok, ch_obj, rsn = pipeline_results[u]
+            stream_outcomes[u] = ok
+            if ok and ch_obj:
+                approved_channels.append(ch_obj)
+                src_u = item.get("source_url", "")
+                if src_u in source_health:
+                    source_health[src_u]["playable_streams"] = int(source_health[src_u].get("playable_streams", 0)) + 1
+                    if is_allowed_category(ch_obj.get("group", ""), DEFAULT_ALLOWED_CATEGORIES):
+                        source_health[src_u]["allowed_category_matches"] = int(source_health[src_u].get("allowed_category_matches", 0)) + 1
+                verified_pool[norm_url] = {
+                    "url": u, "verified_at": now_ts,
+                    "verified_until": now_ts + VERIFIED_POOL_TTL_SEC,
+                    "channel": ch_obj,
+                }
+                record_verification_item_in_memory(items_map, norm_url, "approved", now_ts, fail_count=0, last_error="", meta={"reason": rsn})
+            else:
+                prev_item = items_map.get(norm_url) or {}
+                fc = int(prev_item.get("fail_count", 0)) + 1
+                record_verification_item_in_memory(items_map, norm_url, "failed", now_ts, fail_count=fc, last_error=rsn)
+        elif norm_url in verified_pool and int((verified_pool.get(norm_url) or {}).get("verified_until", 0)) > now_ts:
+            ch_cached = dict((verified_pool[norm_url] or {}).get("channel") or {})
+            if ch_cached.get("url"):
+                ch_cached["status"] = "APPROVED_CHANNEL"
+                approved_channels.append(ch_cached)
 
-        record_verification_item_in_memory(
-            verify_items,
-            norm_url,
-            status="verified",
-            now_ts=now_ts,
-            fail_count=0,
-            last_error="",
-            meta={"group": ch_obj.get("group", ""), "name": ch_obj.get("name", "")},
-        )
-        approved_url = ch_obj["url"]
-        app_norm_url = normalize_url_key(approved_url)
-        verified_pool[app_norm_url] = {
-            "url": approved_url, "name": ch_obj["name"], "group": ch_obj["group"],
-            "canonical_key": ch_obj.get("canonical_key"), "fail_streak": 0,
-            "last_verified": now_ts, "last_fully_verified": now_ts,
-            "verified_until": now_ts + VERIFIED_POOL_TTL_SEC,
-            "latency_ms": ch_obj.get("latency_ms", 999999),
-            "kind": ch_obj.get("kind", "media"),
-            "rank_score": ch_obj.get("rank_score", 50.0),
-        }
+    if not approved_channels and prev_channels:
+        log("No fresh approved streams in current batch; carrying over previous channels.")
+        for pch in prev_channels:
+            ch_copy = dict(pch)
+            ch_copy["status"] = "APPROVED_CHANNEL"
+            approved_channels.append(ch_copy)
 
-        if approved_url in seen_approved:
-            continue
-        seen_approved.add(approved_url)
+    recovery_queue_data, recovery_summary, enriched_channels = update_channel_recovery_engine(
+        previous_channels=prev_channels,
+        active_approved_channels=approved_channels,
+        now_ts=now_ts,
+        stream_stats=stream_stats,
+    )
 
-        if ch_obj.get("category_corrected"):
-            auto_corrected_categories += 1
-        lat_ms = int(ch_obj["latency_ms"])
-        latency_lookup[approved_url] = lat_ms
-        latency_lookup[app_norm_url] = lat_ms
-        approved_channels.append(ch_obj)
+    master_m3u_text = render_master_m3u(enriched_channels, priority_names=custom_top_names, validate_urls=not ARGS.generate_only)
+    rollback_ok, rollback_info = evaluate_smart_rollback_guard(prev_m3u_text, master_m3u_text)
+    if not rollback_ok and prev_m3u_text.strip():
+        log(f"Smart Rollback Guard triggered: {rollback_info}; keeping previous master playlist.")
+        master_m3u_text = sanitize_m3u_text(prev_m3u_text, priority_names=custom_top_names, validate_urls=not ARGS.generate_only)
+    else:
+        create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
 
-        if src_u in source_health:
-            source_health[src_u]["playable_streams"] += 1
-        if is_allowed_category(ch_obj["group"], DEFAULT_ALLOWED_CATEGORIES):
-            allowed_channels.append(ch_obj)
-            if src_u in source_health:
-                source_health[src_u]["allowed_category_matches"] += 1
+    atomic_write_text(MASTER_PLAYLIST_M3U, master_m3u_text)
+    if _count_m3u_entries(master_m3u_text) > 0:
+        atomic_write_text(LAST_GOOD_PLAYLIST_M3U, master_m3u_text)
 
-    progress["_version"] = 2
-    progress["cursor"] = next_cursor
-    progress["total_verified"] = len(approved_channels)
-    progress["last_batch_at"] = now_ts
-    progress["total_candidates"] = len(discovered_candidates)
-    progress["items"] = verify_items
-    atomic_write_json(VERIFY_STATE_JSON, progress)
+    latency_lookup = {
+        str(c.get("url")): int(c.get("latency_ms", 999999))
+        for c in enriched_channels if c.get("url")
+    }
+    build_custom_priority_playlist(
+        master_m3u_text, custom_top_names=custom_top_names,
+        output_path=CUSTOM_PLAYLIST_M3U, dedup_by_name=True,
+        latency_lookup=latency_lookup, validate_urls=not ARGS.generate_only,
+    )
+
+    extra_bd_texts: List[str] = []
+    if AYNAOTT_LIVE_M3U.exists():
+        extra_bd_texts.append(AYNAOTT_LIVE_M3U.read_text(encoding="utf-8", errors="ignore"))
+    build_all_bd_ott_playlist(
+        master_m3u_text, output_path=ALL_BD_OTT_PLAYLIST_M3U,
+        dedup_by_name=True, latency_lookup=latency_lookup,
+        extra_m3u_texts=extra_bd_texts, validate_urls=not ARGS.generate_only,
+    )
 
     for src_u, m in source_health.items():
         if src_u == str(LAST_GOOD_PLAYLIST_M3U):
             continue
-        src_ok = bool(m.get("feed_ok", False)) or int(m.get("playable_streams", 0)) > 0
-        src_rsn = str(m.get("feed_reason") or ("playable_streams_found" if src_ok else "no_playable_streams"))
-        f_rec = record_source_failure_outcome(failure_state, src_u, succeeded=src_ok, reason=src_rsn, now_ts=now_ts)
-        m["failure_state"] = f_rec.get("state", STATE_HEALTHY)
-        m["recovery_count"] = int(f_rec.get("recovery_count", 0))
+        succeeded = bool(m.get("playable_streams", 0) > 0 or m.get("feed_ok", False))
+        record_source_failure_outcome(failure_state, src_u, succeeded, reason=str(m.get("feed_reason") or ""), now_ts=now_ts)
+    save_failure_state(failure_state, FAILURE_STATE_JSON, now_ts=now_ts)
 
-    saved_failure_state = save_failure_state(failure_state, FAILURE_STATE_JSON, now_ts=now_ts)
-    base_approved = allowed_channels if allowed_channels else approved_channels
-    ch_intel_data = build_and_save_channel_intelligence(base_approved, stream_stats=stream_stats, now_ts=now_ts)
-    recovery_queue_data, ch_rec_stats, final_approved = update_channel_recovery_engine(prev_channels, base_approved, now_ts, stream_stats=stream_stats)
-    source_intel_data = update_source_intelligence_db(source_health, final_approved, previous_known_canonicals, now_ts)
-    updated_history = update_long_term_source_history(source_health, saved_failure_state, stream_outcomes, now_ts)
-    updated_stream_stats = updated_history.get("streams") if isinstance(updated_history.get("streams"), dict) else stream_stats
+    history_data = update_long_term_source_history(source_health, failure_state, stream_outcomes, now_ts)
+    source_intel = update_source_intelligence_db(source_health, approved_channels, previous_known_canonicals, now_ts)
+    build_and_save_channel_intelligence(approved_channels, history_data.get("streams") or {}, now_ts)
 
-    stream_metrics = build_detailed_stream_metrics(final_approved, pipeline_results, updated_stream_stats, now_ts)
-    update_historical_performance_dashboard(final_approved, recovery_queue_data, source_intel_data, now_ts, stream_metrics=stream_metrics)
-    unique_canonicals = {str(ch.get("canonical_key") or resolve_canonical_channel(ch.get("name", ""), ch.get("url", ""))[0]) for ch in final_approved}
+    stream_metrics = build_detailed_stream_metrics(approved_channels, pipeline_results, history_data.get("streams") or {}, now_ts)
+    update_historical_performance_dashboard(approved_channels, recovery_queue_data, source_intel, now_ts, stream_metrics=stream_metrics)
 
-    for item in probe_slice:
-        u = item["url"]
-        norm_u = normalize_url_key(u)
-        if u in pipeline_results and not pipeline_results[u][0] and norm_u in verified_pool:
-            verified_pool[norm_u]["fail_streak"] = int(verified_pool[norm_u].get("fail_streak", 0)) + 1
+    progress["cursor"] = next_cursor
+    progress["total_verified"] = int(progress.get("total_verified", 0)) + len(approved_channels)
+    progress["last_batch_at"] = now_ts
+    progress["items"] = items_map
+    atomic_write_json(VERIFY_STATE_JSON, progress, compact=True)
 
-    for k in [k for k, v in verified_pool.items() if int(v.get("fail_streak", 0)) >= CHANNEL_FAIL_THRESHOLD]:
-        del verified_pool[k]
+    pruned_pool = {
+        k: v for k, v in verified_pool.items()
+        if isinstance(v, dict) and int(v.get("verified_until", 0)) > now_ts
+    }
+    atomic_write_json(VERIFIED_POOL_JSON, pruned_pool, compact=True)
 
-    unique_keys = {str(ch.get("canonical_key")) for ch in final_approved}
-    for norm_url, data in verified_pool.items():
-        if now_ts - int(data.get("last_verified", 0) or 0) < VERIFIED_POOL_TTL_SEC:
-            if str(data.get("canonical_key")) not in unique_keys:
-                final_approved.append({
-                    "name": data.get("name", ""), "url": data.get("url", ""), "group": data.get("group", "General"),
-                    "canonical_key": data.get("canonical_key"), "status": "APPROVED_CHANNEL",
-                    "latency_ms": data.get("latency_ms", 999999), "kind": data.get("kind", "media"),
-                    "rank_score": data.get("rank_score", 0.0), "from_pool": True,
-                })
-
-    if _json_changed(VERIFIED_POOL_JSON, verified_pool, compact=True):
-        atomic_write_json(VERIFIED_POOL_JSON, verified_pool, compact=True)
-
-    health_report = {
+    health_payload = {
         "updated_at": now_ts, "updated_at_utc": format_utc_timestamp(now_ts),
-        "stream_metrics": stream_metrics, "channel_intelligence_summary": ch_intel_data.get("summary") or {},
-        "rotation_summary": schedule_summary, "failure_management": saved_failure_state.get("summary") or {},
-        "channel_recovery": ch_rec_stats,
-        "summary": {
-            "discovered_candidates": len(discovered_candidates), "candidates_evaluated": len(probe_slice),
-            "approved_channels": len(approved_channels), "post_recovery_channels": len(final_approved),
-            "unique_canonical_channels": len(unique_canonicals), "auto_corrected_categories": auto_corrected_categories,
-            "rejection_breakdown": dict(sorted(stage_reject_counts.items(), key=lambda x: x[1], reverse=True)),
-        },
+        "approved_count": len(approved_channels),
+        "stage_reject_counts": stage_reject_counts,
+        "recovery_summary": recovery_summary,
+        "schedule_summary": schedule_summary,
         "sources": source_health,
     }
-    if _json_changed(SOURCE_HEALTH_JSON, health_report):
-        atomic_write_json(SOURCE_HEALTH_JSON, health_report)
+    atomic_write_json(SOURCE_HEALTH_JSON, health_payload, compact=True)
 
-    elapsed = time.monotonic() - run_start_mono
-    log(f"Post-verify phase starting (elapsed={elapsed:.1f}s / budget={MAX_PIPELINE_RUNTIME_SEC}s); approved={len(final_approved)}")
-
-    create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
-    resolved_custom_names = load_custom_top_channels(custom_top_names)
-    new_m3u_text = render_master_m3u(final_approved, priority_names=resolved_custom_names, validate_urls=True)
-    clean_prev_m3u_text = (
-        sanitize_m3u_text(prev_m3u_text, priority_names=resolved_custom_names, validate_urls=False)
-        if prev_m3u_text else ""
+    passed, report = run_automated_regression_tests(
+        allow_missing_last_good=not had_last_good,
+        check_urls=not ARGS.generate_only,
     )
-
-    guard_ok, guard_details = evaluate_smart_rollback_guard(clean_prev_m3u_text, new_m3u_text)
-    if guard_ok:
-        atomic_write_text(MASTER_PLAYLIST_M3U, new_m3u_text)
-        atomic_write_text(LAST_GOOD_PLAYLIST_M3U, new_m3u_text)
-        active_base_m3u = new_m3u_text
-        log(f"Smart Rollback Guard PASSED -> {guard_details}")
-    else:
-        log(f"Smart Rollback Guard TRIGGERED -> preserving previous valid playlist. Details: {guard_details}")
-        if clean_prev_m3u_text:
-            _, prev_entries_chk = parse_m3u_to_channel_dicts(clean_prev_m3u_text)
-            _, new_entries_chk = parse_m3u_to_channel_dicts(new_m3u_text)
-            existing_urls = {normalize_url_key(str(e.get("url") or "")) for e in prev_entries_chk}
-            merged_lines = [clean_prev_m3u_text.rstrip()]
-            added_new = 0
-            for ne in new_entries_chk:
-                u_norm = normalize_url_key(str(ne.get("url") or ""))
-                if u_norm and u_norm not in existing_urls:
-                    existing_urls.add(u_norm)
-                    merged_lines.append(str(ne.get("extinf") or f'#EXTINF:-1 group-title="{ne.get("group", "General")}",{ne.get("name", "Channel")}'))
-                    merged_lines.extend(_m3u_request_directives(ne))
-                    merged_lines.append(str(ne.get("url")))
-                    added_new += 1
-            active_base_m3u = ("\n".join(merged_lines) + "\n") if added_new else clean_prev_m3u_text
-            if added_new:
-                log(f"Merged {added_new} new verified stream(s) into preserved playlist.")
-            atomic_write_text(MASTER_PLAYLIST_M3U, active_base_m3u)
-            atomic_write_text(LAST_GOOD_PLAYLIST_M3U, active_base_m3u)
-        else:
-            active_base_m3u = new_m3u_text
-
-    # Every URL in active_base_m3u has already passed the main verification
-    # pipeline or comes from the protected last-good playlist. Re-probing all
-    # ~4,000 entries here duplicates network work and can consume the CI timeout.
-    # Keep a cheap HTTP(S)-structure check in the renderers instead.
-    build_custom_priority_playlist(
-        active_base_m3u, custom_top_names=resolved_custom_names,
-        output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup,
-        validate_urls=False,
-    )
-    log(f"Custom playlist built (elapsed={time.monotonic() - run_start_mono:.1f}s)")
-
-    # Only reuse the protected last-good playlist as an additional source.
-    # DISCOVERED_IMPORTED_M3U may contain candidates not yet approved by the
-    # verifier, so it must not bypass verification by entering this output.
-    extra_bd_sources: List[str] = [
-        LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore")
-    ] if LAST_GOOD_PLAYLIST_M3U.exists() else []
-    build_all_bd_ott_playlist(
-        active_base_m3u, output_path=ALL_BD_OTT_PLAYLIST_M3U,
-        dedup_by_name=True, latency_lookup=latency_lookup,
-        extra_m3u_texts=extra_bd_sources, validate_urls=False,
-    )
-    log(f"BD OTT playlist built (elapsed={time.monotonic() - run_start_mono:.1f}s)")
-
-    # URL liveness/security checks were already performed during stream
-    # verification. Regression stage checks playlist structure and integrity.
-    reg_passed, reg_report = run_automated_regression_tests(
-        allow_missing_last_good=not had_last_good, check_urls=False
-    )
-    log(f"Automated Regression Tests -> passed={reg_passed}, details={reg_report}")
-    log(f"Pipeline finished in {time.monotonic() - run_start_mono:.1f}s (budget={MAX_PIPELINE_RUNTIME_SEC}s)")
-    if not reg_passed:
-        log("REGRESSION FAILED -> restoring pre-run playlist files.")
+    emit_ci_status(passed, report)
+    if not passed:
+        log(f"Regression tests failed; restoring pre-run state. Report: {report}")
         restore_published_state(pre_run_state)
-    pruned = prune_large_json_files()
-    if pruned:
-        log(f"Pruned oversized JSON state files: {pruned}")
-    emit_ci_status(reg_passed, reg_report)
-    return EXIT_OK if reg_passed else EXIT_REGRESSION_FAILED
+        return EXIT_REGRESSION_FAILED
 
-
-
-def prune_large_json_files(max_entries: int = 5000) -> Dict[str, int]:
-    """Prunes oversized JSON state files to prevent repository bloat."""
-    removed_counts: Dict[str, int] = {}
-    targets = [
-        (SOURCE_HISTORY_JSON, "streams"),
-        (VERIFY_STATE_JSON, "items"),
-    ]
-    for path, dict_key in targets:
-        if not path.exists():
-            continue
-        try:
-            data = load_json_dict(path)
-            if not isinstance(data, dict):
-                continue
-            mapping = data.get(dict_key)
-            if isinstance(mapping, dict) and len(mapping) > max_entries:
-                items = list(mapping.items())
-                items.sort(
-                    key=lambda kv: int((kv[1] or {}).get("last_checked", (kv[1] or {}).get("last_checked_at", 0)) if isinstance(kv[1], dict) else 0),
-                    reverse=True,
-                )
-                kept = dict(items[:max_entries])
-                removed_counts[path.name] = len(mapping) - len(kept)
-                data[dict_key] = kept
-                atomic_write_json(path, data, compact=True)
-        except Exception as exc:
-            log(f"prune_large_json_files error ({path.name}): {exc}")
-    if VERIFIED_POOL_JSON.exists():
-        try:
-            vpool = load_json_dict(VERIFIED_POOL_JSON)
-            if isinstance(vpool, dict) and len(vpool) > max_entries:
-                items = list(vpool.items())
-                items.sort(
-                    key=lambda kv: int((kv[1] or {}).get("last_verified", 0) if isinstance(kv[1], dict) else 0),
-                    reverse=True,
-                )
-                kept = dict(items[:max_entries])
-                removed_counts[VERIFIED_POOL_JSON.name] = len(vpool) - len(kept)
-                atomic_write_json(VERIFIED_POOL_JSON, kept, compact=True)
-        except Exception as exc:
-            log(f"prune_large_json_files error ({VERIFIED_POOL_JSON.name}): {exc}")
-    return removed_counts
+    log(f"Auto-update completed in {time.monotonic() - run_start_mono:.1f}s (approved={len(approved_channels)}, recovery={recovery_summary})")
+    return EXIT_OK
 
 
 if __name__ == "__main__":
