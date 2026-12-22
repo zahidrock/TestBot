@@ -1094,10 +1094,6 @@ https://fta.ektv.in/live/467/master.m3u8
 https://freem3u.xyz/api/live/play.m3u8?vid=181
 #EXTINF:-1 group-title="English / Movies" tvg-id="cinemax latin america" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="4543" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cinemax Latin America (720p)
 https://streaming.onnethn.com/CINEMAX/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="meta film" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Meta Film Tv
-https://metafilmhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="new k movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",NEW K.MOVIES
-https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB1700007PK&channel_id=newid_343&tp=samsung_tvplus
 #EXTINF:-1 group-title="English / Movies" tvg-id="african movie" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",African Movie Channel
 https://amc-amcespanol-1-us.plex.wurl.tv/1200.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC
@@ -1172,6 +1168,8 @@ https://connection3-ent-nz.samsung.wurl.tv/playlist.m3u8
 https://maverick-maverick-black-cinema-3-us.roku.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="maverick black cinema ca tcl" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Maverick Black Cinema .CA -TCL
 https://maverick-maverick-black-cinema-2-ca.tcl.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="meta film" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Meta Film Tv
+https://metafilmhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="metal rocks rakuten" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Metal Rocks Rakuten
 https://amg00771-amg00771c5-rakuten-gb-9713.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="mgm celebrates black cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",MGM Celebrates Black Cinema
@@ -1182,6 +1180,8 @@ https://linear-1071.frequency.stream/dist/tcltv/1071/hls/master/playlist.m3u8?ad
 https://dbrb49pjoymg4.cloudfront.net/10001/99951572/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951572&ads.xumo_streamId=99951572&ads.channelId=99951572&ads.channelName=MGMPresentsAction&ads.caid=MGMPresentsAction&ads.csid=xumo_web_MGMPresentsAction_ssai&ads.genre=FF,A,Action,IAB1-5,GD,Drama&ads._fw_content_genre=FF,A,Action,IAB1-5,GD,Drama&ads._fw_coppa=0&ads.xumo_contentId=4493&ads.xumo_contentName=MGMPresentsAction&ads.xumo_providerId=4493&ads.xumo_providerName=MGMPresentsAction&ads.asnw=&ads.xumo_channelName=MGMPresentsAction&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=d38a1dad-c000-499e-bc2b-6c2c7401204a&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo
 #EXTINF:-1 group-title="English / Movies" tvg-id="mgm presents horror" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",MGM Presents: Horror
 https://linear-1217.frequency.stream/dist/tcltv/1217/hls/master/playlist.m3u8?ads.app_bundle=APP_BUNDLE&ads.app_name=APP_NAME&ads.app_store_url=APP_STORE_URL&ads.brand_name=TCL&ads.coppa=0&ads.csid=CSID&ads.device_id=DID&ads.device_make=DEVICE_MAKE&ads.device_model=DEVICE_MODEL&ads.dnt=DNT&ads.duration=DURATION&ads.gdpr=0&ads.gdpr_consent=GDPR_CONSENT&ads.gpp=GPP&ads.gpp_sid=GPP_SID&ads.ic=IC&ads.ifa_type=IFA_TYPE&ads.lmt=LMT&ads.us_privacy=1YN-
+#EXTINF:-1 group-title="English / Movies" tvg-id="new k movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",NEW K.MOVIES
+https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB1700007PK&channel_id=newid_343&tp=samsung_tvplus
 #EXTINF:-1 group-title="English / Movies" tvg-id="b action" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="79.8" tvg-latency="1213" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",bTV Action
 http://213.91.179.28:8000/play/a04n
 #EXTINF:-1 group-title="English / Movies" tvg-id="b cinema" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="79.8" tvg-latency="1602" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",bTV Cinema
@@ -1195,10 +1195,6 @@ http://213.91.179.28:8000/play/a05i
 #EXTINF:-1 group-title="English / Movies" tvg-id="kino nova" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="79.8" tvg-latency="2363" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Kino Nova
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
 http://213.91.179.28:8000/play/a041
-#EXTINF:-1 group-title="English / Movies" tvg-id="nost" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NOST
-https://a-cdn.klowdtv.com/live2/nost_720p/playlist.m3u8
-#EXTINF:-1 group-title="English / Movies" tvg-id="persiana korea" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Persiana Korea
-https://korhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="abn bible movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",ABN Bible Movies Channel
 https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc europe" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",AMC Europe
@@ -1255,8 +1251,12 @@ https://appletree-mytime-samsungbrazil.amagi.tv/playlist360p.m3u8
 https://crwn-hits.akamaized.net/hls/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="noovo cinema geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noovo Cinema (CA) Geo
 https://amg00089-bellmedia-amg00089c12-lg-ca-3227.playouts.now.amagi.tv/playlist/amg00089-bellmediafast-noovocinema-lgca/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="nost" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NOST
+https://a-cdn.klowdtv.com/live2/nost_720p/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="paramount comedy ua" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Paramount Comedy UA
 http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/3910/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="persiana korea" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Persiana Korea
+https://korhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="plex rush by amc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Plex Rush By Amc
 https://436f59579436473e8168284cac5d725f.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_RushByAMC/c5957545-47d6-470d-8576-d744db8d6fe4/1.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="pop flix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Pop Flix
@@ -1319,10 +1319,10 @@ http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/17.m3u8
 http://antm.dynu.net:14285/rtp/232.84.1.44:8244
 #EXTINF:-1 group-title="English / Movies" tvg-id="cinemax asia vietnam" tvg-quality="HD" tvg-role="primary" tvg-type="media" tvg-score="73.8" tvg-latency="6506" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Cinemax Asia Vietnam (720p)
 http://antm.dynu.net:14285/rtp/232.84.1.20:8094
-#EXTINF:-1 group-title="English / Movies" tvg-id="nh bollyflix" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NH BollyFlix
-https://jmp2.uk/stvp-IN46000140Q
 #EXTINF:-1 group-title="English / Movies" tvg-id="miramax movie" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Miramax Movie Channel
 https://jmp2.uk/stvp-US18000163F
+#EXTINF:-1 group-title="English / Movies" tvg-id="nh bollyflix" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NH BollyFlix
+https://jmp2.uk/stvp-IN46000140Q
 #EXTINF:-1 group-title="English / Movies" tvg-id="cinestar action bulgaria" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.8" tvg-latency="5811" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CineStar Action Bulgaria
 http://213.91.179.28:8000/play/a06b
 #EXTINF:-1 group-title="English / Movies" tvg-id="cinestar 1 bulgaria" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.8" tvg-latency="5840" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",CineStar 1 Bulgaria
