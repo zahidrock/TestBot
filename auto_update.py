@@ -3291,7 +3291,10 @@ def _parse_synthesized_verified_streams_txt() -> List[Dict[str, str]]:
             "source_url": f"https://{src_dom}" if src_dom != "unknown" else "synthesized_channel_scraper",
             "source_type": "synthesized_verified_streams", "verified": "true",
         })
-    log(f"Parsed {len(candidates)} unique verified streams from synthesized_verified_streams.txt")
+    if not candidates and raw_text.strip():
+        log(f"Parsed 0 unique verified streams from synthesized_verified_streams.txt (file size={len(raw_text)} bytes)")
+    else:
+        log(f"Parsed {len(candidates)} unique verified streams from synthesized_verified_streams.txt")
     return candidates
 
 
@@ -3439,7 +3442,11 @@ def _m3u_request_directives(channel: Dict[str, Any]) -> List[str]:
     return directives
 
 
-def render_master_m3u(channels: Iterable[Dict[str, Any]], priority_names: Optional[Iterable[str]] = None) -> str:
+def render_master_m3u(
+    channels: Iterable[Dict[str, Any]],
+    priority_names: Optional[Iterable[str]] = None,
+    validate_urls: bool = True,
+) -> str:
     lines: List[str] = ['#EXTM3U url-tvg="" x-tvg-url="" playlist-name="TestBot Master Playlist"']
     seen_url_keys: Set[str] = set()
     dropped_duplicate = dropped_invalid = 0
@@ -3453,11 +3460,18 @@ def render_master_m3u(channels: Iterable[Dict[str, Any]], priority_names: Option
         u = str(ch.get("url") or "").strip()
         if not u:
             continue
-        ok_u, valid_u, _ = stage_url_validation(u)
-        if not ok_u:
-            dropped_invalid += 1
-            continue
-        u = valid_u or u
+        if validate_urls:
+            ok_u, valid_u, _ = stage_url_validation(u)
+            if not ok_u:
+                dropped_invalid += 1
+                continue
+            u = valid_u or u
+        else:
+            valid_u = clean_url(u)
+            if not valid_u:
+                dropped_invalid += 1
+                continue
+            u = valid_u
         u_key = normalize_url_key(u)
         if not u_key:
             dropped_invalid += 1
@@ -3506,13 +3520,23 @@ def render_master_m3u(channels: Iterable[Dict[str, Any]], priority_names: Option
     return "\n".join(lines) + "\n"
 
 
-def sanitize_m3u_text(m3u_text: str, priority_names: Optional[Iterable[str]] = None) -> str:
+def sanitize_m3u_text(
+    m3u_text: str,
+    priority_names: Optional[Iterable[str]] = None,
+    validate_urls: bool = True,
+) -> str:
     _, parsed_items = parse_m3u_to_channel_dicts(m3u_text or "")
     sanitized_channels: List[Dict[str, Any]] = []
     for item in parsed_items:
-        ok_u, valid_u, _ = stage_url_validation(str(item.get("url") or "").strip())
-        if not ok_u:
-            continue
+        raw_u = str(item.get("url") or "").strip()
+        if validate_urls:
+            ok_u, valid_u, _ = stage_url_validation(raw_u)
+            if not ok_u:
+                continue
+        else:
+            valid_u = clean_url(raw_u)
+            if not valid_u:
+                continue
         ck = str(item.get("canonical_key") or "").strip()
         nm = str(item.get("name") or "").strip()
         grp = _resolve_final_category(nm, str(item.get("raw_group") or item.get("group") or ""), valid_u, ck)
@@ -3524,7 +3548,7 @@ def sanitize_m3u_text(m3u_text: str, priority_names: Optional[Iterable[str]] = N
             "kind": "hls" if ".m3u8" in valid_u.lower() else ("dash" if ".mpd" in valid_u.lower() else "media"),
             "status": "APPROVED_CHANNEL",
         })
-    return render_master_m3u(sanitized_channels, priority_names=priority_names)
+    return render_master_m3u(sanitized_channels, priority_names=priority_names, validate_urls=validate_urls)
 
 
 def normalize_channel_key(name: str) -> str:
@@ -4088,7 +4112,7 @@ def build_custom_priority_playlist(
         m_custom = re.match(r"# CUSTOM \d+: (.*?)(?: \[MISSING.*)?$", marker)
         if not m_custom or "[MISSING" in marker:
             continue
-        slot_name = m_custom.group(1).replace(" (fallback URL)", "")
+        slot_name = m_custom.group(1).replace(" (fallback URL)", "").strip()
         slot_key, _, _ = resolve_canonical_channel(slot_name)
         slot_identity = f"registry:{slot_key}" if slot_key in CHANNEL_CANONICAL_REGISTRY else f"exact:{normalize_channel_key(slot_name)}"
         ch = custom_entries_by_identity.get(slot_identity)
@@ -4511,8 +4535,12 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     log(f"Post-verify phase starting (elapsed={elapsed:.1f}s / budget={MAX_PIPELINE_RUNTIME_SEC}s); approved={len(final_approved)}")
 
     create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
-    new_m3u_text = render_master_m3u(final_approved, priority_names=custom_top_names)
-    clean_prev_m3u_text = sanitize_m3u_text(prev_m3u_text, priority_names=custom_top_names) if prev_m3u_text else ""
+    resolved_custom_names = load_custom_top_channels(custom_top_names)
+    new_m3u_text = render_master_m3u(final_approved, priority_names=resolved_custom_names, validate_urls=True)
+    clean_prev_m3u_text = (
+        sanitize_m3u_text(prev_m3u_text, priority_names=resolved_custom_names, validate_urls=False)
+        if prev_m3u_text else ""
+    )
 
     guard_ok, guard_details = evaluate_smart_rollback_guard(clean_prev_m3u_text, new_m3u_text)
     if guard_ok:
@@ -4549,7 +4577,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
     # ~4,000 entries here duplicates network work and can consume the CI timeout.
     # Keep a cheap HTTP(S)-structure check in the renderers instead.
     build_custom_priority_playlist(
-        active_base_m3u, custom_top_names=custom_top_names,
+        active_base_m3u, custom_top_names=resolved_custom_names,
         output_path=CUSTOM_PLAYLIST_M3U, latency_lookup=latency_lookup,
         validate_urls=False,
     )
