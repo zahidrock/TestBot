@@ -3964,6 +3964,19 @@ def write_unmatched_suggestions_report(unmatched_items: List[Tuple[str, str, str
     atomic_write_text(output_path, "\n".join(lines).rstrip() + "\n")
 
 
+def _is_junk_or_beacon_entry(entry: Dict[str, Any]) -> bool:
+    """Reject ad-tracking beacons, raw segment URLs, and generic placeholder names."""
+    url = str(entry.get("url") or "").lower()
+    name = str(entry.get("name") or "").strip().lower()
+    if any(tok in url for tok in ("/beacon/", "bcn=1", "seen-ad=", "redirect_url=", "seg_id=")):
+        return True
+    if re.match(r"^seg\s+\d+", name):
+        return True
+    if name in ("playlist", "master", "index", "stream", "chunklist", "unknown", "unnamed"):
+        return True
+    return False
+
+
 def build_custom_priority_playlist(
     base_m3u_text: str, custom_top_names: Optional[Iterable[str]] = None,
     output_path: Path = CUSTOM_PLAYLIST_M3U, dedup_by_name: bool = True,
@@ -3985,6 +3998,8 @@ def build_custom_priority_playlist(
         ch_c = dict(ch)
         ch_c["url"] = valid_u
         ch_c["norm_url"] = normalize_url_key(valid_u)
+        if _is_junk_or_beacon_entry(ch_c):
+            continue
         valid_entries.append(ch_c)
 
     entries_sorted = sorted(valid_entries, key=lambda c: (-float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999))))
@@ -4099,28 +4114,35 @@ def build_custom_priority_playlist(
     # Reconstruct the custom block in the exact input order, inserting the
     # matching stream immediately after its corresponding slot marker.
     custom_output_lines: List[str] = []
+    custom_entries_by_name: Dict[str, Dict[str, Any]] = {}
     custom_entries_by_identity: Dict[str, Dict[str, Any]] = {}
     for ch in final_custom_channels:
+        nm_key = normalize_channel_key(ch.get("name", ""))
+        if nm_key:
+            custom_entries_by_name[nm_key] = ch
         ck = str(ch.get("canonical_key") or "").strip().lower()
-        identity = f"registry:{ck}" if ck in CHANNEL_CANONICAL_REGISTRY else f"exact:{normalize_channel_key(ch.get('name', ''))}"
+        identity = f"registry:{ck}" if ck in CHANNEL_CANONICAL_REGISTRY else f"exact:{nm_key}"
         custom_entries_by_identity[identity] = ch
 
     # custom_section_lines includes one marker per custom slot, in source order.
-    emitted_custom: Set[str] = set()
+    emitted_urls: Set[str] = set()
     for marker in custom_section_lines[1:]:
         custom_output_lines.append(marker)
         m_custom = re.match(r"# CUSTOM \d+: (.*?)(?: \[MISSING.*)?$", marker)
         if not m_custom or "[MISSING" in marker:
             continue
         slot_name = m_custom.group(1).replace(" (fallback URL)", "").strip()
+        slot_norm = normalize_channel_key(slot_name)
         slot_key, _, _ = resolve_canonical_channel(slot_name)
-        slot_identity = f"registry:{slot_key}" if slot_key in CHANNEL_CANONICAL_REGISTRY else f"exact:{normalize_channel_key(slot_name)}"
-        ch = custom_entries_by_identity.get(slot_identity)
-        if ch is not None and slot_identity not in emitted_custom:
-            custom_output_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
-            custom_output_lines.extend(_m3u_request_directives(ch))
-            custom_output_lines.append(str(ch["url"]))
-            emitted_custom.add(slot_identity)
+        slot_identity = f"registry:{slot_key}" if slot_key in CHANNEL_CANONICAL_REGISTRY else f"exact:{slot_norm}"
+        ch = custom_entries_by_name.get(slot_norm) or custom_entries_by_identity.get(slot_identity)
+        if ch is not None:
+            ch_url = str(ch.get("url") or "")
+            if ch_url and ch_url not in emitted_urls:
+                custom_output_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "General")}",{ch.get("name", "Channel")}'))
+                custom_output_lines.extend(_m3u_request_directives(ch))
+                custom_output_lines.append(ch_url)
+                emitted_urls.add(ch_url)
 
     out_lines.extend(custom_output_lines)
     out_lines.append("# ===== OTHER DISCOVERED CHANNELS =====")
