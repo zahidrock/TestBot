@@ -1175,6 +1175,8 @@ https://maverick-maverick-black-cinema-2-us.lg.wurl.tv/playlist.m3u8
 https://wurlmaverickentertainment.global.transmit.live/hls/699df6f877454f2624d7653d/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="maverick black cinema ca tcl" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Maverick Black Cinema .CA -TCL
 https://maverick-maverick-black-cinema-2-ca.tcl.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="meta film" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Meta Film Tv
+https://metafilmhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="metal rocks rakuten" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Metal Rocks Rakuten
 https://amg00771-amg00771c5-rakuten-gb-9713.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="mgm celebrates black cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",MGM Celebrates Black Cinema
@@ -1248,6 +1250,8 @@ http://hometv.biz.id/live/0505779903/0505779903/22773.m3u8
 https://amg00771-kochfilmsgerman-moviedomefamily-tcl-tpicw.amagi.tv/playlist/amg00771-kochfilmsgerman-moviedomefamily-tcl/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="movie music by stingray" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Movie Music by Stingray
 https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="moviedome" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Moviedome
+https://kochmedia-moviedome-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="moviesphere" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MovieSphere
 https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="my cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",My Cinema
@@ -1258,14 +1262,20 @@ https://mytimeuk-rakuten-samsung.amagi.tv/playlist.m3u8
 https://appletree-mytime-samsungbrazil.amagi.tv/playlist360p.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network east" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",MyTime Movie Network East
 https://appletree-mytime-samsungmexico.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="nolly africa" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Nolly Africa
+https://amg02784-nollyafricafast-amg02784c1-cineverse-us-1124.playouts.now.amagi.tv/playlist/amg02784-nollyafricafast-nollyafricahd-cineverseus/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="non stop hallmark hits" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Non-Stop Hallmark Hits
 https://crwn-hits.akamaized.net/hls/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="noovo cinema geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noovo Cinema (CA) Geo
 https://amg00089-bellmedia-amg00089c12-lg-ca-3227.playouts.now.amagi.tv/playlist/amg00089-bellmediafast-noovocinema-lgca/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="nost" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NOST
+https://a-cdn.klowdtv.com/live2/nost_720p/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="outersphere" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",OuterSphere
 https://amg00353-amg00353c17-vizio-us-2569.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-outersphere-vizious/playlist.m3u8?did=%7bADID%7d&us_privacy=%7bUSPRIVACY%7d&ifa_type=%7bIFATYPE%7d&lmt=%7bLMT%7d&app_name=%7bAPP_NAME%7d&app_bundle=%7bAPP_BUNDLE%7d&app_store_url=%7bAPP_STORE_URL%7d&url=%7bDOMAIN%7d&dnt=%7bDNT%7d&coppa=%7bCOPPA%7d&device_make=%7bDEVICE_MAKE%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&skip=%7bSKIPPABLE%7d&vizdartoken=eyJhdWQiOiI5MyIsIndmcGNpZCI6NDIwNDE1NDkzMH0
 #EXTINF:-1 group-title="English / Movies" tvg-id="paramount comedy ua" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Paramount Comedy UA
 http://cdnua06.hls.tv/476/hls/061df9d47a31d5ffeeee40bbf3333deb/3910/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="persiana korea" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Persiana Korea
+https://korhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="plex rush by amc" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Plex Rush By Amc
 https://436f59579436473e8168284cac5d725f.mediatailor.us-east-1.amazonaws.com/v1/manifest/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_RushByAMC/c5957545-47d6-470d-8576-d744db8d6fe4/1.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="pop flix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Pop Flix
@@ -1328,6 +1338,8 @@ http://88.212.7.14/live/test_filmbox_plus_hun_atk_1200/playlist.m3u8
 http://88.212.15.50/live/test_filmbox/playlist.m3u8
 #EXTINF:-1 group-title="English / Movies" tvg-id="miramax movie" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Miramax Movie Channel
 https://jmp2.uk/stvp-US18000163F
+#EXTINF:-1 group-title="English / Movies" tvg-id="nh bollyflix" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NH BollyFlix
+https://jmp2.uk/stvp-IN46000140Q
 #EXTINF:-1 group-title="English / Movies" tvg-id="amc europe bulgary" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.8" tvg-latency="8437" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",AMC Europe Bulgary
 http://212.70.131.37:8000/play/a05k
 #EXTINF:-1 group-title="English / Movies" tvg-id="cine box" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="69.8" tvg-latency="10907" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",cine.box
@@ -6227,8 +6239,6 @@ https://cdn.pishow.tv/ott/live/989/master.m3u8
 https://manatv.akamaized.net/090823/smil:manatvint.smil/playlist.m3u8
 #EXTINF:-1 group-title="India" tvg-id="media9" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Media9
 https://media9-yupptv.vgcdn.net/vglive-sk-900169/playlist.m3u8
-#EXTINF:-1 group-title="India" tvg-id="meta film" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Meta Film Tv
-https://metafilmhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="mi musica salsa" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",Mi Musica Salsa
 http://181.78.12.119:16123/play/ch55/index.m3u8
 #EXTINF:-1 group-title="India" tvg-id="nh bollygold" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="81.0" tvg-latency="2500" tvg-source="recovery_grace_cache",NH BollyGold
@@ -8257,8 +8267,6 @@ https://amg00426-lds-amg00426c17-samsung-gb-10157.playouts.now.amagi.tv/playlist
 https://amg00136-wbd-amg00136c57-lg-us-5706.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="motorvision" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Motorvision
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/motorvision_en/live.livx/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="moviedome" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Moviedome
-https://kochmedia-moviedome-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="movieitaly" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Movieitaly Channel
 https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/pipAd/5dfce50c80874f069930ce59b9a405f5/playlist.m3u8?device_model=LiveTV-OPEN-MARKET&app_version=2.31.00_11429b2_250909&network_name=tinykernel&app_domain=tcl.com&app_cat=IAB1-22&dnt=1&TDID=LiveTV-OPEN-MARKET&gdpr=0&app_name=LiveTV&device_make=&coppa=0&app_bundle=com.tcl.livetv&app_store_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.tcl.livetv&us_privacy=1---&GdprConsent=&ifa_type=aaid&did=b3f9d1a6-728c-4e5b-9a4d-f1c2b3a4e5f6
 #EXTINF:-1 group-title="English Entertainment" tvg-id="mpira" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Mpira TV
@@ -8379,8 +8387,6 @@ https://amg00136-wbd-amg00136c47-lg-us-5699.playouts.now.amagi.tv/playlist.m3u8
 https://cdn.pishow.tv/ott/live/965/master.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="no reservations geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",No Reservations (US) Geo
 https://amg00136-wbd-amg00136c45-lg-us-5703.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="nolly africa" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Nolly Africa
-https://amg02784-nollyafricafast-amg02784c1-cineverse-us-1124.playouts.now.amagi.tv/playlist/amg02784-nollyafricafast-nollyafricahd-cineverseus/playlist.m3u8
 #EXTINF:-1 group-title="India" tvg-id="non stop bharat" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Non Stop Bharat
 https://mumt07.tangotv.in/zHjX9OFlCHAUKASTV/index.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="noor" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noor TV
@@ -8393,8 +8399,6 @@ https://server.thelegitpro.in/northeastlive/northeastlive/index.fmp4.m3u8
 https://nosey-intl-1-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="nosey geo" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Nosey (AU) Geo
 https://amg00514-amg00514c1-lg-au-4898.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="English Entertainment" tvg-id="nost" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NOST
-https://a-cdn.klowdtv.com/live2/nost_720p/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="nothing scripted" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Nothing Scripted
 https://30a-tv.com/NothingScripted.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="noticias telemundo ahora" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Noticias Telemundo Ahora
@@ -8507,8 +8511,6 @@ https://jukin-peopleareawesome-2-it.samsung.wurl.tv/playlist.m3u8
 https://6ebc93db.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U3BvcnRzVHJpYmFsLWV1X1BlcmZlY3RHYW1lVFZfSExT/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="perform" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Perform (US)
 https://fc5aa837.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/VmlkYWEtdXNfUGVyZm9ybV9ITFM/playlist.m3u8?ads.wurl_channel=1053&ads.wurl_name=Perform&ads.coppa=0&ads.ifa=&ads.dnt=&ads.us_privacy=&ads.gdpr=&ads.gdpr_consent=&ads.app_name=&ads.app_bundle=&ads.app_store_url=&ads.ifa_type=&ads.custom=&ads.device_make=&ads.device_model=&ads.vidaa_ads_param=1190406319&ads.vauth=&ads.device_type=&ads.brand_name=&ads.device_osv=&ads.device_language=&ads.language=&ads.rating=&ads.ic=&ads.channel_name=&ads.content_producer_name=&ads.content_genre=&ads.client_section=&ads.vidaa_ads_contentType=600007&ads.vidaa_ads_contentId=10620
-#EXTINF:-1 group-title="English Entertainment" tvg-id="persiana korea" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Persiana Korea
-https://korhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="petclub" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Petclub
 https://petclub-samsungaus.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="pets" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="78.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Pets.TV
@@ -9651,8 +9653,6 @@ https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-6449369eb3ff
 https://5d12bc59c4748.streamlock.net/redirect/csat.tv/csat.smil?type=m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="genie k drama" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Genie K-Drama
 https://jmp2.uk/stvp-US2000012KX
-#EXTINF:-1 group-title="India" tvg-id="nh bollyflix" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",NH BollyFlix
-https://jmp2.uk/stvp-IN46000140Q
 #EXTINF:-1 group-title="English Entertainment" tvg-id="ocn" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",OCN TV
 https://5d12bc59c4748.streamlock.net/redirect/ocnbroadcasting.com/ocnbroadcasting2?type=m3u8
 #EXTINF:-1 group-title="English Entertainment" tvg-id="popflix" tvg-quality="STD" tvg-role="primary" tvg-type="media" tvg-score="71.8" tvg-latency="2500" tvg-source="recovery_grace_cache",Popflix (Backup 1)
@@ -9685,3 +9685,250 @@ http://serv24.vintera.tv:8081/vetta/vetta_office/playlist.m3u8
 https://stream.smotrim.ru/hls/moscow_24/playlist.m3u8?entity=channel&id=76&sign=e8e1bc15ce94ee7718ef8948500e5d21
 #EXTINF:-1 group-title="India" tvg-id="24" tvg-quality="STD" tvg-role="backup-5" tvg-type="hls" tvg-score="0.0" tvg-latency="999999" tvg-source="https://live-vestinn.cdnvideo.ru/vestinn/nn24-khl/playlist.m3u8",Нижний Новгород 24
 https://live-vestinn.cdnvideo.ru/vestinn/nn24-khl/playlist.m3u8
+#EXTINF:-1 group-title="Bangladesh / Movies" tvg-id="movie" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="85.8" tvg-latency="566" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Movie Bangla
+http://alvetv.com/moviebanglatv/8080/index.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="moviesphere" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="93" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MovieSphere (1080p)
+https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="moviesphere au" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="222" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MovieSphere AU (1080p)
+https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="113" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MyTime Movie Network (United Kingdom) (1080p)
+https://appletree-mytimeuk-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network" tvg-quality="FHD" tvg-role="backup-1" tvg-type="hls" tvg-score="96.8" tvg-latency="123" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MyTime Movie Network (Spain) (1080p)
+https://appletree-mytimespain-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network" tvg-quality="HD" tvg-role="backup-3" tvg-type="hls" tvg-score="94.8" tvg-latency="192" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MyTime Movie Network (Brazil) (720p)
+https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mytime movie network east" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="136" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MyTime Movie Network East (1080p)
+https://appletree-mytimeau-samsung.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="nolly africa" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="166" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Nolly Africa (1080p)
+https://amg02784-amg02784c2-amgplt0002.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg02784-amg02784c2-amgplt0002/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="outersphere" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="155" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",OuterSphere (1080p)
+https://d3o593mz1glx8d.cloudfront.net/OuterSphere_US.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="moviesphere gold wfxt" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="448" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MovieSphere Gold WFXT (1080p)
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="oscar movies bhojpuri" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="91.8" tvg-latency="718" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Oscar Movies Bhojpuri (720p)
+https://cdn.pishow.tv/ott/live/233/master.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="paramount movie" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="347" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Paramount Movie Channel
+https://jmp2.uk/plu-5cb0cae7a461406ffe3f5213.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto a la mexicana" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="237" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV A La Mexicana
+https://jmp2.uk/plu-5dfcde52d28b09000a42d7a2.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto action" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="198" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Action
+https://jmp2.uk/plu-561d7d484dc7c8770484914a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto action movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="232" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Action Movies
+https://jmp2.uk/plu-62ea3c2e4823db00072788ed.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine comedia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="226" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Comedia (United States)
+https://jmp2.uk/plu-5f513564e4622a0007c578c0.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine comedia" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="87.8" tvg-latency="778" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Comedia (Germany)
+https://jmp2.uk/plu-5f1ac8099c49f600076579b2.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine estelar" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="249" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Estelar
+https://jmp2.uk/plu-5dcde437229eff00091b6c30.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine familia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="220" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Familia
+https://jmp2.uk/plu-5f171f032cd22e0007f17f3d.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine inspirador" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="229" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Inspirador
+https://jmp2.uk/plu-6806d519fea7414f33f57016.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine romance latam" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="215" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Romance LatAm
+https://jmp2.uk/plu-5dd7ea2aeab5230009986735.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine suspenso" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="201" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Suspenso
+https://jmp2.uk/plu-5ddc4e8bcbb9010009b4e84f.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto crime movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="221" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Crime Movies
+https://jmp2.uk/plu-5f4d8594eb979c0007706de7.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cult films" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="210" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cult Films (United States)
+https://jmp2.uk/plu-5c665db3e6c01b72c4977bc2.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cult films" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="90.8" tvg-latency="220" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cult Films (Germany)
+https://jmp2.uk/plu-5c5c31f2f21b553c1f673fb0.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto drama" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="221" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Drama
+https://jmp2.uk/plu-5b4e92e4694c027be6ecece1.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto estrellas de accion" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="222" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Estrellas de Accion
+https://jmp2.uk/plu-5e972a21ad709d00074195ba.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto family movie club" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="236" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Family Movie Club
+https://jmp2.uk/plu-5dc3fc6b9133f500099c7d98.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto ficcao cientifica" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="231" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Ficcao Cientifica
+https://jmp2.uk/plu-5fa15ad6367e170007cdd098.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film commedia" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="229" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film Commedia
+https://jmp2.uk/plu-608aa512d67fd900072323db.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film thriller" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="213" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film Thriller
+https://jmp2.uk/plu-608aa5e995132a00075f7005.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto filmes aventura" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="218" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Filmes Aventura
+https://jmp2.uk/plu-66c79a4262e5510008ff68a5.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto horror" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="216" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Horror
+https://jmp2.uk/plu-569546031a619b8f07ce6e25.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto icons" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="236" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Icons
+https://jmp2.uk/plu-64b585f84ea480000838e446.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto invasion alien" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="222" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Invasion Alien
+https://jmp2.uk/plu-654a35ce346f420008d5c36e.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto john wayne" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="215" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV John Wayne
+https://jmp2.uk/plu-655caaaac0fc8800086f5d99.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto john wayne no" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="207" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV John Wayne NO
+https://jmp2.uk/plu-655ca99dfbc15b00081f209c.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto kult comedies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="220" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Kult Comedies
+https://jmp2.uk/plu-66337de656fc840008ff7a65.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="moviesphere ca" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="868" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MovieSphere CA
+https://jmp2.uk/plu-64a3d96f060e830008af6745.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="newflix" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="420" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",NewFlix
+https://newfhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="nonstop kung fu" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="783" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",NonStop Kung Fu
+https://jmp2.uk/plu-6728d33f030a2c0008edf4be.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="nonstop kung fu dk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="752" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",NonStop Kung Fu DK
+https://jmp2.uk/plu-6728d2be529ac9000830dc15.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="nonstop kung fu no" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="792" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",NonStop Kung Fu NO
+https://jmp2.uk/plu-6728d30cdaad7f000881d979.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="paramount picks" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="752" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Paramount+ Picks
+https://jmp2.uk/plu-5ff8c708653d080007361b14.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="persiana cinema" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="432" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Persiana Cinema
+https://cinehls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="persiana family" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="423" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Persiana Family
+https://familyhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="persiana iranian" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="457" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Persiana Iranian
+https://irhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="persiana latino" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="431" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Persiana Latino
+https://latinohls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto classic movie westerns" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="812" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto Classic Movie Westerns
+https://jmp2.uk/plu-66dad50215d2c60008d7afbd.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto 90 s classics" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="839" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV 90's Classics
+https://jmp2.uk/plu-66b4990746762a00084c2f78.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto alberto sordi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="763" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Alberto Sordi
+https://jmp2.uk/plu-661f8f01801af800083d9d81.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto bang bang" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="776" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Bang Bang
+https://jmp2.uk/plu-663b9dc7cb3ea10008f1a0ce.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto bud and terence" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="777" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Bud & Terence (Germany)
+https://jmp2.uk/plu-64be7398e4391c0008cdedfe.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto bud and terence" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="87.8" tvg-latency="797" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Bud & Terence (Sweden)
+https://jmp2.uk/plu-65b917720d9ab4000833f323.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto bud and terence dk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="790" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Bud & Terence (Sweden) DK
+https://jmp2.uk/plu-65b915b1dc10a40008d53797.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto bud and terence no" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="765" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Bud & Terence (Sweden) NO
+https://jmp2.uk/plu-65b916ec3af63d00084c5841.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto catastrofes" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="797" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Catastrofes
+https://jmp2.uk/plu-645a309c5a0cd5000873f609.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto christmas tutto l anno" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="819" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Christmas tutto l'anno
+https://jmp2.uk/plu-612e05b885183d0007958101.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine accion" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="786" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Accion
+https://jmp2.uk/plu-5dcb62e63d4d8f0009f36881.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine clasico" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="765" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Clasico
+https://jmp2.uk/plu-609059dc63be6e0007b4eca6.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine classicos" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="752" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Classicos
+https://jmp2.uk/plu-5fa1612a669ba0000702017b.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine comedia br" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="785" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Comedia (United States) BR
+https://jmp2.uk/plu-5f12101f0b12f00007844c7c.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine comedia latam" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="764" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Comedia (United States) LatAm
+https://jmp2.uk/plu-5dcdde78f080d900098550e4.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine comedia romantica" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="761" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Comedia Romantica
+https://jmp2.uk/plu-62545ed3dab4380007582f7c.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine crime" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="742" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Crime
+https://jmp2.uk/plu-6479ff764f5ba5000878dfe2.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine crimen" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="738" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Crimen
+https://jmp2.uk/plu-624af40c004f8000079b784d.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine de autor" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="775" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine de autor
+https://jmp2.uk/plu-60cc807324d60a0007708dc8.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine drama" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="771" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Drama
+https://jmp2.uk/plu-5f1210d14ae1f80007bafb1d.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine drama latam" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="758" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Drama LatAm
+https://jmp2.uk/plu-5dcddfcb229eff00091b6bdf.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine familia latam" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="777" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Familia LatAm
+https://jmp2.uk/plu-5dd6ddb30a1d8a000908ed4c.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine inspiracao" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="726" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Inspiracao
+https://jmp2.uk/plu-5fa991b1f09e020007e78626.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine romance" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="780" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Romance
+https://jmp2.uk/plu-5f171f988ab9780007fa95ea.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine romantico" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="822" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Romantico
+https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cine sucessos" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="775" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cine Sucessos
+https://jmp2.uk/plu-5f120e94a5714d00074576a1.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cinema italiano" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="732" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cinema Italiano
+https://jmp2.uk/plu-608aa7d8359b270007861489.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto cinema orientale" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="775" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Cinema Orientale
+https://jmp2.uk/plu-6786235bd648bf0008c2780a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto comedies cultes" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="727" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Comedies Cultes
+https://jmp2.uk/plu-67b4b2d976a934282e92d71c.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto comedy movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="772" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Comedy Movies
+https://jmp2.uk/plu-62ea3d24b8e02600071fa296.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto crime drama" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="761" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Crime Drama
+https://jmp2.uk/plu-5f31fd1b4c510e00071c3103.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto crime drama ca" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="759" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Crime Drama CA
+https://jmp2.uk/plu-62e92708a7ce600007b2676a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto danske klassikere" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="788" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Danske klassikere
+https://jmp2.uk/plu-67d2b814fe36d6e7b1d2318a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto drama movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="756" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Drama Movies
+https://jmp2.uk/plu-62bdb0bcd707b9000739d2e5.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto fantasy and horror" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="757" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Fantasy & Horror
+https://jmp2.uk/plu-685041d936c9361b1921c26c.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="736" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film (Germany)
+https://jmp2.uk/plu-608aa17fb9f4490007e6419a.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film" tvg-quality="STD" tvg-role="backup-1" tvg-type="hls" tvg-score="87.8" tvg-latency="806" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film (Sweden)
+https://jmp2.uk/plu-61c0afa0a09bbe00078f8378.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film dk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="789" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film (Sweden) DK
+https://jmp2.uk/plu-61c09515fbb4b50007d221f5.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film no" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="797" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film (Sweden) NO
+https://jmp2.uk/plu-61c1e1e55deef000075aed0c.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film azione" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="793" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film Azione
+https://jmp2.uk/plu-608aa20a2e7f270007c4878d.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film romantici" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="757" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film Romantici
+https://jmp2.uk/plu-608aa4a4cc92820007b663af.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto film storici" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="797" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Film Storici
+https://jmp2.uk/plu-68750875759366af05a151ce.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto filmes acao" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="742" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Filmes Acao
+https://jmp2.uk/plu-5f120f41b7d403000783a6d6.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto filmes de luta" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="774" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Filmes de Luta
+https://jmp2.uk/plu-6806d62369aec5b19cd628c0.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto filmes nacionais" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="764" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Filmes Nacionais
+https://jmp2.uk/plu-5f5a545d0dbf7f0007c09408.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto franchise favorites" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="783" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Franchise Favorites
+https://jmp2.uk/plu-68fbf8101d26140175db8b58.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto haialarm" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="458" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Haialarm
+https://jmp2.uk/plu-69b015c5d29cc97de7da4af8.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto harlequin" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="461" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Harlequin
+https://jmp2.uk/plu-68c01bed508ba507f0d0dd60.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto harlequin dk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="752" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Harlequin DK
+https://jmp2.uk/plu-68c01afa3efb41cd9759dafb.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto harlequin no" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="785" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Harlequin NO
+https://jmp2.uk/plu-68c01b9a6bdcf3b9a64febcc.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto horror ca" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="737" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Horror CA
+https://jmp2.uk/plu-62ea3f8a38acc80007072d26.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto john wayne dk" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="753" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV John Wayne DK
+https://jmp2.uk/plu-655ca7aa635c3c000855d655.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto komedi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="824" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Komedi
+https://jmp2.uk/plu-61c0b36d18447e000717d686.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto komedie" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="766" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Komedie
+https://jmp2.uk/plu-61c1e3a679a4390007c78136.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="pluto kultfilm" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="800" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pluto TV Kultfilm
+https://jmp2.uk/plu-63dbe7ed51f5d000083e9499.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="on movies" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="82.8" tvg-latency="3271" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",ON Movies (720p)
+https://freem3u.xyz/api/live/play.m3u8?vid=181
+#EXTINF:-1 group-title="English / Movies" tvg-id="moviedome" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="72.0" tvg-latency="335" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Moviedome (720p)
+https://jmp2.uk/plu-615c1e5ce3039400070a0547.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="merry christmas from viafree no" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="65.0" tvg-latency="810" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Merry Christmas from Viafree NO
+https://jmp2.uk/plu-63047bd6b0726b000795341d.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mh one movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="65.0" tvg-latency="851" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MH One Movies (576p)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36
+https://fta.ektv.in/live/639/master.m3u8
+#EXTINF:-1 group-title="English / Movies" tvg-id="mn" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="65.0" tvg-latency="1085" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MN+ (720p)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36
+https://cdn4.skygo.mn/live/disk1/MNplus91/HLSv3-FTA/MNplus91.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="multipremier" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="189" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MultiPremier (1080p)
+http://168.196.127.137:6001/play/a08n/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="pitaara" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="96.8" tvg-latency="335" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Pitaara (1080p)
+https://d2lk5u59tns74c.cloudfront.net/out/v1/500a6b45f5ae41dda445d912b59eaa09/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="nh tamil gold" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="841" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",NH Tamil Gold (1080p)
+https://d3arbp6l7f096k.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-gv6wgpbb4mgwk/playlist.m3u8?ads.ads_cdn=cf&ads.app_domain=APP_DOMAIN&ads.cdn=cf
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="nostalgia" tvg-quality="FHD" tvg-role="primary" tvg-type="hls" tvg-score="93.8" tvg-latency="651" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Nostalgia TV (1080p)
+https://hls02ns.antenaplay.ro/hls/nostalgia-hd/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="movies now" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="91.0" tvg-latency="469" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Movies Now HD (576p)
+http://27.124.71.27/Movies_Now/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="mozi" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="291" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Mozi+
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+http://88.212.7.14/live/mozi_plusz/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="moziverzum" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="298" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Moziverzum
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+http://88.212.7.14/live/moziverzum/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="nile drama" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="90.8" tvg-latency="296" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Nile Drama (576p)
+#EXTVLCOPT:http-referrer=https://entv.dz/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0 Win64 x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/109.0.0.0 Safari/537.36
+http://185.9.2.18/chid_352/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="mwd movies" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="487" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",MWD Movies [Not 24/7]
+http://203.81.84.130/hls/mwd_movie/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="nashe novoe kino" tvg-quality="STD" tvg-role="primary" tvg-type="hls" tvg-score="87.8" tvg-latency="438" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Nashe Novoe Kino (576p)
+http://185.121.1.163:8083/NasheNovoeKino/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="movie punjab" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="69.0" tvg-latency="932" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Movie Punjab (720p)
+https://mumt01.tangotv.in/O5aw8Zn3MOVIEPUNJAB/index.m3u8
+#EXTINF:-1 group-title="English / Entertainment" tvg-id="movie star" tvg-quality="HD" tvg-role="primary" tvg-type="hls" tvg-score="69.0" tvg-latency="883" tvg-source="https://iptv-org.github.io/iptv/categories/movies.m3u",Movie Star (720p)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36
+https://shift03.isp.bg/MovieStar/index.m3u8
