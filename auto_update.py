@@ -4074,13 +4074,20 @@ def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
     if target_norm == entry_norm:
         return True
 
+    target_core = normalize_core_channel_key(raw_target)
+    entry_core = entry.get("core_name") or normalize_core_channel_key(entry.get("name", ""))
+    if target_core and entry_core and target_core == entry_core:
+        return True
+
     target_key, _, _ = resolve_canonical_channel(raw_target)
     entry_key = str(entry.get("canonical_key") or "").strip().lower()
-    return bool(
-        target_key in CHANNEL_CANONICAL_REGISTRY
-        and entry_key in CHANNEL_CANONICAL_REGISTRY
-        and target_key == entry_key
-    )
+    if target_key and entry_key and target_key == entry_key:
+        return True
+
+    if len(target_core) >= 4 and len(entry_core) >= 4:
+        if difflib.SequenceMatcher(None, target_core, entry_core).ratio() >= 0.88:
+            return True
+    return False
 
 
 def find_near_match_suggestions(raw_target: str, entries: Iterable[Dict[str, Any]], limit: int = 5, min_ratio: float = 0.55) -> List[Tuple[str, float]]:
@@ -4139,8 +4146,37 @@ def build_custom_priority_playlist(
     base_m3u_text: str, custom_top_names: Optional[Iterable[str]] = None,
     output_path: Path = CUSTOM_PLAYLIST_M3U, dedup_by_name: bool = True,
     latency_lookup: Optional[Dict[str, int]] = None, validate_urls: bool = True,
+    extra_entries: Optional[Iterable[Dict[str, Any]]] = None,
 ) -> Dict[str, int]:
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
+    if extra_entries:
+        for ex in extra_entries:
+            ex_url = clean_url(str(ex.get("url") or ""))
+            if not ex_url:
+                continue
+            ex_name = str(ex.get("name") or "").strip()
+            ex_grp = str(ex.get("group") or "General").strip()
+            disp_name, can_key, qual, _ = stage_channel_identification(ex_name, ex_url, group_title=ex_grp)
+            grp = _resolve_final_category(disp_name, ex_grp, ex_url, can_key)
+            ex_copy = {
+                "name": disp_name,
+                "canonical_key": can_key,
+                "composite_identity": can_key,
+                "quality": ex.get("quality") or qual,
+                "norm_name": normalize_channel_key(disp_name),
+                "core_name": can_key or normalize_core_channel_key(disp_name),
+                "group": grp,
+                "raw_group": grp,
+                "url": ex_url,
+                "norm_url": normalize_url_key(ex_url),
+                "source_url": str(ex.get("source_url") or ex_url),
+                "extinf": f'#EXTINF:-1 group-title="{grp}" tvg-id="{can_key}" tvg-quality="{ex.get("quality") or qual}",{disp_name}',
+                "latency_ms": int(ex.get("latency_ms", 999999)),
+                "rank_score": float(ex.get("rank_score", 60.0)),
+                "referer": str(ex.get("referer") or ""),
+                "user_agent": str(ex.get("user_agent") or ""),
+            }
+            entries.append(ex_copy)
     valid_entries = []
     for ch in entries:
         raw_url = str(ch.get("url") or "")
@@ -4199,7 +4235,7 @@ def build_custom_priority_playlist(
             ch for ch in entries_sorted
             if _matches_priority_name(ch, raw_target)
             and custom_identity not in custom_identities_used
-            and not _is_already_used(ch, strict_exact_only=True)
+            and (ch.get("norm_url") or normalize_url_key(ch.get("url", ""))) not in seen_urls
         ]
         if matched_candidates:
             best_ch = dict(min(matched_candidates, key=lambda c: (_custom_source_priority_tier(c), -float(c.get("rank_score", 50.0)), int(c.get("latency_ms", 999999)))))
@@ -4616,6 +4652,7 @@ def run_auto_update(custom_top_names: Optional[Iterable[str]] = None) -> int:
         master_m3u_text, custom_top_names=custom_top_names,
         output_path=CUSTOM_PLAYLIST_M3U, dedup_by_name=True,
         latency_lookup=latency_lookup, validate_urls=not ARGS.generate_only,
+        extra_entries=approved_channels,
     )
 
     build_all_bd_ott_playlist(
