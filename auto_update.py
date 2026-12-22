@@ -61,6 +61,7 @@ CHANNEL_INTELLIGENCE_JSON = Path(os.getenv("CHANNEL_INTELLIGENCE_JSON", "channel
 FAILURE_STATE_JSON = Path(os.getenv("SOURCE_FAILURE_STATE_JSON", "source_failure_state.json"))
 RECOVERY_QUEUE_JSON = Path(os.getenv("CHANNEL_RECOVERY_QUEUE_JSON", "channel_recovery_queue.json"))
 DISCOVERED_IMPORTED_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
+CLOUDFRONT_CHANNELS_M3U = Path(os.getenv("CLOUDFRONT_CHANNELS_M3U", "cloudfront_discovery/cloudfront_channels.m3u"))
 AYNAOTT_LIVE_M3U = Path(os.getenv("AYNAOTT_LIVE_M3U", "output/aynaott_live.m3u"))
 PERFORMANCE_HISTORY_JSON = Path(os.getenv("PERFORMANCE_HISTORY_JSON", "performance_history.json"))
 PERFORMANCE_DASHBOARD_JSON = Path(os.getenv("PERFORMANCE_DASHBOARD_JSON", "performance_dashboard.json"))
@@ -3214,9 +3215,34 @@ def ingest_discovered_candidates(
                     "name": ie.get("name") or "", "tvg_id": ie.get("canonical_key") or "",
                     "epg_name": ie.get("name") or "", "group": ie.get("group") or "General",
                     "url": ie["url"], "source_url": src_u, "source_type": "discovered_imported",
+                    "referer": ie.get("referer", ""), "user_agent": ie.get("user_agent", ""),
                 })
         except Exception as exc:
             log(f"Failed ingesting {DISCOVERED_IMPORTED_M3U}: {exc}")
+
+
+    if CLOUDFRONT_CHANNELS_M3U.exists():
+        try:
+            cf_text = CLOUDFRONT_CHANNELS_M3U.read_text(encoding="utf-8", errors="ignore")
+            _, cf_entries = parse_m3u_to_channel_dicts(cf_text)
+            cf_source_key = str(CLOUDFRONT_CHANNELS_M3U)
+            source_metrics.setdefault(cf_source_key, {
+                "source_type": "universal_cdn_discovery", "feed_ok": bool(cf_entries),
+                "feed_reason": "cloudfront_channels_m3u_ok" if cf_entries else "empty_cloudfront_channels_m3u",
+                "extracted_urls": len(cf_entries), "playable_streams": 0, "allowed_category_matches": 0,
+            })
+            for ce in cf_entries:
+                src_u = str(ce.get("source_url") or "").strip()
+                if not src_u or src_u == ce.get("url"):
+                    src_u = cf_source_key
+                add_discovered({
+                    "name": ce.get("name") or "", "tvg_id": ce.get("canonical_key") or "",
+                    "epg_name": ce.get("name") or "", "group": ce.get("group") or "General",
+                    "url": ce["url"], "source_url": src_u, "source_type": "universal_cdn_discovery",
+                    "referer": ce.get("referer", ""), "user_agent": ce.get("user_agent", ""),
+                })
+        except Exception as exc:
+            log(f"Failed ingesting {CLOUDFRONT_CHANNELS_M3U}: {exc}")
 
     if AYNAOTT_LIVE_M3U.exists():
         try:
@@ -3261,15 +3287,6 @@ def ingest_discovered_candidates(
             if bu_clean:
                 add_discovered({"name": disp, "group": cat, "url": bu_clean, "source_url": "recovery_backup_pool", "source_type": "recovery_backup_pool"})
 
-    intel_all = load_json_dict(SOURCE_INTELLIGENCE_JSON).get("sources")
-    discovered_candidates, fair_summary = fair_order_candidates(
-        discovered_candidates, priority_scores=priority_scores, tiers=source_tiers,
-        hist_sources=hist_sources, intel_sources=intel_all if isinstance(intel_all, dict) else {},
-        stream_stats=history_data.get("streams") if isinstance(history_data.get("streams"), dict) else {},
-        now_ts=now_ts, limit=MAX_VERIFY_STREAMS,
-    )
-    schedule_summary.update(fair_summary)
-
     synth_verified = _parse_synthesized_verified_streams_txt()
     for stream in synth_verified:
         add_discovered(stream)
@@ -3279,6 +3296,15 @@ def ingest_discovered_candidates(
         "extracted_urls": len(synth_verified), "playable_streams": 0, "allowed_category_matches": 0,
     })
     _save_synthesized_verified_streams_json(synth_verified)
+
+    intel_all = load_json_dict(SOURCE_INTELLIGENCE_JSON).get("sources")
+    discovered_candidates, fair_summary = fair_order_candidates(
+        discovered_candidates, priority_scores=priority_scores, tiers=source_tiers,
+        hist_sources=hist_sources, intel_sources=intel_all if isinstance(intel_all, dict) else {},
+        stream_stats=history_data.get("streams") if isinstance(history_data.get("streams"), dict) else {},
+        now_ts=now_ts, limit=MAX_VERIFY_STREAMS,
+    )
+    schedule_summary.update(fair_summary)
     return discovered_candidates, source_metrics, schedule_summary
 
 
