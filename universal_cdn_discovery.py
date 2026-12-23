@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Universal CDN IPTV Discovery v1.4.2 (Standalone / No config.ini)
+Universal CDN IPTV Discovery v1.4.3 (Standalone / No config.ini)
 
 Discovers publicly available playlist/manifest URLs and maintains a persistent
 SQLite history. It does not bypass DRM, authentication, paywalls, signed-URL
 expiry, geo restrictions, or access controls.
 
-Fixes & upgrades in v1.4.2:
+Fixes & upgrades in v1.4.3:
+- Backward-compatible Discovery.__init__ supporting legacy ConfigParser
+  positional calls (Discovery(cfg, root, no_verify=...)) without TypeError.
 - Zero dependency on tests/ directory (blocks tests/ paths in root and output_dir).
 - Hop-by-hop redirect SSRF validation during stream verification.
 - Safe SQLite backup handling with Path/string normalization and WAL checkpointing.
@@ -16,6 +18,7 @@ Fixes & upgrades in v1.4.2:
 """
 
 import argparse
+import configparser
 import ipaddress
 import json
 import logging
@@ -36,7 +39,7 @@ except ImportError:
     raise SystemExit(2)
 
 
-VERSION = "1.4.2"
+VERSION = "1.4.3"
 MAX_REDIRECTS = 5
 
 # Built-in defaults (no config.ini required)
@@ -357,15 +360,57 @@ def _fetch_safe_redirects(session, url, headers, timeout, verify_ssl, max_redire
     raise requests.TooManyRedirects(f"Exceeded {max_redirects} redirects.")
 
 
+def _extract_configparser_settings(cfg_parser):
+    """Convert legacy ConfigParser Discovery options into a settings dict."""
+    merged = {}
+    if cfg_parser.has_section("Discovery"):
+        sec = cfg_parser["Discovery"]
+        output_dir = sec.get("output_dir", "").strip()
+        if output_dir:
+            merged["output_dir"] = output_dir
+        if "verify_ssl" in sec:
+            merged["verify_ssl"] = sec.getboolean("verify_ssl")
+        if "max_checks_per_run" in sec:
+            merged["max_checks_per_run"] = sec.getint("max_checks_per_run")
+        if "recheck_hours" in sec:
+            merged["recheck_hours"] = sec.getint("recheck_hours")
+        if "verify_streams" in sec:
+            merged["verify_streams"] = sec.getboolean("verify_streams")
+        if "deep_verify_child" in sec:
+            merged["deep_verify_child"] = sec.getboolean("deep_verify_child")
+        if "verify_workers" in sec:
+            merged["verify_workers"] = sec.getint("verify_workers")
+        if "backup_count" in sec:
+            merged["backup_count"] = sec.getint("backup_count")
+        if "merge_into_imported" in sec:
+            merged["merge_into_imported"] = sec.getboolean("merge_into_imported")
+    return merged
+
+
 class Discovery:
     def __init__(self, root, settings=None, no_verify=False):
+        # Support legacy callers passing Discovery(cfg, root, no_verify=...)
+        if isinstance(root, configparser.ConfigParser):
+            cfg_parser = root
+            root_arg = settings
+            merged_settings = _extract_configparser_settings(cfg_parser)
+            if isinstance(root_arg, configparser.ConfigParser):
+                root_arg = Path.cwd()
+            root = root_arg
+            settings = merged_settings
+        elif isinstance(settings, configparser.ConfigParser):
+            settings = _extract_configparser_settings(settings)
+
+        if root is None:
+            raise ValueError("Discovery root must not be None.")
+
         root_path = Path(root).resolve()
         if _is_tests_path(root_path):
             raise ValueError("Discovery root must not point inside the tests directory.")
         self.root = root_path
 
         cfg = dict(SETTINGS)
-        if settings:
+        if isinstance(settings, dict):
             cfg.update(settings)
         self.settings = cfg
 
