@@ -328,3 +328,50 @@ jobs:
 
       - name: Upload regression & custom match diagnostics
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iptv-diagnostics-${{ github.run_id }}
+          path: |
+            regression_report.json
+            custom_unmatched_suggestions.txt
+            performance_dashboard.json
+            dashboard.md
+          if-no-files-found: ignore
+
+      - name: Commit and push updated playlists
+        run: |-
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for f in \
+            playlist.m3u \
+            custom_playlist.m3u \
+            bd_all_ott_playlist.m3u \
+            discovered_imported.m3u; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+
+          if git diff --cached --quiet; then
+            echo "No playlist updates to commit."
+            exit 0
+          fi
+
+          git commit -m "chore: update verified playlists [skip ci]"
+
+          for attempt in 1 2 3 4 5; do
+            echo "Push attempt $attempt/5..."
+            git fetch origin main
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Push succeeded."
+              exit 0
+            fi
+            echo "Push failed on attempt $attempt; aborting rebase if any and retrying..."
+            git rebase --abort || true
+            sleep $((attempt * 3))
+          done
+
+          echo "ERROR: Failed to push updated playlists after 5 attempts."
+          exit 1
