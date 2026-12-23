@@ -257,7 +257,7 @@ jobs:
     name: Verify Streams & Update Playlists
     needs: discover
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     if: >-
       (github.event_name == 'workflow_dispatch' && inputs.run_mode == 'update_only') ||
       (needs.discover.result == 'success' && needs.discover.outputs.run_update == 'true')
