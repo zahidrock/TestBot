@@ -4220,6 +4220,68 @@ def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
     return len(CUSTOM_SOURCE_PRIORITY_TIERS)
 
 
+
+CUSTOM_SUSPICIOUS_URL_TOKENS: Tuple[str, ...] = (
+    "dfsdfsdf",
+    "placeholder",
+    "dummy",
+    "example.com",
+    "test123",
+)
+
+CUSTOM_CHANNEL_NEGATIVE_RULES: Dict[str, Dict[str, Any]] = {
+    "star jalsha": {"country": "IN", "neg": ("russia", "smotrim", "ooe", "rtv-ooe", "austria")},
+    "zee bangla": {"country": "IN", "neg": ("russia", "smotrim", "ooe", "rtv-ooe", "austria")},
+    "colors bangla": {"country": "IN", "neg": ("russia", "smotrim", "ooe", "rtv-ooe", "austria")},
+    "jalsha movies": {"country": "IN", "neg": ("russia", "smotrim", "ooe", "rtv-ooe", "austria")},
+    "gazi tv": {"country": "BD", "neg": ("russia", "smotrim", "ooe", "rtv-ooe", "austria")},
+    "gtv": {"country": "BD", "neg": ("russia", "smotrim", "ooe", "rtv-ooe", "austria")},
+    "deepto tv": {"country": "BD", "neg": ("dfsdfsdf", "dummy", "placeholder", "smotrim")},
+    "deepto": {"country": "BD", "neg": ("dfsdfsdf", "dummy", "placeholder", "smotrim")},
+    "ntv": {"country": "BD", "neg": ("russia", "smotrim", "ooe", "skygo.mn", "mongolia")},
+    "rtv": {"country": "BD", "neg": ("rtv-ooe", "ooe.at", "austria", "russia", "smotrim")},
+    "channel 1": {"country": "BD", "neg": ("russia1", "smotrim.ru", "vgtrk", "russia")},
+    "duronto tv": {"country": "BD", "neg": ("dfsdfsdf", "dummy", "placeholder")},
+    "rajdhani tv": {"country": "BD", "neg": ("russia", "smotrim", "ooe")},
+}
+
+
+def _is_valid_custom_candidate(raw_target: str, entry: Dict[str, Any]) -> Tuple[bool, str]:
+    """Validate custom channel candidate against dummy URLs, numeric tvg-id collisions, and wrong-country streams."""
+    url_l = str(entry.get("url") or "").strip().lower()
+    name_l = str(entry.get("name") or "").strip().lower()
+    group_l = str(entry.get("group") or entry.get("raw_group") or "").strip().lower()
+    src_l = str(entry.get("source_url") or "").strip().lower()
+    ext_l = str(entry.get("extinf") or "").lower()
+
+    if not url_l.startswith(("http://", "https://")) or any(tok in url_l for tok in CUSTOM_SUSPICIOUS_URL_TOKENS):
+        return False, "invalid_or_dummy_url"
+
+    # Guard against short numeric tvg-id collisions (e.g. tvg-id="1" matching "Channel 1" to Russia 1)
+    m_tvg = re.search(r'tvg-id=(?:"([^"]*)"|\'([^\']*)\')', ext_l, re.I)
+    tvg_id = (m_tvg.group(1) if m_tvg and m_tvg.group(1) is not None else (m_tvg.group(2) if m_tvg else "")).strip().lower()
+    if tvg_id.isdigit() and len(tvg_id) <= 2 and normalize_channel_key(raw_target) != tvg_id:
+        return False, "numeric_tvg_id_collision"
+
+    target_norm = normalize_channel_key(raw_target)
+    target_core = normalize_core_channel_key(raw_target)
+    rule = CUSTOM_CHANNEL_NEGATIVE_RULES.get(target_norm) or CUSTOM_CHANNEL_NEGATIVE_RULES.get(target_core)
+    if rule:
+        if any(neg in url_l or neg in name_l for neg in rule.get("neg", ())):
+            return False, "negative_keyword_match"
+        expected_country = rule.get("country")
+        if expected_country == "BD" and group_l and "india" in group_l and "bangladesh" not in group_l:
+            return False, "country_mismatch"
+        if expected_country == "IN" and group_l and "bangladesh" in group_l and "india" not in group_l:
+            return False, "country_mismatch"
+
+    # Extra guard for unverified grace/backup cache entries with broken tokens
+    if src_l in ("recovery_grace_cache", "stored_backup_pool") and any(tok in url_l for tok in CUSTOM_SUSPICIOUS_URL_TOKENS):
+        return False, "unverified_dummy_cache_entry"
+
+    return True, "ok"
+
+
 def _matches_priority_name(entry: Dict[str, Any], raw_target: str) -> bool:
     target_norm = normalize_channel_key(raw_target)
     entry_norm = entry.get("norm_name") or normalize_channel_key(entry.get("name", ""))
@@ -4388,6 +4450,7 @@ def build_custom_priority_playlist(
         matched_candidates = [
             ch for ch in entries_sorted
             if _matches_priority_name(ch, raw_target)
+            and _is_valid_custom_candidate(raw_target, ch)[0]
             and custom_identity not in custom_identities_used
             and (ch.get("norm_url") or normalize_url_key(ch.get("url", ""))) not in seen_urls
         ]
