@@ -4653,9 +4653,11 @@ def run_regression_suite(
 
     hard_failed: List[str] = []
     soft_failed: List[str] = []
+    if rollback_info.get("soft_warning"):
+        soft_failed.append(str(rollback_info["soft_warning"]))
     for cname, cres in checks.items():
         if not cres.get("passed", False):
-            if cname in REGRESSION_SOFT_CHECKS:
+            if cname in REGRESSION_SOFT_CHECKS or (cname == "rollback_guard" and rollback_info.get("merged_recovered")):
                 soft_failed.append(cname)
             else:
                 hard_failed.append(cname)
@@ -4857,6 +4859,26 @@ def main() -> int:
             prev_master_text, enriched_channels, active_urls=active_u, validate_urls=True
         )
         rb_info["merge_stats"] = merge_stats
+        # Re-evaluate rollback guard on the safely merged final playlist
+        merged_rb_ok, merged_rb_info = _evaluate_rollback_guard(prev_master_text, final_master_text)
+        rb_info["pre_merge_count_ratio"] = rb_info.get("count_ratio")
+        rb_info["pre_merge_id_ratio"] = rb_info.get("identity_retention_ratio")
+        rb_info["pre_merge_cat_ratio"] = rb_info.get("category_retention_ratio")
+        rb_info["count_ratio"] = merged_rb_info.get("count_ratio", rb_info.get("count_ratio"))
+        rb_info["identity_retention_ratio"] = merged_rb_info.get("identity_retention_ratio", rb_info.get("identity_retention_ratio"))
+        rb_info["category_retention_ratio"] = merged_rb_info.get("category_retention_ratio", rb_info.get("category_retention_ratio"))
+        rb_info["new_count"] = merged_rb_info.get("new_count", rb_info.get("new_count"))
+        rb_info["merged_recovered"] = bool(merged_rb_ok)
+        if merged_rb_ok:
+            rb_info["passed"] = True
+            rb_info["soft_warning"] = "rollback_guard_merged"
+            rb_ok = True
+            log(
+                f"Rollback Guard recovered after safe merge "
+                f"(final count_ratio={rb_info['count_ratio']}, "
+                f"id_ratio={rb_info['identity_retention_ratio']}, "
+                f"cat_ratio={rb_info['category_retention_ratio']})."
+            )
     else:
         final_master_text = new_master_text
 
