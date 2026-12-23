@@ -1,28 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Universal CDN IPTV Discovery v1.4.1 (Standalone / No config.ini)
+Universal CDN IPTV Discovery v1.4.2 (Standalone / No config.ini)
 
 Discovers publicly available playlist/manifest URLs and maintains a persistent
 SQLite history. It does not bypass DRM, authentication, paywalls, signed-URL
 expiry, geo restrictions, or access controls.
 
-Upgrades in v1.4.1 (No config.ini):
-- Expanded curated QUERIES covering general CDN playlists, Bangla/Kolkata
-  regional public streams, sports, and movies/entertainment public playlists.
-- Zero config.ini dependency: all defaults are built into SETTINGS and can
-  optionally be overridden via CLI flags or environment variables
-  (GITHUB_TOKEN, GITLAB_TOKEN).
-- Canonical URL deduplication using normalize_url_key() across in-memory
-  discovery, SQLite history loading, and playlist merging.
-- Two-stage manifest verification: checks master/variant playlists (#EXTM3U /
-  #EXT-X-STREAM-INF / <MPD) and probes one child variant/segment for stronger
-  liveness confidence.
-- Bounded concurrent verification via ThreadPoolExecutor.
-- Failure cooldown/backoff: repeatedly failing URLs wait longer before recheck.
-- Rate-limit (403/429) fast-stop handling for GitHub, GitLab, and Codeberg APIs.
-- Public-IP / SSRF guard on URLs and redirects.
-- SSL verification enabled by default (verify_ssl=True).
+Fixes & upgrades in v1.4.2:
+- Zero dependency on tests/ directory (blocks tests/ paths in root and output_dir).
+- Hop-by-hop redirect SSRF validation during stream verification.
+- Safe SQLite backup handling with Path/string normalization and WAL checkpointing.
+- Canonical URL deduplication via normalize_url_key() across DB, export, and merge.
+- Atomic writes via temp file + fsync + os.replace.
 """
 
 import argparse
@@ -46,7 +36,8 @@ except ImportError:
     raise SystemExit(2)
 
 
-VERSION = "1.4.1"
+VERSION = "1.4.2"
+MAX_REDIRECTS = 5
 
 # Built-in defaults (no config.ini required)
 SETTINGS = {
@@ -119,18 +110,30 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _is_tests_path(path):
+    parts = {part.lower() for part in Path(path).parts}
+    return "tests" in parts
+
+
 def atomic_write(path, content, binary=False):
     """Write to a temporary file first, then atomically replace the target."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_name(path.name + ".tmp")
+    temp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     mode = "wb" if binary else "w"
     kwargs = {} if binary else {"encoding": "utf-8", "newline": "\n"}
-    with open(temp, mode, **kwargs) as handle:
-        handle.write(content)
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.replace(temp, path)
+    try:
+        with open(temp, mode, **kwargs) as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp, path)
+    finally:
+        if temp.exists():
+            try:
+                temp.unlink()
+            except OSError:
+                pass
 
 
 def is_safe_public_host(host):
@@ -138,7 +141,7 @@ def is_safe_public_host(host):
     if not host:
         return False
     low = host.strip().lower().rstrip(".")
-    if low in ("localhost", "ip6-localhost") or low.endswith(".local"):
+    if low in ("localhost", "ip6-localhost", "0.0.0.0") or low.endswith((".local", ".internal")):
         return False
     try:
         ip = ipaddress.ip_address(low)
@@ -184,9 +187,11 @@ def normalize_url_key(url):
         if host.startswith("www."):
             host = host[4:]
         port = parsed.port
-        netloc = f"{host}:{port}" if port and not (
-            (scheme == "https" and port == 443) or (scheme == "http" and port == 80)
-        ) else host
+        netloc = (
+            f"{host}:{port}"
+            if port and not ((scheme == "https" and port == 443) or (scheme == "http" and port == 80))
+            else host
+        )
         path = re.sub(r"/+", "/", parsed.path or "/").rstrip("/") or "/"
         query = parsed.query
         return f"{scheme}://{netloc}{path}" + (f"?{query}" if query else "")
@@ -213,18 +218,26 @@ def is_candidate(url):
 def infer_group(name, url=""):
     value = f"{name} {url}".lower()
     rules = [
-        ("Bangladesh", ("bangla", "bangladesh", "jamuna", "somoy", "ekattor",
-                        "channel i", "ntv", "atn", "gazi", "gtv", "maasranga", "bijoy",
-                        "deepto", "boishakhi", "desh tv", "nagorik", "dbc", "news 24", "channel 24")),
-        ("Sports", ("sport", "cricket", "football", "soccer", "tennis", "bein",
-                    "espn", "match", "odi", "ipl", "racing", "formula", "t sports", "tsports", "gtv")),
+        ("Bangladesh", (
+            "bangla", "bangladesh", "jamuna", "somoy", "ekattor",
+            "channel i", "ntv", "atn", "gazi", "gtv", "maasranga", "bijoy",
+            "deepto", "boishakhi", "desh tv", "nagorik", "dbc", "news 24", "channel 24",
+        )),
+        ("Sports", (
+            "sport", "cricket", "football", "soccer", "tennis", "bein",
+            "espn", "match", "odi", "ipl", "racing", "formula", "t sports", "tsports", "gtv",
+        )),
         ("Kids", ("kids", "children", "cartoon", "nickelodeon", "disney junior", "pogo")),
         ("Movies", ("movie", "cinema", "film", "hbo", "cinemax", "star movies", "zee cinema")),
         ("Music", ("music", "mtv", "vh1", "9xm", "b4u music", "radio")),
-        ("News", ("news", "cnn", "bbc", "dw", "wion", "euronews", "bloomberg",
-                  "cnbc", "al jazeera", "france 24")),
-        ("Documentary", ("documentary", "discovery", "animal planet", "nat geo",
-                         "national geographic", "history", "nature")),
+        ("News", (
+            "news", "cnn", "bbc", "dw", "wion", "euronews", "bloomberg",
+            "cnbc", "al jazeera", "france 24",
+        )),
+        ("Documentary", (
+            "documentary", "discovery", "animal planet", "nat geo",
+            "national geographic", "history", "nature",
+        )),
         ("Islamic", ("islam", "quran", "qur'an", "makkah", "madinah", "madina", "mecca")),
         ("Education", ("education", "educational", "learning", "university")),
     ]
@@ -312,16 +325,58 @@ def extract_first_child_url(manifest_text, base_url):
     return ""
 
 
+def _fetch_safe_redirects(session, url, headers, timeout, verify_ssl, max_redirects=MAX_REDIRECTS):
+    """Fetch URL while validating every redirect target against the SSRF guard."""
+    current_url = clean_url(url)
+    if not current_url:
+        raise ValueError("Blocked by URL safety guard.")
+
+    visited = set()
+    for _ in range(max_redirects + 1):
+        if current_url in visited:
+            raise requests.TooManyRedirects("Redirect loop detected.")
+        visited.add(current_url)
+
+        response = session.get(
+            current_url,
+            headers=headers,
+            timeout=timeout,
+            verify=verify_ssl,
+            allow_redirects=False,
+        )
+        if response.is_redirect or response.is_permanent_redirect:
+            location = response.headers.get("Location", "")
+            response.close()
+            next_url = clean_url(location, current_url)
+            if not next_url:
+                raise ValueError("Redirected to unsafe or invalid URL.")
+            current_url = next_url
+            continue
+        return response
+
+    raise requests.TooManyRedirects(f"Exceeded {max_redirects} redirects.")
+
+
 class Discovery:
     def __init__(self, root, settings=None, no_verify=False):
-        self.root = Path(root)
+        root_path = Path(root).resolve()
+        if _is_tests_path(root_path):
+            raise ValueError("Discovery root must not point inside the tests directory.")
+        self.root = root_path
+
         cfg = dict(SETTINGS)
         if settings:
             cfg.update(settings)
         self.settings = cfg
 
-        self.out = self.root / str(cfg["output_dir"])
+        out_rel = str(cfg["output_dir"]).strip() or "cloudfront_discovery"
+        if _is_tests_path(out_rel):
+            raise ValueError("Discovery output_dir must not point inside the tests directory.")
+        self.out = (self.root / out_rel).resolve()
+        if _is_tests_path(self.out):
+            raise ValueError("Resolved output_dir must not point inside the tests directory.")
         self.out.mkdir(parents=True, exist_ok=True)
+
         self.timeout = int(cfg["request_timeout"])
         self.ssl = bool(cfg["verify_ssl"])
         self.do_verify = bool(cfg["verify_streams"]) and not no_verify
@@ -344,7 +399,7 @@ class Discovery:
         self.sources = []
         self.stats = Counter()
         self.db_path = self.out / "cloudfront_learning.db"
-        self.db = sqlite3.connect(self.db_path, timeout=30)
+        self.db = sqlite3.connect(str(self.db_path), timeout=30)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA busy_timeout=30000")
@@ -372,9 +427,22 @@ class Discovery:
         self.db.commit()
 
     def get(self, url, **kwargs):
+        allow_redirects = kwargs.pop("allow_redirects", True)
+        if allow_redirects:
+            headers = dict(self.s.headers)
+            headers.update(kwargs.pop("headers", {}) or {})
+            params = kwargs.pop("params", None)
+            if params:
+                prep = requests.Request("GET", url, headers=headers, params=params).prepare()
+                target_url = prep.url
+            else:
+                target_url = url
+            return _fetch_safe_redirects(
+                self.s, target_url, headers, self.timeout, self.ssl
+            )
         return self.s.get(
             url, timeout=self.timeout, verify=self.ssl,
-            allow_redirects=True, **kwargs
+            allow_redirects=False, **kwargs
         )
 
     def _add_candidate(self, row):
@@ -417,15 +485,18 @@ class Discovery:
                 continue
             try:
                 response = self.get(url)
-                if response.ok:
-                    self.add(response.text, url, url)
-                    self.sources.append({
-                        "provider": "configured_public_index",
-                        "url": url, "http": response.status_code,
-                    })
-                else:
-                    self.stats["provider_errors"] += 1
-            except requests.RequestException as exc:
+                try:
+                    if response.ok:
+                        self.add(response.text, url, url)
+                        self.sources.append({
+                            "provider": "configured_public_index",
+                            "url": url, "http": response.status_code,
+                        })
+                    else:
+                        self.stats["provider_errors"] += 1
+                finally:
+                    response.close()
+            except (requests.RequestException, ValueError) as exc:
                 self.stats["errors"] += 1
                 logging.warning("Index failed %s: %s", url, exc)
 
@@ -442,20 +513,28 @@ class Discovery:
                 try:
                     response = self.get(
                         "https://api.github.com/search/repositories",
-                        params={"q": query, "sort": "updated",
-                                "per_page": self.max_repos, "page": page},
+                        params={
+                            "q": query, "sort": "updated",
+                            "per_page": self.max_repos, "page": page,
+                        },
                         headers=headers,
                     )
-                    if response.status_code in (403, 429):
-                        self.stats["rate_limited"] += 1
-                        logging.info("GitHub rate limited (HTTP %s); stopping GitHub scan.",
-                                     response.status_code)
-                        return
-                    if not response.ok:
-                        self.stats["provider_errors"] += 1
-                        logging.info("GitHub search HTTP %s for %s", response.status_code, query)
-                        break
-                    repos = response.json().get("items", [])
+                    try:
+                        if response.status_code in (403, 429):
+                            self.stats["rate_limited"] += 1
+                            logging.info(
+                                "GitHub rate limited (HTTP %s); stopping GitHub scan.",
+                                response.status_code,
+                            )
+                            return
+                        if not response.ok:
+                            self.stats["provider_errors"] += 1
+                            logging.info("GitHub search HTTP %s for %s", response.status_code, query)
+                            break
+                        repos = response.json().get("items", [])
+                    finally:
+                        response.close()
+
                     if not repos:
                         break
                     for repo in repos:
@@ -468,19 +547,23 @@ class Discovery:
                                 f"{quote(branch, safe='')}?recursive=1",
                                 headers=headers,
                             )
-                            if tree.status_code in (403, 429):
-                                self.stats["rate_limited"] += 1
-                                return
-                            if not tree.ok:
-                                self.stats["provider_errors"] += 1
-                                continue
-                            paths = [
-                                item["path"] for item in tree.json().get("tree", [])
-                                if item.get("type") == "blob"
-                                and item.get("path", "").lower().endswith(
-                                    (".m3u", ".m3u8", ".txt", ".json", ".md", ".html", ".js")
-                                )
-                            ]
+                            try:
+                                if tree.status_code in (403, 429):
+                                    self.stats["rate_limited"] += 1
+                                    return
+                                if not tree.ok:
+                                    self.stats["provider_errors"] += 1
+                                    continue
+                                paths = [
+                                    item["path"] for item in tree.json().get("tree", [])
+                                    if item.get("type") == "blob"
+                                    and item.get("path", "").lower().endswith(
+                                        (".m3u", ".m3u8", ".txt", ".json", ".md", ".html", ".js")
+                                    )
+                                ]
+                            finally:
+                                tree.close()
+
                             for path in paths[:self.max_files]:
                                 raw = (
                                     f"https://raw.githubusercontent.com/{full}/{branch}/"
@@ -488,10 +571,13 @@ class Discovery:
                                 )
                                 try:
                                     file_response = self.get(raw)
-                                    if file_response.ok and len(file_response.content) <= 2_000_000:
-                                        self.stats["files_checked"] += 1
-                                        self.add(file_response.text, raw, raw)
-                                except requests.RequestException:
+                                    try:
+                                        if file_response.ok and len(file_response.content) <= 2_000_000:
+                                            self.stats["files_checked"] += 1
+                                            self.add(file_response.text, raw, raw)
+                                    finally:
+                                        file_response.close()
+                                except (requests.RequestException, ValueError):
                                     self.stats["errors"] += 1
                             self.sources.append({
                                 "provider": "github", "repository": full,
@@ -517,19 +603,27 @@ class Discovery:
                 try:
                     response = self.get(
                         "https://gitlab.com/api/v4/projects",
-                        params={"search": query, "simple": "true",
-                                "per_page": min(self.max_repos, 20), "page": page},
+                        params={
+                            "search": query, "simple": "true",
+                            "per_page": min(self.max_repos, 20), "page": page,
+                        },
                         headers=headers,
                     )
-                    if response.status_code in (403, 429):
-                        self.stats["rate_limited"] += 1
-                        logging.info("GitLab rate limited (HTTP %s); stopping GitLab scan.",
-                                     response.status_code)
-                        return
-                    if not response.ok:
-                        self.stats["provider_errors"] += 1
-                        break
-                    repos = response.json()
+                    try:
+                        if response.status_code in (403, 429):
+                            self.stats["rate_limited"] += 1
+                            logging.info(
+                                "GitLab rate limited (HTTP %s); stopping GitLab scan.",
+                                response.status_code,
+                            )
+                            return
+                        if not response.ok:
+                            self.stats["provider_errors"] += 1
+                            break
+                        repos = response.json()
+                    finally:
+                        response.close()
+
                     if not repos:
                         break
                     for repo in repos:
@@ -538,23 +632,26 @@ class Discovery:
                         try:
                             tree = self.get(
                                 f"https://gitlab.com/api/v4/projects/{pid}/repository/tree",
-                                params={"ref": branch, "recursive": "true",
-                                        "per_page": 100, "page": 1},
+                                params={"ref": branch, "recursive": "true", "per_page": 100, "page": 1},
                                 headers=headers,
                             )
-                            if tree.status_code in (403, 429):
-                                self.stats["rate_limited"] += 1
-                                return
-                            if not tree.ok:
-                                self.stats["provider_errors"] += 1
-                                continue
-                            paths = [
-                                item["path"] for item in tree.json()
-                                if item.get("type") == "blob"
-                                and item.get("path", "").lower().endswith(
-                                    (".m3u", ".m3u8", ".txt", ".json", ".md", ".html", ".js")
-                                )
-                            ]
+                            try:
+                                if tree.status_code in (403, 429):
+                                    self.stats["rate_limited"] += 1
+                                    return
+                                if not tree.ok:
+                                    self.stats["provider_errors"] += 1
+                                    continue
+                                paths = [
+                                    item["path"] for item in tree.json()
+                                    if item.get("type") == "blob"
+                                    and item.get("path", "").lower().endswith(
+                                        (".m3u", ".m3u8", ".txt", ".json", ".md", ".html", ".js")
+                                    )
+                                ]
+                            finally:
+                                tree.close()
+
                             for path in paths[:self.max_files]:
                                 raw = (
                                     f"https://gitlab.com/api/v4/projects/{pid}/repository/files/"
@@ -562,10 +659,13 @@ class Discovery:
                                 )
                                 try:
                                     file_response = self.get(raw, params={"ref": branch}, headers=headers)
-                                    if file_response.ok and len(file_response.content) <= 2_000_000:
-                                        self.stats["files_checked"] += 1
-                                        self.add(file_response.text, raw, repo.get("web_url", ""))
-                                except requests.RequestException:
+                                    try:
+                                        if file_response.ok and len(file_response.content) <= 2_000_000:
+                                            self.stats["files_checked"] += 1
+                                            self.add(file_response.text, raw, repo.get("web_url", ""))
+                                    finally:
+                                        file_response.close()
+                                except (requests.RequestException, ValueError):
                                     self.stats["errors"] += 1
                             self.sources.append({
                                 "provider": "gitlab",
@@ -592,15 +692,21 @@ class Discovery:
                         "https://codeberg.org/api/v1/repos/search",
                         params={"q": query, "limit": self.max_repos, "page": page},
                     )
-                    if response.status_code in (403, 429):
-                        self.stats["rate_limited"] += 1
-                        logging.info("Codeberg rate limited (HTTP %s); stopping Codeberg scan.",
-                                     response.status_code)
-                        return
-                    if not response.ok:
-                        self.stats["provider_errors"] += 1
-                        break
-                    repos = response.json().get("data", [])
+                    try:
+                        if response.status_code in (403, 429):
+                            self.stats["rate_limited"] += 1
+                            logging.info(
+                                "Codeberg rate limited (HTTP %s); stopping Codeberg scan.",
+                                response.status_code,
+                            )
+                            return
+                        if not response.ok:
+                            self.stats["provider_errors"] += 1
+                            break
+                        repos = response.json().get("data", [])
+                    finally:
+                        response.close()
+
                     if not repos:
                         break
                     for repo in repos[:self.max_repos]:
@@ -611,19 +717,23 @@ class Discovery:
                                 f"https://codeberg.org/api/v1/repos/{full}/git/trees/{quote(branch, safe='')}",
                                 params={"recursive": "true"},
                             )
-                            if tree.status_code in (403, 429):
-                                self.stats["rate_limited"] += 1
-                                return
-                            if not tree.ok:
-                                self.stats["provider_errors"] += 1
-                                continue
-                            paths = [
-                                item["path"] for item in tree.json().get("tree", [])
-                                if item.get("type") == "blob"
-                                and item.get("path", "").lower().endswith(
-                                    (".m3u", ".m3u8", ".txt", ".json", ".md", ".html", ".js")
-                                )
-                            ]
+                            try:
+                                if tree.status_code in (403, 429):
+                                    self.stats["rate_limited"] += 1
+                                    return
+                                if not tree.ok:
+                                    self.stats["provider_errors"] += 1
+                                    continue
+                                paths = [
+                                    item["path"] for item in tree.json().get("tree", [])
+                                    if item.get("type") == "blob"
+                                    and item.get("path", "").lower().endswith(
+                                        (".m3u", ".m3u8", ".txt", ".json", ".md", ".html", ".js")
+                                    )
+                                ]
+                            finally:
+                                tree.close()
+
                             for path in paths[:self.max_files]:
                                 raw = (
                                     f"https://codeberg.org/{full}/raw/branch/{branch}/"
@@ -631,10 +741,13 @@ class Discovery:
                                 )
                                 try:
                                     file_response = self.get(raw)
-                                    if file_response.ok and len(file_response.content) <= 2_000_000:
-                                        self.stats["files_checked"] += 1
-                                        self.add(file_response.text, raw, raw)
-                                except requests.RequestException:
+                                    try:
+                                        if file_response.ok and len(file_response.content) <= 2_000_000:
+                                            self.stats["files_checked"] += 1
+                                            self.add(file_response.text, raw, raw)
+                                    finally:
+                                        file_response.close()
+                                except (requests.RequestException, ValueError):
                                     self.stats["errors"] += 1
                             self.sources.append({
                                 "provider": "codeberg", "repository": full,
@@ -682,7 +795,7 @@ class Discovery:
         return age >= required_hours * 3600
 
     def _verify_worker(self, row):
-        """Two-stage verification executed inside a worker thread."""
+        """Two-stage verification executed inside a worker thread with SSRF-safe redirects."""
         result = row.copy()
         result.update({
             "checked_at": now(),
@@ -706,92 +819,93 @@ class Discovery:
             headers["Referer"] = result["referer"]
 
         try:
-            with requests.get(
-                url,
-                headers=headers,
-                timeout=self.timeout,
-                verify=self.ssl,
-                allow_redirects=True,
-            ) as response:
-                final_host = (urlparse(response.url).hostname or "").lower()
-                if not is_safe_public_host(final_host):
-                    result.update(
-                        http_status=response.status_code,
-                        status="failed",
-                        note="Redirected to unsafe host; blocked.",
-                    )
-                elif response.status_code in (401, 403):
-                    result.update(
-                        http_status=response.status_code,
-                        status="restricted",
-                        note="Access denied; no bypass attempted.",
-                    )
-                elif not response.ok:
-                    result.update(
-                        http_status=response.status_code,
-                        status="failed",
-                        note=f"HTTP {response.status_code}",
-                    )
-                else:
-                    body = response.content[:65536]
-                    content_type = response.headers.get("Content-Type", "").lower()
-                    result["http_status"] = response.status_code
+            with requests.Session() as probe_session:
+                response = _fetch_safe_redirects(
+                    probe_session, url, headers, self.timeout, self.ssl
+                )
+                with response:
+                    final_host = (urlparse(response.url).hostname or "").lower()
+                    if not is_safe_public_host(final_host):
+                        result.update(
+                            http_status=response.status_code,
+                            status="failed",
+                            note="Redirected to unsafe host; blocked.",
+                        )
+                    elif response.status_code in (401, 403):
+                        result.update(
+                            http_status=response.status_code,
+                            status="restricted",
+                            note="Access denied; no bypass attempted.",
+                        )
+                    elif not response.ok:
+                        result.update(
+                            http_status=response.status_code,
+                            status="failed",
+                            note=f"HTTP {response.status_code}",
+                        )
+                    else:
+                        body = response.content[:65536]
+                        content_type = response.headers.get("Content-Type", "").lower()
+                        result["http_status"] = response.status_code
 
-                    if b"#EXTM3U" in body or "mpegurl" in content_type:
-                        if self.deep_verify:
-                            text = body.decode("utf-8", errors="ignore")
-                            child_url = extract_first_child_url(text, response.url)
-                            if child_url:
-                                try:
-                                    with requests.get(
-                                        child_url,
-                                        headers={"User-Agent": headers["User-Agent"],
-                                                 "Range": "bytes=0-16383"},
-                                        timeout=min(self.timeout, 10),
-                                        verify=self.ssl,
-                                        allow_redirects=True,
-                                    ) as child_resp:
-                                        if child_resp.ok:
-                                            result.update(
-                                                status="verified_manifest",
-                                                note="HLS manifest + child probe OK.",
-                                            )
-                                        elif child_resp.status_code in (401, 403):
-                                            result.update(
-                                                status="restricted",
-                                                note=f"Manifest OK, child restricted (HTTP {child_resp.status_code}).",
-                                            )
-                                        else:
-                                            result.update(
-                                                status="unconfirmed",
-                                                note=f"Manifest OK, child HTTP {child_resp.status_code}.",
-                                            )
-                                except requests.RequestException as exc:
+                        if b"#EXTM3U" in body or "mpegurl" in content_type:
+                            if self.deep_verify:
+                                text = body.decode("utf-8", errors="ignore")
+                                child_url = extract_first_child_url(text, response.url)
+                                if child_url:
+                                    try:
+                                        child_resp = _fetch_safe_redirects(
+                                            probe_session,
+                                            child_url,
+                                            {
+                                                "User-Agent": headers["User-Agent"],
+                                                "Range": "bytes=0-16383",
+                                            },
+                                            min(self.timeout, 10),
+                                            self.ssl,
+                                        )
+                                        with child_resp:
+                                            if child_resp.ok:
+                                                result.update(
+                                                    status="verified_manifest",
+                                                    note="HLS manifest + child probe OK.",
+                                                )
+                                            elif child_resp.status_code in (401, 403):
+                                                result.update(
+                                                    status="restricted",
+                                                    note=f"Manifest OK, child restricted (HTTP {child_resp.status_code}).",
+                                                )
+                                            else:
+                                                result.update(
+                                                    status="unconfirmed",
+                                                    note=f"Manifest OK, child HTTP {child_resp.status_code}.",
+                                                )
+                                    except (requests.RequestException, ValueError) as exc:
+                                        result.update(
+                                            status="unconfirmed",
+                                            note=f"Manifest OK, child probe failed: {str(exc)[:100]}",
+                                        )
+                                else:
                                     result.update(
-                                        status="unconfirmed",
-                                        note=f"Manifest OK, child probe failed: {str(exc)[:100]}",
+                                        status="verified_manifest",
+                                        note="HLS manifest detected; no child URL found.",
                                     )
                             else:
                                 result.update(
                                     status="verified_manifest",
-                                    note="HLS manifest detected; no child URL found.",
+                                    note="HLS manifest detected; playback not guaranteed.",
                                 )
-                        else:
+                        elif ".mpd" in url.lower() and (b"<MPD" in body or "dash+xml" in content_type):
                             result.update(
                                 status="verified_manifest",
-                                note="HLS manifest detected; playback not guaranteed.",
+                                note="DASH manifest detected; playback not guaranteed.",
                             )
-                    elif ".mpd" in url.lower() and (b"<MPD" in body or "dash+xml" in content_type):
-                        result.update(
-                            status="verified_manifest",
-                            note="DASH manifest detected; playback not guaranteed.",
-                        )
-                    else:
-                        result.update(
-                            status="unconfirmed",
-                            note="Response received; manifest signature not detected.",
-                        )
-        except requests.RequestException as exc:
+                        else:
+                            result.update(
+                                status="unconfirmed",
+                                note="Response received; manifest signature not detected.",
+                            )
+        except (requests.RequestException, ValueError) as exc:
             result.update(status="failed", note=str(exc)[:180])
 
         result["_did_check"] = True
@@ -828,7 +942,10 @@ class Discovery:
 
                 norm = normalize_url_key(url)
                 channel_name = name or (urlparse(url).path.rsplit("/", 1)[-1] or "Unknown")
-                channel_group = group if group and group.lower() != "uncategorized" else infer_group(channel_name, url)
+                channel_group = (
+                    group if group and group.lower() != "uncategorized"
+                    else infer_group(channel_name, url)
+                )
                 cursor = self.db.execute("""
                     INSERT OR IGNORE INTO discoveries
                     (url,name,cdn,source,status,first_seen,last_seen,group_name,country,logo,
@@ -950,8 +1067,9 @@ class Discovery:
             shutil.copy2(imported, target)
 
         if self.db_path.exists():
+            self.db.commit()
             db_backup = backup_dir / f"cloudfront_learning_{stamp}.db"
-            target_db = sqlite3.connect(db_backup)
+            target_db = sqlite3.connect(str(db_backup))
             try:
                 self.db.backup(target_db)
             finally:
@@ -964,8 +1082,10 @@ class Discovery:
         )
         for prefix in all_prefixes:
             matching = sorted(
-                (item for item in backup_dir.iterdir()
-                 if item.is_file() and item.name.startswith(prefix + "_")),
+                (
+                    item for item in backup_dir.iterdir()
+                    if item.is_file() and item.name.startswith(prefix + "_")
+                ),
                 key=lambda item: item.stat().st_mtime,
                 reverse=True,
             )
@@ -1064,8 +1184,10 @@ class Discovery:
 
         checks_done = 0
         if to_verify:
-            logging.info("Verifying %d candidates with %d worker(s) (deep_verify=%s)...",
-                         len(to_verify), self.verify_workers, self.deep_verify)
+            logging.info(
+                "Verifying %d candidates with %d worker(s) (deep_verify=%s)...",
+                len(to_verify), self.verify_workers, self.deep_verify,
+            )
             with ThreadPoolExecutor(max_workers=self.verify_workers) as pool:
                 future_map = {
                     pool.submit(self._verify_worker, row): (norm, previous)
