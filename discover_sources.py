@@ -26,15 +26,15 @@ import os
 import re
 import socket
 import sqlite3
-import threading
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
 MINED_PATTERNS_JSON = Path(os.getenv("MINED_PATTERNS_JSON", "mined_scraper_patterns.json"))
@@ -313,6 +313,19 @@ def log(msg: str) -> None:
     print(f"[DiscoveryV10.1] {msg}", flush=True)
 
 
+def _resolve_prune_function() -> Optional[Callable[[], Any]]:
+    """Resolve prune_large_json_files from auto_update or prune_playlist with safe fallback."""
+    for module_name in ("auto_update", "prune_playlist"):
+        try:
+            mod = __import__(module_name, fromlist=["prune_large_json_files"])
+            fn = getattr(mod, "prune_large_json_files", None)
+            if callable(fn):
+                return fn
+        except Exception:
+            continue
+    return None
+
+
 def _has_control_or_binary_chars(s: str) -> bool:
     return any(ord(ch) < 32 or ord(ch) == 127 for ch in s)
 
@@ -357,7 +370,6 @@ def is_valid_stream_url(url: str) -> bool:
     if WEB_PAGE_EXT_RE.search(path_and_query):
         return False
 
-    # Reject bare domain homepage URLs (e.g. https://www.jagobd.com/)
     clean_path = (parsed.path or "").strip("/")
     if not clean_path and not parsed.query:
         return False
@@ -561,8 +573,6 @@ def save_bad_url_blocklist(blocked: Set[str], path: Path = BAD_URLS_JSON) -> Non
 
 
 BAD_URL_BLOCKLIST: Set[str] = load_bad_url_blocklist()
-
-
 MAX_BAD_URL_CACHE = 10000
 
 
@@ -571,7 +581,6 @@ def record_bad_url(url: str) -> None:
     if not u:
         return
     if len(BAD_URL_BLOCKLIST) >= MAX_BAD_URL_CACHE:
-        # Evict oldest arbitrary slice to keep memory bounded
         for old_u in list(BAD_URL_BLOCKLIST)[:2000]:
             BAD_URL_BLOCKLIST.discard(old_u)
     BAD_URL_BLOCKLIST.add(u)
@@ -733,10 +742,6 @@ def is_excluded_url(url: str) -> bool:
 
 
 def extract_cloudfront_links(text: str, base_url: str = "") -> List[str]:
-    """
-    Extract cloudfront.net URLs from text using clean_url, is_excluded_url, and safe_urlparse.
-    Returns deduplicated URLs in order of first appearance.
-    """
     if not text or "cloudfront.net" not in text.lower():
         return []
     found: List[str] = []
@@ -790,15 +795,6 @@ def _is_disallowed_ip_str(ip_str: str) -> bool:
 
 
 def _validate_url_ssrf(url: str) -> str:
-    """
-    Validate URL against SSRF attacks:
-    - Allow only http/https schemes
-    - Resolve hostname via socket.getaddrinfo
-    - Validate all resolved IPs against private, loopback, link-local,
-      multicast, reserved, unspecified, CGNAT (100.64.0.0/10),
-      and IPv4-mapped IPv6 addresses
-    Returns the safe URL if valid, or empty string if blocked.
-    """
     parsed = safe_urlparse(url)
     if not parsed or parsed.scheme not in ("http", "https"):
         return ""
@@ -1150,10 +1146,6 @@ def is_playlist_index_url(url: str) -> bool:
 # SEARCH ENGINE DISCOVERY (PUBLIC INDEX / DUCKDUCKGO HTML)
 # =====================================================================
 def discover_via_search_engines(store: Optional[DiscoveryLearningStore] = None) -> Tuple[List[str], List[str]]:
-    """
-    Queries public search endpoints (DuckDuckGo HTML lightweight endpoint)
-    to discover new IPTV/M3U repositories, playlist indexes, and OTT domains.
-    """
     if DISCOVERY_INTENSITY == "low":
         log("Low intensity mode: skipping Search Engine Discovery.")
         return [], []
@@ -1278,12 +1270,6 @@ def _extract_candidates_from_text(
     base_url: str,
     seed_host: str,
 ) -> Tuple[List[str], List[str], List[str]]:
-    """
-    Extracts:
-      - stream_candidates: playlists (.m3u/.m3u8/.json/.txt), streams, API endpoints
-      - subpages: same-host OTT/live subpages
-      - external_domains: newly discovered IPTV-related domains for recursive expansion
-    """
     stream_candidates: List[str] = []
     subpages: List[str] = []
     external_domains: List[str] = []
@@ -1373,10 +1359,6 @@ def _extract_candidates_from_text(
 
 
 def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str], List[str], bool]:
-    """
-    Crawls an OTT portal, playlist index (.m3u/.m3u8/.json/.txt), or GitHub raw file.
-    Returns (found_urls, api_routes, external_domains, fetch_ok).
-    """
     found: List[str] = []
     api_routes: List[str] = []
     ext_domains: List[str] = []
@@ -1761,7 +1743,6 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
     ctype = (hdrs or {}).get("content-type", "").lower()
     txt = data.decode("utf-8", errors="ignore")
 
-    # Reject HTML responses completely
     if is_html_document(txt[:2048], ctype):
         record_bad_url(feed_url)
         if final_url:
@@ -1772,7 +1753,6 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
     has_m3u_header = any(l.strip().upper().startswith("#EXTM3U") for l in lines[:15])
     has_any_extinf = any(l.strip().upper().startswith("#EXTINF") for l in lines)
 
-    # Require real M3U structure or media playlist URLs; never import random HTML/text pages
     if not has_m3u_header and not has_any_extinf and not is_likely_media_or_playlist_url(final_url or feed_url):
         record_bad_url(feed_url)
         return []
@@ -1828,7 +1808,6 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
             pending_ua = ""
             continue
 
-        # Only accept if preceded by #EXTINF or if stream URL clearly looks like a media/playlist stream
         if not pending_extinf and not is_likely_media_or_playlist_url(stream_u):
             pending_group = default_group
             pending_referer = ""
@@ -1856,7 +1835,6 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
         pending_referer = ""
         pending_ua = ""
 
-    # If the feed URL itself is a valid M3U8 master/media playlist with #EXTM3U but yielded 0 sub-entries
     if not entries and has_m3u_header and not is_html_document(txt[:1024], ctype):
         clean_feed = clean_url(final_url or feed_url)
         if clean_feed and not is_blocked_url(clean_feed) and is_likely_media_or_playlist_url(clean_feed):
@@ -1965,7 +1943,6 @@ def parse_json_api_to_entries(api_url: str, default_group: str = "JSON API") -> 
 
 
 def sanitize_m3u_entries(entries: Iterable[Dict[str, str]]) -> List[Dict[str, str]]:
-    """Final post-parse sanitizer so no HTML, tag, or invalid URL ever enters M3U output."""
     clean_entries: List[Dict[str, str]] = []
     seen_urls: Set[str] = set()
     for item in (entries or []):
@@ -2062,7 +2039,6 @@ def import_typed_discovery_into_main(
                     success=len(j_entries) > 0,
                 )
 
-    # Fallback: if no entries were parsed from remote feeds, include valid direct stream-like playlist URLs
     if not imported_entries:
         for fallback_u in playlists:
             if not is_blocked_url(fallback_u) and is_likely_media_or_playlist_url(fallback_u):
@@ -2168,17 +2144,12 @@ def run_discovery() -> Dict[str, Any]:
         prev_mined = load_json_dict(MINED_PATTERNS_JSON)
         history_data = load_json_dict(SOURCE_HISTORY_JSON)
 
-        # Clean any previously poisoned URLs from SQLite learning DB
         for bad_u in list(BAD_URL_BLOCKLIST):
             store.delete_source(bad_u)
 
-        # 1. GitHub Repository Scanner
         mined = mine_open_source_scraper_patterns(prev_mined, store=store)
-
-        # 2. Search Engine Discovery
         search_urls, search_domains = discover_via_search_engines(store=store)
 
-        # 3. Collect & prioritize seeds from defaults, mined patterns, history, and SQLite learning DB
         seeds = collect_seed_targets(existing, mined, history_data, store=store)
         seed_set = set(seeds)
         for su in search_urls + search_domains:
@@ -2221,7 +2192,6 @@ def run_discovery() -> Dict[str, Any]:
         for s in seeds:
             add_pool(s, parent_u="seed_root", depth=0, method="seed")
 
-        # 4. Multi-Wave Recursive Deep Source Crawler & Source Expansion
         frontier: List[str] = list(seeds)
         total_nodes_crawled = 0
 
@@ -2287,7 +2257,6 @@ def run_discovery() -> Dict[str, Any]:
 
             frontier = next_frontier
 
-        # 5. Classify & Probe Discovered Pool into Typed Buckets
         buckets = build_typed_discovery_buckets(
             discovered_pool,
             existing_buckets=existing,
@@ -2334,13 +2303,19 @@ def run_discovery() -> Dict[str, Any]:
         except Exception as exc:
             log(f"README stats update error: {exc}")
 
-        try:
-            from auto_update import prune_large_json_files
-            removed = prune_large_json_files()
-            for fname, count in removed.items():
-                log(f"Pruned {fname}: removed {count} entries")
-        except Exception as exc:
-            log(f"Pruning error: {exc}")
+        prune_fn = _resolve_prune_function()
+        if prune_fn is None:
+            log("Pruning skipped: prune_large_json_files not found in auto_update or prune_playlist.")
+        else:
+            try:
+                removed = prune_fn()
+                if isinstance(removed, dict):
+                    for fname, count in removed.items():
+                        log(f"Pruned {fname}: removed {count} entries")
+                elif removed is not None:
+                    log(f"Pruning completed: {removed}")
+            except Exception as exc:
+                log(f"Pruning error: {exc}")
 
         log(
             f"Discovered -> playlists={len(buckets['playlists'])}, "
