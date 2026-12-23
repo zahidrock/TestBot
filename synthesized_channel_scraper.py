@@ -1,7 +1,9 @@
 import hashlib
+import ipaddress
 import json
 import os
 import re
+import socket
 import sqlite3
 import ssl
 import threading
@@ -12,78 +14,362 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any, Dict, List, Optional, Set, Tuple
 
-DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-LEARNED_SCRAPE_ENDPOINTS = [
-  "https://en.wikipedia.org/wiki/Base64#Variants_summary_table",
-  "https://webtv.nettv.com.np/",
-  "https://webtv.nettv.com.np",
-  "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
-  "https://ott-livetv-resources.geniustv.geniussystems.com.np/subscriber/livetv/v1/namespaces/",
-  "https://api.telegram.org/bot",
-  "https://roscoche.com/",
-  "http://drewlive24.duckdns.org",
-  "https://thetvapp.to",
-  "https://tinyurl.com/DrewLive002-epg",
-  "https://livetvmax.com/channels/videoland-sports/",
-  "https://livetvmax.com/channels/elta-sports1/",
-  "https://livetvmax.com/channels/elta-sports2/",
-  "https://livetvmax.com/channels/dazn1/",
-  "https://livetvmax.com/channels/dazn2/"
+DEFAULT_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+# Kept only as legacy fallback seeds; primary endpoints are dynamically absorbed
+# from synthesized_ott_scraper.py, synthesized_endpoints.json, and discovered_sources.json.
+LEARNED_SCRAPE_ENDPOINTS: List[str] = [
+    "https://webtv.nettv.com.np/",
+    "https://webtv.nettv.com.np",
+    "https://ott-resources.geniustv.geniussystems.com.np/nimble/wmsauthsign",
+    "https://ott-livetv-resources.geniustv.geniussystems.com.np/subscriber/livetv/v1/namespaces/",
+    "https://roscoche.com/",
+    "http://drewlive24.duckdns.org",
+    "https://thetvapp.to",
+    "https://tinyurl.com/DrewLive002-epg",
+    "https://livetvmax.com/channels/videoland-sports/",
+    "https://livetvmax.com/channels/elta-sports1/",
+    "https://livetvmax.com/channels/elta-sports2/",
+    "https://livetvmax.com/channels/dazn1/",
+    "https://livetvmax.com/channels/dazn2/",
 ]
-ENDPOINT_DB_PATH = Path("endpoint_intelligence_db.sqlite")
+
+ENDPOINT_DB_PATH = Path(os.getenv("ENDPOINT_DB_PATH", "endpoint_intelligence_db.sqlite"))
+SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpoints.json"))
+DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
+DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json"))
+OUTPUT_VERIFIED_TXT = Path(os.getenv("SYNTH_VERIFIED_OUT", "synthesized_verified_streams.txt"))
+
 MAX_WORKERS = max(4, min(20, int(os.getenv("SCRAPER_MAX_WORKERS", "12"))))
 REQUEST_TIMEOUT = max(5, min(20, int(os.getenv("SCRAPER_TIMEOUT", "10"))))
 REVIVAL_COOLDOWN_HOURS = max(6, min(168, int(os.getenv("SCRAPER_REVIVAL_HOURS", "24"))))
+MAX_CANDIDATES = max(20, min(300, int(os.getenv("SCRAPER_MAX_CANDIDATES", "150"))))
+MAX_STREAMS_PER_ENDPOINT = max(1, min(20, int(os.getenv("SCRAPER_STREAMS_PER_EP", "8"))))
+VERIFY_SSL = os.getenv("SCRAPER_VERIFY_SSL", "1").strip().lower() not in ("0", "false", "no", "off")
 
-SSL_CTX = ssl.create_default_context()
-SSL_CTX.check_hostname = False
-SSL_CTX.verify_mode = ssl.CERT_NONE
+
+def _build_ssl_context() -> ssl.SSLContext:
+    ctx = ssl.create_default_context()
+    if not VERIFY_SSL:
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+
+SSL_CTX = _build_ssl_context()
+
+_DNS_CACHE_LOCK = threading.Lock()
+_DNS_PUBLIC_CACHE: Dict[str, Tuple[float, bool]] = {}
+_DNS_CACHE_TTL_SEC = 300.0
+
+DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
+    "aynaott.com": {"Referer": "https://aynaott.com/", "Origin": "https://aynaott.com"},
+    "jagobd.com": {"Referer": "https://www.jagobd.com/", "Origin": "https://www.jagobd.com"},
+    "toffeelive.com": {"Referer": "https://toffeelive.com/", "Origin": "https://toffeelive.com"},
+    "bioscopelive.com": {"Referer": "https://www.bioscopelive.com/", "Origin": "https://www.bioscopelive.com"},
+    "bongobd.com": {"Referer": "https://bongobd.com/", "Origin": "https://bongobd.com"},
+    "tsports.com": {"Referer": "https://www.tsports.com/", "Origin": "https://www.tsports.com"},
+    "rabbitholebd.com": {"Referer": "https://www.rabbitholebd.com/", "Origin": "https://www.rabbitholebd.com"},
+}
 
 BLOCKED_DOMAINS = (
-    "github.com", "api.github.com", "raw.githubusercontent.com",
-    "gitlab.com", "codeberg.org", "pypi.org", "npmjs.com",
-    "example.com", "localhost", "127.0.0.1", "w3.org", "schema.org",
+    "wikipedia.org",
+    "api.telegram.org",
+    "github.com",
+    "api.github.com",
+    "raw.githubusercontent.com",
+    "gitlab.com",
+    "codeberg.org",
+    "pypi.org",
+    "npmjs.com",
+    "example.com",
+    "localhost",
+    "127.0.0.1",
+    "w3.org",
+    "schema.org",
 )
-STREAM_URL_RE = re.compile(r"https?://[a-zA-Z0-9._~:/?#\[\]@!$&\'()*+,;=-]+")
 
-def log(msg):
+STREAM_URL_RE = re.compile(r"https?://[a-zA-Z0-9._~:/?#\[\]@!$&'()*+,;=-]+")
+DRM_MARKERS = ("widevine", "playready", "sample-aes", "cenc:default_kid")
+HTML_MARKERS = ("<!doctype html", "<html", "<head", "<body", "<form", "login required", "access denied")
+
+
+def log(msg: str) -> None:
     print(msg, flush=True)
 
+
+def _load_json_dict(path: Path) -> Dict[str, Any]:
+    try:
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8", errors="ignore"))
+            if isinstance(data, dict):
+                return data
+    except Exception as exc:
+        log(f"[SynthesizedScraper] Warning: could not read {path}: {exc}")
+    return {}
+
+
+def _load_domain_headers() -> Dict[str, Dict[str, str]]:
+    profiles: Dict[str, Dict[str, str]] = {k: dict(v) for k, v in DEFAULT_DOMAIN_HEADER_PROFILES.items()}
+    # Pull headers generated by script_analyzer_builder.py -> synthesized_ott_scraper.py if available.
+    try:
+        import synthesized_ott_scraper as sos  # type: ignore
+        gen_hdrs = getattr(sos, "SYNTHESIZED_DOMAIN_HEADERS", None)
+        if isinstance(gen_hdrs, dict):
+            for dom, hdrs in gen_hdrs.items():
+                if isinstance(hdrs, dict):
+                    cd = str(dom).strip().lower().lstrip(".")
+                    if cd:
+                        base = dict(profiles.get(cd, {}))
+                        base.update({str(k): str(v) for k, v in hdrs.items() if k and v is not None})
+                        profiles[cd] = base
+    except Exception:
+        pass
+    custom = _load_json_dict(DOMAIN_HEADERS_JSON)
+    for dom, hdrs in custom.items():
+        if isinstance(hdrs, dict):
+            cd = str(dom).strip().lower().lstrip(".")
+            if cd:
+                base = dict(profiles.get(cd, {}))
+                base.update({str(k): str(v) for k, v in hdrs.items() if k and v is not None})
+                profiles[cd] = base
+    return profiles
+
+
+DOMAIN_HEADERS = _load_domain_headers()
+
+
+def get_headers_for_url(url: str, referer: Optional[str] = None, extra: Optional[Dict[str, str]] = None) -> Dict[str, str]:
+    headers: Dict[str, str] = {
+        "User-Agent": DEFAULT_UA,
+        "Accept": "*/*",
+        "Connection": "close",
+    }
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if host:
+        for dom_suffix, prof in DOMAIN_HEADERS.items():
+            if host == dom_suffix or host.endswith("." + dom_suffix):
+                headers.update(prof)
+                break
+    if referer and "Referer" not in headers:
+        headers["Referer"] = referer
+    if extra:
+        headers.update(extra)
+    return headers
+
+
+def _is_global_ip_str(ip_str: str) -> bool:
+    try:
+        ip_obj = ipaddress.ip_address(ip_str.split("%", 1)[0])
+        return bool(ip_obj.is_global) and not (
+            ip_obj.is_private
+            or ip_obj.is_loopback
+            or ip_obj.is_link_local
+            or ip_obj.is_multicast
+            or ip_obj.is_reserved
+            or ip_obj.is_unspecified
+        )
+    except ValueError:
+        return False
+
+
+def is_public_host(url_or_host: str) -> bool:
+    raw = (url_or_host or "").strip()
+    if not raw:
+        return False
+    host = raw
+    if "://" in raw:
+        parsed = urllib.parse.urlparse(raw)
+        if parsed.scheme not in ("http", "https"):
+            return False
+        host = parsed.hostname or ""
+    host = host.strip().lower().rstrip(".")
+    if not host or host in ("localhost", "localhost.localdomain") or host.endswith((".local", ".internal", ".lan")):
+        return False
+    try:
+        ipaddress.ip_address(host.split("%", 1)[0])
+        return _is_global_ip_str(host)
+    except ValueError:
+        pass
+    now = time.monotonic()
+    with _DNS_CACHE_LOCK:
+        cached = _DNS_PUBLIC_CACHE.get(host)
+        if cached and (now - cached[0]) < _DNS_CACHE_TTL_SEC:
+            return cached[1]
+    is_pub = False
+    try:
+        infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
+        resolved_ips = {info[4][0] for info in infos if info and info[4]}
+        if resolved_ips and all(_is_global_ip_str(ip) for ip in resolved_ips):
+            is_pub = True
+    except Exception:
+        is_pub = False
+    with _DNS_CACHE_LOCK:
+        _DNS_PUBLIC_CACHE[host] = (now, is_pub)
+    return is_pub
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        abs_target = urllib.parse.urljoin(req.full_url, newurl)
+        if not is_public_host(abs_target):
+            raise urllib.error.URLError(f"Blocked redirect to non-public host: {abs_target}")
+        return super().redirect_request(req, fp, code, msg, headers, abs_target)
+
+
+_SAFE_OPENER = urllib.request.build_opener(
+    urllib.request.HTTPSHandler(context=SSL_CTX),
+    _SafeRedirectHandler(),
+)
+
+
+def is_blocked_url(url: str) -> bool:
+    low = (url or "").lower()
+    if not low.startswith(("http://", "https://")):
+        return True
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    return any(host == b or host.endswith("." + b) or b in low for b in BLOCKED_DOMAINS)
+
+
+def collect_dynamic_endpoints() -> Tuple[List[str], List[str]]:
+    """
+    Collect healthy endpoints and pre-verified streams from:
+      1. synthesized_ott_scraper.py (auto-generated by script_analyzer_builder.py)
+      2. synthesized_endpoints.json
+      3. discovered_sources.json (playlists, direct_streams, json_api_streams)
+      4. Legacy LEARNED_SCRAPE_ENDPOINTS fallback
+    """
+    endpoints: List[str] = []
+    preverified_streams: List[str] = []
+    seen_ep: Set[str] = set()
+    seen_st: Set[str] = set()
+
+    def add_ep(raw: Any) -> None:
+        u = str(raw or "").strip()
+        if u and u not in seen_ep and not is_blocked_url(u) and is_public_host(u):
+            seen_ep.add(u)
+            endpoints.append(u)
+
+    def add_st(raw: Any) -> None:
+        u = str(raw or "").strip()
+        if u and u not in seen_st and not is_blocked_url(u) and is_public_host(u):
+            seen_st.add(u)
+            preverified_streams.append(u)
+
+    # 1. Auto-generated module from script_analyzer_builder.py
+    try:
+        import synthesized_ott_scraper as sos  # type: ignore
+        get_details = getattr(sos, "get_synthesized_endpoint_details", None)
+        if callable(get_details):
+            for item in get_details():
+                if isinstance(item, dict):
+                    add_ep(item.get("url"))
+                    for vs in (item.get("verified_streams") or []):
+                        if isinstance(vs, dict):
+                            add_st(vs.get("url"))
+                        elif isinstance(vs, str):
+                            add_st(vs)
+        get_eps = getattr(sos, "get_synthesized_endpoints", None)
+        if callable(get_eps):
+            for u in get_eps():
+                add_ep(u)
+    except Exception:
+        pass
+
+    # 2. synthesized_endpoints.json
+    synth_data = _load_json_dict(SYNTH_ENDPOINTS_JSON)
+    eps_map = synth_data.get("endpoints")
+    if isinstance(eps_map, dict):
+        for ep_url, rec in eps_map.items():
+            if not isinstance(rec, dict):
+                continue
+            if rec.get("healthy") or int(rec.get("verified_count", 0)) > 0:
+                add_ep(ep_url)
+                for vs in (rec.get("verified_streams") or []):
+                    if isinstance(vs, dict):
+                        add_st(vs.get("url"))
+                    elif isinstance(vs, str):
+                        add_st(vs)
+
+    # 3. discovered_sources.json (if we still want more candidates)
+    disc_data = _load_json_dict(DISCOVERED_SOURCES_JSON)
+    for key in ("playlists", "direct_streams", "json_api_streams"):
+        items = disc_data.get(key)
+        if isinstance(items, list):
+            for x in items[:40]:
+                add_ep(x.get("url") if isinstance(x, dict) else x)
+
+    # 4. Legacy fallback seeds (excluding blocked Wikipedia/Telegram URLs)
+    for u in LEARNED_SCRAPE_ENDPOINTS:
+        add_ep(u)
+
+    return endpoints, preverified_streams
+
+
 class EndpointDB:
-    def __init__(self, db_path=ENDPOINT_DB_PATH):
+    def __init__(self, db_path: Path = ENDPOINT_DB_PATH) -> None:
         self.db_path = Path(db_path)
         self.lock = threading.Lock()
         self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self._init_db()
 
-    def _init_db(self):
+    def _init_db(self) -> None:
         with self.lock:
             cur = self.conn.cursor()
-            cur.execute("CREATE TABLE IF NOT EXISTS learned_endpoints (url TEXT PRIMARY KEY, domain TEXT, content_hash TEXT, status TEXT DEFAULT 'ACTIVE', score REAL DEFAULT 50.0, last_raw_urls_count INTEGER DEFAULT 0, last_verified_count INTEGER DEFAULT 0, consecutive_failures INTEGER DEFAULT 0, discovered_at TEXT, last_checked_at TEXT, last_alive_at TEXT)")
-            cur.execute("CREATE TABLE IF NOT EXISTS telemetry_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, recorded_at TEXT, sources_discovered INTEGER, stream_urls_extracted INTEGER, verified_playable_streams INTEGER, revived_endpoints INTEGER)")
+            cur.execute(
+                "CREATE TABLE IF NOT EXISTS learned_endpoints ("
+                "url TEXT PRIMARY KEY, domain TEXT, content_hash TEXT, "
+                "status TEXT DEFAULT 'ACTIVE', score REAL DEFAULT 50.0, "
+                "last_raw_urls_count INTEGER DEFAULT 0, last_verified_count INTEGER DEFAULT 0, "
+                "consecutive_failures INTEGER DEFAULT 0, discovered_at TEXT, "
+                "last_checked_at TEXT, last_alive_at TEXT)"
+            )
+            cur.execute(
+                "CREATE TABLE IF NOT EXISTS telemetry_runs ("
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, recorded_at TEXT, "
+                "sources_discovered INTEGER, stream_urls_extracted INTEGER, "
+                "verified_playable_streams INTEGER, revived_endpoints INTEGER)"
+            )
             self.conn.commit()
 
-    def seed_endpoints(self, urls):
+    def seed_endpoints(self, urls: List[str]) -> None:
         now = datetime.now(timezone.utc).isoformat()
         with self.lock:
             cur = self.conn.cursor()
             for u in urls:
-                if not u:
+                if not u or is_blocked_url(u):
                     continue
                 dom = urllib.parse.urlparse(u).netloc.lower()
-                cur.execute("INSERT OR IGNORE INTO learned_endpoints (url, domain, status, score, discovered_at, last_checked_at) VALUES (?, ?, 'ACTIVE', 50.0, ?, ?)", (u, dom, now, now))
+                cur.execute(
+                    "INSERT OR IGNORE INTO learned_endpoints "
+                    "(url, domain, status, score, discovered_at, last_checked_at) "
+                    "VALUES (?, ?, 'ACTIVE', 50.0, ?, ?)",
+                    (u, dom, now, now),
+                )
             self.conn.commit()
 
-    def get_candidates(self, limit=60):
+    def get_candidates(self, limit: int = MAX_CANDIDATES) -> List[Dict[str, Any]]:
         cutoff = (datetime.now(timezone.utc) - timedelta(hours=REVIVAL_COOLDOWN_HOURS)).isoformat()
         with self.lock:
             cur = self.conn.cursor()
-            cur.execute("SELECT url, status, consecutive_failures FROM learned_endpoints WHERE status IN ('ACTIVE', 'REVIVED') OR (status = 'DEAD' AND (last_checked_at IS NULL OR last_checked_at < ?)) ORDER BY CASE status WHEN 'REVIVED' THEN 1 WHEN 'ACTIVE' THEN 2 ELSE 3 END, score DESC, last_verified_count DESC LIMIT ?", (cutoff, limit))
-            return [dict(r) for r in cur.fetchall()]
+            cur.execute(
+                "SELECT url, status, consecutive_failures FROM learned_endpoints "
+                "WHERE status IN ('ACTIVE', 'REVIVED') "
+                "OR (status = 'DEAD' AND (last_checked_at IS NULL OR last_checked_at < ?)) "
+                "ORDER BY CASE status WHEN 'REVIVED' THEN 1 WHEN 'ACTIVE' THEN 2 ELSE 3 END, "
+                "score DESC, last_verified_count DESC LIMIT ?",
+                (cutoff, limit),
+            )
+            rows = [dict(r) for r in cur.fetchall()]
+        return [r for r in rows if not is_blocked_url(r.get("url", ""))]
 
-    def update_result(self, url, raw_count, verified_count, content_hash, was_dead):
+    def update_result(self, url: str, raw_count: int, verified_count: int, content_hash: str, was_dead: bool) -> bool:
         now = datetime.now(timezone.utc).isoformat()
         with self.lock:
             cur = self.conn.cursor()
@@ -97,27 +383,46 @@ class EndpointDB:
                 new_status = "REVIVED" if was_dead else "ACTIVE"
                 if was_dead:
                     revived = True
-                cur.execute("UPDATE learned_endpoints SET content_hash = ?, status = ?, score = ?, last_raw_urls_count = ?, last_verified_count = ?, consecutive_failures = 0, last_checked_at = ?, last_alive_at = ? WHERE url = ?", (content_hash, new_status, new_score, raw_count, verified_count, now, now, url))
+                cur.execute(
+                    "UPDATE learned_endpoints SET content_hash = ?, status = ?, score = ?, "
+                    "last_raw_urls_count = ?, last_verified_count = ?, consecutive_failures = 0, "
+                    "last_checked_at = ?, last_alive_at = ? WHERE url = ?",
+                    (content_hash, new_status, new_score, raw_count, verified_count, now, now, url),
+                )
             elif raw_count > 0:
                 new_score = max(5.0, prev_score - 3.0)
                 new_status = "ACTIVE" if prev_fails < 2 else "DEAD"
-                cur.execute("UPDATE learned_endpoints SET content_hash = ?, status = ?, score = ?, last_raw_urls_count = ?, last_verified_count = 0, consecutive_failures = consecutive_failures + 1, last_checked_at = ? WHERE url = ?", (content_hash, new_status, new_score, raw_count, now, url))
+                cur.execute(
+                    "UPDATE learned_endpoints SET content_hash = ?, status = ?, score = ?, "
+                    "last_raw_urls_count = ?, last_verified_count = 0, "
+                    "consecutive_failures = consecutive_failures + 1, last_checked_at = ? WHERE url = ?",
+                    (content_hash, new_status, new_score, raw_count, now, url),
+                )
             else:
                 new_fails = prev_fails + 1
                 new_score = max(0.0, prev_score - 12.0)
                 new_status = "DEAD" if (new_fails >= 2 or new_score <= 15.0) else "ACTIVE"
-                cur.execute("UPDATE learned_endpoints SET status = ?, score = ?, last_raw_urls_count = 0, last_verified_count = 0, consecutive_failures = ?, last_checked_at = ? WHERE url = ?", (new_status, new_score, new_fails, now, url))
+                cur.execute(
+                    "UPDATE learned_endpoints SET status = ?, score = ?, last_raw_urls_count = 0, "
+                    "last_verified_count = 0, consecutive_failures = ?, last_checked_at = ? WHERE url = ?",
+                    (new_status, new_score, new_fails, now, url),
+                )
             self.conn.commit()
             return revived
 
-    def record_run(self, discovered_total, raw_total, verified_total, revived_total):
+    def record_run(self, discovered_total: int, raw_total: int, verified_total: int, revived_total: int) -> None:
         now = datetime.now(timezone.utc).isoformat()
         with self.lock:
             cur = self.conn.cursor()
-            cur.execute("INSERT INTO telemetry_runs (recorded_at, sources_discovered, stream_urls_extracted, verified_playable_streams, revived_endpoints) VALUES (?, ?, ?, ?, ?)", (now, discovered_total, raw_total, verified_total, revived_total))
+            cur.execute(
+                "INSERT INTO telemetry_runs "
+                "(recorded_at, sources_discovered, stream_urls_extracted, verified_playable_streams, revived_endpoints) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (now, discovered_total, raw_total, verified_total, revived_total),
+            )
             self.conn.commit()
 
-    def summary(self):
+    def summary(self) -> Dict[str, int]:
         with self.lock:
             cur = self.conn.cursor()
             cur.execute("SELECT COUNT(*) AS c FROM learned_endpoints")
@@ -130,21 +435,33 @@ class EndpointDB:
             raw_sum = int(cur.fetchone()["s"])
             cur.execute("SELECT COALESCE(SUM(last_verified_count), 0) AS s FROM learned_endpoints")
             ver_sum = int(cur.fetchone()["s"])
-        return {"sources_discovered_total": total_src, "healthy_sources_count": healthy_src, "dead_sources_count": dead_src, "stream_urls_extracted_latest": raw_sum, "verified_playable_streams_latest": ver_sum}
+        return {
+            "sources_discovered_total": total_src,
+            "healthy_sources_count": healthy_src,
+            "dead_sources_count": dead_src,
+            "stream_urls_extracted_latest": raw_sum,
+            "verified_playable_streams_latest": ver_sum,
+        }
 
-    def close(self):
+    def close(self) -> None:
         with self.lock:
             self.conn.close()
 
-def fetch_text(url, timeout=REQUEST_TIMEOUT):
+
+def fetch_text(url: str, timeout: int = REQUEST_TIMEOUT) -> str:
+    if is_blocked_url(url) or not is_public_host(url):
+        return ""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA})
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+        req = urllib.request.Request(url, headers=get_headers_for_url(url), method="GET")
+        with _SAFE_OPENER.open(req, timeout=timeout) as resp:
+            if resp.status not in (200, 206):
+                return ""
             return resp.read(1_000_000).decode("utf-8", errors="ignore")
     except Exception:
         return ""
 
-def _collect_json_strings(obj, out):
+
+def _collect_json_strings(obj: Any, out: List[str]) -> None:
     if isinstance(obj, str):
         if obj.startswith(("http://", "https://")):
             out.append(obj)
@@ -155,7 +472,8 @@ def _collect_json_strings(obj, out):
         for item in obj:
             _collect_json_strings(item, out)
 
-def extract_stream_urls(text):
+
+def extract_stream_urls(text: str, base_url: str = "") -> List[str]:
     if not text:
         return []
     raw_candidates = list(STREAM_URL_RE.findall(text))
@@ -166,60 +484,100 @@ def extract_stream_urls(text):
             _collect_json_strings(parsed, raw_candidates)
         except Exception:
             pass
-    found = []
-    seen = set()
+    for line in text.splitlines():
+        s = line.strip()
+        if s and not s.startswith("#"):
+            if s.startswith(("http://", "https://")):
+                raw_candidates.append(s)
+            elif base_url and any(ext in s.lower() for ext in (".m3u8", ".mpd", ".ts")):
+                raw_candidates.append(urllib.parse.urljoin(base_url, s))
+
+    found: List[str] = []
+    seen: Set[str] = set()
     for m in raw_candidates:
-        u = m.strip().rstrip(".,;\")\']}> ")
-        low = u.lower()
-        if any(b in low for b in BLOCKED_DOMAINS):
+        u = m.strip().rstrip(".,;")']}> ")
+        if is_blocked_url(u):
             continue
-        if (".m3u8" in low or ".ts" in low or "/live/" in low or "/hls/" in low or "stream" in low) and u not in seen:
-            seen.add(u)
-            found.append(u)
+        low = u.lower()
+        if (".m3u8" in low or ".m3u" in low or ".mpd" in low or ".ts" in low or "/live/" in low or "/hls/" in low or "stream" in low) and u not in seen:
+            if is_public_host(u):
+                seen.add(u)
+                found.append(u)
     return found
 
-def probe_stream(url, timeout=7):
+
+def probe_stream(url: str, referer: Optional[str] = None, timeout: int = 8) -> bool:
+    if is_blocked_url(url) or not is_public_host(url):
+        return False
     try:
-        req = urllib.request.Request(
-            url,
-            headers={"User-Agent": DEFAULT_UA, "Range": "bytes=0-1023", "Accept": "*/*"}
-        )
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+        headers = get_headers_for_url(url, referer=referer, extra={"Range": "bytes=0-4095"})
+        req = urllib.request.Request(url, headers=headers, method="GET")
+        with _SAFE_OPENER.open(req, timeout=timeout) as resp:
             if resp.status not in (200, 206):
                 return False
-            data = resp.read(1024)
+            data = resp.read(4096)
+            if not data:
+                return False
             head = data.decode("utf-8", errors="ignore").lstrip("\ufeff\r\n\t ").lower()
             content_type = (resp.headers.get("Content-Type") or "").lower()
-            if "#extm3u" in head or "#ext-x-" in head:
+            if any(m in head[:512] for m in HTML_MARKERS) or "text/html" in content_type:
+                return False
+            if any(d in head for d in DRM_MARKERS):
+                return False
+            if "#extm3u" in head or "#ext-x-" in head or "mpegurl" in content_type:
                 return True
             if "dash+xml" in content_type or "<mpd" in head:
                 return True
-            if data and data[0] == 0x47 and len(data) >= 188:
+            if data[0] == 0x47 and len(data) >= 188:
+                return True
+            if len(data) >= 8 and data[4:8] in (b"ftyp", b"styp", b"moof", b"mdat"):
                 return True
             return False
     except Exception:
         return False
 
-def process_endpoint(db, item):
+
+def process_endpoint(db: EndpointDB, item: Dict[str, Any]) -> Dict[str, Any]:
     url = item["url"]
-    was_dead = (item.get("status") == "DEAD")
+    was_dead = item.get("status") == "DEAD"
     txt = fetch_text(url)
     c_hash = hashlib.sha256(txt.encode("utf-8", errors="ignore")).hexdigest()[:16] if txt else ""
-    raw_urls = extract_stream_urls(txt)
-    verified = []
-    for su in raw_urls[:6]:
-        if probe_stream(su):
-            verified.append(su)
-    revived = db.update_result(url, len(raw_urls), len(verified), c_hash, was_dead)
-    return {"endpoint": url, "raw_count": len(raw_urls), "verified_count": len(verified), "revived": revived, "verified_urls": verified}
+    raw_urls = extract_stream_urls(txt, base_url=url)
 
-def main():
+    # Direct HLS/DASH endpoint itself counts as a candidate stream if it wasn't just a playlist directory.
+    if not raw_urls and txt and "#extm3u" in txt.lower():
+        raw_urls = [url]
+
+    verified: List[str] = []
+    for su in raw_urls[:MAX_STREAMS_PER_ENDPOINT]:
+        if probe_stream(su, referer=url):
+            verified.append(su)
+
+    revived = db.update_result(url, len(raw_urls), len(verified), c_hash, was_dead)
+    return {
+        "endpoint": url,
+        "raw_count": len(raw_urls),
+        "verified_count": len(verified),
+        "revived": revived,
+        "verified_urls": verified,
+    }
+
+
+def main() -> None:
     db = EndpointDB(ENDPOINT_DB_PATH)
     try:
-        db.seed_endpoints(LEARNED_SCRAPE_ENDPOINTS)
-        candidates = db.get_candidates(limit=60)
-        all_verified = []
+        dynamic_endpoints, preverified_streams = collect_dynamic_endpoints()
+        db.seed_endpoints(dynamic_endpoints)
+        candidates = db.get_candidates(limit=MAX_CANDIDATES)
+        log(
+            f"[SynthesizedScraper] Loaded {len(dynamic_endpoints)} dynamic endpoints "
+            f"(+{len(preverified_streams)} pre-verified hints); checking {len(candidates)} candidates."
+        )
+
+        all_verified: List[str] = []
+        seen_ver: Set[str] = set()
         revived_count = 0
+
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             futs = [pool.submit(process_endpoint, db, c) for c in candidates]
             for fut in as_completed(futs):
@@ -227,37 +585,59 @@ def main():
                 if res["revived"]:
                     revived_count += 1
                 for vu in res["verified_urls"]:
-                    if vu not in all_verified:
+                    if vu not in seen_ver:
+                        seen_ver.add(vu)
                         all_verified.append(vu)
+
+        # Also re-verify pre-verified stream hints from script_analyzer_builder.py / synthesized_ott_scraper.py.
+        if preverified_streams:
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+                fmap = {pool.submit(probe_stream, su): su for su in preverified_streams[:80] if su not in seen_ver}
+                for fut in as_completed(fmap):
+                    su = fmap[fut]
+                    try:
+                        if fut.result() and su not in seen_ver:
+                            seen_ver.add(su)
+                            all_verified.append(su)
+                    except Exception:
+                        pass
+
         summ = db.summary()
-        db.record_run(summ["sources_discovered_total"], summ["stream_urls_extracted_latest"], len(all_verified), revived_count)
-        output_path = Path("synthesized_verified_streams.txt")
-        previous_verified = []
-        if output_path.exists():
+        db.record_run(
+            summ["sources_discovered_total"],
+            summ["stream_urls_extracted_latest"],
+            len(all_verified),
+            revived_count,
+        )
+
+        previous_verified: List[str] = []
+        if OUTPUT_VERIFIED_TXT.exists():
             try:
                 previous_verified = [
-                    line.strip() for line in output_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+                    line.strip()
+                    for line in OUTPUT_VERIFIED_TXT.read_text(encoding="utf-8", errors="ignore").splitlines()
                     if line.strip().startswith(("http://", "https://"))
                 ]
             except OSError as exc:
                 log(f"[SynthesizedScraper] Warning: could not read previous verified stream file: {exc}")
 
-        # Keep previously verified URLs when a temporary source outage yields zero new streams.
         merged_verified = list(dict.fromkeys(previous_verified + all_verified))
         if merged_verified:
-            tmp_path = output_path.with_name(output_path.name + ".tmp")
+            tmp_path = OUTPUT_VERIFIED_TXT.with_name(OUTPUT_VERIFIED_TXT.name + ".tmp")
             tmp_path.write_text("\n".join(merged_verified) + "\n", encoding="utf-8")
-            tmp_path.replace(output_path)
-        elif not output_path.exists():
-            output_path.write_text("", encoding="utf-8")
+            tmp_path.replace(OUTPUT_VERIFIED_TXT)
+        elif not OUTPUT_VERIFIED_TXT.exists():
+            OUTPUT_VERIFIED_TXT.write_text("", encoding="utf-8")
         else:
             log("[SynthesizedScraper] No new verified streams; preserving previous verified stream file.")
+
         ver_cnt = len(all_verified)
         h_cnt = summ["healthy_sources_count"]
         t_cnt = summ["sources_discovered_total"]
         log(f"[SynthesizedScraper] Verified={ver_cnt} | Revived={revived_count} | Healthy={h_cnt}/{t_cnt}")
     finally:
         db.close()
+
 
 if __name__ == "__main__":
     main()
