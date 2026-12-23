@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Universal CDN IPTV Discovery v1.4.4 (Standalone / No config.ini)
+Universal CDN IPTV Discovery v1.4.5 (Standalone / No config.ini)
 
 Discovers publicly available playlist/manifest URLs and maintains a persistent
 SQLite history. It does not bypass DRM, authentication, paywalls, signed-URL
 expiry, geo restrictions, or access controls.
 
-Fixes & upgrades in v1.4.4:
-- Keeps all v1.4.3 features (backward-compatible Discovery.__init__, zero tests/
-  dependency, hop-by-hop redirect SSRF validation, canonical URL deduplication,
-  atomic writes, WAL checkpointing).
-- Adds bounded HTTP 429/503 Retry-After cooldown handling for Codeberg/GitLab/GitHub.
-- Adds automatic stale/dead DB pruning (PRUNE_DAYS=30) + optional VACUUM so
-  cloudfront_learning.db stays compact inside GitHub Actions artifacts.
-- Tunes default concurrency (verify_workers=8, max_checks_per_run=300) and keeps
-  clean CLI flags (--workers, --max-checks, --prune-days, --no-prune).
-- Preserves existing discovered_imported.m3u entries safely when merging.
+Fixes & upgrades in v1.4.5:
+- Keeps all v1.4.4 features (backward-compatible Discovery.__init__, zero
+  config.ini dependency, hop-by-hop redirect SSRF validation, canonical URL
+  deduplication, atomic writes, WAL checkpointing, stale DB pruning).
+- Upgrades rate-limit handling with bounded Retry-After / exponential backoff
+  and per-provider consecutive-429 circuit breaker instead of aborting on the
+  first 429 response.
+- Fixes GitLab/Codeberg path encoding and guards against oversized responses.
+- Keeps CLI flags (--workers, --max-checks, --prune-days, --no-prune,
+  --no-verify, --no-deep-verify, --output-dir) and preserves
+  discovered_imported.m3u entries safely when merging.
 """
 
 import argparse
@@ -42,8 +43,9 @@ except ImportError:
     raise SystemExit(2)
 
 
-VERSION = "1.4.4"
+VERSION = "1.4.5"
 MAX_REDIRECTS = 5
+MAX_RESPONSE_BYTES = 2_000_000
 
 # Built-in defaults (no config.ini required)
 SETTINGS = {
@@ -364,23 +366,30 @@ def _fetch_safe_redirects(session, url, headers, timeout, verify_ssl, max_redire
     raise requests.TooManyRedirects(f"Exceeded {max_redirects} redirects.")
 
 
-def _handle_rate_limit(provider, response):
-    """Log HTTP 429/403 rate limits and perform a brief bounded cooldown when Retry-After is small."""
-    retry_raw = response.headers.get("Retry-After", "").strip()
-    wait_sec = 0
+def _compute_backoff_seconds(response, consecutive_hits, max_wait=20):
+    """Compute bounded cooldown duration from Retry-After or exponential backoff."""
+    retry_raw = (response.headers.get("Retry-After") or "").strip()
     if retry_raw.isdigit():
-        wait_sec = min(int(retry_raw), 10)
-    if wait_sec > 0:
+        return max(1, min(int(retry_raw), max_wait))
+    return min(2 * (2 ** max(0, consecutive_hits - 1)), max_wait)
+
+
+def _handle_rate_limit(provider, response, consecutive_hits, stop_threshold=3):
+    """Handle HTTP 429/403/503 with bounded backoff and circuit-breaker decision."""
+    wait_sec = _compute_backoff_seconds(response, consecutive_hits)
+    should_stop = consecutive_hits >= stop_threshold
+    if should_stop:
         logging.info(
-            "%s rate limited (HTTP %s); cooling down %ds then stopping %s scan.",
-            provider, response.status_code, wait_sec, provider,
+            "%s rate limited (HTTP %s, streak=%d); cooling down %ds then stopping %s scan.",
+            provider, response.status_code, consecutive_hits, wait_sec, provider,
         )
-        time.sleep(wait_sec)
     else:
         logging.info(
-            "%s rate limited (HTTP %s); stopping %s scan.",
-            provider, response.status_code, provider,
+            "%s rate limited (HTTP %s, streak=%d); cooling down %ds before next query.",
+            provider, response.status_code, consecutive_hits, wait_sec,
         )
+    time.sleep(wait_sec)
+    return should_stop
 
 
 def _extract_configparser_settings(cfg_parser):
@@ -446,18 +455,18 @@ class Discovery:
             raise ValueError("Resolved output_dir must not point inside the tests directory.")
         self.out.mkdir(parents=True, exist_ok=True)
 
-        self.timeout = int(cfg["request_timeout"])
+        self.timeout = max(1, int(cfg["request_timeout"]))
         self.ssl = bool(cfg["verify_ssl"])
         self.do_verify = bool(cfg["verify_streams"]) and not no_verify
         self.deep_verify = bool(cfg["deep_verify_child"])
         self.verify_workers = max(1, int(cfg["verify_workers"]))
-        self.recheck_hours = int(cfg["recheck_hours"])
-        self.max_checks_per_run = int(cfg["max_checks_per_run"])
-        self.max_repos = int(cfg["max_repositories_per_provider"])
-        self.max_files = int(cfg["max_files_per_repository"])
-        self.max_per_domain = int(cfg["max_candidates_per_domain"])
-        self.max_pages = int(cfg["max_search_pages"])
-        self.backup_count = int(cfg["backup_count"])
+        self.recheck_hours = max(1, int(cfg["recheck_hours"]))
+        self.max_checks_per_run = max(0, int(cfg["max_checks_per_run"]))
+        self.max_repos = max(1, int(cfg["max_repositories_per_provider"]))
+        self.max_files = max(1, int(cfg["max_files_per_repository"]))
+        self.max_per_domain = max(1, int(cfg["max_candidates_per_domain"]))
+        self.max_pages = max(1, int(cfg["max_search_pages"]))
+        self.backup_count = max(0, int(cfg["backup_count"]))
         self.prune_days = max(0, int(cfg.get("prune_days", 30)))
 
         self.s = requests.Session()
@@ -517,9 +526,10 @@ class Discovery:
             logging.info("Pruned %d stale dead entries older than %d days from DB.", deleted, self.prune_days)
             try:
                 self.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-                self.db.execute("VACUUM")
+                if deleted >= 500:
+                    self.db.execute("VACUUM")
             except sqlite3.Error as exc:
-                logging.debug("DB vacuum skipped: %s", exc)
+                logging.debug("DB checkpoint/vacuum skipped: %s", exc)
         self.stats["pruned_stale_entries"] += deleted
         return deleted
 
@@ -583,7 +593,7 @@ class Discovery:
             try:
                 response = self.get(url)
                 try:
-                    if response.ok:
+                    if response.ok and len(response.content) <= MAX_RESPONSE_BYTES:
                         self.add(response.text, url, url)
                         self.sources.append({
                             "provider": "configured_public_index",
@@ -605,6 +615,7 @@ class Discovery:
         if token:
             headers["Authorization"] = "Bearer " + token
 
+        rate_streak = 0
         for query in QUERIES:
             for page in range(1, self.max_pages + 1):
                 try:
@@ -612,19 +623,27 @@ class Discovery:
                         "https://api.github.com/search/repositories",
                         params={
                             "q": query, "sort": "updated",
-                            "per_page": self.max_repos, "page": page,
+                            "per_page": min(self.max_repos, 30), "page": page,
                         },
                         headers=headers,
                     )
                     try:
-                        if response.status_code in (403, 429):
+                        status = response.status_code
+                        if status in (403, 429, 503):
                             self.stats["rate_limited"] += 1
-                            _handle_rate_limit("GitHub", response)
-                            return
+                            rate_streak += 1
+                            if not token and status == 403:
+                                self.stats["provider_rate_limited_stops"] += 1
+                                return
+                            if _handle_rate_limit("GitHub", response, rate_streak, stop_threshold=2):
+                                self.stats["provider_rate_limited_stops"] += 1
+                                return
+                            break
                         if not response.ok:
                             self.stats["provider_errors"] += 1
-                            logging.info("GitHub search HTTP %s for %s", response.status_code, query)
+                            logging.info("GitHub search HTTP %s for %s", status, query)
                             break
+                        rate_streak = 0
                         repos = response.json().get("items", [])
                     finally:
                         response.close()
@@ -642,13 +661,17 @@ class Discovery:
                                 headers=headers,
                             )
                             try:
-                                if tree.status_code in (403, 429):
+                                if tree.status_code in (403, 429, 503):
                                     self.stats["rate_limited"] += 1
-                                    _handle_rate_limit("GitHub", tree)
-                                    return
+                                    rate_streak += 1
+                                    if _handle_rate_limit("GitHub", tree, rate_streak, stop_threshold=2):
+                                        self.stats["provider_rate_limited_stops"] += 1
+                                        return
+                                    break
                                 if not tree.ok:
                                     self.stats["provider_errors"] += 1
                                     continue
+                                rate_streak = 0
                                 paths = [
                                     item["path"] for item in tree.json().get("tree", [])
                                     if item.get("type") == "blob"
@@ -667,7 +690,7 @@ class Discovery:
                                 try:
                                     file_response = self.get(raw)
                                     try:
-                                        if file_response.ok and len(file_response.content) <= 2_000_000:
+                                        if file_response.ok and len(file_response.content) <= MAX_RESPONSE_BYTES:
                                             self.stats["files_checked"] += 1
                                             self.add(file_response.text, raw, raw)
                                     finally:
@@ -681,7 +704,7 @@ class Discovery:
                         except (requests.RequestException, ValueError) as exc:
                             self.stats["errors"] += 1
                             logging.debug("GitHub repository failed %s: %s", full, exc)
-                    if len(repos) < self.max_repos:
+                    if len(repos) < min(self.max_repos, 30):
                         break
                 except (requests.RequestException, ValueError) as exc:
                     self.stats["errors"] += 1
@@ -693,6 +716,7 @@ class Discovery:
             return
         token = os.getenv("GITLAB_TOKEN", "").strip()
         headers = {"PRIVATE-TOKEN": token} if token else {}
+        rate_streak = 0
         for query in QUERIES[:5]:
             for page in range(1, self.max_pages + 1):
                 try:
@@ -705,13 +729,18 @@ class Discovery:
                         headers=headers,
                     )
                     try:
-                        if response.status_code in (403, 429):
+                        status = response.status_code
+                        if status in (403, 429, 503):
                             self.stats["rate_limited"] += 1
-                            _handle_rate_limit("GitLab", response)
-                            return
+                            rate_streak += 1
+                            if _handle_rate_limit("GitLab", response, rate_streak, stop_threshold=2):
+                                self.stats["provider_rate_limited_stops"] += 1
+                                return
+                            break
                         if not response.ok:
                             self.stats["provider_errors"] += 1
                             break
+                        rate_streak = 0
                         repos = response.json()
                     finally:
                         response.close()
@@ -728,13 +757,17 @@ class Discovery:
                                 headers=headers,
                             )
                             try:
-                                if tree.status_code in (403, 429):
+                                if tree.status_code in (403, 429, 503):
                                     self.stats["rate_limited"] += 1
-                                    _handle_rate_limit("GitLab", tree)
-                                    return
+                                    rate_streak += 1
+                                    if _handle_rate_limit("GitLab", tree, rate_streak, stop_threshold=2):
+                                        self.stats["provider_rate_limited_stops"] += 1
+                                        return
+                                    break
                                 if not tree.ok:
                                     self.stats["provider_errors"] += 1
                                     continue
+                                rate_streak = 0
                                 paths = [
                                     item["path"] for item in tree.json()
                                     if item.get("type") == "blob"
@@ -753,7 +786,7 @@ class Discovery:
                                 try:
                                     file_response = self.get(raw, params={"ref": branch}, headers=headers)
                                     try:
-                                        if file_response.ok and len(file_response.content) <= 2_000_000:
+                                        if file_response.ok and len(file_response.content) <= MAX_RESPONSE_BYTES:
                                             self.stats["files_checked"] += 1
                                             self.add(file_response.text, raw, repo.get("web_url", ""))
                                     finally:
@@ -778,6 +811,7 @@ class Discovery:
     def codeberg(self):
         if not self.settings.get("enable_codeberg", True):
             return
+        rate_streak = 0
         for query in QUERIES[:5]:
             for page in range(1, self.max_pages + 1):
                 try:
@@ -786,13 +820,18 @@ class Discovery:
                         params={"q": query, "limit": self.max_repos, "page": page},
                     )
                     try:
-                        if response.status_code in (403, 429):
+                        status = response.status_code
+                        if status in (403, 429, 503):
                             self.stats["rate_limited"] += 1
-                            _handle_rate_limit("Codeberg", response)
-                            return
+                            rate_streak += 1
+                            if _handle_rate_limit("Codeberg", response, rate_streak, stop_threshold=2):
+                                self.stats["provider_rate_limited_stops"] += 1
+                                return
+                            break
                         if not response.ok:
                             self.stats["provider_errors"] += 1
                             break
+                        rate_streak = 0
                         repos = response.json().get("data", [])
                     finally:
                         response.close()
@@ -808,13 +847,17 @@ class Discovery:
                                 params={"recursive": "true"},
                             )
                             try:
-                                if tree.status_code in (403, 429):
+                                if tree.status_code in (403, 429, 503):
                                     self.stats["rate_limited"] += 1
-                                    _handle_rate_limit("Codeberg", tree)
-                                    return
+                                    rate_streak += 1
+                                    if _handle_rate_limit("Codeberg", tree, rate_streak, stop_threshold=2):
+                                        self.stats["provider_rate_limited_stops"] += 1
+                                        return
+                                    break
                                 if not tree.ok:
                                     self.stats["provider_errors"] += 1
                                     continue
+                                rate_streak = 0
                                 paths = [
                                     item["path"] for item in tree.json().get("tree", [])
                                     if item.get("type") == "blob"
@@ -833,7 +876,7 @@ class Discovery:
                                 try:
                                     file_response = self.get(raw)
                                     try:
-                                        if file_response.ok and len(file_response.content) <= 2_000_000:
+                                        if file_response.ok and len(file_response.content) <= MAX_RESPONSE_BYTES:
                                             self.stats["files_checked"] += 1
                                             self.add(file_response.text, raw, raw)
                                     finally:
