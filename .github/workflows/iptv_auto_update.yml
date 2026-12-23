@@ -99,8 +99,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: cloudfront_discovery/cloudfront_learning.db
-          key: universal-cdn-learning-${{ github.ref_name }}-v1
+          key: universal-cdn-learning-${{ github.ref_name }}-v2
           restore-keys: |
+            universal-cdn-learning-${{ github.ref_name }}-v1
             universal-cdn-learning-${{ github.ref_name }}-
             universal-cdn-learning-
 
@@ -280,7 +281,7 @@ jobs:
             source_rotation_state.json
             performance_history.json
             playlist.last_good.m3u
-          key: iptv-verify-state-${{ github.ref_name }}-${{ github.run_id }}
+          key: iptv-verify-state-${{ github.ref_name }}-v1
           restore-keys: |
             iptv-verify-state-${{ github.ref_name }}-
             iptv-verify-state-
