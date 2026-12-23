@@ -495,7 +495,7 @@ def extract_stream_urls(text: str, base_url: str = "") -> List[str]:
     found: List[str] = []
     seen: Set[str] = set()
     for m in raw_candidates:
-        u = m.strip().rstrip(".,;")']}> ")
+        u = m.strip().rstrip(".,;\"']}> ")
         if is_blocked_url(u):
             continue
         low = u.lower()
