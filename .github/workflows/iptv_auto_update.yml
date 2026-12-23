@@ -60,7 +60,7 @@ env:
 
 jobs:
   discover:
-    name: Discover Sources (Quota-Aware & Rotated)
+    name: Discover Sources (Full / No-Skip)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     if: >-
@@ -121,7 +121,7 @@ jobs:
           python -m compileall -q auto_update.py discover_sources.py script_analyzer_builder.py synthesized_channel_scraper.py universal_cdn_discovery.py prune_playlist.py scripts tests
           PYTHONPATH=. python -m pytest -q tests
 
-      - name: Check GitHub API quota and set discovery intensity
+      - name: Check GitHub API quota (informational only)
         id: quota
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -144,17 +144,11 @@ jobs:
               except Exception as exc:
                   print(f"Quota check warning: {exc}")
 
-          if remaining >= 1000:
-              intensity = "high"
-          elif remaining >= 200:
-              intensity = "medium"
-          else:
-              intensity = "low"
-
+          # Keep intensity at high so discovery is never skipped or throttled
+          intensity = "high"
           print(f"GitHub API remaining={remaining} -> intensity={intensity}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"intensity={intensity}
-")
+              out.write(f"intensity={intensity}\n")
           PY
 
       - name: Run source discovery
@@ -225,8 +219,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Stage only lightweight playlist & summary files (skip large raw JSON/DB bloat)
-          for f in             discovered_imported.m3u             cloudfront_discovery/cloudfront_channels.m3u             cloudfront_discovery/cloudfront_stats.json             synthesized_verified_streams.txt; do
+          for f in \
+            discovered_imported.m3u \
+            cloudfront_discovery/cloudfront_channels.m3u \
+            cloudfront_discovery/cloudfront_stats.json \
+            synthesized_verified_streams.txt; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
@@ -239,7 +236,6 @@ jobs:
 
           git commit -m "chore: update discovery outputs [skip ci]"
 
-          # Retry fetch + rebase + push to avoid 'fetch first' rejections
           for attempt in 1 2 3 4 5; do
             echo "Push attempt $attempt/5..."
             git fetch origin main
@@ -259,10 +255,10 @@ jobs:
     name: Verify Streams & Update Playlists
     needs: discover
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     if: >-
-      (always() && needs.discover.outputs.run_update == 'true') ||
-      (github.event_name == 'workflow_dispatch' && inputs.run_mode == 'update_only')
+      (github.event_name == 'workflow_dispatch' && inputs.run_mode == 'update_only') ||
+      (needs.discover.result == 'success' && needs.discover.outputs.run_update == 'true')
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -315,8 +311,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Stage only verified playlists & summary files
-          for f in             playlist.m3u             custom_playlist.m3u             bd_all_ott_playlist.m3u             discovered_imported.m3u; do
+          for f in \
+            playlist.m3u \
+            custom_playlist.m3u \
+            bd_all_ott_playlist.m3u \
+            discovered_imported.m3u; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
@@ -329,7 +328,6 @@ jobs:
 
           git commit -m "chore: update verified playlists [skip ci]"
 
-          # Retry fetch + rebase + push to avoid 'fetch first' rejections
           for attempt in 1 2 3 4 5; do
             echo "Push attempt $attempt/5..."
             git fetch origin main
