@@ -414,9 +414,7 @@ def normalize_url(url: str) -> str:
     if not url or not isinstance(url, str):
         return ""
     u = url.strip()
-    if u.lower().startswith("http://"):
-        u = "https://" + u[7:]
-    elif not u.lower().startswith(("http://", "https://")):
+    if not u.lower().startswith(("http://", "https://")):
         return u
     parsed = urllib.parse.urlparse(u)
     scheme = parsed.scheme.lower()
@@ -444,8 +442,8 @@ def atomic_write_text(path: Path, content: str) -> None:
         if tmp_path.exists():
             try:
                 tmp_path.unlink()
-            except Exception:
-                pass
+            except Exception as _exc:
+                log(f"Ignored error: {type(_exc).__name__}: {_exc}")
 
 
 def atomic_write_bytes(path: Path, data: bytes) -> None:
@@ -458,8 +456,8 @@ def atomic_write_bytes(path: Path, data: bytes) -> None:
         if tmp_path.exists():
             try:
                 tmp_path.unlink()
-            except Exception:
-                pass
+            except Exception as _exc:
+                log(f"Ignored error: {type(_exc).__name__}: {_exc}")
 
 
 def atomic_write_json(path: Path, payload: Dict[str, Any], compact: bool = False) -> None:
@@ -937,9 +935,7 @@ def normalize_url_for_dedup(raw_u: str) -> str:
     u = (raw_u or "").strip()
     if not u:
         return ""
-    if u.lower().startswith("http://"):
-        u = "https://" + u[7:]
-    elif not u.lower().startswith(("http://", "https://")):
+    if not u.lower().startswith(("http://", "https://")):
         return u
     parsed = urllib.parse.urlparse(u)
     if not parsed or not parsed.hostname:
@@ -1304,8 +1300,8 @@ def _load_historical_identity_categories() -> Dict[str, str]:
                             hist_map[ck] = auth_c or pending_grp
                         pending_grp = ""
                         pending_tvg_id = ""
-        except Exception:
-            pass
+        except Exception as _exc:
+            log(f"Ignored error: {type(_exc).__name__}: {_exc}")
 
     perf_hist = load_json_dict(PERFORMANCE_HISTORY_JSON)
     runs = perf_hist.get("runs") if isinstance(perf_hist.get("runs"), list) else []
@@ -2352,8 +2348,8 @@ class RuntimeGuardState:
         if retry_after_header:
             try:
                 cooldown = max(2.0, min(30.0, float(retry_after_header.strip())))
-            except ValueError:
-                pass
+            except ValueError as _exc:
+                log(f"Ignored error: {type(_exc).__name__}: {_exc}")
         host = self._host_of(url)
         with self.lock:
             self.rate_limit_hits += 1
@@ -2409,8 +2405,8 @@ def _resolve_and_validate_ssrf(url: str) -> Tuple[str, List[str]]:
     try:
         literal_ip = ipaddress.ip_address(hostname)
         return ("", []) if _is_forbidden_ip(literal_ip) else (url, [str(literal_ip)])
-    except ValueError:
-        pass
+    except ValueError as _exc:
+        log(f"Ignored error: {type(_exc).__name__}: {_exc}")
     port = parsed.port or (443 if parsed.scheme == "https" else 80)
     try:
         addr_info = socket.getaddrinfo(hostname, port, socket.AF_UNSPEC, socket.SOCK_STREAM)
@@ -2553,8 +2549,8 @@ def http_get(
                             data2 = resp2.read(max_bytes) if max_bytes > 0 else resp2.read(2_000_000)
                             GUARD.record_success(final_url2 or url)
                             return status2, hdrs2, data2 or b"", final_url2
-                    except Exception:
-                        pass
+                    except Exception as _exc:
+                        log(f"Ignored error: {type(_exc).__name__}: {_exc}")
             elif 200 <= status < 400:
                 GUARD.record_success(final_url or url)
             return status, hdrs, data or b"", final_url
@@ -2568,8 +2564,8 @@ def http_get(
         body = b""
         try:
             body = exc.read(4096) or b""
-        except Exception:
-            pass
+        except Exception as _exc:
+            log(f"Ignored error: {type(_exc).__name__}: {_exc}")
         final_err_url = exc.geturl() or url
         if not _validate_url_ssrf(final_err_url):
             final_err_url = url
@@ -3557,8 +3553,8 @@ def create_pre_update_snapshot(target_m3u: Path, snapshot_dir: Path = SNAPSHOT_D
         for old_snap in sorted(snapshot_dir.glob(f"{target_m3u.stem}_*{target_m3u.suffix}"))[:-15]:
             try:
                 old_snap.unlink()
-            except Exception:
-                pass
+            except Exception as _exc:
+                log(f"Ignored error: {type(_exc).__name__}: {_exc}")
         return snap_path
     except Exception as exc:
         log(f"Snapshot creation failed: {exc}")
@@ -3606,8 +3602,6 @@ def validate_playlist_content(
     valid_urls = 0
     invalid_urls = []
     for idx_c, ch in enumerate(entries):
-        if idx_c >= 400:
-            break
         url = str(ch.get("url") or "").strip()
         if url:
             details["url_count"] += 1
@@ -3645,6 +3639,7 @@ def validate_playlist_content(
         has_header
         and len(entries) >= min_entries
         and extinf_count == len(entries)
+        and details["extinf_url_pairs_ok"]
         and details["category_integrity_ok"]
     )
     details["error"] = None if is_valid else "validation_failed"
@@ -3852,8 +3847,8 @@ def parse_m3u_to_channel_dicts(m3u_text: str, latency_lookup: Optional[Dict[str,
                             pending_referer = str(h_value).strip()
                         elif str(h_key).lower() == "user-agent":
                             pending_user_agent = str(h_value).strip()
-            except (ValueError, TypeError):
-                pass
+            except (ValueError, TypeError) as _exc:
+                log(f"Ignored error: {type(_exc).__name__}: {_exc}")
             continue
         if line.startswith("#"):
             continue
@@ -3926,8 +3921,8 @@ def _resolve_custom_channels_file(txt_path: Path) -> Optional[Path]:
         for candidate in parent.iterdir():
             if candidate.is_file() and candidate.name.lower() == target_lower:
                 return candidate
-    except Exception:
-        pass
+    except Exception as _exc:
+        log(f"Ignored error: {type(_exc).__name__}: {_exc}")
     return None
 
 
@@ -4491,7 +4486,7 @@ def run_automated_regression_tests(
         _record("channel_retention", False, {"error": str(exc)})
 
     try:
-        sample_urls = [str(ch.get("url") or "") for ch in (approved_channels or []) if ch.get("url")][:5]
+        sample_urls = [str(ch.get("url") or "") for ch in (approved_channels or []) if ch.get("url")]
         dead_hits = []
         for u in sample_urls:
             ok_u, _, _ = stage_url_validation(u)
