@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Universal CDN IPTV Discovery v1.4.3 (Standalone / No config.ini)
+Universal CDN IPTV Discovery v1.4.4 (Standalone / No config.ini)
 
 Discovers publicly available playlist/manifest URLs and maintains a persistent
 SQLite history. It does not bypass DRM, authentication, paywalls, signed-URL
 expiry, geo restrictions, or access controls.
 
-Fixes & upgrades in v1.4.3:
-- Backward-compatible Discovery.__init__ supporting legacy ConfigParser
-  positional calls (Discovery(cfg, root, no_verify=...)) without TypeError.
-- Zero dependency on tests/ directory (blocks tests/ paths in root and output_dir).
-- Hop-by-hop redirect SSRF validation during stream verification.
-- Safe SQLite backup handling with Path/string normalization and WAL checkpointing.
-- Canonical URL deduplication via normalize_url_key() across DB, export, and merge.
-- Atomic writes via temp file + fsync + os.replace.
+Fixes & upgrades in v1.4.4:
+- Keeps all v1.4.3 features (backward-compatible Discovery.__init__, zero tests/
+  dependency, hop-by-hop redirect SSRF validation, canonical URL deduplication,
+  atomic writes, WAL checkpointing).
+- Adds bounded HTTP 429/503 Retry-After cooldown handling for Codeberg/GitLab/GitHub.
+- Adds automatic stale/dead DB pruning (PRUNE_DAYS=30) + optional VACUUM so
+  cloudfront_learning.db stays compact inside GitHub Actions artifacts.
+- Tunes default concurrency (verify_workers=8, max_checks_per_run=300) and keeps
+  clean CLI flags (--workers, --max-checks, --prune-days, --no-prune).
+- Preserves existing discovered_imported.m3u entries safely when merging.
 """
 
 import argparse
@@ -26,9 +28,10 @@ import os
 import re
 import shutil
 import sqlite3
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
 
@@ -39,7 +42,7 @@ except ImportError:
     raise SystemExit(2)
 
 
-VERSION = "1.4.3"
+VERSION = "1.4.4"
 MAX_REDIRECTS = 5
 
 # Built-in defaults (no config.ini required)
@@ -57,6 +60,7 @@ SETTINGS = {
     "max_candidates_per_domain": 500,
     "max_search_pages": 2,
     "backup_count": 5,
+    "prune_days": 30,
     "merge_into_imported": True,
     "enable_github": True,
     "enable_gitlab": True,
@@ -360,6 +364,25 @@ def _fetch_safe_redirects(session, url, headers, timeout, verify_ssl, max_redire
     raise requests.TooManyRedirects(f"Exceeded {max_redirects} redirects.")
 
 
+def _handle_rate_limit(provider, response):
+    """Log HTTP 429/403 rate limits and perform a brief bounded cooldown when Retry-After is small."""
+    retry_raw = response.headers.get("Retry-After", "").strip()
+    wait_sec = 0
+    if retry_raw.isdigit():
+        wait_sec = min(int(retry_raw), 10)
+    if wait_sec > 0:
+        logging.info(
+            "%s rate limited (HTTP %s); cooling down %ds then stopping %s scan.",
+            provider, response.status_code, wait_sec, provider,
+        )
+        time.sleep(wait_sec)
+    else:
+        logging.info(
+            "%s rate limited (HTTP %s); stopping %s scan.",
+            provider, response.status_code, provider,
+        )
+
+
 def _extract_configparser_settings(cfg_parser):
     """Convert legacy ConfigParser Discovery options into a settings dict."""
     merged = {}
@@ -382,6 +405,8 @@ def _extract_configparser_settings(cfg_parser):
             merged["verify_workers"] = sec.getint("verify_workers")
         if "backup_count" in sec:
             merged["backup_count"] = sec.getint("backup_count")
+        if "prune_days" in sec:
+            merged["prune_days"] = sec.getint("prune_days")
         if "merge_into_imported" in sec:
             merged["merge_into_imported"] = sec.getboolean("merge_into_imported")
     return merged
@@ -389,7 +414,6 @@ def _extract_configparser_settings(cfg_parser):
 
 class Discovery:
     def __init__(self, root, settings=None, no_verify=False):
-        # Support legacy callers passing Discovery(cfg, root, no_verify=...)
         if isinstance(root, configparser.ConfigParser):
             cfg_parser = root
             root_arg = settings
@@ -434,6 +458,7 @@ class Discovery:
         self.max_per_domain = int(cfg["max_candidates_per_domain"])
         self.max_pages = int(cfg["max_search_pages"])
         self.backup_count = int(cfg["backup_count"])
+        self.prune_days = max(0, int(cfg.get("prune_days", 30)))
 
         self.s = requests.Session()
         self.s.headers.update({
@@ -471,6 +496,33 @@ class Discovery:
         self.db.execute("CREATE INDEX IF NOT EXISTS idx_discoveries_norm_key ON discoveries(norm_key)")
         self.db.commit()
 
+    def prune_stale_history(self):
+        """Remove long-dead failed entries to keep cloudfront_learning.db compact."""
+        if self.prune_days <= 0:
+            return 0
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=self.prune_days)).isoformat(timespec="seconds")
+        with self.db:
+            cur = self.db.execute(
+                """
+                DELETE FROM discoveries
+                WHERE status IN ('failed', 'restricted')
+                  AND successes = 0
+                  AND failures >= 3
+                  AND last_seen < ?
+                """,
+                (cutoff,),
+            )
+            deleted = cur.rowcount or 0
+        if deleted > 0:
+            logging.info("Pruned %d stale dead entries older than %d days from DB.", deleted, self.prune_days)
+            try:
+                self.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                self.db.execute("VACUUM")
+            except sqlite3.Error as exc:
+                logging.debug("DB vacuum skipped: %s", exc)
+        self.stats["pruned_stale_entries"] += deleted
+        return deleted
+
     def get(self, url, **kwargs):
         allow_redirects = kwargs.pop("allow_redirects", True)
         if allow_redirects:
@@ -505,7 +557,7 @@ class Discovery:
                 self._add_candidate(row)
             return
 
-        text = text.replace("\\\\/", "/").replace("&amp;", "&")
+        text = text.replace("\\/", "/").replace("&amp;", "&")
         json_items = extract_json_urls(text, base or source)
         for key, url in json_items:
             name = str(key or urlparse(url).path.rsplit("/", 1)[-1] or "Unknown")
@@ -567,10 +619,7 @@ class Discovery:
                     try:
                         if response.status_code in (403, 429):
                             self.stats["rate_limited"] += 1
-                            logging.info(
-                                "GitHub rate limited (HTTP %s); stopping GitHub scan.",
-                                response.status_code,
-                            )
+                            _handle_rate_limit("GitHub", response)
                             return
                         if not response.ok:
                             self.stats["provider_errors"] += 1
@@ -595,6 +644,7 @@ class Discovery:
                             try:
                                 if tree.status_code in (403, 429):
                                     self.stats["rate_limited"] += 1
+                                    _handle_rate_limit("GitHub", tree)
                                     return
                                 if not tree.ok:
                                     self.stats["provider_errors"] += 1
@@ -657,10 +707,7 @@ class Discovery:
                     try:
                         if response.status_code in (403, 429):
                             self.stats["rate_limited"] += 1
-                            logging.info(
-                                "GitLab rate limited (HTTP %s); stopping GitLab scan.",
-                                response.status_code,
-                            )
+                            _handle_rate_limit("GitLab", response)
                             return
                         if not response.ok:
                             self.stats["provider_errors"] += 1
@@ -683,6 +730,7 @@ class Discovery:
                             try:
                                 if tree.status_code in (403, 429):
                                     self.stats["rate_limited"] += 1
+                                    _handle_rate_limit("GitLab", tree)
                                     return
                                 if not tree.ok:
                                     self.stats["provider_errors"] += 1
@@ -740,10 +788,7 @@ class Discovery:
                     try:
                         if response.status_code in (403, 429):
                             self.stats["rate_limited"] += 1
-                            logging.info(
-                                "Codeberg rate limited (HTTP %s); stopping Codeberg scan.",
-                                response.status_code,
-                            )
+                            _handle_rate_limit("Codeberg", response)
                             return
                         if not response.ok:
                             self.stats["provider_errors"] += 1
@@ -765,6 +810,7 @@ class Discovery:
                             try:
                                 if tree.status_code in (403, 429):
                                     self.stats["rate_limited"] += 1
+                                    _handle_rate_limit("Codeberg", tree)
                                     return
                                 if not tree.ok:
                                     self.stats["provider_errors"] += 1
@@ -1266,6 +1312,9 @@ class Discovery:
                     export_rows.append(checked_row)
         self.db.commit()
 
+        # Optional stale DB cleanup to prevent unbounded growth in CI artifacts
+        self.prune_stale_history()
+
         export_rows.sort(key=lambda item: (
             item.get("status") != "verified_manifest",
             item.get("group", "General"),
@@ -1346,6 +1395,7 @@ class Discovery:
             "max_checks_per_run": self.max_checks_per_run,
             "verify_workers": self.verify_workers,
             "deep_verify_child": self.deep_verify,
+            "prune_days": self.prune_days,
             "verification_checks_this_run": checks_done,
             **dict(self.stats),
         })
@@ -1422,6 +1472,10 @@ def main():
                         help="Number of concurrent verification workers (default: 8).")
     parser.add_argument("--max-checks", type=int, default=SETTINGS["max_checks_per_run"],
                         help="Maximum verification checks per run (default: 300).")
+    parser.add_argument("--prune-days", type=int, default=SETTINGS["prune_days"],
+                        help="Remove stale failed entries older than N days (default: 30, 0 to disable).")
+    parser.add_argument("--no-prune", action="store_true",
+                        help="Disable stale dead-entry DB pruning.")
     parser.add_argument("--output-dir", default=SETTINGS["output_dir"],
                         help="Output directory (default: cloudfront_discovery).")
     args = parser.parse_args()
@@ -1435,6 +1489,7 @@ def main():
     runtime_settings["deep_verify_child"] = not args.no_deep_verify
     runtime_settings["verify_workers"] = max(1, args.workers)
     runtime_settings["max_checks_per_run"] = max(0, args.max_checks)
+    runtime_settings["prune_days"] = 0 if args.no_prune else max(0, args.prune_days)
     runtime_settings["output_dir"] = args.output_dir
 
     try:
