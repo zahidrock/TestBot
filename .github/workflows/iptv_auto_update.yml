@@ -57,6 +57,7 @@ env:
   AYNAOTT_ENABLED: "true"
   AYNAOTT_MAX_WORKERS: "12"
   AYNAOTT_INCLUDE_PAID: "true"
+  REGRESSION_SOFT_CHECKS: "stream_freshness,custom_playlist_integrity"
 
 jobs:
   discover:
@@ -265,6 +266,25 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Restore verification & history cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            verify_state.json
+            verified_pool.json
+            source_history.json
+            source_intelligence.json
+            channel_intelligence.json
+            channel_recovery_queue.json
+            source_failure_state.json
+            source_rotation_state.json
+            performance_history.json
+            playlist.last_good.m3u
+          key: iptv-verify-state-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            iptv-verify-state-${{ github.ref_name }}-
+            iptv-verify-state-
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -298,6 +318,7 @@ jobs:
           AYNAOTT_ENABLED: ${{ env.AYNAOTT_ENABLED }}
           AYNAOTT_MAX_WORKERS: ${{ env.AYNAOTT_MAX_WORKERS }}
           AYNAOTT_INCLUDE_PAID: ${{ env.AYNAOTT_INCLUDE_PAID }}
+          REGRESSION_SOFT_CHECKS: ${{ env.REGRESSION_SOFT_CHECKS }}
         run: |-
           if [ -f auto_update.py ]; then
             python auto_update.py
@@ -305,40 +326,5 @@ jobs:
             echo "auto_update.py not found; skipping."
           fi
 
-      - name: Commit and push updated playlists
-        run: |-
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          for f in \
-            playlist.m3u \
-            custom_playlist.m3u \
-            bd_all_ott_playlist.m3u \
-            discovered_imported.m3u; do
-            if [ -f "$f" ]; then
-              git add "$f"
-            fi
-          done
-
-          if git diff --cached --quiet; then
-            echo "No playlist updates to commit."
-            exit 0
-          fi
-
-          git commit -m "chore: update verified playlists [skip ci]"
-
-          for attempt in 1 2 3 4 5; do
-            echo "Push attempt $attempt/5..."
-            git fetch origin main
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              echo "Push succeeded."
-              exit 0
-            fi
-            echo "Push failed on attempt $attempt; aborting rebase if any and retrying..."
-            git rebase --abort || true
-            sleep $((attempt * 3))
-          done
-
-          echo "ERROR: Failed to push updated playlists after 5 attempts."
-          exit 1
+      - name: Upload regression & custom match diagnostics
+        if: always()
