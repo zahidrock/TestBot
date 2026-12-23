@@ -1,15 +1,15 @@
 """
-Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.1)
--------------------------------------------------------------------------
+Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.1 - Full / No-Skip)
+------------------------------------------------------------------------------------------
 - Keeps all existing public sources (`iptv-org`, existing JSON buckets,
   `mined_scraper_patterns.json`, `source_history.json`, `domain_headers.json`) intact.
-- Adds recursive multi-depth source discovery:
+- Adds recursive multi-depth source discovery with NO intensity/quota skipping:
     1. Deep Source Crawler (web pages, raw indexes, open repos)
     2. Domain Discovery (IPTV / OTT / HLS / M3U / BDIX / BD & IN TV domains)
     3. Playlist Index Scanner (.m3u, .m3u8, .json, .txt index discovery)
-    4. GitHub Repository Scanner (quota-aware search + repo tree/file scanning)
+    4. GitHub Repository Scanner (full query + repo tree/file scanning)
     5. Source Expansion (extracts new domains/sub-feeds/API paths recursively)
-    6. Search Engine Discovery (query-driven public search / DuckDuckGo HTML endpoints)
+    6. Search Engine Discovery (runs all public search / DuckDuckGo HTML queries)
     7. SQLite Self-Learning Store (`discovery_learning.db`) scoring domains & sources
 - Strictly blocks HTML responses, validates `Content-Type` and M3U/stream URLs,
   maintains a persistent bad/HTML URL blocklist (`bad_stream_urls.json`), and
@@ -44,46 +44,26 @@ BAD_URLS_JSON = Path(os.getenv("BAD_STREAM_URLS_JSON", "bad_stream_urls.json"))
 IMPORTED_PLAYLIST_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
 DISCOVERY_DB_PATH = Path(os.getenv("DISCOVERY_DB_PATH", "discovery_learning.db"))
 
-DISCOVERY_INTENSITY = os.getenv("DISCOVERY_INTENSITY", "medium").strip().lower()
+# Full / No-Skip configuration defaults
+DISCOVERY_INTENSITY = os.getenv("DISCOVERY_INTENSITY", "high").strip().lower()
 MAX_WORKERS = max(4, min(24, int(os.getenv("DISCOVERY_WORKERS", "14"))))
 HTTP_TIMEOUT = max(3.0, min(20.0, float(os.getenv("DISCOVERY_TIMEOUT", "8.0"))))
 MAX_DISCOVERY_SEEDS = max(
-    10,
-    min(
-        500,
-        int(
-            os.getenv(
-                "MAX_DISCOVERY_SEEDS",
-                "260" if DISCOVERY_INTENSITY == "high" else ("180" if DISCOVERY_INTENSITY == "medium" else "70"),
-            )
-        ),
-    ),
+    50,
+    min(500, int(os.getenv("MAX_DISCOVERY_SEEDS", "300"))),
 )
 MAX_SUBPAGES_PER_DOMAIN = max(1, min(12, int(os.getenv("MAX_SUBPAGES_PER_DOMAIN", "6"))))
-MAX_HIDDEN_PATH_PROBES_PER_HOST = max(0, min(12, int(os.getenv("MAX_HIDDEN_PATH_PROBES_PER_HOST", "6"))))
+MAX_HIDDEN_PATH_PROBES_PER_HOST = max(
+    1,
+    min(20, int(os.getenv("MAX_HIDDEN_PATH_PROBES_PER_HOST", "15"))),
+)
 MAX_RECURSION_DEPTH = max(
     1,
-    min(
-        4,
-        int(
-            os.getenv(
-                "MAX_RECURSION_DEPTH",
-                "3" if DISCOVERY_INTENSITY == "high" else ("2" if DISCOVERY_INTENSITY == "medium" else "1"),
-            )
-        ),
-    ),
+    min(4, int(os.getenv("MAX_RECURSION_DEPTH", "3"))),
 )
 MAX_RECURSIVE_NODES_PER_WAVE = max(
     10,
-    min(
-        200,
-        int(
-            os.getenv(
-                "MAX_RECURSIVE_NODES_PER_WAVE",
-                "90" if DISCOVERY_INTENSITY == "high" else ("45" if DISCOVERY_INTENSITY == "medium" else "15"),
-            )
-        ),
-    ),
+    min(200, int(os.getenv("MAX_RECURSIVE_NODES_PER_WAVE", "90"))),
 )
 GH_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 
@@ -1191,11 +1171,8 @@ def is_playlist_index_url(url: str) -> bool:
 
 
 def discover_via_search_engines(store: Optional[DiscoveryLearningStore] = None) -> Tuple[List[str], List[str]]:
-    if DISCOVERY_INTENSITY == "low":
-        log("Low intensity mode: skipping Search Engine Discovery.")
-        return [], []
-
-    queries = SEARCH_ENGINE_QUERIES[:2] if DISCOVERY_INTENSITY == "medium" else SEARCH_ENGINE_QUERIES
+    # No skipping: always run every search query
+    queries = SEARCH_ENGINE_QUERIES
     found_urls: List[str] = []
     found_domains: List[str] = []
     seen_u: Set[str] = set()
@@ -1484,10 +1461,8 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str], List
 
 
 def is_low_quota_mode() -> bool:
-    if DISCOVERY_INTENSITY == "low":
-        return True
-    val = str(os.getenv("GH_API_LOW_QUOTA", "") or "").strip().lower()
-    return val in ("1", "true", "yes", "on")
+    # Disabled so GitHub mining, tree scans, and seeds are never skipped/throttled
+    return False
 
 
 def mine_open_source_scraper_patterns(
@@ -1499,16 +1474,10 @@ def mine_open_source_scraper_patterns(
     endpoints: Set[str] = {e for e in (prev.get("discovered_endpoints") or []) if not is_blocked_url(str(e))}
     repo_sources: Set[str] = set(prev.get("mined_repos") or [])
 
-    low_quota = is_low_quota_mode()
-    if low_quota:
-        log("Low-quota / low-intensity mode active: throttling GitHub Search queries and repo file probes.")
-
-    queries = GITHUB_SCRAPER_QUERIES[:2] if low_quota else (
-        GITHUB_SCRAPER_QUERIES[:4] if DISCOVERY_INTENSITY == "medium" else GITHUB_SCRAPER_QUERIES
-    )
-    per_page = 5 if low_quota else 10
-    repo_limit = 3 if low_quota else (6 if DISCOVERY_INTENSITY == "medium" else 10)
-    file_limit = 6 if low_quota else len(GITHUB_REPO_FILES)
+    queries = GITHUB_SCRAPER_QUERIES
+    per_page = 10
+    repo_limit = 10
+    file_limit = len(GITHUB_REPO_FILES)
 
     gh_headers = {"Accept": "application/vnd.github+json"}
     if GH_TOKEN:
@@ -1537,19 +1506,18 @@ def mine_open_source_scraper_patterns(
             repo_sources.add(full_name)
 
             tree_files: List[str] = list(GITHUB_REPO_FILES[:file_limit])
-            if not low_quota:
-                tree_u = f"https://api.github.com/repos/{full_name}/git/trees/{urllib.parse.quote(default_branch)}?recursive=1"
-                st_t, _, data_t, _ = http_get_sample(tree_u, max_bytes=524288, timeout=6.0, extra_headers=gh_headers)
-                if st_t == 200 and data_t:
-                    tree_obj = parse_json_lenient(data_t.decode("utf-8", errors="ignore"))
-                    if isinstance(tree_obj, dict):
-                        for node in (tree_obj.get("tree") or [])[:120]:
-                            if isinstance(node, dict) and node.get("type") == "blob":
-                                p_str = str(node.get("path") or "").strip()
-                                if p_str.lower().endswith((".m3u", ".m3u8", ".json", ".txt", ".py")) and p_str not in tree_files:
-                                    tree_files.append(p_str)
-                                    if len(tree_files) >= file_limit + 12:
-                                        break
+            tree_u = f"https://api.github.com/repos/{full_name}/git/trees/{urllib.parse.quote(default_branch)}?recursive=1"
+            st_t, _, data_t, _ = http_get_sample(tree_u, max_bytes=524288, timeout=6.0, extra_headers=gh_headers)
+            if st_t == 200 and data_t:
+                tree_obj = parse_json_lenient(data_t.decode("utf-8", errors="ignore"))
+                if isinstance(tree_obj, dict):
+                    for node in (tree_obj.get("tree") or [])[:120]:
+                        if isinstance(node, dict) and node.get("type") == "blob":
+                            p_str = str(node.get("path") or "").strip()
+                            if p_str.lower().endswith((".m3u", ".m3u8", ".json", ".txt", ".py")) and p_str not in tree_files:
+                                tree_files.append(p_str)
+                                if len(tree_files) >= file_limit + 12:
+                                    break
 
             for rel_file in tree_files:
                 raw_u = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/{rel_file}"
@@ -2202,9 +2170,6 @@ def run_discovery() -> Dict[str, Any]:
             if cu and not is_excluded_url(cu) and cu not in seed_set:
                 seed_set.add(cu)
                 seeds.append(cu)
-
-        if is_low_quota_mode():
-            seeds = seeds[: min(len(seeds), 65)]
 
         log(
             f"Starting Recursive Discovery (intensity={DISCOVERY_INTENSITY}, max_depth={MAX_RECURSION_DEPTH}, "
