@@ -672,18 +672,26 @@ def collect_candidate_endpoints(
 def generate_synthesized_scraper_module(
     endpoints_map: Dict[str, Dict[str, Any]], out_py: Path = SYNTH_SCRAPER_PY
 ) -> None:
-    healthy_urls = sorted(
-        ep_url
-        for ep_url, rec in endpoints_map.items()
-        if isinstance(rec, dict) and rec.get("healthy") and int(rec.get("verified_count", 0)) > 0
-    )
+    healthy_details: List[Dict[str, Any]] = []
+    healthy_urls: List[str] = []
+    for ep_url in sorted(endpoints_map.keys()):
+        rec = endpoints_map.get(ep_url)
+        if isinstance(rec, dict) and rec.get("healthy") and int(rec.get("verified_count", 0)) > 0:
+            healthy_urls.append(ep_url)
+            healthy_details.append({
+                "url": ep_url,
+                "verified_count": int(rec.get("verified_count", 0)),
+                "score": float(rec.get("score", 0.0)),
+                "verified_streams": list(rec.get("verified_streams") or []),
+            })
+
     code_lines = [
         '"""',
         "Auto-Synthesized OTT & IPTV Scraper Module",
         "Generated automatically by script_analyzer_builder.py (V2.5)",
         '"""',
         "from __future__ import annotations",
-        "from typing import Dict, List",
+        "from typing import Any, Dict, List",
         "",
         "SYNTHESIZED_VERIFIED_ENDPOINTS: List[str] = [",
     ]
@@ -692,10 +700,15 @@ def generate_synthesized_scraper_module(
     code_lines.extend([
         "]",
         "",
+        f"SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = {json.dumps(healthy_details, indent=2)}",
+        "",
         f"SYNTHESIZED_DOMAIN_HEADERS: Dict[str, Dict[str, str]] = {json.dumps(DOMAIN_HEADERS, indent=2)}",
         "",
         "def get_synthesized_endpoints() -> List[str]:",
         "    return list(SYNTHESIZED_VERIFIED_ENDPOINTS)",
+        "",
+        "def get_synthesized_endpoint_details() -> List[Dict[str, Any]]:",
+        "    return [dict(item) for item in SYNTHESIZED_ENDPOINT_DETAILS]",
         "",
     ])
     atomic_write_text(out_py, "\n".join(code_lines))
@@ -752,10 +765,12 @@ def build_and_update_endpoints() -> int:
             new_score = min(100.0, round(prev_score * 0.7 + min(30.0, v_cnt * 10.0), 2))
             healthy = True
             fail_streak = 0
+            verified_streams = res.get("verified_streams", [])
         else:
             new_score = max(0.0, round(prev_score * 0.6 - 5.0, 2))
             healthy = False
             fail_streak = prev_streak + 1
+            verified_streams = prev_rec.get("verified_streams", []) if fail_streak < 3 else []
 
         updated_map[u] = {
             "url": u,
@@ -764,7 +779,7 @@ def build_and_update_endpoints() -> int:
             "raw_count": r_cnt,
             "verified_count": v_cnt,
             "fail_streak": fail_streak,
-            "verified_streams": res.get("verified_streams", []),
+            "verified_streams": verified_streams,
             "last_checked": res.get("last_checked", int(time.time())),
             "reason": res.get("reason", ""),
         }
