@@ -313,8 +313,63 @@ def log(msg: str) -> None:
     print(f"[DiscoveryV10.1] {msg}", flush=True)
 
 
-def _resolve_prune_function() -> Optional[Callable[[], Any]]:
-    """Resolve prune_large_json_files from auto_update or prune_playlist with safe fallback."""
+def _prune_json_dict_caps(data: Dict[str, Any], max_list_items: int = 1000, max_dict_items: int = 5000) -> Tuple[Dict[str, Any], int]:
+    removed = 0
+    pruned: Dict[str, Any] = {}
+    for k, v in data.items():
+        if isinstance(v, list):
+            if len(v) > max_list_items:
+                removed += len(v) - max_list_items
+                pruned[k] = v[-max_list_items:]
+            else:
+                pruned[k] = v
+        elif isinstance(v, dict):
+            if len(v) > max_dict_items:
+                keys = list(v.keys())[-max_dict_items:]
+                removed += len(v) - max_dict_items
+                pruned[k] = {dk: v[dk] for dk in keys}
+            else:
+                pruned[k] = v
+        else:
+            pruned[k] = v
+    return pruned, removed
+
+
+def create_prune_large_json_files() -> Callable[[], Dict[str, int]]:
+    """Create a standalone prune_large_json_files implementation when external modules lack it."""
+    def prune_large_json_files() -> Dict[str, int]:
+        targets: List[Tuple[Path, int, int]] = [
+            (DISCOVERED_SOURCES_JSON, 500, 1000),
+            (MINED_PATTERNS_JSON, 600, 1000),
+            (BAD_URLS_JSON, 5000, 1000),
+            (SOURCE_HISTORY_JSON, 2000, 5000),
+            (Path("validation_queue.json"), 2000, 5000),
+            (Path("channel_recovery_queue.json"), 2000, 5000),
+            (Path("discovery_channels_db.json"), 5000, 10000),
+        ]
+        summary: Dict[str, int] = {}
+        for path, max_list, max_dict in targets:
+            if not path.exists():
+                continue
+            try:
+                raw_text = path.read_text(encoding="utf-8", errors="ignore")
+                parsed = parse_json_lenient(raw_text)
+                if not isinstance(parsed, dict):
+                    continue
+                pruned, removed = _prune_json_dict_caps(parsed, max_list_items=max_list, max_dict_items=max_dict)
+                if removed > 0 or path.stat().st_size > 2_000_000:
+                    pruned["updated_at"] = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+                    atomic_write_json(path, pruned, compact=True)
+                    summary[path.name] = removed
+            except Exception as exc:
+                log(f"Fallback prune warning on {path.name}: {exc}")
+        return summary
+
+    return prune_large_json_files
+
+
+def _resolve_prune_function() -> Callable[[], Dict[str, int]]:
+    """Resolve prune_large_json_files from auto_update or prune_playlist; otherwise create it."""
     for module_name in ("auto_update", "prune_playlist"):
         try:
             mod = __import__(module_name, fromlist=["prune_large_json_files"])
@@ -323,7 +378,14 @@ def _resolve_prune_function() -> Optional[Callable[[], Any]]:
                 return fn
         except Exception:
             continue
-    return None
+    created = create_prune_large_json_files()
+    try:
+        import auto_update as _auto_update_mod  # type: ignore
+        if not hasattr(_auto_update_mod, "prune_large_json_files"):
+            setattr(_auto_update_mod, "prune_large_json_files", created)
+    except Exception:
+        pass
+    return created
 
 
 def _has_control_or_binary_chars(s: str) -> bool:
@@ -392,12 +454,6 @@ def is_likely_media_or_playlist_url(url: str) -> bool:
 
 
 def normalize_ipv6_url(raw_url: str) -> str:
-    """
-    Repairs malformed IPv6 URLs before urllib.parse touches them:
-    - Wraps bare IPv6 hosts in `[...]`
-    - Fixes missing closing `]`
-    - Removes stray `[` or `]` around non-IPv6 hostnames/IPv4 addresses
-    """
     u = (raw_url or "").strip()
     if not u or _has_control_or_binary_chars(u):
         return ""
@@ -475,10 +531,6 @@ def safe_urlparse(url: str) -> Optional[urllib.parse.ParseResult]:
 
 
 def parse_json_lenient(raw_text: str) -> Optional[Any]:
-    """
-    Parses JSON payloads, repairing truncated strings, unclosed brackets/braces,
-    and trailing commas rather than failing with 'Unterminated string'.
-    """
     if not raw_text or not isinstance(raw_text, str):
         return None
     txt = raw_text.lstrip("\ufeff \t\r\n")
@@ -630,7 +682,6 @@ def _comparable_payload(data: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _json_changed(path: Path, new_payload: Dict[str, Any], compact: bool = False) -> bool:
-    """Return True if the JSON file should be rewritten (new content differs from existing)."""
     existing = load_json_dict(path)
     if not isinstance(existing, dict) or not existing:
         return True
@@ -886,9 +937,6 @@ def http_get_sample(
         return 0, {}, b"", target_url
 
 
-# =====================================================================
-# SQLITE SELF-LEARNING & RECURSIVE DISCOVERY STORE
-# =====================================================================
 class DiscoveryLearningStore:
     def __init__(self, db_path: Path = DISCOVERY_DB_PATH) -> None:
         self.db_path = db_path
@@ -1142,9 +1190,6 @@ def is_playlist_index_url(url: str) -> bool:
     return False
 
 
-# =====================================================================
-# SEARCH ENGINE DISCOVERY (PUBLIC INDEX / DUCKDUCKGO HTML)
-# =====================================================================
 def discover_via_search_engines(store: Optional[DiscoveryLearningStore] = None) -> Tuple[List[str], List[str]]:
     if DISCOVERY_INTENSITY == "low":
         log("Low intensity mode: skipping Search Engine Discovery.")
@@ -2304,18 +2349,17 @@ def run_discovery() -> Dict[str, Any]:
             log(f"README stats update error: {exc}")
 
         prune_fn = _resolve_prune_function()
-        if prune_fn is None:
-            log("Pruning skipped: prune_large_json_files not found in auto_update or prune_playlist.")
-        else:
-            try:
-                removed = prune_fn()
-                if isinstance(removed, dict):
-                    for fname, count in removed.items():
-                        log(f"Pruned {fname}: removed {count} entries")
-                elif removed is not None:
-                    log(f"Pruning completed: {removed}")
-            except Exception as exc:
-                log(f"Pruning error: {exc}")
+        try:
+            removed = prune_fn()
+            if isinstance(removed, dict) and removed:
+                for fname, count in removed.items():
+                    log(f"Pruned {fname}: removed {count} entries")
+            elif removed is not None:
+                log(f"Pruning completed: {removed}")
+            else:
+                log("Pruning completed (no entries removed).")
+        except Exception as exc:
+            log(f"Pruning error: {exc}")
 
         log(
             f"Discovered -> playlists={len(buckets['playlists'])}, "
