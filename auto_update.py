@@ -78,7 +78,6 @@ REGRESSION_SOFT_CHECKS: Set[str] = {
 MASTER_PLAYLIST_M3U = Path(os.getenv("MASTER_PLAYLIST_M3U", "playlist.m3u"))
 LAST_GOOD_PLAYLIST_M3U = Path(os.getenv("LAST_GOOD_PLAYLIST_M3U", "playlist.last_good.m3u"))
 CUSTOM_PLAYLIST_M3U = Path(os.getenv("CUSTOM_PLAYLIST_M3U", "custom_playlist.m3u"))
-ALL_BD_OTT_PLAYLIST_M3U = Path(os.getenv("ALL_BD_OTT_PLAYLIST_M3U", "bd_all_ott_playlist.m3u")).resolve()
 CUSTOM_CHANNELS_TXT = Path(os.getenv("CUSTOM_CHANNELS_TXT", "custom_channels.txt"))
 CUSTOM_CHANNELS_JSON = Path(os.getenv("CUSTOM_CHANNELS_JSON", "custom_channels.json"))
 UNMATCHED_SUGGESTIONS_TXT = Path(os.getenv("UNMATCHED_SUGGESTIONS_TXT", "custom_unmatched_suggestions.txt"))
@@ -4108,110 +4107,6 @@ def load_custom_top_channels(explicit_names: Optional[Iterable[Any]] = None) -> 
 CUSTOM_SOURCE_PRIORITY_TIERS: Tuple[Tuple[str, ...], ...] = (
     ("aynaott", "ayna ott", "ayna"), ("jagobd", "jago bd", "jago"), ("gpcdn", "gp cdn", "gpcnd", "gp-cdn", "grameenphone", "gp"),
 )
-ALL_BD_OTT_SOURCE_TIERS: Tuple[Tuple[str, ...], ...] = (
-    ("aynaott", "ayna.tv"),
-    ("jagobd", "jagobd.com", "jago.tv"),
-    ("gpcdn", "gpcnd", "gp-cdn", "grameenphone"),
-    ("toffeelive", "toffee.live", "toffeelive.com"),
-    ("bioscopelive", "bioscopelive.com"),
-    ("bongobd", "bongobd.com", "bongo.tv"),
-    ("tsports", "tsports.com", "tsportsbd"),
-    ("rabbitholebd", "rabbitholebd.com"),
-)
-
-
-def _all_bd_ott_source_tier(entry: Dict[str, Any]) -> int:
-    raw = str(entry.get("url") or "").strip()
-    if not raw:
-        return len(ALL_BD_OTT_SOURCE_TIERS)
-    parsed = safe_urlparse(raw)
-    host = (parsed.hostname or "").lower().strip(".") if parsed else ""
-    if not host:
-        return len(ALL_BD_OTT_SOURCE_TIERS)
-
-    for tier_idx, tokens in enumerate(ALL_BD_OTT_SOURCE_TIERS):
-        if any(host == token or host.endswith("." + token) or token in host.split(".") for token in tokens):
-            return tier_idx
-    return len(ALL_BD_OTT_SOURCE_TIERS)
-
-
-def build_all_bd_ott_playlist(
-    base_m3u_text: str, output_path: Path = ALL_BD_OTT_PLAYLIST_M3U, dedup_by_name: bool = True,
-    latency_lookup: Optional[Dict[str, int]] = None, extra_m3u_texts: Optional[Iterable[str]] = None,
-    validate_urls: bool = True,
-) -> Dict[str, int]:
-    header, entries = parse_m3u_to_channel_dicts(base_m3u_text or "", latency_lookup=latency_lookup)
-    for extra_txt in (extra_m3u_texts or []):
-        if extra_txt:
-            _, extra_entries = parse_m3u_to_channel_dicts(extra_txt, latency_lookup=latency_lookup)
-            entries.extend(extra_entries)
-
-    tier_entries = []
-    for ch in entries:
-        raw_url = str(ch.get("url") or "")
-        if validate_urls:
-            ok_u, valid_u, _ = stage_url_validation(raw_url)
-            if not ok_u:
-                continue
-        else:
-            valid_u = raw_url
-            if not valid_u.startswith(("http://", "https://")):
-                continue
-        ch_clean = dict(ch)
-        ch_clean["url"] = valid_u
-        ch_clean["norm_url"] = normalize_url_key(valid_u)
-        tier = _all_bd_ott_source_tier(ch_clean)
-        if tier < len(ALL_BD_OTT_SOURCE_TIERS):
-            tier_entries.append((tier, ch_clean))
-
-    tier_entries.sort(key=lambda pair: (pair[0], _category_priority_index(pair[1].get("group", "")), -float(pair[1].get("rank_score", 50.0)), int(pair[1].get("latency_ms", 999999))))
-
-    seen_urls: Set[str] = set()
-    seen_names: Set[str] = set()
-    selected: List[Dict[str, Any]] = []
-    tier_counts: Dict[int, int] = {i: 0 for i in range(len(ALL_BD_OTT_SOURCE_TIERS))}
-
-    for tier, ch in tier_entries:
-        u_key = ch.get("norm_url") or normalize_url_key(ch.get("url", ""))
-        n_key = ch.get("norm_name") or normalize_channel_key(ch.get("name", ""))
-        c_key = ch.get("core_name") or normalize_core_channel_key(ch.get("name", ""))
-        if not u_key or u_key in seen_urls or (dedup_by_name and ((n_key and n_key in seen_names) or (c_key and c_key in seen_names))):
-            continue
-        seen_urls.add(u_key)
-        if n_key:
-            seen_names.add(n_key)
-        if c_key:
-            seen_names.add(c_key)
-        selected.append(ch)
-        tier_counts[tier] += 1
-
-    out_lines = [header]
-    for ch in selected:
-        out_lines.append(str(ch.get("extinf") or f'#EXTINF:-1 group-title="{ch.get("group", "English / Entertainment")}",{ch.get("name", "Channel")}'))
-        out_lines.extend(_m3u_request_directives(ch))
-        out_lines.append(str(ch["url"]))
-
-    final_m3u_content = "\n".join(out_lines) + "\n"
-    target_out = Path(output_path).resolve()
-    atomic_write_text(target_out, final_m3u_content)
-    if target_out != ALL_BD_OTT_PLAYLIST_M3U:
-        atomic_write_text(ALL_BD_OTT_PLAYLIST_M3U, final_m3u_content)
-
-    stats = {
-        "total": len(selected), "aynaott": tier_counts.get(0, 0), "jagobd": tier_counts.get(1, 0),
-        "gpcdn": tier_counts.get(2, 0), "toffee": tier_counts.get(3, 0), "bioscope": tier_counts.get(4, 0),
-        "bongo": tier_counts.get(5, 0), "tsports": tier_counts.get(6, 0), "rabbithole": tier_counts.get(7, 0),
-        "other_bd_ott": tier_counts.get(8, 0),
-    }
-    log(
-        f"All BD OTT playlist -> {output_path}: total={stats['total']} "
-        f"(aynaott={stats['aynaott']}, jagobd={stats['jagobd']}, gpcdn={stats['gpcdn']}, "
-        f"toffee={stats['toffee']}, bioscope={stats['bioscope']}, bongo={stats['bongo']}, "
-        f"tsports={stats['tsports']}, rabbithole={stats['rabbithole']}, other_bd_ott={stats['other_bd_ott']})"
-    )
-    return stats
-
-
 def _custom_source_priority_tier(entry: Dict[str, Any]) -> int:
     blob = " ".join(str(entry.get(k) or "") for k in ("source_url", "url", "source_type", "extinf")).lower()
     for tier_idx, tokens in enumerate(CUSTOM_SOURCE_PRIORITY_TIERS):
@@ -4733,13 +4628,6 @@ def run_auto_update() -> int:
         atomic_write_text(LAST_GOOD_PLAYLIST_M3U, final_playlist_text)
         latency_lookup = {str(ch.get("url") or ""): int(ch.get("latency_ms", 999999)) for ch in approved_from_cache if ch.get("url")}
         build_custom_priority_playlist(final_playlist_text, latency_lookup=latency_lookup, extra_entries=approved_from_cache)
-        extra_bd_ott_texts = []
-        if DISCOVERED_IMPORTED_M3U.exists():
-            try:
-                extra_bd_ott_texts.append(DISCOVERED_IMPORTED_M3U.read_text(encoding="utf-8", errors="ignore"))
-            except Exception as _exc:
-                log(f"Ignored error: {type(_exc).__name__}: {_exc}")
-        build_all_bd_ott_playlist(final_playlist_text, latency_lookup=latency_lookup, extra_m3u_texts=extra_bd_ott_texts)
         log("=== GENERATE-ONLY COMPLETE ===")
         return EXIT_OK
 
@@ -4977,13 +4865,6 @@ def run_auto_update() -> int:
     latency_lookup = {str(ch.get("url") or ""): int(ch.get("latency_ms", 999999)) for ch in export_channels if ch.get("url")}
     build_custom_priority_playlist(final_playlist_text, latency_lookup=latency_lookup, extra_entries=export_channels)
 
-    extra_bd_ott_texts = []
-    if DISCOVERED_IMPORTED_M3U.exists():
-        try:
-            extra_bd_ott_texts.append(DISCOVERED_IMPORTED_M3U.read_text(encoding="utf-8", errors="ignore"))
-        except Exception as _exc:
-            log(f"Ignored error: {type(_exc).__name__}: {_exc}")
-    build_all_bd_ott_playlist(final_playlist_text, latency_lookup=latency_lookup, extra_m3u_texts=extra_bd_ott_texts)
 
     custom_playlist_text = CUSTOM_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore") if CUSTOM_PLAYLIST_M3U.exists() else ""
     stream_metrics = build_detailed_stream_metrics(export_channels, pipeline_results, stream_stats_updated, now_ts=now_ts)
