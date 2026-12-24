@@ -109,6 +109,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
       - name: Install Python dependencies
         run: |-
@@ -146,7 +147,6 @@ jobs:
               except Exception as exc:
                   print(f"Quota check warning: {exc}")
 
-          # Keep intensity at high so discovery is never skipped or throttled
           intensity = "high"
           print(f"GitHub API remaining={remaining} -> intensity={intensity}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
@@ -158,11 +158,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCOVERY_INTENSITY: ${{ steps.quota.outputs.intensity }}
         run: |-
+          echo "Start discovery: $(date -u +%H:%M:%S)"
           if [ -f discover_sources.py ]; then
             python discover_sources.py
           else
             echo "discover_sources.py not found; skipping standalone discovery script."
           fi
+          echo "End discovery: $(date -u +%H:%M:%S)"
 
       - name: Validate discover_sources output
         run: |-
@@ -257,7 +259,7 @@ jobs:
     name: Verify Streams & Update Playlists
     needs: discover
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     if: >-
       (github.event_name == 'workflow_dispatch' && inputs.run_mode == 'update_only') ||
       (needs.discover.result == 'success' && needs.discover.outputs.run_update == 'true')
@@ -290,6 +292,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
       - name: Install Python dependencies
         run: |-
@@ -321,11 +324,13 @@ jobs:
           AYNAOTT_INCLUDE_PAID: ${{ env.AYNAOTT_INCLUDE_PAID }}
           REGRESSION_SOFT_CHECKS: ${{ env.REGRESSION_SOFT_CHECKS }}
         run: |-
+          echo "Start auto_update: $(date -u +%H:%M:%S)"
           if [ -f auto_update.py ]; then
             python auto_update.py
           else
             echo "auto_update.py not found; skipping."
           fi
+          echo "End auto_update: $(date -u +%H:%M:%S)"
 
       - name: Upload regression & custom match diagnostics
         if: always()
