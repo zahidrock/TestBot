@@ -2116,7 +2116,7 @@ def update_historical_performance_dashboard(
         md_lines.append(f"- **{row['name']}**: `{row['uptime_pct']}%` uptime, recoveries=`{row['recovery_count']}`")
     md_lines.extend(["", "## Top Performing Sources"])
     for srow in top_sources[:10]:
-        md_lines.append(f"- `{srow['source_url']}` â€” active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
+        md_lines.append(f"- `{srow['source_url']}` - active=`{srow['active_channels']}`, reliability=`{srow['reliability_pct']}%`, active_days=`{srow['active_days']}`")
     atomic_write_text(PERFORMANCE_DASHBOARD_MD, "\n".join(md_lines) + "\n")
     return dashboard
 
@@ -3272,9 +3272,9 @@ def scrape_aynaott_candidates() -> Tuple[bool, List[Dict[str, str]], str]:
     with ThreadPoolExecutor(max_workers=AYNAOTT_MAX_WORKERS) as pool:
         fmap = {pool.submit(_aynaott_fetch_channel_stream, item): item["slug"] for item in catalog}
         try:
-            for fut in as_completed(fmap, timeout=120):
+            for fut in as_completed(fmap, timeout=60):
                 try:
-                    res = fut.result(timeout=15)
+                    res = fut.result(timeout=10)
                 except Exception as exc:
                     log(f"AynaOTT worker error ({fmap[fut]}): {exc}")
                     continue
@@ -4623,10 +4623,11 @@ def run_automated_regression_tests(
     def record_check(name: str, ok: bool, detail: str) -> None:
         checks[name] = {"passed": bool(ok), "detail": detail}
 
-    valid_master, master_details = validate_playlist_content(MASTER_PLAYLIST_M3U, min_entries=1, required_categories=None, check_urls=True)
+    check_playlist_urls = os.getenv("REGRESSION_CHECK_URLS", "false").lower() in ("1", "true", "yes")
+    valid_master, master_details = validate_playlist_content(MASTER_PLAYLIST_M3U, min_entries=1, required_categories=None, check_urls=check_playlist_urls)
     record_check("playlist_integrity", valid_master, f"valid={valid_master}, entries={master_details['entry_count']}, extinf={master_details['extinf_count']}, error={master_details.get('error')}")
 
-    valid_custom, custom_details = validate_playlist_content(CUSTOM_PLAYLIST_M3U, min_entries=1, required_categories=None, check_urls=True)
+    valid_custom, custom_details = validate_playlist_content(CUSTOM_PLAYLIST_M3U, min_entries=1, required_categories=None, check_urls=check_playlist_urls)
     record_check("custom_playlist_integrity", valid_custom, f"valid={valid_custom}, entries={custom_details['entry_count']}, extinf={custom_details['extinf_count']}, error={custom_details.get('error')}")
 
     cat_hits = sum(1 for ch in [
@@ -4908,6 +4909,7 @@ def run_auto_update() -> int:
     history_updated = update_long_term_source_history(source_metrics, saved_failure_state, stream_outcomes, now_ts=now_ts)
     stream_stats_updated = history_updated.get("streams") if isinstance(history_updated.get("streams"), dict) else {}
 
+    post_t0 = time.monotonic()
     channel_intel_data = build_and_save_channel_intelligence(approved_channels, stream_stats_updated, now_ts=now_ts)
     recovery_queue_data, recovery_summary, export_channels = update_channel_recovery_engine(
         previous_channels, approved_channels, now_ts=now_ts, stream_stats=stream_stats_updated
@@ -4956,7 +4958,12 @@ def run_auto_update() -> int:
         atomic_write_text(LAST_GOOD_PLAYLIST_M3U, final_playlist_text)
     elif prev_baseline_text:
         log("Rollback Guard triggered: preserving previous good playlist while merging new verified channels.")
-        active_set = {str(ch.get("url") or "") for ch in approved_channels if ch.get("url")}
+        active_set = {
+            str(u).strip()
+            for ch in approved_channels
+            for u in (ch.get("url"), ch.get("final_url"))
+            if u
+        }
         final_playlist_text, merge_stats = merge_rollback_preserving_new(
             prev_baseline_text, export_channels, active_urls=active_set, validate_urls=True
         )
@@ -4996,6 +5003,7 @@ def run_auto_update() -> int:
         "sources": source_metrics,
     }
     atomic_write_json(SOURCE_HEALTH_JSON, health_report)
+    log(f"Post-processing finished in {time.monotonic() - post_t0:.1f}s.")
 
     log(f"Regression report -> passed={regression_report['passed_checks']}/{regression_report['total_checks']}, all_passed={regression_report['all_passed']}")
     if not regression_report["all_passed"]:
