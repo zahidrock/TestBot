@@ -1,30 +1,42 @@
-name: Map M3U Producers
+name: Find Unused Files
 
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  map-m3u:
+  scan:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Run M3U producer mapper
-        run: python map_m3u_producers.py
-
-      - name: Commit and push maps
+      - name: List all tracked files and find unreferenced ones
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add m3u_producer_map.md m3u_producer_map.json
-          git diff --cached --quiet || git commit -m "Update M3U producer maps"
-          git push
+          python3 - << 'EOF'
+          from pathlib import Path
+
+          skip_dirs = {".git", ".github", "__pycache__", "node_modules"}
+          ignore_names = {"README.md", "LICENSE", ".gitignore"}
+
+          all_files = sorted(
+              p for p in Path(".").rglob("*")
+              if p.is_file() and not (set(p.parts) & skip_dirs)
+          )
+
+          print("=== ALL FILES ===")
+          for p in all_files:
+              print(p)
+
+          corpus = "\n".join(
+              p.read_text(encoding="utf-8", errors="ignore")
+              for p in Path(".").rglob("*")
+              if p.is_file() and p.suffix in {".py", ".yml", ".yaml", ".json", ".md", ".sh", ".ps1", ".bat"}
+          )
+
+          print("\n=== POSSIBLY UNUSED (NO TEXT REFERENCE FOUND) ===")
+          for p in all_files:
+              if p.name in ignore_names:
+                  continue
+              if p.name not in corpus and p.stem not in corpus:
+                  print(p)
+          EOF
