@@ -1,4 +1,4 @@
-name: Find Playlist References
+name: Map M3U Producers
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 jobs:
-  find-refs:
+  map-m3u:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,22 +18,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Scan for playlist_clean.m3u and playlist_custom.m3u
-        run: |
-          if [ -f find_playlist_refs.py ]; then
-            python find_playlist_refs.py
-          else
-            {
-              echo "=== REFERENCES TO playlist_clean.m3u / playlist_custom.m3u ==="
-              git grep -n -i -E "playlist_clean\.m3u|playlist_custom\.m3u" -- ':!.github/workflows/find_playlist_refs.yml' || echo "No matches found."
-            } > playlist_refs_report.txt
-          fi
-          cat playlist_refs_report.txt
+      - name: Run M3U producer mapper
+        run: python map_m3u_producers.py
 
-      - name: Commit and push playlist_refs_report.txt
+      - name: Commit and push maps
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add playlist_refs_report.txt
-          git diff --cached --quiet || git commit -m "Update playlist_refs_report.txt"
+          git add m3u_producer_map.md m3u_producer_map.json
+          git diff --cached --quiet || git commit -m "Update M3U producer maps"
           git push
