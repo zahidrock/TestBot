@@ -3,7 +3,7 @@ CI Guardrails for GitHub Actions IPTV Pipeline:
   - GitHub API Rate Limit monitoring (`core` & `search`)
   - Controlled retry with exponential backoff for transient command failures
   - Mandatory pre-replace backup & post-update integrity verification
-  - Non-destructive commit that preserves historical data & snapshots
+  - Non-destructive commit that preserves historical data, separate source M3Us & snapshots
 """
 from __future__ import annotations
 
@@ -201,6 +201,10 @@ def safe_git_commit(message: str) -> int:
         "synthesized_ott_scraper.json",
         "synthesized_ott_scraper.m3u",
         "synthesized_ott_scraper.py",
+        "synthesized_channel_scraper.m3u",
+        "synthesized_verified_streams.txt",
+        "cloudfront_discovery/cloudfront_channels.m3u",
+        "cloudfront_discovery/cloudfront_stats.json",
         "source_health.json",
         "source_history.json",
         "source_intelligence.json",
