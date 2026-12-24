@@ -364,7 +364,6 @@ jobs:
           for f in \
             playlist.m3u \
             custom_playlist.m3u \
-            bd_all_ott_playlist.m3u \
             discovered_imported.m3u; do
             if [ -f "$f" ]; then
               git add -f "$f"
