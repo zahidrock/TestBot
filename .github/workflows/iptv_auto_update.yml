@@ -40,7 +40,6 @@ env:
   TZ: "UTC"
   MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1200' }}
   BATCH_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '150' }}
-  # Keep comfortably below verify_and_update timeout-minutes (75m)
   MAX_PIPELINE_RUNTIME_SEC: "900"
   UPDATE_WORKERS: "10"
   HTTP_TIMEOUT: "3.5"
@@ -123,39 +122,20 @@ jobs:
 
       - name: Run Python syntax and regression tests
         run: |-
-          python -m compileall -q auto_update.py discover_sources.py script_analyzer_builder.py synthesized_channel_scraper.py universal_cdn_discovery.py prune_playlist.py scripts tests || true
+          python -m compileall -q auto_update.py discover_sources.py script_analyzer_builder.py synthesized_channel_scraper.py universal_cdn_discovery.py prune_playlist.py merge_source_playlists.py scripts tests || true
           if [ -d tests ]; then
             PYTHONPATH=. python -m pytest -q tests
           fi
 
-      - name: Check GitHub API quota (informational only)
+      - name: Check GitHub API quota (CI Guard)
         id: quota
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |-
-          python - <<'PY'
-          import json, os, urllib.request
-
-          token = os.getenv("GH_TOKEN", "").strip()
-          remaining = 60
-          if token:
-              try:
-                  req = urllib.request.Request(
-                      "https://api.github.com/rate_limit",
-                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
-                  )
-                  with urllib.request.urlopen(req, timeout=10) as resp:
-                      data = json.loads(resp.read().decode("utf-8", errors="ignore"))
-                  core = (data.get("resources") or {}).get("core") or {}
-                  remaining = int(core.get("remaining", 60))
-              except Exception as exc:
-                  print(f"Quota check warning: {exc}")
-
-          intensity = "high"
-          print(f"GitHub API remaining={remaining} -> intensity={intensity}")
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"intensity={intensity}\n")
-          PY
+          if [ -f scripts/ci_guards.py ]; then
+            python scripts/ci_guards.py check-rate-limit --min-core 25 --min-search 5
+          fi
+          echo "intensity=high" >> "$GITHUB_OUTPUT"
 
       - name: Run source discovery
         env:
@@ -221,14 +201,32 @@ jobs:
             echo "universal_cdn_discovery.py not found; skipping."
           fi
 
+      - name: Export separate source M3U playlists
+        run: |-
+          if [ -f discover_sources_m3u_export.py ]; then
+            python -c "from pathlib import Path; import json; from discover_sources_m3u_export import export_discover_sources_m3u; p=Path('discovered_sources.json'); export_discover_sources_m3u(json.loads(p.read_text(encoding='utf-8')) if p.exists() else {})"
+          fi
+          if [ -f synthesized_ott_scraper_m3u_export.py ]; then
+            python synthesized_ott_scraper_m3u_export.py
+          fi
+          if [ -f synthesized_channel_scraper_m3u_export.py ]; then
+            python synthesized_channel_scraper_m3u_export.py
+          fi
+
       - name: Commit and push discovery outputs
         run: |-
           set -euo pipefail
+          if [ -f scripts/ci_guards.py ]; then
+            python scripts/ci_guards.py safe-git-commit --message "chore: update discovery outputs [skip ci]"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           for f in \
             discovered_imported.m3u \
+            synthesized_ott_scraper.m3u \
+            synthesized_channel_scraper.m3u \
             cloudfront_discovery/cloudfront_channels.m3u \
             cloudfront_discovery/cloudfront_stats.json \
             synthesized_verified_streams.txt; do
@@ -313,6 +311,12 @@ jobs:
           fi
           python -m pip install requests pytest
 
+      - name: Ensure pre-update playlist backup
+        run: |-
+          if [ -f scripts/ci_guards.py ]; then
+            python scripts/ci_guards.py ensure-backup --playlist playlist.m3u --last-good playlist.last_good.m3u --snapshot-dir .pruner_snapshots
+          fi
+
       - name: Run auto_update.py
         env:
           MAX_VERIFY_STREAMS: ${{ env.MAX_VERIFY_STREAMS }}
@@ -343,6 +347,20 @@ jobs:
           fi
           echo "End auto_update: $(date -u +%H:%M:%S)"
 
+      - name: Merge all separate source playlists into playlist.m3u
+        run: |-
+          if [ -f merge_source_playlists.py ]; then
+            python merge_source_playlists.py --out playlist.m3u --last-good playlist.last_good.m3u
+          else
+            echo "merge_source_playlists.py not found; skipping merge step."
+          fi
+
+      - name: Verify playlist backup integrity
+        run: |-
+          if [ -f scripts/ci_guards.py ]; then
+            python scripts/ci_guards.py verify-playlist-backup --playlist playlist.m3u --last-good playlist.last_good.m3u --snapshot-dir .pruner_snapshots
+          fi
+
       - name: Upload regression & custom match diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -358,13 +376,23 @@ jobs:
       - name: Commit and push updated playlists
         run: |-
           set -euo pipefail
+          if [ -f scripts/ci_guards.py ]; then
+            python scripts/ci_guards.py safe-git-commit --message "chore: update verified playlists [skip ci]"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           for f in \
             playlist.m3u \
+            playlist.last_good.m3u \
             custom_playlist.m3u \
-            discovered_imported.m3u; do
+            discovered_imported.m3u \
+            synthesized_ott_scraper.m3u \
+            synthesized_channel_scraper.m3u \
+            cloudfront_discovery/cloudfront_channels.m3u \
+            cloudfront_discovery/cloudfront_stats.json \
+            synthesized_verified_streams.txt; do
             if [ -f "$f" ]; then
               git add -f "$f"
             fi
