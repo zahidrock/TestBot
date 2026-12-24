@@ -209,3 +209,30 @@ SYNTHESIZED_DOMAIN_HEADERS: Dict[str, Dict[str, str]] = {
 
 def get_synthesized_endpoints() -> List[str]:
     return list(SYNTHESIZED_VERIFIED_ENDPOINTS)
+def export_synthesized_ott_m3u(out_path: Path = Path("synthesized_ott_scraper.m3u")) -> int:
+    seen = set()
+    lines = ["#EXTM3U"]
+    count = 0
+    for raw_url in SYNTHESIZED_VERIFIED_ENDPOINTS:
+        url = str(raw_url or "").strip()
+        if not url.startswith(("http://", "https://")) or url in seen:
+            continue
+        seen.add(url)
+        lines.append(f'#EXTINF:-1 group-title="Synthesized OTT",OTT Stream {count + 1}')
+        host = url.split("/")[2].lower() if len(url.split("/")) > 2 else ""
+        headers = SYNTHESIZED_DOMAIN_HEADERS.get(host, {})
+        if headers.get("Referer"):
+            lines.append(f'#EXTVLCOPT:http-referrer={headers["Referer"]}')
+        if headers.get("User-Agent"):
+            lines.append(f'#EXTVLCOPT:http-user-agent={headers["User-Agent"]}')
+        lines.append(url)
+        count += 1
+    tmp_path = out_path.with_name(out_path.name + ".tmp")
+    tmp_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp_path.replace(out_path)
+    return count
+
+
+if __name__ == "__main__":
+    exported = export_synthesized_ott_m3u()
+    print(f"[SynthesizedOTT] Exported {exported} streams to synthesized_ott_scraper.m3u")
