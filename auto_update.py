@@ -3817,9 +3817,6 @@ def merge_rollback_preserving_new(
         raw_u = str(item.get("url") or "").strip()
         if not raw_u:
             return None
-        # Previous playlist entries and new_entries have already passed verification
-        # (new entries come from the verified pool/current verification batch). Do not
-        # issue thousands of duplicate HTTP probes while performing a rollback merge.
         if validate_urls:
             ok_u, valid_u, _ = stage_url_validation(raw_u)
             if not ok_u:
@@ -4144,9 +4141,6 @@ def build_all_bd_ott_playlist(
     validate_urls: bool = True,
 ) -> Dict[str, int]:
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text or "", latency_lookup=latency_lookup)
-    # Base playlist entries have already been verified by the main pipeline. Only
-    # newly imported supplemental entries need a fresh network probe.
-    trusted_base_urls = {normalize_url_key(str(ch.get("url") or "")) for ch in entries}
     for extra_txt in (extra_m3u_texts or []):
         if extra_txt:
             _, extra_entries = parse_m3u_to_channel_dicts(extra_txt, latency_lookup=latency_lookup)
@@ -4155,14 +4149,13 @@ def build_all_bd_ott_playlist(
     tier_entries = []
     for ch in entries:
         raw_url = str(ch.get("url") or "")
-        trusted_base = normalize_url_key(raw_url) in trusted_base_urls
-        if validate_urls and not trusted_base:
+        if validate_urls:
             ok_u, valid_u, _ = stage_url_validation(raw_url)
             if not ok_u:
                 continue
         else:
-            valid_u = clean_url(raw_url)
-            if not valid_u:
+            valid_u = raw_url
+            if not valid_u.startswith(("http://", "https://")):
                 continue
         ch_clean = dict(ch)
         ch_clean["url"] = valid_u
@@ -4658,9 +4651,9 @@ def run_automated_regression_tests(
 
     dummy_m3u = (
         "#EXTM3U\n"
-        '#EXTINF:-1 group-title="India / Entertainment",Star Jalsha\nhttps://cdn1.example.com/sj.m3u8\n'
-        '#EXTINF:-1 group-title="Bangladesh / News",Jamuna TV\nhttps://cdn1.example.com/jamuna.m3u8\n'
-        '#EXTINF:-1 group-title="English / Movies",HBO\nhttps://cdn1.example.com/hbo.m3u8\n'
+        '#EXTINF:-1 group-title="India / Entertainment",Star Jalsha\nhttps://cdn1.test/sj.m3u8\n'
+        '#EXTINF:-1 group-title="Bangladesh / News",Jamuna TV\nhttps://cdn2.test/jamuna.m3u8\n'
+        '#EXTINF:-1 group-title="English / Movies",HBO\nhttps://cdn3.test/hbo.m3u8\n'
     )
     tmp_custom = Path(".tmp_regression_custom.m3u")
     try:
@@ -4958,31 +4951,24 @@ def run_auto_update() -> int:
 
     if should_accept:
         create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
-        final_playlist_text = sanitize_m3u_text(new_master_text, validate_urls=False)
+        final_playlist_text = sanitize_m3u_text(new_master_text)
         atomic_write_text(MASTER_PLAYLIST_M3U, final_playlist_text)
         atomic_write_text(LAST_GOOD_PLAYLIST_M3U, final_playlist_text)
     elif prev_baseline_text:
         log("Rollback Guard triggered: preserving previous good playlist while merging new verified channels.")
-        # Include the full unexpired verified pool, not only this run's small batch.
-        # This correctly classifies previously verified channels as active and avoids
-        # re-probing thousands of already trusted playlist URLs during rollback.
-        active_set = {str(ch.get("url") or "") for ch in export_channels if ch.get("url")}
+        active_set = {str(ch.get("url") or "") for ch in approved_channels if ch.get("url")}
         final_playlist_text, merge_stats = merge_rollback_preserving_new(
-            prev_baseline_text, export_channels, active_urls=active_set, validate_urls=False
+            prev_baseline_text, export_channels, active_urls=active_set, validate_urls=True
         )
         log(f"Rollback merge stats -> {merge_stats}")
         create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
         atomic_write_text(MASTER_PLAYLIST_M3U, final_playlist_text)
     else:
-        final_playlist_text = sanitize_m3u_text(new_master_text, validate_urls=False)
+        final_playlist_text = sanitize_m3u_text(new_master_text)
         atomic_write_text(MASTER_PLAYLIST_M3U, final_playlist_text)
 
     latency_lookup = {str(ch.get("url") or ""): int(ch.get("latency_ms", 999999)) for ch in export_channels if ch.get("url")}
-    # The master playlist and extra_entries are already verified; avoid a second
-    # full network-validation pass over thousands of entries.
-    build_custom_priority_playlist(
-        final_playlist_text, latency_lookup=latency_lookup, extra_entries=export_channels, validate_urls=False
-    )
+    build_custom_priority_playlist(final_playlist_text, latency_lookup=latency_lookup, extra_entries=export_channels)
 
     extra_bd_ott_texts = []
     if DISCOVERED_IMPORTED_M3U.exists():
