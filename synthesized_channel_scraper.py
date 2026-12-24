@@ -563,6 +563,27 @@ def process_endpoint(db: EndpointDB, item: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def export_channel_scraper_m3u(
+    urls: List[str],
+    out_path: Path = Path("synthesized_channel_scraper.m3u"),
+) -> int:
+    seen: Set[str] = set()
+    lines = ["#EXTM3U"]
+    count = 0
+    for raw_url in urls:
+        url = str(raw_url or "").strip()
+        if not url.startswith(("http://", "https://")) or url in seen:
+            continue
+        seen.add(url)
+        lines.append(f'#EXTINF:-1 group-title="Synthesized Scraper",Channel {count + 1}')
+        lines.append(url)
+        count += 1
+    tmp_path = out_path.with_name(out_path.name + ".tmp")
+    tmp_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp_path.replace(out_path)
+    return count
+
+
 def main() -> None:
     db = EndpointDB(ENDPOINT_DB_PATH)
     try:
