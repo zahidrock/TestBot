@@ -1,0 +1,4 @@
+=== REFERENCES TO playlist_clean.m3u / playlist_custom.m3u ===
+.github/workflows/list_files.yml:21:      - name: Scan for playlist_clean.m3u and playlist_custom.m3u
+.github/workflows/list_files.yml:27:              echo "=== REFERENCES TO playlist_clean.m3u / playlist_custom.m3u ==="
+prune_playlist.py:30:OUTPUT_M3U = Path(os.getenv("PRUNE_OUTPUT_M3U", "playlist_clean.m3u"))
