@@ -1,4 +1,4 @@
-name: List Repository Files
+name: Find Playlist References
 
 on:
   workflow_dispatch:
@@ -7,26 +7,33 @@ permissions:
   contents: write
 
 jobs:
-  list-files:
+  find-refs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate file list
-        run: |
-          {
-            echo "=== ALL REPOSITORY FILES ==="
-            find . -maxdepth 4 -not -path '*/.git*' | sort
-            echo ""
-            echo "=== REFERENCES TO bd_all_ott ==="
-            git grep -n -i "bd_all_ott" || echo "No matches found."
-          } > repo_files.txt
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Commit and push repo_files.txt
+      - name: Scan for playlist_clean.m3u and playlist_custom.m3u
+        run: |
+          if [ -f find_playlist_refs.py ]; then
+            python find_playlist_refs.py
+          else
+            {
+              echo "=== REFERENCES TO playlist_clean.m3u / playlist_custom.m3u ==="
+              git grep -n -i -E "playlist_clean\.m3u|playlist_custom\.m3u" -- ':!.github/workflows/find_playlist_refs.yml' || echo "No matches found."
+            } > playlist_refs_report.txt
+          fi
+          cat playlist_refs_report.txt
+
+      - name: Commit and push playlist_refs_report.txt
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repo_files.txt
-          git diff --cached --quiet || git commit -m "Update repo_files.txt"
+          git add playlist_refs_report.txt
+          git diff --cached --quiet || git commit -m "Update playlist_refs_report.txt"
           git push
