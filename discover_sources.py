@@ -1,15 +1,17 @@
 """
-Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.1 - Full / No-Skip)
-------------------------------------------------------------------------------------------
+Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.2 - Registry + Full / No-Skip)
+-----------------------------------------------------------------------------------------------------
 - Keeps all existing public sources (`iptv-org`, existing JSON buckets,
   `mined_scraper_patterns.json`, `source_history.json`, `domain_headers.json`) intact.
+- Adds structured registry feeds for categories 1, 2, 3, 4, 5, 7, 8, and 11
+  (with optional external override via `SOURCES_REGISTRY_JSON`, e.g., `config/sources_registry.json`).
 - Adds recursive multi-depth source discovery with NO intensity/quota skipping:
     1. Deep Source Crawler (web pages, raw indexes, open repos)
     2. Domain Discovery (IPTV / OTT / HLS / M3U / BDIX / BD & IN TV domains)
     3. Playlist Index Scanner (.m3u, .m3u8, .json, .txt index discovery)
-    4. GitHub Repository Scanner (full query + repo tree/file scanning)
+    4. GitHub & Multi-Host Repository Scanner (GitHub, GitLab, Codeberg, Gists, Bitbucket, SourceForge, Gitea)
     5. Source Expansion (extracts new domains/sub-feeds/API paths recursively)
-    6. Search Engine Discovery (runs all public search / DuckDuckGo HTML queries)
+    6. Search Engine Discovery (runs DuckDuckGo HTML + optional public index queries)
     7. SQLite Self-Learning Store (`discovery_learning.db`) scoring domains & sources
 - Strictly blocks HTML responses, validates `Content-Type` and M3U/stream URLs,
   maintains a persistent bad/HTML URL blocklist (`bad_stream_urls.json`), and
@@ -43,6 +45,7 @@ DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json
 BAD_URLS_JSON = Path(os.getenv("BAD_STREAM_URLS_JSON", "bad_stream_urls.json"))
 IMPORTED_PLAYLIST_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
 DISCOVERY_DB_PATH = Path(os.getenv("DISCOVERY_DB_PATH", "discovery_learning.db"))
+SOURCES_REGISTRY_JSON = Path(os.getenv("SOURCES_REGISTRY_JSON", "config/sources_registry.json"))
 
 # Full / No-Skip configuration defaults
 DISCOVERY_INTENSITY = os.getenv("DISCOVERY_INTENSITY", "high").strip().lower()
@@ -50,7 +53,7 @@ MAX_WORKERS = max(4, min(24, int(os.getenv("DISCOVERY_WORKERS", "14"))))
 HTTP_TIMEOUT = max(3.0, min(20.0, float(os.getenv("DISCOVERY_TIMEOUT", "8.0"))))
 MAX_DISCOVERY_SEEDS = max(
     50,
-    min(500, int(os.getenv("MAX_DISCOVERY_SEEDS", "300"))),
+    min(500, int(os.getenv("MAX_DISCOVERY_SEEDS", "350"))),
 )
 MAX_SUBPAGES_PER_DOMAIN = max(1, min(12, int(os.getenv("MAX_SUBPAGES_PER_DOMAIN", "6"))))
 MAX_HIDDEN_PATH_PROBES_PER_HOST = max(
@@ -84,6 +87,115 @@ DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
     "bongobd.com": {"Referer": "https://bongobd.com/", "Origin": "https://bongobd.com"},
     "tsports.com": {"Referer": "https://www.tsports.com/", "Origin": "https://www.tsports.com"},
     "rabbitholebd.com": {"Referer": "https://www.rabbitholebd.com/", "Origin": "https://www.rabbitholebd.com"},
+}
+
+# Enabled categories: 1, 2, 3, 4, 5, 7, 8, 11 (metadata/catalog/public feeds only; no DRM/auth bypass)
+DEFAULT_SOURCE_REGISTRY: Dict[str, Dict[str, List[str]]] = {
+    "1_code_hosting": {
+        "repo_raw_feeds": [
+            "https://gitlab.com/iptv-org/iptv/-/raw/master/streams/bd.m3u",
+            "https://codeberg.org/iptv-org/iptv/raw/branch/master/streams/bd.m3u",
+        ],
+        "discovery_pages": [
+            "https://gitlab.com/explore/projects",
+            "https://codeberg.org/explore/repos",
+            "https://gist.github.com/discover",
+            "https://bitbucket.org/repo/all",
+            "https://sourceforge.net/directory/",
+        ],
+        "apis": [
+            "https://gitlab.com/api/v4/projects?search=iptv&per_page=10",
+            "https://codeberg.org/api/v1/repos/search?q=iptv&limit=10",
+        ],
+    },
+    "2_public_iptv_playlists": {
+        "playlists": [
+            "https://iptv-org.github.io/iptv/index.m3u",
+            "https://iptv-org.github.io/iptv/countries/bd.m3u",
+            "https://iptv-org.github.io/iptv/countries/in.m3u",
+            "https://iptv-org.github.io/iptv/languages/ben.m3u",
+            "https://iptv-org.github.io/iptv/languages/hin.m3u",
+            "https://iptv-org.github.io/iptv/languages/eng.m3u",
+            "https://iptv-org.github.io/iptv/categories/news.m3u",
+            "https://iptv-org.github.io/iptv/categories/sports.m3u",
+            "https://iptv-org.github.io/iptv/categories/movies.m3u",
+            "https://iptv-org.github.io/iptv/categories/kids.m3u",
+            "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u",
+            "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
+            "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+            "https://raw.githubusercontent.com/nexonic/iptv/main/playlist.m3u",
+        ],
+        "apis": [
+            "https://iptv-org.github.io/api/streams.json",
+            "https://iptv-org.github.io/api/channels.json",
+        ],
+        "discovery_pages": [
+            "https://github.com/iptv-org/database",
+            "https://github.com/iptv-org/epg",
+            "https://github.com/iptv-org/awesome-iptv",
+        ],
+    },
+    "3_directories_catalogs": {
+        "apis": [
+            "https://de1.api.radio-browser.info/json/stations/topvote/50",
+        ],
+        "discovery_pages": [
+            "https://www.lyngsat-stream.com/",
+        ],
+    },
+    "4_official_broadcasters": {
+        "discovery_pages": [
+            "https://jagobd.com",
+            "https://www.jagobd.com",
+            "https://toffeelive.com",
+            "https://www.bioscopelive.com",
+            "https://bongobd.com",
+            "https://www.tsports.com",
+            "https://www.rabbitholebd.com",
+            "https://www.btv.gov.bd/",
+            "https://www.pbs.org/livestream/",
+            "https://www.dw.com/en/media-center/live-tv/s-100825",
+            "https://www.france24.com/en/live",
+        ],
+    },
+    "5_ott_catalogs": {
+        "discovery_pages": [
+            "https://pluto.tv/en/live-tv",
+            "https://watch.plex.tv/live-tv",
+            "https://tubitv.com/live",
+            "https://rakuten.tv/live_channels",
+            "https://www.samsungtvplus.com/",
+            "https://www.lgchannels.com/",
+            "https://play.xumo.com/",
+            "https://therokuchannel.roku.com/",
+        ],
+    },
+    "7_public_apis": {
+        "apis": [
+            "https://restcountries.com/v3.1/all?fields=cca2,cca3,name",
+            "https://iptv-org.github.io/api/countries.json",
+            "https://iptv-org.github.io/api/languages.json",
+            "https://iptv-org.github.io/api/categories.json",
+            "https://iptv-org.github.io/api/guides.json",
+        ],
+    },
+    "8_search_discovery": {
+        "discovery_pages": [
+            "https://html.duckduckgo.com/html/",
+            "https://www.bing.com/",
+            "https://search.brave.com/",
+        ],
+    },
+    "11_epg_satellite": {
+        "epg_feeds": [
+            "https://iptv-org.github.io/epg/guides/bd.xml",
+            "https://iptv-org.github.io/epg/guides/in.xml",
+        ],
+        "discovery_pages": [
+            "https://www.lyngsat.com/",
+            "https://www.kingofsat.net/",
+        ],
+    },
 }
 
 DEFAULT_SEED_DOMAINS_AND_FEEDS: List[str] = [
@@ -290,7 +402,7 @@ EXCLUDED_DOMAINS = (
 
 
 def log(msg: str) -> None:
-    print(f"[DiscoveryV10.1] {msg}", flush=True)
+    print(f"[DiscoveryV10.2] {msg}", flush=True)
 
 
 def _prune_json_dict_caps(data: Dict[str, Any], max_list_items: int = 1000, max_dict_items: int = 5000) -> Tuple[Dict[str, Any], int]:
@@ -584,6 +696,29 @@ def load_json_dict(path: Path) -> Dict[str, Any]:
     except Exception as exc:
         log(f"Failed to read {path}: {exc}")
     return {}
+
+
+def load_source_registry(path: Path = SOURCES_REGISTRY_JSON) -> Dict[str, Dict[str, List[str]]]:
+    registry: Dict[str, Dict[str, List[str]]] = {
+        cat: {bucket: list(urls) for bucket, urls in buckets.items()}
+        for cat, buckets in DEFAULT_SOURCE_REGISTRY.items()
+    }
+    custom = load_json_dict(path)
+    custom_cats = custom.get("categories") if isinstance(custom.get("categories"), dict) else custom
+    if isinstance(custom_cats, dict):
+        for cat, buckets in custom_cats.items():
+            if not isinstance(buckets, dict):
+                continue
+            target_cat = registry.setdefault(str(cat), {})
+            for bucket, urls in buckets.items():
+                if isinstance(urls, list):
+                    existing = set(target_cat.get(str(bucket), []))
+                    for u in urls:
+                        cu = clean_url(str(u or ""))
+                        if cu and cu not in existing:
+                            existing.add(cu)
+                            target_cat.setdefault(str(bucket), []).append(cu)
+    return registry
 
 
 def load_bad_url_blocklist(path: Path = BAD_URLS_JSON) -> Set[str]:
@@ -1163,15 +1298,50 @@ def is_playlist_index_url(url: str) -> bool:
     if not parsed:
         return False
     low_path = (parsed.path or "").lower()
-    if low_path.endswith((".m3u", ".m3u8", ".json", ".txt")):
+    if low_path.endswith((".m3u", ".m3u8", ".json", ".txt", ".xml")):
         return True
     if any(k in low_path for k in ("/api/", "/playlist", "/channels", "/streams")):
         return True
     return False
 
 
+def discover_registry_sources(store: Optional[DiscoveryLearningStore] = None) -> Tuple[List[str], List[str], List[str]]:
+    registry = load_source_registry()
+    seed_urls: List[str] = []
+    api_routes: List[str] = []
+    domains: List[str] = []
+    seen_s: Set[str] = set()
+    seen_a: Set[str] = set()
+    seen_d: Set[str] = set()
+
+    for cat, buckets in registry.items():
+        if not isinstance(buckets, dict):
+            continue
+        for bucket_name, urls in buckets.items():
+            for raw_u in urls or []:
+                cu = clean_url(str(raw_u or ""))
+                if not cu or is_excluded_url(cu):
+                    continue
+                if cu not in seen_s:
+                    seen_s.add(cu)
+                    seed_urls.append(cu)
+                if bucket_name == "apis" and cu not in seen_a:
+                    seen_a.add(cu)
+                    api_routes.append(cu)
+                parsed = safe_urlparse(cu)
+                if parsed and parsed.hostname:
+                    root = f"{parsed.scheme}://{parsed.netloc}"
+                    if root not in seen_d:
+                        seen_d.add(root)
+                        domains.append(root)
+                if store:
+                    store.record_source(cu, kind=bucket_name, depth=0, method=f"registry:{cat}")
+
+    log(f"Registry sources loaded -> seeds={len(seed_urls)}, apis={len(api_routes)}, domains={len(domains)}")
+    return seed_urls, api_routes, domains
+
+
 def discover_via_search_engines(store: Optional[DiscoveryLearningStore] = None) -> Tuple[List[str], List[str]]:
-    # No skipping: always run every search query
     queries = SEARCH_ENGINE_QUERIES
     found_urls: List[str] = []
     found_domains: List[str] = []
@@ -1204,7 +1374,11 @@ def discover_via_search_engines(store: Optional[DiscoveryLearningStore] = None) 
                 if not parsed_c or not parsed_c.hostname:
                     continue
                 host = parsed_c.hostname.lower()
-                if is_playlist_index_url(cu) or "github.com" in host or "githubusercontent.com" in host or is_iptv_related_domain(host):
+                if (
+                    is_playlist_index_url(cu)
+                    or any(h in host for h in ("github.com", "githubusercontent.com", "gitlab.com", "codeberg.org"))
+                    or is_iptv_related_domain(host)
+                ):
                     if cu not in seen_u:
                         seen_u.add(cu)
                         found_urls.append(cu)
@@ -1242,6 +1416,10 @@ def collect_seed_targets(
     for part in re.split(r"[,\n;]+", env_seeds):
         add_cand(part)
 
+    reg_seeds, _, _ = discover_registry_sources(store=store)
+    for rs in reg_seeds:
+        add_cand(rs)
+
     for s in DEFAULT_SEED_DOMAINS_AND_FEEDS:
         add_cand(s)
 
@@ -1277,7 +1455,7 @@ def collect_seed_targets(
     db_scores = store.get_url_score_map() if store is not None else {}
 
     def seed_priority_key(u: str) -> Tuple[int, float]:
-        is_default = 1 if u in DEFAULT_SEED_DOMAINS_AND_FEEDS else 0
+        is_default = 1 if u in DEFAULT_SEED_DOMAINS_AND_FEEDS or u in reg_seeds else 0
         rec = hist_sources.get(u) if isinstance(hist_sources.get(u), dict) else {}
         hist_score = float(rec.get("trust_score", 50.0))
         db_score = float(db_scores.get(u, 50.0))
@@ -1461,7 +1639,6 @@ def scrape_ott_portal_or_feed(seed_url: str) -> Tuple[List[str], List[str], List
 
 
 def is_low_quota_mode() -> bool:
-    # Disabled so GitHub mining, tree scans, and seeds are never skipped/throttled
     return False
 
 
@@ -1557,6 +1734,22 @@ def mine_open_source_scraper_patterns(
                             endpoints.add(cf_url)
                             if store:
                                 store.record_source(cf_url, kind="candidate", method="cloudfront_scraper", success=True)
+
+    # Multi-host code repository API discovery (GitLab & Codeberg)
+    for host_api in (
+        "https://gitlab.com/api/v4/projects?search=iptv&per_page=10",
+        "https://codeberg.org/api/v1/repos/search?q=iptv&limit=10",
+    ):
+        st_h, _, data_h, _ = http_get_sample(host_api, max_bytes=262144, timeout=6.0)
+        if st_h == 200 and data_h:
+            parsed_h = parse_json_lenient(data_h.decode("utf-8", errors="ignore"))
+            items_h = parsed_h if isinstance(parsed_h, list) else (parsed_h.get("data") if isinstance(parsed_h, dict) else [])
+            for item in (items_h or [])[:10]:
+                if not isinstance(item, dict):
+                    continue
+                proj_path = str(item.get("path_with_namespace") or item.get("full_name") or "").strip()
+                if proj_path:
+                    repo_sources.add(proj_path)
 
     mined = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
@@ -2162,10 +2355,11 @@ def run_discovery() -> Dict[str, Any]:
 
         mined = mine_open_source_scraper_patterns(prev_mined, store=store)
         search_urls, search_domains = discover_via_search_engines(store=store)
+        _, reg_apis, reg_domains = discover_registry_sources(store=store)
 
         seeds = collect_seed_targets(existing, mined, history_data, store=store)
         seed_set = set(seeds)
-        for su in search_urls + search_domains:
+        for su in search_urls + search_domains + reg_domains:
             cu = clean_url(su)
             if cu and not is_excluded_url(cu) and cu not in seed_set:
                 seed_set.add(cu)
@@ -2183,13 +2377,19 @@ def run_discovery() -> Dict[str, Any]:
             if isinstance(u, str) and safe_urlparse(u) and not is_blocked_url(u) and is_valid_stream_url(u)
         ]
         discovered_domains: Set[str] = set()
-        for d_old in (mined.get("discovered_domains") or []) + (existing.get("discovered_domains") or []):
+        for d_old in (mined.get("discovered_domains") or []) + (existing.get("discovered_domains") or []) + reg_domains:
             cd = clean_url(str(d_old or ""))
             if cd and not is_excluded_url(cd):
                 discovered_domains.add(cd)
 
         seen_pool: Set[str] = set()
         seen_apis: Set[str] = set(discovered_api_routes)
+        for ra in reg_apis:
+            ca = clean_url(ra)
+            if ca and not is_blocked_url(ca) and is_valid_stream_url(ca) and ca not in seen_apis:
+                seen_apis.add(ca)
+                discovered_api_routes.append(ca)
+
         crawled_nodes: Set[str] = set()
 
         def add_pool(u: str, parent_u: str = "", depth: int = 0, method: str = "recursive_crawler") -> None:
