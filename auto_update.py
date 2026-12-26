@@ -4344,7 +4344,15 @@ def write_unmatched_suggestions_report(unmatched_items: List[Tuple[str, str, str
     atomic_write_text(output_path, "\n".join(lines).rstrip() + "\n")
 
 
+# Names produced when a video segment or ad URL is mistaken for a channel
+_SEGMENT_NAME_RE = re.compile(
+    r"^(\d+|epid=.*|index \d+ \d+|l( \d+){2,}|media \w+ b\d+ \d+|chunks)$", re.IGNORECASE
+)
+
+
 def _is_junk_or_beacon_entry(entry: Dict[str, Any]) -> bool:
+    if _SEGMENT_NAME_RE.match(str(entry.get("name") or "").strip()):
+        return True
     url = str(entry.get("url") or "").lower()
     name = str(entry.get("name") or "").strip().lower()
     if any(tok in url for tok in ("/beacon/", "bcn=1", "seen-ad=", "redirect_url=", "seg_id=")):
