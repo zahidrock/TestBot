@@ -345,6 +345,7 @@ jobs:
           AYNAOTT_ENABLED: ${{ env.AYNAOTT_ENABLED }}
           AYNAOTT_MAX_WORKERS: ${{ env.AYNAOTT_MAX_WORKERS }}
           AYNAOTT_INCLUDE_PAID: ${{ env.AYNAOTT_INCLUDE_PAID }}
+          JAGOBD_PLAYLIST_URL: ${{ secrets.JAGOBD_PLAYLIST_URL }}
           REGRESSION_SOFT_CHECKS: ${{ env.REGRESSION_SOFT_CHECKS }}
         run: |-
           echo "Start auto_update: $(date -u +%H:%M:%S)"
