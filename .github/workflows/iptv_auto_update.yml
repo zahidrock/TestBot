@@ -123,7 +123,7 @@ jobs:
 
       - name: Run Python syntax and regression tests
         run: |-
-          python -m compileall -q auto_update.py discover_sources.py script_analyzer_builder.py synthesized_channel_scraper.py universal_cdn_discovery.py prune_playlist.py merge_source_playlists.py scripts tests || true
+          git ls-files -z '*.py' | xargs -0 python -m py_compile
           if [ -d tests ]; then
             PYTHONPATH=. python -m pytest -q tests
           fi
@@ -299,7 +299,10 @@ jobs:
             iptv-verify-state-
 
       - name: Keep committed files over cached copies
-        run: git checkout -- .
+        run: |-
+          git checkout -- source_history.json source_intelligence.json \
+            source_failure_state.json channel_recovery_queue.json \
+            performance_history.json playlist.last_good.m3u
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -351,14 +354,6 @@ jobs:
             echo "auto_update.py not found; skipping."
           fi
           echo "End auto_update: $(date -u +%H:%M:%S)"
-
-      - name: Merge all separate source playlists into playlist.m3u
-        run: |-
-          if [ -f merge_source_playlists.py ]; then
-            python merge_source_playlists.py --out playlist.m3u --last-good playlist.last_good.m3u
-          else
-            echo "merge_source_playlists.py not found; skipping merge step."
-          fi
 
       - name: Verify playlist backup integrity
         run: |-
