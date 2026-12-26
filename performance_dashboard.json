@@ -1,408 +1,426 @@
 {
-  "updated_at": 1798268232,
-  "updated_at_utc": "2026-12-26 06:57:12 UTC",
+  "updated_at": 1798280587,
+  "updated_at_utc": "2026-12-26 10:23:07 UTC",
   "stream_metrics": {
-    "updated_at_epoch": 1798268232,
-    "updated_at_utc": "2026-12-26 06:57:12 UTC",
-    "active_streams": 672,
-    "unique_primary_channels": 547,
-    "unique_channel_identities": 547,
-    "unique_playable_stream_urls": 672,
-    "verified_streams": 672,
-    "recently_verified_streams": 266,
+    "updated_at_epoch": 1798280587,
+    "updated_at_utc": "2026-12-26 10:23:07 UTC",
+    "active_streams": 788,
+    "unique_primary_channels": 654,
+    "unique_channel_identities": 654,
+    "unique_playable_stream_urls": 788,
+    "verified_streams": 788,
+    "recently_verified_streams": 329,
     "recently_verified_window_hours": 24.0,
-    "temporarily_unavailable_streams": 91,
-    "permanently_dead_streams": 30,
+    "temporarily_unavailable_streams": 76,
+    "permanently_dead_streams": 37,
     "drm_protected_streams": 0,
-    "auth_required_streams": 28,
+    "auth_required_streams": 40,
     "fast_premium_brand_streams": {
-      "verified_count": 59,
+      "verified_count": 93,
       "verification_criteria": "Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list",
-      "verified_at_epoch": 1798268232,
-      "verified_at_utc": "2026-12-26 06:57:12 UTC"
+      "verified_at_epoch": 1798280587,
+      "verified_at_utc": "2026-12-26 10:23:07 UTC"
     }
   },
   "windows": {
     "7d": {
       "window_days": 7,
-      "runs_recorded": 14,
-      "avg_active_channels": 373.4,
+      "runs_recorded": 15,
+      "avg_active_channels": 392.1,
       "top_reliable_channels": [],
       "frequently_flapping_channels": [
         {
+          "canonical_key": "ziggo sport nl",
+          "name": "Ziggo Sport 3 (1080p)",
+          "uptime_pct": 40.0,
+          "active_runs": 6,
+          "total_runs": 15,
+          "recovery_count": 5
+        },
+        {
           "canonical_key": "cartoon network",
-          "name": "Cartoon Network (United Kingdom) (1080p)",
-          "uptime_pct": 50.0,
-          "active_runs": 7,
-          "total_runs": 14,
+          "name": "Cartoonnetworkhd",
+          "uptime_pct": 53.3,
+          "active_runs": 8,
+          "total_runs": 15,
           "recovery_count": 5
         },
         {
           "canonical_key": "maverick black cinema",
           "name": "Maverick Black Cinema",
-          "uptime_pct": 35.7,
+          "uptime_pct": 33.3,
           "active_runs": 5,
-          "total_runs": 14,
-          "recovery_count": 4
-        },
-        {
-          "canonical_key": "ziggo sport nl",
-          "name": "Ziggo Sport 3 (1080p)",
-          "uptime_pct": 35.7,
-          "active_runs": 5,
-          "total_runs": 14,
+          "total_runs": 15,
           "recovery_count": 4
         },
         {
           "canonical_key": "espntheocho",
           "name": "Espntheocho",
-          "uptime_pct": 42.9,
+          "uptime_pct": 40.0,
           "active_runs": 6,
-          "total_runs": 14,
+          "total_runs": 15,
           "recovery_count": 4
         },
         {
           "canonical_key": "tennis",
           "name": "Tennis Channel +2 (720p)",
-          "uptime_pct": 57.1,
+          "uptime_pct": 53.3,
           "active_runs": 8,
-          "total_runs": 14,
+          "total_runs": 15,
           "recovery_count": 4
         },
         {
           "canonical_key": "aclco",
           "name": "Aclco",
-          "uptime_pct": 35.7,
+          "uptime_pct": 33.3,
           "active_runs": 5,
-          "total_runs": 14,
+          "total_runs": 15,
           "recovery_count": 3
         },
         {
           "canonical_key": "bein sports xtra espanol",
           "name": "beIN SPORTS XTRA en Espanol (1080p)",
-          "uptime_pct": 35.7,
+          "uptime_pct": 33.3,
           "active_runs": 5,
-          "total_runs": 14,
+          "total_runs": 15,
           "recovery_count": 3
         },
         {
           "canonical_key": "billi",
           "name": "Billi",
-          "uptime_pct": 35.7,
+          "uptime_pct": 33.3,
           "active_runs": 5,
-          "total_runs": 14,
+          "total_runs": 15,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "ntv",
+          "name": "NTV (Ivory Coast) (1080p) [Not 24/7]",
+          "uptime_pct": 33.3,
+          "active_runs": 5,
+          "total_runs": 15,
           "recovery_count": 3
         },
         {
           "canonical_key": "deepto",
           "name": "Deepto TV",
-          "uptime_pct": 35.7,
-          "active_runs": 5,
-          "total_runs": 14,
+          "uptime_pct": 40.0,
+          "active_runs": 6,
+          "total_runs": 15,
           "recovery_count": 3
         },
         {
           "canonical_key": "nickelodeon",
-          "name": "Nickelodeon (Czech Republic)",
-          "uptime_pct": 35.7,
-          "active_runs": 5,
-          "total_runs": 14,
+          "name": "Nickelodeon (France) (720p)",
+          "uptime_pct": 40.0,
+          "active_runs": 6,
+          "total_runs": 15,
           "recovery_count": 3
         },
         {
           "canonical_key": "tvri sport",
           "name": "TVR Sport (1440p)",
-          "uptime_pct": 42.9,
+          "uptime_pct": 40.0,
           "active_runs": 6,
-          "total_runs": 14,
+          "total_runs": 15,
           "recovery_count": 3
         },
         {
           "canonical_key": "trace sport stars",
           "name": "Trace Sport Stars SD",
-          "uptime_pct": 50.0,
+          "uptime_pct": 46.7,
           "active_runs": 7,
-          "total_runs": 14,
+          "total_runs": 15,
           "recovery_count": 3
         },
         {
           "canonical_key": "live",
-          "name": "Соловьёв Live",
-          "uptime_pct": 14.3,
-          "active_runs": 2,
-          "total_runs": 14,
+          "name": "5Live (1080p)",
+          "uptime_pct": 20.0,
+          "active_runs": 3,
+          "total_runs": 15,
           "recovery_count": 2
         },
         {
           "canonical_key": "zee bangla",
           "name": "Zee Bangla (Backup 1)",
-          "uptime_pct": 14.3,
-          "active_runs": 2,
-          "total_runs": 14,
-          "recovery_count": 2
-        },
-        {
-          "canonical_key": "wild flix",
-          "name": "Wild Flix Hindi",
-          "uptime_pct": 21.4,
+          "uptime_pct": 20.0,
           "active_runs": 3,
-          "total_runs": 14,
+          "total_runs": 15,
           "recovery_count": 2
         }
       ]
     },
     "30d": {
       "window_days": 30,
-      "runs_recorded": 33,
-      "avg_active_channels": 580.4,
-      "top_reliable_channels": [],
-      "frequently_flapping_channels": [
+      "runs_recorded": 34,
+      "avg_active_channels": 582.5,
+      "top_reliable_channels": [
         {
-          "canonical_key": "cartoon network",
-          "name": "Cartoon Network (United Kingdom) (1080p)",
-          "uptime_pct": 39.4,
-          "active_runs": 13,
-          "total_runs": 33,
-          "recovery_count": 5
-        },
+          "canonical_key": "1",
+          "name": "Россия 1 HD",
+          "uptime_pct": 85.3,
+          "active_runs": 29,
+          "total_runs": 34,
+          "recovery_count": 0
+        }
+      ],
+      "frequently_flapping_channels": [
         {
           "canonical_key": "ziggo sport nl",
           "name": "Ziggo Sport 3 (1080p)",
-          "uptime_pct": 24.2,
-          "active_runs": 8,
-          "total_runs": 33,
-          "recovery_count": 4
+          "uptime_pct": 26.5,
+          "active_runs": 9,
+          "total_runs": 34,
+          "recovery_count": 5
+        },
+        {
+          "canonical_key": "cartoon network",
+          "name": "Cartoonnetworkhd",
+          "uptime_pct": 41.2,
+          "active_runs": 14,
+          "total_runs": 34,
+          "recovery_count": 5
         },
         {
           "canonical_key": "tennis",
           "name": "Tennis Channel +2 (720p)",
-          "uptime_pct": 30.3,
+          "uptime_pct": 29.4,
           "active_runs": 10,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 4
         },
         {
           "canonical_key": "maverick black cinema",
           "name": "Maverick Black Cinema",
-          "uptime_pct": 33.3,
+          "uptime_pct": 32.4,
           "active_runs": 11,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 4
         },
         {
           "canonical_key": "espntheocho",
           "name": "Espntheocho",
-          "uptime_pct": 48.5,
+          "uptime_pct": 47.1,
           "active_runs": 16,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 4
         },
         {
           "canonical_key": "tvri sport",
           "name": "TVR Sport (1440p)",
-          "uptime_pct": 24.2,
+          "uptime_pct": 23.5,
           "active_runs": 8,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "trace sport stars",
           "name": "Trace Sport Stars SD",
-          "uptime_pct": 27.3,
+          "uptime_pct": 26.5,
           "active_runs": 9,
-          "total_runs": 33,
+          "total_runs": 34,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "ntv",
+          "name": "NTV (Ivory Coast) (1080p) [Not 24/7]",
+          "uptime_pct": 29.4,
+          "active_runs": 10,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "deepto",
           "name": "Deepto TV",
-          "uptime_pct": 33.3,
-          "active_runs": 11,
-          "total_runs": 33,
+          "uptime_pct": 35.3,
+          "active_runs": 12,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "nickelodeon",
-          "name": "Nickelodeon (Czech Republic)",
-          "uptime_pct": 33.3,
-          "active_runs": 11,
-          "total_runs": 33,
+          "name": "Nickelodeon (France) (720p)",
+          "uptime_pct": 35.3,
+          "active_runs": 12,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "aclco",
           "name": "Aclco",
-          "uptime_pct": 45.5,
+          "uptime_pct": 44.1,
           "active_runs": 15,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "bein sports xtra espanol",
           "name": "beIN SPORTS XTRA en Espanol (1080p)",
-          "uptime_pct": 45.5,
+          "uptime_pct": 44.1,
           "active_runs": 15,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "billi",
           "name": "Billi",
-          "uptime_pct": 45.5,
+          "uptime_pct": 44.1,
           "active_runs": 15,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 3
+        },
+        {
+          "canonical_key": "tvs sports",
+          "name": "TVS Sports (720p) [Not 24/7]",
+          "uptime_pct": 14.7,
+          "active_runs": 5,
+          "total_runs": 34,
+          "recovery_count": 2
         },
         {
           "canonical_key": "zee bangla",
           "name": "Zee Bangla (Backup 1)",
-          "uptime_pct": 15.2,
-          "active_runs": 5,
-          "total_runs": 33,
-          "recovery_count": 2
-        },
-        {
-          "canonical_key": "world poker tour",
-          "name": "World Poker Tour UK (1080p)",
-          "uptime_pct": 18.2,
+          "uptime_pct": 17.6,
           "active_runs": 6,
-          "total_runs": 33,
-          "recovery_count": 2
-        },
-        {
-          "canonical_key": "film4",
-          "name": "Film+ (Hungary)",
-          "uptime_pct": 21.2,
-          "active_runs": 7,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 2
         }
       ]
     },
     "90d": {
       "window_days": 90,
-      "runs_recorded": 33,
-      "avg_active_channels": 580.4,
-      "top_reliable_channels": [],
-      "frequently_flapping_channels": [
+      "runs_recorded": 34,
+      "avg_active_channels": 582.5,
+      "top_reliable_channels": [
         {
-          "canonical_key": "cartoon network",
-          "name": "Cartoon Network (United Kingdom) (1080p)",
-          "uptime_pct": 39.4,
-          "active_runs": 13,
-          "total_runs": 33,
-          "recovery_count": 5
-        },
+          "canonical_key": "1",
+          "name": "Россия 1 HD",
+          "uptime_pct": 85.3,
+          "active_runs": 29,
+          "total_runs": 34,
+          "recovery_count": 0
+        }
+      ],
+      "frequently_flapping_channels": [
         {
           "canonical_key": "ziggo sport nl",
           "name": "Ziggo Sport 3 (1080p)",
-          "uptime_pct": 24.2,
-          "active_runs": 8,
-          "total_runs": 33,
-          "recovery_count": 4
+          "uptime_pct": 26.5,
+          "active_runs": 9,
+          "total_runs": 34,
+          "recovery_count": 5
+        },
+        {
+          "canonical_key": "cartoon network",
+          "name": "Cartoonnetworkhd",
+          "uptime_pct": 41.2,
+          "active_runs": 14,
+          "total_runs": 34,
+          "recovery_count": 5
         },
         {
           "canonical_key": "tennis",
           "name": "Tennis Channel +2 (720p)",
-          "uptime_pct": 30.3,
+          "uptime_pct": 29.4,
           "active_runs": 10,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 4
         },
         {
           "canonical_key": "maverick black cinema",
           "name": "Maverick Black Cinema",
-          "uptime_pct": 33.3,
+          "uptime_pct": 32.4,
           "active_runs": 11,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 4
         },
         {
           "canonical_key": "espntheocho",
           "name": "Espntheocho",
-          "uptime_pct": 48.5,
+          "uptime_pct": 47.1,
           "active_runs": 16,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 4
         },
         {
           "canonical_key": "tvri sport",
           "name": "TVR Sport (1440p)",
-          "uptime_pct": 24.2,
+          "uptime_pct": 23.5,
           "active_runs": 8,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "trace sport stars",
           "name": "Trace Sport Stars SD",
-          "uptime_pct": 27.3,
+          "uptime_pct": 26.5,
           "active_runs": 9,
-          "total_runs": 33,
+          "total_runs": 34,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "ntv",
+          "name": "NTV (Ivory Coast) (1080p) [Not 24/7]",
+          "uptime_pct": 29.4,
+          "active_runs": 10,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "deepto",
           "name": "Deepto TV",
-          "uptime_pct": 33.3,
-          "active_runs": 11,
-          "total_runs": 33,
+          "uptime_pct": 35.3,
+          "active_runs": 12,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "nickelodeon",
-          "name": "Nickelodeon (Czech Republic)",
-          "uptime_pct": 33.3,
-          "active_runs": 11,
-          "total_runs": 33,
+          "name": "Nickelodeon (France) (720p)",
+          "uptime_pct": 35.3,
+          "active_runs": 12,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "aclco",
           "name": "Aclco",
-          "uptime_pct": 45.5,
+          "uptime_pct": 44.1,
           "active_runs": 15,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "bein sports xtra espanol",
           "name": "beIN SPORTS XTRA en Espanol (1080p)",
-          "uptime_pct": 45.5,
+          "uptime_pct": 44.1,
           "active_runs": 15,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 3
         },
         {
           "canonical_key": "billi",
           "name": "Billi",
-          "uptime_pct": 45.5,
+          "uptime_pct": 44.1,
           "active_runs": 15,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 3
+        },
+        {
+          "canonical_key": "tvs sports",
+          "name": "TVS Sports (720p) [Not 24/7]",
+          "uptime_pct": 14.7,
+          "active_runs": 5,
+          "total_runs": 34,
+          "recovery_count": 2
         },
         {
           "canonical_key": "zee bangla",
           "name": "Zee Bangla (Backup 1)",
-          "uptime_pct": 15.2,
-          "active_runs": 5,
-          "total_runs": 33,
-          "recovery_count": 2
-        },
-        {
-          "canonical_key": "world poker tour",
-          "name": "World Poker Tour UK (1080p)",
-          "uptime_pct": 18.2,
+          "uptime_pct": 17.6,
           "active_runs": 6,
-          "total_runs": 33,
-          "recovery_count": 2
-        },
-        {
-          "canonical_key": "film4",
-          "name": "Film+ (Hungary)",
-          "uptime_pct": 21.2,
-          "active_runs": 7,
-          "total_runs": 33,
+          "total_runs": 34,
           "recovery_count": 2
         }
       ]
@@ -411,27 +429,11 @@
   "top_performing_sources": [
     {
       "source_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
-      "active_channels": 55,
-      "dead_channels": 2139,
-      "active_days": 5.87,
-      "reliability_pct": 20.0,
-      "new_channels_found": 5
-    },
-    {
-      "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u",
-      "active_channels": 7,
-      "dead_channels": 457,
-      "active_days": 5.87,
-      "reliability_pct": 20.0,
-      "new_channels_found": 0
-    },
-    {
-      "source_url": "discovered_imported.m3u",
-      "active_channels": 4,
-      "dead_channels": 20232,
-      "active_days": 12.68,
-      "reliability_pct": 12.5,
-      "new_channels_found": 12
+      "active_channels": 51,
+      "dead_channels": 2143,
+      "active_days": 6.01,
+      "reliability_pct": 33.3,
+      "new_channels_found": 8
     },
     {
       "source_url": "https://livestream.telvue.com/riflecmttv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
@@ -442,12 +444,44 @@
       "new_channels_found": 1
     },
     {
+      "source_url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
+      "active_channels": 3,
+      "dead_channels": 544,
+      "active_days": 6.19,
+      "reliability_pct": 76.9,
+      "new_channels_found": 40
+    },
+    {
+      "source_url": "discovered_imported.m3u",
+      "active_channels": 3,
+      "dead_channels": 20256,
+      "active_days": 12.82,
+      "reliability_pct": 17.6,
+      "new_channels_found": 13
+    },
+    {
       "source_url": "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",
       "active_channels": 2,
       "dead_channels": 0,
       "active_days": 3.46,
       "reliability_pct": 78.6,
       "new_channels_found": 18
+    },
+    {
+      "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u",
+      "active_channels": 2,
+      "dead_channels": 462,
+      "active_days": 6.01,
+      "reliability_pct": 33.3,
+      "new_channels_found": 0
+    },
+    {
+      "source_url": "https://iptv-org.github.io/iptv/index.m3u",
+      "active_channels": 2,
+      "dead_channels": 8762,
+      "active_days": 6.23,
+      "reliability_pct": 30.0,
+      "new_channels_found": 102
     },
     {
       "source_url": "https://30a-tv.com/feeds/vidaa/golf.m3u8",
@@ -547,22 +581,6 @@
     },
     {
       "source_url": "https://amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv/cgtn-fr-rakuten/playlist480p_16418576.ts",
-      "active_channels": 1,
-      "dead_channels": 0,
-      "active_days": 0.0,
-      "reliability_pct": 100.0,
-      "new_channels_found": 1
-    },
-    {
-      "source_url": "https://amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv/cgtn-fr-rakuten/playlist480p_16418572.ts",
-      "active_channels": 1,
-      "dead_channels": 0,
-      "active_days": 0.0,
-      "reliability_pct": 100.0,
-      "new_channels_found": 1
-    },
-    {
-      "source_url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_17130000_84431.ts",
       "active_channels": 1,
       "dead_channels": 0,
       "active_days": 0.0,

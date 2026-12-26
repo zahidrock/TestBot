@@ -1,12 +1,12 @@
 === CUSTOM LIST UNMATCHED NAMES & NEARBY SUGGESTIONS ===
-Total unmatched custom names: 15
+Total unmatched custom names: 14
 
 1. Custom Name Not Found (Exact): Zee Bangla
    -> Possible Match: U Bangla (1080p) (similarity: 0.68)
    -> Possible Match: Sangeet Bangla (similarity: 0.66)
-   -> Possible Match: Sangeet Bangla (576p) (similarity: 0.66)
    -> Possible Match: Sangeet Bangla (720p) (similarity: 0.66)
    -> Possible Match: DD Bangla (similarity: 0.65)
+   -> Possible Match: DD Bangla (576p) (similarity: 0.65)
 
 2. Custom Name Not Found (Exact): Colors Bangla
    -> Possible Match: Sonar Bangla (360p) (similarity: 0.64)
@@ -38,68 +38,61 @@ Total unmatched custom names: 15
 
 6. Custom Name Not Found (Exact): Somoy News TV
    -> Possible Match: ALWifak News TV (similarity: 0.60)
+   -> Possible Match: OcioNews TV (similarity: 0.60)
    -> Possible Match: News TV India (similarity: 0.58)
    -> Possible Match: Sky News (similarity: 0.55)
    -> Possible Match: News 21 Bangla TV (1080p) (similarity: 0.54)
-   -> Possible Match: Good News Today (similarity: 0.54)
 
-7. Custom Name Not Found (Exact): Channel 24
-   -> Possible Match: Channel 9 (Israel) (1080p) (similarity: 0.72)
-   -> Possible Match: Channel I (similarity: 0.72)
-   -> Possible Match: Channel 11 (similarity: 0.69)
-   -> Possible Match: Channel One (Backup 1) (similarity: 0.67)
-   -> Possible Match: Tennis Channel +2 (720p) (similarity: 0.62)
-
-8. Custom Name Not Found (Exact): Jago News 24
+7. Custom Name Not Found (Exact): Jago News 24
    -> Possible Match: LaC News 24 (similarity: 0.74)
    -> Possible Match: Rai News 24 (similarity: 0.74)
    -> Possible Match: News 24 (similarity: 0.71)
    -> Possible Match: FOX News 2 (similarity: 0.59)
    -> Possible Match: 24 News HD (similarity: 0.59)
 
-9. Custom Name Not Found (Exact): Channel 1
+8. Custom Name Not Found (Exact): Channel 1
    -> Possible Match: Channel 11 (similarity: 0.97)
    -> Possible Match: Channel 9 (Israel) (1080p) (similarity: 0.93)
    -> Possible Match: Channel I (similarity: 0.93)
+   -> Possible Match: Channel 24 (similarity: 0.90)
    -> Possible Match: Channel 24 (Ukraine) (1080p) (similarity: 0.90)
-   -> Possible Match: Channel One (Backup 1) (similarity: 0.87)
 
-10. Custom Name Not Found (Exact): Channel 9
+9. Custom Name Not Found (Exact): Channel 9
    -> Possible Match: Channel I (similarity: 0.93)
    -> Possible Match: Channel 11 (similarity: 0.90)
+   -> Possible Match: Channel 24 (similarity: 0.90)
    -> Possible Match: Channel 24 (Ukraine) (1080p) (similarity: 0.90)
    -> Possible Match: Channel One (Backup 1) (similarity: 0.87)
-   -> Possible Match: ENT Channel (similarity: 0.81)
 
-11. Custom Name Not Found (Exact): Star Gold
+10. Custom Name Not Found (Exact): Star Gold
    -> Possible Match: Star Gold Select (similarity: 0.82)
    -> Possible Match: Paras Gold (similarity: 0.65)
    -> Possible Match: Gold Star (similarity: 0.64)
    -> Possible Match: Sadhna Gold (similarity: 0.63)
    -> Possible Match: 7 Gold (1080p) (similarity: 0.61)
 
-12. Custom Name Not Found (Exact): AND PICTURE
+11. Custom Name Not Found (Exact): AND PICTURE
    -> Possible Match: Air & Space (similarity: 0.55)
    -> Possible Match: &TV HD • Uk (similarity: 0.51)
    -> Possible Match: Field & Stream (similarity: 0.51)
    -> Possible Match: Crime & Justice (similarity: 0.50)
    -> Possible Match: Horse & Country (Backup 3) (similarity: 0.50)
 
-13. Custom Name Not Found (Exact): Sony MAX 2
+12. Custom Name Not Found (Exact): Sony MAX 2
    -> Possible Match: Sony Max (Backup 1) (similarity: 0.93)
    -> Possible Match: Sony Pal (similarity: 0.61)
    -> Possible Match: Sony Pix (similarity: 0.61)
    -> Possible Match: Sony SAB (similarity: 0.61)
    -> Possible Match: Sony Yay! (Backup 2) (similarity: 0.61)
 
-14. Custom Name Not Found (Exact): Star Gold Thrills
+13. Custom Name Not Found (Exact): Star Gold Thrills
    -> Possible Match: Star Gold Select (similarity: 0.67)
    -> Possible Match: Gold Star (similarity: 0.58)
    -> Possible Match: Naija Gold Reels (similarity: 0.51)
    -> Possible Match: Star Movies (similarity: 0.49)
    -> Possible Match: Star Sports (similarity: 0.49)
 
-15. Custom Name Not Found (Exact): Nick Sonic
+14. Custom Name Not Found (Exact): Nick Sonic
    -> Possible Match: Nick Jr. (similarity: 0.56)
    -> Possible Match: Nick Jr CEE (similarity: 0.55)
    -> Possible Match: Nick Jr. Latin America (similarity: 0.51)
