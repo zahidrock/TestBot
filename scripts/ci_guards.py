@@ -236,27 +236,53 @@ def safe_git_commit(message: str) -> int:
         log(f"ERROR: git commit failed with exit code {commit_proc.returncode}; skipping push.")
         return commit_proc.returncode if commit_proc.returncode != 0 else 1
 
-    push_proc = subprocess.run(["git", "push"], check=False)
-    if push_proc.returncode == 0:
-        return 0
+    branch = (os.getenv("GITHUB_REF_NAME") or "").strip() or "main"
+    return _push_with_replay(message, branch)
 
-    log("git push failed (possibly concurrent push); pulling --rebase and retrying...")
-    for attempt in range(1, 4):
-        pull_proc = subprocess.run(["git", "pull", "--rebase", "--autostash"], check=False)
-        if pull_proc.returncode != 0:
-            log(f"git pull --rebase attempt {attempt}/3 exited with {pull_proc.returncode}.")
-        retry_push = subprocess.run(["git", "push"], check=False)
-        if retry_push.returncode == 0:
-            log(f"git push succeeded on retry attempt {attempt}/3.")
+
+def _git(*args: str) -> str:
+    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+
+
+def _push_with_replay(message: str, branch: str, attempts: int = 5) -> int:
+    """
+    Push HEAD. If the remote has moved, re-apply this run's files as whole files
+    on top of the new remote tip. No line merging, so no conflicts and no
+    half-merged JSON. For a file changed on both sides, this run's copy wins.
+    """
+    ours = _git("rev-parse", "HEAD").strip()
+
+    def changed(diff_filter: str) -> List[str]:
+        out = _git("diff", "--name-only", "--no-renames", "-z",
+                   f"--diff-filter={diff_filter}", f"{ours}~1", ours)
+        return [p for p in out.split("\0") if p]
+
+    updated, deleted = changed("AMT"), changed("D")
+
+    for attempt in range(1, attempts + 1):
+        if subprocess.run(["git", "push", "origin", f"HEAD:{branch}"], check=False).returncode == 0:
+            log(f"git push succeeded (attempt {attempt}/{attempts}).")
             return 0
-        if attempt < 3:
-            sleep_sec = 5.0 * attempt
-            log(f"git push attempt {attempt}/3 failed (exit {retry_push.returncode}); retrying in {sleep_sec:.1f}s...")
-            time.sleep(sleep_sec)
-        else:
-            log(f"ERROR: git push failed after retries (exit {retry_push.returncode}).")
-            return retry_push.returncode if retry_push.returncode != 0 else 1
+        if attempt == attempts:
+            break
 
+        log(f"git push attempt {attempt}/{attempts} failed; replaying onto origin/{branch}...")
+        time.sleep(3.0 * attempt)
+        try:
+            _git("fetch", "origin", branch)
+            _git("reset", "--mixed", "--quiet", "FETCH_HEAD")
+            if updated:
+                _git("checkout", ours, "--", *updated)
+            if deleted:
+                _git("rm", "--cached", "--quiet", "--ignore-unmatch", "--", *deleted)
+            if subprocess.run(["git", "diff", "--cached", "--quiet"], check=False).returncode == 0:
+                log("Remote already contains these changes; nothing to push.")
+                return 0
+            _git("commit", "-m", message)
+        except subprocess.CalledProcessError as exc:
+            log(f"Replay failed: {(exc.stderr or '').strip()}")
+
+    log("ERROR: git push failed after retries.")
     return 1
 
 
