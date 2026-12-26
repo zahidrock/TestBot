@@ -3465,6 +3465,8 @@ def ingest_discovered_candidates(
     _save_synthesized_verified_streams_json(synth_verified)
 
     intel_all = load_json_dict(SOURCE_INTELLIGENCE_JSON).get("sources")
+    # Custom-list channels bypass the MAX_VERIFY_STREAMS cut and go first
+    custom_first, discovered_candidates = split_custom_priority(discovered_candidates)
     discovered_candidates, fair_summary = fair_order_candidates(
         discovered_candidates, priority_scores=priority_scores, tiers=source_tiers,
         hist_sources=hist_sources, intel_sources=intel_all if isinstance(intel_all, dict) else {},
@@ -3472,7 +3474,43 @@ def ingest_discovered_candidates(
         now_ts=now_ts, limit=MAX_VERIFY_STREAMS,
     )
     schedule_summary.update(fair_summary)
+    log(f"Custom priority candidates: {len(custom_first)}")
+    discovered_candidates = custom_first + discovered_candidates
     return discovered_candidates, source_metrics, schedule_summary
+
+
+def split_custom_priority(
+    candidates: List[Dict[str, str]], per_channel: int = 3
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+    """Pick up to per_channel URLs for each custom_channels.txt name that are not in cooldown."""
+    picked: List[Dict[str, str]] = []
+    picked_ids: Set[int] = set()
+    cache = load_verified_cache()[0]
+    checked = load_verification_items()
+
+    def last_checked(cand: Dict[str, str]) -> int:
+        item = checked.get(normalize_url_for_dedup(cand.get("url", ""))) or {}
+        return int(item.get("last_checked_at", 0) or 0)
+
+    # Never-checked first, then oldest, so dead URLs don't block the alternatives
+    candidates_by_age = sorted(candidates, key=last_checked)
+    for spec in load_custom_channel_specs():
+        name, found = spec["name"], 0
+        for cand in candidates_by_age:
+            if found >= per_channel:
+                break
+            if id(cand) in picked_ids or not _matches_priority_name(cand, name):
+                continue
+            if not _is_valid_custom_candidate(name, cand)[0]:
+                continue
+            norm_u = normalize_url_for_dedup(cand.get("url", ""))
+            if not norm_u or is_url_in_cooldown(norm_u, force=ARGS.force, cache_snapshot=cache):
+                continue
+            cand["custom_priority"] = "1"
+            picked.append(cand)
+            picked_ids.add(id(cand))
+            found += 1
+    return picked, [c for c in candidates if id(c) not in picked_ids]
 
 
 def _parse_synthesized_verified_streams_txt() -> List[Dict[str, str]]:
@@ -4785,6 +4823,8 @@ def run_auto_update() -> int:
 
     if ARGS.batch_size > 0 and not ARGS.force and len(candidates) > ARGS.batch_size:
         batch_size = ARGS.batch_size
+        custom_batch = [c for c in candidates if c.get("custom_priority")]
+        candidates = [c for c in candidates if not c.get("custom_priority")]
         cursor = int(verify_progress.get("cursor", 0) or 0)
         total_cand = len(candidates)
         if cursor >= total_cand:
@@ -4795,7 +4835,7 @@ def run_auto_update() -> int:
         skipped_cooldown = 0
         checked_indices = 0
         idx = cursor
-        while len(batch_candidates) < batch_size and checked_indices < total_cand:
+        while total_cand and len(batch_candidates) < batch_size and checked_indices < total_cand:
             cand = candidates[idx]
             norm_u = normalize_url_for_dedup(cand.get("url", ""))
             if not norm_u or is_url_in_cooldown(norm_u, force=ARGS.force, cache_snapshot=verified_cache):
@@ -4810,7 +4850,7 @@ def run_auto_update() -> int:
         verify_progress["last_batch_at"] = now_ts
         verify_progress["total_verified"] = int(verify_progress.get("total_verified", 0) or 0) + len(batch_candidates)
         log(f"Batch-cursor active: cursor {cursor}->{next_cursor}, selected {len(batch_candidates)}/{total_cand} (skipped {skipped_cooldown} in cooldown).")
-        candidates = batch_candidates
+        candidates = custom_batch + batch_candidates
     elif ARGS.force:
         log(f"--force flag active: skipping cooldown checks, verifying all {len(candidates)} candidates.")
 
