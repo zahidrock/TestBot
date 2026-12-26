@@ -4430,6 +4430,7 @@ def build_custom_priority_playlist(
     output_path: Path = CUSTOM_PLAYLIST_M3U, dedup_by_name: bool = True,
     latency_lookup: Optional[Dict[str, int]] = None, validate_urls: bool = True,
     extra_entries: Optional[Iterable[Dict[str, Any]]] = None,
+    write_report: bool = True,
 ) -> Dict[str, int]:
     header, entries = parse_m3u_to_channel_dicts(base_m3u_text, latency_lookup=latency_lookup)
     if extra_entries:
@@ -4612,7 +4613,8 @@ def build_custom_priority_playlist(
         out_lines.append(str(ch["url"]))
 
     atomic_write_text(output_path, "\n".join(out_lines) + "\n")
-    write_unmatched_suggestions_report(unmatched_report)
+    if write_report:
+        write_unmatched_suggestions_report(unmatched_report)
 
     stats = {
         "total": custom_matched_count + len(remaining_entries),
@@ -4727,7 +4729,7 @@ def run_automated_regression_tests(
     )
     tmp_custom = Path(".tmp_regression_custom.m3u")
     try:
-        build_custom_priority_playlist(dummy_m3u, ["HBO", "Star Jalsha"], output_path=tmp_custom, validate_urls=False)
+        build_custom_priority_playlist(dummy_m3u, ["HBO", "Star Jalsha"], output_path=tmp_custom, validate_urls=False, write_report=False)
         _, parsed_tmp = parse_m3u_to_channel_dicts(tmp_custom.read_text(encoding="utf-8"))
         order_ok = [p["canonical_key"] for p in parsed_tmp[:2]] == ["hbo", "star jalsha"]
     finally:
