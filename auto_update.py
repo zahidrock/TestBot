@@ -4388,6 +4388,29 @@ _SEGMENT_NAME_RE = re.compile(
 )
 
 
+_PLACEHOLDER_NAME_RE = re.compile(
+    r"^(playlist|master|index|stream|chunklist|unknown|unnamed|mono|live)([ _-]?\d+)?$", re.IGNORECASE
+)
+
+
+def drop_junk_entries(m3u_text: str) -> str:
+    """Remove channel blocks whose name is a video segment or a placeholder."""
+    out: List[str] = []
+    skipping = False
+    dropped = 0
+    for line in m3u_text.splitlines():
+        if line.startswith("#EXTINF"):
+            name = line.rsplit(",", 1)[-1].strip()
+            skipping = bool(_SEGMENT_NAME_RE.match(name) or _PLACEHOLDER_NAME_RE.match(name))
+            dropped += int(skipping)
+        if not skipping:
+            out.append(line)
+        elif line.strip() and not line.startswith("#"):
+            skipping = False  # the URL ends the block
+    log(f"Junk-name filter removed {dropped} entries.")
+    return "\n".join(out) + "\n"
+
+
 def _is_junk_or_beacon_entry(entry: Dict[str, Any]) -> bool:
     if _SEGMENT_NAME_RE.match(str(entry.get("name") or "").strip()):
         return True
@@ -4995,7 +5018,7 @@ def run_auto_update() -> int:
             merged_export_seen.add(ck_u)
             export_channels.append(c_item)
 
-    new_master_text = render_master_m3u(export_channels)
+    new_master_text = drop_junk_entries(render_master_m3u(export_channels))
     should_accept, rollback_report = evaluate_smart_rollback_guard(prev_baseline_text, new_master_text)
     log(f"Smart Rollback Guard -> {rollback_report}")
 
@@ -5016,6 +5039,7 @@ def run_auto_update() -> int:
             prev_baseline_text, export_channels, active_urls=active_set, validate_urls=True
         )
         log(f"Rollback merge stats -> {merge_stats}")
+        final_playlist_text = drop_junk_entries(final_playlist_text)
         create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
         atomic_write_text(MASTER_PLAYLIST_M3U, final_playlist_text)
     else:
