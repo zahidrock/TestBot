@@ -3293,6 +3293,42 @@ def scrape_aynaott_candidates() -> Tuple[bool, List[Dict[str, str]], str]:
 # =====================================================================
 # STAGE 1: DISCOVERED INGESTION (Parallel feed fetching)
 # =====================================================================
+JAGOBD_SOURCE_LABEL = "jagobd_official"
+
+
+def load_jagobd_playlist() -> Tuple[bool, List[Dict[str, str]], str]:
+    """
+    Read the M3U that JagoBD supplies, from the JAGOBD_PLAYLIST_URL secret.
+    The URL may carry a key, so it is never logged or stored.
+    """
+    feed_url = (os.getenv("JAGOBD_PLAYLIST_URL") or "").strip()
+    if not feed_url:
+        return False, [], "jagobd_not_configured"
+    try:
+        if not feed_url.lower().startswith(("http://", "https://")):
+            raise ValueError("unsupported scheme")
+        req = urllib.request.Request(feed_url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            text = resp.read(5_000_000).decode("utf-8", errors="ignore")
+        _, entries = parse_m3u_to_channel_dicts(text)
+    except Exception as exc:
+        log(f"JagoBD playlist load failed ({type(exc).__name__}).")
+        return False, [], "jagobd_fetch_failed"
+
+    items = [{
+        "name": e.get("name") or "",
+        "epg_name": e.get("name") or "",
+        "group": normalize_category_label(e.get("group") or "Bangladesh / Entertainment"),
+        "url": e["url"],
+        "source_url": JAGOBD_SOURCE_LABEL,
+        "source_type": "jagobd_official",
+        "referer": e.get("referer", ""),
+        "user_agent": e.get("user_agent", ""),
+    } for e in entries if e.get("url")]
+    log(f"JagoBD playlist -> {len(items)} channel(s).")
+    return bool(items), items, "jagobd_ok" if items else "jagobd_empty"
+
+
 def ingest_discovered_candidates(
     discovery_data: Dict[str, Any],
     synth_data: Dict[str, Any],
@@ -3433,6 +3469,16 @@ def ingest_discovered_candidates(
                 add_discovered(ae)
         except Exception as exc:
             log(f"AynaOTT inline scrape failed: {exc}")
+
+    jagobd_ok, jagobd_items, jagobd_rsn = load_jagobd_playlist()
+    if jagobd_rsn != "jagobd_not_configured":
+        source_metrics[JAGOBD_SOURCE_LABEL] = {
+            "source_type": "jagobd_official", "feed_ok": jagobd_ok,
+            "feed_reason": jagobd_rsn, "extracted_urls": len(jagobd_items),
+            "playable_streams": 0, "allowed_category_matches": 0,
+        }
+        for je in jagobd_items:
+            add_discovered(je)
 
     if LAST_GOOD_PLAYLIST_M3U.exists():
         _, prev_entries = parse_m3u_to_channel_dicts(LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
