@@ -92,10 +92,6 @@ DEFAULT_DOMAIN_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
 # Enabled categories: 1, 2, 3, 4, 5, 7, 8, 11 (metadata/catalog/public feeds only; no DRM/auth bypass)
 DEFAULT_SOURCE_REGISTRY: Dict[str, Dict[str, List[str]]] = {
     "1_code_hosting": {
-        "repo_raw_feeds": [
-            "https://gitlab.com/iptv-org/iptv/-/raw/master/streams/bd.m3u",
-            "https://codeberg.org/iptv-org/iptv/raw/branch/master/streams/bd.m3u",
-        ],
         "discovery_pages": [
             "https://gitlab.com/explore/projects",
             "https://codeberg.org/explore/repos",
@@ -116,10 +112,6 @@ DEFAULT_SOURCE_REGISTRY: Dict[str, Dict[str, List[str]]] = {
             "https://iptv-org.github.io/iptv/languages/ben.m3u",
             "https://iptv-org.github.io/iptv/languages/hin.m3u",
             "https://iptv-org.github.io/iptv/languages/eng.m3u",
-            "https://iptv-org.github.io/iptv/categories/news.m3u",
-            "https://iptv-org.github.io/iptv/categories/sports.m3u",
-            "https://iptv-org.github.io/iptv/categories/movies.m3u",
-            "https://iptv-org.github.io/iptv/categories/kids.m3u",
             "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u",
             "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
             "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
@@ -136,16 +128,12 @@ DEFAULT_SOURCE_REGISTRY: Dict[str, Dict[str, List[str]]] = {
         ],
     },
     "3_directories_catalogs": {
-        "apis": [
-            "https://de1.api.radio-browser.info/json/stations/topvote/50",
-        ],
         "discovery_pages": [
             "https://www.lyngsat-stream.com/",
         ],
     },
     "4_official_broadcasters": {
         "discovery_pages": [
-            "https://jagobd.com",
             "https://www.jagobd.com",
             "https://toffeelive.com",
             "https://www.bioscopelive.com",
@@ -172,18 +160,10 @@ DEFAULT_SOURCE_REGISTRY: Dict[str, Dict[str, List[str]]] = {
     },
     "7_public_apis": {
         "apis": [
-            "https://restcountries.com/v3.1/all?fields=cca2,cca3,name",
             "https://iptv-org.github.io/api/countries.json",
             "https://iptv-org.github.io/api/languages.json",
             "https://iptv-org.github.io/api/categories.json",
             "https://iptv-org.github.io/api/guides.json",
-        ],
-    },
-    "8_search_discovery": {
-        "discovery_pages": [
-            "https://html.duckduckgo.com/html/",
-            "https://www.bing.com/",
-            "https://search.brave.com/",
         ],
     },
     "11_epg_satellite": {
