@@ -73,6 +73,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: Determine execution plan
@@ -273,6 +274,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: Restore verification & history cache
@@ -295,6 +297,9 @@ jobs:
             iptv-verify-state-${{ github.ref_name }}-v1-
             iptv-verify-state-${{ github.ref_name }}-
             iptv-verify-state-
+
+      - name: Keep committed files over cached copies
+        run: git checkout -- .
 
       - name: Set up Python
         uses: actions/setup-python@v5
