@@ -1,32 +1,32 @@
 {
-  "updated_at": 1798347494,
-  "updated_at_utc": "2026-12-27 04:58:14 UTC",
+  "updated_at": 1798353699,
+  "updated_at_utc": "2026-12-27 06:41:39 UTC",
   "stream_metrics": {
-    "updated_at_epoch": 1798347494,
-    "updated_at_utc": "2026-12-27 04:58:14 UTC",
-    "active_streams": 919,
-    "unique_primary_channels": 768,
-    "unique_channel_identities": 768,
-    "unique_playable_stream_urls": 919,
-    "verified_streams": 919,
-    "recently_verified_streams": 509,
+    "updated_at_epoch": 1798353699,
+    "updated_at_utc": "2026-12-27 06:41:39 UTC",
+    "active_streams": 916,
+    "unique_primary_channels": 682,
+    "unique_channel_identities": 682,
+    "unique_playable_stream_urls": 916,
+    "verified_streams": 916,
+    "recently_verified_streams": 452,
     "recently_verified_window_hours": 24.0,
-    "temporarily_unavailable_streams": 105,
-    "permanently_dead_streams": 41,
+    "temporarily_unavailable_streams": 37,
+    "permanently_dead_streams": 24,
     "drm_protected_streams": 0,
-    "auth_required_streams": 56,
+    "auth_required_streams": 18,
     "fast_premium_brand_streams": {
-      "verified_count": 138,
+      "verified_count": 121,
       "verification_criteria": "Non-DRM playable stream (HLS/DASH/TS/Media) without auth/login wall; matched against curated FAST premium brand list",
-      "verified_at_epoch": 1798347494,
-      "verified_at_utc": "2026-12-27 04:58:14 UTC"
+      "verified_at_epoch": 1798353699,
+      "verified_at_utc": "2026-12-27 06:41:39 UTC"
     }
   },
   "windows": {
     "7d": {
       "window_days": 7,
       "runs_recorded": 17,
-      "avg_active_channels": 415.1,
+      "avg_active_channels": 378.1,
       "top_reliable_channels": [],
       "frequently_flapping_channels": [
         {
@@ -40,16 +40,24 @@
         {
           "canonical_key": "maverick black cinema",
           "name": "Maverick Black Cinema",
-          "uptime_pct": 23.5,
-          "active_runs": 4,
+          "uptime_pct": 17.6,
+          "active_runs": 3,
           "total_runs": 17,
           "recovery_count": 4
         },
         {
           "canonical_key": "espntheocho",
           "name": "Espntheocho",
-          "uptime_pct": 29.4,
-          "active_runs": 5,
+          "uptime_pct": 23.5,
+          "active_runs": 4,
+          "total_runs": 17,
+          "recovery_count": 4
+        },
+        {
+          "canonical_key": "tennis",
+          "name": "Tennis Channel +2 (720p)",
+          "uptime_pct": 35.3,
+          "active_runs": 6,
           "total_runs": 17,
           "recovery_count": 4
         },
@@ -62,32 +70,32 @@
           "recovery_count": 4
         },
         {
-          "canonical_key": "tennis",
-          "name": "Tennis Channel +2 (720p)",
-          "uptime_pct": 41.2,
-          "active_runs": 7,
-          "total_runs": 17,
-          "recovery_count": 4
-        },
-        {
           "canonical_key": "aclco",
           "name": "Aclco",
-          "uptime_pct": 23.5,
-          "active_runs": 4,
+          "uptime_pct": 17.6,
+          "active_runs": 3,
           "total_runs": 17,
           "recovery_count": 3
         },
         {
           "canonical_key": "bein sports xtra espanol",
           "name": "beIN SPORTS XTRA en Espanol (1080p)",
-          "uptime_pct": 23.5,
-          "active_runs": 4,
+          "uptime_pct": 17.6,
+          "active_runs": 3,
           "total_runs": 17,
           "recovery_count": 3
         },
         {
           "canonical_key": "billi",
           "name": "Billi",
+          "uptime_pct": 17.6,
+          "active_runs": 3,
+          "total_runs": 17,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "tvri sport",
+          "name": "TVR Sport (1440p)",
           "uptime_pct": 23.5,
           "active_runs": 4,
           "total_runs": 17,
@@ -95,25 +103,33 @@
         },
         {
           "canonical_key": "sony max 2",
-          "name": "Sony Max (Backup 1)",
+          "name": "Sony Max",
           "uptime_pct": 23.5,
           "active_runs": 4,
           "total_runs": 17,
           "recovery_count": 3
         },
         {
-          "canonical_key": "tvri sport",
-          "name": "TVR Sport (1440p)",
+          "canonical_key": "trace sport stars",
+          "name": "Trace Sport Stars SD",
           "uptime_pct": 29.4,
           "active_runs": 5,
           "total_runs": 17,
           "recovery_count": 3
         },
         {
-          "canonical_key": "trace sport stars",
-          "name": "Trace Sport Stars SD",
-          "uptime_pct": 35.3,
-          "active_runs": 6,
+          "canonical_key": "24",
+          "name": "24 TV (1080p)",
+          "uptime_pct": 41.2,
+          "active_runs": 7,
+          "total_runs": 17,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "all time movies",
+          "name": "All Time Movies",
+          "uptime_pct": 41.2,
+          "active_runs": 7,
           "total_runs": 17,
           "recovery_count": 3
         },
@@ -130,22 +146,6 @@
           "name": "RTV (Ecuador) (720p) [Not 24/7]",
           "uptime_pct": 41.2,
           "active_runs": 7,
-          "total_runs": 17,
-          "recovery_count": 3
-        },
-        {
-          "canonical_key": "deepto",
-          "name": "Deepto TV",
-          "uptime_pct": 47.1,
-          "active_runs": 8,
-          "total_runs": 17,
-          "recovery_count": 3
-        },
-        {
-          "canonical_key": "great movies",
-          "name": "Great! Movies Ⓢ",
-          "uptime_pct": 58.8,
-          "active_runs": 10,
           "total_runs": 17,
           "recovery_count": 3
         }
@@ -153,15 +153,15 @@
     },
     "30d": {
       "window_days": 30,
-      "runs_recorded": 37,
-      "avg_active_channels": 600.7,
+      "runs_recorded": 38,
+      "avg_active_channels": 602.8,
       "top_reliable_channels": [
         {
           "canonical_key": "1",
           "name": "Россия 1 HD",
-          "uptime_pct": 86.5,
-          "active_runs": 32,
-          "total_runs": 37,
+          "uptime_pct": 86.8,
+          "active_runs": 33,
+          "total_runs": 38,
           "recovery_count": 1
         }
       ],
@@ -169,136 +169,136 @@
         {
           "canonical_key": "ziggo sport nl",
           "name": "Ziggo Sport 3 (1080p)",
-          "uptime_pct": 24.3,
+          "uptime_pct": 23.7,
           "active_runs": 9,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 5
         },
         {
           "canonical_key": "tennis",
           "name": "Tennis Channel +2 (720p)",
-          "uptime_pct": 27.0,
+          "uptime_pct": 26.3,
           "active_runs": 10,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 4
         },
         {
           "canonical_key": "maverick black cinema",
           "name": "Maverick Black Cinema",
-          "uptime_pct": 29.7,
+          "uptime_pct": 28.9,
           "active_runs": 11,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 4
         },
         {
           "canonical_key": "ntv",
           "name": "NTV",
-          "uptime_pct": 35.1,
-          "active_runs": 13,
-          "total_runs": 37,
+          "uptime_pct": 36.8,
+          "active_runs": 14,
+          "total_runs": 38,
           "recovery_count": 4
         },
         {
           "canonical_key": "espntheocho",
           "name": "Espntheocho",
-          "uptime_pct": 43.2,
+          "uptime_pct": 42.1,
           "active_runs": 16,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 4
         },
         {
           "canonical_key": "sony max 2",
-          "name": "Sony Max (Backup 1)",
-          "uptime_pct": 10.8,
+          "name": "Sony Max",
+          "uptime_pct": 10.5,
           "active_runs": 4,
-          "total_runs": 37,
+          "total_runs": 38,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "24",
+          "name": "24 TV (1080p)",
+          "uptime_pct": 18.4,
+          "active_runs": 7,
+          "total_runs": 38,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "all time movies",
+          "name": "All Time Movies",
+          "uptime_pct": 18.4,
+          "active_runs": 7,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "tvri sport",
           "name": "TVR Sport (1440p)",
-          "uptime_pct": 21.6,
+          "uptime_pct": 21.1,
           "active_runs": 8,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "trace sport stars",
           "name": "Trace Sport Stars SD",
-          "uptime_pct": 24.3,
+          "uptime_pct": 23.7,
           "active_runs": 9,
-          "total_runs": 37,
+          "total_runs": 38,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "zee bangla",
+          "name": "Zee Bangla",
+          "uptime_pct": 26.3,
+          "active_runs": 10,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "rtv",
           "name": "RTV (Ecuador) (720p) [Not 24/7]",
-          "uptime_pct": 32.4,
-          "active_runs": 12,
-          "total_runs": 37,
+          "uptime_pct": 34.2,
+          "active_runs": 13,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "aclco",
           "name": "Aclco",
-          "uptime_pct": 40.5,
+          "uptime_pct": 39.5,
           "active_runs": 15,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "bein sports xtra espanol",
           "name": "beIN SPORTS XTRA en Espanol (1080p)",
-          "uptime_pct": 40.5,
+          "uptime_pct": 39.5,
           "active_runs": 15,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "billi",
           "name": "Billi",
-          "uptime_pct": 40.5,
+          "uptime_pct": 39.5,
           "active_runs": 15,
-          "total_runs": 37,
-          "recovery_count": 3
-        },
-        {
-          "canonical_key": "deepto",
-          "name": "Deepto TV",
-          "uptime_pct": 40.5,
-          "active_runs": 15,
-          "total_runs": 37,
-          "recovery_count": 3
-        },
-        {
-          "canonical_key": "great movies",
-          "name": "Great! Movies Ⓢ",
-          "uptime_pct": 45.9,
-          "active_runs": 17,
-          "total_runs": 37,
-          "recovery_count": 3
-        },
-        {
-          "canonical_key": "discovery kids",
-          "name": "Discovery Kids",
-          "uptime_pct": 51.4,
-          "active_runs": 19,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 3
         }
       ]
     },
     "90d": {
       "window_days": 90,
-      "runs_recorded": 37,
-      "avg_active_channels": 600.7,
+      "runs_recorded": 38,
+      "avg_active_channels": 602.8,
       "top_reliable_channels": [
         {
           "canonical_key": "1",
           "name": "Россия 1 HD",
-          "uptime_pct": 86.5,
-          "active_runs": 32,
-          "total_runs": 37,
+          "uptime_pct": 86.8,
+          "active_runs": 33,
+          "total_runs": 38,
           "recovery_count": 1
         }
       ],
@@ -306,127 +306,135 @@
         {
           "canonical_key": "ziggo sport nl",
           "name": "Ziggo Sport 3 (1080p)",
-          "uptime_pct": 24.3,
+          "uptime_pct": 23.7,
           "active_runs": 9,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 5
         },
         {
           "canonical_key": "tennis",
           "name": "Tennis Channel +2 (720p)",
-          "uptime_pct": 27.0,
+          "uptime_pct": 26.3,
           "active_runs": 10,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 4
         },
         {
           "canonical_key": "maverick black cinema",
           "name": "Maverick Black Cinema",
-          "uptime_pct": 29.7,
+          "uptime_pct": 28.9,
           "active_runs": 11,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 4
         },
         {
           "canonical_key": "ntv",
           "name": "NTV",
-          "uptime_pct": 35.1,
-          "active_runs": 13,
-          "total_runs": 37,
+          "uptime_pct": 36.8,
+          "active_runs": 14,
+          "total_runs": 38,
           "recovery_count": 4
         },
         {
           "canonical_key": "espntheocho",
           "name": "Espntheocho",
-          "uptime_pct": 43.2,
+          "uptime_pct": 42.1,
           "active_runs": 16,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 4
         },
         {
           "canonical_key": "sony max 2",
-          "name": "Sony Max (Backup 1)",
-          "uptime_pct": 10.8,
+          "name": "Sony Max",
+          "uptime_pct": 10.5,
           "active_runs": 4,
-          "total_runs": 37,
+          "total_runs": 38,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "24",
+          "name": "24 TV (1080p)",
+          "uptime_pct": 18.4,
+          "active_runs": 7,
+          "total_runs": 38,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "all time movies",
+          "name": "All Time Movies",
+          "uptime_pct": 18.4,
+          "active_runs": 7,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "tvri sport",
           "name": "TVR Sport (1440p)",
-          "uptime_pct": 21.6,
+          "uptime_pct": 21.1,
           "active_runs": 8,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "trace sport stars",
           "name": "Trace Sport Stars SD",
-          "uptime_pct": 24.3,
+          "uptime_pct": 23.7,
           "active_runs": 9,
-          "total_runs": 37,
+          "total_runs": 38,
+          "recovery_count": 3
+        },
+        {
+          "canonical_key": "zee bangla",
+          "name": "Zee Bangla",
+          "uptime_pct": 26.3,
+          "active_runs": 10,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "rtv",
           "name": "RTV (Ecuador) (720p) [Not 24/7]",
-          "uptime_pct": 32.4,
-          "active_runs": 12,
-          "total_runs": 37,
+          "uptime_pct": 34.2,
+          "active_runs": 13,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "aclco",
           "name": "Aclco",
-          "uptime_pct": 40.5,
+          "uptime_pct": 39.5,
           "active_runs": 15,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "bein sports xtra espanol",
           "name": "beIN SPORTS XTRA en Espanol (1080p)",
-          "uptime_pct": 40.5,
+          "uptime_pct": 39.5,
           "active_runs": 15,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 3
         },
         {
           "canonical_key": "billi",
           "name": "Billi",
-          "uptime_pct": 40.5,
+          "uptime_pct": 39.5,
           "active_runs": 15,
-          "total_runs": 37,
-          "recovery_count": 3
-        },
-        {
-          "canonical_key": "deepto",
-          "name": "Deepto TV",
-          "uptime_pct": 40.5,
-          "active_runs": 15,
-          "total_runs": 37,
-          "recovery_count": 3
-        },
-        {
-          "canonical_key": "great movies",
-          "name": "Great! Movies Ⓢ",
-          "uptime_pct": 45.9,
-          "active_runs": 17,
-          "total_runs": 37,
-          "recovery_count": 3
-        },
-        {
-          "canonical_key": "discovery kids",
-          "name": "Discovery Kids",
-          "uptime_pct": 51.4,
-          "active_runs": 19,
-          "total_runs": 37,
+          "total_runs": 38,
           "recovery_count": 3
         }
       ]
     }
   },
   "top_performing_sources": [
+    {
+      "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
+      "active_channels": 128,
+      "dead_channels": 1704,
+      "active_days": 6.45,
+      "reliability_pct": 36.4,
+      "new_channels_found": 27
+    },
     {
       "source_url": "https://livestream.telvue.com/riflecmttv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
       "active_channels": 3,
@@ -436,36 +444,12 @@
       "new_channels_found": 1
     },
     {
-      "source_url": "https://iptv-org.github.io/iptv/categories/kids.m3u",
-      "active_channels": 3,
-      "dead_channels": 461,
-      "active_days": 6.79,
-      "reliability_pct": 55.6,
-      "new_channels_found": 1
-    },
-    {
       "source_url": "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",
       "active_channels": 2,
       "dead_channels": 0,
       "active_days": 3.46,
       "reliability_pct": 78.6,
       "new_channels_found": 18
-    },
-    {
-      "source_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
-      "active_channels": 2,
-      "dead_channels": 2192,
-      "active_days": 6.79,
-      "reliability_pct": 55.6,
-      "new_channels_found": 23
-    },
-    {
-      "source_url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
-      "active_channels": 2,
-      "dead_channels": 1830,
-      "active_days": 6.38,
-      "reliability_pct": 30.0,
-      "new_channels_found": 0
     },
     {
       "source_url": "https://30a-tv.com/feeds/vidaa/golf.m3u8",
@@ -581,6 +565,22 @@
     },
     {
       "source_url": "https://a-cdn.klowdtv.com/live1/smc_720p/l_91_17130000_84431.ts",
+      "active_channels": 1,
+      "dead_channels": 0,
+      "active_days": 0.0,
+      "reliability_pct": 100.0,
+      "new_channels_found": 1
+    },
+    {
+      "source_url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/434870/234891297/9df615a39d0ea2c1ebefc9976ea482dc/hls-v2/1200-00410.ts",
+      "active_channels": 1,
+      "dead_channels": 0,
+      "active_days": 0.0,
+      "reliability_pct": 100.0,
+      "new_channels_found": 1
+    },
+    {
+      "source_url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHD1EPAwEEDFtUUgNSBAFUVABXA1ZcA1cGVFAEVwZTCVUbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5TXQEAAAgEHhFDCl1HAxYMBlMEAQ8SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVwABCRIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUUgAEAgIWHhFGFlABGw4aBwIACV8GVFUFBFxXVFJVDlwGB1QCAVdWUgACCgAIDFoVHg==",
       "active_channels": 1,
       "dead_channels": 0,
       "active_days": 0.0,

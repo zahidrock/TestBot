@@ -5,22 +5,22 @@ Total unmatched custom names: 13
    -> Possible Match: Sonar Bangla (360p) (similarity: 0.64)
    -> Possible Match: Mon Bangla (similarity: 0.63)
    -> Possible Match: Rupasi Bangla (similarity: 0.62)
+   -> Possible Match: Rupasi Bangla (576p) (similarity: 0.62)
    -> Possible Match: Iqra Bangla (similarity: 0.61)
-   -> Possible Match: U Bangla (1080p) (similarity: 0.61)
 
 2. Custom Name Not Found (Exact): Jalsha Movies
    -> Possible Match: Asianet Movies (396p) (similarity: 0.66)
    -> Possible Match: AXN Movies (similarity: 0.63)
    -> Possible Match: FMH Movies (1080p) (similarity: 0.63)
+   -> Possible Match: Classic Movies (similarity: 0.61)
    -> Possible Match: HTVC Movies (720p) (similarity: 0.61)
-   -> Possible Match: Miramax Movies (similarity: 0.61)
 
 3. Custom Name Not Found (Exact): B Prime Bangla
    -> Possible Match: Movie Bangla (similarity: 0.62)
    -> Possible Match: Bhakti Bangla (similarity: 0.61)
    -> Possible Match: Mon Bangla (similarity: 0.61)
    -> Possible Match: Rupasi Bangla (similarity: 0.61)
-   -> Possible Match: Zee Bangla (similarity: 0.61)
+   -> Possible Match: Rupasi Bangla (576p) (similarity: 0.61)
 
 4. Custom Name Not Found (Exact): Nagorik TV
    -> Possible Match: Nagara TV (similarity: 0.65)
@@ -45,17 +45,17 @@ Total unmatched custom names: 13
 
 7. Custom Name Not Found (Exact): Channel 1
    -> Possible Match: Channel 11 (similarity: 0.97)
-   -> Possible Match: Channel 9 (similarity: 0.93)
    -> Possible Match: Channel 9 (Israel) (1080p) (similarity: 0.93)
    -> Possible Match: Channel I (similarity: 0.93)
    -> Possible Match: Channel 24 (similarity: 0.90)
+   -> Possible Match: Channel 24 (Israel) (similarity: 0.90)
 
 8. Custom Name Not Found (Exact): Channel 9
    -> Possible Match: Channel I (similarity: 0.93)
    -> Possible Match: Channel 11 (similarity: 0.90)
    -> Possible Match: Channel 24 (similarity: 0.90)
-   -> Possible Match: Channel One (Backup 1) (similarity: 0.87)
-   -> Possible Match: ENT Channel (similarity: 0.81)
+   -> Possible Match: Channel 24 (Israel) (similarity: 0.90)
+   -> Possible Match: Channel One (similarity: 0.87)
 
 9. Custom Name Not Found (Exact): Star Gold
    -> Possible Match: Star Gold Select (similarity: 0.82)
@@ -69,7 +69,7 @@ Total unmatched custom names: 13
    -> Possible Match: &TV HD • Uk (similarity: 0.51)
    -> Possible Match: Field & Stream (similarity: 0.51)
    -> Possible Match: Crime & Justice (similarity: 0.50)
-   -> Possible Match: Horse & Country (Backup 3) (similarity: 0.50)
+   -> Possible Match: Horse & Country (similarity: 0.50)
 
 11. Custom Name Not Found (Exact): Sony MAX 2
    -> Possible Match: Sony Max (720p) (similarity: 0.93)
