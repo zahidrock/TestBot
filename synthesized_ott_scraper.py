@@ -12,7 +12,6 @@ SYNTHESIZED_VERIFIED_ENDPOINTS: List[str] = [
     "http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8",
     "http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8",
     "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8",
-    "http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43#K3NDC",
     "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
     "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#fb:M3U_World_4K",
     "http://88.212.15.50/live/test_black/playlist.m3u8",
@@ -90,15 +89,18 @@ SYNTHESIZED_VERIFIED_ENDPOINTS: List[str] = [
     "https://d1y1fq5zo7b6pt.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkmusic/HKTV/HKMusic/playlist.m3u8",
     "https://d2gvyg6lvauoko.cloudfront.net/230226/studiooneplus/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
     "https://d2lk5u59tns74c.cloudfront.net/out/v1/218f9e64bdce42369500e93cff50572f/index.m3u8",
+    "https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8",
     "https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index.m3u8",
     "https://d2lk5u59tns74c.cloudfront.net/out/v1/6938ef4f35324389bf08c16b7e8cd1f7/index.m3u8",
     "https://d2lk5u59tns74c.cloudfront.net/out/v1/75f3183e143240a29fbddd502a6a3f8d/index.m3u8",
+    "https://d2lk5u59tns74c.cloudfront.net/out/v1/8b75afc6576f450e8f554b6c877681d2/index.m3u8",
     "https://d2lk5u59tns74c.cloudfront.net/out/v1/aed713462c734923aac946a547265288/index.m3u8",
     "https://d2lk5u59tns74c.cloudfront.net/out/v1/f5846689505a485a8d4d4c424009c1b3/index.m3u8",
     "https://d2lk5u59tns74c.cloudfront.net/out/v1/ffc601b3dc8d41c5b09115702538d75a/index.m3u8",
     "https://d3c7vdfq3tyeyw.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/rusk_media/v1/channel/ruskmedia/germane.m3u8",
     "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8",
     "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/2774c390ad884e06a7b0257c8489e23d/index.m3u8",
+    "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f81bc8d13dd49b484da35988abb8729/index.m3u8",
     "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f8d92312b9a4783bbd706cf7ed86085/index.m3u8",
     "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8",
     "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a3e6a5fec4354ec4ae0ca5ed539ff641/index.m3u8",
@@ -183,7 +185,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "http://103.190.133.68:1935/news21live/live/chunklist_w870394000.m3u8",
     "verified_count": 1,
-    "score": 30.91,
+    "score": 31.64,
     "verified_streams": [
       {
         "url": "http://103.190.133.68:1935/news21live/live/chunklist_w870394000.m3u8",
@@ -243,7 +245,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8",
     "verified_count": 1,
-    "score": 33.26,
+    "score": 33.28,
     "verified_streams": [
       {
         "url": "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8",
@@ -253,21 +255,9 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     ]
   },
   {
-    "url": "http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43#K3NDC",
-    "verified_count": 1,
-    "score": 33.16,
-    "verified_streams": [
-      {
-        "url": "http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43#K3NDC",
-        "kind": "ts",
-        "reason": "verified_mpeg_ts"
-      }
-    ]
-  },
-  {
     "url": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
     "verified_count": 1,
-    "score": 33.28,
+    "score": 33.3,
     "verified_streams": [
       {
         "url": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
@@ -327,7 +317,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/index.m3u8",
     "verified_count": 1,
-    "score": 29.54,
+    "score": 30.68,
     "verified_streams": [
       {
         "url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/index.m3u8",
@@ -339,7 +329,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
     "verified_count": 1,
-    "score": 30.17,
+    "score": 31.12,
     "verified_streams": [
       {
         "url": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
@@ -351,7 +341,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "http://htvajyalint.mada.ps:8888/ajyalint/index.m3u8",
     "verified_count": 1,
-    "score": 32.87,
+    "score": 33.01,
     "verified_streams": [
       {
         "url": "http://htvajyalint.mada.ps:8888/ajyalint/index.m3u8",
@@ -447,7 +437,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
     "verified_count": 1,
-    "score": 33.3,
+    "score": 33.31,
     "verified_streams": [
       {
         "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
@@ -531,7 +521,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8",
     "verified_count": 1,
-    "score": 33.06,
+    "score": 33.14,
     "verified_streams": [
       {
         "url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8",
@@ -567,7 +557,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://amg00312-amg00312c30-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c30-amgplt0022/playlist.m3u8",
     "verified_count": 1,
-    "score": 31.17,
+    "score": 31.82,
     "verified_streams": [
       {
         "url": "https://amg00312-amg00312c30-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c30-amgplt0022/playlist.m3u8",
@@ -663,7 +653,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://amg01076-amg01076c16-samsung-gb-4793.playouts.now.amagi.tv/playlist/amg01076-lightning-kcvideogameseng-samsunggb/playlist.m3u8",
     "verified_count": 1,
-    "score": 31.17,
+    "score": 31.82,
     "verified_streams": [
       {
         "url": "https://amg01076-amg01076c16-samsung-gb-4793.playouts.now.amagi.tv/playlist/amg01076-lightning-kcvideogameseng-samsunggb/playlist.m3u8",
@@ -858,7 +848,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/ts-us-e2-n2/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8?route_version=v2",
+        "url": "https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -867,7 +857,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/ts-us-e2-n2/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8?route_version=v2",
     "verified_count": 1,
-    "score": 32.87,
+    "score": 33.01,
     "verified_streams": [
       {
         "url": "https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/ts-us-e2-n2/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8?route_version=v2",
@@ -915,7 +905,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://asianet-prasarbharati.vgcdn.net/out/v1/bd05c931d9d94d288bbe455cc0f7e229/playlist.m3u8",
     "verified_count": 1,
-    "score": 30.59,
+    "score": 31.41,
     "verified_streams": [
       {
         "url": "https://asianet-prasarbharati.vgcdn.net/out/v1/bd05c931d9d94d288bbe455cc0f7e229/playlist.m3u8",
@@ -927,7 +917,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00183.ts",
     "verified_count": 1,
-    "score": 32.92,
+    "score": 33.04,
     "verified_streams": [
       {
         "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00183.ts",
@@ -939,7 +929,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00185.ts",
     "verified_count": 1,
-    "score": 32.92,
+    "score": 33.04,
     "verified_streams": [
       {
         "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00185.ts",
@@ -951,7 +941,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00186.ts",
     "verified_count": 1,
-    "score": 32.92,
+    "score": 33.04,
     "verified_streams": [
       {
         "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00186.ts",
@@ -963,7 +953,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00188.ts",
     "verified_count": 1,
-    "score": 32.92,
+    "score": 33.04,
     "verified_streams": [
       {
         "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00188.ts",
@@ -975,7 +965,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00190.ts",
     "verified_count": 1,
-    "score": 32.92,
+    "score": 33.04,
     "verified_streams": [
       {
         "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00190.ts",
@@ -987,7 +977,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00192.ts",
     "verified_count": 1,
-    "score": 32.92,
+    "score": 33.04,
     "verified_streams": [
       {
         "url": "https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00192.ts",
@@ -999,7 +989,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8",
     "verified_count": 1,
-    "score": 33.31,
+    "score": 33.32,
     "verified_streams": [
       {
         "url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8",
@@ -1023,7 +1013,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://cc-pisq3rszc5kpz.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-pisq3rszc5kpz/OTM/OTM_BhaktiFlix-SCTE_SAMSUNG/playlist.m3u8",
     "verified_count": 1,
-    "score": 27.73,
+    "score": 29.41,
     "verified_streams": [
       {
         "url": "https://cc-pisq3rszc5kpz.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-pisq3rszc5kpz/OTM/OTM_BhaktiFlix-SCTE_SAMSUNG/playlist.m3u8",
@@ -1179,10 +1169,22 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/218f9e64bdce42369500e93cff50572f/index.m3u8",
     "verified_count": 1,
-    "score": 32.39,
+    "score": 32.67,
     "verified_streams": [
       {
         "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/218f9e64bdce42369500e93cff50572f/index.m3u8",
+        "kind": "hls",
+        "reason": "verified_hls_variant:verified_hls_segment"
+      }
+    ]
+  },
+  {
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8",
+    "verified_count": 1,
+    "score": 10.0,
+    "verified_streams": [
+      {
+        "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -1203,7 +1205,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/6938ef4f35324389bf08c16b7e8cd1f7/index.m3u8",
     "verified_count": 1,
-    "score": 31.41,
+    "score": 31.99,
     "verified_streams": [
       {
         "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/6938ef4f35324389bf08c16b7e8cd1f7/index.m3u8",
@@ -1225,6 +1227,18 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     ]
   },
   {
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/8b75afc6576f450e8f554b6c877681d2/index.m3u8",
+    "verified_count": 1,
+    "score": 10.0,
+    "verified_streams": [
+      {
+        "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/8b75afc6576f450e8f554b6c877681d2/index.m3u8",
+        "kind": "hls",
+        "reason": "verified_hls_variant:verified_hls_segment"
+      }
+    ]
+  },
+  {
     "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/aed713462c734923aac946a547265288/index.m3u8",
     "verified_count": 1,
     "score": 33.32,
@@ -1239,7 +1253,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/f5846689505a485a8d4d4c424009c1b3/index.m3u8",
     "verified_count": 1,
-    "score": 31.41,
+    "score": 31.99,
     "verified_streams": [
       {
         "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/f5846689505a485a8d4d4c424009c1b3/index.m3u8",
@@ -1263,7 +1277,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://d3c7vdfq3tyeyw.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/rusk_media/v1/channel/ruskmedia/germane.m3u8",
     "verified_count": 1,
-    "score": 30.59,
+    "score": 31.41,
     "verified_streams": [
       {
         "url": "https://d3c7vdfq3tyeyw.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/rusk_media/v1/channel/ruskmedia/germane.m3u8",
@@ -1275,7 +1289,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8",
     "verified_count": 1,
-    "score": 31.17,
+    "score": 31.82,
     "verified_streams": [
       {
         "url": "https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8",
@@ -1287,7 +1301,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/2774c390ad884e06a7b0257c8489e23d/index.m3u8",
     "verified_count": 1,
-    "score": 21.9,
+    "score": 25.33,
     "verified_streams": [
       {
         "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/2774c390ad884e06a7b0257c8489e23d/index.m3u8",
@@ -1297,9 +1311,21 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     ]
   },
   {
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f81bc8d13dd49b484da35988abb8729/index.m3u8",
+    "verified_count": 1,
+    "score": 10.0,
+    "verified_streams": [
+      {
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f81bc8d13dd49b484da35988abb8729/index.m3u8",
+        "kind": "hls",
+        "reason": "verified_hls_variant:verified_hls_segment"
+      }
+    ]
+  },
+  {
     "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f8d92312b9a4783bbd706cf7ed86085/index.m3u8",
     "verified_count": 1,
-    "score": 27.73,
+    "score": 29.41,
     "verified_streams": [
       {
         "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f8d92312b9a4783bbd706cf7ed86085/index.m3u8",
@@ -1311,7 +1337,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8",
     "verified_count": 1,
-    "score": 32.39,
+    "score": 32.67,
     "verified_streams": [
       {
         "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8",
@@ -1323,7 +1349,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a3e6a5fec4354ec4ae0ca5ed539ff641/index.m3u8",
     "verified_count": 1,
-    "score": 30.59,
+    "score": 31.41,
     "verified_streams": [
       {
         "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a3e6a5fec4354ec4ae0ca5ed539ff641/index.m3u8",
@@ -1335,7 +1361,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8",
     "verified_count": 1,
-    "score": 33.3,
+    "score": 33.31,
     "verified_streams": [
       {
         "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8",
@@ -1347,7 +1373,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8",
     "verified_count": 1,
-    "score": 33.3,
+    "score": 33.31,
     "verified_streams": [
       {
         "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8",
@@ -1371,7 +1397,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8",
     "verified_count": 1,
-    "score": 33.31,
+    "score": 33.32,
     "verified_streams": [
       {
         "url": "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8",
@@ -1407,7 +1433,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://deshitv.deshitv24.net/live/myStream/playlist.m3u8",
     "verified_count": 1,
-    "score": 33.3,
+    "score": 33.31,
     "verified_streams": [
       {
         "url": "https://deshitv.deshitv24.net/live/myStream/playlist.m3u8",
@@ -1503,7 +1529,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://iptv-org.github.io/iptv/categories/kids.m3u",
     "verified_count": 5,
-    "score": 95.96,
+    "score": 97.17,
     "verified_streams": [
       {
         "url": "https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8",
@@ -1572,7 +1598,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
     "verified_count": 6,
-    "score": 99.96,
+    "score": 99.97,
     "verified_streams": [
       {
         "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_gold/live.livx/playlist.m3u8",
@@ -1609,7 +1635,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://iptv-org.github.io/iptv/countries/bd.m3u",
     "verified_count": 3,
-    "score": 92.92,
+    "score": 95.04,
     "verified_streams": [
       {
         "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8",
@@ -1631,7 +1657,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://iptv-org.github.io/iptv/countries/in.m3u",
     "verified_count": 3,
-    "score": 99.96,
+    "score": 99.97,
     "verified_streams": [
       {
         "url": "https://cdn.pishow.tv/ott/live/1007/master.m3u8",
@@ -1653,7 +1679,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://iptv-org.github.io/iptv/index.m3u",
     "verified_count": 5,
-    "score": 99.88,
+    "score": 99.92,
     "verified_streams": [
       {
         "url": "https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8",
@@ -1685,7 +1711,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://iptv-org.github.io/iptv/languages/ben.m3u",
     "verified_count": 6,
-    "score": 99.96,
+    "score": 99.97,
     "verified_streams": [
       {
         "url": "https://cdn.pishow.tv/ott/live/969/master.m3u8",
@@ -1722,7 +1748,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8",
     "verified_count": 1,
-    "score": 32.59,
+    "score": 32.81,
     "verified_streams": [
       {
         "url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8",
@@ -1761,7 +1787,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/642abea1283aa4000805bb5b/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJkZTlhNTQ2Yi0wMTU5LTExZjItOWI4NS1mZTdmN2NmMWM5OWMiLCJjbGllbnRJUCI6IjIxNy45NC4xODQuNjYiLCJjaXR5IjoiRHJhZ2UiLCJwb3N0YWxDb2RlIjoiMjE0MjMiLCJjb3VudHJ5IjoiREUiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkRFIiwiZGV2aWNlTGF0Ijo1My4zNjAwMDA2MTAzNTE1NiwiZGV2aWNlTG9uIjoxMC4yMjAwMDAyNjcwMjg4MDksInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiI4N2U5YzU2ZS1mOTFlLTRkZjUtOWRlNi1jNWUyYjA1ZDI0ODUiLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiRXVyb3BlL0JlcmxpbiIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyQWRTZXNzaW9uRXZlbnQiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyRGFzaE5nIjp7ImppdFBhY2siOiJyZXBhY2tKaXQsZGVjcnlwdCJ9LCJzdGl0Y2hlckhsc05nIjp7ImRlbXV4ZWRBdWRpbyI6ImppdCJ9LCJzdGl0Y2hlckhsc05nVmxsIjp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckhsc05nVm9kIjp7ImVuYWJsZWQiOnRydWV9fSwiZm1zUGFyYW1zIjp7ImZ3VmNJRDIiOiI4N2U5YzU2ZS1mOTFlLTRkZjUtOWRlNi1jNWUyYjA1ZDI0ODUiLCJmd1ZjSUQyQ29wcGEiOiI4N2U5YzU2ZS1mOTFlLTRkZjUtOWRlNi1jNWUyYjA1ZDI0ODUiLCJjdXN0b21QYXJhbXMiOnsiZm1zX2xpdmVyYW1wX2lkbCI6IiIsImZtc19lbWFpbGhhc2giOiIiLCJmbXNfc3Vic2NyaWJlcmlkIjoiIiwiZm1zX2lmYSI6IiIsImZtc19pZGZ2IjoiIiwiZm1zX3VzZXJpZCI6Ijg3ZTljNTZlLWY5MWUtNGRmNS05ZGU2LWM1ZTJiMDVkMjQ4NSIsImZtc192Y2lkMnR5cGUiOiJ1c2VyaWQiLCJmbXNfcmFtcF9pZCI6IiIsImZtc19oaF9yYW1wX2lkIjoiIiwiZm1zX2JpZGlkdHlwZSI6IiIsIl9md18zUF9VSUQiOiIiLCJmbXNfcnVsZWlkIjoiMTAwMDAsMTAwMDksMTAwMTYsMTAwMTUsMTAwMjAsMTAwMjEsMTAwMjIsMTAwMTMsMTAwMTQsMTAwMjMsMTAwMjUifX0sInNlc3Npb25TdGFydFRpbWUiOjE3OTgzMDk1OTAwMjcsImlzcyI6ImJvb3QucGx1dG8udHYiLCJzdWIiOiJwcmk6djE6cGx1dG86ZGV2aWNlczpERTpPRGRsT1dNMU5tVXRaamt4WlMwMFpHWTFMVGxrWlRZdFl6VmxNbUl3TldReU5EZzEiLCJhdWQiOiIqLnBsdXRvLnR2IiwiZXhwIjoxNzk4Mzk1OTkwLCJpYXQiOjE3OTgzMDk1OTAsImp0aSI6ImI3YTdiOWVjLWNkZGEtNDVmMy05YWM4LTI3YjI4YjQ4ZjI0MCJ9.aA1JMj6WSxOw2buq2JtvjzXS7yJ8Em0bi7l4QlS9OMw&includeExtendedEvents=true",
+        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/642abea1283aa4000805bb5b/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1YTEyZWVjYi0wMWJlLTExZjItYmE0Yi02ZTBmOTZjNzRkZTYiLCJjbGllbnRJUCI6IjIxNy45NC4xODQuNjYiLCJjaXR5IjoiRHJhZ2UiLCJwb3N0YWxDb2RlIjoiMjE0MjMiLCJjb3VudHJ5IjoiREUiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkRFIiwiZGV2aWNlTGF0Ijo1My4zNjAwMDA2MTAzNTE1NiwiZGV2aWNlTG9uIjoxMC4yMjAwMDAyNjcwMjg4MDksInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiI1NTBkNWM4NS04MGE0LTQ0NzQtOTQzMS04Yjc4N2FmZGNiODciLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiRXVyb3BlL0JlcmxpbiIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVyRGFzaE5nIjp7ImppdFBhY2siOiJyZXBhY2tKaXQsZGVjcnlwdCJ9LCJzdGl0Y2hlckhsc05nIjp7ImRlbXV4ZWRBdWRpbyI6ImppdCJ9LCJzdGl0Y2hlckhsc05nVmxsIjp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckhsc05nVm9kIjp7ImVuYWJsZWQiOnRydWV9fSwiZm1zUGFyYW1zIjp7ImZ3VmNJRDIiOiI1NTBkNWM4NS04MGE0LTQ0NzQtOTQzMS04Yjc4N2FmZGNiODciLCJmd1ZjSUQyQ29wcGEiOiI1NTBkNWM4NS04MGE0LTQ0NzQtOTQzMS04Yjc4N2FmZGNiODciLCJjdXN0b21QYXJhbXMiOnsiZm1zX2xpdmVyYW1wX2lkbCI6IiIsImZtc19lbWFpbGhhc2giOiIiLCJmbXNfc3Vic2NyaWJlcmlkIjoiIiwiZm1zX2lmYSI6IiIsImZtc19pZGZ2IjoiIiwiZm1zX3VzZXJpZCI6IjU1MGQ1Yzg1LTgwYTQtNDQ3NC05NDMxLThiNzg3YWZkY2I4NyIsImZtc192Y2lkMnR5cGUiOiJ1c2VyaWQiLCJmbXNfcmFtcF9pZCI6IiIsImZtc19oaF9yYW1wX2lkIjoiIiwiZm1zX2JpZGlkdHlwZSI6IiIsIl9md18zUF9VSUQiOiIiLCJmbXNfcnVsZWlkIjoiMTAwMjEsMTAwMjIsMTAwMjUsMTAwMDksMTAwMTMsMTAwMjMsMTAwMDAsMTAwMTQsMTAwMTYsMTAwMTUsMTAwMjAifX0sInNlc3Npb25TdGFydFRpbWUiOjE3OTgzNTI3NDY4NTEsImlzcyI6ImJvb3QucGx1dG8udHYiLCJzdWIiOiJwcmk6djE6cGx1dG86ZGV2aWNlczpERTpOVFV3WkRWak9EVXRPREJoTkMwME5EYzBMVGswTXpFdE9HSTNPRGRoWm1SallqZzMiLCJhdWQiOiIqLnBsdXRvLnR2IiwiZXhwIjoxNzk4NDM5MTQ2LCJpYXQiOjE3OTgzNTI3NDYsImp0aSI6IjU3N2VhNjM0LTQ0NDAtNGI3NS1hMzY0LTcwZWZlMmQ5NjAwMCJ9.X8VBDBLxS0OlKuHjJcH7JsoBWNEe33D62kB69jpi8a8&includeExtendedEvents=true",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -1821,7 +1847,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/65790cda6e4f6a0008768764/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJiNTY1ZmE3YS0wMTU5LTExZjItYjg3Yi0xZWYyZmRlMTg0MDkiLCJjbGllbnRJUCI6IjE4NS4yMzYuMjAwLjE3MiIsImNpdHkiOiJMb3MgQW5nZWxlcyIsInBvc3RhbENvZGUiOiI5MDAxMSIsImNvdW50cnkiOiJVUyIsImRtYSI6ODAzLCJhY3RpdmVSZWdpb24iOiJVUyIsImRldmljZUxhdCI6MzQuMDA5OTk4MzIxNTMzMiwiZGV2aWNlTG9uIjotMTE4LjI2MDAwMjEzNjIzMDQ3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiMTc5YWYxM2QtYzIzYS00NzBjLThiZDEtOTY5Mzk2MmE5MDhhIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvTG9zX0FuZ2VsZXMiLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7ImFkTG9hZCI6eyJjb2hvcnQiOiIifSwibXVsdGlBdWRpbyI6eyJlbmFibGVkIjp0cnVlfSwibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjE3OWFmMTNkLWMyM2EtNDcwYy04YmQxLTk2OTM5NjJhOTA4YSIsImZ3VmNJRDJDb3BwYSI6IjE3OWFmMTNkLWMyM2EtNDcwYy04YmQxLTk2OTM5NjJhOTA4YSIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiMTc5YWYxM2QtYzIzYS00NzBjLThiZDEtOTY5Mzk2MmE5MDhhIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwMCwxMDAwOSJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5ODMwOTUyMDg5OCwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOlVTOk1UYzVZV1l4TTJRdFl6SXpZUzAwTnpCakxUaGlaREV0T1RZNU16azJNbUU1TURoaCIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTgzOTU5MjEsImlhdCI6MTc5ODMwOTUyMSwianRpIjoiOTk4MTkyZWUtZTg2Ni00MzZjLTg2ZjktY2JkM2FhZGFlOTRkIn0.16x7yAYP_7kjS19k1doRraHgZKq8f8dQt8Tda74H-98&includeExtendedEvents=true",
+        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/65790cda6e4f6a0008768764/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIzMTQ0NDk1MS0wMWJlLTExZjItOGFjOS1lNmVjZjgzMzZlNGYiLCJjbGllbnRJUCI6IjE4NS4yMzYuMjAwLjE3MiIsImNpdHkiOiJMb3MgQW5nZWxlcyIsInBvc3RhbENvZGUiOiI5MDAxMSIsImNvdW50cnkiOiJVUyIsImRtYSI6ODAzLCJhY3RpdmVSZWdpb24iOiJVUyIsImRldmljZUxhdCI6MzQuMDA5OTk4MzIxNTMzMiwiZGV2aWNlTG9uIjotMTE4LjI2MDAwMjEzNjIzMDQ3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiNWE2MzNkZmQtZTU1My00ZWY4LTlmNjQtOTU3MWU2MDIxMDQwIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvTG9zX0FuZ2VsZXMiLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7ImFkTG9hZCI6eyJjb2hvcnQiOiIifSwibXVsdGlBdWRpbyI6eyJlbmFibGVkIjp0cnVlfSwibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjVhNjMzZGZkLWU1NTMtNGVmOC05ZjY0LTk1NzFlNjAyMTA0MCIsImZ3VmNJRDJDb3BwYSI6IjVhNjMzZGZkLWU1NTMtNGVmOC05ZjY0LTk1NzFlNjAyMTA0MCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiNWE2MzNkZmQtZTU1My00ZWY4LTlmNjQtOTU3MWU2MDIxMDQwIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwMCwxMDAwOSJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5ODM1MjY3ODM4NywiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOlVTOk5XRTJNek5rWm1RdFpUVTFNeTAwWldZNExUbG1OalF0T1RVM01XVTJNREl4TURRdyIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTg0MzkwNzgsImlhdCI6MTc5ODM1MjY3OCwianRpIjoiOWJkYzBlYTUtODYyZS00YjdjLTlmNDctMWJmNTk4NjUxMTMyIn0.B6THMoT2WbYHZBgwvEWhoUG4PCPGZcnnv1e3k4Z6MLE&includeExtendedEvents=true",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -1833,7 +1859,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/65d87a908145cb0008265c6d/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI2NDVhMWFjMS0wMTVhLTExZjItOWI4NS1mZTdmN2NmMWM5OWMiLCJjbGllbnRJUCI6IjE5Mi4zNi4yNy43IiwiY2l0eSI6IkNvcGVuaGFnZW4iLCJwb3N0YWxDb2RlIjoiMTA1MCIsImNvdW50cnkiOiJESyIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiREsiLCJkZXZpY2VMYXQiOjU1LjY4MDAwMDMwNTE3NTc4LCJkZXZpY2VMb24iOjEyLjU5MDAwMDE1MjU4Nzg5LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiMGRkYjAxYmItZTI3Ni00MDA0LTg3YTctZDVmZTBiYjg5MDMyIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Db3BlbmhhZ2VuIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjBkZGIwMWJiLWUyNzYtNDAwNC04N2E3LWQ1ZmUwYmI4OTAzMiIsImZ3VmNJRDJDb3BwYSI6IjBkZGIwMWJiLWUyNzYtNDAwNC04N2E3LWQ1ZmUwYmI4OTAzMiIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiMGRkYjAxYmItZTI3Ni00MDA0LTg3YTctZDVmZTBiYjg5MDMyIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAyMSwxMDAyMiwxMDAyNSwxMDAwMCwxMDAxMywxMDAxNCwxMDAxNSwxMDAyMywxMDAwOSwxMDAxNiwxMDAyMCJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5ODMwOTgxNDQyMSwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOkRLOk1HUmtZakF4WW1JdFpUSTNOaTAwTURBMExUZzNZVGN0WkRWbVpUQmlZamc1TURNeSIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTgzOTYyMTQsImlhdCI6MTc5ODMwOTgxNCwianRpIjoiZWJmNzM2OTEtOWM5NC00OGU4LWIwYzYtZjk4MGRhODc1NjhkIn0.DUUPaFyZirrhA1CxoBV2PfDVhifPjj2MoOM5i10cs3U&includeExtendedEvents=true",
+        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/65d87a908145cb0008265c6d/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJlYzg5YzM2ZS0wMWJlLTExZjItOTcxMy0yYTMwOGNlMDBmZDciLCJjbGllbnRJUCI6IjE5Mi4zNi4yNy43IiwiY2l0eSI6IkNvcGVuaGFnZW4iLCJwb3N0YWxDb2RlIjoiMTA1MCIsImNvdW50cnkiOiJESyIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiREsiLCJkZXZpY2VMYXQiOjU1LjY4MDAwMDMwNTE3NTc4LCJkZXZpY2VMb24iOjEyLjU5MDAwMDE1MjU4Nzg5LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiNDcxZGRhOGQtMDE4OC00OGNkLWE2NGUtZTAyMGQ3N2YyY2U0IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkV1cm9wZS9Db3BlbmhhZ2VuIiwic2VydmVyU2lkZUFkcyI6ZmFsc2UsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjQ3MWRkYThkLTAxODgtNDhjZC1hNjRlLWUwMjBkNzdmMmNlNCIsImZ3VmNJRDJDb3BwYSI6IjQ3MWRkYThkLTAxODgtNDhjZC1hNjRlLWUwMjBkNzdmMmNlNCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiNDcxZGRhOGQtMDE4OC00OGNkLWE2NGUtZTAyMGQ3N2YyY2U0IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAyMSwxMDAyMiwxMDAyMywxMDAyNSwxMDAwOSwxMDAxNiwxMDAxNSwxMDAwMCwxMDAxMywxMDAxNCwxMDAyMCJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5ODM1Mjk5MjU3NywiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOkRLOk5EY3haR1JoT0dRdE1ERTRPQzAwT0dOa0xXRTJOR1V0WlRBeU1HUTNOMll5WTJVMCIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTg0MzkzOTIsImlhdCI6MTc5ODM1Mjk5MiwianRpIjoiYzU4NzhkNDUtNmJhMS00ZWJhLTljNGEtYWFkMWE4ZjcxM2ZlIn0.HTz4bTvJooB84wBq9rGe5yjCnGUhx7flZTC5Hd1Xf50&includeExtendedEvents=true",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -1857,7 +1883,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6759eeb1bd523200083b4f29/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJlMTIxN2EzOS0wMTU5LTExZjItYWQxOC1hZWY2OWVlMDQxODgiLCJjbGllbnRJUCI6IjE3Ny4xOTIuMjU1LjM4IiwiY2l0eSI6IlJpbyBEZSBKYW5laXJvIiwicG9zdGFsQ29kZSI6IjIxNTQ1LTI3MCIsImNvdW50cnkiOiJCUiIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiQlIiLCJkZXZpY2VMYXQiOi0yMi44NDAwMDAxNTI1ODc4OSwiZGV2aWNlTG9uIjotNDMuMzQwMDAwMTUyNTg3ODksInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiJiMmU4ZDlkMi1hYzE2LTQ2ZGItYjA0MC02ZTExNTg0ODhmZjciLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiQW1lcmljYS9TYW9fUGF1bG8iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckFkU2Vzc2lvbkV2ZW50Ijp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiYjJlOGQ5ZDItYWMxNi00NmRiLWIwNDAtNmUxMTU4NDg4ZmY3IiwiZndWY0lEMkNvcHBhIjoiYjJlOGQ5ZDItYWMxNi00NmRiLWIwNDAtNmUxMTU4NDg4ZmY3IiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiJiMmU4ZDlkMi1hYzE2LTQ2ZGItYjA0MC02ZTExNTg0ODhmZjciLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDA5LDEwMDE0LDEwMDE2LDEwMDE1LDEwMDIwLDEwMDIyLDEwMDEzLDEwMDIxLDEwMDIzIn19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk4MzA5NTk0MjY5LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6QlI6WWpKbE9HUTVaREl0WVdNeE5pMDBObVJpTFdJd05EQXRObVV4TVRVNE5EZzRabVkzIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5ODM5NTk5NCwiaWF0IjoxNzk4MzA5NTk0LCJqdGkiOiI1NWEzM2ExMy1kYWJjLTQyNzMtOTc0NS1hNzRjYjZhODgxNWUifQ.hOp3UH4Ix2PwH38QaziC6Pnq_LG_6FBgstPvcf98KUw&includeExtendedEvents=true",
+        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/6759eeb1bd523200083b4f29/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1ZDNiOGFmYS0wMWJlLTExZjItOTQzOS02YTE2MDBhN2U3NGIiLCJjbGllbnRJUCI6IjE3Ny4xOTIuMjU1LjM4IiwiY2l0eSI6IlJpbyBEZSBKYW5laXJvIiwicG9zdGFsQ29kZSI6IjIxNTQ1LTI3MCIsImNvdW50cnkiOiJCUiIsImRtYSI6MCwiYWN0aXZlUmVnaW9uIjoiQlIiLCJkZXZpY2VMYXQiOi0yMi44NDAwMDAxNTI1ODc4OSwiZGV2aWNlTG9uIjotNDMuMzQwMDAwMTUyNTg3ODksInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoid2ViIiwiZGV2aWNlVmVyc2lvbiI6IjEyMi4wLjAiLCJkZXZpY2VNYWtlIjoiY2hyb21lIiwiZGV2aWNlTW9kZWwiOiJ3ZWIiLCJhcHBOYW1lIjoid2ViIiwiYXBwVmVyc2lvbiI6IjkuMjAuMC04OTI1ODI5MDI2NDgzODUxNWUyNjRmNWIwNTFiN2MxNjAyYTU4NDgyIiwiY2xpZW50SUQiOiI0NjFmOWI0OC0xNWU0LTRkYWQtYTIxNi1lNTIzZmRkYTYwYWQiLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiQW1lcmljYS9TYW9fUGF1bG8iLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7Im11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckFkU2Vzc2lvbkV2ZW50Ijp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiNDYxZjliNDgtMTVlNC00ZGFkLWEyMTYtZTUyM2ZkZGE2MGFkIiwiZndWY0lEMkNvcHBhIjoiNDYxZjliNDgtMTVlNC00ZGFkLWEyMTYtZTUyM2ZkZGE2MGFkIiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiI0NjFmOWI0OC0xNWU0LTRkYWQtYTIxNi1lNTIzZmRkYTYwYWQiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDIzLDEwMDA5LDEwMDEzLDEwMDE0LDEwMDE2LDEwMDE1LDEwMDIwLDEwMDIxLDEwMDIyLDEwMDAwIn19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk4MzUyNzUyMTUwLCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6QlI6TkRZeFpqbGlORGd0TVRWbE5DMDBaR0ZrTFdFeU1UWXRaVFV5TTJaa1pHRTJNR0ZrIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5ODQzOTE1MiwiaWF0IjoxNzk4MzUyNzUyLCJqdGkiOiIyMjczNzE4Yy1iN2ZmLTQ1MzAtYjdhYi0yNjMyNmE2NGI0ZjAifQ.gkPaaNfalvTyNF1R8zaSNiS_eM5wGYJEgHvZKJ5hLZA&includeExtendedEvents=true",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -1893,7 +1919,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/68bb162bb3900870ec364cbe/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJiMWI3NGRlMy0wMTcyLTExZjItYWQxOC1hZWY2OWVlMDQxODgiLCJjbGllbnRJUCI6IjE4NS4yMzYuMjAwLjE3MiIsImNpdHkiOiJMb3MgQW5nZWxlcyIsInBvc3RhbENvZGUiOiI5MDAxMSIsImNvdW50cnkiOiJVUyIsImRtYSI6ODAzLCJhY3RpdmVSZWdpb24iOiJVUyIsImRldmljZUxhdCI6MzQuMDA5OTk4MzIxNTMzMiwiZGV2aWNlTG9uIjotMTE4LjI2MDAwMjEzNjIzMDQ3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiNGZjYzRhODQtMWZiOC00MjIxLTk4YjMtY2E5MDllNmZjNTFlIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvTG9zX0FuZ2VsZXMiLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7ImFkTG9hZCI6eyJjb2hvcnQiOiIifSwibXVsdGlBdWRpbyI6eyJlbmFibGVkIjp0cnVlfSwibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjRmY2M0YTg0LTFmYjgtNDIyMS05OGIzLWNhOTA5ZTZmYzUxZSIsImZ3VmNJRDJDb3BwYSI6IjRmY2M0YTg0LTFmYjgtNDIyMS05OGIzLWNhOTA5ZTZmYzUxZSIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiNGZjYzRhODQtMWZiOC00MjIxLTk4YjMtY2E5MDllNmZjNTFlIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwOSwxMDAwMCJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5ODMyMDI1MjEzOCwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOlVTOk5HWmpZelJoT0RRdE1XWmlPQzAwTWpJeExUazRZak10WTJFNU1EbGxObVpqTlRGbCIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTg0MDY2NTIsImlhdCI6MTc5ODMyMDI1MiwianRpIjoiMWRhMGI3OWEtYjYwNC00ZDEzLWJhMGMtYWI0ZGNhMDUxYjRiIn0.Cpc4B0jDGn2vnTmojXZNry6VEDI10LsQhEUZtLnEK-M&includeExtendedEvents=true",
+        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/68bb162bb3900870ec364cbe/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIyZjY2ZDZmYi0wMWJlLTExZjItOTQ4MS00ZTdlMTljNTM1NTQiLCJjbGllbnRJUCI6IjE4NS4yMzYuMjAwLjE3MiIsImNpdHkiOiJMb3MgQW5nZWxlcyIsInBvc3RhbENvZGUiOiI5MDAxMSIsImNvdW50cnkiOiJVUyIsImRtYSI6ODAzLCJhY3RpdmVSZWdpb24iOiJVUyIsImRldmljZUxhdCI6MzQuMDA5OTk4MzIxNTMzMiwiZGV2aWNlTG9uIjotMTE4LjI2MDAwMjEzNjIzMDQ3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiOWEwMTYyNTItY2IxMC00YzA0LThkZjQtMzJjYTZkYmViYzk1IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvTG9zX0FuZ2VsZXMiLCJzZXJ2ZXJTaWRlQWRzIjpmYWxzZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7ImFkTG9hZCI6eyJjb2hvcnQiOiIifSwibXVsdGlBdWRpbyI6eyJlbmFibGVkIjp0cnVlfSwibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjlhMDE2MjUyLWNiMTAtNGMwNC04ZGY0LTMyY2E2ZGJlYmM5NSIsImZ3VmNJRDJDb3BwYSI6IjlhMDE2MjUyLWNiMTAtNGMwNC04ZGY0LTMyY2E2ZGJlYmM5NSIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiOWEwMTYyNTItY2IxMC00YzA0LThkZjQtMzJjYTZkYmViYzk1IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiIiwiX2Z3XzNQX1VJRCI6IiIsImZtc19ydWxlaWQiOiIxMDAwMCwxMDAwOSJ9fSwic2Vzc2lvblN0YXJ0VGltZSI6MTc5ODM1MjY3NTI1OCwiaXNzIjoiYm9vdC5wbHV0by50diIsInN1YiI6InByaTp2MTpwbHV0bzpkZXZpY2VzOlVTOk9XRXdNVFl5TlRJdFkySXhNQzAwWXpBMExUaGtaalF0TXpKallUWmtZbVZpWXprMSIsImF1ZCI6IioucGx1dG8udHYiLCJleHAiOjE3OTg0MzkwNzUsImlhdCI6MTc5ODM1MjY3NSwianRpIjoiZWIwOWE2NTUtNGFhNi00Yjc0LWFjNmYtNTQxYTg0YmRmMWI0In0.a6iNJHGoQ3hiNup_3i8Pz3mwH2lu9yx3Cc00nSfg3bE&includeExtendedEvents=true",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -1905,7 +1931,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/691b023a7613e09a8b209539/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJhZTcwNzNiMy0wMTcyLTExZjItYTFlOC04YTcwMzAxODg5MjAiLCJjbGllbnRJUCI6IjE5Mi4yMDYuMTUxLjEzMSIsImNpdHkiOiJUb3JvbnRvIiwicG9zdGFsQ29kZSI6Im01diAwczgiLCJjb3VudHJ5IjoiQ0EiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkNBIiwiZGV2aWNlTGF0Ijo0My42NTAwMDE1MjU4Nzg5MDYsImRldmljZUxvbiI6LTc5LjM3OTk5NzI1MzQxNzk3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiNjNiODAxMTAtMmU3Ny00MjZlLTkwYWYtNGQ3OTc2YjQ1YzgzIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvVG9yb250byIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjYzYjgwMTEwLTJlNzctNDI2ZS05MGFmLTRkNzk3NmI0NWM4MyIsImZ3VmNJRDJDb3BwYSI6IjYzYjgwMTEwLTJlNzctNDI2ZS05MGFmLTRkNzk3NmI0NWM4MyIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiNjNiODAxMTAtMmU3Ny00MjZlLTkwYWYtNGQ3OTc2YjQ1YzgzIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiMTA0NSwxMDM1LDEwMTUiLCJfZndfM1BfVUlEIjoiSURMOkFub08ycjluenNieFpOWDh3QjBJZjRYVVBMVktfbzZXakR4N0N6QW1JZ1hPWjVUMjVFZERWRFEyMXJ5Xzdpck5WSDFYcnBQM1hFd2dtVm91MV9YVnJZa3pwWWZfN2xBMExLcTBIbzJ1QWxjY01Ha3hOU2I1cWF1dXNvLUhIbUdhenVoSS1GTjdfaTdaU25zbFVMMHZ0OElQeGJZMUpkSUlLRWVYTWM2V1ZMb1kyYWZzZmQzYWVaQmFNTHg1OTdYZzQ5ZWVBMUZKTmF3NzhGbVY0NnM0Q0t0QXJnSE5UUVotWnlDamhpM0RDY0xpTERKSTQxWlcwRUV4NS1NRGI4OXN6UFNCSTJadDJvYm5mMnlndEJuSThZUzRudkFwTHBLdEpNMXBmbHNqdENKQlpWaVVPTXFEalNMUG01UEl1RUgxNl9LR0VTQ0xYQUF0RlRrV2ZiUERhTkpIVFRwSVNGblRqbFVyMnJBU3pBLGNvbm5lY3RpZDpWYkRhSEJMUDRtZDJhVWlZUU1sdG9LdDFrVmZDci1CMU0yaEZDTzAyaXZlZUpyNklaazNjcGNsa3dsbU5ObVo3MWF4QkZGNGh2U19kQXZwcEhKZmFVdyxVSUQyOkE0QUFBRk0ycE95OGdaWFN0azRkZW5oSFI3U1plOUpVc3JwZGpLd29WVGo2ZVd0QkNTVUNBS1hTX25pdEliZkZ0djl6LVcyZExhMkNIRFpSQWFTdmNocXlHWHBsc0lnSGJmYmZXNWRkcXdYTVZCQWV4NERKSkU4ZFNsbGxHZmpTQk1vYzdKQXlJNHBrSGdRM09tWTRNSGhaR3hoR0E3QW83UGlVazhaNmdZQzQ1a2RIMGxRMW9XSUlMSVVURVd5bDMycXdqZjNvVHYyaTR5M2ZHTDh6aEJ0Wjd3IiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDA5In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk4MzIwMjQ2NjQxLCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6Q0E6TmpOaU9EQXhNVEF0TW1VM055MDBNalpsTFRrd1lXWXROR1EzT1RjMllqUTFZemd6IiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5ODQwNjY0NiwiaWF0IjoxNzk4MzIwMjQ2LCJqdGkiOiJiYTgxM2IyZC05NTE1LTQyZjMtOWNiYi02ZDQzM2EwNzgyN2MifQ.m1G5inPhPQMglAbvx-wT4WX66IwO3TKDA3XIJGu6TGk&includeExtendedEvents=true",
+        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/691b023a7613e09a8b209539/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIyYmZiMGU0YS0wMWJlLTExZjItYTgzYi05MjBkNGRiOTFlYzEiLCJjbGllbnRJUCI6IjE5Mi4yMDYuMTUxLjEzMSIsImNpdHkiOiJUb3JvbnRvIiwicG9zdGFsQ29kZSI6Im01diAwczgiLCJjb3VudHJ5IjoiQ0EiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkNBIiwiZGV2aWNlTGF0Ijo0My42NTAwMDE1MjU4Nzg5MDYsImRldmljZUxvbiI6LTc5LjM3OTk5NzI1MzQxNzk3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiNTk0YTJiOGEtOWY4NS00MGE4LWE4MTQtNTNkMmFjNDAyOTk2IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvVG9yb250byIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjU5NGEyYjhhLTlmODUtNDBhOC1hODE0LTUzZDJhYzQwMjk5NiIsImZ3VmNJRDJDb3BwYSI6IjU5NGEyYjhhLTlmODUtNDBhOC1hODE0LTUzZDJhYzQwMjk5NiIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiNTk0YTJiOGEtOWY4NS00MGE4LWE4MTQtNTNkMmFjNDAyOTk2IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiMTA0NSwxMDM1LDEwMTUiLCJfZndfM1BfVUlEIjoiSURMOkFub08ycjluenNieFpOWDh3QjBJZjRYVVBMVktfbzZXakR4N0N6QW1JZ1hPWjVUMjVFZERWRFEyMXJ5Xzdpck5WSDFYcnBQM1hFd2dtVm91MV9YVnJZa3pwWWZfN2xBMExLcTBIbzJ1QWxjY01Ha3hOU2I1cWF1dXNvLUhIbUdhenVoSS1GTjdfaTdaU25zbFVMMHZ0OElQeGJZMUpkSUlLRWVYTWM2V1ZMb1kyYWZzZmQzYWVaQmFNTHg1OTdYZzQ5ZWVBMUZKTmF3NzhGbVY0NnM0Q0t0QXJnSE5UUVotWnlDamhpM0RDY0xpTERKSTQxWlcwRUV4NS1NRGI4OXN6UFNCSTJadDJvYm5mMnlndEJuSThZUzRudkFwTHBLdEpNMXBmbHNqdENKQlpWaVVPTXFEalNMUG01UEl1RUgxNl9LR0VTQ0xYQUF0RlRrV2ZiUERhTkpIVFRwSVNGblRqbFVyMnJBU3pBLGNvbm5lY3RpZDpWYkRhSEJMUDRtZDJhVWlZUU1sdG9LdDFrVmZDci1CMU0yaEZDTzAyaXZlZUpyNklaazNjcGNsa3dsbU5ObVo3MWF4QkZGNGh2U19kQXZwcEhKZmFVdyxVSUQyOkE0QUFBRk0ycE95OGdaWFN0azRkZW5oSFI3U1plOUpVc3JwZGpLd29WVGo2ZVd0QkNTVUNBS1hTX25pdEliZkZ0djl6LVcyZExhMkNIRFpSQWFTdmNocXlHWHBsc0lnSGJmYmZXNWRkcXdYTVZCQWV4NERKSkU4ZFNsbGxHZmpTQk1vYzdKQXlJNHBrSGdRM09tWTRNSGhaR3hoR0E3QW83UGlVazhaNmdZQzQ1a2RIMGxRMW9XSUlMSVVURVd5bDMycXdqZjNvVHYyaTR5M2ZHTDh6aEJ0Wjd3IiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDA5In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk4MzUyNjY5NTE5LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6Q0E6TlRrMFlUSmlPR0V0T1dZNE5TMDBNR0U0TFdFNE1UUXROVE5rTW1Gak5EQXlPVGsyIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5ODQzOTA2OSwiaWF0IjoxNzk4MzUyNjY5LCJqdGkiOiIzZDA5ZTI2My1iOGMwLTQ5Y2YtYmJmMS1mYThhNGE5OTYwMDEifQ.ci7y1CCho-zW8opj3kiKSa2KnLYZmdMfYpEjrJcIh40&includeExtendedEvents=true",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -1929,7 +1955,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/69dd5d7bfcb9bf5e3063cb16/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiJhZmI1MTVjNC0wMTcyLTExZjItYmU4ZS02YWRkYTY3YzcxYzUiLCJjbGllbnRJUCI6IjE5Mi4yMDYuMTUxLjEzMSIsImNpdHkiOiJUb3JvbnRvIiwicG9zdGFsQ29kZSI6Im01diAwczgiLCJjb3VudHJ5IjoiQ0EiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkNBIiwiZGV2aWNlTGF0Ijo0My42NTAwMDE1MjU4Nzg5MDYsImRldmljZUxvbiI6LTc5LjM3OTk5NzI1MzQxNzk3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiZGQ5N2EzYTctNjFlNC00ZTUzLTk1ZGMtNWU3OWFiY2VmMGI3IiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvVG9yb250byIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6ImRkOTdhM2E3LTYxZTQtNGU1My05NWRjLTVlNzlhYmNlZjBiNyIsImZ3VmNJRDJDb3BwYSI6ImRkOTdhM2E3LTYxZTQtNGU1My05NWRjLTVlNzlhYmNlZjBiNyIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiZGQ5N2EzYTctNjFlNC00ZTUzLTk1ZGMtNWU3OWFiY2VmMGI3IiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiMTA0NSwxMDM1LDEwMTUiLCJfZndfM1BfVUlEIjoiSURMOkFub08ycjluenNieFpOWDh3QjBJZjRYVVBMVktfbzZXakR4N0N6QW1JZ1hPWjVUMjVFZERWRFEyMXJ5Xzdpck5WSDFYcnBQM1hFd2dtVm91MV9YVnJZa3pwWWZfN2xBMExLcTBIbzJ1QWxjY01Ha3hOU2I1cWF1dXNvLUhIbUdhenVoSS1GTjdfaTdaU25zbFVMMHZ0OElQeGJZMUpkSUlLRWVYTWM2V1ZMb1kyYWZzZmQzYWVaQmFNTHg1OTdYZzQ5ZWVBMUZKTmF3NzhGbVY0NnM0Q0t0QXJnSE5UUVotWnlDamhpM0RDY0xpTERKSTQxWlcwRUV4NS1NRGI4OXN6UFNCSTJadDJvYm5mMnlndEJuSThZUzRudkFwTHBLdEpNMXBmbHNqdENKQlpWaVVPTXFEalNMUG01UEl1RUgxNl9LR0VTQ0xYQUF0RlRrV2ZiUERhTkpIVFRwSVNGblRqbFVyMnJBU3pBLGNvbm5lY3RpZDpWYkRhSEJMUDRtZDJhVWlZUU1sdG9LdDFrVmZDci1CMU0yaEZDTzAyaXZlZUpyNklaazNjcGNsa3dsbU5ObVo3MWF4QkZGNGh2U19kQXZwcEhKZmFVdyxVSUQyOkE0QUFBRk0ycE95OGdaWFN0azRkZW5oSFI3U1plOUpVc3JwZGpLd29WVGo2ZVd0QkNTVUNBS1hTX25pdEliZkZ0djl6LVcyZExhMkNIRFpSQWFTdmNocXlHWHBsc0lnSGJmYmZXNWRkcXdYTVZCQWV4NERKSkU4ZFNsbGxHZmpTQk1vYzdKQXlJNHBrSGdRM09tWTRNSGhaR3hoR0E3QW83UGlVazhaNmdZQzQ1a2RIMGxRMW9XSUlMSVVURVd5bDMycXdqZjNvVHYyaTR5M2ZHTDh6aEJ0Wjd3IiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDA5In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk4MzIwMjQ4NzY4LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6Q0E6WkdRNU4yRXpZVGN0TmpGbE5DMDBaVFV6TFRrMVpHTXROV1UzT1dGaVkyVm1NR0kzIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5ODQwNjY0OCwiaWF0IjoxNzk4MzIwMjQ4LCJqdGkiOiJmNjNlZDAwZi1hNGY2LTQzZDYtYWNmZC00ZjM5ZmJjZGYzYTgifQ.bRWrku1uj8L4I4DyE27whX6TvgxhSj-ymPWndUH2bUU&includeExtendedEvents=true",
+        "url": "https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/69dd5d7bfcb9bf5e3063cb16/master.m3u8?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIyZDM1M2VmZi0wMWJlLTExZjItOGY5MS1iZTFhMWE3NzI5MDYiLCJjbGllbnRJUCI6IjE5Mi4yMDYuMTUxLjEzMSIsImNpdHkiOiJUb3JvbnRvIiwicG9zdGFsQ29kZSI6Im01diAwczgiLCJjb3VudHJ5IjoiQ0EiLCJkbWEiOjAsImFjdGl2ZVJlZ2lvbiI6IkNBIiwiZGV2aWNlTGF0Ijo0My42NTAwMDE1MjU4Nzg5MDYsImRldmljZUxvbiI6LTc5LjM3OTk5NzI1MzQxNzk3LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6IndlYiIsImRldmljZVZlcnNpb24iOiIxMjIuMC4wIiwiZGV2aWNlTWFrZSI6ImNocm9tZSIsImRldmljZU1vZGVsIjoid2ViIiwiYXBwTmFtZSI6IndlYiIsImFwcFZlcnNpb24iOiI5LjIwLjAtODkyNTgyOTAyNjQ4Mzg1MTVlMjY0ZjViMDUxYjdjMTYwMmE1ODQ4MiIsImNsaWVudElEIjoiM2IwMjkzMDgtZTU5Ny00YmQ1LWJjM2UtNzQyNDljNTMxNGFkIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvVG9yb250byIsInNlcnZlclNpZGVBZHMiOmZhbHNlLCJlMmVCZWFjb25zIjpmYWxzZSwiZmVhdHVyZXMiOnsibXVsdGlQb2RBZHMiOnsiY29ob3J0IjoiIiwiZW5hYmxlZCI6dHJ1ZX0sInNlYXJjaEFQSSI6eyJxdWVyeVZlcnNpb24iOiJoeWJyaWQifSwic3RpdGNoZXJBZFNlc3Npb25FdmVudCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJEYXNoTmciOnsiaml0UGFjayI6InJlcGFja0ppdCxkZWNyeXB0In0sInN0aXRjaGVySGxzTmciOnsiZGVtdXhlZEF1ZGlvIjoiaml0In0sInN0aXRjaGVySGxzTmdWbGwiOnsiZW5hYmxlZCI6dHJ1ZX0sInN0aXRjaGVySGxzTmdWb2QiOnsiZW5hYmxlZCI6dHJ1ZX19LCJmbXNQYXJhbXMiOnsiZndWY0lEMiI6IjNiMDI5MzA4LWU1OTctNGJkNS1iYzNlLTc0MjQ5YzUzMTRhZCIsImZ3VmNJRDJDb3BwYSI6IjNiMDI5MzA4LWU1OTctNGJkNS1iYzNlLTc0MjQ5YzUzMTRhZCIsImN1c3RvbVBhcmFtcyI6eyJmbXNfbGl2ZXJhbXBfaWRsIjoiIiwiZm1zX2VtYWlsaGFzaCI6IiIsImZtc19zdWJzY3JpYmVyaWQiOiIiLCJmbXNfaWZhIjoiIiwiZm1zX2lkZnYiOiIiLCJmbXNfdXNlcmlkIjoiM2IwMjkzMDgtZTU5Ny00YmQ1LWJjM2UtNzQyNDljNTMxNGFkIiwiZm1zX3ZjaWQydHlwZSI6InVzZXJpZCIsImZtc19yYW1wX2lkIjoiIiwiZm1zX2hoX3JhbXBfaWQiOiIiLCJmbXNfYmlkaWR0eXBlIjoiMTA0NSwxMDM1LDEwMTUiLCJfZndfM1BfVUlEIjoiSURMOkFub08ycjluenNieFpOWDh3QjBJZjRYVVBMVktfbzZXakR4N0N6QW1JZ1hPWjVUMjVFZERWRFEyMXJ5Xzdpck5WSDFYcnBQM1hFd2dtVm91MV9YVnJZa3pwWWZfN2xBMExLcTBIbzJ1QWxjY01Ha3hOU2I1cWF1dXNvLUhIbUdhenVoSS1GTjdfaTdaU25zbFVMMHZ0OElQeGJZMUpkSUlLRWVYTWM2V1ZMb1kyYWZzZmQzYWVaQmFNTHg1OTdYZzQ5ZWVBMUZKTmF3NzhGbVY0NnM0Q0t0QXJnSE5UUVotWnlDamhpM0RDY0xpTERKSTQxWlcwRUV4NS1NRGI4OXN6UFNCSTJadDJvYm5mMnlndEJuSThZUzRudkFwTHBLdEpNMXBmbHNqdENKQlpWaVVPTXFEalNMUG01UEl1RUgxNl9LR0VTQ0xYQUF0RlRrV2ZiUERhTkpIVFRwSVNGblRqbFVyMnJBU3pBLGNvbm5lY3RpZDpWYkRhSEJMUDRtZDJhVWlZUU1sdG9LdDFrVmZDci1CMU0yaEZDTzAyaXZlZUpyNklaazNjcGNsa3dsbU5ObVo3MWF4QkZGNGh2U19kQXZwcEhKZmFVdyxVSUQyOkE0QUFBRk0ycE95OGdaWFN0azRkZW5oSFI3U1plOUpVc3JwZGpLd29WVGo2ZVd0QkNTVUNBS1hTX25pdEliZkZ0djl6LVcyZExhMkNIRFpSQWFTdmNocXlHWHBsc0lnSGJmYmZXNWRkcXdYTVZCQWV4NERKSkU4ZFNsbGxHZmpTQk1vYzdKQXlJNHBrSGdRM09tWTRNSGhaR3hoR0E3QW83UGlVazhaNmdZQzQ1a2RIMGxRMW9XSUlMSVVURVd5bDMycXdqZjNvVHYyaTR5M2ZHTDh6aEJ0Wjd3IiwiZm1zX3J1bGVpZCI6IjEwMDAwLDEwMDA5In19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk4MzUyNjcxNTc4LCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6Q0E6TTJJd01qa3pNRGd0WlRVNU55MDBZbVExTFdKak0yVXROelF5TkRsak5UTXhOR0ZrIiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5ODQzOTA3MSwiaWF0IjoxNzk4MzUyNjcxLCJqdGkiOiI1M2NlMDY4NS03NzM1LTQ2OGYtODExZS00YzFhMjlkZDY4NTIifQ.agL5W6vNtk1PD5jFfA3LDvfctPZMCbW9ML51_3NYkDI&includeExtendedEvents=true",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -2034,7 +2060,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://mumbai-edge.smartplaytv.in/AdhyatmTV/index.m3u8",
     "verified_count": 1,
-    "score": 20.57,
+    "score": 24.4,
     "verified_streams": [
       {
         "url": "https://mumbai-edge.smartplaytv.in/AdhyatmTV/index.m3u8",
@@ -2046,7 +2072,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://mumbai-edge.smartplaytv.in/AnjaliTV/index.m3u8",
     "verified_count": 1,
-    "score": 20.57,
+    "score": 24.4,
     "verified_streams": [
       {
         "url": "https://mumbai-edge.smartplaytv.in/AnjaliTV/index.m3u8",
@@ -2109,7 +2135,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
     "score": 33.32,
     "verified_streams": [
       {
-        "url": "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/aa789f67-d56f-4d8d-8b62-bccb94d298cc:CHS/master.m3u8",
+        "url": "https://dai.google.com/linear/hls/pa/event/f4TrySe8SoiGF8Lu3EIq1g/stream/6ab7413f-0325-4016-9006-6d1821d60de3:TUL/master.m3u8",
         "kind": "hls",
         "reason": "verified_hls_variant:verified_hls_segment"
       }
@@ -2118,7 +2144,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
     "verified_count": 2,
-    "score": 59.04,
+    "score": 61.33,
     "verified_streams": [
       {
         "url": "https://albportal.net/albkanalemusic.m3u8",
@@ -2135,7 +2161,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u",
     "verified_count": 2,
-    "score": 66.64,
+    "score": 66.65,
     "verified_streams": [
       {
         "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8",
@@ -2152,7 +2178,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
     "verified_count": 4,
-    "score": 99.96,
+    "score": 99.97,
     "verified_streams": [
       {
         "url": "https://mumbai-edge.smartplaytv.in/6TVTelugu/index.m3u8",
@@ -2191,7 +2217,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8",
     "verified_count": 1,
-    "score": 33.27,
+    "score": 33.29,
     "verified_streams": [
       {
         "url": "https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8",
@@ -2215,7 +2241,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://server.thelegitpro.in/kalingatv/kalingatv/index.m3u8",
     "verified_count": 1,
-    "score": 23.27,
+    "score": 26.29,
     "verified_streams": [
       {
         "url": "https://server.thelegitpro.in/kalingatv/kalingatv/index.m3u8",
@@ -2239,7 +2265,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://server.zillarbarta.com/zbcatun/video.m3u8",
     "verified_count": 1,
-    "score": 33.27,
+    "score": 33.29,
     "verified_streams": [
       {
         "url": "https://server.zillarbarta.com/zbcatun/video.m3u8",
@@ -2251,7 +2277,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://ssai.aniview.com/api/v1/hls/stream.m3u8?AVS_SSAIID=67c0c39764ad6f7dab07aa0b&AV_APPNAME=[ADS.APP_NAME",
     "verified_count": 1,
-    "score": 32.39,
+    "score": 32.67,
     "verified_streams": [
       {
         "url": "https://ssai.aniview.com/api/v1/hls/stream.m3u8?AVS_SSAIID=67c0c39764ad6f7dab07aa0b&AV_APPNAME=[ADS.APP_NAME",
@@ -2335,7 +2361,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://toffeelive.com/en",
     "verified_count": 1,
-    "score": 33.14,
+    "score": 33.2,
     "verified_streams": [
       {
         "url": "https://assets-prod.services.toffeelive.com/toffee/images/230f45cf-22a3-4f5b-b923-a7b28e41a5da.jpeg",
@@ -2359,7 +2385,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8",
     "verified_count": 1,
-    "score": 32.39,
+    "score": 32.67,
     "verified_streams": [
       {
         "url": "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8",
@@ -2371,7 +2397,7 @@ SYNTHESIZED_ENDPOINT_DETAILS: List[Dict[str, Any]] = [
   {
     "url": "https://www.cloudflare-terms-of-service-abuse.com/stream.ts",
     "verified_count": 1,
-    "score": 32.87,
+    "score": 33.01,
     "verified_streams": [
       {
         "url": "https://www.cloudflare-terms-of-service-abuse.com/stream.ts",
