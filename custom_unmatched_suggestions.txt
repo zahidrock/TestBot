@@ -6,7 +6,7 @@ Total unmatched custom names: 13
    -> Possible Match: Mon Bangla (similarity: 0.63)
    -> Possible Match: Rupasi Bangla (similarity: 0.62)
    -> Possible Match: Rupasi Bangla (576p) (similarity: 0.62)
-   -> Possible Match: Iqra Bangla (similarity: 0.61)
+   -> Possible Match: Colors Kannada HD (1080i) (similarity: 0.61)
 
 2. Custom Name Not Found (Exact): Jalsha Movies
    -> Possible Match: Asianet Movies (396p) (similarity: 0.66)
@@ -31,10 +31,10 @@ Total unmatched custom names: 13
 
 5. Custom Name Not Found (Exact): Somoy News TV
    -> Possible Match: ALWifak News TV (similarity: 0.60)
+   -> Possible Match: GoodNews TV (576p) (similarity: 0.60)
+   -> Possible Match: GoodNews TV (720p) (similarity: 0.60)
    -> Possible Match: OcioNews TV (similarity: 0.60)
    -> Possible Match: News TV India (similarity: 0.58)
-   -> Possible Match: Sky News (similarity: 0.55)
-   -> Possible Match: News 21 Bangla TV (1080p) (similarity: 0.54)
 
 6. Custom Name Not Found (Exact): Jago News 24
    -> Possible Match: LaC News 24 (similarity: 0.74)
