@@ -45,10 +45,10 @@ Total unmatched custom names: 13
 
 7. Custom Name Not Found (Exact): Channel 1
    -> Possible Match: Channel 11 (similarity: 0.97)
+   -> Possible Match: Channel 9 (similarity: 0.93)
    -> Possible Match: Channel 9 (Israel) (1080p) (similarity: 0.93)
    -> Possible Match: Channel I (similarity: 0.93)
    -> Possible Match: Channel 24 (similarity: 0.90)
-   -> Possible Match: Channel One (Backup 1) (similarity: 0.87)
 
 8. Custom Name Not Found (Exact): Channel 9
    -> Possible Match: Channel I (similarity: 0.93)
@@ -72,11 +72,11 @@ Total unmatched custom names: 13
    -> Possible Match: Horse & Country (Backup 3) (similarity: 0.50)
 
 11. Custom Name Not Found (Exact): Sony MAX 2
+   -> Possible Match: Sony Max (720p) (similarity: 0.93)
    -> Possible Match: Sony Max (Backup 1) (similarity: 0.93)
    -> Possible Match: Sony Pal (similarity: 0.61)
    -> Possible Match: Sony Pix (similarity: 0.61)
    -> Possible Match: Sony SAB (similarity: 0.61)
-   -> Possible Match: Sony Yay! (Backup 2) (similarity: 0.61)
 
 12. Custom Name Not Found (Exact): Star Gold Thrills
    -> Possible Match: Star Gold Select (similarity: 0.67)
