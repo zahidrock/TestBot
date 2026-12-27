@@ -4439,21 +4439,38 @@ _PLACEHOLDER_NAME_RE = re.compile(
 )
 
 
+# Segment names and URLs seen in the playlist, plus audio-only radio files
+_SEGMENT_NAME_EXTRA_RE = re.compile(
+    r"^(seg \d+( hd)?|media \w+ \d+( \d+)?|\d+( \d+){2,}( hd)?|\d+ \d{4,}|playlist\w* \d{4,}|segment \d+( .*)?|block)$", re.IGNORECASE
+)
+_JUNK_URL_RE = re.compile(
+    r"/beacon/|[?&]seg_id=\d|/segment[-_][^/?]*\.ts($|\?)|\d{5,}\.ts($|\?)|/media_\w+_\d+\.ts($|\?)|\d-\d{4,}\.ts($|\?)|\.(mp3|aac)($|\?)", re.IGNORECASE
+)
+
+
 def drop_junk_entries(m3u_text: str) -> str:
-    """Remove channel blocks whose name is a video segment or a placeholder."""
+    """Remove channel blocks that are video segments, radio files or unnamed placeholders."""
     out: List[str] = []
-    skipping = False
+    block: List[str] = []
     dropped = 0
     for line in m3u_text.splitlines():
         if line.startswith("#EXTINF"):
-            name = line.rsplit(",", 1)[-1].strip()
-            skipping = bool(_SEGMENT_NAME_RE.match(name) or _PLACEHOLDER_NAME_RE.match(name))
-            dropped += int(skipping)
-        if not skipping:
+            out.extend(block)
+            block = [line]
+        elif not block:
             out.append(line)
-        elif line.strip() and not line.startswith("#"):
-            skipping = False  # the URL ends the block
-    log(f"Junk-name filter removed {dropped} entries.")
+        else:
+            block.append(line)
+            if line.strip() and not line.startswith("#"):
+                name = block[0].rsplit(",", 1)[-1].strip()
+                if (_SEGMENT_NAME_RE.match(name) or _PLACEHOLDER_NAME_RE.match(name)
+                        or _SEGMENT_NAME_EXTRA_RE.match(name) or _JUNK_URL_RE.search(line.strip())):
+                    dropped += 1
+                else:
+                    out.extend(block)
+                block = []
+    out.extend(block)
+    log(f"Junk filter removed {dropped} entries.")
     return "\n".join(out) + "\n"
 
 
