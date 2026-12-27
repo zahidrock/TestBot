@@ -209,12 +209,10 @@ def safe_git_commit(message: str) -> int:
         "source_history.json",
         "source_intelligence.json",
         "source_failure_state.json",
-        "channel_recovery_queue.json",
         "performance_history.json",
         "performance_dashboard.json",
         "dashboard.md",
         "README.md",
-        ".pruner_snapshots",
     ]
     existing_paths = [p for p in candidates if Path(p).exists()]
     if not existing_paths:
