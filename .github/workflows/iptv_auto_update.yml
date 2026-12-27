@@ -106,6 +106,19 @@ jobs:
             universal-cdn-learning-${{ github.ref_name }}-v1-
             universal-cdn-learning-
 
+      - name: Restore discovery learning state
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: |
+            discovery_learning.db
+            discovery_channels_db.json
+            validation_queue.json
+            domain_headers.json
+          key: iptv-discovery-state-${{ github.ref_name }}-v1-${{ github.run_id }}
+          restore-keys: |
+            iptv-discovery-state-${{ github.ref_name }}-v1-
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -202,18 +215,6 @@ jobs:
             echo "universal_cdn_discovery.py not found; skipping."
           fi
 
-      - name: Export separate source M3U playlists
-        run: |-
-          if [ -f discover_sources_m3u_export.py ]; then
-            python -c "from pathlib import Path; import json; from discover_sources_m3u_export import export_discover_sources_m3u; p=Path('discovered_sources.json'); export_discover_sources_m3u(json.loads(p.read_text(encoding='utf-8')) if p.exists() else {})"
-          fi
-          if [ -f synthesized_ott_scraper_m3u_export.py ]; then
-            python synthesized_ott_scraper_m3u_export.py
-          fi
-          if [ -f synthesized_channel_scraper_m3u_export.py ]; then
-            python synthesized_channel_scraper_m3u_export.py
-          fi
-
       - name: Commit and push discovery outputs
         run: |-
           set -euo pipefail
@@ -301,7 +302,7 @@ jobs:
       - name: Keep committed files over cached copies
         run: |-
           git checkout -- source_history.json source_intelligence.json \
-            source_failure_state.json channel_recovery_queue.json \
+            source_failure_state.json \
             performance_history.json playlist.last_good.m3u
 
       - name: Set up Python
