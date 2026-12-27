@@ -10,7 +10,7 @@ Total unmatched custom names: 13
 
 2. Custom Name Not Found (Exact): Jalsha Movies
    -> Possible Match: Asianet Movies (396p) (similarity: 0.66)
-   -> Possible Match: AXN Movies (similarity: 0.63)
+   -> Possible Match: AXN Movies (720p) (similarity: 0.63)
    -> Possible Match: FMH Movies (1080p) (similarity: 0.63)
    -> Possible Match: Classic Movies (similarity: 0.61)
    -> Possible Match: HTVC Movies (720p) (similarity: 0.61)
@@ -31,10 +31,10 @@ Total unmatched custom names: 13
 
 5. Custom Name Not Found (Exact): Somoy News TV
    -> Possible Match: ALWifak News TV (similarity: 0.60)
-   -> Possible Match: GoodNews TV (576p) (similarity: 0.60)
    -> Possible Match: GoodNews TV (720p) (similarity: 0.60)
    -> Possible Match: OcioNews TV (similarity: 0.60)
    -> Possible Match: News TV India (similarity: 0.58)
+   -> Possible Match: Goodness TV (576p) (similarity: 0.55)
 
 6. Custom Name Not Found (Exact): Jago News 24
    -> Possible Match: LaC News 24 (similarity: 0.74)
@@ -45,10 +45,10 @@ Total unmatched custom names: 13
 
 7. Custom Name Not Found (Exact): Channel 1
    -> Possible Match: Channel 11 (similarity: 0.97)
+   -> Possible Match: Channel 9 (similarity: 0.93)
    -> Possible Match: Channel 9 (Israel) (1080p) (similarity: 0.93)
    -> Possible Match: Channel I (similarity: 0.93)
    -> Possible Match: Channel 24 (similarity: 0.90)
-   -> Possible Match: Channel 24 (Israel) (similarity: 0.90)
 
 8. Custom Name Not Found (Exact): Channel 9
    -> Possible Match: Channel I (similarity: 0.93)
