@@ -444,8 +444,21 @@ def format_utc_timestamp(ts: int) -> str:
     return datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
+# Ranking details that are used internally but left out of saved playlists
+_BACKUP_LABEL_RE = re.compile(r"[ \t]*[\(\[][ \t]*backup[ \t#_-]*\d*[ \t]*[\)\]]", re.IGNORECASE)
+_HIDDEN_M3U_ATTRS_RE = re.compile(r'[ \t]+tvg-(?:quality|role|type|score|latency)="[^"\n]*"')
+
+
 def atomic_write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix.lower() == ".m3u":
+        # Other playlists keep these: the next run reads score/latency back for ranking
+        if path.name == "custom_playlist.m3u":
+            content = _HIDDEN_M3U_ATTRS_RE.sub("", content)
+        content = "\n".join(
+            _BACKUP_LABEL_RE.sub("", ln) if ln.startswith("#EXTINF") else ln
+            for ln in content.split("\n")
+        )
     tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
     try:
         tmp_path.write_text(content, encoding="utf-8")
