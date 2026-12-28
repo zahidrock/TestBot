@@ -6,7 +6,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import ast
 import ipaddress
 import re
 import socket
@@ -20,6 +19,16 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 UA = "Mozilla/5.0"
 
 EXTINF_RE = re.compile(r"^#EXTINF", re.IGNORECASE)
+
+
+def clean_stream_url(raw_url: str) -> str:
+    """Remove trailing query auth tokens and pipe header suffixes."""
+    url = (raw_url or "").strip().replace("\\/", "/")
+    if "|" in url:
+        url = url.split("|", 1)[0].strip()
+    url = re.sub(r"[?&]wmsAuthSign=[^&]*", "", url)
+    url = re.sub(r"\?&+$", "", url)
+    return url.strip()
 
 
 def parse_m3u_entries(path: Path, source_tag: str) -> list[tuple[str, str, str]]:
@@ -41,38 +50,34 @@ def parse_m3u_entries(path: Path, source_tag: str) -> list[tuple[str, str, str]]
         if line.startswith("#"):
             pending_props.append(line)
             continue
-        extinf = pending_extinf or f"#EXTINF:-1 group-title=\"{source_tag}\",{source_tag}"
+        url = clean_stream_url(line)
+        extinf = pending_extinf or f'#EXTINF:-1 group-title="{source_tag}",{source_tag}'
         if "group-title=" not in extinf:
-            extinf = extinf.replace("#EXTINF:-1", f"#EXTINF:-1 group-title=\"{source_tag}\"", 1)
+            extinf = extinf.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{source_tag}"', 1)
         meta_block = "\n".join([extinf, *pending_props])
-        entries.append((line, meta_block, source_tag))
+        entries.append((url, meta_block, source_tag))
         pending_extinf = None
         pending_props = []
 
     return entries
 
 
-def txt_to_m3u(txt, out):
-    if not Path(txt).exists():
-        return
-    lines = ["#EXTM3U"]
-    for u in Path(txt).read_text(errors="ignore").split():
-        if u.startswith(("http://", "https://")):
-            p = urlsplit(u)
-            name = f"{p.netloc} {p.path.rsplit('/', 2)[-2] if '/' in p.path[1:] else ''}".strip()
-            lines += [f'#EXTINF:-1 group-title="Unsorted",{name}', u]
-    Path(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-def key(url):
-    """scheme/host case ও default port উপেক্ষা; path ও query (token) অক্ষত"""
-    p = urlsplit(url.split("|")[0])
+def key(url: str) -> str:
+    """Ignore scheme/host case and default port; preserve path and query."""
+    p = urlsplit(clean_stream_url(url))
     host = p.netloc.lower()
     host = host.removesuffix(":80" if p.scheme.lower() == "http" else ":443")
     return urlunsplit((p.scheme.lower(), host, p.path, p.query, ""))
 
-def headers_for(meta, url):
+
+def headers_for(meta: list[str], url: str) -> dict[str, str]:
     h = {"User-Agent": UA}
-    names = {"user-agent": "User-Agent", "referrer": "Referer", "referer": "Referer", "origin": "Origin"}
+    names = {
+        "user-agent": "User-Agent",
+        "referrer": "Referer",
+        "referer": "Referer",
+        "origin": "Origin",
+    }
     pairs = [m.split(":", 1)[1] for m in meta if m.startswith("#EXTVLCOPT:http-")]
     pairs = [p.removeprefix("http-") for p in pairs] + url.split("|")[1:]
     for part in "&".join(pairs).split("&"):
@@ -81,7 +86,8 @@ def headers_for(meta, url):
             h[names[k.lower()]] = v
     return h
 
-def fetch(url, headers, timeout):
+
+def fetch(url: str, headers: dict[str, str], timeout: float) -> tuple[str, bytes]:
     host = urlsplit(url).hostname
     for info in socket.getaddrinfo(host, None):
         if not ipaddress.ip_address(info[4][0]).is_global:
@@ -93,17 +99,21 @@ def fetch(url, headers, timeout):
             first += r.read(1_000_000)
         return r.geturl(), first
 
-def alive(item, timeout=6):
+
+def alive(item: tuple[list[str], str], timeout: float = 6) -> bool:
     meta, url = item
     try:
-        target, headers = url.split("|")[0], headers_for(meta, url)
+        target, headers = clean_stream_url(url), headers_for(meta, url)
         for _ in range(3):  # master -> variant -> segment
             final, body = fetch(target, headers, timeout)
             head = body.lstrip()[:200].lower()
             if not head.startswith(b"#extm3u"):
                 return bool(head) and not head.startswith((b"<!doctype", b"<html", b"{"))
-            uris = [l.strip() for l in body.decode(errors="ignore").splitlines()
-                    if l.strip() and not l.startswith("#")]
+            uris = [
+                l.strip()
+                for l in body.decode(errors="ignore").splitlines()
+                if l.strip() and not l.startswith("#")
+            ]
             if not uris:
                 return False
             is_master = b"#EXT-X-STREAM-INF" in body
@@ -113,6 +123,7 @@ def alive(item, timeout=6):
     except Exception:
         return False
 
+
 def write_atomic(target: Path, content: str) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(target.suffix + ".tmp")
@@ -121,21 +132,26 @@ def write_atomic(target: Path, content: str) -> None:
 
 
 def save_channels(path: str, items: list[dict]) -> None:
-    """scraper-এর ফলাফল M3U হিসেবে রাখা; খালি হলে আগের ফাইল থাকবে"""
+    """Save scraper results as an M3U playlist; keep previous file if empty."""
     if not items:
         return
     lines = ["#EXTM3U"]
     for it in items:
-        lines.append(f'#EXTINF:-1 group-title="{it.get("group") or "Unsorted"}",{it.get("name") or "Unknown"}')
+        cleaned = clean_stream_url(it.get("url") or "")
+        if not cleaned:
+            continue
+        lines.append(
+            f'#EXTINF:-1 group-title="{it.get("group") or "Unsorted"}",{it.get("name") or "Unknown"}'
+        )
         for field, opt in (("referer", "http-referrer"), ("user_agent", "http-user-agent")):
             if it.get(field):
                 lines.append(f"#EXTVLCOPT:{opt}={it[field]}")
-        lines.append(it["url"])
+        lines.append(cleaned)
     write_atomic(Path(path), "\n".join(lines) + "\n")
 
 
 def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]:
-    """প্রতিটা collector-এর জন্য আলাদা M3U"""
+    """Build individual M3U files for active collectors only."""
     folder.mkdir(exist_ok=True)
     copies = {
         "cdn_discovery": "cloudfront_discovery/cloudfront_channels.m3u",
@@ -143,31 +159,26 @@ def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]
     }
     for name, src in copies.items():
         if Path(src).exists():
-            write_atomic(folder / f"{name}.m3u", Path(src).read_text(encoding="utf-8", errors="ignore"))
-    txt_to_m3u("synthesized_verified_streams.txt", folder / "channel_scraper.m3u")
-    module = Path("sources/synthesized_ott_scraper.py")
-    if module.exists():
-        urls = []
-        for node in ast.parse(module.read_text(encoding="utf-8")).body:
-            target = getattr(node, "target", None) or (getattr(node, "targets", None) or [None])[0]
-            if getattr(target, "id", "") == "SYNTHESIZED_VERIFIED_ENDPOINTS":
-                urls = ast.literal_eval(node.value)
-        tmp = folder / "analyzer.txt"
-        tmp.write_text("\n".join(urls), encoding="utf-8")
-        txt_to_m3u(tmp, folder / "script_analyzer.m3u")
-        tmp.unlink()
-    names = ["public", "aynaott", "jagobd", "cdn_discovery", "source_discovery", "channel_scraper", "script_analyzer"]
+            write_atomic(
+                folder / f"{name}.m3u",
+                Path(src).read_text(encoding="utf-8", errors="ignore"),
+            )
+    names = ["public", "aynaott", "jagobd", "cdn_discovery", "source_discovery"]
     return [(n, folder / f"{n}.m3u") for n in names]
 
 
 def channel_key(name: str) -> str:
-    """HD/SD/1080p ও বন্ধনীর লেখা বাদ দিয়ে channel-এর নাম মেলানো"""
-    name = re.sub(r"\[.*?\]|\(.*?\)|\b(?:fhd|uhd|hd|sd|4k|\d{3,4}p)\b", " ", name.lower())
+    """Normalize channel names by removing quality tags and brackets."""
+    name = re.sub(
+        r"\[.*?\]|\(.*?\)|\b(?:fhd|uhd|hd|sd|4k|\d{3,4}p)\b",
+        " ",
+        name.lower(),
+    )
     return "".join(c for c in name if unicodedata.category(c)[0] in "LMN")
 
 
 def entry_name(block: str) -> str:
-    """আসল নাম না থাকলে খালি ফেরত দেয়"""
+    """Return clean channel name or empty string if generic/domain-only."""
     meta, url = block.split("\n")[0], block.split("\n")[-1]
     name = re.sub(r'="[^"]*"', "", meta).partition(",")[2].strip()
     if name.lower() == "unknown" or (urlsplit(url).netloc and urlsplit(url).netloc in name):
@@ -184,11 +195,11 @@ def custom_names(path: Path = Path("custom_channels.txt")) -> list[str]:
 
 def check_and_export(blocks: list[str], args) -> None:
     wanted = [channel_key(n) for n in custom_names()]
-    # custom channel আগে check হবে, যাতে সময় ফুরালেও সেগুলো বাদ না পড়ে
+    # Prioritize custom channels first so they are not skipped if time runs out
     blocks = sorted(blocks, key=lambda b: channel_key(entry_name(b)) not in wanted)
     deadline = time.time() + args.max_minutes * 60
 
-    def check(block):
+    def check(block: str):
         if time.time() >= deadline:
             return None
         lines = block.split("\n")
@@ -198,18 +209,21 @@ def check_and_export(blocks: list[str], args) -> None:
     with ThreadPoolExecutor(args.workers) as pool:
         results = list(pool.map(check, blocks))
     active = [(b, t) for b, t in zip(blocks, results) if t is not None and t is not False]
-    print(f"[CHECK] active={len(active)} dead={sum(r is False for r in results)} unchecked={results.count(None)}")
+    print(
+        f"[CHECK] active={len(active)} dead={sum(r is False for r in results)} "
+        f"unchecked={results.count(None)}"
+    )
     if not active:
-        print("[CHECK] সচল link নেই, আগের ফাইল রাখা হলো")
+        print("[CHECK] No active links found; keeping previous files.")
         return
 
-    def save(path, items):
+    def save(path: str | Path, items: list[str]) -> None:
         write_atomic(Path(path), "\n".join(["#EXTM3U", *items]) + "\n")
         print(f"[SAVE] {path}: {len(items)}")
 
     save(args.checked, [b for b, _ in active])
     best: dict[str, str] = {}
-    for block, _ in sorted(active, key=lambda x: x[1]):  # দ্রুততম link আগে
+    for block, _ in sorted(active, key=lambda x: x[1]):  # fastest link first
         k = channel_key(entry_name(block))
         if k:
             best.setdefault(k, block)
@@ -218,10 +232,14 @@ def check_and_export(blocks: list[str], args) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Merge separate M3U playlists into master playlist.")
+    parser = argparse.ArgumentParser(
+        description="Merge separate M3U playlists into master playlist."
+    )
     parser.add_argument("--sources", nargs="*", help="Optional source=path pairs")
     parser.add_argument("--output", type=Path, default=Path("master_playlist.m3u"))
-    parser.add_argument("--checked", type=Path, default=Path("playlists/checked_playlist.m3u"))
+    parser.add_argument(
+        "--checked", type=Path, default=Path("playlists/checked_playlist.m3u")
+    )
     parser.add_argument("--min-entries", type=int, default=1)
     parser.add_argument("--no-check", action="store_true")
     parser.add_argument("--workers", type=int, default=100)
@@ -248,7 +266,7 @@ def main() -> int:
         items = parse_m3u_entries(path, tag)
         added = 0
         for url, meta, _ in items:
-            url = url.strip()
+            url = clean_stream_url(url)
             if not url.startswith(("http://", "https://")) or key(url) in seen_urls:
                 continue
             seen_urls.add(key(url))
