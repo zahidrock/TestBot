@@ -51,22 +51,22 @@ ARG_PARSER.add_argument(
 ARGS, _UNKNOWN_ARGS = ARG_PARSER.parse_known_args()
 
 # Core State & Output Paths
-DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "discovered_sources.json"))
-SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "synthesized_endpoints.json"))
+DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "data/discovered_sources.json"))
+SYNTH_ENDPOINTS_JSON = Path(os.getenv("SYNTH_ENDPOINTS_JSON", "data/synthesized_endpoints.json"))
 SYNTH_VERIFIED_STREAMS_JSON = Path(os.getenv("SYNTH_VERIFIED_STREAMS_JSON", "synthesized_verified_streams.json"))
-SOURCE_HEALTH_JSON = Path(os.getenv("SOURCE_HEALTH_JSON", "source_health.json"))
-SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "source_history.json"))
-SOURCE_INTELLIGENCE_JSON = Path(os.getenv("SOURCE_INTELLIGENCE_JSON", "source_intelligence.json"))
-CHANNEL_INTELLIGENCE_JSON = Path(os.getenv("CHANNEL_INTELLIGENCE_JSON", "channel_intelligence.json"))
-FAILURE_STATE_JSON = Path(os.getenv("SOURCE_FAILURE_STATE_JSON", "source_failure_state.json"))
-RECOVERY_QUEUE_JSON = Path(os.getenv("CHANNEL_RECOVERY_QUEUE_JSON", "channel_recovery_queue.json"))
+SOURCE_HEALTH_JSON = Path(os.getenv("SOURCE_HEALTH_JSON", "data/source_health.json"))
+SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "data/source_history.json"))
+SOURCE_INTELLIGENCE_JSON = Path(os.getenv("SOURCE_INTELLIGENCE_JSON", "data/source_intelligence.json"))
+CHANNEL_INTELLIGENCE_JSON = Path(os.getenv("CHANNEL_INTELLIGENCE_JSON", "data/channel_intelligence.json"))
+FAILURE_STATE_JSON = Path(os.getenv("SOURCE_FAILURE_STATE_JSON", "data/source_failure_state.json"))
+RECOVERY_QUEUE_JSON = Path(os.getenv("CHANNEL_RECOVERY_QUEUE_JSON", "data/channel_recovery_queue.json"))
 DISCOVERED_IMPORTED_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
-PERFORMANCE_HISTORY_JSON = Path(os.getenv("PERFORMANCE_HISTORY_JSON", "performance_history.json"))
-PERFORMANCE_DASHBOARD_JSON = Path(os.getenv("PERFORMANCE_DASHBOARD_JSON", "performance_dashboard.json"))
+PERFORMANCE_HISTORY_JSON = Path(os.getenv("PERFORMANCE_HISTORY_JSON", "data/performance_history.json"))
+PERFORMANCE_DASHBOARD_JSON = Path(os.getenv("PERFORMANCE_DASHBOARD_JSON", "data/performance_dashboard.json"))
 PERFORMANCE_DASHBOARD_MD = Path(os.getenv("PERFORMANCE_DASHBOARD_MD", "dashboard.md"))
-DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "domain_headers.json"))
-ROTATION_STATE_JSON = Path(os.getenv("SOURCE_ROTATION_STATE_JSON", "source_rotation_state.json"))
-REGRESSION_REPORT_JSON = Path(os.getenv("REGRESSION_REPORT_JSON", "regression_report.json"))
+DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "data/domain_headers.json"))
+ROTATION_STATE_JSON = Path(os.getenv("SOURCE_ROTATION_STATE_JSON", "data/source_rotation_state.json"))
+REGRESSION_REPORT_JSON = Path(os.getenv("REGRESSION_REPORT_JSON", "data/regression_report.json"))
 
 EXIT_OK = 0
 EXIT_REGRESSION_FAILED = 2
@@ -83,8 +83,8 @@ CUSTOM_CHANNELS_TXT = Path(os.getenv("CUSTOM_CHANNELS_TXT", "custom_channels.txt
 CUSTOM_CHANNELS_JSON = Path(os.getenv("CUSTOM_CHANNELS_JSON", "custom_channels.json"))
 UNMATCHED_SUGGESTIONS_TXT = Path(os.getenv("UNMATCHED_SUGGESTIONS_TXT", "custom_unmatched_suggestions.txt"))
 SNAPSHOT_DIR = Path(os.getenv("SNAPSHOT_DIR", ".pruner_snapshots"))
-VERIFY_STATE_JSON = Path(os.getenv("VERIFY_STATE_JSON", "verify_state.json"))
-VERIFIED_POOL_JSON = Path(os.getenv("VERIFIED_POOL_JSON", "verified_pool.json"))
+VERIFY_STATE_JSON = Path(os.getenv("VERIFY_STATE_JSON", "data/verify_state.json"))
+VERIFIED_POOL_JSON = Path(os.getenv("VERIFIED_POOL_JSON", "data/verified_pool.json"))
 
 # Guardrails & Tuning
 MIN_KEEP_RATIO = float(os.getenv("MIN_KEEP_RATIO", "0.75"))
@@ -3150,196 +3150,23 @@ def update_long_term_source_history(
 # =====================================================================
 # INTEGRATED AYNAOTT LIVE TV SCRAPER
 # =====================================================================
-AYNAOTT_ENABLED = os.getenv("AYNAOTT_ENABLED", "true").lower() in ("1", "true", "yes", "on")
-AYNAOTT_BASE_URL = os.getenv("AYNAOTT_BASE_URL", "https://web.aynaott.com").rstrip("/")
-AYNAOTT_TENANT_ID = os.getenv("AYNAOTT_TENANT_ID", "").strip()
-AYNAOTT_PER_PAGE = max(1, min(200, int(os.getenv("AYNAOTT_PER_PAGE", "100"))))
-AYNAOTT_MAX_PAGES = max(1, min(500, int(os.getenv("AYNAOTT_MAX_PAGES", "100"))))
-AYNAOTT_MAX_WORKERS = max(1, min(32, int(os.getenv("AYNAOTT_MAX_WORKERS", "12"))))
-AYNAOTT_INCLUDE_PAID = os.getenv("AYNAOTT_INCLUDE_PAID", "true").lower() in ("1", "true", "yes", "on")
 
 
-def _aynaott_fetch_json(url: str) -> Optional[Dict[str, Any]]:
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "application/json, text/plain, */*",
-        "Cache-Control": "no-cache",
-        "Referer": f"{AYNAOTT_BASE_URL}/",
-        "Origin": AYNAOTT_BASE_URL,
-    }
-    if AYNAOTT_TENANT_ID:
-        headers["X-Tenant-Id"] = AYNAOTT_TENANT_ID
-    try:
-        req = urllib.request.Request(url, headers=headers, method="GET")
-        with _ssrf_safe_urlopen(req, timeout=max(5.0, TOTAL_TIMEOUT + 3.0), ssl_ctx=SSL_CTX) as resp:
-            raw = resp.read(2_000_000)
-            data = json.loads(raw.decode("utf-8", errors="ignore"))
-            return data if isinstance(data, dict) else None
-    except Exception as exc:
-        log(f"AynaOTT fetch failed: {url} -> {exc}")
-        return None
 
 
-def _aynaott_fetch_channel_stream(item: Dict[str, Any]) -> Optional[Dict[str, str]]:
-    slug = str(item.get("slug") or "").strip()
-    channel_data = item.get("data") or {}
-    if not slug or not isinstance(channel_data, dict):
-        return None
-
-    access = channel_data.get("access") if isinstance(channel_data.get("access"), dict) else {}
-    access_level = str(access.get("level") or "free").strip().lower()
-    if not AYNAOTT_INCLUDE_PAID and access_level == "subscription":
-        return None
-
-    raw_title = str(channel_data.get("title") or "Unknown").strip() or "Unknown"
-    detail_url = f"{AYNAOTT_BASE_URL}/api/v5/browse/live-tvs/{urllib.parse.quote(slug, safe='')}"
-    data = _aynaott_fetch_json(detail_url)
-    if not data:
-        return None
-
-    rec = data.get("record", data)
-    if not isinstance(rec, dict):
-        return None
-
-    stream = rec.get("stream") if isinstance(rec.get("stream"), dict) else {}
-    stream_url = str(stream.get("url") or "").strip()
-    if not stream_url:
-        for key in ("stream_url", "hls", "dash", "m3u8", "mpd"):
-            val = rec.get(key)
-            if val:
-                stream_url = str(val).strip()
-                break
-    if not stream_url:
-        return None
-
-    stream_url = clean_url(urllib.parse.urljoin(AYNAOTT_BASE_URL + "/", stream_url))
-    if not stream_url:
-        return None
-
-    stream_headers: Dict[str, Any] = {}
-    if isinstance(stream.get("headers"), dict):
-        stream_headers.update(stream["headers"])
-    if isinstance(rec.get("headers"), dict):
-        stream_headers.update(rec["headers"])
-
-    referer = str(
-        stream_headers.get("Referer") or stream_headers.get("referer")
-        or rec.get("referer") or rec.get("referrer") or f"{AYNAOTT_BASE_URL}/"
-    ).strip()
-    user_agent = str(
-        stream_headers.get("User-Agent") or stream_headers.get("user-agent")
-        or rec.get("user_agent") or USER_AGENT
-    ).strip()
-
-    taxonomies = rec.get("taxonomies") if isinstance(rec.get("taxonomies"), dict) else {}
-    cat_list = taxonomies.get("category") if isinstance(taxonomies.get("category"), list) else []
-    categories = [str(c.get("title") or "").strip() for c in cat_list if isinstance(c, dict) and c.get("title")]
-    raw_group = normalize_category_label(categories[0] if categories else "Bangladesh / Entertainment")
-
-    return {
-        "name": raw_title,
-        "tvg_id": str(channel_data.get("id") or slug).strip(),
-        "epg_name": raw_title,
-        "group": raw_group,
-        "url": stream_url,
-        "source_url": f"{AYNAOTT_BASE_URL}/live-tvs/{slug}",
-        "source_type": "aynaott_live",
-        "referer": referer,
-        "user_agent": user_agent,
-    }
 
 
-def scrape_aynaott_candidates() -> Tuple[bool, List[Dict[str, str]], str]:
-    if not AYNAOTT_ENABLED:
-        return False, [], "aynaott_disabled"
-
-    catalog: List[Dict[str, Any]] = []
-    seen_slugs: Set[str] = set()
-    for page in range(1, AYNAOTT_MAX_PAGES + 1):
-        cat_url = (
-            f"{AYNAOTT_BASE_URL}/api/v5/catalog/contents"
-            f"?type=live-tvs&per_page={AYNAOTT_PER_PAGE}&page={page}"
-        )
-        data = _aynaott_fetch_json(cat_url)
-        if not data:
-            break
-        records = data.get("records")
-        if not isinstance(records, list) or not records:
-            break
-        for record in records:
-            if not isinstance(record, dict):
-                continue
-            slug = str(record.get("slug") or "").strip()
-            if slug and slug not in seen_slugs:
-                seen_slugs.add(slug)
-                catalog.append({"slug": slug, "data": record})
-        if len(records) < AYNAOTT_PER_PAGE:
-            break
-
-    if not catalog:
-        return False, [], "aynaott_empty_catalog"
-
-    log(f"AynaOTT inline scraper -> {len(catalog)} catalog channel(s) found; fetching stream URLs...")
-    results: List[Dict[str, str]] = []
-    seen_urls: Set[str] = set()
-    with ThreadPoolExecutor(max_workers=AYNAOTT_MAX_WORKERS) as pool:
-        fmap = {pool.submit(_aynaott_fetch_channel_stream, item): item["slug"] for item in catalog}
-        try:
-            for fut in as_completed(fmap, timeout=60):
-                try:
-                    res = fut.result(timeout=10)
-                except Exception as exc:
-                    log(f"AynaOTT worker error ({fmap[fut]}): {exc}")
-                    continue
-                if res and res.get("url"):
-                    u_key = normalize_url_key(res["url"])
-                    if u_key and u_key not in seen_urls:
-                        seen_urls.add(u_key)
-                        results.append(res)
-        except FuturesTimeoutError:
-            log("AynaOTT inline scraper timed out; using partial results.")
-
-    log(f"AynaOTT inline scraper -> extracted {len(results)} unique stream(s).")
-    return bool(results), results, "aynaott_inline_ok" if results else "aynaott_no_streams"
 
 
 # =====================================================================
 # STAGE 1: DISCOVERED INGESTION (Parallel feed fetching)
 # =====================================================================
-JAGOBD_SOURCE_LABEL = "jagobd_official"
+
+# চালু থাকলে playlist.m3u-তে শুধু auto_update.py-এর নিজের source-এর channel থাকবে
+OWN_SOURCES_ONLY = os.getenv("OWN_SOURCES_ONLY", "true").strip().lower() == "true"
+OWN_URL_KEYS: Set[str] = set()
 
 
-def load_jagobd_playlist() -> Tuple[bool, List[Dict[str, str]], str]:
-    """
-    Read the M3U that JagoBD supplies, from the JAGOBD_PLAYLIST_URL secret.
-    The URL may carry a key, so it is never logged or stored.
-    """
-    feed_url = (os.getenv("JAGOBD_PLAYLIST_URL") or "").strip()
-    if not feed_url:
-        return False, [], "jagobd_not_configured"
-    try:
-        if not feed_url.lower().startswith(("http://", "https://")):
-            raise ValueError("unsupported scheme")
-        req = urllib.request.Request(feed_url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            text = resp.read(5_000_000).decode("utf-8", errors="ignore")
-        _, entries = parse_m3u_to_channel_dicts(text)
-    except Exception as exc:
-        log(f"JagoBD playlist load failed ({type(exc).__name__}).")
-        return False, [], "jagobd_fetch_failed"
-
-    items = [{
-        "name": e.get("name") or "",
-        "epg_name": e.get("name") or "",
-        "group": normalize_category_label(e.get("group") or "Bangladesh / Entertainment"),
-        "url": e["url"],
-        "source_url": JAGOBD_SOURCE_LABEL,
-        "source_type": "jagobd_official",
-        "referer": e.get("referer", ""),
-        "user_agent": e.get("user_agent", ""),
-    } for e in entries if e.get("url")]
-    log(f"JagoBD playlist -> {len(items)} channel(s).")
-    return bool(items), items, "jagobd_ok" if items else "jagobd_empty"
 
 
 def ingest_discovered_candidates(
@@ -3350,6 +3177,8 @@ def ingest_discovered_candidates(
     now_ts: int,
     verified_cache_snapshot: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Tuple[List[Dict[str, str]], Dict[str, Dict[str, Any]], Dict[str, Any]]:
+    if OWN_SOURCES_ONLY:
+        discovery_data, synth_data = {}, {}
     expanded_discovery = expand_multi_source_discovery(discovery_data)
     hist_sources = history_data.get("sources") if isinstance(history_data.get("sources"), dict) else {}
 
@@ -3398,6 +3227,23 @@ def ingest_discovered_candidates(
 
     pl_urls = list(rot_pl["selected_sources"])
     api_urls = list(rot_api["selected_sources"])
+    if OWN_SOURCES_ONLY:  # fetch করে public_sources.py; এখানে শুধু তার ফাইল পড়া হয়
+        pl_urls, api_urls = [], []
+        for path in (Path("playlists/public.m3u"),):
+            if not path.exists():
+                log(f"{path} not found; run public_sources.py first.")
+                continue
+            _, entries = parse_m3u_to_channel_dicts(path.read_text(encoding="utf-8", errors="ignore"))
+            source_metrics[str(path)] = {
+                "source_type": "playlist", "feed_ok": bool(entries), "feed_reason": "local_playlist",
+                "extracted_urls": len(entries), "playable_streams": 0, "allowed_category_matches": 0,
+            }
+            for e in entries:
+                add_discovered({
+                    "name": e.get("name") or "", "group": normalize_category_label(e.get("group") or "English / Entertainment"),
+                    "url": e["url"], "source_url": str(path), "source_type": "playlist",
+                    "referer": e.get("referer", ""), "user_agent": e.get("user_agent", ""),
+                })
 
     if pl_urls or api_urls:
         with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, 16)) as fpool:
@@ -3447,7 +3293,7 @@ def ingest_discovered_candidates(
                 if su:
                     add_discovered({"name": "", "group": "English / Entertainment", "url": su, "source_url": ep_url, "source_type": "synthesized_ott"})
 
-    if DISCOVERED_IMPORTED_M3U.exists():
+    if not OWN_SOURCES_ONLY and DISCOVERED_IMPORTED_M3U.exists():
         try:
             imported_text = DISCOVERED_IMPORTED_M3U.read_text(encoding="utf-8", errors="ignore")
             _, imported_entries = parse_m3u_to_channel_dicts(imported_text)
@@ -3470,30 +3316,7 @@ def ingest_discovered_candidates(
         except Exception as exc:
             log(f"Failed ingesting {DISCOVERED_IMPORTED_M3U}: {exc}")
 
-    if AYNAOTT_ENABLED:
-        try:
-            ayna_ok, ayna_items, ayna_rsn = scrape_aynaott_candidates()
-            source_metrics[AYNAOTT_BASE_URL] = {
-                "source_type": "aynaott_live", "feed_ok": ayna_ok,
-                "feed_reason": ayna_rsn, "extracted_urls": len(ayna_items),
-                "playable_streams": 0, "allowed_category_matches": 0,
-            }
-            for ae in ayna_items:
-                add_discovered(ae)
-        except Exception as exc:
-            log(f"AynaOTT inline scrape failed: {exc}")
-
-    jagobd_ok, jagobd_items, jagobd_rsn = load_jagobd_playlist()
-    if jagobd_rsn != "jagobd_not_configured":
-        source_metrics[JAGOBD_SOURCE_LABEL] = {
-            "source_type": "jagobd_official", "feed_ok": jagobd_ok,
-            "feed_reason": jagobd_rsn, "extracted_urls": len(jagobd_items),
-            "playable_streams": 0, "allowed_category_matches": 0,
-        }
-        for je in jagobd_items:
-            add_discovered(je)
-
-    if LAST_GOOD_PLAYLIST_M3U.exists():
+    if not OWN_SOURCES_ONLY and LAST_GOOD_PLAYLIST_M3U.exists():
         _, prev_entries = parse_m3u_to_channel_dicts(LAST_GOOD_PLAYLIST_M3U.read_text(encoding="utf-8", errors="ignore"))
         for pe in prev_entries:
             add_discovered({
@@ -3501,7 +3324,7 @@ def ingest_discovered_candidates(
                 "url": pe["url"], "source_url": str(LAST_GOOD_PLAYLIST_M3U), "source_type": "last_good_carryover",
             })
 
-    rec_q_data = load_json_dict(RECOVERY_QUEUE_JSON)
+    rec_q_data = {} if OWN_SOURCES_ONLY else load_json_dict(RECOVERY_QUEUE_JSON)
     rec_channels_map = rec_q_data.get("channels") if isinstance(rec_q_data.get("channels"), dict) else {}
     for ck, r_rec in rec_channels_map.items():
         if not isinstance(r_rec, dict):
@@ -3513,7 +3336,7 @@ def ingest_discovered_candidates(
             if bu_clean:
                 add_discovered({"name": disp, "group": cat, "url": bu_clean, "source_url": "recovery_backup_pool", "source_type": "recovery_backup_pool"})
 
-    synth_verified = _parse_synthesized_verified_streams_txt()
+    synth_verified = [] if OWN_SOURCES_ONLY else _parse_synthesized_verified_streams_txt()
     for stream in synth_verified:
         add_discovered(stream)
     source_metrics.setdefault("synthesized_channel_scraper", {
@@ -3521,7 +3344,10 @@ def ingest_discovered_candidates(
         "feed_reason": "synthesized_verified_streams_txt" if synth_verified else "no_streams",
         "extracted_urls": len(synth_verified), "playable_streams": 0, "allowed_category_matches": 0,
     })
-    _save_synthesized_verified_streams_json(synth_verified)
+    if not OWN_SOURCES_ONLY:
+        _save_synthesized_verified_streams_json(synth_verified)
+    OWN_URL_KEYS.clear()
+    OWN_URL_KEYS.update(normalize_url_key(c.get("url", "")) for c in discovered_candidates)
 
     intel_all = load_json_dict(SOURCE_INTELLIGENCE_JSON).get("sources")
     # Custom-list channels bypass the MAX_VERIFY_STREAMS cut and go first
@@ -4854,7 +4680,7 @@ def run_auto_update() -> int:
         log("=== GENERATE-ONLY MODE: Building playlists from verified cache ===")
         cache_data, _ = load_verified_cache()
         if not cache_data:
-            log("ERROR: verified_pool.json is empty or missing. Run verification first.")
+            log("ERROR: data/verified_pool.json is empty or missing. Run verification first.")
             return 1
         approved_from_cache = []
         for norm_u, entry in cache_data.items():
@@ -4873,7 +4699,7 @@ def run_auto_update() -> int:
                 })
         log(f"Loaded {len(approved_from_cache)} valid verified entries from cache.")
         if not approved_from_cache:
-            log("ERROR: No valid unexpired entries in verified_pool.json.")
+            log("ERROR: No valid unexpired entries in data/verified_pool.json.")
             return 1
         final_playlist_text = render_master_m3u(approved_from_cache)
         atomic_write_text(MASTER_PLAYLIST_M3U, final_playlist_text)
@@ -5065,7 +4891,7 @@ def run_auto_update() -> int:
     )
     source_intel_data = update_source_intelligence_db(source_metrics, approved_channels, prev_known_canonicals, now_ts=now_ts)
 
-    # Also include valid unexpired cached streams from verified_pool.json so batch runs accumulate into full playlists
+    # Also include valid unexpired cached streams from data/verified_pool.json so batch runs accumulate into full playlists
     cached_for_playlist: List[Dict[str, Any]] = []
     for norm_u, entry in verified_cache.items():
         if not isinstance(entry, dict):
@@ -5096,10 +4922,15 @@ def run_auto_update() -> int:
             merged_export_seen.add(ck_u)
             export_channels.append(c_item)
 
+    if OWN_SOURCES_ONLY:
+        # পুরোনো cache/backup থেকে আসা অন্য source-এর link বাদ
+        export_channels = [c for c in export_channels if normalize_url_key(str(c.get("url") or "")) in OWN_URL_KEYS]
     new_master_text = drop_junk_entries(render_master_m3u(export_channels))
     should_accept, rollback_report = evaluate_smart_rollback_guard(prev_baseline_text, new_master_text)
     log(f"Smart Rollback Guard -> {rollback_report}")
 
+    if OWN_SOURCES_ONLY and export_channels:
+        should_accept = True  # নাহলে rollback guard পুরোনো মিশ্র playlist ফিরিয়ে আনবে
     if should_accept:
         create_pre_update_snapshot(MASTER_PLAYLIST_M3U)
         final_playlist_text = sanitize_m3u_text(new_master_text)

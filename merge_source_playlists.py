@@ -11,6 +11,7 @@ import ipaddress
 import re
 import socket
 import time
+import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -119,26 +120,10 @@ def write_atomic(target: Path, content: str) -> None:
     tmp.replace(target)
 
 
-def collect_auto_update(out: Path) -> None:
-    """auto_update.py-এর নিজের source থেকে আনা channel; অন্য script-এর output বা পুরোনো cache নয়"""
-    import auto_update as au
-
-    jobs = [(au._parse_m3u_feed_items, u) for u in au.MULTI_SOURCE_SEEDS["public_playlist_indexes"]]
-    jobs += [(au._parse_json_api_items, u) for u in au.MULTI_SOURCE_SEEDS["public_json_apis"] if u.endswith("streams.json")]
-    items = []
-    for parse, url in jobs:
-        try:
-            ok, found, reason = parse(url, "Unsorted")
-            print(f"[AUTO] {url}: {len(found)} ({reason})")
-            items += found
-        except Exception as exc:
-            print(f"[AUTO] {url}: failed ({type(exc).__name__})")
-    if au.AYNAOTT_ENABLED:
-        try:
-            items += au.scrape_aynaott_candidates()[1]
-        except Exception as exc:
-            print(f"[AUTO] aynaott failed ({type(exc).__name__})")
-
+def save_channels(path: str, items: list[dict]) -> None:
+    """scraper-এর ফলাফল M3U হিসেবে রাখা; খালি হলে আগের ফাইল থাকবে"""
+    if not items:
+        return
     lines = ["#EXTM3U"]
     for it in items:
         lines.append(f'#EXTINF:-1 group-title="{it.get("group") or "Unsorted"}",{it.get("name") or "Unknown"}')
@@ -146,8 +131,7 @@ def collect_auto_update(out: Path) -> None:
             if it.get(field):
                 lines.append(f"#EXTVLCOPT:{opt}={it[field]}")
         lines.append(it["url"])
-    if items:  # সব fetch ব্যর্থ হলে আগের ফাইল থাকবে
-        write_atomic(out, "\n".join(lines) + "\n")
+    write_atomic(Path(path), "\n".join(lines) + "\n")
 
 
 def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]:
@@ -160,9 +144,8 @@ def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]
     for name, src in copies.items():
         if Path(src).exists():
             write_atomic(folder / f"{name}.m3u", Path(src).read_text(encoding="utf-8", errors="ignore"))
-    collect_auto_update(folder / "auto_update.m3u")
     txt_to_m3u("synthesized_verified_streams.txt", folder / "channel_scraper.m3u")
-    module = Path("synthesized_ott_scraper.py")
+    module = Path("sources/synthesized_ott_scraper.py")
     if module.exists():
         urls = []
         for node in ast.parse(module.read_text(encoding="utf-8")).body:
@@ -173,19 +156,76 @@ def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]
         tmp.write_text("\n".join(urls), encoding="utf-8")
         txt_to_m3u(tmp, folder / "script_analyzer.m3u")
         tmp.unlink()
-    names = ["auto_update", "cdn_discovery", "source_discovery", "channel_scraper", "script_analyzer"]
+    names = ["public", "aynaott", "jagobd", "cdn_discovery", "source_discovery", "channel_scraper", "script_analyzer"]
     return [(n, folder / f"{n}.m3u") for n in names]
+
+
+def channel_key(name: str) -> str:
+    """HD/SD/1080p ও বন্ধনীর লেখা বাদ দিয়ে channel-এর নাম মেলানো"""
+    name = re.sub(r"\[.*?\]|\(.*?\)|\b(?:fhd|uhd|hd|sd|4k|\d{3,4}p)\b", " ", name.lower())
+    return "".join(c for c in name if unicodedata.category(c)[0] in "LMN")
+
+
+def entry_name(block: str) -> str:
+    """আসল নাম না থাকলে খালি ফেরত দেয়"""
+    meta, url = block.split("\n")[0], block.split("\n")[-1]
+    name = re.sub(r'="[^"]*"', "", meta).partition(",")[2].strip()
+    if name.lower() == "unknown" or (urlsplit(url).netloc and urlsplit(url).netloc in name):
+        return ""
+    return name
+
+
+def custom_names(path: Path = Path("custom_channels.txt")) -> list[str]:
+    if not path.exists():
+        return []
+    lines = [l.strip() for l in path.read_text(encoding="utf-8", errors="ignore").splitlines()]
+    return [l.split("|")[0].strip() for l in lines if l and not l.startswith("#")]
+
+
+def check_and_export(blocks: list[str], args) -> None:
+    wanted = [channel_key(n) for n in custom_names()]
+    # custom channel আগে check হবে, যাতে সময় ফুরালেও সেগুলো বাদ না পড়ে
+    blocks = sorted(blocks, key=lambda b: channel_key(entry_name(b)) not in wanted)
+    deadline = time.time() + args.max_minutes * 60
+
+    def check(block):
+        if time.time() >= deadline:
+            return None
+        lines = block.split("\n")
+        start = time.time()
+        return time.time() - start if alive((lines[:-1], lines[-1])) else False
+
+    with ThreadPoolExecutor(args.workers) as pool:
+        results = list(pool.map(check, blocks))
+    active = [(b, t) for b, t in zip(blocks, results) if t is not None and t is not False]
+    print(f"[CHECK] active={len(active)} dead={sum(r is False for r in results)} unchecked={results.count(None)}")
+    if not active:
+        print("[CHECK] সচল link নেই, আগের ফাইল রাখা হলো")
+        return
+
+    def save(path, items):
+        write_atomic(Path(path), "\n".join(["#EXTM3U", *items]) + "\n")
+        print(f"[SAVE] {path}: {len(items)}")
+
+    save(args.checked, [b for b, _ in active])
+    best: dict[str, str] = {}
+    for block, _ in sorted(active, key=lambda x: x[1]):  # দ্রুততম link আগে
+        k = channel_key(entry_name(block))
+        if k:
+            best.setdefault(k, block)
+    save("clean_playlist.m3u", sorted(best.values(), key=lambda b: entry_name(b).lower()))
+    save("custom_playlist.m3u", [best[k] for k in dict.fromkeys(wanted) if k in best])
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Merge separate M3U playlists into master playlist.")
     parser.add_argument("--sources", nargs="*", help="Optional source=path pairs")
     parser.add_argument("--output", type=Path, default=Path("master_playlist.m3u"))
-    parser.add_argument("--checked", type=Path, default=Path("checked_playlist.m3u"))
+    parser.add_argument("--checked", type=Path, default=Path("playlists/checked_playlist.m3u"))
     parser.add_argument("--min-entries", type=int, default=1)
     parser.add_argument("--no-check", action="store_true")
-    parser.add_argument("--workers", type=int, default=60)
-    parser.add_argument("--max-minutes", type=float, default=40)
+    parser.add_argument("--workers", type=int, default=100)
+    parser.add_argument("--max-minutes", type=float, default=90)
     args = parser.parse_args()
     individual = build_individual()
 
@@ -229,14 +269,7 @@ def main() -> int:
     if args.no_check:
         return 0
 
-    items = [(b.split("\n")[:-1], b.split("\n")[-1]) for b in merged_blocks[1:]]
-    deadline = time.time() + args.max_minutes * 60
-    with ThreadPoolExecutor(args.workers) as pool:
-        results = list(pool.map(lambda i: alive(i) if time.time() < deadline else None, items))
-    live = [b for b, ok in zip(merged_blocks[1:], results) if ok]
-    print(f"[CHECK] live={len(live)} dead={results.count(False)} unchecked={results.count(None)}")
-    if live:
-        write_atomic(args.checked, "\n".join(["#EXTM3U", *live]) + "\n")
+    check_and_export(merged_blocks[1:], args)
     return 0
 
 
