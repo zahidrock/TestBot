@@ -1,331 +1,570 @@
-"""JagoBD playlist collector and fallback scraper -> playlists/jagobd.m3u"""
+"""JagoBD scraper integrated with TestBot pipeline -> playlists/jagobd.m3u"""
 from __future__ import annotations
 
-import html
+import ast
 import json
 import os
 import re
-import urllib.error
-import urllib.parse
-import urllib.request
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+import time
+import warnings
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from typing import Dict, List, Optional, Tuple
+from urllib.parse import urlparse
+
+import requests
+from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from auto_update import USER_AGENT, log, normalize_category_label, parse_m3u_to_channel_dicts
 from merge_source_playlists import save_channels
 
-JAGOBD_SOURCE_LABEL = "jagobd_official"
-JAGOBD_SCRAPE_SOURCE_LABEL = "jagobd_scrape"
+warnings.filterwarnings("ignore")
 
-DEFAULT_JAGOBD_PAGES: Tuple[str, ...] = (
-    "https://www.jagobd.com/",
-    "https://jagobd.com/",
-)
+BASE = "https://www.jagobd.com"
+JAGOBD_SOURCE_LABEL = "jagobd_scraper"
 
-STREAM_URL_PATTERN = re.compile(
-    r"""https?://[^\s"'<>\\)]+?\.(?:m3u8|m3u|mpd)(?:\?[^\s"'<>\\)]*)?""",
-    re.IGNORECASE,
-)
-RELATIVE_STREAM_PATTERN = re.compile(
-    r"""(?:src|file|url|hls|stream)["']?\s*[:=]\s*["']([^"']+?\.(?:m3u8|m3u|mpd)(?:\?[^"']*)?)["']""",
-    re.IGNORECASE,
-)
-TITLE_TAG_PATTERN = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
-ANCHOR_PATTERN = re.compile(
-    r"""<a[^>]+href=["']([^"']+)["'][^>]*>(.*?)</a>""",
-    re.IGNORECASE | re.DOTALL,
-)
+CATEGORIES = [
+    f"{BASE}/category/bangla-channel",
+    f"{BASE}/category/islamic",
+]
+
+SKIP_URL_KEYWORDS = [
+    "radio.php", "/radio", "radio-", "-radio",
+    "newspaper", "news-paper", "epaper", "e-paper",
+    "prothom-alo", "jugantor", "shamokal", "inqilab",
+    "janakantha", "manobjomin", "jaijaidin", "kalerkantho",
+    "bdnews24", "daily", "dainik", "somoy-sangbad",
+    "newyork-somoy", "asianpost", "dhaka18",
+]
+
+EXCLUDED_HREFS = [
+    "contact-us", "faq", "privacy-policy", "terms.html",
+    "technical-help", "facebook.com", "twitter.com",
+    "youtube.com", "instagram.com", "play.google.com",
+    "apps.apple.com", "mailto:", "javascript:",
+    "/category/", "/tag/", "/page/", "/author/",
+    "/wp-", "feed", "sitemap",
+]
+
+WORKERS = 10
+TIMEOUT = 25
+RETRY_COUNT = 3
+OUTPUT_M3U = "playlists/jagobd.m3u"
+OUTPUT_JSON = "data/jagobd_channels.json"
+
+
+def clean_stream_url(raw_url: str) -> str:
+    """Remove trailing query auth tokens and pipe header suffixes."""
+    url = (raw_url or "").strip().replace("\\/", "/")
+    if "|" in url:
+        url = url.split("|", 1)[0].strip()
+    url = re.sub(r"[?&]wmsAuthSign=[^&]*", "", url)
+    url = re.sub(r"\?&+$", "", url)
+    return url.strip()
 
 
 def _is_valid_http_url(url: str) -> bool:
-    parsed = urllib.parse.urlparse(url.strip())
+    parsed = urlparse((url or "").strip())
     return parsed.scheme in ("http", "https") and bool(parsed.netloc)
 
 
-def _fetch_text(url: str, referer: Optional[str] = None, max_bytes: int = 5_000_000) -> Tuple[Optional[str], str]:
-    if not _is_valid_http_url(url):
-        return None, "invalid_scheme"
+def make_session() -> requests.Session:
+    s = requests.Session()
+    retry = Retry(
+        total=RETRY_COUNT,
+        backoff_factor=1.5,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=["GET"],
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    s.mount("http://", adapter)
+    s.mount("https://", adapter)
+    s.headers.update({
+        "User-Agent": USER_AGENT or (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/125.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.5",
+        "Connection": "keep-alive",
+    })
+    try:
+        s.get(BASE, timeout=TIMEOUT, verify=False)
+    except Exception:
+        pass
+    return s
 
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/vnd.apple.mpegurl,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
-    }
+
+def fetch(session: requests.Session, url: str, referer: Optional[str] = None) -> str:
+    headers = {}
     if referer:
         headers["Referer"] = referer
+    resp = session.get(url, headers=headers, timeout=TIMEOUT, verify=False, allow_redirects=True)
+    resp.raise_for_status()
+    return resp.text
 
-    req = urllib.request.Request(url, headers=headers)
+
+def is_skip_url(url: str) -> bool:
+    lower = (url or "").lower()
+    return any(kw in lower for kw in SKIP_URL_KEYWORDS)
+
+
+def is_excluded_href(href: str) -> bool:
+    lower = (href or "").lower()
+    return any(ex in lower for ex in EXCLUDED_HREFS)
+
+
+def is_valid_channel_url(href: str) -> bool:
+    if not href or not href.startswith("http"):
+        return False
+    if "jagobd.com/" not in href:
+        return False
+    if href.rstrip("/") == BASE:
+        return False
+    if is_excluded_href(href) or is_skip_url(href):
+        return False
+    return True
+
+
+def get_channels_from_category(session: requests.Session, cat_url: str) -> Dict[str, Tuple[str, str]]:
+    channels: Dict[str, Tuple[str, str]] = {}
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            raw = resp.read(max_bytes)
-            charset = resp.headers.get_content_charset() or "utf-8"
-            return raw.decode(charset, errors="ignore"), "ok"
-    except urllib.error.HTTPError as exc:
-        return None, f"http_{exc.code}"
-    except urllib.error.URLError as exc:
-        reason = getattr(exc.reason, "args", [exc.reason])[0] if exc.reason else "url_error"
-        return None, f"url_error:{reason}"
-    except TimeoutError:
-        return None, "timeout"
+        html_text = fetch(session, cat_url)
+        soup = BeautifulSoup(html_text, "html.parser")
+
+        for aside in soup.select("aside.widget_ccr_channel_list"):
+            for li in aside.select("ul > li"):
+                a_tags = li.select("a[href]")
+                if not a_tags:
+                    continue
+                href = a_tags[-1].get("href", "").strip()
+                if not is_valid_channel_url(href):
+                    continue
+                name = (a_tags[-1].get("title") or a_tags[-1].get_text(strip=True) or "").strip()
+                img = li.select_one("img")
+                logo = ""
+                if img:
+                    logo = img.get("src", "")
+                    if not name:
+                        name = img.get("alt", "")
+                    if logo and not logo.startswith("http"):
+                        logo = BASE + "/" + logo.lstrip("/")
+                if name and href not in channels:
+                    channels[href] = (name, logo)
+
+        if not channels:
+            for a in soup.find_all("a", href=True):
+                href = a["href"].strip()
+                if not is_valid_channel_url(href) or href in channels:
+                    continue
+                title = (a.get("title") or a.get_text(strip=True) or "").strip()
+                img = a.find("img")
+                logo = ""
+                if img:
+                    if not title:
+                        title = img.get("alt", "").strip()
+                    logo = img.get("src", "")
+                    if logo and not logo.startswith("http"):
+                        logo = BASE + "/" + logo.lstrip("/")
+                if title:
+                    channels[href] = (title, logo)
     except Exception as exc:
-        return None, f"{type(exc).__name__}"
+        log(f"JagoBD category fetch error ({cat_url}): {exc}")
+    return channels
 
 
-def _clean_channel_name(raw_name: str, fallback_url: str) -> str:
-    text = html.unescape(re.sub(r"<[^>]+>", " ", raw_name or ""))
-    text = re.sub(r"\s+", " ", text).strip(" -|:/")
-    if text:
-        return text
-    parsed = urllib.parse.urlparse(fallback_url)
-    slug = os.path.basename(parsed.path) or parsed.netloc
-    return slug.replace("_", " ").replace("-", " ").strip() or "JagoBD Channel"
+def collect_all_channels(session: requests.Session) -> List[Dict]:
+    merged: Dict[str, Dict] = {}
+    for cat_url in CATEGORIES:
+        cat_name = cat_url.rstrip("/").split("/")[-1]
+        ch = get_channels_from_category(session, cat_url)
+        for url, (name, logo) in ch.items():
+            if url not in merged:
+                merged[url] = {"name": name, "logo": logo, "categories": [cat_name]}
+            else:
+                if cat_name not in merged[url]["categories"]:
+                    merged[url]["categories"].append(cat_name)
+                if len(name) > len(merged[url]["name"]):
+                    merged[url]["name"] = name
+                if logo and not merged[url]["logo"]:
+                    merged[url]["logo"] = logo
+    result = [
+        {"name": v["name"], "page_url": k, "logo": v["logo"], "categories": v["categories"]}
+        for k, v in merged.items()
+        if not is_skip_url(k)
+    ]
+    result.sort(key=lambda x: x["name"].lower())
+    return result
 
 
-def _build_channel_record(
-    name: str,
-    url: str,
-    group: str = "Bangladesh / Entertainment",
-    source_url: str = JAGOBD_SOURCE_LABEL,
-    source_type: str = "jagobd_official",
-    referer: str = "",
-    user_agent: str = "",
-) -> Dict[str, str]:
-    clean_name = _clean_channel_name(name, url)
-    return {
-        "name": clean_name,
-        "epg_name": clean_name,
-        "group": normalize_category_label(group or "Bangladesh / Entertainment"),
-        "url": url.strip(),
-        "source_url": source_url,
-        "source_type": source_type,
-        "referer": referer,
-        "user_agent": user_agent or USER_AGENT,
+def split_on_plus(expr: str) -> List[str]:
+    segments: List[str] = []
+    depth = 0
+    in_sq = False
+    in_dq = False
+    cur: List[str] = []
+    i = 0
+    while i < len(expr):
+        c = expr[i]
+        if c == "'" and not in_dq:
+            in_sq = not in_sq
+        elif c == '"' and not in_sq:
+            in_dq = not in_dq
+        elif not in_sq and not in_dq:
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth -= 1
+            elif c == "+" and depth == 0:
+                segments.append("".join(cur).strip())
+                cur = []
+                i += 1
+                continue
+        cur.append(c)
+        i += 1
+    if cur:
+        segments.append("".join(cur).strip())
+    return segments
+
+
+def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
+    if _depth > 5:
+        return ""
+    body = ""
+    pats = [
+        rf"function\s+{re.escape(func_name)}\s*\(\s*\)\s*\{{\s*[^{{}}]*?return\s*\(([\s\S]*?)\)\s*;",
+        rf"function\s+{re.escape(func_name)}\s*\(\s*\)\s*\{{\s*[^{{}}]*?return\s+([\s\S]*?)\s*;",
+        rf"(?:var|let|const)\s+{re.escape(func_name)}\s*=\s*function\s*\(\s*\)\s*\{{\s*[^{{}}]*?return\s*\(([\s\S]*?)\)\s*;",
+        rf"(?:var|let|const)\s+{re.escape(func_name)}\s*=\s*function\s*\(\s*\)\s*\{{\s*[^{{}}]*?return\s+([\s\S]*?)\s*;",
+        rf"(?:var|let|const)\s+{re.escape(func_name)}\s*=\s*\(\s*\)\s*=>\s*\(([\s\S]*?)\)\s*;",
+        rf"(?:var|let|const)\s+{re.escape(func_name)}\s*=\s*\(\s*\)\s*=>\s*([\s\S]*?)\s*;",
+    ]
+    for pat in pats:
+        m = re.search(pat, html_text, re.DOTALL)
+        if m:
+            body = m.group(1).strip()
+            break
+    if not body:
+        return ""
+    body = body.strip().rstrip(";").strip()
+    if body.startswith("(") and body.endswith(")"):
+        body = body[1:-1].strip()
+
+    parts: List[str] = []
+    for seg in split_on_plus(body):
+        seg = seg.strip()
+        if not seg:
+            continue
+        m = re.match(r"^(\[[\s\S]*?\])\.join\(['"]?['"]?\)", seg)
+        if m:
+            try:
+                arr = ast.literal_eval(m.group(1))
+                parts.append("".join(str(x) for x in arr))
+                continue
+            except Exception:
+                pass
+        m = re.match(r"^([a-zA-Z_$][\w$]*)\.join\(['"]?['"]?\)", seg)
+        if m:
+            vn = m.group(1)
+            vm = re.search(rf"(?:var|let|const)\s+{re.escape(vn)}\s*=\s*(\[[\s\S]*?\])\s*;", html_text, re.DOTALL)
+            if vm:
+                try:
+                    arr = ast.literal_eval(vm.group(1))
+                    parts.append("".join(str(x) for x in arr))
+                    continue
+                except Exception:
+                    pass
+        m = re.match(r"""^document\.getElementById\(\s*['"]?([a-zA-Z0-9_\-]+)['"]?\s*\)\.innerHTML""", seg)
+        if m:
+            eid = m.group(1)
+            em = re.search(rf"""<(?:span|div|p|b|i|strong|a)[^>]*\bid\s*=\s*['"]?{re.escape(eid)}['"]?[^>]*>([\s\S]*?)<\/""", html_text, re.IGNORECASE)
+            if em:
+                parts.append(em.group(1).strip())
+                continue
+        m = re.match(r"""^['"]([^'"]*)['"]$""", seg)
+        if m:
+            parts.append(m.group(1))
+            continue
+        m = re.match(r"^([a-zA-Z_$][\w$]*)\s*\(\s*\)$", seg)
+        if m:
+            nested = resolve_js_url(m.group(1), html_text, _depth + 1)
+            if nested:
+                parts.append(nested)
+                continue
+        m = re.match(r"^([a-zA-Z_$][\w$]*)$", seg)
+        if m:
+            vn = m.group(1)
+            vm = re.search(rf"""(?:var|let|const)\s+{re.escape(vn)}\s*=\s*['"]([^'"]+)['"]""", html_text)
+            if vm:
+                parts.append(vm.group(1))
+                continue
+            vm = re.search(rf"(?:var|let|const)\s+{re.escape(vn)}\s*=\s*(\[[\s\S]*?\])\s*;", html_text, re.DOTALL)
+            if vm:
+                try:
+                    arr = ast.literal_eval(vm.group(1))
+                    parts.append("".join(str(x) for x in arr))
+                    continue
+                except Exception:
+                    pass
+    return "".join(parts).replace("\\/", "/")
+
+
+def find_m3u8_direct(html_text: str) -> Optional[str]:
+    m = re.search(r"""(https?://[^\s"'<>\$$\\]+\.m3u8(?:[^\s"'<>\$$\\]*)?)""", html_text, re.IGNORECASE)
+    return clean_stream_url(m.group(1)) if m else None
+
+
+def find_embed_url(html_text: str) -> Optional[str]:
+    pats = [
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(https?://[^"'>\s]*embed\.php[^"'>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(//[^"'>\s]*embed\.php[^"'>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(/[^"'>\s]*embed\.php[^"'>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']\s*(https?://[^"'>\s]+)["']""",
+        r"""<iframe[^>]+src\s*=\s*(https?://[^"'>\s]+)""",
+    ]
+    for pat in pats:
+        m = re.search(pat, html_text, re.IGNORECASE)
+        if m:
+            src = m.group(1).strip()
+            if "radio.php" in src.lower():
+                continue
+            if src.startswith("//"):
+                src = "https:" + src
+            elif src.startswith("/"):
+                src = BASE + src
+            return src
+    return None
+
+
+def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
+    direct = find_m3u8_direct(embed_html)
+    if direct:
+        return direct, "direct_in_embed"
+
+    for keyword in ["src", "file", "source", "url", "stream"]:
+        m = re.search(rf"""{keyword}\s*:\s*([a-zA-Z_$][\w$]*)\s*\(\s*\)""", embed_html, re.IGNORECASE)
+        if m:
+            fn = m.group(1)
+            resolved = clean_stream_url(resolve_js_url(fn, embed_html))
+            if resolved.startswith("http"):
+                return resolved, f"js_func:{fn}"
+
+    m = re.search(r"""sources\s*:\s*\[\s*\{[^}]*?src\s*:\s*([a-zA-Z_$][\w$]*)\s*\(\s*\)""", embed_html, re.IGNORECASE | re.DOTALL)
+    if m:
+        resolved = clean_stream_url(resolve_js_url(m.group(1), embed_html))
+        if resolved.startswith("http"):
+            return resolved, f"js_func_sources:{m.group(1)}"
+
+    all_funcs = re.findall(r"""function\s+([a-zA-Z_$][\w$]*)\s*\(\s*\)\s*\{""", embed_html)
+    for fn in all_funcs:
+        try:
+            resolved = clean_stream_url(resolve_js_url(fn, embed_html))
+            if resolved.startswith("http") and len(resolved) > 15 and any(
+                x in resolved.lower() for x in [".m3u8", "stream", "live", "hls", "manifest", "play"]
+            ):
+                return resolved, f"js_func_scan:{fn}"
+        except Exception:
+            continue
+
+    m = re.search(r"""hls\.loadSource\s*\(\s*['"]([^'"]+)['"]""", embed_html, re.I)
+    if m:
+        return clean_stream_url(m.group(1)), "hls_load_source"
+
+    for pat in [
+        r"""['"](https?://[^'"]+\.m3u8[^'"]*)['"]""",
+        r"""file\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
+        r"""src\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
+        r"""source\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
+    ]:
+        m = re.search(pat, embed_html, re.I)
+        if m and m.group(1).startswith("http"):
+            return clean_stream_url(m.group(1)), "config_pattern"
+
+    return None, "not_found"
+
+
+def extract_stream(session: requests.Session, channel: Dict) -> Dict:
+    url = channel["page_url"]
+    result = {
+        **channel,
+        "stream_url": None,
+        "stream_type": None,
+        "embed_url": None,
+        "status": "no_stream",
+        "method": None,
+        "error": None,
     }
+    if is_skip_url(url):
+        result["status"] = "skipped_radio_news"
+        return result
+
+    page_html = None
+    for attempt in range(1, 4):
+        try:
+            page_html = fetch(session, url, referer=BASE + "/")
+            break
+        except Exception as exc:
+            err = str(exc)
+            if attempt < 3 and ("RemoteDisconnected" in err or "ConnectionReset" in err or "timeout" in err.lower()):
+                time.sleep(attempt * 2)
+                continue
+            result["status"] = "error"
+            result["error"] = err
+            return result
+
+    if page_html is None:
+        result["status"] = "error"
+        result["error"] = "page_fetch_failed_after_retries"
+        return result
+
+    direct = find_m3u8_direct(page_html)
+    if direct:
+        result.update(stream_url=direct, stream_type="m3u8", status="ok", method="direct_on_page")
+        return result
+
+    embed_url = find_embed_url(page_html)
+    if not embed_url:
+        return result
+    result["embed_url"] = embed_url
+
+    embed_html = None
+    for attempt in range(1, 4):
+        try:
+            embed_html = fetch(session, embed_url, referer=url)
+            break
+        except Exception as exc:
+            err = str(exc)
+            if attempt < 3 and ("RemoteDisconnected" in err or "ConnectionReset" in err or "timeout" in err.lower()):
+                time.sleep(attempt * 2)
+                continue
+            result["status"] = "embed_error"
+            result["error"] = err
+            return result
+
+    if embed_html is None:
+        result["status"] = "embed_error"
+        result["error"] = "embed_fetch_failed_after_retries"
+        return result
+
+    stream_url, method = resolve_embed_html(embed_html)
+    if stream_url:
+        result.update(
+            stream_url=stream_url,
+            stream_type="m3u8" if ".m3u8" in stream_url.lower() else "stream",
+            status="ok",
+            method=method,
+        )
+        return result
+
+    nested_url = find_embed_url(embed_html)
+    if nested_url and nested_url != embed_url:
+        try:
+            nested_html = fetch(session, nested_url, referer=embed_url)
+            stream_url, method = resolve_embed_html(nested_html)
+            if stream_url:
+                result.update(
+                    stream_url=stream_url,
+                    stream_type="m3u8" if ".m3u8" in stream_url.lower() else "stream",
+                    status="ok",
+                    method=f"nested:{method}",
+                )
+                return result
+        except Exception:
+            pass
+
+    direct2 = find_m3u8_direct(embed_html)
+    if direct2:
+        result.update(stream_url=direct2, stream_type="m3u8", status="ok", method="last_resort")
+        return result
+
+    return result
 
 
 def load_jagobd_playlist() -> Tuple[bool, List[Dict[str, str]], str]:
-    """Read the M3U supplied via JAGOBD_PLAYLIST_URL without logging secrets."""
     feed_url = (os.getenv("JAGOBD_PLAYLIST_URL") or "").strip()
     if not feed_url:
         return False, [], "jagobd_not_configured"
-
-    text, status = _fetch_text(feed_url, max_bytes=5_000_000)
-    if text is None:
-        log(f"JagoBD playlist fetch failed ({status}).")
-        return False, [], f"jagobd_fetch_failed:{status}"
-
     try:
-        _, entries = parse_m3u_to_channel_dicts(text)
+        resp = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=20)
+        resp.raise_for_status()
+        _, entries = parse_m3u_to_channel_dicts(resp.text)
     except Exception as exc:
-        log(f"JagoBD playlist parse failed ({type(exc).__name__}).")
-        return False, [], f"jagobd_parse_failed:{type(exc).__name__}"
+        log(f"JagoBD playlist load failed ({type(exc).__name__}).")
+        return False, [], "jagobd_fetch_failed"
 
-    items = [
-        _build_channel_record(
-            name=e.get("name") or "",
-            url=e["url"],
-            group=e.get("group") or "Bangladesh / Entertainment",
-            source_url=JAGOBD_SOURCE_LABEL,
-            source_type="jagobd_official",
-            referer=e.get("referer", ""),
-            user_agent=e.get("user_agent", ""),
-        )
-        for e in entries
-        if e.get("url") and _is_valid_http_url(e["url"])
-    ]
-    log(f"JagoBD playlist -> {len(items)} channel(s).")
+    items: List[Dict[str, str]] = []
+    for e in entries:
+        cleaned = clean_stream_url(e.get("url") or "")
+        if not _is_valid_http_url(cleaned):
+            continue
+        name = (e.get("name") or "").strip() or "JagoBD Channel"
+        items.append({
+            "name": name,
+            "epg_name": name,
+            "group": normalize_category_label(e.get("group") or "Bangladesh / Entertainment"),
+            "url": cleaned,
+            "source_url": JAGOBD_SOURCE_LABEL,
+            "source_type": "jagobd_official",
+            "referer": BASE + "/",
+            "user_agent": USER_AGENT,
+        })
     return bool(items), items, "jagobd_ok" if items else "jagobd_empty"
 
 
-def _extract_json_streams(obj: object, base_url: str, out: List[Tuple[str, str, str]]) -> None:
-    if isinstance(obj, dict):
-        title = str(obj.get("title") or obj.get("name") or obj.get("channel") or "")
-        group = str(obj.get("group") or obj.get("category") or "Bangladesh / Entertainment")
-        for _, val in obj.items():
-            if isinstance(val, str) and re.search(r"\.(?:m3u8|m3u|mpd)(?:\?|$)", val, re.IGNORECASE):
-                full_url = urllib.parse.urljoin(base_url, val)
-                if _is_valid_http_url(full_url):
-                    out.append((title, full_url, group))
-            elif isinstance(val, (dict, list)):
-                _extract_json_streams(val, base_url, out)
-    elif isinstance(obj, list):
-        for item in obj:
-            _extract_json_streams(item, base_url, out)
+def scrape_jagobd_channels() -> Tuple[bool, List[Dict[str, str]], str]:
+    session = make_session()
+    channels = collect_all_channels(session)
+    if not channels:
+        return False, [], "jagobd_no_channels"
 
-
-def _get_scrape_targets() -> List[str]:
-    env_urls = (os.getenv("JAGOBD_SCRAPE_URLS") or "").strip()
-    if not env_urls:
-        return list(DEFAULT_JAGOBD_PAGES)
-    targets = [u.strip() for u in re.split(r"[\s,;]+", env_urls) if u.strip()]
-    return [u for u in targets if _is_valid_http_url(u)]
-
-
-def scrape_jagobd_pages() -> Tuple[bool, List[Dict[str, str]], str]:
-    """Fallback HTML/JSON/manifest scraper for JagoBD pages."""
-    targets = _get_scrape_targets()
-    if not targets:
-        return False, [], "jagobd_no_scrape_targets"
-
-    collected: List[Dict[str, str]] = []
-    visited_pages: Set[str] = set()
-    sub_pages: List[Tuple[str, str]] = []
-    errors: List[str] = []
-
-    for page_url in targets:
-        if page_url in visited_pages:
-            continue
-        visited_pages.add(page_url)
-
-        body, status = _fetch_text(page_url, max_bytes=3_000_000)
-        if body is None:
-            errors.append(f"{page_url}:{status}")
-            continue
-
-        page_title_match = TITLE_TAG_PATTERN.search(body)
-        page_title = page_title_match.group(1) if page_title_match else "JagoBD"
-
-        # 1. Direct stream URLs in HTML/inline scripts
-        for match in STREAM_URL_PATTERN.finditer(body):
-            stream_url = html.unescape(match.group(0))
-            if stream_url.lower().endswith(".m3u"):
-                m3u_text, m3u_status = _fetch_text(stream_url, referer=page_url, max_bytes=5_000_000)
-                if m3u_text:
-                    _, entries = parse_m3u_to_channel_dicts(m3u_text)
-                    for e in entries:
-                        if e.get("url") and _is_valid_http_url(e["url"]):
-                            collected.append(
-                                _build_channel_record(
-                                    name=e.get("name") or page_title,
-                                    url=e["url"],
-                                    group=e.get("group") or "Bangladesh / Entertainment",
-                                    source_url=JAGOBD_SCRAPE_SOURCE_LABEL,
-                                    source_type="jagobd_scrape",
-                                    referer=page_url,
-                                )
-                            )
-                else:
-                    errors.append(f"m3u:{m3u_status}")
-            else:
-                collected.append(
-                    _build_channel_record(
-                        name=page_title,
-                        url=stream_url,
-                        group="Bangladesh / Entertainment",
-                        source_url=JAGOBD_SCRAPE_SOURCE_LABEL,
-                        source_type="jagobd_scrape",
-                        referer=page_url,
-                    )
-                )
-
-        # 2. Relative stream URLs inside JS configs
-        for match in RELATIVE_STREAM_PATTERN.finditer(body):
-            full_url = urllib.parse.urljoin(page_url, html.unescape(match.group(1)))
-            if _is_valid_http_url(full_url):
-                collected.append(
-                    _build_channel_record(
-                        name=page_title,
-                        url=full_url,
-                        group="Bangladesh / Entertainment",
-                        source_url=JAGOBD_SCRAPE_SOURCE_LABEL,
-                        source_type="jagobd_scrape",
-                        referer=page_url,
-                    )
-                )
-
-        # 3. JSON / Next.js / Nuxt embedded payloads
-        for script_match in re.finditer(
-            r"""<script[^>]+type=["']application/(?:json|ld\+json)["'][^>]*>(.*?)</script>""",
-            body,
-            re.IGNORECASE | re.DOTALL,
-        ):
-            raw_json = script_match.group(1).strip()
-            if not raw_json:
-                continue
+    results: List[Dict] = []
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        futures = {pool.submit(extract_stream, session, ch): ch for ch in channels}
+        for future in as_completed(futures):
             try:
-                parsed_json = json.loads(raw_json)
-                json_streams: List[Tuple[str, str, str]] = []
-                _extract_json_streams(parsed_json, page_url, json_streams)
-                for title, stream_url, group in json_streams:
-                    collected.append(
-                        _build_channel_record(
-                            name=title or page_title,
-                            url=stream_url,
-                            group=group,
-                            source_url=JAGOBD_SCRAPE_SOURCE_LABEL,
-                            source_type="jagobd_scrape",
-                            referer=page_url,
-                        )
-                    )
+                results.append(future.result())
             except Exception:
                 continue
 
-        # 4. Collect same-domain channel sub-pages (capped for speed)
-        base_host = urllib.parse.urlparse(page_url).netloc.lower()
-        for href, anchor_text in ANCHOR_PATTERN.findall(body):
-            full_href = urllib.parse.urljoin(page_url, html.unescape(href.strip()))
-            parsed = urllib.parse.urlparse(full_href)
-            if parsed.netloc.lower() == base_host and full_href not in visited_pages:
-                if any(k in parsed.path.lower() for k in ("tv", "live", "channel", "watch", "stream")):
-                    sub_pages.append((full_href, anchor_text))
-            if len(sub_pages) >= 25:
-                break
+    os.makedirs(os.path.dirname(OUTPUT_JSON), exist_ok=True)
+    with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
 
-    # Shallow scan of discovered channel pages
-    for sub_url, anchor_text in sub_pages[:25]:
-        if sub_url in visited_pages:
+    items: List[Dict[str, str]] = []
+    seen_urls = set()
+    for r in results:
+        if r.get("status") != "ok" or not r.get("stream_url"):
             continue
-        visited_pages.add(sub_url)
-        body, status = _fetch_text(sub_url, referer=targets[0], max_bytes=2_000_000)
-        if body is None:
-            errors.append(f"{sub_url}:{status}")
+        cleaned = clean_stream_url(r["stream_url"])
+        if not _is_valid_http_url(cleaned) or cleaned in seen_urls:
             continue
-        for match in STREAM_URL_PATTERN.finditer(body):
-            stream_url = html.unescape(match.group(0))
-            collected.append(
-                _build_channel_record(
-                    name=anchor_text or "JagoBD Live",
-                    url=stream_url,
-                    group="Bangladesh / Entertainment",
-                    source_url=JAGOBD_SCRAPE_SOURCE_LABEL,
-                    source_type="jagobd_scrape",
-                    referer=sub_url,
-                )
-            )
+        seen_urls.add(cleaned)
+        cats = ",".join(r.get("categories") or ["Bangladesh / Entertainment"])
+        name = (r.get("name") or "").strip() or "JagoBD Channel"
+        items.append({
+            "name": name,
+            "epg_name": name,
+            "group": normalize_category_label(cats),
+            "url": cleaned,
+            "source_url": r.get("page_url") or BASE,
+            "source_type": "jagobd_scraper",
+            "referer": BASE + "/",
+            "user_agent": USER_AGENT,
+        })
 
-    deduped = _dedupe_channels(collected)
-    if deduped:
-        log(f"JagoBD scrape -> {len(deduped)} channel(s).")
-        return True, deduped, "jagobd_scrape_ok"
-
-    err_summary = ",".join(errors[:3]) if errors else "no_streams_found"
-    log(f"JagoBD scrape returned 0 channels ({err_summary}).")
-    return False, [], f"jagobd_scrape_empty:{err_summary}"
-
-
-def _dedupe_channels(items: Iterable[Dict[str, str]]) -> List[Dict[str, str]]:
-    seen: Set[Tuple[str, str]] = set()
-    result: List[Dict[str, str]] = []
-    for item in items:
-        url = (item.get("url") or "").strip()
-        if not url:
-            continue
-        key = (url, (item.get("referer") or "").strip())
-        if key in seen:
-            continue
-        seen.add(key)
-        result.append(item)
-    return result
+    log(f"JagoBD scraper -> {len(items)} channel(s) from {len(channels)} page(s).")
+    return bool(items), items, "jagobd_scrape_ok" if items else "jagobd_scrape_empty"
 
 
 def collect_jagobd_channels() -> Tuple[bool, List[Dict[str, str]], str]:
     ok, items, reason = load_jagobd_playlist()
     if ok and items:
-        return True, _dedupe_channels(items), reason
-
-    scrape_ok, scraped_items, scrape_reason = scrape_jagobd_pages()
+        return True, items, reason
+    scrape_ok, scraped_items, scrape_reason = scrape_jagobd_channels()
     if scrape_ok and scraped_items:
         return True, scraped_items, f"{reason}->{scrape_reason}"
-
     return False, [], f"{reason}|{scrape_reason}"
 
 
@@ -333,15 +572,10 @@ def main() -> int:
     os.makedirs("playlists", exist_ok=True)
     ok, items, reason = collect_jagobd_channels()
     print(f"[JAGOBD] {len(items)} ({reason})")
-    output_path = "playlists/jagobd.m3u"
     if not ok or not items:
-        log(f"Keeping existing {output_path}; no new JagoBD channels ({reason}).")
+        log(f"Keeping existing {OUTPUT_M3U}; no new JagoBD channels ({reason}).")
         return 0
-    try:
-        save_channels(output_path, items)
-    except Exception as exc:
-        log(f"Failed saving {output_path}: {type(exc).__name__}: {exc}")
-        return 1
+    save_channels(OUTPUT_M3U, items)
     return 0
 
 
