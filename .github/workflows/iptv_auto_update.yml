@@ -269,7 +269,7 @@ jobs:
       !cancelled() &&
       (
         (github.event_name == 'workflow_dispatch' && inputs.run_mode == 'update_only') ||
-        (needs.discover.result == 'success' && needs.discover.outputs.run_update == 'true')
+        (needs.discover.outputs.run_update == 'true' && needs.discover.result != 'cancelled')
       )
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -309,6 +309,7 @@ jobs:
         run: python sources/jagobd_scraper.py
         env:
           JAGOBD_PLAYLIST_URL: ${{ secrets.JAGOBD_PLAYLIST_URL }}
+          JAGOBD_SCRAPE_URLS: ${{ secrets.JAGOBD_SCRAPE_URLS }}
 
       - name: Merge and check source playlists
         run: python merge_source_playlists.py
