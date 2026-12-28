@@ -39,7 +39,6 @@ env:
   PYTHONUNBUFFERED: "1"
   TZ: "UTC"
   PYTHONPATH: ".:sources"
-  SYNTH_SCRAPER_PY: "sources/synthesized_ott_scraper.py"
   MAX_VERIFY_STREAMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_verify_streams || '1200' }}
   BATCH_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '150' }}
   MAX_PIPELINE_RUNTIME_SEC: "900"
@@ -177,35 +176,6 @@ jobs:
               print("Validation Warning: data/discovered_sources.json is missing or empty.")
           PY
 
-      - name: Run script analyzer builder
-        run: |-
-          if [ -f sources/script_analyzer_builder.py ]; then
-            python sources/script_analyzer_builder.py
-          else
-            echo "sources/script_analyzer_builder.py not found; skipping."
-          fi
-
-      - name: Validate script analyzer output
-        run: |-
-          python - <<'PY'
-          from pathlib import Path
-          target = Path("data/mined_scraper_patterns.json")
-          if target.exists() and target.stat().st_size > 2:
-              print("Validation OK: data/mined_scraper_patterns.json exists and is non-empty.")
-          else:
-              print("Validation Note/Warning: data/mined_scraper_patterns.json is missing or empty.")
-          PY
-
-      - name: Run synthesized channel scraper
-        run: |-
-          if [ -f sources/synthesized_channel_scraper.py ]; then
-            python sources/synthesized_channel_scraper.py
-          elif [ -f sources/synthesized_ott_scraper.py ]; then
-            python sources/synthesized_ott_scraper.py
-          else
-            echo "sources/synthesized_channel_scraper.py not found; skipping."
-          fi
-
       - name: Run Universal CDN discovery (best-effort)
         continue-on-error: true
         env:
@@ -229,11 +199,8 @@ jobs:
 
           for f in \
             discovered_imported.m3u \
-            synthesized_ott_scraper.m3u \
-            synthesized_channel_scraper.m3u \
             cloudfront_discovery/cloudfront_channels.m3u \
-            cloudfront_discovery/cloudfront_stats.json \
-            synthesized_verified_streams.txt; do
+            cloudfront_discovery/cloudfront_stats.json; do
             if [ -f "$f" ]; then
               git add -f "$f"
             fi
