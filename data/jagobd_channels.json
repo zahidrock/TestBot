@@ -14,34 +14,6 @@
     "error": null
   },
   {
-    "name": "Al Quran",
-    "page_url": "https://www.jagobd.com/quran",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": null,
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "Asian TV",
-    "page_url": "https://www.jagobd.com/asiantv",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=asiantvbd26&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
     "name": "Al-Quran Radio",
     "page_url": "https://www.jagobd.com/live-al-quran",
     "logo": "",
@@ -56,8 +28,8 @@
     "error": null
   },
   {
-    "name": "Bangladesh Betar",
-    "page_url": "https://www.jagobd.com/bangladesh-betar-fm",
+    "name": "Al Quran",
+    "page_url": "https://www.jagobd.com/quran",
     "logo": "",
     "categories": [
       "bangla-channel"
@@ -84,6 +56,20 @@
     "error": null
   },
   {
+    "name": "Bangladesh Betar",
+    "page_url": "https://www.jagobd.com/bangladesh-betar-fm",
+    "logo": "",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": null,
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
     "name": "ATN BanglaLive TV",
     "page_url": "https://www.jagobd.com/atn-bangla",
     "logo": "https://www.jagobd.com/wp-content/uploads/2015/12/atn-bangla1-155x158.webp",
@@ -93,6 +79,20 @@
     "stream_url": null,
     "stream_type": null,
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnbdss&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Banglavision",
+    "page_url": "https://www.jagobd.com/banglavision",
+    "logo": "",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=bvsn564sdes&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -112,15 +112,15 @@
     "error": null
   },
   {
-    "name": "Ananda TVLive TV",
-    "page_url": "https://www.jagobd.com/anandatv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2018/04/Anandatvupdate-155x158.webp",
+    "name": "Asian TV",
+    "page_url": "https://www.jagobd.com/asiantv",
+    "logo": "",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=anandatv&#038;host=1",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=asiantvbd26&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -135,6 +135,48 @@
     "stream_url": null,
     "stream_type": null,
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnislamictv&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "ATN Bangla UKLive TV",
+    "page_url": "https://www.jagobd.com/atnbanglauk",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/atnbanglauk11-155x158.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnuk&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Ananda TVLive TV",
+    "page_url": "https://www.jagobd.com/anandatv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2018/04/Anandatvupdate-155x158.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=anandatv&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Btv ChittagongLive TV",
+    "page_url": "https://www.jagobd.com/btv-chittagong",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2017/08/3WUFkD8-132x91.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=btvctg&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -168,34 +210,6 @@
     "error": null
   },
   {
-    "name": "Btv ChittagongLive TV",
-    "page_url": "https://www.jagobd.com/btv-chittagong",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2017/08/3WUFkD8-132x91.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=btvctg&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "Banglavision",
-    "page_url": "https://www.jagobd.com/banglavision",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=bvsn564sdes&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
     "name": "BTV NationalLive TV",
     "page_url": "https://www.jagobd.com/btvnational",
     "logo": "https://www.jagobd.com/wp-content/uploads/2017/08/btvctg.png",
@@ -205,20 +219,6 @@
     "stream_url": null,
     "stream_type": null,
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=btvnationalbd&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "Channel 24",
-    "page_url": "https://www.jagobd.com/channel24",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=channel241&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -238,15 +238,15 @@
     "error": null
   },
   {
-    "name": "ATN Bangla UKLive TV",
-    "page_url": "https://www.jagobd.com/atnbanglauk",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/atnbanglauk11-155x158.webp",
+    "name": "CB24 TVLive TV",
+    "page_url": "https://www.jagobd.com/cb24tv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2024/01/CB24-PP-LOGO-170x170.webp",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnuk&#038;host=1",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=atvcanada&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -266,15 +266,43 @@
     "error": null
   },
   {
-    "name": "CB24 TVLive TV",
-    "page_url": "https://www.jagobd.com/cb24tv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2024/01/CB24-PP-LOGO-170x170.webp",
+    "name": "Channel 9Live TV",
+    "page_url": "https://www.jagobd.com/channel9hd",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2015/10/ch9-150x150-150x150.webp",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=atvcanada&#038;host=1",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=channel9hd&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Channel 24",
+    "page_url": "https://www.jagobd.com/channel24",
+    "logo": "",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=channel241&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Channeli",
+    "page_url": "https://www.jagobd.com/channeli",
+    "logo": "",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=chibd1&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -294,29 +322,15 @@
     "error": null
   },
   {
-    "name": "Channel 9Live TV",
-    "page_url": "https://www.jagobd.com/channel9hd",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2015/10/ch9-150x150-150x150.webp",
+    "name": "DBC NewsLive TV",
+    "page_url": "https://www.jagobd.com/dbcnews",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/dbc-news-155x158.webp",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=channel9hd&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "Channeli",
-    "page_url": "https://www.jagobd.com/channeli",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=chibd1&#038;host=1",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=dbcnews&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -350,34 +364,6 @@
     "error": null
   },
   {
-    "name": "Gazi Television – GTVLive TV",
-    "page_url": "https://www.jagobd.com/gtv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2024/11/gtv-170x170.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=gtvbd&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "Listen Al Quran",
-    "page_url": "https://www.jagobd.com/listen-al-quran",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": null,
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
     "name": "Ekhon TVLive TV",
     "page_url": "https://www.jagobd.com/ekhontv",
     "logo": "https://www.jagobd.com/wp-content/uploads/2024/08/ekhontv-155x155.webp",
@@ -392,15 +378,15 @@
     "error": null
   },
   {
-    "name": "Jago News 24Live TV",
-    "page_url": "https://www.jagobd.com/jagonews24",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2024/08/pran-RFL-170x170.webp",
+    "name": "Gazi Television – GTVLive TV",
+    "page_url": "https://www.jagobd.com/gtv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2024/11/gtv-170x170.webp",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=jagonews244&#038;host=1",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=gtvbd&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -434,15 +420,29 @@
     "error": null
   },
   {
-    "name": "Jamuna TV",
-    "page_url": "https://www.jagobd.com/jamunatv",
+    "name": "Jago News 24Live TV",
+    "page_url": "https://www.jagobd.com/jagonews24",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2024/08/pran-RFL-170x170.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=jagonews244&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Listen Al Quran",
+    "page_url": "https://www.jagobd.com/listen-al-quran",
     "logo": "",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=jamunass&#038;host=1",
+    "embed_url": null,
     "status": "no_stream",
     "method": null,
     "error": null
@@ -462,6 +462,20 @@
     "error": null
   },
   {
+    "name": "Jamuna TV",
+    "page_url": "https://www.jagobd.com/jamunatv",
+    "logo": "",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=jamunass&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
     "name": "Mohona TVLive TV",
     "page_url": "https://www.jagobd.com/mohonatv",
     "logo": "https://www.jagobd.com/wp-content/uploads/2016/02/mohona-155x158.webp",
@@ -471,34 +485,6 @@
     "stream_url": null,
     "stream_type": null,
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=mohonatvs&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "Ntv EuropeLive TV",
-    "page_url": "https://www.jagobd.com/ntveurope",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2016/02/ntveurope-155x158.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=nokia&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "My TVLive TV",
-    "page_url": "https://www.jagobd.com/my-tv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2015/12/mytv-155x158.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=sdfsdfgs&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -518,29 +504,15 @@
     "error": null
   },
   {
-    "name": "Nexus TVLive TV",
-    "page_url": "https://www.jagobd.com/nexustv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2021/07/nexustv-155x155.webp",
+    "name": "My TVLive TV",
+    "page_url": "https://www.jagobd.com/my-tv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2015/12/mytv-155x158.webp",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=nexustv&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "RTVLive TV",
-    "page_url": "https://www.jagobd.com/rtv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/rtvbd-155x158.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=rtvss5&#038;host=1",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=sdfsdfgs&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -560,15 +532,43 @@
     "error": null
   },
   {
-    "name": "DBC NewsLive TV",
-    "page_url": "https://www.jagobd.com/dbcnews",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/dbc-news-155x158.webp",
+    "name": "Official Partner",
+    "page_url": "https://www.jagobd.com/official",
+    "logo": "",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=dbcnews&#038;host=1",
+    "embed_url": null,
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Ntv EuropeLive TV",
+    "page_url": "https://www.jagobd.com/ntveurope",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2016/02/ntveurope-155x158.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=nokia&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Nexus TVLive TV",
+    "page_url": "https://www.jagobd.com/nexustv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2021/07/nexustv-155x155.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=nexustv&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -616,29 +616,15 @@
     "error": null
   },
   {
-    "name": "Varendra TVLive TV",
-    "page_url": "https://www.jagobd.com/varendra-tv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/varendro-tv-155x158.webp",
+    "name": "RTVLive TV",
+    "page_url": "https://www.jagobd.com/rtv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/rtvbd-155x158.webp",
     "categories": [
       "bangla-channel"
     ],
     "stream_url": null,
     "stream_type": null,
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=varendratv&#038;host=1",
-    "status": "no_stream",
-    "method": null,
-    "error": null
-  },
-  {
-    "name": "Official Partner",
-    "page_url": "https://www.jagobd.com/official",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": null,
-    "stream_type": null,
-    "embed_url": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=rtvss5&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
@@ -653,6 +639,20 @@
     "stream_url": null,
     "stream_type": null,
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=satvs24&#038;host=1",
+    "status": "no_stream",
+    "method": null,
+    "error": null
+  },
+  {
+    "name": "Varendra TVLive TV",
+    "page_url": "https://www.jagobd.com/varendra-tv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/varendro-tv-155x158.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": null,
+    "stream_type": null,
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=varendratv&#038;host=1",
     "status": "no_stream",
     "method": null,
     "error": null
