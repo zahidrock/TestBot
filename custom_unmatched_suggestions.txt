@@ -87,7 +87,7 @@ Total unmatched custom names: 13
 
 13. Custom Name Not Found (Exact): Nick Sonic
    -> Possible Match: Nick Jr. (similarity: 0.56)
-   -> Possible Match: Nick Jr CEE (similarity: 0.55)
-   -> Possible Match: Nick Jr. Latin America (similarity: 0.51)
-   -> Possible Match: Sonic Bangla (similarity: 0.47)
-   -> Possible Match: Sonic the Hedgehog (similarity: 0.41)
+   -> Possible Match: Nick Jr. (Czech Republic) (similarity: 0.56)
+   -> Possible Match: Nick Jr. (Hungary) (similarity: 0.56)
+   -> Possible Match: Nick Jr. (Italy) (720p) (similarity: 0.56)
+   -> Possible Match: Nick Jr. (Romania) (576i) (similarity: 0.56)
