@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """JagoBD playlist collector and fallback scraper -> playlists/jagobd.m3u"""
 from __future__ import annotations
 
@@ -141,7 +140,7 @@ def _extract_json_streams(obj: object, base_url: str, out: List[Tuple[str, str, 
     if isinstance(obj, dict):
         title = str(obj.get("title") or obj.get("name") or obj.get("channel") or "")
         group = str(obj.get("group") or obj.get("category") or "Bangladesh / Entertainment")
-        for key, val in obj.items():
+        for _, val in obj.items():
             if isinstance(val, str) and re.search(r"\.(?:m3u8|m3u|mpd)(?:\?|$)", val, re.IGNORECASE):
                 full_url = urllib.parse.urljoin(base_url, val)
                 if _is_valid_http_url(full_url):
@@ -331,13 +330,18 @@ def collect_jagobd_channels() -> Tuple[bool, List[Dict[str, str]], str]:
 
 
 def main() -> int:
+    os.makedirs("playlists", exist_ok=True)
     ok, items, reason = collect_jagobd_channels()
     print(f"[JAGOBD] {len(items)} ({reason})")
     output_path = "playlists/jagobd.m3u"
     if not ok or not items:
         log(f"Keeping existing {output_path}; no new JagoBD channels ({reason}).")
         return 0
-    save_channels(output_path, items)
+    try:
+        save_channels(output_path, items)
+    except Exception as exc:
+        log(f"Failed saving {output_path}: {type(exc).__name__}: {exc}")
+        return 1
     return 0
 
 
