@@ -2,10 +2,10 @@
 
 <!-- DISCOVERY_STATS_START -->
 ### Discovery Status & Channel Summary
-- **Last Updated (UTC):** 2026-12-28 10:23:50 UTC
+- **Last Updated (UTC):** 2026-12-28 11:04:52 UTC
 - **Discovery Intensity:** high (Max Recursion Depth: 3)
-- **Seeds & Recursive Nodes Scraped:** 579
-- **Candidates Found:** 45676
+- **Seeds & Recursive Nodes Scraped:** 564
+- **Candidates Found:** 43332
 - **Discovered IPTV Domains:** 350
 - **Playlists Discovered:** 128
 - **Direct Streams:** 64
