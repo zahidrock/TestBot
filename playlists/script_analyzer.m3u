@@ -218,6 +218,4 @@ https://iptv-org.github.io/iptv/languages/hin.m3u
 #EXTINF:-1 group-title="Unsorted",raw.githubusercontent.com master
 https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
 #EXTINF:-1 group-title="Unsorted",raw.githubusercontent.com streams
-https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u
-#EXTINF:-1 group-title="Unsorted",raw.githubusercontent.com streams
 https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u
