@@ -1042,8 +1042,6 @@ https://arrafidain.tvplayer.online/arrafidaintv/source/playlist.m3u8
 https://assahat.b-cdn.net/Assahat/assahatobs/index.m3u8
 #EXTINF:-1 group-title="Family",Al-Souriya TV (1080p)
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8
-#EXTINF:-1 group-title="Religious",Al-Zahra TV Turkic (720p)
-https://live.al-zahratv.com/live/playlist.m3u8
 #EXTINF:-1 group-title="News",Ala-Too 24 (480p) [Not 24/7]
 https://st2.mediabay.tv/KG_KTRK-Ala-too/playlist.m3u8
 #EXTINF:-1 group-title="Religious",Alabbassia TV (1080p)
@@ -1392,6 +1390,10 @@ http://213.91.179.28:8000/play/a05r
 http://88.212.15.50/live/test_animal_planet_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="Undefined",Animal Planet (Hungary)
 http://88.212.7.14/live/animal_hun/index.m3u8
+#EXTINF:-1 group-title="Documentary",Animal Planet (India) (576p)
+http://45.251.32.131:8096/ANIMAL_PLANET/index.m3u8
+#EXTINF:-1 group-title="Documentary",Animal Planet (India) HD (1080p)
+http://45.251.32.131:8096/ANIMAL_PLANET_HD/index.m3u8
 #EXTINF:-1 group-title="Documentary",Animal Planet (United Kingdom) (720p)
 http://85.237.89.70:9590/uk-s/Animal-Planet-HD/index.m3u8
 #EXTINF:-1 group-title="Documentary",Animal Planet (United States) (720p)
@@ -3598,7 +3600,7 @@ https://183.giatvcdn.com/ssh101/ssh101/canalmulti24/playlist.m3u8
 http://38.250.174.39:8199/play/a03o/index.m3u8
 #EXTINF:-1 group-title="Entertainment",Canal Nets (720p) [Not 24/7]
 https://movil.ejeserver.com/live/nets.m3u8
-#EXTINF:-1 group-title="Undefined",Canal Once (1080p)
+#EXTINF:-1 group-title="Culture;Education",Canal Once (1080p)
 https://vivo.canaloncelive.tv/securepkgr3/oncemexico/playlist.m3u8
 #EXTINF:-1 group-title="General",Canal Once Plus (720p)
 https://5e50264bd6766.streamlock.net/canal11ury/videocanal11ury/playlist.m3u8
@@ -3908,8 +3910,8 @@ https://cbcrclinear-tor.akamaized.net/hls/live/2042760/CBCRCLINEAR_TOR_6/master5
 https://cbcrclinear-tor.akamaized.net/hls/live/2042761/CBCRCLINEAR_TOR_7/master5.m3u8
 #EXTINF:-1 group-title="General",CBC Television CBNT-DT (720p) [Geo-blocked]
 https://cbcrclinear-tor.akamaized.net/hls/live/2042755/CBCRCLINEAR_TOR_1/master5.m3u8
-#EXTINF:-1 group-title="General",CBC Television CBOT-DT (720p) [Geo-blocked]
-https://cbcrclinear-tor.akamaized.net/hls/live/2042762/CBCRCLINEAR_TOR_8/master5.m3u8
+#EXTINF:-1 group-title="General",CBC Television CBOT-DT
+http://204.15.194.229:5004/auto/v5.1
 #EXTINF:-1 group-title="General",CBC Television CBRT-DT (720p) [Geo-blocked]
 https://cbcrclinear-tor.akamaized.net/hls/live/2042763/CBCRCLINEAR_TOR_9/master5.m3u8
 #EXTINF:-1 group-title="General",CBC Television CBUT-DT (720p) [Geo-blocked]
@@ -4616,6 +4618,8 @@ https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m
 https://citynewsregional.akamaized.net/hls/live/1024054/Regional_Live_9/master.m3u8
 #EXTINF:-1 group-title="Legislative",CityTV 20 Santa Monica (360p) [Not 24/7]
 https://cdn3.wowza.com/5/bGZUOHp2TnhudnM2/santamonica/G0039_002/playlist.m3u8
+#EXTINF:-1 group-title="General",Citytv
+http://204.15.194.229:5004/auto/v57.1
 #EXTINF:-1 group-title="General",Citytv Bogota (1080p)
 http://138.121.15.230:9002/CITY-TV/index.m3u8
 #EXTINF:-1 group-title="General",CityTV Lakewood (720p)
@@ -4864,8 +4868,8 @@ https://5eac7b031d945.streamlock.net/COLOSAL/COLOSAL/playlist.m3u8
 https://cdn.streamnet.pro/columnatv/live/playlist.m3u8
 #EXTINF:-1 group-title="General",COM Brasil (720p)
 https://dfr80qz435crc.cloudfront.net/EFGH/Amagi/NewCo/New_Brasil_BR/New_Brasil.m3u8
-#EXTINF:-1 group-title="Sports",Combate (720p)
-http://143.14.134.107/167/index.m3u8
+#EXTINF:-1 group-title="Sports",Combate (1080p)
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=960
 #EXTINF:-1 group-title="Comedy",Comedia a lo bestia de Pluto TV
 https://jmp2.uk/plu-68de3db35fc0afe85de0b843.m3u8
 #EXTINF:-1 group-title="Comedy",Comedy Central (France) (720p)
@@ -5644,6 +5648,8 @@ http://85.237.89.159:3342/ar-s/Discovery-HD/index.m3u8
 http://antm.dynu.net:14285/rtp/232.84.1.47:8262
 #EXTINF:-1 group-title="Lifestyle",Discovery Home & Health Latin America South
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/39.m3u8
+#EXTINF:-1 group-title="Kids",Discovery Kids (576p)
+http://45.251.32.131:8096/DISCOVERY_KIDS/index.m3u8
 #EXTINF:-1 group-title="Kids",Discovery Kids Latin America (1080p)
 http://181.224.200.5:2277/play/a00o/index.m3u8
 #EXTINF:-1 group-title="Kids",Discovery Kids Latin America Brazil (720p)
@@ -5652,12 +5658,16 @@ https://cdn-1.netplaygo.com.br/DISCOVERY_KIDS/playlist.m3u8
 http://38.224.231.176:8000/play/a01j/index.m3u8
 #EXTINF:-1 group-title="Kids",Discovery Kids Latin America Colombia (1080p)
 http://38.134.250.110:8000/play/a003/index.m3u8
-#EXTINF:-1 group-title="Science",Discovery Science (1080p)
+#EXTINF:-1 group-title="Science",Discovery Science (India) (576p)
+http://45.251.32.131:8096/DISCOVERY_SCIENCE/index.m3u8
+#EXTINF:-1 group-title="Science",Discovery Science (United States) (1080p)
 http://23.237.104.106:8080/USA_SCIENCE/index.m3u8
 #EXTINF:-1 group-title="Science",Discovery Science Latin America (720p)
 http://45.171.64.30:6060/play/a007/index.m3u8
 #EXTINF:-1 group-title="Undefined",Discovery Theater Latin America (1080p)
 http://181.224.200.5:2277/play/a0bj/index.m3u8
+#EXTINF:-1 group-title="Auto",Discovery Turbo (India) (576p)
+http://45.251.32.131:8096/DISCOVERY_TURBO/index.m3u8
 #EXTINF:-1 group-title="Auto",Discovery Turbo (Italy) (1080p)
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8
 #EXTINF:-1 group-title="Auto",Discovery Turbo (United States) (720p)
@@ -8552,18 +8562,10 @@ https://igd-it-runtime.otteravision.com/igd/it/it.m3u8
 https://imagenuniversaltv.net:3771/live/iutvlive.m3u8
 #EXTINF:-1 group-title="Culture",Imai TV (576i)
 https://jalworldiptv.vercel.app/iptv/imaitv/playlist.m3u8
-#EXTINF:-1 group-title="Religious",Imam Hussein TV 2 (1080p)
-http://ar.imamhossaintv.com/live/ih2.m3u8
-#EXTINF:-1 group-title="Religious",Imam Hussein TV 3 (1080p)
-http://en.imamhossaintv.com/live/ih3.m3u8
-#EXTINF:-1 group-title="Religious",Imam Hussein TV 4 (1080p)
-http://ur.imamhossaintv.com/live/ih4.m3u8
 #EXTINF:-1 group-title="Religious",Imam Hussein TV 5 (720p)
 http://live.al-zahratv.com/live/playlist.m3u8
 #EXTINF:-1 group-title="Religious",Imam Hussein TV 6 (1080p)
 http://live.imamhossaintv.com/live/ih6.m3u8
-#EXTINF:-1 group-title="Religious",IMAMHUSSEINTV1 (1080p)
-http://fa.imamhossaintv.com/live/ih1.m3u8
 #EXTINF:-1 group-title="Religious",Iman TV (480p)
 https://live.relentlessinnovations.net:1936/imantv/imantv/playlist.m3u8
 #EXTINF:-1 group-title="General",Imas TV Ciudad Real (1080p) [Not 24/7]
@@ -8736,6 +8738,10 @@ https://jmp2.uk/plu-6683cd2fca74680008772545.m3u8
 http://88.212.15.50/live/test_id_hevc_atktv/playlist.m3u8
 #EXTINF:-1 group-title="Documentary",Investigation Discovery (Hungary)
 http://88.212.7.14/live/id_hun/index.m3u8
+#EXTINF:-1 group-title="Documentary",Investigation Discovery (India) (576p)
+http://45.251.32.131:8096/INVESTIGATION_DISCOVERY/index.m3u8
+#EXTINF:-1 group-title="Documentary",Investigation Discovery (India) HD (1080p)
+http://45.251.32.131:8096/INVESTIGATION_DISCOVERY_HD/index.m3u8
 #EXTINF:-1 group-title="Documentary",Investigation Discovery (United States) (1080p) [Geo-blocked]
 http://212.5.144.156:8080/id/index.m3u8
 #EXTINF:-1 group-title="Documentary",Investigation Discovery Latin America (1080p)
@@ -9154,6 +9160,8 @@ http://103.154.3.101:5001/live/961.m3u8
 http://103.154.3.101:5001/live/959.m3u8
 #EXTINF:-1 group-title="Comedy",Just for Laughs Gags (1080p)
 https://streams2.sofast.tv/ptnr-yupptv/title-JUST_FOR_LAUGHS_GAGS_YUPPTV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2790d143-5874-4146-bf91-9063c52b2f15/manifest.m3u8
+#EXTINF:-1 group-title="Religious",JustGospel TV (720p)
+https://tv.justgospelrtv.co.za/hls/stream.m3u8
 #EXTINF:-1 group-title="Entertainment",Justice Central.TV (720p)
 https://a-cdn.klowdtv.com/live2/justicecentral_720p/playlist.m3u8
 #EXTINF:-1 group-title="Legislative",Justicia TV (Mexico) (720p)
@@ -15146,11 +15154,11 @@ http://team-tv.co:81/rai4/index.m3u8
 http://team-tv.co:81/rai5/index.m3u8
 #EXTINF:-1 group-title="Undefined",Rai Gulp (1080p)
 http://5.180.164.197:8080/RAIGULP/index.m3u8
-#EXTINF:-1 group-title="Undefined",Rai Italia (1080p)
+#EXTINF:-1 group-title="General",Rai Italia (1080p)
 https://d3k8wzt41aflvx.cloudfront.net/RAIEU/Live.m3u8
-#EXTINF:-1 group-title="Undefined",Rai Italia North Americas (1080p)
+#EXTINF:-1 group-title="General",Rai Italia North Americas (1080p)
 http://138.59.177.78:9999/play/a0gf/index.m3u8
-#EXTINF:-1 group-title="Undefined",Rai Italia South Americas (1080p)
+#EXTINF:-1 group-title="General",Rai Italia South Americas (1080p)
 https://d3k8wzt41aflvx.cloudfront.net/RAISA/Live.m3u8
 #EXTINF:-1 group-title="Movies",Rai Movie HD (1080p)
 http://team-tv.co:81/raimovie/index.m3u8
@@ -15158,7 +15166,7 @@ http://team-tv.co:81/raimovie/index.m3u8
 https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8
 #EXTINF:-1 group-title="News",Rai News 24 HD (1080p)
 https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8
-#EXTINF:-1 group-title="Undefined",Rai Premium
+#EXTINF:-1 group-title="Entertainment",Rai Premium
 http://95.141.36.9:8080/stream/170/index.m3u8
 #EXTINF:-1 group-title="Undefined",Rai Storia (1080p)
 http://team-tv.co:81/raistoria/index.m3u8
@@ -17308,24 +17316,18 @@ https://dash2.antik.sk/live/test_star_family_atktv/playlist.m3u8
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8
 #EXTINF:-1 group-title="General;News",Star Kentrikis Elladas (1080p)
 https://telmaco-cdn.akamaized.net/starcgr/default/index.m3u8
-#EXTINF:-1 group-title="Series",Star Life
-http://213.91.179.28:8000/play/a0cr
-#EXTINF:-1 group-title="Entertainment",Star Maa HD (720p)
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/chunklist_b2628000.m3u8
-#EXTINF:-1 group-title="Movies",Star Maa Movies HD (720p)
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/chunklist_b2628000.m3u8
-#EXTINF:-1 group-title="Music",Star Plus Televizija (1080p) [Not 24/7]
-https://live.muzickatv.mk/live/StarMusic2.m3u8
-#EXTINF:-1 group-title="Entertainment",Star Pravah HD (720p)
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/chunklist_b1928000.m3u8
-#EXTINF:-1 group-title="Entertainment;Music",STAR RADIO SHOW TV (1080p)
-https://novacasthd.com/hls/straradioshowtv/index.m3u8
 #EXTINF:-1 group-title="Sports",T Sports (1080p)
 https://tvsen5.aynaott.com/TnMn5kZz8aLm/index.m3u8
 #EXTINF:-1 group-title="General",Vokta TV (720p)
 https://vokta.raytahost.com/live/voktatv/index.m3u8
 #EXTINF:-1 group-title="Entertainment",Zee Bangla HD (720p)
 https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeBanglaHD.m3u8
+#EXTINF:-1 group-title="Entertainment",Star Maa HD (720p)
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/chunklist_b2628000.m3u8
+#EXTINF:-1 group-title="Movies",Star Maa Movies HD (720p)
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/chunklist_b2628000.m3u8
+#EXTINF:-1 group-title="Entertainment",Star Pravah HD (720p)
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/chunklist_b1928000.m3u8
 #EXTINF:-1 group-title="Sports",Star Sports Khel (1080p)
 http://103.175.73.12:8080/live/151/151_0.m3u8
 #EXTINF:-1 group-title="Music",Steelbird Music (720p) [Not 24/7]
@@ -18590,7 +18592,7 @@ https://lds-wonder-rakuten.amagi.tv/playlist.m3u8
 https://9a81dd4ee3884d0dbcacafaf0d81327a.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BilliardsTV/playlist.m3u8
 #EXTINF:-1 group-title="Education",World Channel (1080p)
 https://world.lls.pbs.org/index.m3u8
-#EXTINF:-1 group-title="Education",World Channel KOCE-TV
+#EXTINF:-1 group-title="Education",World Channel KOCE-TV (720p)
 https://world.lls.pbs.org/index_720p.m3u8
 #EXTINF:-1 group-title="Education",World Channel WGTV (1080p)
 https://wgtvdt3.lls.pbs.org/wgtvdt3-cmaf-hls.m3u8
@@ -24304,410 +24306,414 @@ https://r.il.cdn-redge.media/livehls/oil/freetv/live/yalduti_songs/live.livx/pla
 http://183.207.249.15/PLTV/4/224/3221225933/index.m3u8
 #EXTINF:-1 group-title="Kids",Yoyo
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/yoyo/live.livx/playlist.m3u8
-#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 4182
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_4182.ts
-#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 4183
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_4183.ts
-#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 4184
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_4184.ts
-#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 4185
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_4185.ts
-#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 4186
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_4186.ts
-#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 4187
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_4187.ts
-#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 4188
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_4188.ts
-#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 4189
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_4189.ts
-#EXTINF:-1 group-title="Playlist",Index 7 18316120
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18316120.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18316121
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18316121.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18316122
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18316122.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18316123
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18316123.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18316124
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18316124.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18316125
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18316125.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 3 11452232
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452232.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452233
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452233.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452234
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452234.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452235
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452235.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452236
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452236.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452237
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452237.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452238
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452238.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452239
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452239.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452240
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452240.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11452241
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11452241.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 4325
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_4325.ts
-#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 4326
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_4326.ts
-#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 4327
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_4327.ts
-#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 4328
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_4328.ts
-#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 4329
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_4329.ts
-#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 4330
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_4330.ts
-#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 4331
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_4331.ts
-#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 4332
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_4332.ts
-#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 132944
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_132944.ts
-#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 132945
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_132945.ts
-#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 132946
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_132946.ts
-#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 132947
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_132947.ts
-#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 132948
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_132948.ts
-#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 132949
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_132949.ts
-#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 132950
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_132950.ts
-#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 132951
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_132951.ts
-#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 4217
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_4217.ts
-#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 4218
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_4218.ts
-#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 4219
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_4219.ts
-#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 4220
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_4220.ts
-#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 4221
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_4221.ts
-#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 4222
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_4222.ts
-#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 4223
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_4223.ts
-#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 4224
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_4224.ts
-#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 4181
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_4181.ts
-#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 4182
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_4182.ts
-#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 4183
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_4183.ts
-#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 4184
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_4184.ts
-#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 4185
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_4185.ts
-#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 4186
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_4186.ts
-#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 4187
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_4187.ts
-#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 4188
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_4188.ts
-#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 4154
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_4154.ts
-#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 4155
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_4155.ts
-#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 4156
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_4156.ts
-#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 4157
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_4157.ts
-#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 4158
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_4158.ts
-#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 4159
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_4159.ts
-#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 4160
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_4160.ts
-#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 4161
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_4161.ts
-#EXTINF:-1 group-title="Playlist",Index 5 65474330
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474330.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474331
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474331.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474332
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474332.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474333
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474333.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474334
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474334.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474335
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474335.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474336
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474336.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474337
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474337.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474338
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474338.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65474339
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65474339.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 18478566
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18478566.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18478567
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18478567.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18478568
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18478568.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18478569
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18478569.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18478570
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18478570.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18478571
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18478571.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18307363
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18307363.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18307364
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18307364.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18307365
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18307365.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18307366
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18307366.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18307367
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18307367.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18307368
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18307368.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 959423
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_959423.ts
-#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 959424
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_959424.ts
-#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 959425
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_959425.ts
-#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 959426
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_959426.ts
-#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 959427
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_959427.ts
-#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 959428
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_959428.ts
-#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 959429
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_959429.ts
-#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 959430
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_959430.ts
+#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 8458
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_8458.ts
+#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 8459
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_8459.ts
+#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 8460
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_8460.ts
+#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 8461
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_8461.ts
+#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 8462
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_8462.ts
+#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 8463
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_8463.ts
+#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 8464
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_8464.ts
+#EXTINF:-1 group-title="Playlist",Media U7Ek5Jdxm B1928000 8465
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-u7ek5jdxm_b1928000_8465.ts
+#EXTINF:-1 group-title="Playlist",Index 7 18318981
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18318981.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18318982
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18318982.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18318983
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18318983.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18318984
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18318984.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18318985
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18318985.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18318986
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18318986.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 3 11455081
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455081.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455082
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455082.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455083
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455083.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455084
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455084.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455085
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455085.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455086
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455086.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455087
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455087.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455088
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455088.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455089
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455089.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11455090
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11455090.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 8601
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_8601.ts
+#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 8602
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_8602.ts
+#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 8603
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_8603.ts
+#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 8604
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_8604.ts
+#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 8605
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_8605.ts
+#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 8606
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_8606.ts
+#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 8607
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_8607.ts
+#EXTINF:-1 group-title="Playlist",Media Uaakh5C4T B1928000 8608
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-uaakh5c4t_b1928000_8608.ts
+#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 137219
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_137219.ts
+#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 137220
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_137220.ts
+#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 137221
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_137221.ts
+#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 137222
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_137222.ts
+#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 137223
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_137223.ts
+#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 137224
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_137224.ts
+#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 137225
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_137225.ts
+#EXTINF:-1 group-title="Playlist",Media Ug1W3Vyi1 B1928000 137226
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-ug1w3vyi1_b1928000_137226.ts
+#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 8494
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_8494.ts
+#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 8495
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_8495.ts
+#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 8496
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_8496.ts
+#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 8497
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_8497.ts
+#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 8498
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_8498.ts
+#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 8499
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_8499.ts
+#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 8500
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_8500.ts
+#EXTINF:-1 group-title="Playlist",Media U9Dtbet43 B2628000 8501
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u9dtbet43_b2628000_8501.ts
+#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 8457
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_8457.ts
+#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 8458
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_8458.ts
+#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 8459
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_8459.ts
+#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 8460
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_8460.ts
+#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 8461
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_8461.ts
+#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 8462
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_8462.ts
+#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 8463
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_8463.ts
+#EXTINF:-1 group-title="Playlist",Media Uv5Wkf1We B2628000 8464
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uv5wkf1we_b2628000_8464.ts
+#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 8430
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_8430.ts
+#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 8431
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_8431.ts
+#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 8432
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_8432.ts
+#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 8433
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_8433.ts
+#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 8434
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_8434.ts
+#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 8435
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_8435.ts
+#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 8436
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_8436.ts
+#EXTINF:-1 group-title="Playlist",Media U7Nqn9X2L B1928000 8437
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u7nqn9x2l_b1928000_8437.ts
+#EXTINF:-1 group-title="Playlist",Index 5 65478606
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478606.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478607
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478607.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478608
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478608.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478609
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478609.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478610
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478610.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478611
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478611.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478612
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478612.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478613
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478613.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478614
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478614.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65478615
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65478615.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 18481438
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18481438.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18481439
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18481439.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18481440
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18481440.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18481441
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18481441.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18481442
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18481442.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18481443
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18481443.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18310244
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18310244.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18310245
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18310245.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18310246
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18310246.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18310247
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18310247.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18310248
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18310248.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18310249
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18310249.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 963698
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_963698.ts
+#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 963699
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_963699.ts
+#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 963700
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_963700.ts
+#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 963701
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_963701.ts
+#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 963702
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_963702.ts
+#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 963703
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_963703.ts
+#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 963704
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_963704.ts
+#EXTINF:-1 group-title="Playlist",Media Uoidb5E6J B1928000 963705
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-uoidb5e6j_b1928000_963705.ts
+#EXTINF:-1 group-title="Playlist",Suryatv Hdr10 In Index Video 1280X720 2000000
+https://d3dt6rg724ecr3.cloudfront.net/SuryaTv/SuryaTV-HDR10-IN-index_video-1280x720-2000000.m3u8
+#EXTINF:-1 group-title="Playlist",Suryatv Hdr10 In Index Video 1920X1080 4000000
+https://d3dt6rg724ecr3.cloudfront.net/SuryaTv/SuryaTV-HDR10-IN-index_video-1920x1080-4000000.m3u8
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212960.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220086.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212961.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220087.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212962.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220088.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212963.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220089.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212964.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220090.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212965.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220091.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212966.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220092.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212967.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220093.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212968.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220094.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/212969.ts
-#EXTINF:-1 group-title="Playlist",13 0 S005445
-http://103.175.73.12:8080/live/13/13_0_s005445.m4s
-#EXTINF:-1 group-title="Playlist",13 0 S005446
-http://103.175.73.12:8080/live/13/13_0_s005446.m4s
-#EXTINF:-1 group-title="Playlist",13 0 S005447
-http://103.175.73.12:8080/live/13/13_0_s005447.m4s
-#EXTINF:-1 group-title="Playlist",143 0 S005443
-http://103.175.73.12:8080/live/143/143_0_s005443.m4s
-#EXTINF:-1 group-title="Playlist",143 0 S005444
-http://103.175.73.12:8080/live/143/143_0_s005444.m4s
-#EXTINF:-1 group-title="Playlist",143 0 S005445
-http://103.175.73.12:8080/live/143/143_0_s005445.m4s
-#EXTINF:-1 group-title="Playlist",15 0 S005429
-http://103.175.73.12:8080/live/15/15_0_s005429.m4s
-#EXTINF:-1 group-title="Playlist",15 0 S005430
-http://103.175.73.12:8080/live/15/15_0_s005430.m4s
-#EXTINF:-1 group-title="Playlist",15 0 S005431
-http://103.175.73.12:8080/live/15/15_0_s005431.m4s
-#EXTINF:-1 group-title="Playlist",151 0 S005444
-http://103.175.73.12:8080/live/151/151_0_s005444.ts
-#EXTINF:-1 group-title="Playlist",151 0 S005445
-http://103.175.73.12:8080/live/151/151_0_s005445.ts
-#EXTINF:-1 group-title="Playlist",151 0 S005446
-http://103.175.73.12:8080/live/151/151_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",155 0 S005441
-http://103.175.73.12:8080/live/155/155_0_s005441.m4s
-#EXTINF:-1 group-title="Playlist",155 0 S005442
-http://103.175.73.12:8080/live/155/155_0_s005442.m4s
-#EXTINF:-1 group-title="Playlist",155 0 S005443
-http://103.175.73.12:8080/live/155/155_0_s005443.m4s
-#EXTINF:-1 group-title="Playlist",157 0 S005441
-http://103.175.73.12:8080/live/157/157_0_s005441.m4s
-#EXTINF:-1 group-title="Playlist",157 0 S005442
-http://103.175.73.12:8080/live/157/157_0_s005442.m4s
-#EXTINF:-1 group-title="Playlist",157 0 S005443
-http://103.175.73.12:8080/live/157/157_0_s005443.m4s
-#EXTINF:-1 group-title="Playlist",158 0 S005441
-http://103.175.73.12:8080/live/158/158_0_s005441.m4s
-#EXTINF:-1 group-title="Playlist",158 0 S005442
-http://103.175.73.12:8080/live/158/158_0_s005442.m4s
-#EXTINF:-1 group-title="Playlist",158 0 S005443
-http://103.175.73.12:8080/live/158/158_0_s005443.m4s
-#EXTINF:-1 group-title="Playlist",159 0 S005442
-http://103.175.73.12:8080/live/159/159_0_s005442.m4s
-#EXTINF:-1 group-title="Playlist",159 0 S005443
-http://103.175.73.12:8080/live/159/159_0_s005443.m4s
-#EXTINF:-1 group-title="Playlist",159 0 S005444
-http://103.175.73.12:8080/live/159/159_0_s005444.m4s
-#EXTINF:-1 group-title="Playlist",18 0 S005444
-http://103.175.73.12:8080/live/18/18_0_s005444.ts
-#EXTINF:-1 group-title="Playlist",18 0 S005445
-http://103.175.73.12:8080/live/18/18_0_s005445.ts
-#EXTINF:-1 group-title="Playlist",18 0 S005446
-http://103.175.73.12:8080/live/18/18_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",19 0 S005444
-http://103.175.73.12:8080/live/19/19_0_s005444.ts
-#EXTINF:-1 group-title="Playlist",19 0 S005445
-http://103.175.73.12:8080/live/19/19_0_s005445.ts
-#EXTINF:-1 group-title="Playlist",19 0 S005446
-http://103.175.73.12:8080/live/19/19_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",197 0 S005419
-http://103.175.73.12:8080/live/197/197_0_s005419.m4s
-#EXTINF:-1 group-title="Playlist",197 0 S005420
-http://103.175.73.12:8080/live/197/197_0_s005420.m4s
-#EXTINF:-1 group-title="Playlist",197 0 S005421
-http://103.175.73.12:8080/live/197/197_0_s005421.m4s
-#EXTINF:-1 group-title="Playlist",198 0 S005420
-http://103.175.73.12:8080/live/198/198_0_s005420.m4s
-#EXTINF:-1 group-title="Playlist",198 0 S005421
-http://103.175.73.12:8080/live/198/198_0_s005421.m4s
-#EXTINF:-1 group-title="Playlist",198 0 S005422
-http://103.175.73.12:8080/live/198/198_0_s005422.m4s
-#EXTINF:-1 group-title="Playlist",23 0 S005444
-http://103.175.73.12:8080/live/23/23_0_s005444.ts
-#EXTINF:-1 group-title="Playlist",23 0 S005445
-http://103.175.73.12:8080/live/23/23_0_s005445.ts
-#EXTINF:-1 group-title="Playlist",23 0 S005446
-http://103.175.73.12:8080/live/23/23_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",237 0 S005420
-http://103.175.73.12:8080/live/237/237_0_s005420.m4s
-#EXTINF:-1 group-title="Playlist",237 0 S005421
-http://103.175.73.12:8080/live/237/237_0_s005421.m4s
-#EXTINF:-1 group-title="Playlist",237 0 S005422
-http://103.175.73.12:8080/live/237/237_0_s005422.m4s
-#EXTINF:-1 group-title="Playlist",25 0 S005445
-http://103.175.73.12:8080/live/25/25_0_s005445.ts
-#EXTINF:-1 group-title="Playlist",25 0 S005446
-http://103.175.73.12:8080/live/25/25_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",25 0 S005447
-http://103.175.73.12:8080/live/25/25_0_s005447.ts
-#EXTINF:-1 group-title="Playlist",256 0 S005443
-http://103.175.73.12:8080/live/256/256_0_s005443.m4s
-#EXTINF:-1 group-title="Playlist",256 0 S005444
-http://103.175.73.12:8080/live/256/256_0_s005444.m4s
-#EXTINF:-1 group-title="Playlist",256 0 S005445
-http://103.175.73.12:8080/live/256/256_0_s005445.m4s
-#EXTINF:-1 group-title="Playlist",257 0 S005426
-http://103.175.73.12:8080/live/257/257_0_s005426.m4s
-#EXTINF:-1 group-title="Playlist",257 0 S005427
-http://103.175.73.12:8080/live/257/257_0_s005427.m4s
-#EXTINF:-1 group-title="Playlist",257 0 S005428
-http://103.175.73.12:8080/live/257/257_0_s005428.m4s
-#EXTINF:-1 group-title="Playlist",270 0 S005445
-http://103.175.73.12:8080/live/270/270_0_s005445.ts
-#EXTINF:-1 group-title="Playlist",270 0 S005446
-http://103.175.73.12:8080/live/270/270_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",270 0 S005447
-http://103.175.73.12:8080/live/270/270_0_s005447.ts
-#EXTINF:-1 group-title="Playlist",271 0 S005426
-http://103.175.73.12:8080/live/271/271_0_s005426.m4s
-#EXTINF:-1 group-title="Playlist",271 0 S005427
-http://103.175.73.12:8080/live/271/271_0_s005427.m4s
-#EXTINF:-1 group-title="Playlist",271 0 S005428
-http://103.175.73.12:8080/live/271/271_0_s005428.m4s
-#EXTINF:-1 group-title="Playlist",274 0 S005446
-http://103.175.73.12:8080/live/274/274_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",274 0 S005447
-http://103.175.73.12:8080/live/274/274_0_s005447.ts
-#EXTINF:-1 group-title="Playlist",274 0 S005448
-http://103.175.73.12:8080/live/274/274_0_s005448.ts
-#EXTINF:-1 group-title="Playlist",29 0 S005446
-http://103.175.73.12:8080/live/29/29_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",29 0 S005447
-http://103.175.73.12:8080/live/29/29_0_s005447.ts
-#EXTINF:-1 group-title="Playlist",29 0 S005448
-http://103.175.73.12:8080/live/29/29_0_s005448.ts
-#EXTINF:-1 group-title="Playlist",318 0 S005444
-http://103.175.73.12:8080/live/318/318_0_s005444.m4s
-#EXTINF:-1 group-title="Playlist",318 0 S005445
-http://103.175.73.12:8080/live/318/318_0_s005445.m4s
-#EXTINF:-1 group-title="Playlist",318 0 S005446
-http://103.175.73.12:8080/live/318/318_0_s005446.m4s
-#EXTINF:-1 group-title="Playlist",345 0 S005444
-http://103.175.73.12:8080/live/345/345_0_s005444.m4s
-#EXTINF:-1 group-title="Playlist",345 0 S005445
-http://103.175.73.12:8080/live/345/345_0_s005445.m4s
-#EXTINF:-1 group-title="Playlist",345 0 S005446
-http://103.175.73.12:8080/live/345/345_0_s005446.m4s
-#EXTINF:-1 group-title="Playlist",378 0 S005422
-http://103.175.73.12:8080/live/378/378_0_s005422.m4s
-#EXTINF:-1 group-title="Playlist",378 0 S005423
-http://103.175.73.12:8080/live/378/378_0_s005423.m4s
-#EXTINF:-1 group-title="Playlist",378 0 S005424
-http://103.175.73.12:8080/live/378/378_0_s005424.m4s
-#EXTINF:-1 group-title="Playlist",379 0 S005422
-http://103.175.73.12:8080/live/379/379_0_s005422.m4s
-#EXTINF:-1 group-title="Playlist",379 0 S005423
-http://103.175.73.12:8080/live/379/379_0_s005423.m4s
-#EXTINF:-1 group-title="Playlist",379 0 S005424
-http://103.175.73.12:8080/live/379/379_0_s005424.m4s
-#EXTINF:-1 group-title="Playlist",44 0 S005447
-http://103.175.73.12:8080/live/44/44_0_s005447.ts
-#EXTINF:-1 group-title="Playlist",44 0 S005448
-http://103.175.73.12:8080/live/44/44_0_s005448.ts
-#EXTINF:-1 group-title="Playlist",44 0 S005449
-http://103.175.73.12:8080/live/44/44_0_s005449.ts
-#EXTINF:-1 group-title="Playlist",51 0 S005446
-http://103.175.73.12:8080/live/51/51_0_s005446.ts
-#EXTINF:-1 group-title="Playlist",51 0 S005447
-http://103.175.73.12:8080/live/51/51_0_s005447.ts
-#EXTINF:-1 group-title="Playlist",51 0 S005448
-http://103.175.73.12:8080/live/51/51_0_s005448.ts
-#EXTINF:-1 group-title="Playlist",52 0 S005447
-http://103.175.73.12:8080/live/52/52_0_s005447.ts
-#EXTINF:-1 group-title="Playlist",52 0 S005448
-http://103.175.73.12:8080/live/52/52_0_s005448.ts
-#EXTINF:-1 group-title="Playlist",52 0 S005449
-http://103.175.73.12:8080/live/52/52_0_s005449.ts
-#EXTINF:-1 group-title="Playlist",607 0 S005428
-http://103.175.73.12:8080/live/607/607_0_s005428.m4s
-#EXTINF:-1 group-title="Playlist",607 0 S005429
-http://103.175.73.12:8080/live/607/607_0_s005429.m4s
-#EXTINF:-1 group-title="Playlist",607 0 S005430
-http://103.175.73.12:8080/live/607/607_0_s005430.m4s
-#EXTINF:-1 group-title="Playlist",664 0 S005140
-http://103.175.73.12:8080/live/664/664_0_s005140.m4s
-#EXTINF:-1 group-title="Playlist",664 0 S005141
-http://103.175.73.12:8080/live/664/664_0_s005141.m4s
-#EXTINF:-1 group-title="Playlist",664 0 S005142
-http://103.175.73.12:8080/live/664/664_0_s005142.m4s
-#EXTINF:-1 group-title="Playlist",Snbcinema 1289
-http://103.182.83.246/hls/snbcinema-1289.ts
-#EXTINF:-1 group-title="Playlist",Snbcinema 1290
-http://103.182.83.246/hls/snbcinema-1290.ts
-#EXTINF:-1 group-title="Playlist",Snbcinema 1291
-http://103.182.83.246/hls/snbcinema-1291.ts
-#EXTINF:-1 group-title="Playlist",Snbcinema 1292
-http://103.182.83.246/hls/snbcinema-1292.ts
-#EXTINF:-1 group-title="Playlist",Snbcinema 1293
-http://103.182.83.246/hls/snbcinema-1293.ts
-#EXTINF:-1 group-title="Playlist",Media W54225199 17053
-http://103.190.133.68:1935/news21live/live/media_w54225199_17053.ts
-#EXTINF:-1 group-title="Playlist",Media W54225199 17054
-http://103.190.133.68:1935/news21live/live/media_w54225199_17054.ts
-#EXTINF:-1 group-title="Playlist",Media W54225199 17055
-http://103.190.133.68:1935/news21live/live/media_w54225199_17055.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/220095.ts
+#EXTINF:-1 group-title="Playlist",13 0 S009722
+http://103.175.73.12:8080/live/13/13_0_s009722.m4s
+#EXTINF:-1 group-title="Playlist",13 0 S009723
+http://103.175.73.12:8080/live/13/13_0_s009723.m4s
+#EXTINF:-1 group-title="Playlist",13 0 S009724
+http://103.175.73.12:8080/live/13/13_0_s009724.m4s
+#EXTINF:-1 group-title="Playlist",143 0 S009719
+http://103.175.73.12:8080/live/143/143_0_s009719.m4s
+#EXTINF:-1 group-title="Playlist",143 0 S009720
+http://103.175.73.12:8080/live/143/143_0_s009720.m4s
+#EXTINF:-1 group-title="Playlist",143 0 S009721
+http://103.175.73.12:8080/live/143/143_0_s009721.m4s
+#EXTINF:-1 group-title="Playlist",15 0 S009705
+http://103.175.73.12:8080/live/15/15_0_s009705.m4s
+#EXTINF:-1 group-title="Playlist",15 0 S009706
+http://103.175.73.12:8080/live/15/15_0_s009706.m4s
+#EXTINF:-1 group-title="Playlist",15 0 S009707
+http://103.175.73.12:8080/live/15/15_0_s009707.m4s
+#EXTINF:-1 group-title="Playlist",151 0 S009720
+http://103.175.73.12:8080/live/151/151_0_s009720.ts
+#EXTINF:-1 group-title="Playlist",151 0 S009721
+http://103.175.73.12:8080/live/151/151_0_s009721.ts
+#EXTINF:-1 group-title="Playlist",151 0 S009722
+http://103.175.73.12:8080/live/151/151_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",155 0 S009716
+http://103.175.73.12:8080/live/155/155_0_s009716.m4s
+#EXTINF:-1 group-title="Playlist",155 0 S009717
+http://103.175.73.12:8080/live/155/155_0_s009717.m4s
+#EXTINF:-1 group-title="Playlist",155 0 S009718
+http://103.175.73.12:8080/live/155/155_0_s009718.m4s
+#EXTINF:-1 group-title="Playlist",157 0 S009717
+http://103.175.73.12:8080/live/157/157_0_s009717.m4s
+#EXTINF:-1 group-title="Playlist",157 0 S009718
+http://103.175.73.12:8080/live/157/157_0_s009718.m4s
+#EXTINF:-1 group-title="Playlist",157 0 S009719
+http://103.175.73.12:8080/live/157/157_0_s009719.m4s
+#EXTINF:-1 group-title="Playlist",158 0 S009717
+http://103.175.73.12:8080/live/158/158_0_s009717.m4s
+#EXTINF:-1 group-title="Playlist",158 0 S009718
+http://103.175.73.12:8080/live/158/158_0_s009718.m4s
+#EXTINF:-1 group-title="Playlist",158 0 S009719
+http://103.175.73.12:8080/live/158/158_0_s009719.m4s
+#EXTINF:-1 group-title="Playlist",159 0 S009718
+http://103.175.73.12:8080/live/159/159_0_s009718.m4s
+#EXTINF:-1 group-title="Playlist",159 0 S009719
+http://103.175.73.12:8080/live/159/159_0_s009719.m4s
+#EXTINF:-1 group-title="Playlist",159 0 S009720
+http://103.175.73.12:8080/live/159/159_0_s009720.m4s
+#EXTINF:-1 group-title="Playlist",18 0 S009720
+http://103.175.73.12:8080/live/18/18_0_s009720.ts
+#EXTINF:-1 group-title="Playlist",18 0 S009721
+http://103.175.73.12:8080/live/18/18_0_s009721.ts
+#EXTINF:-1 group-title="Playlist",18 0 S009722
+http://103.175.73.12:8080/live/18/18_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",19 0 S009720
+http://103.175.73.12:8080/live/19/19_0_s009720.ts
+#EXTINF:-1 group-title="Playlist",19 0 S009721
+http://103.175.73.12:8080/live/19/19_0_s009721.ts
+#EXTINF:-1 group-title="Playlist",19 0 S009722
+http://103.175.73.12:8080/live/19/19_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",197 0 S009695
+http://103.175.73.12:8080/live/197/197_0_s009695.m4s
+#EXTINF:-1 group-title="Playlist",197 0 S009696
+http://103.175.73.12:8080/live/197/197_0_s009696.m4s
+#EXTINF:-1 group-title="Playlist",197 0 S009697
+http://103.175.73.12:8080/live/197/197_0_s009697.m4s
+#EXTINF:-1 group-title="Playlist",198 0 S009696
+http://103.175.73.12:8080/live/198/198_0_s009696.m4s
+#EXTINF:-1 group-title="Playlist",198 0 S009697
+http://103.175.73.12:8080/live/198/198_0_s009697.m4s
+#EXTINF:-1 group-title="Playlist",198 0 S009698
+http://103.175.73.12:8080/live/198/198_0_s009698.m4s
+#EXTINF:-1 group-title="Playlist",23 0 S009721
+http://103.175.73.12:8080/live/23/23_0_s009721.ts
+#EXTINF:-1 group-title="Playlist",23 0 S009722
+http://103.175.73.12:8080/live/23/23_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",23 0 S009723
+http://103.175.73.12:8080/live/23/23_0_s009723.ts
+#EXTINF:-1 group-title="Playlist",237 0 S009696
+http://103.175.73.12:8080/live/237/237_0_s009696.m4s
+#EXTINF:-1 group-title="Playlist",237 0 S009697
+http://103.175.73.12:8080/live/237/237_0_s009697.m4s
+#EXTINF:-1 group-title="Playlist",237 0 S009698
+http://103.175.73.12:8080/live/237/237_0_s009698.m4s
+#EXTINF:-1 group-title="Playlist",25 0 S009721
+http://103.175.73.12:8080/live/25/25_0_s009721.ts
+#EXTINF:-1 group-title="Playlist",25 0 S009722
+http://103.175.73.12:8080/live/25/25_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",25 0 S009723
+http://103.175.73.12:8080/live/25/25_0_s009723.ts
+#EXTINF:-1 group-title="Playlist",256 0 S009719
+http://103.175.73.12:8080/live/256/256_0_s009719.m4s
+#EXTINF:-1 group-title="Playlist",256 0 S009720
+http://103.175.73.12:8080/live/256/256_0_s009720.m4s
+#EXTINF:-1 group-title="Playlist",256 0 S009721
+http://103.175.73.12:8080/live/256/256_0_s009721.m4s
+#EXTINF:-1 group-title="Playlist",257 0 S009702
+http://103.175.73.12:8080/live/257/257_0_s009702.m4s
+#EXTINF:-1 group-title="Playlist",257 0 S009703
+http://103.175.73.12:8080/live/257/257_0_s009703.m4s
+#EXTINF:-1 group-title="Playlist",257 0 S009704
+http://103.175.73.12:8080/live/257/257_0_s009704.m4s
+#EXTINF:-1 group-title="Playlist",270 0 S009721
+http://103.175.73.12:8080/live/270/270_0_s009721.ts
+#EXTINF:-1 group-title="Playlist",270 0 S009722
+http://103.175.73.12:8080/live/270/270_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",270 0 S009723
+http://103.175.73.12:8080/live/270/270_0_s009723.ts
+#EXTINF:-1 group-title="Playlist",271 0 S009703
+http://103.175.73.12:8080/live/271/271_0_s009703.m4s
+#EXTINF:-1 group-title="Playlist",271 0 S009704
+http://103.175.73.12:8080/live/271/271_0_s009704.m4s
+#EXTINF:-1 group-title="Playlist",271 0 S009705
+http://103.175.73.12:8080/live/271/271_0_s009705.m4s
+#EXTINF:-1 group-title="Playlist",274 0 S009722
+http://103.175.73.12:8080/live/274/274_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",274 0 S009723
+http://103.175.73.12:8080/live/274/274_0_s009723.ts
+#EXTINF:-1 group-title="Playlist",274 0 S009724
+http://103.175.73.12:8080/live/274/274_0_s009724.ts
+#EXTINF:-1 group-title="Playlist",29 0 S009722
+http://103.175.73.12:8080/live/29/29_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",29 0 S009723
+http://103.175.73.12:8080/live/29/29_0_s009723.ts
+#EXTINF:-1 group-title="Playlist",29 0 S009724
+http://103.175.73.12:8080/live/29/29_0_s009724.ts
+#EXTINF:-1 group-title="Playlist",318 0 S009720
+http://103.175.73.12:8080/live/318/318_0_s009720.m4s
+#EXTINF:-1 group-title="Playlist",318 0 S009721
+http://103.175.73.12:8080/live/318/318_0_s009721.m4s
+#EXTINF:-1 group-title="Playlist",318 0 S009722
+http://103.175.73.12:8080/live/318/318_0_s009722.m4s
+#EXTINF:-1 group-title="Playlist",345 0 S009720
+http://103.175.73.12:8080/live/345/345_0_s009720.m4s
+#EXTINF:-1 group-title="Playlist",345 0 S009721
+http://103.175.73.12:8080/live/345/345_0_s009721.m4s
+#EXTINF:-1 group-title="Playlist",345 0 S009722
+http://103.175.73.12:8080/live/345/345_0_s009722.m4s
+#EXTINF:-1 group-title="Playlist",378 0 S009698
+http://103.175.73.12:8080/live/378/378_0_s009698.m4s
+#EXTINF:-1 group-title="Playlist",378 0 S009699
+http://103.175.73.12:8080/live/378/378_0_s009699.m4s
+#EXTINF:-1 group-title="Playlist",378 0 S009700
+http://103.175.73.12:8080/live/378/378_0_s009700.m4s
+#EXTINF:-1 group-title="Playlist",379 0 S009698
+http://103.175.73.12:8080/live/379/379_0_s009698.m4s
+#EXTINF:-1 group-title="Playlist",379 0 S009699
+http://103.175.73.12:8080/live/379/379_0_s009699.m4s
+#EXTINF:-1 group-title="Playlist",379 0 S009700
+http://103.175.73.12:8080/live/379/379_0_s009700.m4s
+#EXTINF:-1 group-title="Playlist",44 0 S009723
+http://103.175.73.12:8080/live/44/44_0_s009723.ts
+#EXTINF:-1 group-title="Playlist",44 0 S009724
+http://103.175.73.12:8080/live/44/44_0_s009724.ts
+#EXTINF:-1 group-title="Playlist",44 0 S009725
+http://103.175.73.12:8080/live/44/44_0_s009725.ts
+#EXTINF:-1 group-title="Playlist",51 0 S009722
+http://103.175.73.12:8080/live/51/51_0_s009722.ts
+#EXTINF:-1 group-title="Playlist",51 0 S009723
+http://103.175.73.12:8080/live/51/51_0_s009723.ts
+#EXTINF:-1 group-title="Playlist",51 0 S009724
+http://103.175.73.12:8080/live/51/51_0_s009724.ts
+#EXTINF:-1 group-title="Playlist",52 0 S009723
+http://103.175.73.12:8080/live/52/52_0_s009723.ts
+#EXTINF:-1 group-title="Playlist",52 0 S009724
+http://103.175.73.12:8080/live/52/52_0_s009724.ts
+#EXTINF:-1 group-title="Playlist",52 0 S009725
+http://103.175.73.12:8080/live/52/52_0_s009725.ts
+#EXTINF:-1 group-title="Playlist",607 0 S009703
+http://103.175.73.12:8080/live/607/607_0_s009703.m4s
+#EXTINF:-1 group-title="Playlist",607 0 S009704
+http://103.175.73.12:8080/live/607/607_0_s009704.m4s
+#EXTINF:-1 group-title="Playlist",607 0 S009705
+http://103.175.73.12:8080/live/607/607_0_s009705.m4s
+#EXTINF:-1 group-title="Playlist",664 0 S009416
+http://103.175.73.12:8080/live/664/664_0_s009416.m4s
+#EXTINF:-1 group-title="Playlist",664 0 S009417
+http://103.175.73.12:8080/live/664/664_0_s009417.m4s
+#EXTINF:-1 group-title="Playlist",664 0 S009418
+http://103.175.73.12:8080/live/664/664_0_s009418.m4s
+#EXTINF:-1 group-title="Playlist",Snbcinema 1177
+http://103.182.83.246/hls/snbcinema-1177.ts
+#EXTINF:-1 group-title="Playlist",Snbcinema 1178
+http://103.182.83.246/hls/snbcinema-1178.ts
+#EXTINF:-1 group-title="Playlist",Snbcinema 1179
+http://103.182.83.246/hls/snbcinema-1179.ts
+#EXTINF:-1 group-title="Playlist",Snbcinema 1180
+http://103.182.83.246/hls/snbcinema-1180.ts
+#EXTINF:-1 group-title="Playlist",Snbcinema 1181
+http://103.182.83.246/hls/snbcinema-1181.ts
+#EXTINF:-1 group-title="Playlist",Media W54225199 18762
+http://103.190.133.68:1935/news21live/live/media_w54225199_18762.ts
+#EXTINF:-1 group-title="Playlist",Media W54225199 18763
+http://103.190.133.68:1935/news21live/live/media_w54225199_18763.ts
+#EXTINF:-1 group-title="Playlist",Media W54225199 18764
+http://103.190.133.68:1935/news21live/live/media_w54225199_18764.ts
 #EXTINF:-1 group-title="Direct TS",Schedulemaster
 https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8
 #EXTINF:-1 group-title="Direct TS",Afd2E335B0Ba40Eb9Bdf1096118C6Ede
@@ -29484,6 +29490,8 @@ https://thaipbs-ujxrch.cdn.byteark.com/live/playlist.m3u8
 https://alpha.tv.online.tm/legacyhls/ch001.m3u8
 #EXTINF:-1 group-title="JSON API",Always Funny Videos
 https://linear-12.frequency.stream/mt/vizio/12/hls/master/playlist.m3u8
+#EXTINF:-1 group-title="JSON API",Al-Zahra TV Turkic
+https://live.al-zahratv.com/live/playlist.m3u8
 #EXTINF:-1 group-title="JSON API",Amarin TV
 https://lb1-live-mv.v2h-cdn.com/hls/ffad/vibomi/vibomi.m3u8
 #EXTINF:-1 group-title="JSON API",Amazing Discoveries TV
@@ -30460,6 +30468,8 @@ https://cbcrclinear-tor.akamaized.net/hls/live/2042769/geo_allow_ca/CBCRCLINEAR_
 https://d2ny9lo79ujali.cloudfront.net/CBC_News_International.m3u8
 #EXTINF:-1 group-title="JSON API",CBC News
 https://amg00788-cbc-amg00788c4-xumo-us-3045.playouts.now.amagi.tv/master.m3u8
+#EXTINF:-1 group-title="JSON API",CBC Ottawa (CBOT-DT)
+https://cbcrclinear-tor.akamaized.net/hls/live/2042762/CBCRCLINEAR_TOR_8/master5.m3u8
 #EXTINF:-1 group-title="JSON API",CBeebies HD
 https://vs-cmaf-pushb-uk.live.fastly.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:cbeebies_hd/iptv_hd_abr_v1.mpd
 #EXTINF:-1 group-title="JSON API",CBeebies HD
@@ -30764,8 +30774,8 @@ https://amg00276-amg00276c3-vizio-us-4063.playouts.now.amagi.tv/playlist.m3u8
 https://cnn.livestreaminggroup.info:3132/live/colimdotvlive.m3u8
 #EXTINF:-1 group-title="JSON API",Colosal TV
 http://tv.ticosmedia.com:1935/COLOSAL/COLOSAL/playlist.m3u8
-#EXTINF:-1 group-title="JSON API",Combate Global
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=960
+#EXTINF:-1 group-title="JSON API",Combate
+http://143.14.134.107/167/index.m3u8
 #EXTINF:-1 group-title="JSON API",Comedy Central Latin America
 http://190.93.224.42/COMEDY-CENTRAL/index.m3u8
 #EXTINF:-1 group-title="JSON API",Comedy Central Latin America
@@ -32029,11 +32039,19 @@ http://31.148.48.15/Illusion_plus/index.m3u8
 #EXTINF:-1 group-title="JSON API",Imagen TV+
 https://jmp2.uk/plu-64e35aff6b1fdb0008ea8441.m3u8
 #EXTINF:-1 group-title="JSON API",IMAMHUSSEINTV1
+http://fa.imamhossaintv.com/live/ih1.m3u8
+#EXTINF:-1 group-title="JSON API",IMAMHUSSEINTV1
 https://live.imamhossaintv.com/live/ih1.m3u8
+#EXTINF:-1 group-title="JSON API",Imam Hussein TV 2
+http://ar.imamhossaintv.com/live/ih2.m3u8
 #EXTINF:-1 group-title="JSON API",Imam Hussein TV 2
 https://live.imamhossaintv.com/live/ih2.m3u8
 #EXTINF:-1 group-title="JSON API",Imam Hussein TV 3
+http://en.imamhossaintv.com/live/ih3.m3u8
+#EXTINF:-1 group-title="JSON API",Imam Hussein TV 3
 https://live.imamhossaintv.com/live/ih3.m3u8
+#EXTINF:-1 group-title="JSON API",Imam Hussein TV 4
+http://ur.imamhossaintv.com/live/ih4.m3u8
 #EXTINF:-1 group-title="JSON API",Imam Hussein TV 4
 https://live.imamhossaintv.com/live/ih4.m3u8
 #EXTINF:-1 group-title="JSON API",Inazuma Eleven
@@ -32464,66 +32482,82 @@ https://aajtaklive-amd.akamaized.net/hls/live/2014416-b/aajtak/aajtaklive/live_4
 https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8
 #EXTINF:-1 group-title="JSON API",Chunks
 https://aajtaklive-amd.akamaized.net/hls/live/2014416-b/aajtak/aajtaklive/live_720p/chunks.m3u8
-#EXTINF:-1 group-title="JSON API",Ff10Ee53 9556 4279 A0E7 1Ee4052Eca2C
-https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/ff10ee53-9556-4279-a0e7-1ee4052eca2c/0.m3u8
-#EXTINF:-1 group-title="JSON API",Ff10Ee53 9556 4279 A0E7 1Ee4052Eca2C
-https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/ff10ee53-9556-4279-a0e7-1ee4052eca2c/1.m3u8
-#EXTINF:-1 group-title="JSON API",Ff10Ee53 9556 4279 A0E7 1Ee4052Eca2C
-https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/ff10ee53-9556-4279-a0e7-1ee4052eca2c/2.m3u8
-#EXTINF:-1 group-title="JSON API",F8F48Aec 2A6D 4557 Bcaa D038086204E2
-https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/f8f48aec-2a6d-4557-bcaa-d038086204e2/0.m3u8
-#EXTINF:-1 group-title="JSON API",F8F48Aec 2A6D 4557 Bcaa D038086204E2
-https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/f8f48aec-2a6d-4557-bcaa-d038086204e2/1.m3u8
-#EXTINF:-1 group-title="JSON API",F8F48Aec 2A6D 4557 Bcaa D038086204E2
-https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/f8f48aec-2a6d-4557-bcaa-d038086204e2/2.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg1Ndi1Ntqsinrpbwuioje3Otg0Ntyxntqsimnoyw5Uzwwiojixmtg3Ndi1Mdusim1Hyyi6Imjyb3Dzzxjfmjuzotkwmdmifq
-https://cdn4.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg1NDI1NTQsInRpbWUiOjE3OTg0NTYxNTQsImNoYW5uZWwiOjIxMTg3NDI1MDUsIm1hYyI6ImJyb3dzZXJfMjUzOTkwMDMifQ.Cjy5gUbAidSgijRDPVRpDrwdevfuKPyoGMWYBgG_0eM/index.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg1Ndi1Ntysinrpbwuioje3Otg0Ntyxntysimnoyw5Uzwwiojixmtg3Ndi2Mzisim1Hyyi6Imjyb3Dzzxjfnjcznduwmdeifq
-https://cdn2.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg1NDI1NTYsInRpbWUiOjE3OTg0NTYxNTYsImNoYW5uZWwiOjIxMTg3NDI2MzIsIm1hYyI6ImJyb3dzZXJfNjczNDUwMDEifQ.ZcxLPV5IWqKZlBgOiK6I-bxL-iNjBqn7MLePba1yCpk/index.m3u8
-#EXTINF:-1 group-title="JSON API",9C08Cd91 817F 4690 B883 Dd4B0B3Cb82E
-https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/9c08cd91-817f-4690-b883-dd4b0b3cb82e/0.m3u8
-#EXTINF:-1 group-title="JSON API",9C08Cd91 817F 4690 B883 Dd4B0B3Cb82E
-https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/9c08cd91-817f-4690-b883-dd4b0b3cb82e/1.m3u8
-#EXTINF:-1 group-title="JSON API",9C08Cd91 817F 4690 B883 Dd4B0B3Cb82E
-https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/9c08cd91-817f-4690-b883-dd4b0b3cb82e/2.m3u8
-#EXTINF:-1 group-title="JSON API",02Cd756A 170C 4B87 Bd28 470505B6Fc41
-https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/02cd756a-170c-4b87-bd28-470505b6fc41/0.m3u8
-#EXTINF:-1 group-title="JSON API",02Cd756A 170C 4B87 Bd28 470505B6Fc41
-https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/02cd756a-170c-4b87-bd28-470505b6fc41/1.m3u8
-#EXTINF:-1 group-title="JSON API",02Cd756A 170C 4B87 Bd28 470505B6Fc41
-https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/02cd756a-170c-4b87-bd28-470505b6fc41/2.m3u8
-#EXTINF:-1 group-title="JSON API",Fee5E5B9 3Dff 4D2E Bdf9 D60C0A6E3Ffd
-https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/fee5e5b9-3dff-4d2e-bdf9-d60c0a6e3ffd/0.m3u8
-#EXTINF:-1 group-title="JSON API",Fee5E5B9 3Dff 4D2E Bdf9 D60C0A6E3Ffd
-https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/fee5e5b9-3dff-4d2e-bdf9-d60c0a6e3ffd/1.m3u8
-#EXTINF:-1 group-title="JSON API",Fee5E5B9 3Dff 4D2E Bdf9 D60C0A6E3Ffd
-https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/fee5e5b9-3dff-4d2e-bdf9-d60c0a6e3ffd/2.m3u8
-#EXTINF:-1 group-title="JSON API",31809D16 E633 4Ef5 9Ac9 Db9501C46Aaa
-https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/31809d16-e633-4ef5-9ac9-db9501c46aaa/0.m3u8
-#EXTINF:-1 group-title="JSON API",31809D16 E633 4Ef5 9Ac9 Db9501C46Aaa
-https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/31809d16-e633-4ef5-9ac9-db9501c46aaa/1.m3u8
-#EXTINF:-1 group-title="JSON API",31809D16 E633 4Ef5 9Ac9 Db9501C46Aaa
-https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/31809d16-e633-4ef5-9ac9-db9501c46aaa/2.m3u8
-#EXTINF:-1 group-title="JSON API",8E67D816 D5Fe 45B1 9D49 0C0902Cc8B21
-https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/8e67d816-d5fe-45b1-9d49-0c0902cc8b21/0.m3u8
-#EXTINF:-1 group-title="JSON API",8E67D816 D5Fe 45B1 9D49 0C0902Cc8B21
-https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/8e67d816-d5fe-45b1-9d49-0c0902cc8b21/1.m3u8
-#EXTINF:-1 group-title="JSON API",8E67D816 D5Fe 45B1 9D49 0C0902Cc8B21
-https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/8e67d816-d5fe-45b1-9d49-0c0902cc8b21/2.m3u8
-#EXTINF:-1 group-title="JSON API",608Afae7 B097 4C01 Aedf D50707A391Ce
-https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/608afae7-b097-4c01-aedf-d50707a391ce/0.m3u8
-#EXTINF:-1 group-title="JSON API",608Afae7 B097 4C01 Aedf D50707A391Ce
-https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/608afae7-b097-4c01-aedf-d50707a391ce/1.m3u8
-#EXTINF:-1 group-title="JSON API",608Afae7 B097 4C01 Aedf D50707A391Ce
-https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/608afae7-b097-4c01-aedf-d50707a391ce/2.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg1Ndi1Nzesinrpbwuioje3Otg0Ntyxnzesimnoyw5Uzwwiojixmtg3Ndi1Mzksim1Hyyi6Imjyb3Dzzxjfndqwmja3Mjqifq
-https://cdn4.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg1NDI1NzEsInRpbWUiOjE3OTg0NTYxNzEsImNoYW5uZWwiOjIxMTg3NDI1MzksIm1hYyI6ImJyb3dzZXJfNDQwMjA3MjQifQ.BwCVn5ZJZnxD53vUmDJ6v-UwcMAaJrHV5jMxcyZ1nF8/index.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg1Ndi1Nzmsinrpbwuioje3Otg0Ntyxnzmsimnoyw5Uzwwiojixmtg3Ndi1Otqsim1Hyyi6Imjyb3Dzzxjfmjk3Mzaxmdiifq
-https://cdn6.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg1NDI1NzMsInRpbWUiOjE3OTg0NTYxNzMsImNoYW5uZWwiOjIxMTg3NDI1OTQsIm1hYyI6ImJyb3dzZXJfMjk3MzAxMDIifQ.6WEPo5DTYw5FmZ_ByHeSk875n8x_6L0ZEP6q2l2kZao/index.m3u8
+#EXTINF:-1 group-title="JSON API",081C388B 65Ab 413B A350 7F300Af67716
+https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/081c388b-65ab-413b-a350-7f300af67716/0.m3u8
+#EXTINF:-1 group-title="JSON API",081C388B 65Ab 413B A350 7F300Af67716
+https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/081c388b-65ab-413b-a350-7f300af67716/1.m3u8
+#EXTINF:-1 group-title="JSON API",081C388B 65Ab 413B A350 7F300Af67716
+https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/081c388b-65ab-413b-a350-7f300af67716/2.m3u8
+#EXTINF:-1 group-title="JSON API",5E9Ca44D Eaec 460A Aad1 7De10Ad1945F
+https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/5e9ca44d-eaec-460a-aad1-7de10ad1945f/0.m3u8
+#EXTINF:-1 group-title="JSON API",5E9Ca44D Eaec 460A Aad1 7De10Ad1945F
+https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/5e9ca44d-eaec-460a-aad1-7de10ad1945f/1.m3u8
+#EXTINF:-1 group-title="JSON API",5E9Ca44D Eaec 460A Aad1 7De10Ad1945F
+https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/5e9ca44d-eaec-460a-aad1-7de10ad1945f/2.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg1Ntk2Ntqsinrpbwuioje3Otg0Nzmyntqsimnoyw5Uzwwiojixmtg3Ndi1Mdusim1Hyyi6Imjyb3Dzzxjfnzc3Njg2Mduifq
+https://cdn4.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg1NTk2NTQsInRpbWUiOjE3OTg0NzMyNTQsImNoYW5uZWwiOjIxMTg3NDI1MDUsIm1hYyI6ImJyb3dzZXJfNzc3Njg2MDUifQ.w7A5XFIdrnYekYSf1DD7ylwsP_xvgx8PMLoHCBMXoSc/index.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg1Ntk2Ntusinrpbwuioje3Otg0Nzmyntusimnoyw5Uzwwiojixmtg3Ndi2Mzisim1Hyyi6Imjyb3Dzzxjfmzgxnta2Mjcifq
+https://cdn4.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg1NTk2NTUsInRpbWUiOjE3OTg0NzMyNTUsImNoYW5uZWwiOjIxMTg3NDI2MzIsIm1hYyI6ImJyb3dzZXJfMzgxNTA2MjcifQ.LW4Ye4NY4erNj_7O8BL185wiBfDiTW4Mao4o9e7H-xo/index.m3u8
+#EXTINF:-1 group-title="JSON API",Seg
+https://chunk.tvnow247.today/api/proxy/seg?token=eyJyZWZlcmVyIjoiaHR0cHM6Ly9jaGFvc2RpZS5uZXQvZS8zaHFjenE2MDc5czRzIiwidHMiOjE3OTg0NzMyNTc5MDB9&u=https%3A//643t8a.7odxv0l067ka.net%3A8443/hls/7i3563dzn391d-2054001780.ts
+#EXTINF:-1 group-title="JSON API",Seg
+https://chunk.tvnow247.today/api/proxy/seg?token=eyJyZWZlcmVyIjoiaHR0cHM6Ly9jaGFvc2RpZS5uZXQvZS8zaHFjenE2MDc5czRzIiwidHMiOjE3OTg0NzMyNTc5MDB9&u=https%3A//643t8a.7odxv0l067ka.net%3A8443/hls/7i3563dzn391d-5073902460.ts
+#EXTINF:-1 group-title="JSON API",Seg
+https://chunk.tvnow247.today/api/proxy/seg?token=eyJyZWZlcmVyIjoiaHR0cHM6Ly9jaGFvc2RpZS5uZXQvZS8zaHFjenE2MDc5czRzIiwidHMiOjE3OTg0NzMyNTc5MDB9&u=https%3A//643t8a.7odxv0l067ka.net%3A8443/hls/7i3563dzn391d-2054004750.ts
+#EXTINF:-1 group-title="JSON API",Seg
+https://chunk.tvnow247.today/api/proxy/seg?token=eyJyZWZlcmVyIjoiaHR0cHM6Ly9jaGFvc2RpZS5uZXQvZS8zaHFjenE2MDc5czRzIiwidHMiOjE3OTg0NzMyNTc5MDB9&u=https%3A//643t8a.7odxv0l067ka.net%3A8443/hls/7i3563dzn391d-5073904440.ts
+#EXTINF:-1 group-title="JSON API",Seg
+https://chunk.tvnow247.today/api/proxy/seg?token=eyJyZWZlcmVyIjoiaHR0cHM6Ly9jaGFvc2RpZS5uZXQvZS8zaHFjenE2MDc5czRzIiwidHMiOjE3OTg0NzMyNTc5MDB9&u=https%3A//643t8a.7odxv0l067ka.net%3A8443/hls/7i3563dzn391d-2054006280.ts
+#EXTINF:-1 group-title="JSON API",Seg
+https://chunk.tvnow247.today/api/proxy/seg?token=eyJyZWZlcmVyIjoiaHR0cHM6Ly9jaGFvc2RpZS5uZXQvZS8zaHFjenE2MDc5czRzIiwidHMiOjE3OTg0NzMyNTc5MDB9&u=https%3A//643t8a.7odxv0l067ka.net%3A8443/hls/7i3563dzn391d-5073906330.ts
+#EXTINF:-1 group-title="JSON API",Seg
+https://chunk.tvnow247.today/api/proxy/seg?token=eyJyZWZlcmVyIjoiaHR0cHM6Ly9jaGFvc2RpZS5uZXQvZS8zaHFjenE2MDc5czRzIiwidHMiOjE3OTg0NzMyNTc5MDB9&u=https%3A//643t8a.7odxv0l067ka.net%3A8443/hls/7i3563dzn391d-2054007810.ts
+#EXTINF:-1 group-title="JSON API",1Acfe32A 9569 4C97 9841 B26D06C0038A
+https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/1acfe32a-9569-4c97-9841-b26d06c0038a/0.m3u8
+#EXTINF:-1 group-title="JSON API",1Acfe32A 9569 4C97 9841 B26D06C0038A
+https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/1acfe32a-9569-4c97-9841-b26d06c0038a/1.m3u8
+#EXTINF:-1 group-title="JSON API",1Acfe32A 9569 4C97 9841 B26D06C0038A
+https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/1acfe32a-9569-4c97-9841-b26d06c0038a/2.m3u8
+#EXTINF:-1 group-title="JSON API",6672Dcd6 6028 402C 839E 78C20617Efad
+https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/6672dcd6-6028-402c-839e-78c20617efad/0.m3u8
+#EXTINF:-1 group-title="JSON API",6672Dcd6 6028 402C 839E 78C20617Efad
+https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/6672dcd6-6028-402c-839e-78c20617efad/1.m3u8
+#EXTINF:-1 group-title="JSON API",6672Dcd6 6028 402C 839E 78C20617Efad
+https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/6672dcd6-6028-402c-839e-78c20617efad/2.m3u8
+#EXTINF:-1 group-title="JSON API",4E515Df2 395C 409F A41E Ee7905Dbb2Cb
+https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/4e515df2-395c-409f-a41e-ee7905dbb2cb/0.m3u8
+#EXTINF:-1 group-title="JSON API",4E515Df2 395C 409F A41E Ee7905Dbb2Cb
+https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/4e515df2-395c-409f-a41e-ee7905dbb2cb/1.m3u8
+#EXTINF:-1 group-title="JSON API",4E515Df2 395C 409F A41E Ee7905Dbb2Cb
+https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/4e515df2-395c-409f-a41e-ee7905dbb2cb/2.m3u8
+#EXTINF:-1 group-title="JSON API",6D53A8D8 C365 48Ca 85Fa D93C08830B51
+https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/6d53a8d8-c365-48ca-85fa-d93c08830b51/0.m3u8
+#EXTINF:-1 group-title="JSON API",6D53A8D8 C365 48Ca 85Fa D93C08830B51
+https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/6d53a8d8-c365-48ca-85fa-d93c08830b51/1.m3u8
+#EXTINF:-1 group-title="JSON API",6D53A8D8 C365 48Ca 85Fa D93C08830B51
+https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/6d53a8d8-c365-48ca-85fa-d93c08830b51/2.m3u8
+#EXTINF:-1 group-title="JSON API",21825Be2 2A7E 4C72 8A7B Cead00Bfc1A9
+https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/21825be2-2a7e-4c72-8a7b-cead00bfc1a9/0.m3u8
+#EXTINF:-1 group-title="JSON API",21825Be2 2A7E 4C72 8A7B Cead00Bfc1A9
+https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/21825be2-2a7e-4c72-8a7b-cead00bfc1a9/1.m3u8
+#EXTINF:-1 group-title="JSON API",21825Be2 2A7E 4C72 8A7B Cead00Bfc1A9
+https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/21825be2-2a7e-4c72-8a7b-cead00bfc1a9/2.m3u8
+#EXTINF:-1 group-title="JSON API",B1Cfab53 A34A 4Df1 A9C1 8Db60E23437B
+https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/b1cfab53-a34a-4df1-a9c1-8db60e23437b/0.m3u8
+#EXTINF:-1 group-title="JSON API",B1Cfab53 A34A 4Df1 A9C1 8Db60E23437B
+https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/b1cfab53-a34a-4df1-a9c1-8db60e23437b/1.m3u8
+#EXTINF:-1 group-title="JSON API",B1Cfab53 A34A 4Df1 A9C1 8Db60E23437B
+https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/b1cfab53-a34a-4df1-a9c1-8db60e23437b/2.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg1Ntk2Njysinrpbwuioje3Otg0Nzmynjysimnoyw5Uzwwiojixmtg3Ndi1Mzksim1Hyyi6Imjyb3Dzzxjfmtc3Ntq4Njuifq
+https://cdn6.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg1NTk2NjYsInRpbWUiOjE3OTg0NzMyNjYsImNoYW5uZWwiOjIxMTg3NDI1MzksIm1hYyI6ImJyb3dzZXJfMTc3NTQ4NjUifQ.iulCsslXYby3Frvbrpuu4_WbqVGwf1NOr4L3VxCUC1M/index.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg1Ntk2Njcsinrpbwuioje3Otg0Nzmynjcsimnoyw5Uzwwiojixmtg3Ndi1Otqsim1Hyyi6Imjyb3Dzzxjfnta3Ntg1Mtkifq
+https://cdn2.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg1NTk2NjcsInRpbWUiOjE3OTg0NzMyNjcsImNoYW5uZWwiOjIxMTg3NDI1OTQsIm1hYyI6ImJyb3dzZXJfNTA3NTg1MTkifQ.y9G00SHOMCSl3CIIcAkKvr_1LH-DxX3bE4OG_c0FUXw/index.m3u8
 #EXTINF:-1 group-title="Algérie",Ennahar TV
 http://185.9.2.18/chid_1289/index.m3u8
 #EXTINF:-1 group-title="Andhra Pradesh and Telangana",857 TR9 TV – VOICE OF PEOPLE
 http://103.161.31.77:1935/tr9tv/myStream/playlist.m3u8
+#EXTINF:-1 group-title="Animation;Kids",Plim Plim
+http://200.115.120.1:8000/play/ca091/index.m3u8
 #EXTINF:-1 group-title="Animation;Kids",Solnce
 http://217.114.191.150/Solnce/index.m3u8
 #EXTINF:-1 group-title="Animation;Kids",Tooncast
@@ -32654,6 +32688,8 @@ http://181.78.8.199:8000/play/a0b1/index.m3u8
 http://15.204.246.24:8080/Mega2HD/index.m3u8
 #EXTINF:-1 group-title="Culture",Mega 2
 http://186.33.57.100:8000/play/a2q5/index.m3u8
+#EXTINF:-1 group-title="Culture",USMPTV
+http://187.102.210.46/USMP/index.m3u8
 #EXTINF:-1 group-title="Culture;Education;Entertainment",Manas TV
 http://120.70.60.179:9901/tsfile/live/1001_1.m3u8?authid=0&key=txiptv&playlive=0
 #EXTINF:-1 group-title="Culture;General",TV5 Quebec Canada
@@ -32780,8 +32816,6 @@ http://1.1usd.tv/ch035/mono.m3u8?token=1usdtv_klmnop.v2_KaZnY_S-0gXNHxlA6z-oBcow
 http://1.1usd.tv/ch1292/mono.m3u8?token=1usdtv_klmnop.v2_C4mgDIaXwAOLAX0ZhBTAsst9y8xiZfi83terUmS8fvy5PdeidpEdih9ZJ-b-K6uMnNOAc4dNR6G9-HUJoMLN
 #EXTINF:-1 group-title="General",Dazn Kabel 2 HD
 http://1.1usd.tv/ch1293/mono.m3u8?token=1usdtv_klmnop.v2_QijzGDy04DIEsOfhSpkCTOGBFcYehnuHmvHg8eKcyPOJE7irDb1not1M5t-g3Wn8ySnse_wfCeMddrAxd7mo
-#EXTINF:-1 group-title="General",Disney Channel Latin America (1080p)
-http://45.171.108.253:8888/DISNEY_CHANNEL/index.m3u8
 #EXTINF:-1 group-title="General",EE: Duo 3
 http://1.1usd.tv/ch1281/mono.m3u8?token=1usdtv_klmnop.v2_gI8tjyUWefwh5ij85acT1JjjW7PKT2JJblDhktVXEvS0bUcNC2CIR14YhaS1-C26YuwLvjGaz_lIz8pduUNM
 #EXTINF:-1 group-title="General",EE: Duo 4
@@ -33205,11 +33239,15 @@ http://185.249.173.133:3333/play/a066/index.m3u8
 #EXTINF:-1 group-title="General",Unknown channel
 http://185.249.173.133:3333/play/a06l/index.m3u8
 #EXTINF:-1 group-title="General",Unknown channel
+http://185.249.173.133:3333/play/a07i/index.m3u8
+#EXTINF:-1 group-title="General",Unknown channel
 http://185.249.173.133:3333/play/a07j/index.m3u8
 #EXTINF:-1 group-title="General",Unknown channel
 http://185.249.173.133:3333/play/a07l/index.m3u8
 #EXTINF:-1 group-title="General",Unknown channel
 http://185.249.173.133:3333/play/a08o/index.m3u8
+#EXTINF:-1 group-title="General",Unknown channel
+http://185.249.173.133:3333/play/a08s/index.m3u8
 #EXTINF:-1 group-title="General",Unknown channel
 http://185.249.173.133:3333/play/a08v/index.m3u8
 #EXTINF:-1 group-title="General",Unknown channel
@@ -33490,8 +33528,6 @@ http://190.108.91.206:9050/play/a035/index.m3u8
 https://2nbyjj2by53k-hls-live.5centscdn.com/783_push_403/9dd8b07c957bd058ddcf9fd698c3406b.sdp/playlist.m3u8
 #EXTINF:-1 group-title="International",Sony Movies Latin America
 http://154.12.110.160:8100/play/a03y/index.m3u8
-#EXTINF:-1 group-title="International",TV Duga+ [ ]
-http://135.125.238.20:8080/memfs/6c06b323-a7db-443a-a75f-b745da6ca308.m3u8
 #EXTINF:-1 group-title="International",VIVA Russia
 https://183.giatvcdn.com/ssh101/ssh101/vivarussia/playlist.m3u8
 #EXTINF:-1 group-title="International",VM Latino
@@ -33534,10 +33570,6 @@ http://1.1usd.tv/ch1349/mono.m3u8?token=1usdtv_klmnop.v2_UX3nnl3GPJ7CCkYDENVUY3s
 http://1.1usd.tv/ch1314/mono.m3u8?token=1usdtv_klmnop.v2_wiL65-L3JqB0lGnIWFWQCX4zFTVvCFu57cUMR9IKcrNvgFGd91k-hAJwyBw9dDA2WO7KWBz33M9-ahlvjIHy
 #EXTINF:-1 group-title="Kids",Yosso TV Kids
 http://1.1usd.tv/ch1299/mono.m3u8?token=1usdtv_klmnop.v2_MM_-JEYX94eOWt9vZb58veYiRr-AYs3IgkUiYBknL3tOOIU3lDvIFxfw0XZap8CkuNhfuHEfAKLGRXQlS5sg
-#EXTINF:-1 group-title="Kino TV",amedia1
-http://185.249.173.133:3333/play/a07i/index.m3u8
-#EXTINF:-1 group-title="Kino TV",FilmBox
-http://185.249.173.133:3333/play/a08s/index.m3u8
 #EXTINF:-1 group-title="Kino TV",M Золотая коллекция
 http://178.134.1.158:8081/mosfilm/index.m3u8?token=tva.in.ua
 #EXTINF:-1 group-title="Kino TV",Mosfilm
@@ -33574,8 +33606,6 @@ https://2468da27.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://27c980761ff9437d929e64647afe183a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-eu_TravelXP/playlist.m3u8?ads.amznbrmid&ads.amznregion&ads.amznslots&ads.app_bundle=&ads.app_store_url=rakuten.tv&ads.app_version&ads.brand_name&ads.content_categories=IAB1&ads.content_genre=hobbies%2Coutdoors&ads.content_livestream=0&ads.device_lmt=1&ads.device_make&ads.device_model&ads.device_type=web&ads.device_year&ads.env=prod&ads.extra_eids&ads.gam_correlator&ads.gdpr_consent&ads.ifa_type&ads.inv_partner_domain=rakuten.tv&ads.ip=93.70.169.92&ads.market=it&ads.network_name=RakutenTV&ads.nonce&ads.os_language&ads.placement=1&ads.player_height&ads.player_width&ads.pod_type=playerpage_midroll&ads.ppid&ads.prodq=1&ads.rating=0&ads.rtv_channel_name=travelxp-eng_it&ads.rtv_content_id=223&ads.rtv_content_language=en&ads.rtvid=271861&ads.streaming_id=28ed7a77-e7ce-4ff0-ad39-b7819ffc6122&ads.tivo_devcountry&ads.tivo_devmakedate&ads.tivo_mvpd&ads.tivo_platform&ads.tivo_usid&ads.tivo_uxloc&ads.user_type=visitor&ads.wurl_channel_id=473
 #EXTINF:-1 group-title="Live Sports",Entel Gol+ (1080p)
 http://186.33.57.100:8000/play/a2il/index.m3u8
-#EXTINF:-1 group-title="Live Sports",Turkmenistan Sport
-http://217.174.225.146/legacyhls/ch004_720/index.m3u8
 #EXTINF:-1 group-title="MOVIE 🍿",Bhojopuri Cinema
 http://103.175.73.12:8080/live/646/646_0.m3u8
 #EXTINF:-1 group-title="MOVIE 🍿",Rongeen......50
@@ -33650,8 +33680,6 @@ https://22985209144b4ff78289fbb19f55e93e.mediatailor.us-east-1.amazonaws.com/v1/
 http://1.1usd.tv/ch1394/mono.m3u8?token=1usdtv_klmnop.v2_m72JgeVmNR09j-PMuXi7gr0LooYtTYXumTEOb5wNPg3f15rC5mTK36SFDS9Svc_R8mUnM_76Tu3UxW2Wq_cm
 #EXTINF:-1 group-title="Movies",Universal Cinema (1080p)
 http://168.196.127.137:6001/play/a09b/index.m3u8
-#EXTINF:-1 group-title="Multi-Sport",ESPN 3
-http://181.119.97.124:8080/play/a003/index.m3u8
 #EXTINF:-1 group-title="Music",Digital Fashion
 http://115.187.41.216:8080/hls/digitalfashion/index.m3u8
 #EXTINF:-1 group-title="Music",FI: MTV Urheilu 1 HD
@@ -33668,6 +33696,8 @@ http://1.1usd.tv/ch1305/mono.m3u8?token=1usdtv_klmnop.v2_kqnRRWESxekFyiT_4Mxc6DR
 http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8?PlaylistM3UCL
 #EXTINF:-1 group-title="NICARAGUA",Canal 11
 http://138.117.4.70:8075/channel11/playlist.m3u8
+#EXTINF:-1 group-title="NewTV",纪实科教
+http://120.76.248.139/live/bfgd/4200000113.m3u8
 #EXTINF:-1 group-title="News",AM: FreeNews
 http://1.1usd.tv/ch1470/mono.m3u8?token=1usdtv_klmnop.v2_8_-KLFXYf0EVVuWxW-0RElDjRNRdNtatkHyJUpdVnlBVFCRnL4gHoH-XyBCrE9KQCrsHoIcuUN3M78I1WKfK
 #EXTINF:-1 group-title="News",AM: Tuntunik
@@ -33706,8 +33736,6 @@ http://1.1usd.tv/ch1101/mono.m3u8?token=1usdtv_klmnop.v2_avflZMqBfQA41rJ1asr1-6y
 http://1.1usd.tv/ch1262/mono.m3u8?token=1usdtv_klmnop.v2_nDOE5U3i7Vbs39zmXQIg-f2QPS2otZTsSHvKfzFdz6e0R8EaRZaXFmw2dwZ3aZybsdjDbarwaDvESalJAZ__
 #EXTINF:-1 group-title="News",RIC TV HD
 http://1.1usd.tv/ch121/mono.m3u8?token=1usdtv_klmnop.v2_ynuO1KSsd8nr6mky4u3UWarAKz1_O4yFXBcFTOgp9KQndfuDej75r79drmtLeAYGbU1YPsI3-DWjHrj2HvY
-#EXTINF:-1 group-title="News",RPP TV (1080p)
-http://190.93.224.42/RPP/index.m3u8
 #EXTINF:-1 group-title="News",RT en Espanol (1080p)
 http://168.196.127.137:6001/play/a0a9/index.m3u8
 #EXTINF:-1 group-title="News",Sky High RED S HD
@@ -33804,8 +33832,6 @@ http://103.175.73.12:8080/live/856/856_0.m3u8
 http://115.187.41.216:8080/hls/salambangla/index.m3u8
 #EXTINF:-1 group-title="Review",Blues TV
 https://2-fss-2.streamhoster.com/pl_138/205510-3094608-1/playlist.m3u8
-#EXTINF:-1 group-title="Review",Plim Plim
-http://200.115.120.1:8000/play/ca091/index.m3u8
 #EXTINF:-1 group-title="Review",Travelxp
 https://27c980761ff9437d929e64647afe183a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-eu_TravelXP/playlist.m3u8
 #EXTINF:-1 group-title="Review",Tv Carigso
@@ -33838,6 +33864,8 @@ http://190.117.20.37:8000/play/a08d/index.m3u
 http://190.117.20.37:8000/play/a08d/index.m3u8
 #EXTINF:-1 group-title="Sports",ESPN 2 (United States)
 http://181.176.155.7:8090/play/a1vv/index.m3u8
+#EXTINF:-1 group-title="Sports",ESPN 3
+http://181.119.97.124:8080/play/a003/index.m3u8
 #EXTINF:-1 group-title="Sports",ESPN 7
 http://38.199.5.160:8000/play/a07w/index.m3u8
 #EXTINF:-1 group-title="Sports",ESPN Latin America Mexico
@@ -33912,8 +33940,6 @@ http://1.1usd.tv/ch1109/mono.m3u8?token=1usdtv_klmnop.v2_OtqQQ4jQqOCMrUB9OW661pk
 http://1.1usd.tv/ch1110/mono.m3u8?token=1usdtv_klmnop.v2_xhJZdMg8moBwqcA1bzVBS33qKgvD3x10zWKbeiovXPnuey9hckOgqPoQazIwWO5EYVo8Uw0Ql36vH6A5gYWe
 #EXTINF:-1 group-title="Sports",SE: V Sport Golf HD
 http://1.1usd.tv/ch1111/mono.m3u8?token=1usdtv_klmnop.v2_KxpeOwAwh9EQNO9PnIyHJOJspjOjP-lZ18v2QZ10p9QVOsvytRTDQTIurJ2TGrAEC-bLuOu76I3ch6J8bq8W
-#EXTINF:-1 group-title="Sports",Setanta Sport
-http://217.174.225.146/hls/ch004_720/index.m3u8
 #EXTINF:-1 group-title="Sports",Sky Sport 7 HD
 http://1.1usd.tv/ch1321/mono.m3u8?token=1usdtv_klmnop.v2_2ahABwOC5GL8GuaIKbSerd1cV7G8v7pLnGzMPVzLpNi8sM9obDLQ6x4o3EzaLcocEA0PzBXHr8vrciDdi53V
 #EXTINF:-1 group-title="Sports",Sky Sport 9 HD
@@ -34002,6 +34028,8 @@ http://1.1usd.tv/ch1397/mono.m3u8?token=1usdtv_klmnop.v2_Toj8YfN8PAp2keOayEtnRxO
 http://45.171.64.30:2000/play/a08j/index.m3u8
 #EXTINF:-1 group-title="Sports",TUDN 🇲🇽 Mexico
 http://177.10.184.60:8002/play/a013/index.m3u8
+#EXTINF:-1 group-title="Sports",Turkmenistan Sport
+http://217.174.225.146/legacyhls/ch004_720/index.m3u8
 #EXTINF:-1 group-title="Sports",UA: Setanta Sports Ukraine HD
 http://1.1usd.tv/ch146/mono.m3u8?token=1usdtv_klmnop.v2_ddKBpA_slunMeEpxW43zRSjHDugu3yUE9BQpckHA6SgL0opPVqHv1noaKPWkeaQ-H_c2FctpySYrqkXfUL0
 #EXTINF:-1 group-title="Sports",UK: Sky Sports News HD
@@ -34034,14 +34062,12 @@ http://1.1usd.tv/ch106/mono.m3u8?token=1usdtv_klmnop.v2_HL2HCdcI9QHCxn42jiwoW-cD
 http://194.143.148.28:8080/MCM/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="TEST (VPN)",Region
 http://31.192.249.68:8080/4.m3u8
-#EXTINF:-1 group-title="TEST ⓵",CHD-TV Rock
-http://194.26.229.213/chdtv_rock/index.m3u8
-#EXTINF:-1 group-title="TEST ⓵",TV BRICS
-http://185.23.80.23:8080/TVBRICS/index.m3u8
 #EXTINF:-1 group-title="TEST ⓵",VB Российские сериалы
 https://183.giatvcdn.com/ssh101/ssh101/russerials/playlist.m3u8
 #EXTINF:-1 group-title="TEST ⓵",Время
 http://45.11.139.43:8555/vremya/index.m3u8
+#EXTINF:-1 group-title="TEST ⓵",Закон ТВ
+http://195.189.60.253/zakon_tv_hd/video.m3u8
 #EXTINF:-1 group-title="TEST ⓵",ЗОВ ТВ
 https://183.giatvcdn.com/giatv/giatv-tvzovlivestream/tvzovlivestream/playlist.m3u8
 #EXTINF:-1 group-title="TEST ⓵",ЗОВ ТВ Black
@@ -34110,16 +34136,10 @@ http://185.249.173.133:3333/play/a08y/index.m3u8
 http://185.249.173.133:3333/play/a07w/index.m3u8
 #EXTINF:-1 group-title="Інше",Живи активно HD
 http://185.249.173.133:3333/play/a08l/index.m3u8
-#EXTINF:-1 group-title="Інше",ЗАКОН ТВ+
-http://195.189.60.253/zakon_tv_hd/video.m3u8
 #EXTINF:-1 group-title="Інше",МАСОН ТВ
 http://195.189.60.253/mason_tv_hd/video.m3u8
 #EXTINF:-1 group-title="Інше",НСТВ
 http://185.249.173.133:3333/play/a09r/index.m3u8
-#EXTINF:-1 group-title="Дитячі",СоюзМультфильм
-http://194.26.229.213/souzmultfilm/index.m3u8
-#EXTINF:-1 group-title="Дитячі",Чип и Дейл
-http://194.26.229.213/chip-n-dale-rescue-rangers/index.m3u8
 #EXTINF:-1 group-title="Каналы второго узла",12 канал
 http://217.113.17.129:80/12kanal/index.m3u8
 #EXTINF:-1 group-title="Каналы второго узла",360
@@ -34192,8 +34212,14 @@ http://193.30.239.250:16065/streams/media/kinosemya_720x576/index.m3u8
 http://193.30.239.250:16063/streams/media/russkiy-bestseller_720x576/index.m3u8
 #EXTINF:-1 group-title="Кино и Развлечения",Русский детектив
 http://193.30.239.250:16063/streams/media/russkiy-detektiv_720x576/index.m3u8
+#EXTINF:-1 group-title="Музыка",CHD-TV Rock
+http://194.26.229.213/chdtv_rock/index.m3u8
 #EXTINF:-1 group-title="Музыкальные 🎶",30A MUSIC TV
 https://30a-tv.com/feeds/720p/6.m3u8
+#EXTINF:-1 group-title="Мультфильмы",СоюзМультфильм
+http://194.26.229.213/souzmultfilm/index.m3u8
+#EXTINF:-1 group-title="Мультфильмы",Чип и Дейл
+http://194.26.229.213/chip-n-dale-rescue-rangers/index.m3u8
 #EXTINF:-1 group-title="Новини та розмовні",RTV - Radio Novi Sad 3
 http://212.200.230.50:1935/rns3/treciprogram/livestream/stream.m3u8
 #EXTINF:-1 group-title="Отдельные трансляции",match-strana
@@ -34222,8 +34248,6 @@ http://31.131.141.195:8000/play/a002/index.m3u8
 http://178.134.1.158:8081/TVXXI/index.m3u8?token=test
 #EXTINF:-1 group-title="С сайтов (VPN)",12 канал Омск
 https://12channel.bonus-tv.ru/cdn/12channel/playlist_hdhigh.m3u8
-#EXTINF:-1 group-title="Серіали",Epic Drama HD
-http://195.189.60.253/118/index.m3u8
 #EXTINF:-1 group-title="Серіали",Star Family
 http://185.249.173.133:3333/play/a0a8/index.m3u8
 #EXTINF:-1 group-title="Серіали",viju+ Serial
@@ -34252,10 +34276,10 @@ http://193.30.239.250:16062/streams/media/kamedi_720x576/index.m3u8
 http://193.30.239.250:16062/streams/media/match-planeta_720x576/index.m3u8
 #EXTINF:-1 group-title="Спорт (подписки)",match-premer
 http://193.30.239.250:16062/streams/media/match-premer_720x576/index.m3u8
+#EXTINF:-1 group-title="Спорткомплекс 🏆",Turkmen Sport
+http://217.174.225.146/hls/ch004_720/index.m3u8
 #EXTINF:-1 group-title="Стиль життя",Relaxon
 http://176.122.99.7:7000/ch317/video.m3u8
-#EXTINF:-1 group-title="Стиль життя",ЗЖ
-http://185.57.68.33/40/index.m3u8
 #EXTINF:-1 group-title="Федеральные и Познавательные",dikiy
 http://193.30.239.250:16063/streams/media/dikiy_720x576/index.m3u8
 #EXTINF:-1 group-title="Федеральные и Познавательные",dom-kino-premium-hd
@@ -34296,8 +34320,6 @@ http://173.208.212.130:8181/720p/dsjchd.m3u8
 http://192.151.150.154/live/dsjchd.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV10科教 (1080p)
 http://101.66.194.149:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",CCTV10科教 (1080p)
-http://173.208.234.146/live/cctv10.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV10科教 (1080p) (备用1)
 http://101.66.194.243:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV10科教 (1080p) (备用2)
@@ -34372,8 +34394,6 @@ http://101.66.198.154:9901/tsfile/live/0015_1.m3u8?key=txiptv&playlive=0&authid=
 http://101.66.194.243:9901/tsfile/live/0015_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV15音乐 (576p) (备用3)
 http://101.66.198.104:9901/tsfile/live/0015_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",CCTV16奥林匹克 (1080p)
-http://173.208.234.146/live/cctv16.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV16奥林匹克 (1080p) (备用2)
 http://118.122.144.115:8888/newlive/live/hls/17/live.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV17农业农村 (1080p)
@@ -34390,8 +34410,6 @@ http://101.66.198.56:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=0&authid=0
 http://122.136.195.178:8085/hls/1/index.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV1综合 (1080p) (备用3)
 http://101.66.194.149:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",CCTV1综合 (1080p) (备用3)
-http://218.104.239.114:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV2财经 (1080p)
 http://101.66.194.149:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV2财经 (1080p)
@@ -34414,20 +34432,12 @@ http://101.66.198.56:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=0&authid=0
 http://101.66.194.243:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV3综艺 (576p) (备用3)
 http://112.99.193.34:9901/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",CCTV4K超高清 (备用2)
-http://107.150.60.122/live/cctv4k.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV4K超高清 (备用3)
-http://107.150.60.122/live/cctv4ka.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV4中文国际 (1080p)
 http://112.123.243.37:50085/tsfile/live/0004_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV4中文国际 (576p) (备用1)
 http://112.99.193.34:9901/tsfile/live/1036_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",CCTV4中文国际 (720p)
-http://173.208.234.146/live/cctv4.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV5+体育赛事 (1080p) (备用1)
 http://121.57.88.206:898/hls/18/index.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV5+体育赛事 (1080p) (备用2)
-http://173.208.234.146/live/cctv5p.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV5+体育赛事 (720p) (备用3)
 http://124.228.160.201:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV5体育 (1080p)
@@ -34462,12 +34472,6 @@ http://101.66.195.168:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=0&authid=
 http://122.136.195.178:8085/hls/7/index.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV7国防军事 (1080p) (备用3)
 http://101.66.199.59:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",CCTV8K超高清 (备用1)
-http://107.150.60.122/live/cctv8k.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV8K超高清 (备用2)
-http://198.204.228.26/live/cctv8k.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV8K超高清 (备用3)
-http://104.152.209.49:8181/720p/cctv8k.m3u8
 #EXTINF:-1 group-title="中国大陆",CCTV8电视剧 (1080p)
 http://101.66.198.56:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV8电视剧 (1080p) (备用1)
@@ -34488,52 +34492,6 @@ http://101.66.198.104:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=0&authid=
 http://101.66.194.149:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",CCTV9纪录 (576p) (备用3)
 http://112.99.193.34:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",CCTV9纪录 (720p) (备用2)
-http://173.208.234.146/live/cctv9.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV世界地理 (备用1)
-http://192.151.150.154/live/sjdl.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV世界地理 (备用3)
-http://107.150.60.122/live/sjdl.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV卫生健康 (备用1)
-http://198.204.228.26/live/wsjk.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV卫生健康 (备用2)
-http://192.151.150.154/live/wsjk.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV卫生健康 (备用3)
-http://107.150.60.122/live/wsjk.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV台球 (备用2)
-http://204.12.221.218:8181/3m1080p/ystq.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV台球 (备用3)
-http://192.151.150.154/live/ystq.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV女性时尚 (备用1)
-http://198.204.228.26/live/nxss.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV女性时尚 (备用2)
-http://107.150.60.122/live/nxss.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV女性时尚 (备用3)
-http://192.151.150.154/live/nxss.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV怀旧剧场 (备用3)
-http://107.150.60.122/live/hjjc.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV文化精品 (备用1)
-http://192.151.150.154/live/ysjp.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV文化精品 (备用2)
-http://173.208.212.130:8181/720p/ysjp.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV文化精品 (备用3)
-http://183.11.239.36:808/hls/97/index.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV风云剧场 (备用3)
-http://173.208.212.130:8181/720p/fyjc.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV风云足球 (备用2)
-http://192.151.150.154/live/fyzq.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV风云足球 (备用3)
-http://107.150.60.122/live/fyzq.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV高尔夫·网球 (备用2)
-http://107.150.60.122/live/gefwq.m3u8
-#EXTINF:-1 group-title="中国大陆",CCTV高尔夫·网球 (备用3)
-http://192.151.150.154/live/gefwq.m3u8
-#EXTINF:-1 group-title="中国大陆",CHC家庭影院 (备用1)
-http://198.204.228.26/live/chcjt.m3u8
-#EXTINF:-1 group-title="中国大陆",CHC家庭影院 (备用2)
-http://192.151.150.154/live/chcjt.m3u8
-#EXTINF:-1 group-title="中国大陆",CHC家庭影院 (备用3)
-http://107.150.60.122/live/chcjt.m3u8
 #EXTINF:-1 group-title="中国大陆",东南卫视 (1080p)
 http://101.66.198.154:9901/tsfile/live/0137_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",东南卫视 (1080p) (备用1)
@@ -34550,44 +34508,18 @@ http://112.123.243.37:50085/tsfile/live/0124_1.m3u8?key=txiptv&playlive=0&authid
 http://101.66.198.104:9901/tsfile/live/0018_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",东方卫视 (1080p) (备用1)
 http://222.90.21.30:9901/hls/20/index.m3u8
-#EXTINF:-1 group-title="中国大陆",东方卫视 (1080p) (备用3)
-http://218.104.239.114:9901/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",东方卫视 (576p) (备用1)
 http://124.228.160.201:9901/tsfile/live/1005_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",中国教育电视台2 (备用3)
-http://183.11.239.36:808/hls/78/index.m3u8
-#EXTINF:-1 group-title="中国大陆",云南卫视 (1080p) (备用3)
-http://107.150.60.122/live/ynwshd.m3u8
 #EXTINF:-1 group-title="中国大陆",云南卫视 (576p) (备用3)
 http://112.99.193.34:9901/tsfile/live/0119_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",兵团卫视 (1080p)
-http://198.204.228.26/live/btws.m3u8
-#EXTINF:-1 group-title="中国大陆",内蒙古卫视 (1080p) (备用1)
-http://192.151.150.154/live/nmgws.m3u8
-#EXTINF:-1 group-title="中国大陆",农林卫视 (备用1)
-http://107.150.60.122/live/snnl.m3u8
-#EXTINF:-1 group-title="中国大陆",农林卫视 (备用2)
-http://173.208.212.130:8181/720p/snnl.m3u8
-#EXTINF:-1 group-title="中国大陆",农林卫视 (备用3)
-http://173.208.212.130:8181/1080p/snnl.m3u8
 #EXTINF:-1 group-title="中国大陆",北京卫视 (1080p)
 http://101.66.198.56:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",北京卫视 (1080p) (备用1)
 http://101.66.194.243:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",北京卫视 (1080p) (备用2)
 http://101.66.198.104:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",北京卫视 (1080p) (备用2)
-http://198.204.228.26/live/bjwshd.m3u8
-#EXTINF:-1 group-title="中国大陆",北京卫视 (1080p) (备用3)
-http://107.150.60.122/live/bjwshd.m3u8
 #EXTINF:-1 group-title="中国大陆",北京卫视 (576p) (备用3)
 http://112.99.193.34:9901/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",南方卫视 (备用1)
-http://120.198.95.220:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
-#EXTINF:-1 group-title="中国大陆",南方卫视 (备用2)
-http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
-#EXTINF:-1 group-title="中国大陆",南方卫视 (备用3)
-http://116.77.33.98:44330/tsfile/live/1007_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",吉林卫视 (1080p) (备用3)
 http://219.147.245.238:25480/newlive/live/hls/97/live.m3u8
 #EXTINF:-1 group-title="中国大陆",吉林卫视 (576p) (备用1)
@@ -34604,8 +34536,6 @@ http://101.66.198.104:9901/tsfile/live/0123_1.m3u8?key=txiptv&playlive=0&authid=
 http://101.66.194.149:9901/tsfile/live/0123_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",四川卫视 (576p) (备用3)
 http://120.237.39.10:9901/tsfile/live/1060_1.m3u8?key=txiptv&playlive=1&down=1
-#EXTINF:-1 group-title="中国大陆",大湾区卫视 (备用2)
-http://198.204.228.26/live/gdgj.m3u8
 #EXTINF:-1 group-title="中国大陆",宁夏卫视 (576p) (备用2)
 http://112.99.193.34:9901/tsfile/live/0112_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",宁夏卫视 (576p) (备用3)
@@ -34630,10 +34560,6 @@ http://101.66.199.59:9901/tsfile/live/0131_1.m3u8?key=txiptv&playlive=0&authid=0
 http://101.66.198.56:9901/tsfile/live/0131_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",山东卫视 (576p) (备用3)
 http://112.99.193.34:9901/tsfile/live/0131_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",山西卫视 (1080p) (备用1)
-http://107.150.60.122/live/sxwshd.m3u8
-#EXTINF:-1 group-title="中国大陆",山西卫视 (1080p) (备用2)
-http://198.204.228.26/live/sxwshd.m3u8
 #EXTINF:-1 group-title="中国大陆",山西卫视 (1080p) (备用3)
 http://173.208.212.130:8181/1080p/sxwshd.m3u8
 #EXTINF:-1 group-title="中国大陆",山西卫视 (576p) (备用3)
@@ -34644,10 +34570,6 @@ http://101.66.194.243:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=0&authid=
 http://101.66.198.56:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",广东卫视 (1080p) (备用1)
 http://222.90.21.30:9901/hls/22/index.m3u8
-#EXTINF:-1 group-title="中国大陆",广东卫视 (1080p) (备用2)
-http://107.150.60.122/live/gdwshd.m3u8
-#EXTINF:-1 group-title="中国大陆",广东卫视 (1080p) (备用3)
-http://198.204.228.26/live/gdwshd.m3u8
 #EXTINF:-1 group-title="中国大陆",广东卫视 (576p)
 http://124.228.160.201:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",广东卫视 (576p) (备用1)
@@ -34662,8 +34584,6 @@ http://101.66.195.168:9901/tsfile/live/0113_1.m3u8?key=txiptv&playlive=0&authid=
 http://101.66.198.104:9901/tsfile/live/0113_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",广西卫视 (576p) (备用3)
 http://112.123.243.37:50085/tsfile/live/0137_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",新疆卫视 (1080p)
-http://198.204.228.26/live/xjws.m3u8
 #EXTINF:-1 group-title="中国大陆",新疆卫视 (576p) (备用1)
 http://112.123.243.37:50085/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",新疆卫视 (576p) (备用2)
@@ -34672,8 +34592,6 @@ http://119.62.24.75:50085/tsfile/live/1001_1.m3u8?key=txiptv&playlive=0&authid=0
 http://112.99.193.34:9901/tsfile/live/0110_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",新疆卫视 (576p) (备用3)
 http://113.25.252.226:9901/tsfile/live/1044_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",星空卫视 (备用1)
-http://116.77.33.98:44330/tsfile/live/1012_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",江苏卫视 (1080p)
 http://101.66.198.56:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",江苏卫视 (1080p)
@@ -34692,8 +34610,6 @@ http://101.66.199.59:9901/tsfile/live/0138_1.m3u8?key=txiptv&playlive=0&authid=0
 http://101.66.195.168:9901/tsfile/live/0117_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",河北卫视 (1080p) (备用1)
 http://101.66.194.243:9901/tsfile/live/0117_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",河北卫视 (1080p) (备用3)
-http://218.104.239.114:9901/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",河北卫视 (576p) (备用2)
 http://124.90.45.52:9901/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",河南卫视 (576p) (备用3)
@@ -34730,10 +34646,6 @@ http://101.66.198.154:9901/tsfile/live/0132_1.m3u8?key=txiptv&playlive=0&authid=
 http://101.66.198.56:9901/tsfile/live/0019_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",湖南卫视 (1080p)
 http://124.228.160.215:9901/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",湖南卫视 (1080p) (备用2)
-http://218.104.239.114:9901/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",湖南卫视 (1080p) (备用3)
-http://192.151.150.154/live/hnws4k.m3u8
 #EXTINF:-1 group-title="中国大陆",湖南卫视 (576p) (备用2)
 http://112.99.193.34:9901/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",甘肃卫视 (576p) (备用2)
@@ -34742,24 +34654,16 @@ http://112.123.243.37:50085/tsfile/live/0123_1.m3u8?key=txiptv&playlive=0&authid
 http://113.25.252.226:9901/tsfile/live/1047_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",甘肃卫视 (576p) (备用3)
 http://119.62.24.75:50085/tsfile/live/0131_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",西藏卫视 (1080p) (备用1)
-http://107.150.60.122/live/xzws.m3u8
-#EXTINF:-1 group-title="中国大陆",西藏卫视 (1080p) (备用2)
-http://198.204.228.26/live/xzws.m3u8
 #EXTINF:-1 group-title="中国大陆",西藏卫视 (576p) (备用3)
 http://112.123.243.37:50085/tsfile/live/0141_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",贵州卫视 (1080p)
 http://101.66.198.154:9901/tsfile/live/0120_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",贵州卫视 (1080p)
-http://112.123.243.37:50085/tsfile/live/0130_2.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",贵州卫视 (1080p) (备用1)
 http://101.66.194.243:9901/tsfile/live/0120_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",辽宁卫视 (1080p)
 http://101.66.199.59:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",辽宁卫视 (1080p) (备用1)
 http://101.66.194.243:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="中国大陆",辽宁卫视 (1080p) (备用1)
-http://192.151.150.154/live/lnwshd.m3u8
 #EXTINF:-1 group-title="中国大陆",辽宁卫视 (1080p) (备用2)
 http://101.66.195.168:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",辽宁卫视 (576p) (备用2)
@@ -34776,12 +34680,8 @@ http://124.228.160.201:9901/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid
 http://124.228.160.215:9901/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="中国大陆",金鹰卡通 (576p) (备用1)
 http://112.99.193.34:9901/tsfile/live/1034_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",陕西卫视 (1080p) (备用3)
-http://107.150.60.122/live/snwshd.m3u8
 #EXTINF:-1 group-title="中国大陆",青海卫视 (1080p)
 http://112.27.5.218:9901/tsfile/live/faacts/0140_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="中国大陆",青海卫视 (1080p) (备用1)
-http://192.151.150.154/live/qhws.m3u8
 #EXTINF:-1 group-title="中国大陆",黑龙江卫视 (1080p)
 http://101.66.194.243:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="中国大陆",黑龙江卫视 (1080p)
@@ -34812,10 +34712,10 @@ http://183.62.8.58:50085/tsfile/live/1003_1.m3u8?key=txiptv&playlive=1&authid=0
 http://192.151.150.154/live/gdty.m3u8
 #EXTINF:-1 group-title="体育频道",广东体育
 http://198.204.228.26/live/gdty.m3u8
+#EXTINF:-1 group-title="体育频道",辽宁体育
+http://120.76.248.139/live/bfgd/4200000611.m3u8
 #EXTINF:-1 group-title="儿童频道",优漫卡通
 http://107.150.60.122/live/ymkt.m3u8
-#EXTINF:-1 group-title="儿童频道",优漫卡通
-http://192.151.150.154/live/ymkt.m3u8
 #EXTINF:-1 group-title="儿童频道",优漫卡通
 http://204.12.221.218:8181/3m1080p/ymkt.m3u8
 #EXTINF:-1 group-title="儿童频道",卡酷少儿
@@ -34823,23 +34723,21 @@ http://107.150.60.122/live/btvkk.m3u8
 #EXTINF:-1 group-title="儿童频道",卡酷少儿
 http://112.27.5.218:9901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="儿童频道",卡酷少儿
-http://112.27.5.218:9901/tsfile/live/faacts/1035_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="儿童频道",卡酷少儿
-http://120.198.86.186:9901/tsfile/live/1054_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="儿童频道",卡酷少儿
 http://173.208.212.130:8181/1080p/btvkk.m3u8
 #EXTINF:-1 group-title="儿童频道",卡酷少儿
 http://173.208.212.130:8181/720p/btvkk.m3u8
 #EXTINF:-1 group-title="儿童频道",卡酷少儿
+http://192.151.150.154/live/btvkk.m3u8
+#EXTINF:-1 group-title="儿童频道",卡酷少儿
 http://198.204.228.26/live/btvkk.m3u8
-#EXTINF:-1 group-title="儿童频道",哈哈炫动
-http://107.150.60.122/live/xdkthd.m3u8
-#EXTINF:-1 group-title="儿童频道",哈哈炫动
-http://120.238.84.45:9901/tsfile/live/1037_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="儿童频道",哈哈炫动
 http://173.208.212.130:8181/720p/xdkthd.m3u8
 #EXTINF:-1 group-title="儿童频道",哈哈炫动
 http://192.151.150.154/live/xdkthd.m3u8
+#EXTINF:-1 group-title="儿童频道",哈哈炫动
+http://107.150.60.122/live/xdkthd.m3u8
+#EXTINF:-1 group-title="儿童频道",哈哈炫动
+http://120.238.84.45:9901/tsfile/live/1037_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="儿童频道",嘉佳卡通
 http://107.150.60.122/live/gdjjkt.m3u8
 #EXTINF:-1 group-title="儿童频道",嘉佳卡通
@@ -34855,6 +34753,8 @@ http://198.204.228.26/live/gdjjkt.m3u8
 #EXTINF:-1 group-title="儿童频道",浙江少儿
 http://124.90.45.52:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="儿童频道",金鹰卡通
+http://112.27.5.218:9901/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="儿童频道",金鹰卡通
 http://118.122.144.115:8888/newlive/live/hls/40/live.m3u8
 #EXTINF:-1 group-title="儿童频道",金鹰卡通
 http://120.198.86.186:9901/tsfile/live/1055_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -34866,26 +34766,24 @@ http://120.238.84.45:9901/tsfile/live/1036_1.m3u8?key=txiptv&playlive=1&authid=0
 http://124.90.45.52:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="儿童频道",金鹰卡通
 http://183.11.239.36:808/hls/69/index.m3u8
-#EXTINF:-1 group-title="其他频道",CETV-1
-http://120.76.248.139/live/bfgd/4200000135.m3u8
-#EXTINF:-1 group-title="其他频道",CHC动作电影
-http://107.150.60.122/live/chcdz.m3u8
+#EXTINF:-1 group-title="其他频道",Xinjiang TV 8
+http://120.70.60.179:9901/tsfile/live/1002_1.m3u8?authid=0&key=txiptv&playlive=1
 #EXTINF:-1 group-title="其他频道",四海钓鱼
 http://120.76.248.139/live/bfgd/4200000229.m3u8
 #EXTINF:-1 group-title="其他频道",广西国际
 http://107.150.60.122/live/gxgj.m3u8
 #EXTINF:-1 group-title="其他频道",广西国际
 http://192.151.150.154/live/gxgj.m3u8
-#EXTINF:-1 group-title="其他频道",广西新闻
-http://107.150.60.122/live/gxxw.m3u8
-#EXTINF:-1 group-title="其他频道",广西新闻
-http://192.151.150.154/live/gxxw.m3u8
-#EXTINF:-1 group-title="其他频道",江津新闻
-http://222.179.155.21:1935/ch1.m3u8?zzhongqd
+#EXTINF:-1 group-title="其他频道",广西国际
+http://198.204.228.26/live/gxgj.m3u8
+#EXTINF:-1 group-title="其他频道",水浒传
+http://173.208.234.146/live/vlshz.m3u8
+#EXTINF:-1 group-title="其他频道",西游记
+http://173.208.234.146/live/vlxyj.m3u8
+#EXTINF:-1 group-title="其他频道",闯关东
+http://173.208.234.146/live/lbchuangguandong.m3u8
 #EXTINF:-1 group-title="内地频道",Xinjiang TV 5
 http://120.70.60.179:9901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="内地频道",Xinjiang TV 8
-http://120.70.60.179:9901/tsfile/live/1002_1.m3u8?authid=0&key=txiptv&playlive=1
 #EXTINF:-1 group-title="北京频道",北京新闻
 http://107.150.60.122/live/btv9.m3u8
 #EXTINF:-1 group-title="北京频道",北京新闻
@@ -34918,8 +34816,6 @@ http://119.39.9.8:9901/tsfile/live/0139_1.m3u8?key=txiptv&playlive=0&authid=0
 http://120.238.94.82:9901/tsfile/live/1065_1.m3u8
 #EXTINF:-1 group-title="卫视",湖北卫视 备用
 http://112.27.5.218:9901/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="卫视",甘肃卫视
-http://218.13.170.98:9901/tsfile/live/0141_1.m3u8
 #EXTINF:-1 group-title="卫视",西藏卫视
 http://120.198.86.186:9901/tsfile/live/1089_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视",辽宁卫视
@@ -34929,6 +34825,8 @@ http://119.39.9.8:9901/tsfile/live/0142_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="卫视",黑龙江卫视 备用
 http://101.66.195.168:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="卫视频道",三沙卫视
+http://107.150.60.122/live/ssws.m3u8
+#EXTINF:-1 group-title="卫视频道",三沙卫视
 http://183.11.239.36:808/hls/76/index.m3u8
 #EXTINF:-1 group-title="卫视频道",三沙卫视
 http://192.151.150.154/live/ssws.m3u8
@@ -34936,8 +34834,6 @@ http://192.151.150.154/live/ssws.m3u8
 http://198.204.228.26/live/ssws.m3u8
 #EXTINF:-1 group-title="卫视频道",东南卫视
 http://107.150.60.122/live/dnwshd.m3u8
-#EXTINF:-1 group-title="卫视频道",东南卫视
-http://120.238.84.45:9901/tsfile/live/1065_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",东南卫视
 http://120.76.248.139/live/bfgd/4200000483.m3u8
 #EXTINF:-1 group-title="卫视频道",东南卫视
@@ -34948,6 +34844,8 @@ http://173.208.212.130:8181/720p/dnwshd.m3u8
 http://192.151.150.154/live/dnwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",东南卫视
 http://198.204.228.26/live/dnwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",东南卫视
+http://120.238.84.45:9901/tsfile/live/1065_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",东方卫视
 http://107.150.60.122/live/dfws4k.m3u8
 #EXTINF:-1 group-title="卫视频道",东方卫视
@@ -34968,6 +34866,10 @@ http://192.151.150.154/live/dfwshd.m3u8
 http://192.187.124.34:81/live/dfws4k.m3u8
 #EXTINF:-1 group-title="卫视频道",东方卫视
 http://198.204.228.26/live/dfwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",东方卫视
+http://218.104.239.114:9901/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="卫视频道",云南卫视
+http://107.150.60.122/live/ynwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",云南卫视
 http://120.76.248.139/live/bfgd/4200000482.m3u8
 #EXTINF:-1 group-title="卫视频道",云南卫视
@@ -34979,11 +34881,15 @@ http://192.151.150.154/live/ynwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",兵团卫视
 http://107.150.60.122/live/btws.m3u8
 #EXTINF:-1 group-title="卫视频道",兵团卫视
+http://120.238.84.45:9901/tsfile/live/1080_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="卫视频道",兵团卫视
 http://120.76.248.139/live/bfgd/4200000124.m3u8
 #EXTINF:-1 group-title="卫视频道",兵团卫视
 http://183.11.239.36:808/hls/7/index.m3u8
 #EXTINF:-1 group-title="卫视频道",兵团卫视
 http://192.151.150.154/live/btws.m3u8
+#EXTINF:-1 group-title="卫视频道",兵团卫视
+http://198.204.228.26/live/btws.m3u8
 #EXTINF:-1 group-title="卫视频道",内蒙古卫视
 http://107.150.60.122/live/nmgws.m3u8
 #EXTINF:-1 group-title="卫视频道",内蒙古卫视
@@ -34993,15 +34899,25 @@ http://120.76.248.139/live/bfgd/4200000110.m3u8
 #EXTINF:-1 group-title="卫视频道",内蒙古卫视
 http://183.11.239.36:808/hls/60/index.m3u8
 #EXTINF:-1 group-title="卫视频道",内蒙古卫视
+http://192.151.150.154/live/nmgws.m3u8
+#EXTINF:-1 group-title="卫视频道",内蒙古卫视
 http://198.204.228.26/live/nmgws.m3u8
 #EXTINF:-1 group-title="卫视频道",农林卫视
+http://107.150.60.122/live/snnl.m3u8
+#EXTINF:-1 group-title="卫视频道",农林卫视
 http://120.76.248.139/live/bfgd/4200000122.m3u8
+#EXTINF:-1 group-title="卫视频道",农林卫视
+http://173.208.212.130:8181/1080p/snnl.m3u8
+#EXTINF:-1 group-title="卫视频道",农林卫视
+http://173.208.212.130:8181/720p/snnl.m3u8
 #EXTINF:-1 group-title="卫视频道",农林卫视
 http://192.151.150.154/live/snnl.m3u8
 #EXTINF:-1 group-title="卫视频道",农林卫视
 http://198.204.228.26/live/snnl.m3u8
 #EXTINF:-1 group-title="卫视频道",农林卫视
 http://222.90.21.30:9901/hls/66/index.m3u8
+#EXTINF:-1 group-title="卫视频道",北京卫视
+http://107.150.60.122/live/bjwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",北京卫视
 http://120.198.84.146:9901/tsfile/live/1063_1.m3u8
 #EXTINF:-1 group-title="卫视频道",北京卫视
@@ -35014,12 +34930,24 @@ http://173.208.212.130:8181/720p/bjwshd.m3u8
 http://183.129.255.66:8480/hls/29/index.m3u8
 #EXTINF:-1 group-title="卫视频道",北京卫视
 http://192.151.150.154/live/bjwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",北京卫视
+http://198.204.228.26/live/bjwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",南方卫视
+http://116.77.33.98:44330/tsfile/live/1007_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 group-title="卫视频道",南方卫视
+http://120.198.95.220:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
+#EXTINF:-1 group-title="卫视频道",南方卫视
+http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 group-title="卫视频道",厦门卫视
 http://107.150.60.122/live/xmws.m3u8
+#EXTINF:-1 group-title="卫视频道",厦门卫视
+http://110.80.17.38:9999/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",厦门卫视
 http://120.40.39.246:352/newlive/live/hls/28/live.m3u8
 #EXTINF:-1 group-title="卫视频道",厦门卫视
 http://183.11.239.36:808/hls/17/index.m3u8
+#EXTINF:-1 group-title="卫视频道",厦门卫视
+http://192.151.150.154/live/xmws.m3u8
 #EXTINF:-1 group-title="卫视频道",厦门卫视
 http://198.204.228.26/live/xmws.m3u8
 #EXTINF:-1 group-title="卫视频道",厦门卫视
@@ -35056,6 +34984,10 @@ http://173.208.234.146/live/nfws.m3u8
 http://183.11.239.36:808/hls/132/index.m3u8
 #EXTINF:-1 group-title="卫视频道",大湾区卫视
 http://192.151.150.154/live/nfws.m3u8
+#EXTINF:-1 group-title="卫视频道",大湾区卫视
+http://198.204.228.26/live/gdgj.m3u8
+#EXTINF:-1 group-title="卫视频道",大湾区卫视
+http://198.204.228.26/live/nfws.m3u8
 #EXTINF:-1 group-title="卫视频道",天津卫视
 http://107.150.60.122/live/tjwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",天津卫视
@@ -35069,8 +35001,6 @@ http://218.104.239.114:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid
 #EXTINF:-1 group-title="卫视频道",宁夏卫视
 http://107.150.60.122/live/nxws.m3u8
 #EXTINF:-1 group-title="卫视频道",宁夏卫视
-http://111.61.236.247:9081/hls/51/index.m3u8
-#EXTINF:-1 group-title="卫视频道",宁夏卫视
 http://118.193.115.2:9901/tsfile/live/0112_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",宁夏卫视
 http://120.198.86.186:9901/tsfile/live/1088_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -35079,9 +35009,15 @@ http://120.76.248.139/live/bfgd/4200000118.m3u8
 #EXTINF:-1 group-title="卫视频道",宁夏卫视
 http://124.90.45.52:9901/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",宁夏卫视
+http://183.129.255.66:8480/hls/48/index.m3u8
+#EXTINF:-1 group-title="卫视频道",宁夏卫视
 http://192.151.150.154/live/nxws.m3u8
 #EXTINF:-1 group-title="卫视频道",宁夏卫视
 http://198.204.228.26/live/nxws.m3u8
+#EXTINF:-1 group-title="卫视频道",宁夏卫视
+http://111.61.236.247:9081/hls/51/index.m3u8
+#EXTINF:-1 group-title="卫视频道",安徽卫视
+http://107.150.60.122/live/ahwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",安徽卫视
 http://173.208.212.130:8181/720p/ahws.m3u8
 #EXTINF:-1 group-title="卫视频道",安徽卫视
@@ -35109,17 +35045,23 @@ http://192.187.124.34:81/live/sdws4k.m3u8
 #EXTINF:-1 group-title="卫视频道",山东卫视
 http://198.204.228.26/live/sdwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",山西卫视
+http://107.150.60.122/live/sxwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",山西卫视
 http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
 #EXTINF:-1 group-title="卫视频道",山西卫视
 http://120.76.248.139/live/bfgd/4200000109.m3u8
 #EXTINF:-1 group-title="卫视频道",山西卫视
 http://124.90.45.52:9901/tsfile/live/0112_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",山西卫视
-http://173.208.212.130:8181/720p/sxwshd.m3u8
-#EXTINF:-1 group-title="卫视频道",山西卫视
 http://192.151.150.154/live/sxwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",山西卫视
+http://198.204.228.26/live/sxwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",山西卫视
 http://204.12.221.218:8181/3m1080p/sxws.m3u8
+#EXTINF:-1 group-title="卫视频道",山西卫视
+http://173.208.212.130:8181/720p/sxwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",广东卫视
+http://107.150.60.122/live/gdwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",广东卫视
 http://120.198.84.146:9901/tsfile/live/1000_1.m3u8
 #EXTINF:-1 group-title="卫视频道",广东卫视
@@ -35130,6 +35072,8 @@ http://173.208.212.130:8181/720p/gdws.m3u8
 http://173.208.212.130:8181/720p/gdwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",广东卫视
 http://192.151.150.154/live/gdwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",广东卫视
+http://198.204.228.26/live/gdwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",广东卫视
 http://218.104.239.114:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",广西卫视
@@ -35150,6 +35094,10 @@ http://120.76.248.139/live/bfgd/4200000117.m3u8
 http://107.150.60.122/live/xjws.m3u8
 #EXTINF:-1 group-title="卫视频道",新疆卫视
 http://192.151.150.154/live/xjws.m3u8
+#EXTINF:-1 group-title="卫视频道",新疆卫视
+http://198.204.228.26/live/xjws.m3u8
+#EXTINF:-1 group-title="卫视频道",星空卫视
+http://116.77.33.98:44330/tsfile/live/1012_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="卫视频道",江苏卫视
 http://107.150.60.122/live/jswshd.m3u8
 #EXTINF:-1 group-title="卫视频道",江苏卫视
@@ -35184,6 +35132,8 @@ http://192.151.150.154/live/jxwshd.m3u8
 http://107.150.60.122/live/hewshd.m3u8
 #EXTINF:-1 group-title="卫视频道",河北卫视
 http://120.76.248.139/live/bfgd/4200000108.m3u8
+#EXTINF:-1 group-title="卫视频道",河北卫视
+http://218.104.239.114:9901/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",河南卫视
 http://120.237.39.10:9901/tsfile/live/1064_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 group-title="卫视频道",河南卫视
@@ -35192,8 +35142,6 @@ http://120.76.248.139/live/bfgd/4200000339.m3u8
 http://124.90.45.52:9901/tsfile/live/0113_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",河南卫视
 http://183.129.255.66:8480/hls/38/index.m3u8
-#EXTINF:-1 group-title="卫视频道",浙江卫视
-http://107.150.60.122/live/zjws4k.m3u8
 #EXTINF:-1 group-title="卫视频道",浙江卫视
 http://107.150.60.122/live/zjwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",浙江卫视
@@ -35204,6 +35152,10 @@ http://173.208.212.130:8181/720p/zjws.m3u8
 http://173.208.212.130:8181/720p/zjwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",浙江卫视
 http://192.151.150.154/live/zjwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",浙江卫视
+http://107.150.60.122/live/zjws4k.m3u8
+#EXTINF:-1 group-title="卫视频道",海南卫视
+http://120.76.248.139/live/bfgd/4200000473.m3u8
 #EXTINF:-1 group-title="卫视频道",海南卫视
 http://183.11.239.36:808/hls/124/index.m3u8
 #EXTINF:-1 group-title="卫视频道",海峡卫视
@@ -35213,7 +35165,7 @@ http://183.250.156.180:9999/newlive/live/hls/27/live.m3u8
 #EXTINF:-1 group-title="卫视频道",海峡卫视
 http://192.151.150.154/live/hxws.m3u8
 #EXTINF:-1 group-title="卫视频道",深圳卫视
-http://114.241.110.52:85/tsfile/live/39/1039_1.m3u8?key=txiptv
+http://107.150.60.122/live/szwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",深圳卫视
 http://120.76.248.139/live/bfgd/4200000100.m3u8
 #EXTINF:-1 group-title="卫视频道",深圳卫视
@@ -35228,6 +35180,10 @@ http://173.208.212.130:8181/720p/szwshd.m3u8
 http://192.151.150.154/live/szwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",深圳卫视
 http://198.204.228.26/live/szwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",深圳卫视
+http://114.241.110.52:85/tsfile/live/39/1039_1.m3u8?key=txiptv
+#EXTINF:-1 group-title="卫视频道",湖北卫视
+http://107.150.60.122/live/hbwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",湖北卫视
 http://120.76.248.139/live/bfgd/4200000102.m3u8
 #EXTINF:-1 group-title="卫视频道",湖北卫视
@@ -35237,11 +35193,7 @@ http://183.129.255.66:8480/hls/41/index.m3u8
 #EXTINF:-1 group-title="卫视频道",湖北卫视
 http://192.151.150.154/live/hbwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",湖南卫视
-http://107.150.60.122/live/hnws4k.m3u8
-#EXTINF:-1 group-title="卫视频道",湖南卫视
 http://107.150.60.122/live/hnwshd.m3u8
-#EXTINF:-1 group-title="卫视频道",湖南卫视
-http://120.238.94.82:9901/tsfile/live/1072_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",湖南卫视
 http://173.208.212.130:8181/1080p/hnws.m3u8
 #EXTINF:-1 group-title="卫视频道",湖南卫视
@@ -35255,7 +35207,15 @@ http://173.208.212.130:8181/720p/hnws4k.m3u8
 #EXTINF:-1 group-title="卫视频道",湖南卫视
 http://173.208.212.130:8181/720p/hnwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",湖南卫视
+http://192.151.150.154/live/hnws4k.m3u8
+#EXTINF:-1 group-title="卫视频道",湖南卫视
 http://192.151.150.154/live/hnwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",湖南卫视
+http://218.104.239.114:9901/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="卫视频道",湖南卫视
+http://107.150.60.122/live/hnws4k.m3u8
+#EXTINF:-1 group-title="卫视频道",湖南卫视
+http://120.238.94.82:9901/tsfile/live/1072_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",甘肃卫视
 http://107.150.60.122/live/gswshd.m3u8
 #EXTINF:-1 group-title="卫视频道",甘肃卫视
@@ -35272,12 +35232,14 @@ http://183.11.239.36:808/hls/119/index.m3u8
 http://192.151.150.154/live/gswshd.m3u8
 #EXTINF:-1 group-title="卫视频道",甘肃卫视
 http://198.204.228.26/live/gswshd.m3u8
+#EXTINF:-1 group-title="卫视频道",甘肃卫视
+http://218.13.170.98:9901/tsfile/live/0141_1.m3u8
 #EXTINF:-1 group-title="卫视频道",福建海峡卫视
 http://218.104.239.114:9901/tsfile/live/0150_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",西藏卫视
-http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
+http://107.150.60.122/live/xzws.m3u8
 #EXTINF:-1 group-title="卫视频道",西藏卫视
-http://112.99.193.34:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",西藏卫视
 http://120.238.84.45:9901/tsfile/live/1077_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",西藏卫视
@@ -35286,8 +35248,14 @@ http://120.76.248.139/live/bfgd/4200000121.m3u8
 http://183.11.239.36:808/hls/64/index.m3u8
 #EXTINF:-1 group-title="卫视频道",西藏卫视
 http://192.151.150.154/live/xzws.m3u8
+#EXTINF:-1 group-title="卫视频道",西藏卫视
+http://198.204.228.26/live/xzws.m3u8
+#EXTINF:-1 group-title="卫视频道",西藏卫视
+http://112.99.193.34:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",贵州卫视
 http://107.150.60.122/live/gzwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",贵州卫视
+http://112.123.243.37:50085/tsfile/live/0130_2.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="卫视频道",贵州卫视
 http://120.76.248.139/live/bfgd/4200000101.m3u8
 #EXTINF:-1 group-title="卫视频道",贵州卫视
@@ -35305,13 +35273,15 @@ http://218.104.239.114:9901/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid
 #EXTINF:-1 group-title="卫视频道",辽宁卫视
 http://107.150.60.122/live/lnwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",辽宁卫视
-http://112.27.5.218:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="卫视频道",辽宁卫视
-http://119.39.9.8:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=0&authid=0
+http://192.151.150.154/live/lnwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",辽宁卫视
 http://198.204.228.26/live/lnwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",辽宁卫视
 http://204.12.221.218:8181/3m1080p/lnws.m3u8
+#EXTINF:-1 group-title="卫视频道",辽宁卫视
+http://112.27.5.218:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="卫视频道",辽宁卫视
+http://119.39.9.8:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="卫视频道",重庆卫视
 http://107.150.60.122/live/cqwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",重庆卫视
@@ -35327,25 +35297,31 @@ http://192.151.150.154/live/cqwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",重庆卫视
 http://198.204.228.26/live/cqwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",陕西卫视
-http://112.27.5.218:9901/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0
+http://107.150.60.122/live/snwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",陕西卫视
-http://112.99.193.34:9901/tsfile/live/0136_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.27.5.218:9901/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="卫视频道",陕西卫视
 http://173.208.212.130:8181/1080p/snwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",陕西卫视
 http://192.151.150.154/live/snwshd.m3u8
+#EXTINF:-1 group-title="卫视频道",陕西卫视
+http://112.99.193.34:9901/tsfile/live/0136_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="卫视频道",青海卫视
+http://107.150.60.122/live/qhws.m3u8
 #EXTINF:-1 group-title="卫视频道",青海卫视
 http://120.76.248.139/live/bfgd/4200000111.m3u8
+#EXTINF:-1 group-title="卫视频道",青海卫视
+http://192.151.150.154/live/qhws.m3u8
 #EXTINF:-1 group-title="卫视频道",黑龙江卫视
-http://112.27.5.218:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=1&authid=0
+http://107.150.60.122/live/hljwshd.m3u8
 #EXTINF:-1 group-title="卫视频道",黑龙江卫视
 http://120.76.248.139/live/bfgd/4200000095.m3u8
-#EXTINF:-1 group-title="台湾频道",TVBS-Asia (1080p)
-http://38.64.72.148/hls/modn/list/4005/playlist.m3u8
-#EXTINF:-1 group-title="吉林频道",吉林乡村
-http://107.150.60.122/live/jlxc.m3u8
+#EXTINF:-1 group-title="卫视频道",黑龙江卫视
+http://112.27.5.218:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="吉林频道",吉林乡村
 http://173.208.212.130:8181/720p/jlxc.m3u8
+#EXTINF:-1 group-title="吉林频道",吉林乡村
+http://107.150.60.122/live/jlxc.m3u8
 #EXTINF:-1 group-title="吉林频道",吉林生活
 http://107.150.60.122/live/jlsh.m3u8
 #EXTINF:-1 group-title="吉林频道",吉林生活
@@ -35368,16 +35344,20 @@ http://107.150.60.122/live/sctv8.m3u8
 http://139.203.180.9:90/live/jcxc.m3u8
 #EXTINF:-1 group-title="国际台",朝鲜中央台
 http://119.77.96.184:1935/chn05/chn05/chunklist_w644291506.m3u8
-#EXTINF:-1 group-title="地方频道",上海教育
-http://173.208.212.130:8181/1080p/shjy.m3u8
+#EXTINF:-1 group-title="地方频道",CHC动作电影
+http://120.198.86.186:9901/tsfile/live/1047_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="地方频道",CHC动作电影
+http://120.238.84.45:9901/tsfile/live/1094_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="地方频道",上海教育
 http://173.208.212.130:8181/720p/shjy.m3u8
+#EXTINF:-1 group-title="地方频道",上海教育
+http://173.208.212.130:8181/1080p/shjy.m3u8
 #EXTINF:-1 group-title="地方频道",上海都市
 http://180.165.12.42:50001/tsfile/live/0001_18.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="地方频道",丹东新闻综合
-http://120.76.248.139/live/bfgd/4200000276.m3u8
 #EXTINF:-1 group-title="地方频道",乐至综合
 http://175.155.106.72:89/live1/live1.m3u8
+#EXTINF:-1 group-title="地方频道",乐至综合
+http://175.155.106.72:89/live1/live1.m3u8?zsicd
 #EXTINF:-1 group-title="地方频道",云南少儿
 http://119.62.24.75:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="地方频道",五星体育
@@ -35398,10 +35378,12 @@ http://138.113.128.99/zbbf2.ahbztv.com/live/416.m3u8?wsSession=b0c2b67fd1b3dc6b1
 http://157.185.145.81/zbbf2.ahbztv.com/live/416.m3u8?wsSession=8e8e218ca926796273be27f4-179837467866422&wsIPSercert=6057b9cb70dc6965acb2fca12c913d21&wsBindIP=2&wsserid=1168176581102008440
 #EXTINF:-1 group-title="地方频道",亳州新闻
 http://157.185.148.153/zbbf2.ahbztv.com/live/416.m3u8?wsSession=5c5ab47fd5fcb3f713a0c87a-179831996011066&wsIPSercert=a9fe3530421577f886f45e7266efb15c&wsBindIP=2&wsserid=1168202333418134578
-#EXTINF:-1 group-title="地方频道",劲爆体育
-http://120.238.84.45:9901/tsfile/live/1105_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="地方频道",优漫卡通
+http://192.151.150.154/live/ymkt.m3u8
 #EXTINF:-1 group-title="地方频道",劲爆体育
 http://120.238.94.82:9901/tsfile/live/1086_1.m3u8
+#EXTINF:-1 group-title="地方频道",劲爆体育
+http://120.238.84.45:9901/tsfile/live/1105_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="地方频道",北京生活
 http://173.208.212.130:8181/1080p/btv7.m3u8
 #EXTINF:-1 group-title="地方频道",南宁影视娱乐
@@ -35411,9 +35393,13 @@ http://3604b7607d86d2c16004620fc18c4fe2.livehwc4.com/hls.nntv.cn/nnlive/YSYL_244
 #EXTINF:-1 group-title="地方频道",南宁文旅
 https://3604b7607d86d2c16004620fc18c4fe2.livehwc4.com/hls.nntv.cn/nnlive/WLSH_24.m3u8?sub_m3u8=true&edge_slice=true&user_session_id=1907bb18609953cb4005afe3586dd1ec
 #EXTINF:-1 group-title="地方频道",卡酷少儿
-http://192.151.150.154/live/btvkk.m3u8
+http://112.27.5.218:9901/tsfile/live/faacts/1035_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="地方频道",卡酷少儿
+http://120.198.86.186:9901/tsfile/live/1054_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="地方频道",嘉佳卡通
 http://120.238.84.45:9901/tsfile/live/1038_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="地方频道",四川科教
+http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8
 #EXTINF:-1 group-title="地方频道",天津体育
 http://173.208.212.130:8181/1080p/tjtv5.m3u8
 #EXTINF:-1 group-title="地方频道",安徽影视
@@ -35440,6 +35426,8 @@ http://107.150.42.114:82/live/gdty.m3u8?jsbt=1798287723&jsbk=37d5b9aacc741a044b8
 http://173.208.234.146/live/gdxw.m3u8
 #EXTINF:-1 group-title="地方频道",广东新闻
 http://183.11.239.36:808/hls/5/index.m3u8
+#EXTINF:-1 group-title="地方频道",广东民生
+http://173.208.234.146/live/gdgg.m3u8
 #EXTINF:-1 group-title="地方频道",广东珠江
 http://173.208.234.146/live/gdzj.m3u8
 #EXTINF:-1 group-title="地方频道",广西国际
@@ -35456,6 +35444,8 @@ http://183.94.146.79:9901/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0
 http://222.179.155.21:1935/ch1.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD
 #EXTINF:-1 group-title="地方频道",江西公共农业
 http://115.150.63.77:85/tsfile/live/1034_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="地方频道",江西公共农业
+http://173.208.212.130:8181/1080p/jxtv5.m3u8
 #EXTINF:-1 group-title="地方频道",江西少儿家庭
 http://192.151.150.154/live/jxtv6.m3u8
 #EXTINF:-1 group-title="地方频道",江西新闻
@@ -35473,7 +35463,7 @@ http://112.92.129.96:9898/hls/140/index.m3u8
 #EXTINF:-1 group-title="地方频道",津南一套
 http://157.185.148.153/play.jinnantv.top/live/JNTV1.m3u8?ztianjd&wsSession=2b84b9867c5374bd7c35e73d-179837470922139&wsIPSercert=6057b9cb70dc6965acb2fca12c913d21&wsBindIP=2&wsserid=1168202333420231774
 #EXTINF:-1 group-title="地方频道",深圳少儿
-http://183.11.239.36:808/hls/157/index.m3u8
+http://116.77.33.98:44330/tsfile/live/1001_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="地方频道",深圳电视剧频道
 http://183.11.239.36:808/hls/141/index.m3u8
 #EXTINF:-1 group-title="地方频道",深圳财经生活
@@ -35481,19 +35471,13 @@ http://116.77.33.98:44330/tsfile/live/1003_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="地方频道",渠县新闻综合
 http://183.222.248.153:81/hls/cfp2p8m3.m3u8
 #EXTINF:-1 group-title="地方频道",湖北垄上
-http://103.38.82.178:5006/proxy/hbtv-438.m3u8
-#EXTINF:-1 group-title="地方频道",湖北垄上
 http://183.94.146.79:9901/tsfile/live/1015_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="地方频道",湖北影视
-http://103.38.82.178:5006/proxy/hbtv-435.m3u8
 #EXTINF:-1 group-title="地方频道",湖北影视
 http://183.94.146.79:9901/tsfile/live/0107_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="地方频道",湖北教育
 http://183.94.146.79:9901/tsfile/live/1017_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="地方频道",湖北经视
 http://183.94.146.79:9901/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="地方频道",湖北综合
-http://103.38.82.178:5006/proxy/hbtv-433.m3u8
 #EXTINF:-1 group-title="地方频道",湖北综合
 http://183.94.146.79:9901/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="地方频道",湖南公共
@@ -35532,46 +35516,22 @@ http://138.113.128.124/zbbf2.ahbztv.com/live/416.m3u8?zanhd&wsSession=b1a069176c
 http://157.185.145.81/zbbf2.ahbztv.com/live/416.m3u8?zanhd&wsSession=8e8e218ca926796273be27f4-179832003093360&wsIPSercert=a9fe3530421577f886f45e7266efb15c&wsBindIP=2&wsserid=1168176581102008440
 #EXTINF:-1 group-title="地方频道",祁门综合
 http://157.185.148.153/zbbf2.ahbztv.com/live/416.m3u8?zanhd&wsSession=5c5ab47fd5fcb3f713a0c87a-179837475503263&wsIPSercert=6057b9cb70dc6965acb2fca12c913d21&wsBindIP=2&wsserid=1168202333418134578
-#EXTINF:-1 group-title="地方频道",福建少儿
-http://183.250.156.180:9999/newlive/live/hls/26/live.m3u8
 #EXTINF:-1 group-title="地方频道",福建新闻
 http://218.104.239.114:9901/tsfile/live/1016_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="地方频道",福建电视剧
 http://173.208.212.130:8181/720p/fjds.m3u8
-#EXTINF:-1 group-title="地方频道",福建电视剧
-http://183.250.156.180:9999/newlive/live/hls/23/live.m3u8
-#EXTINF:-1 group-title="地方频道",福建经济
-http://183.250.156.180:9999/newlive/live/hls/25/live.m3u8
-#EXTINF:-1 group-title="地方频道",福建综合
-http://183.250.156.180:9999/newlive/live/hls/19/live.m3u8
 #EXTINF:-1 group-title="地方频道",西藏藏语
 http://111.230.238.223:1905/u/hukQA3yBfGka2ir5SWppdiN0/relay/xizang-tibetan.m3u8
 #EXTINF:-1 group-title="地方频道",赣州新闻
 http://115.150.63.77:9902/tsfile/live/0001_50.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="地方频道",辽宁体育
-http://120.76.248.139/live/bfgd/4200000611.m3u8
-#EXTINF:-1 group-title="地方频道",辽宁公共
-http://120.76.248.139/live/bfgd/4200000077.m3u8
-#EXTINF:-1 group-title="地方频道",辽宁公共
-http://120.76.248.139/live/bfgd/4200000481.m3u8
-#EXTINF:-1 group-title="地方频道",辽宁经济
-http://120.76.248.139/live/bfgd/4200000076.m3u8
-#EXTINF:-1 group-title="地方频道",辽宁都市
-http://120.76.248.139/live/bfgd/4200000068.m3u8
-#EXTINF:-1 group-title="地方频道",辽宁都市
-http://120.76.248.139/live/bfgd/4200000610.m3u8
-#EXTINF:-1 group-title="地方频道",辽阳新闻综合
-http://120.76.248.139/live/bfgd/4200000280.m3u8
 #EXTINF:-1 group-title="地方频道",都市剧场
 http://120.238.84.45:9901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="地方频道",重庆新闻
 http://173.208.212.130:8181/1080p/cqxw.m3u8
 #EXTINF:-1 group-title="地方频道",重庆汽摩
-http://120.76.248.139/live/bfgd/4200000168.m3u8
-#EXTINF:-1 group-title="地方频道",重庆汽摩
 http://183.64.181.25:40023/rongchang01.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD
-#EXTINF:-1 group-title="地方频道",金鹰卡通
-http://112.27.5.218:9901/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="地方频道",金川新闻综合
+http://139.203.180.9:90/live/zhxw.m3u8
 #EXTINF:-1 group-title="地方频道",金鹰卡通
 http://218.77.84.102:85/tsfile/live/153/2009_1.m3u8?key=txiptv
 #EXTINF:-1 group-title="地方频道",陕西1套
@@ -35603,39 +35563,43 @@ http://112.123.243.37:50085/tsfile/live/0008_1.m3u8?key=txiptv&playlive=0&authid
 #EXTINF:-1 group-title="央视",CCTV-9 备用
 http://112.123.243.37:50085/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-1
-http://124.165.251.82:85/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="央视频道",CCTV-1
 http://183.129.255.66:8480/hls/1/index.m3u8
-#EXTINF:-1 group-title="央视频道",CCTV-10
-http://124.165.251.82:85/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1
-#EXTINF:-1 group-title="央视频道",CCTV-10
-http://124.165.251.82:85/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV-1
+http://218.104.239.114:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV-1
+http://124.165.251.82:85/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-10
 http://183.129.255.66:8480/hls/11/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-10
 http://218.104.239.114:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV-10
+http://124.165.251.82:85/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1
+#EXTINF:-1 group-title="央视频道",CCTV-10
+http://124.165.251.82:85/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-11
 http://183.129.255.66:8480/hls/12/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-12
-http://120.76.248.139/live/bfgd/4200000131.m3u8
+http://183.129.255.66:8480/hls/13/index.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV-12
+http://218.104.239.114:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-13
 http://218.104.239.114:9901/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="央视频道",CCTV-14
-http://124.165.251.82:85/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-14
 http://183.129.255.66:8480/hls/15/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-14
 http://218.104.239.114:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV-14
+http://124.165.251.82:85/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-15
 http://183.129.255.66:8480/hls/16/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-15
 http://218.104.239.114:9901/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-16
+http://173.208.234.146/live/cctv16.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV-16
 http://183.129.255.66:8480/hls/17/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-17
 http://183.129.255.66:8480/hls/18/index.m3u8
-#EXTINF:-1 group-title="央视频道",CCTV-2
-http://120.76.248.139/live/bfgd/4200000061.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-2
 http://218.104.239.114:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-3
@@ -35645,37 +35609,37 @@ http://183.129.255.66:8480/hls/3/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-3
 http://218.104.239.114:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-4
-http://124.165.251.82:85/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1
-#EXTINF:-1 group-title="央视频道",CCTV-4
 http://218.104.239.114:9901/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV-4
+http://124.165.251.82:85/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1
 #EXTINF:-1 group-title="央视频道",CCTV-4K
 http://104.152.209.49:8181/720p/cctv4k.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-5
-http://120.76.248.139/live/bfgd/4200000064.m3u8
-#EXTINF:-1 group-title="央视频道",CCTV-5
 http://218.104.239.114:9901/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="央视频道",CCTV-5+
-http://104.152.209.49:8181/720p/cctv5p.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-5+
 http://120.198.84.146:9901/tsfile/live/1005_1.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-5+
-http://120.76.248.139/live/bfgd/4200000246.m3u8
-#EXTINF:-1 group-title="央视频道",CCTV-5+
 http://183.129.255.66:8480/hls/6/index.m3u8
-#EXTINF:-1 group-title="央视频道",CCTV-6
-http://124.165.251.82:85/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1
-#EXTINF:-1 group-title="央视频道",CCTV-6
-http://124.165.251.82:85/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV-5+
+http://104.152.209.49:8181/720p/cctv5p.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-6
 http://183.129.255.66:8480/hls/7/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-6
 http://218.104.239.114:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV-6
+http://124.165.251.82:85/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1
+#EXTINF:-1 group-title="央视频道",CCTV-6
+http://124.165.251.82:85/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-7
 http://183.129.255.66:8480/hls/8/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-7
 http://218.104.239.114:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV-8
 http://183.129.255.66:8480/hls/9/index.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV-8
+http://218.104.239.114:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV-8K
+http://104.152.209.49:8181/720p/cctv8k.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-9
 http://183.129.255.66:8480/hls/10/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV-9
@@ -35701,6 +35665,8 @@ http://173.208.212.130:8181/1080p/cctv10.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV10
 http://173.208.212.130:8181/720p/cctv10.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV10
+http://173.208.234.146/live/cctv10.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV10
 http://192.151.150.154/live/cctv10hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV10
 http://198.204.228.26/live/cctv10hd.m3u8
@@ -35721,11 +35687,13 @@ http://198.204.228.26/live/cctv11hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV11
 http://204.12.221.218:8181/3m1080p/cctv11.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV12
-http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
+http://107.150.60.122/live/cctv12hd.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV12
+http://120.76.248.139/live/bfgd/4200000131.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV12
 http://173.208.234.146/live/cctv12.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV12
-http://183.129.255.66:8480/hls/13/index.m3u8
+http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV13
 http://107.150.60.122/live/cctv13hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV13
@@ -35745,6 +35713,8 @@ http://173.208.234.146/live/cctv14.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV14
 http://192.151.150.154/live/cctv14hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV14
+http://198.204.228.26/live/cctv14hd.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV14
 http://204.12.221.218:8181/3m1080p/cctv14.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV15
 http://107.150.60.122/live/cctv15hd.m3u8
@@ -35758,6 +35728,8 @@ http://173.208.234.146/live/cctv15.m3u8
 http://192.151.150.154/live/cctv15hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV15
 http://198.204.228.26/live/cctv15hd.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV15
+http://204.12.221.218:8181/3m1080p/cctv15.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV16
 http://107.150.60.122/live/cctv164k.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV16
@@ -35783,6 +35755,8 @@ http://198.204.228.26/live/cctv17hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV2
 http://107.150.60.122/live/cctv2hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV2
+http://120.76.248.139/live/bfgd/4200000061.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV2
 http://173.208.212.130:8181/1080p/cctv2.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV2
 http://173.208.212.130:8181/720p/cctv2.m3u8
@@ -35792,6 +35766,8 @@ http://173.208.234.146/live/cctv2.m3u8
 http://192.151.150.154/live/cctv2hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV2
 http://198.204.228.26/live/cctv2hd.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV2
+http://204.12.221.218:8181/3m1080p/cctv2.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV3
 http://107.150.60.122/live/cctv3hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV3
@@ -35805,27 +35781,41 @@ http://192.151.150.154/live/cctv3hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV3
 http://198.204.228.26/live/cctv3hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV4
-http://104.152.209.49:8181/720p/cctv4.m3u8
-#EXTINF:-1 group-title="央视频道",CCTV4
 http://107.150.60.122/live/cctv4hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV4
 http://173.208.212.130:8181/1080p/cctv4.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV4
 http://173.208.212.130:8181/720p/cctv4.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV4
+http://173.208.234.146/live/cctv4.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV4
 http://192.151.150.154/live/cctv4hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV4
 http://192.151.150.154/live/cctv4k.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV4
 http://198.204.228.26/live/cctv4hd.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV4
+http://104.152.209.49:8181/720p/cctv4.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV4K
+http://107.150.60.122/live/cctv4k.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV4K
+http://107.150.60.122/live/cctv4ka.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV4K
 http://198.204.228.26/live/cctv4k.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV5
+http://107.150.60.122/live/cctv5hd.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV5
+http://120.76.248.139/live/bfgd/4200000064.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV5
 http://173.208.234.146/live/cctv5.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV5
 http://183.129.255.66:8480/hls/5/index.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV5+
 http://107.150.60.122/live/cctv5p.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV5+
+http://120.76.248.139/live/bfgd/4200000246.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV5+
+http://173.208.234.146/live/cctv5p.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV6
 http://107.150.60.122/live/cctv6hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV6
@@ -35851,11 +35841,7 @@ http://192.151.150.154/live/cctv7hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV7
 http://198.204.228.26/live/cctv7hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV8
-http://104.152.209.49:8181/720p/cctv8.m3u8
-#EXTINF:-1 group-title="央视频道",CCTV8
 http://107.150.60.122/live/cctv8hd.m3u8
-#EXTINF:-1 group-title="央视频道",CCTV8
-http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",CCTV8
 http://173.208.212.130:8181/1080p/cctv8.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV8
@@ -35866,26 +35852,50 @@ http://173.208.234.146/live/cctv8.m3u8
 http://192.151.150.154/live/cctv8hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV8
 http://198.204.228.26/live/cctv8hd.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV8
+http://104.152.209.49:8181/720p/cctv8.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV8
+http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CCTV8K
+http://107.150.60.122/live/cctv8k.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV8K
+http://198.204.228.26/live/cctv8k.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV9
 http://107.150.60.122/live/cctv9hd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV9
+http://173.208.234.146/live/cctv9.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV9
 http://192.151.150.154/live/cctv9hd.m3u8
+#EXTINF:-1 group-title="央视频道",CCTV卫生健康
+http://107.150.60.122/live/wsjk.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV老故事
 http://107.150.60.122/live/cwjd.m3u8
 #EXTINF:-1 group-title="央视频道",CCTV老故事
 http://110.53.235.13:10085/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="央视频道",CETV-1
-http://120.238.84.45:9901/tsfile/live/1061_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="央视频道",CETV-1
-http://183.11.239.36:808/hls/122/index.m3u8
 #EXTINF:-1 group-title="央视频道",CETV1
 http://107.150.60.122/live/cetv1hd.m3u8
 #EXTINF:-1 group-title="央视频道",CETV1
 http://120.237.39.10:9901/tsfile/live/1039_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 group-title="央视频道",CETV1
+http://120.238.84.45:9901/tsfile/live/1061_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",CETV1
+http://120.76.248.139/live/bfgd/4200000135.m3u8
+#EXTINF:-1 group-title="央视频道",CETV1
 http://173.208.212.130:8181/720p/cetv4.m3u8
+#EXTINF:-1 group-title="央视频道",CETV1
+http://183.11.239.36:808/hls/122/index.m3u8
+#EXTINF:-1 group-title="央视频道",CETV1
+http://198.204.228.26/live/cetv1hd.m3u8
+#EXTINF:-1 group-title="央视频道",CETV2
+http://183.11.239.36:808/hls/78/index.m3u8
 #EXTINF:-1 group-title="央视频道",CETV4
 http://183.11.239.36:808/hls/79/index.m3u8
+#EXTINF:-1 group-title="央视频道",CGTN西语
+https://0472.org/hls/cgtnx.m3u8
+#EXTINF:-1 group-title="央视频道",CGTN阿语
+https://0472.org/hls/cgtna.m3u8
+#EXTINF:-1 group-title="央视频道",世界地理
+http://107.150.60.122/live/sjdl.m3u8
 #EXTINF:-1 group-title="央视频道",世界地理
 http://120.238.84.45:9901/tsfile/live/1088_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",世界地理
@@ -35894,6 +35904,8 @@ http://120.76.248.139/live/bfgd/4200000177.m3u8
 http://173.208.212.130:8181/1080p/sjdl.m3u8
 #EXTINF:-1 group-title="央视频道",世界地理
 http://173.208.212.130:8181/720p/sjdl.m3u8
+#EXTINF:-1 group-title="央视频道",世界地理
+http://192.151.150.154/live/sjdl.m3u8
 #EXTINF:-1 group-title="央视频道",兵器科技
 http://107.150.60.122/live/gfjs.m3u8
 #EXTINF:-1 group-title="央视频道",兵器科技
@@ -35910,12 +35922,32 @@ http://198.204.228.26/live/gfjs.m3u8
 http://173.208.212.130:8181/1080p/wsjk.m3u8
 #EXTINF:-1 group-title="央视频道",卫生健康
 http://173.208.212.130:8181/720p/wsjk.m3u8
+#EXTINF:-1 group-title="央视频道",卫生健康
+http://192.151.150.154/live/wsjk.m3u8
+#EXTINF:-1 group-title="央视频道",卫生健康
+http://198.204.228.26/live/wsjk.m3u8
 #EXTINF:-1 group-title="央视频道",发现之旅
 http://192.151.150.154/live/fxzl.m3u8
+#EXTINF:-1 group-title="央视频道",央视台球
+http://107.150.60.122/live/ystq.m3u8
 #EXTINF:-1 group-title="央视频道",央视台球
 http://173.208.212.130:8181/720p/ystq.m3u8
 #EXTINF:-1 group-title="央视频道",央视台球
 http://183.11.239.36:808/hls/73/index.m3u8
+#EXTINF:-1 group-title="央视频道",央视台球
+http://192.151.150.154/live/ystq.m3u8
+#EXTINF:-1 group-title="央视频道",央视台球
+http://204.12.221.218:8181/3m1080p/ystq.m3u8
+#EXTINF:-1 group-title="央视频道",央视文化精品
+http://107.150.60.122/live/ysjp.m3u8
+#EXTINF:-1 group-title="央视频道",央视文化精品
+http://173.208.212.130:8181/720p/ysjp.m3u8
+#EXTINF:-1 group-title="央视频道",央视文化精品
+http://183.11.239.36:808/hls/97/index.m3u8
+#EXTINF:-1 group-title="央视频道",央视文化精品
+http://192.151.150.154/live/ysjp.m3u8
+#EXTINF:-1 group-title="央视频道",女性时尚
+http://107.150.60.122/live/nxss.m3u8
 #EXTINF:-1 group-title="央视频道",女性时尚
 http://111.61.236.247:9081/hls/59/index.m3u8
 #EXTINF:-1 group-title="央视频道",女性时尚
@@ -35924,8 +35956,14 @@ http://120.76.248.139/live/bfgd/4200000176.m3u8
 http://173.208.212.130:8181/720p/nxss.m3u8
 #EXTINF:-1 group-title="央视频道",女性时尚
 http://183.11.239.36:808/hls/12/index.m3u8
+#EXTINF:-1 group-title="央视频道",女性时尚
+http://192.151.150.154/live/nxss.m3u8
+#EXTINF:-1 group-title="央视频道",女性时尚
+http://198.204.228.26/live/nxss.m3u8
 #EXTINF:-1 group-title="央视频道",怀旧剧场
-http://120.238.84.45:9901/tsfile/live/1091_1.m3u8?key=txiptv&playlive=1&authid=0
+http://107.150.60.122/live/hjjc.m3u8
+#EXTINF:-1 group-title="央视频道",怀旧剧场
+http://111.61.236.247:9081/hls/67/index.m3u8
 #EXTINF:-1 group-title="央视频道",怀旧剧场
 http://120.76.248.139/live/bfgd/4200000224.m3u8
 #EXTINF:-1 group-title="央视频道",怀旧剧场
@@ -35936,8 +35974,8 @@ http://173.208.212.130:8181/720p/hjjc.m3u8
 http://183.11.239.36:808/hls/92/index.m3u8
 #EXTINF:-1 group-title="央视频道",怀旧剧场
 http://192.151.150.154/live/hjjc.m3u8
-#EXTINF:-1 group-title="央视频道",文化精品
-http://107.150.60.122/live/ysjp.m3u8
+#EXTINF:-1 group-title="央视频道",怀旧剧场
+http://120.238.84.45:9901/tsfile/live/1091_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",电视指南
 http://107.150.60.122/live/dszn.m3u8
 #EXTINF:-1 group-title="央视频道",电视指南
@@ -35964,6 +36002,8 @@ http://183.11.239.36:808/hls/98/index.m3u8
 http://192.151.150.154/live/dyjc.m3u8
 #EXTINF:-1 group-title="央视频道",第一剧场
 http://198.204.228.26/live/dyjc.m3u8
+#EXTINF:-1 group-title="央视频道",第一剧场
+http://221.7.49.226:50085/tsfile/live/0018_4.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",老故事
 http://112.27.5.218:9901/tsfile/live/1012_1.m3u8
 #EXTINF:-1 group-title="央视频道",老故事
@@ -35977,15 +36017,17 @@ http://198.204.228.26/live/cwjd.m3u8
 #EXTINF:-1 group-title="央视频道",风云剧场
 http://107.150.60.122/live/fyjc.m3u8
 #EXTINF:-1 group-title="央视频道",风云剧场
-http://120.238.84.45:9901/tsfile/live/1090_1.m3u8?key=txiptv&playlive=1&authid=0
+http://173.208.212.130:8181/720p/fyjc.m3u8
 #EXTINF:-1 group-title="央视频道",风云剧场
 http://192.151.150.154/live/fyjc.m3u8
 #EXTINF:-1 group-title="央视频道",风云剧场
 http://198.204.228.26/live/fyjc.m3u8
+#EXTINF:-1 group-title="央视频道",风云剧场
+http://221.7.49.226:50085/tsfile/live/0017_7.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央视频道",风云剧场
+http://120.238.84.45:9901/tsfile/live/1090_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",风云足球
-http://104.152.209.49:8181/720p/fyzq.m3u8
-#EXTINF:-1 group-title="央视频道",风云足球
-http://120.238.84.45:9901/tsfile/live/1087_1.m3u8?key=txiptv&playlive=1&authid=0
+http://107.150.60.122/live/fyzq.m3u8
 #EXTINF:-1 group-title="央视频道",风云足球
 http://120.76.248.139/live/bfgd/4200000225.m3u8
 #EXTINF:-1 group-title="央视频道",风云足球
@@ -35993,7 +36035,13 @@ http://173.208.212.130:8181/1080p/fyzq.m3u8
 #EXTINF:-1 group-title="央视频道",风云足球
 http://173.208.212.130:8181/720p/fyzq.m3u8
 #EXTINF:-1 group-title="央视频道",风云足球
+http://192.151.150.154/live/fyzq.m3u8
+#EXTINF:-1 group-title="央视频道",风云足球
 http://198.204.228.26/live/fyzq.m3u8
+#EXTINF:-1 group-title="央视频道",风云足球
+http://104.152.209.49:8181/720p/fyzq.m3u8
+#EXTINF:-1 group-title="央视频道",风云足球
+http://120.238.84.45:9901/tsfile/live/1087_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",风云音乐
 http://107.150.60.122/live/fyyy.m3u8
 #EXTINF:-1 group-title="央视频道",风云音乐
@@ -36004,22 +36052,28 @@ http://173.208.212.130:8181/720p/fyyy.m3u8
 http://192.151.150.154/live/fyyy.m3u8
 #EXTINF:-1 group-title="央视频道",风云音乐
 http://198.204.228.26/live/fyyy.m3u8
+#EXTINF:-1 group-title="央视频道",风云音乐
+http://221.7.49.226:50085/tsfile/live/0017_8.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="央视频道",高尔夫网球
 http://104.152.209.49:8181/720p/gefwq.m3u8
+#EXTINF:-1 group-title="央视频道",高尔夫网球
+http://107.150.60.122/live/gefwq.m3u8
 #EXTINF:-1 group-title="央视频道",高尔夫网球
 http://173.208.212.130:8181/1080p/gefwq.m3u8
 #EXTINF:-1 group-title="央视频道",高尔夫网球
 http://173.208.212.130:8181/720p/gefwq.m3u8
 #EXTINF:-1 group-title="央视频道",高尔夫网球
+http://192.151.150.154/live/gefwq.m3u8
+#EXTINF:-1 group-title="央视频道",高尔夫网球
 http://198.204.228.26/live/gefwq.m3u8
 #EXTINF:-1 group-title="安徽频道",涡阳新闻综合
 http://220.180.124.18:888/live/ch0.m3u8
 #EXTINF:-1 group-title="山东频道",山东教育
-http://112.99.193.34:9901/tsfile/live/1035_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="山东频道",山东教育
 http://120.238.84.45:9901/tsfile/live/1062_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="山东频道",山东教育
 http://183.11.239.36:808/hls/72/index.m3u8
+#EXTINF:-1 group-title="山东频道",山东教育
+http://112.99.193.34:9901/tsfile/live/1035_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="广东频道",广东新闻
 http://107.150.60.122/live/gdxw.m3u8
 #EXTINF:-1 group-title="广东频道",广东新闻
@@ -36047,8 +36101,6 @@ http://120.238.94.82:9901/tsfile/live/1011_1.m3u8?key=txiptv
 #EXTINF:-1 group-title="广东频道",广东民生
 http://173.208.212.130:8181/720p/gdgg.m3u8
 #EXTINF:-1 group-title="广东频道",广东民生
-http://173.208.234.146/live/gdgg.m3u8
-#EXTINF:-1 group-title="广东频道",广东民生
 http://183.11.239.36:808/hls/18/index.m3u8
 #EXTINF:-1 group-title="广东频道",广东民生
 http://183.62.8.58:50085/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -36071,25 +36123,29 @@ http://198.204.228.26/live/gdzja.m3u8
 #EXTINF:-1 group-title="广东频道",深圳少儿
 http://107.150.60.122/live/gdszse.m3u8
 #EXTINF:-1 group-title="广东频道",深圳少儿
-http://116.77.33.98:44330/tsfile/live/1001_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="广东频道",深圳少儿
-http://120.198.95.220:9901/tsfile/live/1034_1.m3u8?key=txiptv&playlive=1&down=1
-#EXTINF:-1 group-title="广东频道",深圳少儿
 http://173.208.212.130:8181/720p/gdszse.m3u8
 #EXTINF:-1 group-title="广东频道",深圳少儿
+http://183.11.239.36:808/hls/157/index.m3u8
+#EXTINF:-1 group-title="广东频道",深圳少儿
 http://198.204.228.26/live/gdszse.m3u8
+#EXTINF:-1 group-title="广东频道",深圳少儿
+http://120.198.95.220:9901/tsfile/live/1034_1.m3u8?key=txiptv&playlive=1&down=1
+#EXTINF:-1 group-title="广西频道",广西新闻
+http://107.150.60.122/live/gxxw.m3u8
 #EXTINF:-1 group-title="广西频道",广西新闻
 http://173.208.212.130:8181/1080p/gxxw.m3u8
 #EXTINF:-1 group-title="广西频道",广西新闻
 http://173.208.212.130:8181/720p/gxxw.m3u8
+#EXTINF:-1 group-title="广西频道",广西新闻
+http://192.151.150.154/live/gxxw.m3u8
+#EXTINF:-1 group-title="广西频道",广西新闻
+http://198.204.228.26/live/gxxw.m3u8
 #EXTINF:-1 group-title="广西频道",广西新闻
 http://204.12.221.218:8181/3m1080p/gxxw.m3u8
 #EXTINF:-1 group-title="新疆频道",玛纳斯综合
 http://218.84.127.245:1026/hls/main1/playlist.m3u8?zxinjd
 #EXTINF:-1 group-title="江西频道",江西公共农业
 http://107.150.60.122/live/jxtv5.m3u8
-#EXTINF:-1 group-title="江西频道",江西公共农业
-http://173.208.212.130:8181/1080p/jxtv5.m3u8
 #EXTINF:-1 group-title="江西频道",江西公共农业
 http://173.208.212.130:8181/720p/jxtv5.m3u8
 #EXTINF:-1 group-title="江西频道",江西公共农业
@@ -36155,9 +36211,13 @@ http://112.92.129.96:9898/hls/110/index.m3u8
 #EXTINF:-1 group-title="港澳台频道",翡翠台
 http://218.13.139.26:9901/tsfile/live/1079_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="湖北频道",湖北垄上
+http://103.38.82.178:5006/proxy/hbtv-438.m3u8
+#EXTINF:-1 group-title="湖北频道",湖北垄上
 http://107.150.60.122/live/hbls.m3u8
 #EXTINF:-1 group-title="湖北频道",湖北垄上
 http://198.204.228.26/live/hbls.m3u8
+#EXTINF:-1 group-title="湖北频道",湖北影视
+http://103.38.82.178:5006/proxy/hbtv-435.m3u8
 #EXTINF:-1 group-title="湖北频道",湖北影视
 http://107.150.60.122/live/hbys.m3u8
 #EXTINF:-1 group-title="湖北频道",湖北教育
@@ -36166,6 +36226,8 @@ http://198.204.228.26/live/hbjy.m3u8
 http://107.150.60.122/live/hbty.m3u8
 #EXTINF:-1 group-title="湖北频道",湖北经视
 http://198.204.228.26/live/hbjs.m3u8
+#EXTINF:-1 group-title="湖北频道",湖北综合
+http://103.38.82.178:5006/proxy/hbtv-433.m3u8
 #EXTINF:-1 group-title="湖北频道",湖北综合
 http://107.150.60.122/live/hbzh.m3u8
 #EXTINF:-1 group-title="湖南频道",湖南国际
@@ -36205,17 +36267,23 @@ http://173.208.212.130:8181/720p/hnds.m3u8
 #EXTINF:-1 group-title="湖南频道",湖南金鹰纪实
 http://192.151.150.154/live/hnjyjs.m3u8
 #EXTINF:-1 group-title="湖南频道",金鹰纪实
-http://120.238.84.45:9901/tsfile/live/1059_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="湖南频道",金鹰纪实
 http://183.11.239.36:808/hls/171/index.m3u8
+#EXTINF:-1 group-title="湖南频道",金鹰纪实
+http://120.238.84.45:9901/tsfile/live/1059_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="甘肃频道",临夏市电视台
 http://124.152.34.102:8030/wCMq71/wCMq71_0.m3u8
 #EXTINF:-1 group-title="电影",CHC动作电影
-http://120.198.86.186:9901/tsfile/live/1047_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="电影",CHC动作电影
-http://120.238.84.45:9901/tsfile/live/1094_1.m3u8?key=txiptv&playlive=1&authid=0
+http://107.150.60.122/live/chcdz.m3u8
 #EXTINF:-1 group-title="电影",CHC动作电影
 http://192.151.150.154/live/chcdz.m3u8
+#EXTINF:-1 group-title="电影",CHC动作电影
+http://198.204.228.26/live/chcdz.m3u8
+#EXTINF:-1 group-title="电影",CHC家庭影院
+http://107.150.60.122/live/chcjt.m3u8
+#EXTINF:-1 group-title="电影",CHC家庭影院
+http://192.151.150.154/live/chcjt.m3u8
+#EXTINF:-1 group-title="电影",CHC家庭影院
+http://198.204.228.26/live/chcjt.m3u8
 #EXTINF:-1 group-title="电影",CHC影迷电影
 http://107.150.60.122/live/chchd.m3u8
 #EXTINF:-1 group-title="电影",CHC影迷电影
@@ -36269,6 +36337,8 @@ http://107.150.60.122/live/fjse.m3u8
 #EXTINF:-1 group-title="福建频道",福建少儿
 http://173.208.212.130:8181/1080p/fjse.m3u8
 #EXTINF:-1 group-title="福建频道",福建少儿
+http://183.250.156.180:9999/newlive/live/hls/26/live.m3u8
+#EXTINF:-1 group-title="福建频道",福建少儿
 http://192.151.150.154/live/fjse.m3u8
 #EXTINF:-1 group-title="福建频道",福建新闻
 http://107.150.60.122/live/fjxw.m3u8
@@ -36287,7 +36357,13 @@ http://198.204.228.26/live/fjxw.m3u8
 #EXTINF:-1 group-title="福建频道",福建电视剧
 http://107.150.60.122/live/fjds.m3u8
 #EXTINF:-1 group-title="福建频道",福建电视剧
+http://183.250.156.180:9999/newlive/live/hls/23/live.m3u8
+#EXTINF:-1 group-title="福建频道",福建电视剧
 http://192.151.150.154/live/fjds.m3u8
+#EXTINF:-1 group-title="福建频道",福建经济
+http://183.250.156.180:9999/newlive/live/hls/25/live.m3u8
+#EXTINF:-1 group-title="福建频道",福建综合
+http://183.250.156.180:9999/newlive/live/hls/19/live.m3u8
 #EXTINF:-1 group-title="福建频道",福建综合
 http://192.151.150.154/live/fjzh.m3u8
 #EXTINF:-1 group-title="福建频道",福建综合
@@ -36298,16 +36374,46 @@ http://107.150.60.122/live/qsjl.m3u8
 http://173.208.212.130:8181/720p/qsjl.m3u8
 #EXTINF:-1 group-title="纪录片",求索纪录
 http://192.151.150.154/live/qsjl.m3u8
+#EXTINF:-1 group-title="纪录频道",CGTN纪录
+https://0472.org/hls/cgtnd.m3u8
+#EXTINF:-1 group-title="纪录频道",江津新闻
+http://222.179.155.21:1935/ch1.m3u8?zzhongqd
 #EXTINF:-1 group-title="综合广播",开州之声
 http://183.64.174.171:10124/tlgb.m3u8
 #EXTINF:-1 group-title="综艺频道",相声小品
 http://120.238.84.45:9901/tsfile/live/1081_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="辽宁频道",丹东新闻综合
+http://120.76.248.139/live/bfgd/4200000276.m3u8
+#EXTINF:-1 group-title="辽宁频道",朝阳新闻综合
+http://120.76.248.139/live/bfgd/4200000282.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁公共
+http://120.76.248.139/live/bfgd/4200000077.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁公共
+http://120.76.248.139/live/bfgd/4200000481.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁影视剧
+http://120.76.248.139/live/bfgd/4200000070.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁教育青少
+http://120.76.248.139/live/bfgd/4200000075.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁生活
+http://120.76.248.139/live/bfgd/4200000073.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁经济
+http://120.76.248.139/live/bfgd/4200000076.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁经济
+http://120.76.248.139/live/bfgd/4200000480.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁都市
+http://120.76.248.139/live/bfgd/4200000068.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽宁都市
+http://120.76.248.139/live/bfgd/4200000610.m3u8
+#EXTINF:-1 group-title="辽宁频道",辽阳新闻综合
+http://120.76.248.139/live/bfgd/4200000280.m3u8
 #EXTINF:-1 group-title="重庆频道",涪陵电视台
 http://183.64.215.48:1002/1.m3u8
 #EXTINF:-1 group-title="重庆频道",荣昌综合
 http://183.64.181.25:40023/rongchang01.m3u8?zzhongqd
 #EXTINF:-1 group-title="重庆频道",重庆汽摩
 http://107.150.60.122/live/cqqm.m3u8
+#EXTINF:-1 group-title="重庆频道",重庆汽摩
+http://120.76.248.139/live/bfgd/4200000168.m3u8
 #EXTINF:-1 group-title="重庆频道",铜梁综合
 http://183.64.174.171:40123/ch1.m3u8
 #EXTINF:-1 group-title="陕西频道",陕西新闻资讯
@@ -36336,8 +36442,6 @@ http://112.99.193.34:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
 http://111.61.236.247:9081/hls/11/index.m3u8
 #EXTINF:-1 group-title="🇨🇳 央视频道",CCTV-12 社会与法
 http://114.241.110.52:85/tsfile/live/12/1012_1.m3u8?key=txiptv
-#EXTINF:-1 group-title="🇨🇳 央视频道",CCTV-12 社会与法
-http://218.104.239.114:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🇨🇳 央视频道",CCTV-15 音乐
 http://120.211.62.180:8000/hls/15/index.m3u8
 #EXTINF:-1 group-title="🇨🇳 央视频道",CCTV-16 奥林匹克
@@ -36356,26 +36460,10 @@ http://113.9.185.28:9003/hls/4/index.m3u8
 http://171.116.255.94:9003/hls/5/index.m3u8
 #EXTINF:-1 group-title="🇨🇳 央视频道",CCTV-5+ 体育赛事
 http://171.116.252.43:9003/hls/6/index.m3u8
-#EXTINF:-1 group-title="🇨🇳 央视频道",CCTV-8 电视剧
-http://218.104.239.114:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🇨🇳 央视频道",CCTV-9 纪录
 http://171.116.252.43:9003/hls/10/index.m3u8
-#EXTINF:-1 group-title="🇨🇳 央视频道",CCTV怀旧剧场
-http://111.61.236.247:9081/hls/67/index.m3u8
-#EXTINF:-1 group-title="🇨🇳 央视频道",CCTV第一剧场
-http://221.7.49.226:50085/tsfile/live/0018_4.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="🇨🇳 央视频道",CCTV风云剧场
-http://221.7.49.226:50085/tsfile/live/0017_7.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🇨🇳 央视频道",CCTV风云足球
 http://111.61.236.247:9081/hls/58/index.m3u8
-#EXTINF:-1 group-title="🇨🇳 央视频道",CCTV风云音乐
-http://221.7.49.226:50085/tsfile/live/0017_8.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="🇨🇳 央视频道",CGTN 纪录
-https://0472.org/hls/cgtnd.m3u8
-#EXTINF:-1 group-title="🇨🇳 央视频道",CGTN 西语
-https://0472.org/hls/cgtnx.m3u8
-#EXTINF:-1 group-title="🇨🇳 央视频道",CGTN 阿语
-https://0472.org/hls/cgtna.m3u8
 #EXTINF:-1 group-title="🌄安徽频道",安徽公共频道
 http://112.27.5.218:9901/tsfile/live/1008_1.m3u8
 #EXTINF:-1 group-title="🌏国际频道",澳视澳门
@@ -36400,66 +36488,30 @@ http://102.129.186.182:81/tv8/index.m3u8
 http://190.93.224.42/WILLAX/index.m3u8
 #EXTINF:-1 group-title="🌐 قنوات عالمية",🇷🇺 Tonus
 http://194.143.148.28:8080/Mir24/index.m3u8
+#EXTINF:-1 group-title="🌐 قنوات عالمية",🇷🇺 TV BRICS Russian
+http://185.23.80.23:8080/TVBRICS/index.m3u8
+#EXTINF:-1 group-title="🌐 قنوات عالمية",🇷🇺 Zagorodnaya Zhizn
+http://185.57.68.33/40/index.m3u8
 #EXTINF:-1 group-title="🌐 قنوات عالمية",🇺🇸 Telemundo Internacional
 http://138.121.15.230:9002/TELEMUNDO/index.m3u8
-#EXTINF:-1 group-title="🎓 ثقافة وتعليم",🇵🇪 USMPTV
-http://187.102.210.46/USMP/index.m3u8
 #EXTINF:-1 group-title="🎓 教育频道",金色学堂
 http://113.9.185.28:9003/hls/58/index.m3u8
-#EXTINF:-1 group-title="🎬 电影频道",CHC动作电影
-http://198.204.228.26/live/chcdz.m3u8
 #EXTINF:-1 group-title="🎬电影频道",CHC动作电影
 http://113.26.251.182:8009/hls/83/index.m3u8
 #EXTINF:-1 group-title="🎬电影频道",CHC家庭影院
 http://120.238.84.45:9901/tsfile/live/1093_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🎬电影频道",CHC影迷电影
 http://113.195.172.192:1808/hls/14/index.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",北京科教
-http://120.76.248.139/live/bfgd/4200000113.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",厦门卫视
-http://192.151.150.154/live/xmws.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",大湾区卫视
-http://198.204.228.26/live/nfws.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",广西国际
-http://198.204.228.26/live/gxgj.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",广西新闻
-http://198.204.228.26/live/gxxw.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",朝阳新闻综合
-http://120.76.248.139/live/bfgd/4200000282.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",辽宁影视剧
-http://120.76.248.139/live/bfgd/4200000070.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",辽宁教育青少
-http://120.76.248.139/live/bfgd/4200000075.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",辽宁生活
-http://120.76.248.139/live/bfgd/4200000073.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",辽宁经济
-http://120.76.248.139/live/bfgd/4200000480.m3u8
-#EXTINF:-1 group-title="🏙️ 地方频道",金川新闻综合
-http://139.203.180.9:90/live/zhxw.m3u8
-#EXTINF:-1 group-title="🏛经典剧场",水浒传
-http://173.208.234.146/live/vlshz.m3u8
-#EXTINF:-1 group-title="🏛经典剧场",西游记
-http://173.208.234.146/live/vlxyj.m3u8
-#EXTINF:-1 group-title="🏛经典剧场",闯关东
-http://173.208.234.146/live/lbchuangguandong.m3u8
+#EXTINF:-1 group-title="🎭 منوعات وترفيه",🇹🇼 TVBS-Asia
+http://38.64.72.148/hls/modn/list/4005/playlist.m3u8
+#EXTINF:-1 group-title="🎵 موسيقى وطرب",🇷🇸 TV Duga+ [Not 24/7]
+http://135.125.238.20:8080/memfs/6c06b323-a7db-443a-a75f-b745da6ca308.m3u8
 #EXTINF:-1 group-title="🐼四川频道",峨眉电影频道
 http://118.122.144.115:8888/newlive/live/hls/32/live.m3u8
+#EXTINF:-1 group-title="👶 أطفال وكرتون",🇦🇷 Disney Channel Latin America
+http://45.171.108.253:8888/DISNEY_CHANNEL/index.m3u8
 #EXTINF:-1 group-title="💰央视付费频道",世界地理
 http://111.61.236.247:9081/hls/62/index.m3u8
-#EXTINF:-1 group-title="📡 卫视频道",三沙卫视
-http://107.150.60.122/live/ssws.m3u8
-#EXTINF:-1 group-title="📡 卫视频道",安徽卫视
-http://107.150.60.122/live/ahwshd.m3u8
-#EXTINF:-1 group-title="📡 卫视频道",海南卫视
-http://120.76.248.139/live/bfgd/4200000473.m3u8
-#EXTINF:-1 group-title="📡 卫视频道",深圳卫视
-http://107.150.60.122/live/szwshd.m3u8
-#EXTINF:-1 group-title="📡 卫视频道",湖北卫视
-http://107.150.60.122/live/hbwshd.m3u8
-#EXTINF:-1 group-title="📡 卫视频道",青海卫视
-http://107.150.60.122/live/qhws.m3u8
-#EXTINF:-1 group-title="📡 卫视频道",黑龙江卫视
-http://107.150.60.122/live/hljwshd.m3u8
 #EXTINF:-1 group-title="📡卫视频道",东南卫视
 http://118.193.115.2:9901/tsfile/live/0137_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="📡卫视频道",东方卫视
@@ -36530,8 +36582,10 @@ http://112.27.5.218:9901/tsfile/live/faacts/0136_1.m3u8?key=txiptv&playlive=1&au
 http://120.238.84.45:9901/tsfile/live/1073_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="📡卫视频道",黑龙江卫视
 http://120.40.39.246:352/newlive/live/hls/29/live.m3u8
-#EXTINF:-1 group-title="📺 其他频道",乐至综合
-http://175.155.106.72:89/live1/live1.m3u8?zsicd
+#EXTINF:-1 group-title="📰 قنوات إخبارية",🇵🇪 RPP TV
+http://190.93.224.42/RPP/index.m3u8
+#EXTINF:-1 group-title="📺 مسلسلات ودراما",🇬🇧 Viasat Epic Drama Ukraine
+http://195.189.60.253/118/index.m3u8
 #EXTINF:-1 group-title="📺 其他频道",多彩文体
 http://113.9.185.28:9003/hls/60/index.m3u8
 #EXTINF:-1 group-title="📺 其他频道",法治
@@ -36560,20 +36614,12 @@ http://113.9.185.28:9003/hls/20/index.m3u8
 http://113.9.185.28:9003/hls/22/index.m3u8
 #EXTINF:-1 group-title="📺 卫视频道",云南卫视
 http://111.61.236.247:9081/hls/32/index.m3u8
-#EXTINF:-1 group-title="📺 卫视频道",兵团卫视
-http://120.238.84.45:9901/tsfile/live/1080_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="📺 卫视频道",内蒙古卫视
 http://121.57.88.206:898/hls/19/index.m3u8
 #EXTINF:-1 group-title="📺 卫视频道",北京卫视
 http://120.211.62.180:8000/hls/35/index.m3u8
-#EXTINF:-1 group-title="📺 卫视频道",厦门卫视
-http://110.80.17.38:9999/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="📺 卫视频道",四川卫视
 http://221.7.49.226:50085/tsfile/live/0123_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="📺 卫视频道",四川科教
-http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8
-#EXTINF:-1 group-title="📺 卫视频道",宁夏卫视
-http://183.129.255.66:8480/hls/48/index.m3u8
 #EXTINF:-1 group-title="📺 卫视频道",山东卫视
 http://113.9.185.28:9003/hls/38/index.m3u8
 #EXTINF:-1 group-title="📺 卫视频道",山西卫视
@@ -36608,20 +36654,6 @@ http://120.237.39.10:9901/tsfile/live/1066_1.m3u8?key=txiptv&playlive=1&down=1
 http://120.238.84.45:9901/tsfile/live/1070_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="📺 卫视频道",青海卫视
 http://218.13.139.26:9901/tsfile/live/0140_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="📺 央视频道",CCTV-12
-http://107.150.60.122/live/cctv12hd.m3u8
-#EXTINF:-1 group-title="📺 央视频道",CCTV-14
-http://198.204.228.26/live/cctv14hd.m3u8
-#EXTINF:-1 group-title="📺 央视频道",CCTV-15
-http://204.12.221.218:8181/3m1080p/cctv15.m3u8
-#EXTINF:-1 group-title="📺 央视频道",CCTV-2
-http://204.12.221.218:8181/3m1080p/cctv2.m3u8
-#EXTINF:-1 group-title="📺 央视频道",CCTV-5
-http://107.150.60.122/live/cctv5hd.m3u8
-#EXTINF:-1 group-title="📺 央视频道",CETV-1
-http://198.204.228.26/live/cetv1hd.m3u8
-#EXTINF:-1 group-title="📺 央视频道",央视台球
-http://107.150.60.122/live/ystq.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-1
 http://112.46.85.60:8009/hls/501/index.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-1
