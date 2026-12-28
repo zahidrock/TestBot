@@ -257,7 +257,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
         seg = seg.strip()
         if not seg:
             continue
-        m = re.match(r"^(\[[\s\S]*?\])\.join\(['"]?['"]?\)", seg)
+        m = re.match(r"""^(\[[\s\S]*?\])\.join\(['"]?['"]?\)""", seg)
         if m:
             try:
                 arr = ast.literal_eval(m.group(1))
@@ -265,10 +265,14 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
                 continue
             except Exception:
                 pass
-        m = re.match(r"^([a-zA-Z_$][\w$]*)\.join\(['"]?['"]?\)", seg)
+        m = re.match(r"""^([a-zA-Z_$][\w$]*)\.join\(['"]?['"]?\)""", seg)
         if m:
             vn = m.group(1)
-            vm = re.search(rf"(?:var|let|const)\s+{re.escape(vn)}\s*=\s*(\[[\s\S]*?\])\s*;", html_text, re.DOTALL)
+            vm = re.search(
+                rf"(?:var|let|const)\s+{re.escape(vn)}\s*=\s*(\[[\s\S]*?\])\s*;",
+                html_text,
+                re.DOTALL,
+            )
             if vm:
                 try:
                     arr = ast.literal_eval(vm.group(1))
@@ -276,10 +280,17 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
                     continue
                 except Exception:
                     pass
-        m = re.match(r"""^document\.getElementById\(\s*['"]?([a-zA-Z0-9_\-]+)['"]?\s*\)\.innerHTML""", seg)
+        m = re.match(
+            r"""^document\.getElementById\(\s*['"]?([a-zA-Z0-9_\-]+)['"]?\s*\)\.innerHTML""",
+            seg,
+        )
         if m:
             eid = m.group(1)
-            em = re.search(rf"""<(?:span|div|p|b|i|strong|a)[^>]*\bid\s*=\s*['"]?{re.escape(eid)}['"]?[^>]*>([\s\S]*?)<\/""", html_text, re.IGNORECASE)
+            em = re.search(
+                rf"""<(?:span|div|p|b|i|strong|a)[^>]*\bid\s*=\s*['"]?{re.escape(eid)}['"]?[^>]*>([\s\S]*?)<\/""",
+                html_text,
+                re.IGNORECASE,
+            )
             if em:
                 parts.append(em.group(1).strip())
                 continue
@@ -296,11 +307,18 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
         m = re.match(r"^([a-zA-Z_$][\w$]*)$", seg)
         if m:
             vn = m.group(1)
-            vm = re.search(rf"""(?:var|let|const)\s+{re.escape(vn)}\s*=\s*['"]([^'"]+)['"]""", html_text)
+            vm = re.search(
+                rf"""(?:var|let|const)\s+{re.escape(vn)}\s*=\s*['"]([^'"]+)['"]""",
+                html_text,
+            )
             if vm:
                 parts.append(vm.group(1))
                 continue
-            vm = re.search(rf"(?:var|let|const)\s+{re.escape(vn)}\s*=\s*(\[[\s\S]*?\])\s*;", html_text, re.DOTALL)
+            vm = re.search(
+                rf"(?:var|let|const)\s+{re.escape(vn)}\s*=\s*(\[[\s\S]*?\])\s*;",
+                html_text,
+                re.DOTALL,
+            )
             if vm:
                 try:
                     arr = ast.literal_eval(vm.group(1))
@@ -312,7 +330,11 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
 
 
 def find_m3u8_direct(html_text: str) -> Optional[str]:
-    m = re.search(r"""(https?://[^\s"'<>\$$\\]+\.m3u8(?:[^\s"'<>\$$\\]*)?)""", html_text, re.IGNORECASE)
+    m = re.search(
+        r"""(https?://[^\s"'<>\[\]\\]+\.m3u8(?:[^\s"'<>\[\]\\]*)?)""",
+        html_text,
+        re.IGNORECASE,
+    )
     return clean_stream_url(m.group(1)) if m else None
 
 
@@ -351,7 +373,11 @@ def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
             if resolved.startswith("http"):
                 return resolved, f"js_func:{fn}"
 
-    m = re.search(r"""sources\s*:\s*\[\s*\{[^}]*?src\s*:\s*([a-zA-Z_$][\w$]*)\s*\(\s*\)""", embed_html, re.IGNORECASE | re.DOTALL)
+    m = re.search(
+        r"""sources\s*:\s*\[\s*\{[^}]*?src\s*:\s*([a-zA-Z_$][\w$]*)\s*\(\s*\)""",
+        embed_html,
+        re.IGNORECASE | re.DOTALL,
+    )
     if m:
         resolved = clean_stream_url(resolve_js_url(m.group(1), embed_html))
         if resolved.startswith("http"):
