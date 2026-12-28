@@ -1,234 +1,206 @@
 #EXTM3U
+#EXTINF:-1 group-title="Unsorted",103.110.236.141:8080 erodekrishnatv
+http://103.110.236.141:8080/hls/erodekrishnatv/index.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 13
+http://103.175.73.12:8080/live/13/13_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 143
+http://103.175.73.12:8080/live/143/143_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 15
+http://103.175.73.12:8080/live/15/15_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 151
+http://103.175.73.12:8080/live/151/151_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 155
+http://103.175.73.12:8080/live/155/155_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 157
+http://103.175.73.12:8080/live/157/157_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 158
+http://103.175.73.12:8080/live/158/158_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 159
+http://103.175.73.12:8080/live/159/159_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 18
+http://103.175.73.12:8080/live/18/18_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 19
+http://103.175.73.12:8080/live/19/19_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 197
+http://103.175.73.12:8080/live/197/197_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 198
+http://103.175.73.12:8080/live/198/198_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 23
+http://103.175.73.12:8080/live/23/23_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 237
+http://103.175.73.12:8080/live/237/237_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 25
+http://103.175.73.12:8080/live/25/25_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 256
+http://103.175.73.12:8080/live/256/256_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 257
+http://103.175.73.12:8080/live/257/257_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 270
+http://103.175.73.12:8080/live/270/270_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 271
+http://103.175.73.12:8080/live/271/271_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 274
+http://103.175.73.12:8080/live/274/274_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 29
+http://103.175.73.12:8080/live/29/29_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 318
+http://103.175.73.12:8080/live/318/318_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 345
+http://103.175.73.12:8080/live/345/345_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 378
+http://103.175.73.12:8080/live/378/378_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 379
+http://103.175.73.12:8080/live/379/379_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 44
+http://103.175.73.12:8080/live/44/44_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 51
+http://103.175.73.12:8080/live/51/51_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 52
+http://103.175.73.12:8080/live/52/52_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 607
+http://103.175.73.12:8080/live/607/607_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.175.73.12:8080 664
+http://103.175.73.12:8080/live/664/664_0.m3u8
+#EXTINF:-1 group-title="Unsorted",103.182.83.246 hls
+http://103.182.83.246/hls/snbcinema.m3u8
 #EXTINF:-1 group-title="Unsorted",103.190.133.68:1935 live
-http://103.190.133.68:1935/news21live/live/chunklist_w870394000.m3u8
-#EXTINF:-1 group-title="Unsorted",115.187.41.216:8080 amardigital
-http://115.187.41.216:8080/hls/amardigital/index.m3u8#fb:M3U_World_4K
-#EXTINF:-1 group-title="Unsorted",173.225.32.123 Cozi-2358
-http://173.225.32.123/Cozi-2358/index.m3u8
-#EXTINF:-1 group-title="Unsorted",178.33.224.197:1935 euroindiemusic
-http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",23.237.104.106:8080 USA_NAT_GEO
-http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8
-#EXTINF:-1 group-title="Unsorted",23.237.104.27:8080 USA_DISCOVERY
-http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8
-#EXTINF:-1 group-title="Unsorted",31.42.176.223:80
-http://31.42.176.223:80/live.ts?channelId=132160&uid=10223&deviceMac=00:1A:79:07:07:43#K3NDC
-#EXTINF:-1 group-title="Unsorted",85.237.89.160:9590 ESPN-HD
-http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8
-#EXTINF:-1 group-title="Unsorted",85.237.89.160:9590 FOX-SPORTS-1
-http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#fb:M3U_World_4K
-#EXTINF:-1 group-title="Unsorted",88.212.15.50 test_black
-http://88.212.15.50/live/test_black/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",88.212.7.14 travel_xp
-http://88.212.7.14/live/travel_xp/index.m3u8
-#EXTINF:-1 group-title="Unsorted",amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv amg00627-banijaygroup-survivor-samsunguk
-http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",app24.jagobd.com.bd anandatv.stream
-http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/index.m3u8
-#EXTINF:-1 group-title="Unsorted",app24.jagobd.com.bd rtv-sg.stream
-http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8
-#EXTINF:-1 group-title="Unsorted",htvajyalint.mada.ps:8888 ajyalint
-http://htvajyalint.mada.ps:8888/ajyalint/index.m3u8
-#EXTINF:-1 group-title="Unsorted",hz1.teleport.cc HLS
-http://hz1.teleport.cc/HLS/SD0.ts
-#EXTINF:-1 group-title="Unsorted",stream.mediawork.cz retrotvHQ1
-http://stream.mediawork.cz/retrotv//retrotvHQ1/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",team-tv.co:81 milan
-http://team-tv.co:81/milan/index.m3u8
-#EXTINF:-1 group-title="Unsorted",v.cdntv.online video_error
-http://v.cdntv.online/video_error/block.m3u8
-#EXTINF:-1 group-title="Unsorted",183.giatvcdn.com giatv-212178
-https://183.giatvcdn.com/giatvplayout7/giatv-212178/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",37ed58e7.wurl.com Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM
-https://37ed58e7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTVNHU3BvcnRzWm9uZV9ITFM/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",5dd3981940faa.streamlock.net thikanatv
-https://5dd3981940faa.streamlock.net/thikanatv/thikanatv/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",5ed325193d4e1.streamlock.net:444 KTVHD
-https://5ed325193d4e1.streamlock.net:444/LiveTV/KTVHD/chunklist.m3u8
-#EXTINF:-1 group-title="Unsorted",a-cdn.herringnetwork.com awee
-https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",a-cdn.klowdtv.com gsn_720p
-https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",aasthaott.akamaized.net smil:aasthausa.smil
-https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",abpmitv.akamaized.net abpnews
-https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8
-#EXTINF:-1 group-title="Unsorted",account19.livebox.co.in Anandabarta2hls
-https://account19.livebox.co.in/Anandabarta2hls/live.m3u8
-#EXTINF:-1 group-title="Unsorted",ads.its-newid.net api
-https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB1700007PK&channel_id=newid_343&tp=samsung_tvplus
-#EXTINF:-1 group-title="Unsorted",amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv
-https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg00312-amg00312c30-amgplt0022.playout.now3.amagi.tv amg00312-amg00312c30-amgplt0022
-https://amg00312-amg00312c30-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c30-amgplt0022/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv 1920x1080_6046040
-https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b6780016ed5f3e507f88b85fae6b53c4d60b9677218dfbc0653f2c5c09975559e3f35faa9daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392e054c12149cd4ef0898a8d2c3e370b12714c2da749b05f8/152/1920x1080_6046040/index.m3u8
-#EXTINF:-1 group-title="Unsorted",amg00841-aenetworksukane-mysterytv-samsunguk-mggb7.amagi.tv amg00841-aenetworksukane-mysterytv-samsunguk
-https://amg00841-aenetworksukane-mysterytv-samsunguk-mggb7.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-mysterytv-samsunguk/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg00841-aenetworksukane-worldwartv-samsunguk-fiod1.amagi.tv amg00841-aenetworksukane-worldwartv-samsunguk
-https://amg00841-aenetworksukane-worldwartv-samsunguk-fiod1.amagi.tv/ts-eu-w1-n2/playlist/amg00841-aenetworksukane-worldwartv-samsunguk/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg00841-amg00841c7-rakuten-uk-2820.playouts.now.amagi.tv amg00841-aeemeafast-historyhuntersrakuten-rakutenuk
-https://amg00841-amg00841c7-rakuten-uk-2820.playouts.now.amagi.tv/playlist/amg00841-aeemeafast-historyhuntersrakuten-rakutenuk/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv amg00861-terninternation-inwild-samsunguk
-https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv amg00966-anthem-tnawrestling-freelivesportsemea
-https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00966-anthem-tnawrestling-freelivesportsemea/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv amg01074-fueltv-fueltvau-samsungau
-https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01076-amg01076c16-samsung-gb-4793.playouts.now.amagi.tv amg01076-lightning-kcvideogameseng-samsunggb
-https://amg01076-amg01076c16-samsung-gb-4793.playouts.now.amagi.tv/playlist/amg01076-lightning-kcvideogameseng-samsunggb/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv amg01076-lightningintern-actionhollywood-samsungnz
-https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/playlist/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv 1920x1080_4716800
-https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd46ae32d0146bb0d235334d8ee44ac7704c49d58827d7b96f9db636d2e530e9e0f59e1a53cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee48f0ed003aa7727e6b2eec3254643ae38cc591c5cd656a67636/60/1920x1080_4716800/index.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv 640x360_1020800
-https://amg01076-lightningintern-actionhollywood-samsungnz-82rry.amagi.tv/ts-eu-w1-n2/playlist/amg01076-lightningintern-actionhollywood-samsungnz/cb513f007f707b8f9fcd2164d5d33bdd844c3bdd0b61cb3071aa448f1dc01e5295c0a89da803ff20549970d865137d201d27974cb92953bc873eb754377b09779c88c1239bc64f5cadd90d2a3ad02b4800bc570ad526543c8abf584cd73fb42e5412be0f235334d8ee44ac7704c49d03de2b2996a9df696c7452599a5d58e7a03cf3c5c9659423a1939b2e2df63d7882dc1b8d8148abe3900ada16c554d92eafec81ab4ec44fb4bb5ed708f020011803709c927090c827d690fa3b7ff4f94f379d901d07d37e6c1cffdf70df3d04df87c5b57cef8420936934ba4fbb478d338b6ca533a68b658da2a1d64e4d38eb91153167e8ddf1dba0751fb468eebaa9c52b2aa6a0403107e87dc82e2e0f95ffe01d908c40c5e16dd6e2293e30d29e489ed2e3d1bff0be4b9a24d8cebbcd6e1500305270e137c7b664d53cc502c18c7405595e4fb99545cee5880d60822e4171f96c75427391b14fa639b026037138d427cc24/130/640x360_1020800/index.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv amg01131-tracetv-tracelatina-klowdtv
-https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv amg01269-willowtvfast-willowplus-distrotvus
-https://amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-distrotvus/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv cgtn-fr-rakuten
-https://amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv/cgtn-fr-rakuten/playlist480p.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv amg01329-otterainc-toongoggles-samsungau
-https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/playlist/amg01329-otterainc-toongoggles-samsungau/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv
-https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01412-xiaomiasia-abpananda-xiaomi-lzyzw.amagi.tv amg01412-xiaomiasia-abpananda-xiaomi
-https://amg01412-xiaomiasia-abpananda-xiaomi-lzyzw.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-abpananda-xiaomi/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01412-xiaomiasia-abpnews-xiaomi-szg3x.amagi.tv amg01412-xiaomiasia-abpnews-xiaomi
-https://amg01412-xiaomiasia-abpnews-xiaomi-szg3x.amagi.tv/ts-eu-w1-n2/playlist/amg01412-xiaomiasia-abpnews-xiaomi/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv amg01412-xiaomiasia-sagamusicharyanvi-xiaomi
-https://amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv/playlist/amg01412-xiaomiasia-sagamusicharyanvi-xiaomi/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01412-xiaomiasia-yrfmusic-xiaomi-1rmk2.amagi.tv amg01412-xiaomiasia-yrfmusic-xiaomi
-https://amg01412-xiaomiasia-yrfmusic-xiaomi-1rmk2.amagi.tv/playlist/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv amg01412-xiaomiasia-zeebusiness-xiaomi
-https://amg01412-xiaomiasia-zeebusiness-xiaomi-ywrtm.amagi.tv/playlist/amg01412-xiaomiasia-zeebusiness-xiaomi/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01412-xiaomiasia-zeenews-xiaomi-nkeug.amagi.tv amg01412-xiaomiasia-zeenews-xiaomi
-https://amg01412-xiaomiasia-zeenews-xiaomi-nkeug.amagi.tv/ts-ap-s1-n1/playlist/amg01412-xiaomiasia-zeenews-xiaomi/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv
-https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv amg01438-ewscrippscompan-courttv-tablo
-https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv amg01438-ewscrippscompan-courttv-tablo
-https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/ts-us-e2-n2/playlist/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8?route_version=v2
-#EXTINF:-1 group-title="Unsorted",amg01444-tennischannelth-tennischannelnl-samsungnl-x3dq1.amagi.tv amg01444-tennischannelth-tennischannelnl-samsungnl
-https://amg01444-tennischannelth-tennischannelnl-samsungnl-x3dq1.amagi.tv/playlist/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv 1920x1080_2790000
-https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/ts-eu-w1-n2/playlist/amg01448-samsungin-news18bangla-samsungin/cb573e1e657b6c9098c93878d1f14682a07b3dcb0e6c886470af4a9765d9775884b7e1bfb415aa204cd717d80e0c69484d168b59822966928c01f1152b791473849bb46baac15056ef8d102b28b36a7d00a85f57893a56218ea7495ec779b0205246b05e6d507f88b85fae6b53c4d60b96772ddfaec0633b75090a9f555bb0a05af09daa676de0bd5a7c2e62a74a26f5bf27978d58eed4c438da12c223b236b5a8c2f5a2301f525c51836acc3b1b4c2a3db88d7c81c05eb7a0fa2b4cf4cebec47c278494b284240b87544b55f6f8dfb06bb5739cc34d090746de54e919d89dad4bd3c771e3511958857f083218a9c1496824a1aa8c85e80a12b361feaeecce497df3dd39775dc061d423646ddead8b5cbc9244cdf60f8cba7c0578d8c913a4cbe6caaf919d5a9020fdc2f6b3345601365755c80ef4da4ed33bd275ad8142730c0d77ac9c54d68f960b633501d5d62cb3797e95d28596c7745288073f5ffb6bcd541566af65392a054c26149cd4efba0bd56dbd853c3ddb50f381351eccd3/156/1920x1080_2790000/index.m3u8
-#EXTINF:-1 group-title="Unsorted",amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv amg01448-samsungin-tv9bangla-samsungin
-https://amg01448-samsungin-tv9bangla-samsungin-9lgnh.amagi.tv/playlist/amg01448-samsungin-tv9bangla-samsungin/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",asianet-prasarbharati.vgcdn.net bd05c931d9d94d288bbe455cc0f7e229
-https://asianet-prasarbharati.vgcdn.net/out/v1/bd05c931d9d94d288bbe455cc0f7e229/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",autentic-autentichistory-1-eu.rlaxxtv.wurl.tv hls-v2
-https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00183.ts
-#EXTINF:-1 group-title="Unsorted",autentic-autentichistory-1-eu.rlaxxtv.wurl.tv hls-v2
-https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00185.ts
-#EXTINF:-1 group-title="Unsorted",autentic-autentichistory-1-eu.rlaxxtv.wurl.tv hls-v2
-https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/1200-00186.ts
-#EXTINF:-1 group-title="Unsorted",autentic-autentichistory-1-eu.rlaxxtv.wurl.tv hls-v2
-https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00188.ts
-#EXTINF:-1 group-title="Unsorted",autentic-autentichistory-1-eu.rlaxxtv.wurl.tv hls-v2
-https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00190.ts
-#EXTINF:-1 group-title="Unsorted",autentic-autentichistory-1-eu.rlaxxtv.wurl.tv hls-v2
-https://autentic-autentichistory-1-eu.rlaxxtv.wurl.tv/345/424209/120190474/099450e8d5618dac6bdb07870056b0c0/hls-v2/512-00192.ts
-#EXTINF:-1 group-title="Unsorted",banglajagotv.livebox.co.in banglajagohls
-https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8
-#EXTINF:-1 group-title="Unsorted",cc-3cyxq80qusspd.akamaized.net cc-3cyxq80qusspd
-https://cc-3cyxq80qusspd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3cyxq80qusspd/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",cc-pisq3rszc5kpz.akamaized.net OTM_BhaktiFlix-SCTE_SAMSUNG
-https://cc-pisq3rszc5kpz.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-pisq3rszc5kpz/OTM/OTM_BhaktiFlix-SCTE_SAMSUNG/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",cc-szrmqvu8zkg16.akamaized.net grngld
-https://cc-szrmqvu8zkg16.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-szrmqvu8zkg16/greengold/stream/grngld/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",cc-wsuyg2uxeak04.akamaized.net cc-wsuyg2uxeak04
-https://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8
-#EXTINF:-1 group-title="Unsorted",cdn-euronews.akamaized.net 25050
-https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8
-#EXTINF:-1 group-title="Unsorted",cdn-ue1-prod.tsv2.amagi.tv amg01415-waterbearnetwor-waterbear-samsungnl
-https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01415-waterbearnetwor-waterbear-samsungnl/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",cdn.pishow.tv 14
-https://cdn.pishow.tv/ott/live/14/master.m3u8
-#EXTINF:-1 group-title="Unsorted",cdn.pishow.tv 227
-https://cdn.pishow.tv/ott/live/227/master.m3u8
-#EXTINF:-1 group-title="Unsorted",cdn.pishow.tv 234
-https://cdn.pishow.tv/ott/live/234/master.m3u8
-#EXTINF:-1 group-title="Unsorted",cdn.pishow.tv 969
-https://cdn.pishow.tv/ott/live/969/master.m3u8
-#EXTINF:-1 group-title="Unsorted",cdn.pishow.tv 993
-https://cdn.pishow.tv/ott/live/993/master.m3u8
-#EXTINF:-1 group-title="Unsorted",d1dclv062w81ra.cloudfront.net
-https://d1dclv062w81ra.cloudfront.net/playlist.m3u8
+http://103.190.133.68:1935/news21live/live/chunklist_w54225199.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net ayushtv
+http://d1msejlow1t3l4.cloudfront.net/fta/ayushtv/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1fodel5fjpe8b.cloudfront.net pb-68r9vf9490xt2
+https://d1fodel5fjpe8b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-68r9vf9490xt2/master.m3u8?ads.ads_cdn=cf&ads.cdn=cf
+#EXTINF:-1 group-title="Unsorted",d1j2u714xk898n.cloudfront.net scheduleMaster
+https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net News1st
+https://d1msejlow1t3l4.cloudfront.net/fta/News1st/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net dishatv
+https://d1msejlow1t3l4.cloudfront.net/fta/dishatv/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net indiavoice
+https://d1msejlow1t3l4.cloudfront.net/fta/indiavoice/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net jaimaharashtra
+https://d1msejlow1t3l4.cloudfront.net/fta/jaimaharashtra/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net jantv
+https://d1msejlow1t3l4.cloudfront.net/fta/jantv/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net mantavya
+https://d1msejlow1t3l4.cloudfront.net/fta/mantavya/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net pasand
+https://d1msejlow1t3l4.cloudfront.net/fta/pasand/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net subhartitv
+https://d1msejlow1t3l4.cloudfront.net/fta/subhartitv/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1msejlow1t3l4.cloudfront.net swarajexpresssmbc
+https://d1msejlow1t3l4.cloudfront.net/fta/swarajexpresssmbc/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",d1qkhu31k9gfli.cloudfront.net a801314f85894ba289029d23aae579a7
+https://d1qkhu31k9gfli.cloudfront.net/v1/a801314f85894ba289029d23aae579a7/airt16KSW.m3u8
+#EXTINF:-1 group-title="Unsorted",d1qqzrxc7kpb0u.cloudfront.net 50e3ae620bd6496cb3ac4294c877c36a
+https://d1qqzrxc7kpb0u.cloudfront.net/v1/50e3ae620bd6496cb3ac4294c877c36a/airtTA6RA.m3u8
+#EXTINF:-1 group-title="Unsorted",d1rc86nwwc9fag.cloudfront.net smil:colorssuper1.smil
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:colorssuper1.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b
+#EXTINF:-1 group-title="Unsorted",d1rc86nwwc9fag.cloudfront.net smil:rishteycineplexukdev.smil
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/chunklist_b1928000.m3u8
 #EXTINF:-1 group-title="Unsorted",d1y1fq5zo7b6pt.cloudfront.net HKMusic
 https://d1y1fq5zo7b6pt.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkmusic/HKTV/HKMusic/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",d2gvyg6lvauoko.cloudfront.net studiooneplus
-https://d2gvyg6lvauoko.cloudfront.net/230226/studiooneplus/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b
-#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net 218f9e64bdce42369500e93cff50572f
-https://d2lk5u59tns74c.cloudfront.net/out/v1/218f9e64bdce42369500e93cff50572f/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d1z9okhs5q5o80.cloudfront.net e8903f8e970841deb594cc7c7f11bc8a
+https://d1z9okhs5q5o80.cloudfront.net/e8903f8e970841deb594cc7c7f11bc8a/etv6N316.m3u8
+#EXTINF:-1 group-title="Unsorted",d2dgecfolnmfcv.cloudfront.net ETV_LIFE_H264-5_cloud_in
+https://d2dgecfolnmfcv.cloudfront.net/v1/master/9d43eacaed199f8d5883927e7aef514a8a08e108/ETV_LIFE_H264-5_cloud_in/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2dsoyvkr33m05.cloudfront.net
+https://d2dsoyvkr33m05.cloudfront.net/index_5.m3u8
+#EXTINF:-1 group-title="Unsorted",d2e1asnsl7br7b.cloudfront.net 7782e205e72f43aeb4a48ec97f66ebbe
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8
+#EXTINF:-1 group-title="Unsorted",d2g1vdc6ozl2o8.cloudfront.net 0a0dc7d7911b4fddbb4dfc963fdd4b9e
+https://d2g1vdc6ozl2o8.cloudfront.net/out/v1/0a0dc7d7911b4fddbb4dfc963fdd4b9e/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2l4ar6y3mrs4k.cloudfront.net ananda-livetv
+https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ananda-livetv/master.m3u8
+#EXTINF:-1 group-title="Unsorted",d2l4ar6y3mrs4k.cloudfront.net asmita-livetv
+https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/asmita-livetv/master.m3u8
+#EXTINF:-1 group-title="Unsorted",d2l4ar6y3mrs4k.cloudfront.net ganga-livetv
+https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8
 #EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net 29c92e0bef954a6d9b0908d1be29c1f0
 https://d2lk5u59tns74c.cloudfront.net/out/v1/29c92e0bef954a6d9b0908d1be29c1f0/index.m3u8
-#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net 40f46fa036df45ee9d28b6eda42eb27c
-https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8
-#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net 60ab07b02a2942498cdd81f045a625a1
-https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index.m3u8
-#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net 6938ef4f35324389bf08c16b7e8cd1f7
-https://d2lk5u59tns74c.cloudfront.net/out/v1/6938ef4f35324389bf08c16b7e8cd1f7/index.m3u8
-#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net 75f3183e143240a29fbddd502a6a3f8d
-https://d2lk5u59tns74c.cloudfront.net/out/v1/75f3183e143240a29fbddd502a6a3f8d/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net 500a6b45f5ae41dda445d912b59eaa09
+https://d2lk5u59tns74c.cloudfront.net/out/v1/500a6b45f5ae41dda445d912b59eaa09/index.m3u8
 #EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net 8b75afc6576f450e8f554b6c877681d2
 https://d2lk5u59tns74c.cloudfront.net/out/v1/8b75afc6576f450e8f554b6c877681d2/index.m3u8
-#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net aed713462c734923aac946a547265288
-https://d2lk5u59tns74c.cloudfront.net/out/v1/aed713462c734923aac946a547265288/index.m3u8
-#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net f5846689505a485a8d4d4c424009c1b3
-https://d2lk5u59tns74c.cloudfront.net/out/v1/f5846689505a485a8d4d4c424009c1b3/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net bc57af15b4df4200af5fa4c1d6ab0a72
+https://d2lk5u59tns74c.cloudfront.net/out/v1/bc57af15b4df4200af5fa4c1d6ab0a72/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net d4435039c7d1433d9b9d0b6cdc9dd4ff
+https://d2lk5u59tns74c.cloudfront.net/out/v1/d4435039c7d1433d9b9d0b6cdc9dd4ff/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net e4182054dce340da9e0ff38b6b3658a4
+https://d2lk5u59tns74c.cloudfront.net/out/v1/e4182054dce340da9e0ff38b6b3658a4/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net f913cf893c594f73b114216e74a2efbc
+https://d2lk5u59tns74c.cloudfront.net/out/v1/f913cf893c594f73b114216e74a2efbc/index.m3u8
 #EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net ffc601b3dc8d41c5b09115702538d75a
 https://d2lk5u59tns74c.cloudfront.net/out/v1/ffc601b3dc8d41c5b09115702538d75a/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2lk5u59tns74c.cloudfront.net fff8f20221d5456e8922e689d71dedc3
+https://d2lk5u59tns74c.cloudfront.net/out/v1/fff8f20221d5456e8922e689d71dedc3/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d2o3r1shda7xvv.cloudfront.net
+https://d2o3r1shda7xvv.cloudfront.net/index_5.m3u8
+#EXTINF:-1 group-title="Unsorted",d34z4embz0hjf6.cloudfront.net d55b3323a9f142638f897378f0b526fe
+https://d34z4embz0hjf6.cloudfront.net/out/v1/d55b3323a9f142638f897378f0b526fe/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d393sxaxig6bax.cloudfront.net 589cf2cf44bf42bb941e817a2240d62e
+https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d3arbp6l7f096k.cloudfront.net pb-gv6wgpbb4mgwk
+https://d3arbp6l7f096k.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-gv6wgpbb4mgwk/playlist.m3u8?ads.ads_cdn=cf&ads.app_domain=APP_DOMAIN&ads.cdn=cf
 #EXTINF:-1 group-title="Unsorted",d3c7vdfq3tyeyw.cloudfront.net ruskmedia
 https://d3c7vdfq3tyeyw.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/rusk_media/v1/channel/ruskmedia/germane.m3u8
-#EXTINF:-1 group-title="Unsorted",d3f088nnrrvkwf.cloudfront.net hls
-https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net 2774c390ad884e06a7b0257c8489e23d
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/2774c390ad884e06a7b0257c8489e23d/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d3gnyty2vddhsg.cloudfront.net pb-ytipwjqub3kf8
+https://d3gnyty2vddhsg.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ytipwjqub3kf8/TMC2_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf
+#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net 3e22a9c278db4e3eb779afd42e41b0a6
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/3e22a9c278db4e3eb779afd42e41b0a6/index.m3u8
 #EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net 4f81bc8d13dd49b484da35988abb8729
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f81bc8d13dd49b484da35988abb8729/index.m3u8
-#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net 4f8d92312b9a4783bbd706cf7ed86085
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f8d92312b9a4783bbd706cf7ed86085/index.m3u8
 #EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net 52b998e9510d41c29ad2ceca8ea3d849
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8
-#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net a3e6a5fec4354ec4ae0ca5ed539ff641
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a3e6a5fec4354ec4ae0ca5ed539ff641/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net 6cd2f649739a45ca9de1daf81cc7d0f2
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6cd2f649739a45ca9de1daf81cc7d0f2/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net 6e14bac6d0384e129521a4d005188bfb
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6e14bac6d0384e129521a4d005188bfb/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net 7ff57cc9046b4c188b51a0d506f36e7f
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8
+#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net afd2e335b0ba40eb9bdf1096118c6ede
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/afd2e335b0ba40eb9bdf1096118c6ede/index.m3u8
 #EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net b17adfe543354fdd8d189b110617cddd
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net da821c24a59d4e57960497aeaca8fb33
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/da821c24a59d4e57960497aeaca8fb33/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d3qs3d2rkhfqrt.cloudfront.net e8c3741f8c154d3185831f4e31777fb2
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/e8c3741f8c154d3185831f4e31777fb2/index.m3u8
+#EXTINF:-1 group-title="Unsorted",d4ddgdmj1cvnm.cloudfront.net scheduleMaster
+https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8
+#EXTINF:-1 group-title="Unsorted",d7x8z4yuq42qn.cloudfront.net
+https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
+#EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:asianetmovies.smil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/chunklist_b1928000.m3u8
+#EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:colorskannadahd1.smil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorskannadahd1.smil/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:colorsmarathihd.smil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsmarathihd.smil/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:colorstamilhd11.smil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorstamilhd11.smil/playlist.m3u8
+#EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:maamovies.smil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/chunklist_b2628000.m3u8
 #EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:starasianet.smil
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8
 #EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:starjalsha.smil
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8
-#EXTINF:-1 group-title="Unsorted",dash2.antik.sk 1plus1_marathon
-https://dash2.antik.sk/live/1plus1_marathon/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",dbcanada.sonarbanglatv.com atv
-https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8
-#EXTINF:-1 group-title="Unsorted",dcn72a38509t.cloudfront.net HKPravachan
-https://dcn72a38509t.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkpravachan/HKTV/HKPravachan/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",de3osy3rc63bo.cloudfront.net HKWebApp
-https://de3osy3rc63bo.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hktv/HKTV/HKWebApp/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",deshitv.deshitv24.net myStream
-https://deshitv.deshitv24.net/live/myStream/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",edge15.vedge.infomaniak.com tvm3
-https://edge15.vedge.infomaniak.com/livecast/tvm3/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",fta.ektv.in 15
-https://fta.ektv.in/live/15/master.m3u8
-#EXTINF:-1 group-title="Unsorted",fta.ektv.in 469
-https://fta.ektv.in/live/469/master.m3u8
-#EXTINF:-1 group-title="Unsorted",fta.ektv.in 577
-https://fta.ektv.in/live/577/master.m3u8
-#EXTINF:-1 group-title="Unsorted",fta.ektv.in 584
-https://fta.ektv.in/live/584/master.m3u8
-#EXTINF:-1 group-title="Unsorted",fta.ektv.in 592
-https://fta.ektv.in/live/592/master.m3u8
-#EXTINF:-1 group-title="Unsorted",fta.ektv.in 700
-https://fta.ektv.in/live/700/master.m3u8
+#EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:starmaa1.smil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/chunklist_b2628000.m3u8
+#EXTINF:-1 group-title="Unsorted",da86m1sqpm3o0.cloudfront.net smil:starpravah.smil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/chunklist_b1928000.m3u8
+#EXTINF:-1 group-title="Unsorted",ddash74r36xqp.cloudfront.net
+https://ddash74r36xqp.cloudfront.net/master.m3u8
+#EXTINF:-1 group-title="Unsorted",dfhsahpa45kk2.cloudfront.net scheduleMaster
+https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8
+#EXTINF:-1 group-title="Unsorted",dt4psgz92awc5.cloudfront.net naazara_tv
+https://dt4psgz92awc5.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/naazara_tv/master.m3u8
+#EXTINF:-1 group-title="Unsorted",dyjmyiv3bp2ez.cloudfront.net liveabr
+https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8
 #EXTINF:-1 group-title="Unsorted",iptv-org.github.io categories
 https://iptv-org.github.io/iptv/categories/kids.m3u
 #EXTINF:-1 group-title="Unsorted",iptv-org.github.io categories
 https://iptv-org.github.io/iptv/categories/movies.m3u
+#EXTINF:-1 group-title="Unsorted",iptv-org.github.io categories
+https://iptv-org.github.io/iptv/categories/news.m3u
 #EXTINF:-1 group-title="Unsorted",iptv-org.github.io categories
 https://iptv-org.github.io/iptv/categories/sports.m3u
 #EXTINF:-1 group-title="Unsorted",iptv-org.github.io countries
@@ -239,111 +211,13 @@ https://iptv-org.github.io/iptv/countries/in.m3u
 https://iptv-org.github.io/iptv/index.m3u
 #EXTINF:-1 group-title="Unsorted",iptv-org.github.io languages
 https://iptv-org.github.io/iptv/languages/ben.m3u
-#EXTINF:-1 group-title="Unsorted",janya-digimix.akamaized.net ngrp:angelspanish_all
-https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-5dbfedccc563080009b60f4a.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-60dafb9a0df1ba000758d37b.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-642abea1283aa4000805bb5b.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-6514346fa76507000887d441.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-654a4ab92c1d330008657ae5.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-655ca7405812e80008883d4e.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-6578843432c1b300089a9a98.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-65790cda6e4f6a0008768764.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-65d87a908145cb0008265c6d.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-65d87fa0f7f0af0008b2358b.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-6759eeb1bd523200083b4f29.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-6850408053d981d1fdb01696.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-686e7499e0ecf0e0cc25dbe3.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-68bb162bb3900870ec364cbe.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-691b023a7613e09a8b209539.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-69a164f76c0414a7ec68de54.m3u8
-#EXTINF:-1 group-title="Unsorted",jmp2.uk
-https://jmp2.uk/plu-69dd5d7bfcb9bf5e3063cb16.m3u8
-#EXTINF:-1 group-title="Unsorted",linear-888.frequency.stream master
-https://linear-888.frequency.stream/dist/xumo/888/hls/master/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",live.skystream.in vbcthdpza
-https://live.skystream.in/live/vbcthdpza/index.m3u8
-#EXTINF:-1 group-title="Unsorted",live.we2live.in dheerantv
-https://live.we2live.in/dheerantv/dheerantv/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",livelegitpro.in newstime
-https://livelegitpro.in/hls2/newstime/index.m3u8
-#EXTINF:-1 group-title="Unsorted",livetv.tarangplus.in live
-https://livetv.tarangplus.in/alankar-origin/live/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",livingindiaottlive.akamaized.net livingindia
-https://livingindiaottlive.akamaized.net/livingindia/index.m3u8
-#EXTINF:-1 group-title="Unsorted",mcncdndigital.com livestream
-https://mcncdndigital.com/WorldPunjabiTV/livestream/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",mediaserver.abnvideos.com streams
-https://mediaserver.abnvideos.com/streams/abnsat.m3u8
-#EXTINF:-1 group-title="Unsorted",mumbai-edge.smartplaytv.in AdhyatmTV
-https://mumbai-edge.smartplaytv.in/AdhyatmTV/index.m3u8
-#EXTINF:-1 group-title="Unsorted",mumbai-edge.smartplaytv.in AnjaliTV
-https://mumbai-edge.smartplaytv.in/AnjaliTV/index.m3u8
-#EXTINF:-1 group-title="Unsorted",mumt04.tangotv.in m18aqlK4GOLDMINEMOVIES
-https://mumt04.tangotv.in/m18aqlK4GOLDMINEMOVIES/index.m3u8
-#EXTINF:-1 group-title="Unsorted",mumt04.tangotv.in m18aqlK4SVBCTELUGU
-https://mumt04.tangotv.in/m18aqlK4SVBCTELUGU/index.m3u8
-#EXTINF:-1 group-title="Unsorted",mumt05.tangotv.in 87NeALx2GYANDARSHAN
-https://mumt05.tangotv.in/87NeALx2GYANDARSHAN/index.m3u8
-#EXTINF:-1 group-title="Unsorted",mumt06.tangotv.in qYyB8fXVREPUBLICBHARAT
-https://mumt06.tangotv.in/qYyB8fXVREPUBLICBHARAT/index.m3u8
-#EXTINF:-1 group-title="Unsorted",origin.dpsgo.com f4TrySe8SoiGF8Lu3EIq1g
-https://origin.dpsgo.com/ssai/event/f4TrySe8SoiGF8Lu3EIq1g/master.m3u8
+#EXTINF:-1 group-title="Unsorted",iptv-org.github.io languages
+https://iptv-org.github.io/iptv/languages/eng.m3u
+#EXTINF:-1 group-title="Unsorted",iptv-org.github.io languages
+https://iptv-org.github.io/iptv/languages/hin.m3u
 #EXTINF:-1 group-title="Unsorted",raw.githubusercontent.com master
 https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
 #EXTINF:-1 group-title="Unsorted",raw.githubusercontent.com streams
 https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u
 #EXTINF:-1 group-title="Unsorted",raw.githubusercontent.com streams
 https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u
-#EXTINF:-1 group-title="Unsorted",rtvelivestream.rtve.es 24h
-https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8
-#EXTINF:-1 group-title="Unsorted",samitaorigin.tangotv.in SAMITAORIGIN
-https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8
-#EXTINF:-1 group-title="Unsorted",samsungau-rialtosamsungaustralia-al2rg.amagi.tv samsungau-rialtosamsungaustralia
-https://samsungau-rialtosamsungaustralia-al2rg.amagi.tv/playlist/samsungau-rialtosamsungaustralia/playlist.m3u8
-#EXTINF:-1 group-title="Unsorted",server.thelegitpro.in kalingatv
-https://server.thelegitpro.in/kalingatv/kalingatv/index.m3u8
-#EXTINF:-1 group-title="Unsorted",server.zillarbarta.com zbbhakti
-https://server.zillarbarta.com/zbbhakti/index.m3u8
-#EXTINF:-1 group-title="Unsorted",server.zillarbarta.com zbcatun
-https://server.zillarbarta.com/zbcatun/video.m3u8
-#EXTINF:-1 group-title="Unsorted",ssai.aniview.com hls
-https://ssai.aniview.com/api/v1/hls/stream.m3u8?AVS_SSAIID=67c0c39764ad6f7dab07aa0b&AV_APPNAME=[ADS.APP_NAME
-#EXTINF:-1 group-title="Unsorted",stream.diyatvinc.com
-https://stream.diyatvinc.com/diya.m3u8
-#EXTINF:-1 group-title="Unsorted",stream.ottlive.co.in aajkikhabar
-https://stream.ottlive.co.in/aajkikhabar/index.m3u8
-#EXTINF:-1 group-title="Unsorted",stream.ottlive.co.in aryatvtamil
-https://stream.ottlive.co.in/aryatvtamil/index.m3u8
-#EXTINF:-1 group-title="Unsorted",stream.ottlive.co.in rplusgold
-https://stream.ottlive.co.in/rplusgold/index.m3u8
-#EXTINF:-1 group-title="Unsorted",streams.tangotv.in ORIGIN
-https://streams.tangotv.in/REPUBLICBHARAT/ORIGIN/index.m3u8
-#EXTINF:-1 group-title="Unsorted",streams.tangotv.in ORIGIN
-https://streams.tangotv.in/SHEMAROOTV/ORIGIN/index.m3u8
-#EXTINF:-1 group-title="Unsorted",toffeelive.com
-https://toffeelive.com/en
-#EXTINF:-1 group-title="Unsorted",vglivessai.akamaized.net 7c8ab820-a4ad-4c48-b326-2d7bc6639cef
-https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/7c8ab820-a4ad-4c48-b326-2d7bc6639cef/index.m3u8
-#EXTINF:-1 group-title="Unsorted",vglivessai.akamaized.net e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7
-https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8
-#EXTINF:-1 group-title="Unsorted",www.cloudflare-terms-of-service-abuse.com
-https://www.cloudflare-terms-of-service-abuse.com/stream.ts
-#EXTINF:-1 group-title="Unsorted",yuppnimrestreammum.akamaized.net smil:aradanatv.smil
-https://yuppnimrestreammum.akamaized.net/181224/smil:aradanatv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b
