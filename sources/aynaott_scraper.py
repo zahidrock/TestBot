@@ -10,32 +10,32 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 from concurrent.futures import TimeoutError as FuturesTimeoutError
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from auto_update import SSL_CTX, TOTAL_TIMEOUT, USER_AGENT, _ssrf_safe_urlopen, clean_url, log, normalize_category_label, normalize_url_key
+from auto_update import (
+    SSL_CTX,
+    TOTAL_TIMEOUT,
+    USER_AGENT,
+    _ssrf_safe_urlopen,
+    clean_url,
+    log,
+    normalize_category_label,
+    normalize_url_key,
+)
 from merge_source_playlists import save_channels
 
 AYNAOTT_ENABLED = os.getenv("AYNAOTT_ENABLED", "true").lower() in ("1", "true", "yes", "on")
-
-
 AYNAOTT_BASE_URL = os.getenv("AYNAOTT_BASE_URL", "https://web.aynaott.com").rstrip("/")
-
-
 AYNAOTT_TENANT_ID = os.getenv("AYNAOTT_TENANT_ID", "").strip()
-
-
 AYNAOTT_PER_PAGE = max(1, min(200, int(os.getenv("AYNAOTT_PER_PAGE", "100"))))
-
-
 AYNAOTT_MAX_PAGES = max(1, min(500, int(os.getenv("AYNAOTT_MAX_PAGES", "100"))))
-
-
 AYNAOTT_MAX_WORKERS = max(1, min(32, int(os.getenv("AYNAOTT_MAX_WORKERS", "12"))))
-
-
 AYNAOTT_INCLUDE_PAID = os.getenv("AYNAOTT_INCLUDE_PAID", "true").lower() in ("1", "true", "yes", "on")
+AYNAOTT_WORKER_TIMEOUT = max(60, int(os.getenv("AYNAOTT_WORKER_TIMEOUT", "180")))
+AYNAOTT_DEBUG_SAMPLE_LIMIT = max(0, int(os.getenv("AYNAOTT_DEBUG_SAMPLE_LIMIT", "5")))
 
 
 def _aynaott_fetch_json(url: str) -> Optional[Dict[str, Any]]:
@@ -50,7 +50,7 @@ def _aynaott_fetch_json(url: str) -> Optional[Dict[str, Any]]:
         headers["X-Tenant-Id"] = AYNAOTT_TENANT_ID
     try:
         req = urllib.request.Request(url, headers=headers, method="GET")
-        with _ssrf_safe_urlopen(req, timeout=max(5.0, TOTAL_TIMEOUT + 3.0), ssl_ctx=SSL_CTX) as resp:
+        with _ssrf_safe_urlopen(req, timeout=max(8.0, TOTAL_TIMEOUT + 5.0), ssl_ctx=SSL_CTX) as resp:
             raw = resp.read(2_000_000)
             data = json.loads(raw.decode("utf-8", errors="ignore"))
             return data if isinstance(data, dict) else None
@@ -59,55 +59,119 @@ def _aynaott_fetch_json(url: str) -> Optional[Dict[str, Any]]:
         return None
 
 
-def _aynaott_fetch_channel_stream(item: Dict[str, Any]) -> Optional[Dict[str, str]]:
+def _extract_stream_url(rec: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
+    stream_headers: Dict[str, Any] = {}
+    stream_url = ""
+
+    stream = rec.get("stream")
+    if isinstance(stream, dict):
+        if isinstance(stream.get("headers"), dict):
+            stream_headers.update(stream["headers"])
+        for key in ("url", "hls", "m3u8", "dash", "mpd", "src", "file"):
+            val = stream.get(key)
+            if isinstance(val, str) and val.strip():
+                stream_url = val.strip()
+                break
+
+    if not stream_url:
+        playback = rec.get("playback")
+        if isinstance(playback, dict):
+            if isinstance(playback.get("headers"), dict):
+                stream_headers.update(playback["headers"])
+            for key in ("url", "hls", "m3u8", "dash", "mpd", "src"):
+                val = playback.get(key)
+                if isinstance(val, str) and val.strip():
+                    stream_url = val.strip()
+                    break
+
+    if not stream_url:
+        sources = rec.get("sources")
+        if isinstance(sources, list):
+            for s in sources:
+                if isinstance(s, dict):
+                    val = s.get("url") or s.get("src") or s.get("file")
+                    if isinstance(val, str) and val.strip():
+                        stream_url = val.strip()
+                        if isinstance(s.get("headers"), dict):
+                            stream_headers.update(s["headers"])
+                        break
+
+    if not stream_url:
+        for key in ("stream_url", "hls", "dash", "m3u8", "mpd", "url", "playback_url"):
+            val = rec.get(key)
+            if isinstance(val, str) and val.strip():
+                stream_url = val.strip()
+                break
+
+    if isinstance(rec.get("headers"), dict):
+        stream_headers.update(rec["headers"])
+
+    return stream_url, stream_headers
+
+
+def _extract_catalog_records(data: Dict[str, Any]) -> List[Dict[str, Any]]:
+    records = data.get("records")
+    if isinstance(records, list):
+        return records
+    for key in ("data", "items", "channels", "results"):
+        val = data.get(key)
+        if isinstance(val, list):
+            return val
+    result = data.get("result")
+    if isinstance(result, dict):
+        for key in ("records", "data", "items", "channels"):
+            val = result.get(key)
+            if isinstance(val, list):
+                return val
+    return []
+
+
+def _aynaott_fetch_channel_stream(
+    item: Dict[str, Any],
+) -> Tuple[str, Optional[Dict[str, str]], Optional[str]]:
     slug = str(item.get("slug") or "").strip()
     channel_data = item.get("data") or {}
     if not slug or not isinstance(channel_data, dict):
-        return None
+        return "invalid_item", None, None
 
     access = channel_data.get("access") if isinstance(channel_data.get("access"), dict) else {}
     access_level = str(access.get("level") or "free").strip().lower()
     if not AYNAOTT_INCLUDE_PAID and access_level == "subscription":
-        return None
+        return "skipped_paid", None, None
 
     raw_title = str(channel_data.get("title") or "Unknown").strip() or "Unknown"
     detail_url = f"{AYNAOTT_BASE_URL}/api/v5/browse/live-tvs/{urllib.parse.quote(slug, safe='')}"
     data = _aynaott_fetch_json(detail_url)
     if not data:
-        return None
+        return "empty_detail", None, None
 
-    rec = data.get("record", data)
+    rec = data.get("record") or data.get("data") or data
     if not isinstance(rec, dict):
-        return None
+        return "invalid_record", None, None
 
-    stream = rec.get("stream") if isinstance(rec.get("stream"), dict) else {}
-    stream_url = str(stream.get("url") or "").strip()
+    stream_url, stream_headers = _extract_stream_url(rec)
     if not stream_url:
-        for key in ("stream_url", "hls", "dash", "m3u8", "mpd"):
-            val = rec.get(key)
-            if val:
-                stream_url = str(val).strip()
-                break
-    if not stream_url:
-        return None
+        detail_info = (
+            f"slug={slug} access={access_level} keys={list(rec.keys())}"
+        )
+        return "no_stream_url", None, detail_info
 
     stream_url = clean_url(urllib.parse.urljoin(AYNAOTT_BASE_URL + "/", stream_url))
     if not stream_url:
-        return None
-
-    stream_headers: Dict[str, Any] = {}
-    if isinstance(stream.get("headers"), dict):
-        stream_headers.update(stream["headers"])
-    if isinstance(rec.get("headers"), dict):
-        stream_headers.update(rec["headers"])
+        return "invalid_stream_url", None, f"slug={slug}"
 
     referer = str(
-        stream_headers.get("Referer") or stream_headers.get("referer")
-        or rec.get("referer") or rec.get("referrer") or f"{AYNAOTT_BASE_URL}/"
+        stream_headers.get("Referer")
+        or stream_headers.get("referer")
+        or rec.get("referer")
+        or rec.get("referrer")
+        or f"{AYNAOTT_BASE_URL}/"
     ).strip()
     user_agent = str(
-        stream_headers.get("User-Agent") or stream_headers.get("user-agent")
-        or rec.get("user_agent") or USER_AGENT
+        stream_headers.get("User-Agent")
+        or stream_headers.get("user-agent")
+        or rec.get("user_agent")
+        or USER_AGENT
     ).strip()
 
     taxonomies = rec.get("taxonomies") if isinstance(rec.get("taxonomies"), dict) else {}
@@ -115,17 +179,21 @@ def _aynaott_fetch_channel_stream(item: Dict[str, Any]) -> Optional[Dict[str, st
     categories = [str(c.get("title") or "").strip() for c in cat_list if isinstance(c, dict) and c.get("title")]
     raw_group = normalize_category_label(categories[0] if categories else "Bangladesh / Entertainment")
 
-    return {
-        "name": raw_title,
-        "tvg_id": str(channel_data.get("id") or slug).strip(),
-        "epg_name": raw_title,
-        "group": raw_group,
-        "url": stream_url,
-        "source_url": f"{AYNAOTT_BASE_URL}/live-tvs/{slug}",
-        "source_type": "aynaott_live",
-        "referer": referer,
-        "user_agent": user_agent,
-    }
+    return (
+        "ok",
+        {
+            "name": raw_title,
+            "tvg_id": str(channel_data.get("id") or slug).strip(),
+            "epg_name": raw_title,
+            "group": raw_group,
+            "url": stream_url,
+            "source_url": f"{AYNAOTT_BASE_URL}/live-tvs/{slug}",
+            "source_type": "aynaott_live",
+            "referer": referer,
+            "user_agent": user_agent,
+        },
+        None,
+    )
 
 
 def scrape_aynaott_candidates() -> Tuple[bool, List[Dict[str, str]], str]:
@@ -142,8 +210,8 @@ def scrape_aynaott_candidates() -> Tuple[bool, List[Dict[str, str]], str]:
         data = _aynaott_fetch_json(cat_url)
         if not data:
             break
-        records = data.get("records")
-        if not isinstance(records, list) or not records:
+        records = _extract_catalog_records(data)
+        if not records:
             break
         for record in records:
             if not isinstance(record, dict):
@@ -152,7 +220,16 @@ def scrape_aynaott_candidates() -> Tuple[bool, List[Dict[str, str]], str]:
             if slug and slug not in seen_slugs:
                 seen_slugs.add(slug)
                 catalog.append({"slug": slug, "data": record})
-        if len(records) < AYNAOTT_PER_PAGE:
+
+        meta = data.get("meta") or data.get("pagination") or {}
+        last_page = meta.get("last_page") or meta.get("total_pages")
+        if last_page is not None:
+            try:
+                if page >= int(last_page):
+                    break
+            except (TypeError, ValueError):
+                pass
+        elif len(records) < AYNAOTT_PER_PAGE:
             break
 
     if not catalog:
@@ -161,22 +238,36 @@ def scrape_aynaott_candidates() -> Tuple[bool, List[Dict[str, str]], str]:
     log(f"AynaOTT inline scraper -> {len(catalog)} catalog channel(s) found; fetching stream URLs...")
     results: List[Dict[str, str]] = []
     seen_urls: Set[str] = set()
+    stats: Counter[str] = Counter()
+    debug_samples: List[str] = []
+
     with ThreadPoolExecutor(max_workers=AYNAOTT_MAX_WORKERS) as pool:
         fmap = {pool.submit(_aynaott_fetch_channel_stream, item): item["slug"] for item in catalog}
         try:
-            for fut in as_completed(fmap, timeout=60):
+            for fut in as_completed(fmap, timeout=AYNAOTT_WORKER_TIMEOUT):
                 try:
-                    res = fut.result(timeout=10)
+                    status, res, debug_info = fut.result(timeout=15)
                 except Exception as exc:
+                    stats["worker_error"] += 1
                     log(f"AynaOTT worker error ({fmap[fut]}): {exc}")
                     continue
-                if res and res.get("url"):
+                stats[status] += 1
+                if debug_info and len(debug_samples) < AYNAOTT_DEBUG_SAMPLE_LIMIT:
+                    debug_samples.append(debug_info)
+                if status == "ok" and res and res.get("url"):
                     u_key = normalize_url_key(res["url"])
                     if u_key and u_key not in seen_urls:
                         seen_urls.add(u_key)
                         results.append(res)
+                    else:
+                        stats["duplicate_url"] += 1
         except FuturesTimeoutError:
+            stats["pool_timeout"] += 1
             log("AynaOTT inline scraper timed out; using partial results.")
+
+    log(f"AynaOTT stats -> {dict(stats)}")
+    for sample in debug_samples:
+        log(f"AynaOTT debug sample -> {sample}")
 
     log(f"AynaOTT inline scraper -> extracted {len(results)} unique stream(s).")
     return bool(results), results, "aynaott_inline_ok" if results else "aynaott_no_streams"
@@ -185,7 +276,7 @@ def scrape_aynaott_candidates() -> Tuple[bool, List[Dict[str, str]], str]:
 def main() -> int:
     ok, items, reason = scrape_aynaott_candidates()
     print(f"[AYNAOTT] {len(items)} ({reason})")
-    save_channels(f"playlists/aynaott.m3u", items)
+    save_channels("playlists/aynaott.m3u", items)
     return 0
 
 
