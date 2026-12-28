@@ -134,7 +134,7 @@ jobs:
           elif [ -f pyproject.toml ]; then
             pip install .
           fi
-          python -m pip install requests pytest
+          python -m pip install requests beautifulsoup4 urllib3 pytest
 
       - name: Run Python syntax and regression tests
         run: |-
@@ -291,7 +291,7 @@ jobs:
           elif [ -f pyproject.toml ]; then
             pip install .
           fi
-          python -m pip install requests
+          python -m pip install requests beautifulsoup4 urllib3
 
       - name: Collect public sources
         continue-on-error: true
@@ -309,7 +309,6 @@ jobs:
         run: python sources/jagobd_scraper.py
         env:
           JAGOBD_PLAYLIST_URL: ${{ secrets.JAGOBD_PLAYLIST_URL }}
-          JAGOBD_SCRAPE_URLS: ${{ secrets.JAGOBD_SCRAPE_URLS }}
 
       - name: Merge and check source playlists
         run: python merge_source_playlists.py
@@ -322,6 +321,7 @@ jobs:
 
           for f in \
             playlists \
+            data/jagobd_channels.json \
             master_playlist.m3u \
             clean_playlist.m3u \
             custom_playlist.m3u; do
