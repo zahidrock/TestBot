@@ -106,7 +106,8 @@ def _escape_m3u_attr(value: str) -> str:
 
 
 def save_channels_m3u(output_path: str, items: List[Dict[str, str]]) -> None:
-    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+    out_dir = os.path.dirname(output_path) or "."
+    os.makedirs(out_dir, exist_ok=True)
     lines: List[str] = ["#EXTM3U"]
     for item in items:
         name = _escape_m3u_attr(item.get("name") or "JagoBD Channel")
@@ -622,7 +623,6 @@ def _resolve_via_token_api(
 
     for path in paths:
         endpoint = urljoin(origin, path)
-        # Try GET with query param
         try:
             sep = "&" if "?" in endpoint else "?"
             resp = session.get(f"{endpoint}{sep}t={token}", headers=headers, timeout=12, verify=False)
@@ -632,7 +632,6 @@ def _resolve_via_token_api(
                     return found, f"api_get:{path}"
         except Exception:
             pass
-        # Try POST JSON
         try:
             resp = session.post(endpoint, json={"t": token}, headers=headers, timeout=12, verify=False)
             if resp.ok and resp.text:
@@ -641,7 +640,6 @@ def _resolve_via_token_api(
                     return found, f"api_post_json:{path}"
         except Exception:
             pass
-        # Try POST form
         try:
             resp = session.post(endpoint, data={"t": token}, headers=headers, timeout=12, verify=False)
             if resp.ok and resp.text:
