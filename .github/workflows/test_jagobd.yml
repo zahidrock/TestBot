@@ -56,7 +56,7 @@ jobs:
             data/jagobd_channels.json
           if-no-files-found: ignore
 
-      - name: Inspect first 3 JagoBD entries
+      - name: Inspect JagoBD scripts and hints
         if: always()
         run: |
           python - <<'EOF'
@@ -66,13 +66,10 @@ jobs:
               print("data/jagobd_channels.json not found")
               raise SystemExit(0)
           data = json.load(open(p, encoding="utf-8"))
-          for r in data[:3]:
-              print(
-                  r.get("name"),
-                  "|", r.get("page_url"),
-                  "| iframes:", r.get("iframe_count"),
-                  "| embed:", r.get("embed_url"),
-                  "| err:", r.get("error"),
-                  "| snippet:", r.get("embed_snippet"),
-              )
+          for r in data:
+              if r.get("embed_url"):
+                  print(r.get("name"), "|", r.get("embed_url"))
+                  print("  scripts:", r.get("embed_scripts"))
+                  print("  hints:", r.get("inline_script_hints"))
+                  break
           EOF
