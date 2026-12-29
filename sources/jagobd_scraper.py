@@ -158,7 +158,7 @@ def make_session(warm_base: bool = True) -> requests.Session:
         total=RETRY_COUNT,
         backoff_factor=1.5,
         status_forcelist=[429, 500, 502, 503, 504],
-        allowed_methods=["GET"],
+        allowed_methods=["GET", "POST"],
     )
     adapter = HTTPAdapter(max_retries=retry, pool_connections=WORKERS, pool_maxsize=WORKERS)
     s.mount("http://", adapter)
@@ -509,6 +509,151 @@ def extract_script_srcs(html_text: str, base_url: str) -> List[str]:
     return srcs
 
 
+def _extract_embed_token_config(embed_html: str) -> Optional[Dict]:
+    for m in re.finditer(r"\{[^{}]*\"t\"\s*:\s*\"[^\"]+\"[^{}]*\}", embed_html or ""):
+        raw = m.group(0)
+        try:
+            cfg = json.loads(raw)
+            if isinstance(cfg, dict) and cfg.get("t"):
+                return cfg
+        except Exception:
+            continue
+    return None
+
+
+def _extract_api_paths_from_js(js_text: str, api_base: str) -> List[str]:
+    paths: List[str] = []
+    base_clean = (api_base or "/api/").strip()
+    if not base_clean.startswith("/"):
+        base_clean = "/" + base_clean
+    if not base_clean.endswith("/"):
+        base_clean += "/"
+
+    for m in re.findall(r"""(?:api|endpoint|url|path)[^"'`\n]{0,40}["'`]((?:/api)?/[A-Za-z0-9_./-]{2,60})["'`]""", js_text or "", re.I):
+        p = m.strip()
+        if p.startswith("//"):
+            continue
+        if not p.startswith("/api/"):
+            p = urljoin(base_clean, p.lstrip("/"))
+        if p not in paths:
+            paths.append(p)
+
+    for fallback in [
+        f"{base_clean}stream",
+        f"{base_clean}play",
+        f"{base_clean}init",
+        f"{base_clean}source",
+        f"{base_clean}manifest",
+        f"{base_clean}token",
+        f"{base_clean}heartbeat",
+    ]:
+        if fallback not in paths:
+            paths.append(fallback)
+    return paths[:12]
+
+
+def _extract_stream_from_payload(payload_text: str) -> Optional[str]:
+    direct = find_m3u8_direct(payload_text)
+    if direct:
+        return direct
+    try:
+        data = json.loads(payload_text)
+    except Exception:
+        data = None
+
+    def _walk(obj) -> Optional[str]:
+        if isinstance(obj, str):
+            s = clean_stream_url(obj)
+            if _is_valid_http_url(s) and (".m3u8" in s.lower() or "manifest" in s.lower() or "playlist" in s.lower()):
+                return s
+            return None
+        if isinstance(obj, dict):
+            for k in ("url", "stream", "stream_url", "src", "file", "hls", "manifest", "playlist", "source"):
+                if k in obj:
+                    found = _walk(obj[k])
+                    if found:
+                        return found
+            for v in obj.values():
+                found = _walk(v)
+                if found:
+                    return found
+        if isinstance(obj, list):
+            for item in obj:
+                found = _walk(item)
+                if found:
+                    return found
+        return None
+
+    if data is not None:
+        return _walk(data)
+    return None
+
+
+def _resolve_via_token_api(
+    session: requests.Session,
+    embed_url: str,
+    embed_html: str,
+    script_srcs: List[str],
+) -> Tuple[Optional[str], str]:
+    cfg = _extract_embed_token_config(embed_html)
+    if not cfg:
+        return None, "no_token_cfg"
+
+    token = str(cfg.get("t") or "").strip()
+    api_base = str(cfg.get("api") or "/api/").strip()
+    parsed = urlparse(embed_url)
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+
+    js_texts: List[str] = []
+    for js_url in script_srcs[:4]:
+        try:
+            js_texts.append(fetch(session, js_url, referer=embed_url))
+        except Exception:
+            continue
+
+    combined_js = "\n".join(js_texts)
+    paths = _extract_api_paths_from_js(combined_js, api_base)
+
+    headers = {
+        "Referer": embed_url,
+        "Origin": origin,
+        "Accept": "application/json, text/plain, */*",
+    }
+
+    for path in paths:
+        endpoint = urljoin(origin, path)
+        # Try GET with query param
+        try:
+            sep = "&" if "?" in endpoint else "?"
+            resp = session.get(f"{endpoint}{sep}t={token}", headers=headers, timeout=12, verify=False)
+            if resp.ok and resp.text:
+                found = _extract_stream_from_payload(resp.text)
+                if found:
+                    return found, f"api_get:{path}"
+        except Exception:
+            pass
+        # Try POST JSON
+        try:
+            resp = session.post(endpoint, json={"t": token}, headers=headers, timeout=12, verify=False)
+            if resp.ok and resp.text:
+                found = _extract_stream_from_payload(resp.text)
+                if found:
+                    return found, f"api_post_json:{path}"
+        except Exception:
+            pass
+        # Try POST form
+        try:
+            resp = session.post(endpoint, data={"t": token}, headers=headers, timeout=12, verify=False)
+            if resp.ok and resp.text:
+                found = _extract_stream_from_payload(resp.text)
+                if found:
+                    return found, f"api_post_form:{path}"
+        except Exception:
+            pass
+
+    return None, "api_no_stream"
+
+
 def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
     unpacked = _try_unpack_eval(embed_html)
     combined = f"{embed_html}\n{unpacked}" if unpacked else embed_html
@@ -661,6 +806,16 @@ def extract_stream(channel: Dict) -> Dict:
             stream_type="m3u8" if ".m3u8" in stream_url.lower() else "stream",
             status="ok",
             method=method,
+        )
+        return result
+
+    api_stream, api_method = _resolve_via_token_api(session, embed_url, embed_html, script_srcs)
+    if api_stream:
+        result.update(
+            stream_url=api_stream,
+            stream_type="m3u8" if ".m3u8" in api_stream.lower() else "stream",
+            status="ok",
+            method=api_method,
         )
         return result
 
