@@ -47,7 +47,7 @@ MAX_RESPONSE_BYTES = 2_000_000
 
 # Built-in defaults (no config.ini required)
 SETTINGS = {
-    "output_dir": "cloudfront_discovery",
+    "output_dir": "data",
     "request_timeout": 15,
     "verify_ssl": True,
     "verify_streams": True,
@@ -445,7 +445,7 @@ class Discovery:
             cfg.update(settings)
         self.settings = cfg
 
-        out_rel = str(cfg["output_dir"]).strip() or "cloudfront_discovery"
+        out_rel = str(cfg["output_dir"]).strip() or "data"
         if _is_tests_path(out_rel):
             raise ValueError("Discovery output_dir must not point inside the tests directory.")
         self.out = (self.root / out_rel).resolve()
@@ -1477,7 +1477,7 @@ def main():
     parser.add_argument("--no-prune", action="store_true",
                         help="Disable stale dead-entry DB pruning.")
     parser.add_argument("--output-dir", default=SETTINGS["output_dir"],
-                        help="Output directory (default: cloudfront_discovery).")
+                        help="Output directory (default: data).")
     args = parser.parse_args()
 
     logging.basicConfig(
