@@ -1,30 +1,23 @@
 #!/usr/bin/env python3
-"""AynaOTT scraper -> playlists/aynaott.m3u"""
+"""AynaOTT scraper -> playlists/aynaott.m3u (standalone, no auto_update dependency)"""
 from __future__ import annotations
 
+import datetime
+import html
+import ipaddress
 import json
 import os
 import re
+import socket
 import ssl
-import time
-import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
-from concurrent.futures import Future, ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from concurrent.futures import TimeoutError as FuturesTimeoutError
 from typing import Any, Dict, List, Optional, Set, Tuple
+from urllib.parse import urlparse
 
-from auto_update import (
-    SSL_CTX,
-    TOTAL_TIMEOUT,
-    USER_AGENT,
-    _ssrf_safe_urlopen,
-    clean_url,
-    log,
-    normalize_category_label,
-    normalize_url_key,
-)
 from merge_source_playlists import save_channels
 
 AYNAOTT_ENABLED = os.getenv("AYNAOTT_ENABLED", "true").lower() in ("1", "true", "yes", "on")
@@ -36,6 +29,75 @@ AYNAOTT_MAX_WORKERS = max(1, min(32, int(os.getenv("AYNAOTT_MAX_WORKERS", "12"))
 AYNAOTT_INCLUDE_PAID = os.getenv("AYNAOTT_INCLUDE_PAID", "true").lower() in ("1", "true", "yes", "on")
 AYNAOTT_WORKER_TIMEOUT = max(60, int(os.getenv("AYNAOTT_WORKER_TIMEOUT", "180")))
 AYNAOTT_DEBUG_SAMPLE_LIMIT = max(0, int(os.getenv("AYNAOTT_DEBUG_SAMPLE_LIMIT", "5")))
+
+TOTAL_TIMEOUT = float(os.getenv("HTTP_TIMEOUT", "10"))
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/125.0.0.0 Safari/537.36"
+)
+
+_SSL_VERIFY = os.getenv("SSL_VERIFY", "1").strip().lower() not in ("0", "false", "no", "off")
+SSL_CTX = ssl.create_default_context()
+if not _SSL_VERIFY:
+    SSL_CTX.check_hostname = False
+    SSL_CTX.verify_mode = ssl.CERT_NONE
+
+
+def log(msg: str) -> None:
+    ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    print(f"[{ts}] {msg}")
+
+
+def clean_url(raw_url: str) -> str:
+    url = html.unescape((raw_url or "").strip()).replace("\\/", "/")
+    if "|" in url:
+        url = url.split("|", 1)[0].strip()
+    return url.strip()
+
+
+def normalize_url_key(raw_url: str) -> str:
+    cleaned = clean_url(raw_url)
+    parsed = urlparse(cleaned)
+    if not parsed.scheme or not parsed.netloc:
+        return cleaned.lower()
+    return f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{parsed.path}"
+
+
+def normalize_category_label(label: str) -> str:
+    cleaned = re.sub(r"\s+", " ", (label or "").strip())
+    return cleaned or "Bangladesh / Entertainment"
+
+
+def _is_private_or_loopback_ip(ip_str: str) -> bool:
+    try:
+        addr = ipaddress.ip_address(ip_str)
+        return (
+            addr.is_private
+            or addr.is_loopback
+            or addr.is_link_local
+            or addr.is_multicast
+            or addr.is_reserved
+            or addr.is_unspecified
+        )
+    except ValueError:
+        return True
+
+
+def _ssrf_safe_urlopen(req: urllib.request.Request, timeout: float = 15.0, ssl_ctx: Optional[ssl.SSLContext] = None):
+    parsed = urlparse(req.full_url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError(f"Unsupported URL scheme or host: {req.full_url}")
+
+    host = parsed.hostname
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    for info in infos:
+        ip_str = info[4][0]
+        if _is_private_or_loopback_ip(ip_str):
+            raise ValueError(f"Blocked private/loopback IP for {host}: {ip_str}")
+
+    return urllib.request.urlopen(req, timeout=timeout, context=ssl_ctx or SSL_CTX)
 
 
 def _aynaott_fetch_json(url: str) -> Optional[Dict[str, Any]]:
@@ -151,9 +213,7 @@ def _aynaott_fetch_channel_stream(
 
     stream_url, stream_headers = _extract_stream_url(rec)
     if not stream_url:
-        detail_info = (
-            f"slug={slug} access={access_level} keys={list(rec.keys())}"
-        )
+        detail_info = f"slug={slug} access={access_level} keys={list(rec.keys())}"
         return "no_stream_url", None, detail_info
 
     stream_url = clean_url(urllib.parse.urljoin(AYNAOTT_BASE_URL + "/", stream_url))
