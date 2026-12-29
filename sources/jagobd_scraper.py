@@ -71,6 +71,31 @@ def normalize_category_label(label: str) -> str:
     return cleaned or "Bangladesh / Entertainment"
 
 
+def clean_channel_name(name: str) -> str:
+    """Remove trailing Live / Live TV suffixes, including glued variants like Ananda TVLive TV."""
+    cleaned = html.unescape((name or "").strip())
+    cleaned = re.sub(r"\s+", " ", cleaned)
+
+    # Repeatedly strip trailing live suffixes (with or without space/separator)
+    patterns = [
+        r"(?:[\s\-–—|:]+)?(?:watch\s+live|online\s+tv|live\s*tv|tv\s*live)\s*$",
+        r"(?:[\s\-–—|:]+)?live\s*$",
+        r"(?:tv)(?:live(?:\s*tv)?)\s*$",
+    ]
+    while True:
+        prev = cleaned
+        for pat in patterns:
+            cleaned = re.sub(pat, lambda m: "TV" if m.group(0).lower().startswith("tvlive") else "", cleaned, flags=re.IGNORECASE).strip(" -–—|:")
+            cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        if cleaned == prev:
+            break
+
+    # Fix cases like "Ananda TVLive TV" -> "Ananda TV"
+    cleaned = re.sub(r"\b(TV)(?:live(?:\s*tv)?)\b", r"\1", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned or "JagoBD Channel"
+
+
 def parse_m3u_to_channel_dicts(m3u_text: str) -> Tuple[Dict[str, str], List[Dict[str, str]]]:
     header: Dict[str, str] = {}
     entries: List[Dict[str, str]] = []
@@ -87,7 +112,8 @@ def parse_m3u_to_channel_dicts(m3u_text: str) -> Tuple[Dict[str, str], List[Dict
             logo_m = re.search(r'tvg-logo="([^"]*)"', line)
             current_group = group_m.group(1).strip() if group_m else "Bangladesh / Entertainment"
             current_logo = logo_m.group(1).strip() if logo_m else ""
-            current_name = line.split(",", 1)[1].strip() if "," in line else "JagoBD Channel"
+            raw_name = line.split(",", 1)[1].strip() if "," in line else "JagoBD Channel"
+            current_name = clean_channel_name(raw_name)
         elif not line.startswith("#"):
             entries.append({
                 "name": current_name or "JagoBD Channel",
@@ -110,7 +136,7 @@ def save_channels_m3u(output_path: str, items: List[Dict[str, str]]) -> None:
     os.makedirs(out_dir, exist_ok=True)
     lines: List[str] = ["#EXTM3U"]
     for item in items:
-        name = _escape_m3u_attr(item.get("name") or "JagoBD Channel")
+        name = _escape_m3u_attr(clean_channel_name(item.get("name") or "JagoBD Channel"))
         group = _escape_m3u_attr(item.get("group") or "Bangladesh / Entertainment")
         logo = _escape_m3u_attr(item.get("logo") or "")
         url = (item.get("url") or "").strip()
@@ -225,13 +251,13 @@ def get_channels_from_category(session: requests.Session, cat_url: str) -> Tuple
                 href = html.unescape(a_tags[-1].get("href", "")).strip()
                 if not is_valid_channel_url(href):
                     continue
-                name = (a_tags[-1].get("title") or a_tags[-1].get_text(strip=True) or "").strip()
+                name = clean_channel_name(a_tags[-1].get("title") or a_tags[-1].get_text(strip=True) or "")
                 img = li.select_one("img")
                 logo = ""
                 if img:
                     logo = html.unescape((img.get("src") or img.get("data-src") or "")).strip()
                     if not name:
-                        name = (img.get("alt") or "").strip()
+                        name = clean_channel_name(img.get("alt") or "")
                     if logo and not logo.startswith("http"):
                         logo = BASE + "/" + logo.lstrip("/")
                 if name and href not in channels:
@@ -242,12 +268,12 @@ def get_channels_from_category(session: requests.Session, cat_url: str) -> Tuple
                 href = html.unescape(a["href"]).strip()
                 if not is_valid_channel_url(href) or href in channels:
                     continue
-                title = (a.get("title") or a.get_text(strip=True) or "").strip()
+                title = clean_channel_name(a.get("title") or a.get_text(strip=True) or "")
                 img = a.find("img")
                 logo = ""
                 if img:
                     if not title:
-                        title = (img.get("alt") or "").strip()
+                        title = clean_channel_name(img.get("alt") or "")
                     logo = html.unescape((img.get("src") or img.get("data-src") or "")).strip()
                     if logo and not logo.startswith("http"):
                         logo = BASE + "/" + logo.lstrip("/")
@@ -269,13 +295,14 @@ def collect_all_channels(session: requests.Session) -> List[Dict]:
         if ok:
             any_category_ok = True
         for url, (name, logo) in ch.items():
+            clean_name = clean_channel_name(name)
             if url not in merged:
-                merged[url] = {"name": name, "logo": logo, "categories": [cat_name]}
+                merged[url] = {"name": clean_name, "logo": logo, "categories": [cat_name]}
             else:
                 if cat_name not in merged[url]["categories"]:
                     merged[url]["categories"].append(cat_name)
-                if len(name) > len(merged[url]["name"]):
-                    merged[url]["name"] = name
+                if len(clean_name) > len(merged[url]["name"]):
+                    merged[url]["name"] = clean_name
                 if logo and not merged[url]["logo"]:
                     merged[url]["logo"] = logo
 
@@ -873,7 +900,7 @@ def load_jagobd_playlist() -> Tuple[bool, List[Dict[str, str]], str]:
         cleaned = clean_stream_url(e.get("url") or "")
         if not _is_valid_http_url(cleaned):
             continue
-        name = (e.get("name") or "").strip() or "JagoBD Channel"
+        name = clean_channel_name(e.get("name") or "")
         items.append({
             "name": name,
             "epg_name": name,
@@ -917,7 +944,7 @@ def scrape_jagobd_channels() -> Tuple[bool, List[Dict[str, str]], str]:
             continue
         seen_urls.add(cleaned)
         cats = ",".join(r.get("categories") or ["Bangladesh / Entertainment"])
-        name = (r.get("name") or "").strip() or "JagoBD Channel"
+        name = clean_channel_name(r.get("name") or "")
         items.append({
             "name": name,
             "epg_name": name,
