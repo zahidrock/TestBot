@@ -35,12 +35,11 @@ jobs:
       - name: Compile check jagobd_scraper.py
         run: python -m py_compile sources/jagobd_scraper.py
 
-      - name: Run JagoBD scraper
+      - name: Run standalone JagoBD scraper
         env:
           JAGOBD_CATEGORIES: ${{ inputs.categories }}
-          PYTHONPATH: ${{ github.workspace }}
         run: |
-          python -m sources.jagobd_scraper
+          python sources/jagobd_scraper.py
 
       - name: Show summary of results
         if: always()
