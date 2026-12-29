@@ -137,7 +137,7 @@ def get_categories() -> List[str]:
 
 def clean_stream_url(raw_url: str) -> str:
     """Remove trailing query auth tokens and pipe header suffixes."""
-    url = (raw_url or "").strip().replace("\/", "/")
+    url = (raw_url or "").strip().replace("\\/", "/")
     if "|" in url:
         url = url.split("|", 1)[0].strip()
     url = re.sub(r"[?&]wmsAuthSign=[^&]*", "", url)
@@ -347,7 +347,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
         seg = seg.strip()
         if not seg:
             continue
-        m = re.match(r"""^(\[[\s\S]*?\])\.join\(['"']?['"']?\)""", seg)
+        m = re.match(r"""^(\[[\s\S]*?\])\.join\(['"]?['"]?\)""", seg)
         if m:
             try:
                 arr = ast.literal_eval(m.group(1))
@@ -355,7 +355,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
                 continue
             except Exception:
                 pass
-        m = re.match(r"""^([a-zA-Z_$][\w$]*)\.join\(['"']?['"']?\)""", seg)
+        m = re.match(r"""^([a-zA-Z_$][\w$]*)\.join\(['"]?['"]?\)""", seg)
         if m:
             vn = m.group(1)
             vm = re.search(
@@ -371,20 +371,20 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
                 except Exception:
                     pass
         m = re.match(
-            r"""^document\.getElementById\(\s*['"']?([a-zA-Z0-9_\-]+)['"']?\s*\)\.innerHTML""",
+            r"""^document\.getElementById\(\s*['"]?([a-zA-Z0-9_\-]+)['"]?\s*\)\.innerHTML""",
             seg,
         )
         if m:
             eid = m.group(1)
             em = re.search(
-                rf"""<(?:span|div|p|b|i|strong|a)[^>]*\bid\s*=\s*['"']?{re.escape(eid)}['"']?[^>]*>([\s\S]*?)<\/""",
+                rf"""<(?:span|div|p|b|i|strong|a)[^>]*\bid\s*=\s*['"]?{re.escape(eid)}['"]?[^>]*>([\s\S]*?)<\/""",
                 html_text,
                 re.IGNORECASE,
             )
             if em:
                 parts.append(em.group(1).strip())
                 continue
-        m = re.match(r"""^['"']([^'"']*)['"']$""", seg)
+        m = re.match(r"""^['"]([^'"]*)['"]$""", seg)
         if m:
             parts.append(m.group(1))
             continue
@@ -398,7 +398,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
         if m:
             vn = m.group(1)
             vm = re.search(
-                rf"""(?:var|let|const)\s+{re.escape(vn)}\s*=\s*['"']([^'"']+)['"']""",
+                rf"""(?:var|let|const)\s+{re.escape(vn)}\s*=\s*['"]([^'"]+)['"]""",
                 html_text,
             )
             if vm:
@@ -416,7 +416,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
                     continue
                 except Exception:
                     pass
-    return "".join(parts).replace("\/", "/")
+    return "".join(parts).replace("\\/", "/")
 
 
 def find_m3u8_direct(html_text: str) -> Optional[str]:
@@ -430,11 +430,11 @@ def find_m3u8_direct(html_text: str) -> Optional[str]:
 
 def find_embed_url(html_text: str) -> Optional[str]:
     pats = [
-        r"""<iframe[^>]+src\s*=\s*["']?\s*(https?://[^"'<>\s]*embed\.php[^"'<>\s]*)""",
-        r"""<iframe[^>]+src\s*=\s*["']?\s*(//[^"'<>\s]*embed\.php[^"'<>\s]*)""",
-        r"""<iframe[^>]+src\s*=\s*["']?\s*(/[^"'<>\s]*embed\.php[^"'<>\s]*)""",
-        r"""<iframe[^>]+src\s*=\s*["']\s*(https?://[^"'<>\s]+)["']""",
-        r"""<iframe[^>]+src\s*=\s*(https?://[^"'<>\s]+)""",
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(https?://[^"'>\s]*embed\.php[^"'>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(//[^"'>\s]*embed\.php[^"'>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(/[^"'>\s]*embed\.php[^"'>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']\s*(https?://[^"'>\s]+)["']""",
+        r"""<iframe[^>]+src\s*=\s*(https?://[^"'>\s]+)""",
     ]
     for pat in pats:
         m = re.search(pat, html_text, re.IGNORECASE)
@@ -484,15 +484,15 @@ def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
         except Exception:
             continue
 
-    m = re.search(r"""hls\.loadSource\s*\(\s*['"']([^'"']+)['"']""", embed_html, re.I)
+    m = re.search(r"""hls\.loadSource\s*\(\s*['"]([^'"]+)['"]""", embed_html, re.I)
     if m:
         return clean_stream_url(m.group(1)), "hls_load_source"
 
     for pat in [
-        r"""['"'](https?://[^'"']+\.m3u8[^'"']*)['"']""",
-        r"""file\s*:\s*['"']([^'"']+\.m3u8[^'"']*)['"']""",
-        r"""src\s*:\s*['"']([^'"']+\.m3u8[^'"']*)['"']""",
-        r"""source\s*:\s*['"']([^'"']+\.m3u8[^'"']*)['"']""",
+        r"""['"](https?://[^'"]+\.m3u8[^'"]*)['"]""",
+        r"""file\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
+        r"""src\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
+        r"""source\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
     ]:
         m = re.search(pat, embed_html, re.I)
         if m and m.group(1).startswith("http"):
@@ -512,6 +512,7 @@ def extract_stream(channel: Dict) -> Dict:
         "status": "no_stream",
         "method": None,
         "error": None,
+        "iframe_count": 0,
     }
     if is_skip_url(url):
         result["status"] = "skipped_radio_news"
@@ -535,6 +536,8 @@ def extract_stream(channel: Dict) -> Dict:
         result["status"] = "error"
         result["error"] = "page_fetch_failed_after_retries"
         return result
+
+    result["iframe_count"] = len(re.findall(r"<iframe\b", page_html, re.IGNORECASE))
 
     direct = find_m3u8_direct(page_html)
     if direct:
