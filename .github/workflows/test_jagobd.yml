@@ -38,8 +38,9 @@ jobs:
       - name: Run JagoBD scraper
         env:
           JAGOBD_CATEGORIES: ${{ inputs.categories }}
+          PYTHONPATH: ${{ github.workspace }}
         run: |
-          python sources/jagobd_scraper.py
+          python -m sources.jagobd_scraper
 
       - name: Show summary of results
         if: always()
