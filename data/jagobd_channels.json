@@ -36,35 +36,13 @@
     "inline_script_hints": []
   },
   {
-    "name": "Asian TV",
-    "page_url": "https://www.jagobd.com/asiantv",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/asian-test-sample-ok-d.stream/playlist.m3u8?st=0rULmxd0Yehur1lIEszRrw&e=1798552378&n=52.240",
-    "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=asiantvbd26&host=1",
-    "status": "ok",
-    "method": "api_post_form:/api/play",
-    "error": null,
-    "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Asian TV live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\" h",
-    "embed_scripts": [
-      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
-    ],
-    "inline_script_hints": [
-      "{\"t\":\"WzEsImJDZW1jVF9yTFl4TGw1SFUiLDE3OTg1NzM5NzcsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.QIZRldH7K-tKmfR42zcjHtQP\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
-    ]
-  },
-  {
     "name": "ATN Bangla",
     "page_url": "https://www.jagobd.com/atn-bangla",
     "logo": "https://www.jagobd.com/wp-content/uploads/2015/12/atn-bangla1-155x158.webp",
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbd-8-org.stream/playlist.m3u8?st=YQA8BJKgWHkYYsFNBcnaDw&e=1798552378&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbd-8-org.stream/playlist.m3u8?st=6PqU15KBId42mU70enDOBQ&e=1798564328&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnbdss&host=1",
     "status": "ok",
@@ -76,7 +54,29 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzI3LCJkZlNCMnkyb2dNemlPaUV6IiwxNzk4NTczOTc3LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.OB_HFunEYLeK4lzju7XhtIWr\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzI3LCJHTldhdVhROEV0RDhLdUplIiwxNzk4NTg1OTI3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.DmDewcvbpnBBFhBL0QkPHAZk\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+    ]
+  },
+  {
+    "name": "Asian TV",
+    "page_url": "https://www.jagobd.com/asiantv",
+    "logo": "",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/asian-test-sample-ok-d.stream/playlist.m3u8?st=iKoh4OQp9s_2jvqhTC8sDQ&e=1798564328&n=134.138",
+    "stream_type": "m3u8",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=asiantvbd26&host=1",
+    "status": "ok",
+    "method": "api_post_form:/api/play",
+    "error": null,
+    "iframe_count": 1,
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Asian TV live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\" h",
+    "embed_scripts": [
+      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
+    ],
+    "inline_script_hints": [
+      "{\"t\":\"WzEsImFhVXVSaG5CWm10TGJrTloiLDE3OTg1ODU5MjcsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.f89X2mUIe1szgsi977RUCS5c\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
     ]
   },
   {
@@ -86,7 +86,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/aljazeera.stream/playlist.m3u8?st=pCNocsZ3kf2Lw38fnMJG8Q&e=1798552379&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/aljazeera.stream/playlist.m3u8?st=tURysx7U91UaQhEAQs0wqw&e=1798564328&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=aljazeera&host=1",
     "status": "ok",
@@ -98,7 +98,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzY0LCJ1OXhNQzFES3ZmakVSRGlCIiwxNzk4NTczOTc3LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.I-d-xVygmEudy7OyGPo1oVot\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzY0LCJlSUsxRkE1d1lSNUNOV21nIiwxNzk4NTg1OTI3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.AHfPD2nFjEg__iViYYxJhAz0\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -108,7 +108,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/playlist.m3u8?st=FPD263OSUBXlPUT6Lws2dg&e=1798552379&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/playlist.m3u8?st=nGmZybVeUI-mUd-AkXHuVQ&e=1798564328&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=anandatv&host=1",
     "status": "ok",
@@ -120,7 +120,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzQ3LCJISDB1SGtWcUk3VjRXWnBHIiwxNzk4NTczOTc3LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.HQi6fORzSVUdVMXmpda2LPKh\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzQ3LCJxblVNVXh4OUhxM3dka01kIiwxNzk4NTg1OTI3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.ZcV-Cp1nNSBfqaOmH-DBRFH4\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -130,7 +130,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8?st=ZvNMCmg6c9ZveV8ztyJaMw&e=1798552379&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8?st=AjGy3JuNc4OEEueP79OrSg&e=1798564329&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnuk&host=1",
     "status": "ok",
@@ -142,7 +142,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzQ5LCJCZ3g1Ul9XbjhUWWRHNC0tIiwxNzk4NTczOTc4LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.UMf7r3T4RdmB9mwd6yBAgULG\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzQ5LCJXS1hQYV9GeUJjSVBDZGREIiwxNzk4NTg1OTI3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.ENvDEZqqNe3Fi78d-6NqiYD9\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -152,7 +152,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnislamictv.stream/playlist.m3u8?st=5wWYu2-r78UPDvS7qDVpkg&e=1798552379&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnislamictv.stream/playlist.m3u8?st=SOwZN3dCLZxeCFAvHM3-2A&e=1798564329&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnislamictv&host=1",
     "status": "ok",
@@ -164,7 +164,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzUxLCJiQS03cC1iWjF5SHZSQXl5IiwxNzk4NTczOTc3LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.gxbRowl8i17EQR465a22rnWP\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzUxLCJ2RmlwdlpzOU9xV2p2YU1xIiwxNzk4NTg1OTI3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.ZAUuBu0fF1HJ-_Zneu4uMt6i\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -192,7 +192,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnmusic.stream/playlist.m3u8?st=ROJX9db6gjilR6n6goqftA&e=1798552382&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnmusic.stream/playlist.m3u8?st=ZWrwJ0y_eHAzZ8Tu6-WBDA&e=1798564332&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnmusic&host=1",
     "status": "ok",
@@ -204,29 +204,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzI5LCJzb05BWk5kMlgzcjJ5WmZqIiwxNzk4NTczOTgwLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.gJXOGQ16N3Y8Yby2jmP15kIE\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
-    ]
-  },
-  {
-    "name": "ATN News",
-    "page_url": "https://www.jagobd.com/atnnews",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2016/08/atn-news-150x150.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnws-sg.stream/playlist.m3u8?st=qcw6m6Q33oerKeWkD_WPJA&e=1798552382&n=52.240",
-    "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnnewsss&host=1",
-    "status": "ok",
-    "method": "api_post_form:/api/play",
-    "error": null,
-    "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>ATN News live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\" h",
-    "embed_scripts": [
-      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
-    ],
-    "inline_script_hints": [
-      "{\"t\":\"WzksIkhRX0JDWkoxUmp4T1V5SXoiLDE3OTg1NzM5ODAsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.jKVB_0OEF_uJr3twpyIujCgY\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+      "{\"t\":\"WzI5LCJreTlJOE1WUjFrcmlONTFpIiwxNzk4NTg1OTMwLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.E0j8pa2M8ZzRs2bT1_OI1h61\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -236,7 +214,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/banglav000.stream/playlist.m3u8?st=x_engyfLZcp2tXK-dJ3gFg&e=1798552382&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/banglav000.stream/playlist.m3u8?st=tjBhOADi3Z4o3GJFKFlNLA&e=1798564332&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=bvsn564sdes&host=1",
     "status": "ok",
@@ -248,7 +226,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzQsInh1TW5xX2hkVWFzRlp6NkciLDE3OTg1NzM5ODAsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.eH2jzRzuMUo13trMHRdtsa-1\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+      "{\"t\":\"WzQsImtmejV3a1BpaXpfMlFLTy0iLDE3OTg1ODU5MzAsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.FF7VMWmPXAjIB8bc8TVMeEx3\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
     ]
   },
   {
@@ -258,7 +236,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/biswabanglatv.stream/playlist.m3u8?st=4lXNZHH5K0ax2WWnhQny9Q&e=1798552382&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/biswabanglatv.stream/playlist.m3u8?st=YYLTwnMoKDTG92qFQTgMOA&e=1798564332&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=biswabanglatv&host=1",
     "status": "ok",
@@ -270,7 +248,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzQzLCJKV19rQmNubXktQkp2UXhOIiwxNzk4NTczOTgxLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.2_5KObUFlI_VmqCAspyruozH\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzQzLCIxWEhXcDVDdDk4a19MVncwIiwxNzk4NTg1OTMxLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.BMNUtc8F3GfkJTCh3XcKFS6a\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -280,7 +258,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/boishakhitv-org.stream/playlist.m3u8?st=82X6PlmF6MdwYgD40n0m1w&e=1798552383&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/boishakhitv-org.stream/playlist.m3u8?st=f3L-miDHR1aLpGPni3iLgA&e=1798564332&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=boishakhitvp&host=1",
     "status": "ok",
@@ -292,7 +270,29 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzMwLCJCVmducVhOcjl4NWdPQlRGIiwxNzk4NTczOTgxLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.G0S7tCnXJC5B81uk0nsGVj_U\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzMwLCJNaFZERWV6OWZvOXRrLXhvIiwxNzk4NTg1OTMxLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.YAtMmXb2Mr3p1fKieODi2qEu\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+    ]
+  },
+  {
+    "name": "ATN News",
+    "page_url": "https://www.jagobd.com/atnnews",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2016/08/atn-news-150x150.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnws-sg.stream/playlist.m3u8?st=ZFIdhdBcGViOJCygUdNFNQ&e=1798564332&n=134.138",
+    "stream_type": "m3u8",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=atnnewsss&host=1",
+    "status": "ok",
+    "method": "api_post_form:/api/play",
+    "error": null,
+    "iframe_count": 1,
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>ATN News live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\" h",
+    "embed_scripts": [
+      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
+    ],
+    "inline_script_hints": [
+      "{\"t\":\"WzksIlVMRm1jalVlOXVOb2ZOMVIiLDE3OTg1ODU5MzEsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.-l17xCd-WfA9wMaID1Oykqbg\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
     ]
   },
   {
@@ -302,7 +302,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvnational-ctg.stream/playlist.m3u8?st=DV9lwEqf4gQYQGUrZ6VMlw&e=1798552383&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvnational-ctg.stream/playlist.m3u8?st=PsjRnMtwgUhiws33H8mZXw&e=1798564334&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=btvctg&host=1",
     "status": "ok",
@@ -314,7 +314,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzMxLCIwaDhoak5IXzNfRDlON2lpIiwxNzk4NTczOTgxLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.mRkhffXwx5kPaNmhhBn5Xzil\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzMxLCJZbENmOXhzUE1EZFNGc251IiwxNzk4NTg1OTMyLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.RF0RdF-CMh9wf2_hI7leVXCR\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -324,7 +324,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvbd-office-sg.stream/playlist.m3u8?st=Ad9dTYFiPyhcou5ATK3CyA&e=1798552385&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvbd-office-sg.stream/playlist.m3u8?st=XCFnAZyk0aGQ9YaVMTHO_Q&e=1798564335&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=btvworlds&host=1",
     "status": "ok",
@@ -336,51 +336,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzEwLCJNdy1FS0VuWXpPeHlleG9XIiwxNzk4NTczOTgzLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ._JcocNqkweIam31Jpd7sblLg\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
-    ]
-  },
-  {
-    "name": "BTV National",
-    "page_url": "https://www.jagobd.com/btvnational",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2017/08/btvctg.png",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvnational1.stream/playlist.m3u8?st=x8fMDRT53AYmkll9LV7Mgg&e=1798552386&n=52.240",
-    "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=btvnationalbd&host=1",
-    "status": "ok",
-    "method": "api_post_form:/api/play",
-    "error": null,
-    "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>BTV National live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnec",
-    "embed_scripts": [
-      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
-    ],
-    "inline_script_hints": [
-      "{\"t\":\"WzM0LCI5enJFbVRPOU9LaVExVXkwIiwxNzk4NTczOTg0LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.aVbO3DhNgFD04Gbng7Uac0Wd\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
-    ]
-  },
-  {
-    "name": "Channel 24",
-    "page_url": "https://www.jagobd.com/channel24",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel24-sg-e8e.stream/playlist.m3u8?st=erIUU46OIcoSGGyXXgzL9A&e=1798552386&n=52.240",
-    "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=channel241&host=1",
-    "status": "ok",
-    "method": "api_post_form:/api/play",
-    "error": null,
-    "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Channel 24 live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\"",
-    "embed_scripts": [
-      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
-    ],
-    "inline_script_hints": [
-      "{\"t\":\"WzMsInBtNXJ4ZHFXVTdISm9hR2siLDE3OTg1NzM5ODQsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.32DB0VdUgFkTm0j8DOsjRCkQ\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+      "{\"t\":\"WzEwLCJDVHk4TUNIMThnVmJFZk5wIiwxNzk4NTg1OTM0LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.mhhu7cqVQ0ezazWC2zSQcUzP\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -390,7 +346,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/cb24.stream/playlist.m3u8?st=qX5le-_qLjkkYE2RHxTbNA&e=1798552386&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/cb24.stream/playlist.m3u8?st=Trr5gsLRhhnYUNThgOGrrA&e=1798564335&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=atvcanada&host=1",
     "status": "ok",
@@ -402,7 +358,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzU0LCI1cGlRbG13bGJaUGlJTVZkIiwxNzk4NTczOTg0LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.tU2LQG2J1P8W8N4dgA5fgBqH\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzU0LCJlc3FXWFRCSExseEVSZFJsIiwxNzk4NTg1OTM0LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.JI2FqsHmPevjU-eI-Fw7rJfT\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -412,7 +368,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel9hd.stream/playlist.m3u8?st=SwZzgYuGigkJ1JreS64sRg&e=1798552386&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel9hd.stream/playlist.m3u8?st=I0qI4gx9T0xZAI5aYUihPA&e=1798564336&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=channel9hd&host=1",
     "status": "ok",
@@ -424,7 +380,51 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzM5LCJmZ2Q1ZlQycEVRMDJLc0NKIiwxNzk4NTczOTg0LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.hJnysxcJTtCNR1Wq8TPerOoD\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzM5LCJwMTR0bmNzNjRsN3R5eGIxIiwxNzk4NTg1OTM0LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.NG3QvlVwfIWtpv6ABOOdrOip\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+    ]
+  },
+  {
+    "name": "BTV National",
+    "page_url": "https://www.jagobd.com/btvnational",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2017/08/btvctg.png",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvnational1.stream/playlist.m3u8?st=h-AMY1rWbhGL2dfhsba6BQ&e=1798564336&n=134.138",
+    "stream_type": "m3u8",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=btvnationalbd&host=1",
+    "status": "ok",
+    "method": "api_post_form:/api/play",
+    "error": null,
+    "iframe_count": 1,
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>BTV National live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnec",
+    "embed_scripts": [
+      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
+    ],
+    "inline_script_hints": [
+      "{\"t\":\"WzM0LCJweHQ4WnU2ekFfRXg1eVZpIiwxNzk4NTg1OTM0LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.yFAPj1Q2qTNyl6CD-TovTd2l\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+    ]
+  },
+  {
+    "name": "Channel 24",
+    "page_url": "https://www.jagobd.com/channel24",
+    "logo": "",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel24-sg-e8e.stream/playlist.m3u8?st=p23n2K0uXNAF0xGOXgUlNg&e=1798564336&n=134.138",
+    "stream_type": "m3u8",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=channel241&host=1",
+    "status": "ok",
+    "method": "api_post_form:/api/play",
+    "error": null,
+    "iframe_count": 1,
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Channel 24 live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\"",
+    "embed_scripts": [
+      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
+    ],
+    "inline_script_hints": [
+      "{\"t\":\"WzMsIm54ZEdUYzZJSVBhLUxmUVMiLDE3OTg1ODU5MzQsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.wMKMR6vuMxVu8KHgHLTF1lhO\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
     ]
   },
   {
@@ -452,7 +452,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/chsukoff.stream/playlist.m3u8?st=uGxbv8bptg490un1Avpn1w&e=1798552387&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/chsukoff.stream/playlist.m3u8?st=T30HXNNrwIbQCaFrcrtRvg&e=1798564337&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=chsuk&host=1",
     "status": "ok",
@@ -464,29 +464,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzMyLCIyQy00MERFcnUyX0lTRzExIiwxNzk4NTczOTg1LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.lzHjjbnWqCLpXRFVDOCHpLIc\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
-    ]
-  },
-  {
-    "name": "Channeli",
-    "page_url": "https://www.jagobd.com/channeli",
-    "logo": "",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/playlist.m3u8?st=ViO3DaQOOzyIP_wWw3LxHA&e=1798552388&n=52.240",
-    "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=chibd1&host=1",
-    "status": "ok",
-    "method": "api_post_form:/api/play",
-    "error": null,
-    "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Channeli live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\" h",
-    "embed_scripts": [
-      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
-    ],
-    "inline_script_hints": [
-      "{\"t\":\"WzYsIkZWUnM4ZHRBaXg1UVlzbzMiLDE3OTg1NzM5ODcsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.lTNasrJ2ppIOAASRGQw2NkhB\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+      "{\"t\":\"WzMyLCI5MmdMTTNSRjU0NnJRTHc1IiwxNzk4NTg1OTM1LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.xsc927zdRr59IGroh9SFWN48\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -496,7 +474,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/dbcnews.stream/playlist.m3u8?st=vWgvYYDrGR6MOKzSrMHZxg&e=1798552389&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/dbcnews.stream/playlist.m3u8?st=1HQvJ3as_0MDdDWXZQUdCg&e=1798564338&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=dbcnews&host=1",
     "status": "ok",
@@ -508,29 +486,29 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzM1LCJlRW9TdmZYV09ubmpuMk5JIiwxNzk4NTczOTg3LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.MeEM3StMUSUWIyqiuneROs7P\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzM1LCJkOWs1UVBKT1FsMkYzc19zIiwxNzk4NTg1OTM3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.ULSdMVJJl5Z-Nh78DjrLENrQ\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
-    "name": "DesheBideshe TV | Canada",
-    "page_url": "https://www.jagobd.com/deshebideshe-tv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2016/08/deshebideshe-1-170x170.webp",
+    "name": "Channeli",
+    "page_url": "https://www.jagobd.com/channeli",
+    "logo": "",
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshebideshe.stream/playlist.m3u8?st=XHyqQExqhvLJ17V7dr9hpQ&e=1798552389&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/playlist.m3u8?st=vDN4kXCGMXxpVJG2esG1RQ&e=1798564339&n=134.138",
     "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=deshebideshe&host=1",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=chibd1&host=1",
     "status": "ok",
     "method": "api_post_form:/api/play",
     "error": null,
     "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>DesheBideshe TV | Canada live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link re",
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Channeli live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\" h",
     "embed_scripts": [
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzU4LCJONThiTVQ5NVRnVXZVMEZlIiwxNzk4NTczOTg3LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.-HePSBkxZ_PGPRCkl2OUCdHO\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzYsIjZmMFNtNFZ6NWtjOFNMbDEiLDE3OTg1ODU5MzcsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.g9Ynj40LBCv96w6rob4CC_Dd\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
     ]
   },
   {
@@ -540,7 +518,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekattor.stream/playlist.m3u8?st=I4UgEADF7nMjkyzlPtGsHw&e=1798552389&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekattor.stream/playlist.m3u8?st=_E-Ia7mXRAF3H5qQL-MWVQ&e=1798564339&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=ekattor12&host=1",
     "status": "ok",
@@ -552,7 +530,29 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzUsInF5aWpmUUJ5WGowUmpvRDYiLDE3OTg1NzM5ODgsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.O2oOCE-SwsFmFAKrit58s3lT\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+      "{\"t\":\"WzUsIkZiSEtlYjhVNThoekdxSUYiLDE3OTg1ODU5MzcsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.1JF_9WL8JKR3bbGDZmCQHJnh\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+    ]
+  },
+  {
+    "name": "DesheBideshe TV | Canada",
+    "page_url": "https://www.jagobd.com/deshebideshe-tv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2016/08/deshebideshe-1-170x170.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshebideshe.stream/playlist.m3u8?st=E23XMvPHWRWpdvhw5JofeQ&e=1798564339&n=134.138",
+    "stream_type": "m3u8",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=deshebideshe&host=1",
+    "status": "ok",
+    "method": "api_post_form:/api/play",
+    "error": null,
+    "iframe_count": 1,
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>DesheBideshe TV | Canada live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link re",
+    "embed_scripts": [
+      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
+    ],
+    "inline_script_hints": [
+      "{\"t\":\"WzU4LCJMSUt4dEZhMlljTmdocnl1IiwxNzk4NTg1OTM3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.sFqlqVi1ByqiMELSzc4qGogI\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -562,7 +562,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/playlist.m3u8?st=QRxVQ6GCyDOXWYjKXRp00g&e=1798552390&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/playlist.m3u8?st=RdzpHyePd9CIXcwF0WtMgA&e=1798564340&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=globalbd&host=1",
     "status": "ok",
@@ -574,7 +574,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzU5LCJXTmd1QmthQml2RWoxbENhIiwxNzk4NTczOTg4LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.e32zOhPV06IenIPuWlfuSiEV\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzU5LCI3QWNPYVlSMWdBRnhDcHRIIiwxNzk4NTg1OTM4LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.MOQedZZr_7f_F_IekxFWV1Ga\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -584,7 +584,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/playlist.m3u8?st=WA1hsOi1lCE20axAri0Okg&e=1798552390&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/playlist.m3u8?st=zbAgv8Q8FnXUrRiaxiBLnA&e=1798564340&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=ekusheytvss&host=1",
     "status": "ok",
@@ -596,7 +596,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzM3LCJVeXhUakQwb29saERRSGJ1IiwxNzk4NTczOTg4LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.xA8q5_REBtUFDkZfF7gfrmPl\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzM3LCJROENMTDRiQjVxUVJNYlVEIiwxNzk4NTg1OTM4LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.an2QvqO8EfguOpHrOWgMYSt7\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -624,7 +624,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/playlist.m3u8?st=fqVTHUWdnLkWW6UteHWt2g&e=1798552391&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/playlist.m3u8?st=ml4ffpGOgaBQxp61dY5yAg&e=1798564342&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=gtvbd&host=1",
     "status": "ok",
@@ -636,7 +636,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzYxLCJoMzZ0TUJmRVVIQWJHb2xvIiwxNzk4NTczOTkwLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.7PvznPMai_On8IoJ8IYmwt_v\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzYxLCJoOTJsa0FnLVUzeVdIUWwyIiwxNzk4NTg1OTQwLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.YaCcc1mJbYmPkIUVUFu2dfp3\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -646,7 +646,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/independent-8-org.stream/playlist.m3u8?st=jWit9iijjVHcj830ifEMZQ&e=1798552392&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/independent-8-org.stream/playlist.m3u8?st=YZ8-6csbwq2bIalI7-3UjA&e=1798564342&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=inde24s&host=1",
     "status": "ok",
@@ -658,7 +658,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzcsIjRwQXNoXzRDNWpFdEhHVngiLDE3OTg1NzM5OTAsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.wf0MVwkbYlN025j3aSBDKdvB\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+      "{\"t\":\"WzcsIlZHdS10U1FTT0ZSaUlYUnUiLDE3OTg1ODU5NDAsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.2-o3NerZzxby6zJqDp9xSiBK\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
     ]
   },
   {
@@ -668,7 +668,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/jagonews24.stream/playlist.m3u8?st=YQK2ECRSAYlzMbvXJEMFrw&e=1798552392&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/jagonews24.stream/playlist.m3u8?st=QGyyJL10f-l7DMpgb0gVXQ&e=1798564342&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=jagonews244&host=1",
     "status": "ok",
@@ -680,7 +680,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzYwLCJnVXhIT3RrZFF5ZnpWTml0IiwxNzk4NTczOTkwLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.4zYEaUCyySMZuZ7gdLCCEnBE\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzYwLCJpSDRGdW5UbFJSeTR0Yy01IiwxNzk4NTg1OTQxLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.Iei8vyGxOKSzz21-Cnqlr7nl\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -690,7 +690,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/jamuna-test-sample-ok.stream/playlist.m3u8?st=OrbV9OR7hnGpd92REZrlKg&e=1798552392&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/jamuna-test-sample-ok.stream/playlist.m3u8?st=V64YF0qSYOMIqgK1Ow56-w&e=1798564343&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=jamunass&host=1",
     "status": "ok",
@@ -702,7 +702,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzIsIkFZcTNoYm5ZcUNPaHlPaGwiLDE3OTg1NzM5OTEsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.As2Pocjz3qOFEKJbppncPiep\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+      "{\"t\":\"WzIsIjRfaDEtMDAzV2k4aDFaQTgiLDE3OTg1ODU5NDEsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.uZ9ljpV7dA5fOJsitZKX2G4U\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
     ]
   },
   {
@@ -712,7 +712,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/millenniumtv-odr-up2.stream/playlist.m3u8?st=ifQWga6mrr4gp7DVPVOrkA&e=1798552393&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/millenniumtv-odr-up2.stream/playlist.m3u8?st=tHdyzHoKDSi6HyQToMMLYQ&e=1798564344&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=millennium&host=1",
     "status": "ok",
@@ -724,7 +724,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzUwLCJ2X25oSkRnck5nay1leEh2IiwxNzk4NTczOTkxLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.t4ExNfSTQiatMX1YwxLvJqd6\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzUwLCJWUnkzSUt3OGYyQ28xQWFDIiwxNzk4NTg1OTQyLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.d_vSX9yKi8GBhlRHV52d0NDI\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -734,7 +734,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mohonatv.stream/playlist.m3u8?st=pXtWTrfuu0zE-FA0XGD2yQ&e=1798552393&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mohonatv.stream/playlist.m3u8?st=ifhlDgzI5rSKRUI1tPkomQ&e=1798564344&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=mohonatvs&host=1",
     "status": "ok",
@@ -746,7 +746,29 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzQ4LCJweGQ3cmotMERGTS11a2pkIiwxNzk4NTczOTkyLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.CRdPOfpkPciPhe7a8aokai6j\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzQ4LCJZX0lJNjNRMm5DejlsMXJzIiwxNzk4NTg1OTQyLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.beYBYIeDJ-IFQJ3GEswAbWSm\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+    ]
+  },
+  {
+    "name": "Movie Bangla",
+    "page_url": "https://www.jagobd.com/moviebangla",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla-155x158.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/moviebanglalink2.stream/playlist.m3u8?st=qPAhVnGvvROKXKQ-i2_FJg&e=1798564345&n=134.138",
+    "stream_type": "m3u8",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=moviebangla-ups&host=1",
+    "status": "ok",
+    "method": "api_post_form:/api/play",
+    "error": null,
+    "iframe_count": 1,
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Movie Bangla live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnec",
+    "embed_scripts": [
+      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
+    ],
+    "inline_script_hints": [
+      "{\"t\":\"WzU1LCJ3clI3RHNjYllFRXJvWG0tIiwxNzk4NTg1OTQzLCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.Sj1tiKZUYCIjt1-fLHf8tKQq\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -768,35 +790,13 @@
     "inline_script_hints": []
   },
   {
-    "name": "Movie Bangla",
-    "page_url": "https://www.jagobd.com/moviebangla",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla-155x158.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/moviebanglalink2.stream/playlist.m3u8?st=7dlJqQlOhBfjkyIlAfpXeg&e=1798552394&n=52.240",
-    "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=moviebangla-ups&host=1",
-    "status": "ok",
-    "method": "api_post_form:/api/play",
-    "error": null,
-    "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Movie Bangla live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnec",
-    "embed_scripts": [
-      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
-    ],
-    "inline_script_hints": [
-      "{\"t\":\"WzU1LCJ2dXJNNFVwSUd2ak1sZThPIiwxNzk4NTczOTkzLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.eHSNDKOifTaCwCbJFrgDTw7C\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
-    ]
-  },
-  {
     "name": "My TV",
     "page_url": "https://www.jagobd.com/my-tv",
     "logo": "https://www.jagobd.com/wp-content/uploads/2015/12/mytv-155x158.webp",
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mytv-up-off.stream/playlist.m3u8?st=xdSe8iu9TXKkYj3xo0VM5g&e=1798552395&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mytv-up-off.stream/playlist.m3u8?st=P-KlJHP0QNElK3aYSWVcwA&e=1798564345&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=sdfsdfgs&host=1",
     "status": "ok",
@@ -808,7 +808,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzUzLCI5M3RocTZwNmowbmpFOFBJIiwxNzk4NTczOTkzLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.3B3BRn-MqatAUJPBLAPyooh-\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzUzLCIzTV82TWpTWlFnUm9SZ1h1IiwxNzk4NTg1OTQ0LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.1fIxh7Gym8UIfFwsFstozvNn\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -818,7 +818,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/news24local.stream/playlist.m3u8?st=Zp25KkwQADxwtW0vxC7BWw&e=1798552395&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/news24local.stream/playlist.m3u8?st=FQf4LZYAnKtzKy7Ki1O2nw&e=1798564346&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=news24bd&host=1",
     "status": "ok",
@@ -830,7 +830,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzQyLCJSQUVCQk9xRmRCNk1YX19BIiwxNzk4NTczOTkzLCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.Yx97O5tAkAvtlGkxdzz66wep\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzQyLCJTazc5X0tudkFVR00taVBWIiwxNzk4NTg1OTQ0LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.cfz2VuAJtBItcCO3maQ3NKHx\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -840,7 +840,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/nexustv.stream/playlist.m3u8?st=o0O1HFGi55E6p6vPUZzzvA&e=1798552395&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/nexustv.stream/playlist.m3u8?st=EMWu6faNCTPD0Zkw8JeWaA&e=1798564346&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=nexustv&host=1",
     "status": "ok",
@@ -852,7 +852,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzU3LCJKa1AtTlJlRjdfRmJqZ1p5IiwxNzk4NTczOTk0LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.v88CqLktv_GZqrDomksC4Ha6\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzU3LCJmazZuTlpPNWduekFyLWJYIiwxNzk4NTg1OTQ0LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.fAqAOVKGg70yyiMflBYf76yV\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -880,7 +880,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8?st=ZFcg_Bv7XC4PxUK5xGIjOA&e=1798552396&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8?st=SrtJHZLTZHPwI_9INMAXYA&e=1798564348&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=nokia&host=1",
     "status": "ok",
@@ -892,29 +892,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzQxLCIxd3NkdHJHakp3VEM1ci1MIiwxNzk4NTczOTk0LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.9DRzKRAc5ZjJ275uobIZjgy1\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
-    ]
-  },
-  {
-    "name": "RTV",
-    "page_url": "https://www.jagobd.com/rtv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/rtvbd-155x158.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/playlist.m3u8?st=fHZbF2tDeH52zY8AwRC8Xg&e=1798552397&n=52.240",
-    "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=rtvss5&host=1",
-    "status": "ok",
-    "method": "api_post_form:/api/play",
-    "error": null,
-    "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>RTV live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\" href=\"",
-    "embed_scripts": [
-      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
-    ],
-    "inline_script_hints": [
-      "{\"t\":\"WzM2LCJBMTZ4T3RQTVF0NmhJZ3BqIiwxNzk4NTczOTk1LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.GIEyjrfQliXBs5XYR1Y7UQ5W\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzQxLCI4SThxbmFhVjk3RFpnRlFGIiwxNzk4NTg1OTQ2LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ._d1STHLs4DReqA8hAD6UBy-D\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -924,7 +902,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/satvoff5666.stream/playlist.m3u8?st=pw7X8gBqu_JNT6BH8IY6TA&e=1798552397&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/satvoff5666.stream/playlist.m3u8?st=mCJV5sEFbLyo4dGnGJjFog&e=1798564349&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=satvs24&host=1",
     "status": "ok",
@@ -936,29 +914,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzQ0LCJyZ0tadk5yOEFXcnB6Q3FLIiwxNzk4NTczOTk2LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.45a0W6qNWjkH1SAdNVUpyG_e\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
-    ]
-  },
-  {
-    "name": "Songsad TV",
-    "page_url": "https://www.jagobd.com/songsadtv",
-    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/songsodtv-155x158.webp",
-    "categories": [
-      "bangla-channel"
-    ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/songsodtv-world.stream/playlist.m3u8?st=qR1PAbNARMpQ9rrMqCJ39w&e=1798552398&n=52.240",
-    "stream_type": "m3u8",
-    "embed_url": "https://tvzz.jagobd.com/embed.php?u=sangsadtv&host=1",
-    "status": "ok",
-    "method": "api_post_form:/api/play",
-    "error": null,
-    "iframe_count": 1,
-    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Songsad TV live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\"",
-    "embed_scripts": [
-      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
-    ],
-    "inline_script_hints": [
-      "{\"t\":\"WzYzLCJHdVRDQ09fQmFQbC1rMkl2IiwxNzk4NTczOTk2LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.gecVhLpc28Wv9XqAmg0CfzDy\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzQ0LCJMR1hHM0R6ajdXTXl4TnBkIiwxNzk4NTg1OTQ3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.tC4ECSgjGm2zpQB0Yyt0bUau\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -968,7 +924,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/somoyt000011226615544544.stream/playlist.m3u8?st=GfwlcfqIsbhmprxHGRdK-w&e=1798552398&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/somoyt000011226615544544.stream/playlist.m3u8?st=BFgjk1kddQlrXWCdE8qyoQ&e=1798564349&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=somoy5&host=1",
     "status": "ok",
@@ -980,7 +936,51 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzgsIkVfcTZ1aUR2cTVCc3V6dWkiLDE3OTg1NzM5OTYsIl9OZFh3VVZWIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.3WIolVr8TdigF-stmL5jno1T\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+      "{\"t\":\"WzgsImRaa2diUDd2b0hvM0VTWnQiLDE3OTg1ODU5NDcsImRZdldDa01LIiwicjVOZFBvSzMiLCJ3d3cuamFnb2JkLmNvbSJd.A-G9fyDjrKYXHmym-S012gYm\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doubleclick"
+    ]
+  },
+  {
+    "name": "RTV",
+    "page_url": "https://www.jagobd.com/rtv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/rtvbd-155x158.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/playlist.m3u8?st=3XxmEBbi0HrXCq4xD_B6tQ&e=1798564349&n=134.138",
+    "stream_type": "m3u8",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=rtvss5&host=1",
+    "status": "ok",
+    "method": "api_post_form:/api/play",
+    "error": null,
+    "iframe_count": 1,
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>RTV live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\" href=\"",
+    "embed_scripts": [
+      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
+    ],
+    "inline_script_hints": [
+      "{\"t\":\"WzM2LCJDdDlROUloMHdCNEhhQnZUIiwxNzk4NTg1OTQ3LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.a33r79u2P9Vot_S1vUJZsp1-\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+    ]
+  },
+  {
+    "name": "Songsad TV",
+    "page_url": "https://www.jagobd.com/songsadtv",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2017/01/songsodtv-155x158.webp",
+    "categories": [
+      "bangla-channel"
+    ],
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/songsodtv-world.stream/playlist.m3u8?st=S9lpzMZB2kvi4nuG8MuqEg&e=1798564349&n=134.138",
+    "stream_type": "m3u8",
+    "embed_url": "https://tvzz.jagobd.com/embed.php?u=sangsadtv&host=1",
+    "status": "ok",
+    "method": "api_post_form:/api/play",
+    "error": null,
+    "iframe_count": 1,
+    "embed_snippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>Songsad TV live - Jagobd.com</title> <link rel=\"stylesheet\" href=\"/assets/player.css?v=1798396634\"> <link rel=\"preconnect\"",
+    "embed_scripts": [
+      "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
+    ],
+    "inline_script_hints": [
+      "{\"t\":\"WzYzLCJtQnF3bjNsX01pbkVtdXE2IiwxNzk4NTg1OTQ4LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.xxZpV6HRJFLX-WpQCi8RO3Qj\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   },
   {
@@ -990,7 +990,7 @@
     "categories": [
       "bangla-channel"
     ],
-    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/varendratv.stream/playlist.m3u8?st=Uj2v6tc9cG0Zn-YnMgJqQg&e=1798552399&n=52.240",
+    "stream_url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/varendratv.stream/playlist.m3u8?st=sw1uZ-RYcOLGyiiatskqOA&e=1798564350&n=134.138",
     "stream_type": "m3u8",
     "embed_url": "https://tvzz.jagobd.com/embed.php?u=varendratv&host=1",
     "status": "ok",
@@ -1002,7 +1002,7 @@
       "https://tvzz.jagobd.com/assets/player.js?v=1798396120"
     ],
     "inline_script_hints": [
-      "{\"t\":\"WzMzLCJVRExuTDZWb1dmZEIxVWlkIiwxNzk4NTczOTk3LCJfTmRYd1VWViIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.kkY_Lk5pROkVFTCKJl_vMa2a\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
+      "{\"t\":\"WzMzLCJDVkYxUEM1SDZiSlNHa3AyIiwxNzk4NTg1OTQ4LCJkWXZXQ2tNSyIsInI1TmRQb0szIiwid3d3LmphZ29iZC5jb20iXQ.PqpQvtoZVPpjzK3leHkVtX-N\",\"api\":\"/api/\",\"beat\":30,\"host\":true,\"ads\":\"https://pubads.g.doublecli"
     ]
   }
 ]
