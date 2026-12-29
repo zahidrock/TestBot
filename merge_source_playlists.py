@@ -22,12 +22,10 @@ EXTINF_RE = re.compile(r"^#EXTINF", re.IGNORECASE)
 
 
 def clean_stream_url(raw_url: str) -> str:
-    """Remove trailing query auth tokens and pipe header suffixes."""
+    """Remove pipe header suffixes; keep query auth tokens."""
     url = (raw_url or "").strip().replace("\\/", "/")
     if "|" in url:
         url = url.split("|", 1)[0].strip()
-    url = re.sub(r"[?&]wmsAuthSign=[^&]*", "", url)
-    url = re.sub(r"\?&+$", "", url)
     return url.strip()
 
 
@@ -51,6 +49,12 @@ def parse_m3u_entries(path: Path, source_tag: str) -> list[tuple[str, str, str]]
             pending_props.append(line)
             continue
         url = clean_stream_url(line)
+        for part in line.partition("|")[2].split("&"):
+            k, _, v = part.partition("=")
+            opt = {"user-agent": "http-user-agent", "referer": "http-referrer",
+                   "referrer": "http-referrer", "origin": "http-origin"}.get(k.lower())
+            if opt and v:
+                pending_props.append(f"#EXTVLCOPT:{opt}={v}")
         extinf = pending_extinf or f'#EXTINF:-1 group-title="{source_tag}",{source_tag}'
         if "group-title=" not in extinf:
             extinf = extinf.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{source_tag}"', 1)
@@ -155,7 +159,6 @@ def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]
     folder.mkdir(exist_ok=True)
     copies = {
         "cdn_discovery": "cloudfront_discovery/cloudfront_channels.m3u",
-        "source_discovery": "discovered_imported.m3u",
     }
     for name, src in copies.items():
         if Path(src).exists():
