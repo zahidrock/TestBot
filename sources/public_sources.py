@@ -13,7 +13,7 @@ import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 from merge_source_playlists import save_channels
@@ -150,7 +150,8 @@ def _parse_m3u_feed_items(url: str, default_group: str = "Unsorted") -> Tuple[Di
             tvg_id = _extract_attr(pending_extinf, "tvg-id")
             logo = _extract_attr(pending_extinf, "tvg-logo")
             group = normalize_category_label(_extract_attr(pending_extinf, "group-title") or default_group)
-            name = html.unescape(pending_extinf.split(",", 1)[1].strip()) if "," in pending_extinf else (_extract_attr(pending_extinf, "tvg-name") or "Channel")
+            title = re.sub(r'[\w-]+="[^"]*"', "", pending_extinf).partition(",")[2].strip()
+            name = html.unescape(title) or _extract_attr(pending_extinf, "tvg-name") or "Channel"
 
         items.append({
             "name": name or "Channel",
@@ -197,7 +198,7 @@ def _parse_json_api_items(url: str, default_group: str = "Unsorted") -> Tuple[Di
             "source_url": url,
             "source_type": "public_json",
             "referer": str(headers.get("Referer") or rec.get("referrer") or ""),
-            "user_agent": str(headers.get("User-Agent") or USER_AGENT),
+            "user_agent": str(headers.get("User-Agent") or rec.get("user_agent") or USER_AGENT),
         })
 
     return {}, items, "ok" if items else "empty"
