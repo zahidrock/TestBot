@@ -1,12 +1,22 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/red-bull-tv-us-4ec4c704c2e362eb256f.png" group-title="Austria",Red Bull TV US
-https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1381.png" group-title="Bangladesh",AM: BunTV HD
+http://1.1usd.tv/ch1381/mono.m3u8?token=1usdtv_klmnop.v2_nU43B4JDcGVmJDuPT7F0aJvxUwiURxxHNcYDQhzlsNE8r-5AmM67klPZAmhYE9c0c6_ly4b-AHRz7VtKlNTN
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1475.png" group-title="Bangladesh",AM: JanTV
+http://1.1usd.tv/ch1475/mono.m3u8?token=1usdtv_klmnop.v2_2MoXek1OVbhpYzdTGZm6lJZypJFA1Y5TRuBpmcShry2wqm1M4mpVKEVyzklYcMYR4FtIJYuFNHRy1zhLJiJC
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1142.png" group-title="Bangladesh",IL: Channel 24
 http://1.1usd.tv/ch1142/mono.m3u8?token=1usdtv_klmnop.v2_xUwkuaf57ADQ7MO6KT6O_w3q7zZzShb9uUtr2C1qibwtgchQlpzu4Zr43Sn_jC8dxlcTv2fGYBH1fXwm7Iev
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1176.png" group-title="Bangladesh",IL: Health Channel HD
 http://1.1usd.tv/ch1176/mono.m3u8?token=1usdtv_klmnop.v2_EWcmhTUQpAUiZ1JWjxtRKpOOxs082vVKbm0aTn8-8t538duJ4QFJS3XpK4HU2Hv51EyqWDIv-5rcCDsAQN4n
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1396.png" group-title="Bangladesh",TR: NTV HD
+http://1.1usd.tv/ch1396/mono.m3u8?token=1usdtv_klmnop.v2_nKBPABwItLbzwAiCGiWQRs581ZTVTT4IjVFB4mTmPYQdZzyZkSXirYrIz4PGeJPAFwNxy-e4sWr5R1y1mYKk
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1313.png" group-title="Bangladesh",Yosso TV Thriller
+http://1.1usd.tv/ch1313/mono.m3u8?token=1usdtv_klmnop.v2_rWOJ2A_Z5fXBn5uGuqmSyADBCMw4vA_Cs2H6y33yBmfUMwNoVoVknu_H5BSSlCMk-EiMhho1K4VrUyKU6VVD
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/16.png" group-title="Bangladesh",АВТО 24
 http://1.1usd.tv/ch016/mono.m3u8?token=1usdtv_klmnop.v2_WqtvUoxhS3YUSyM2OGKBDbC846v-DgLAvsYI-HxS6mwf87SldiNZLl4W5CavA7SRW7DrrnTIlyeo7GGP6w
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/124.png" group-title="Documentary",Animal Planet HD
+http://1.1usd.tv/ch124/mono.m3u8?token=1usdtv_klmnop.v2_mg-ywtTcbirNxYQ4t9eg65acOX-X3VvMiv5QCRsJtX71x9OwzDJYe8fVmtoWq-pX5KFN6mVi8p58RFOTk3c
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/123.png" group-title="Documentary",Discovery Channel HD
+http://1.1usd.tv/ch123/mono.m3u8?token=1usdtv_klmnop.v2_vx-Mn5dmFUm5cWd71lJ08tr-Bik74pm7I3lzFF9Ar4dy42IZo0HpHmDMKBabKTW9kkNy6hp7pV7wkvKhyZE
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1120.png" group-title="Documentary",IL: Discovery Channel HD
 http://1.1usd.tv/ch1120/mono.m3u8?token=1usdtv_klmnop.v2_h6Q9ZErXg_Z15wi2BwQ0Zl3j0pIwjm0e9PKzo5h_KrdA_wbKx3E361pJ4KKU4Iep8t1GOa9t6jD4FShZLEVg
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1143.png" group-title="Documentary",IL: History HD
@@ -15,6 +25,20 @@ http://1.1usd.tv/ch1143/mono.m3u8?token=1usdtv_klmnop.v2_pOXrmDJhRLMGk19X0gX5XGA
 http://1.1usd.tv/ch1138/mono.m3u8?token=1usdtv_klmnop.v2_cYQcHqNXyZGgGTSfvDVHzMmO2HgAhsBGhGRFpM6eGipuZjqSEgod4qfnazU1cxk7LCbwuU-WO6cdytJV5v0v
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/47.png" group-title="Documentary",Nat Geo Wild HD
 http://1.1usd.tv/ch047/mono.m3u8?token=1usdtv_klmnop.v2_7eVf-DxgLzWvPJ_BI_iBBoYMCjLZu9trKyWfbpYuspi9xVP2Pr-7GdJSp0dG0dCH52vCMkq0FV_sVY89dQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/125.png" group-title="Documentary",National Geographic HD
+http://1.1usd.tv/ch125/mono.m3u8?token=1usdtv_klmnop.v2_Fsd7t3Gj-DGRNIiwZ3nAwPpAVxQU3swcpSifTYFDPscnOM8V4zr7EgXz-SwYOirb69hbH2j9V9VCZWME5Bw
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1346.png" group-title="Documentary",PT: National Geographic HD
+http://1.1usd.tv/ch1346/mono.m3u8?token=1usdtv_klmnop.v2_k5YmVvPazaHLMPCXZ7yIbnJEiunMP9Z_RKG2L0Qb6G-TZh-JUWPZ1n753WCmQv_ybX2-0OANZf0u0d_pOcHX
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1373.png" group-title="Documentary",TR: Discovery Channel HD
+http://1.1usd.tv/ch1373/mono.m3u8?token=1usdtv_klmnop.v2_S6VZV9a9DAfda0vn7fp_cs4Gd0pHBR0Am1uCVpx8CI3BOqwcHmgJbfaGqugQ1XICJnrc3wMIFxbXKbRzzUPv
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1463.png" group-title="Documentary",TR: Discovery ID
+http://1.1usd.tv/ch1463/mono.m3u8?token=1usdtv_klmnop.v2_ryTFrFuRNw3To4FCs73KmqabkFLoNs6gDdB9HTisGusLZmyzB9xRBSlu4xELvYuJON7YS_ZI2ADQfuS2Z8rS
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1350.png" group-title="Documentary",TR: Nat Geo HD
+http://1.1usd.tv/ch1350/mono.m3u8?token=1usdtv_klmnop.v2_zplzHGKYDKX1g09irhEQoov3pO7-xh8G9xtnB0Nuco76aCBJWSKQ5RxA-oSvLgGnqkx1ejRH7cAjFa2uLyI_
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1462.png" group-title="Documentary",TR: Nat Geo Wild HD
+http://1.1usd.tv/ch1462/mono.m3u8?token=1usdtv_klmnop.v2_qY9R8-T9iV6fAqbEwaFD08ZeZ0pPVKRQ0SqfAyP6_vdKQJqO8ALv0XCPvCC2mvC_FH0m3l8Ov-Z6z7exLjrl
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/126.png" group-title="Documentary",Viju History `HD
+http://1.1usd.tv/ch126/mono.m3u8?token=1usdtv_klmnop.v2_zIE-URQgVRX3-JVVPyx6MCc9cI86rHH0HCWoFbVIvSxSNNYPRwOcD1aZQ7Za1SlVyfQAPCo1S7pFFSyx4gE
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/12.png" group-title="Documentary",Viju Nature HD
 http://1.1usd.tv/ch012/mono.m3u8?token=1usdtv_klmnop.v2_nggctpGMQaSlwdUqZub5YBpCRCIIlxRzGgtwgMHW3hiS3-ynBoq83MYOoOvxI3Hq1AFHiHpGb-vmiv3xRQ
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/robot-wars-by-mech.png" group-title="Documentary & Wildlife",Robot Wars by Mech+
@@ -31,12 +55,24 @@ http://1.1usd.tv/ch1081/mono.m3u8?token=1usdtv_klmnop.v2_8MEOfycrf-GIQL5oI2aZ76Z
 http://1.1usd.tv/ch1077/mono.m3u8?token=1usdtv_klmnop.v2_z8ul0AVm-yv7IHP3kJX2Ln_Nt-gYx8V0ljWJYCQkI7HnhvPW0eQzjAmMXS0lYYAL1szOTomdFHsbnMUWvCBt
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1086.png" group-title="General",AM: Arajin Aliq Sat HD
 http://1.1usd.tv/ch1086/mono.m3u8?token=1usdtv_klmnop.v2__ZXqczB5RRfNxvgFcuCvmPUq3Z9B2papL7_i0Kn5u4tPBizfs8hZZDh2p0alZ_cL6FVDTUjXBsAMPAKTy7kS
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1473.png" group-title="General",AM: Armenia Premium
+http://1.1usd.tv/ch1473/mono.m3u8?token=1usdtv_klmnop.v2_26QqCpAcBXzCLykBI6GkMaxwyuoWpLLObXQ6wNrN27t0896C6QefNU5Jfl6v6g2730hrg3vldXDonffejhrt
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1479.png" group-title="General",AM: ATV Lifehack
+http://1.1usd.tv/ch1479/mono.m3u8?token=1usdtv_klmnop.v2_MakRuMDEX6w4eQ61zhNYNXMTNk90vpjt9nuNoGghKuW_l0mEnTye884KFU3_dx6ZLTFty7o7f_x9u4nXxnLt
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1476.png" group-title="General",AM: Comedy
+http://1.1usd.tv/ch1476/mono.m3u8?token=1usdtv_klmnop.v2_YyRiaiJFr7yZXh2hjSfw-fIzSOX8vmRGqI6YeYNHu5w8KTObPNQ_Tp9F9C7u-Y7bi6Owhg-P44oK2jYfhU6u
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1078.png" group-title="General",AM: H2
 http://1.1usd.tv/ch1078/mono.m3u8?token=1usdtv_klmnop.v2_rkEx3_nr0N5sFIIQskWQwhiiD5iqjR00iFVbZvmeCRBMMlF2hzrhmic5s4wWJrnrb8I_UUzD99hXkCmgQEz1
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1474.png" group-title="General",AM: HayKino
+http://1.1usd.tv/ch1474/mono.m3u8?token=1usdtv_klmnop.v2_O4ZWU8ueXfJhaHCc0M3j0-W8tFAX53gzbYdg2di-F5C_jKDKxnw9rmEm1lkgSmQ3pX7ZRZIzqfdSrWgsjL6M
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1076.png" group-title="General",AM: Kentron
 http://1.1usd.tv/ch1076/mono.m3u8?token=1usdtv_klmnop.v2_Bpck7vakK6aBjBNH6wFVHcJIVYHyMgD-3GsjRORd3CzJR5kw-UpKutzgiFw_tRceszp6cMCXiMUyQsnHFPdX
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1471.png" group-title="General",AM: Lurer
+http://1.1usd.tv/ch1471/mono.m3u8?token=1usdtv_klmnop.v2_hBMDN93nUDOFsHxOn3ZIiyJAJIp5UbDS11aB_aTalfM1YgiZnvLyz4gSuA76X1HiazJIuvVYhTUDMlbpHuMY
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1083.png" group-title="General",AM: Monk
 http://1.1usd.tv/ch1083/mono.m3u8?token=1usdtv_klmnop.v2_-shlRhLCe3gfE2JxZNZYV5YnOnEB8nunQySNVYZgoWNxCnxmzQd0Iic3Wn3_xd050iihzbb1-kf8lWzRietK
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1472.png" group-title="General",AM: Nor Hayastan
+http://1.1usd.tv/ch1472/mono.m3u8?token=1usdtv_klmnop.v2_Q1FAhXvo6o21IU6IlM1p1o7jVWJlOPmzGSk3PSgZqGOdkuJds5lvdyb4HovWNZ7BEYhI4JsdUyW8V7J1NXby
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1125.png" group-title="General",AM: Shant Comedy
 http://1.1usd.tv/ch1125/mono.m3u8?token=1usdtv_klmnop.v2_BKZsoA5UDjJYwyKvb9bcHS1HtX_FVPILQkmOuMVBtFTxwZEZg2dhV2goJkGu8lL6hPhwdb8dQDHs6jf14rNI
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1080.png" group-title="General",AM: Shant Serial  HD
@@ -51,22 +87,58 @@ http://1.1usd.tv/ch065/mono.m3u8?token=1usdtv_klmnop.v2_Rb-hgQ_CqEul10KcOqKx_Y9z
 http://1.1usd.tv/ch1000/mono.m3u8?token=1usdtv_klmnop.v2_3R98Ss2tIiqp_6qfIXXNW_Vx9yPzeg9k8gn4dcKB2SbWSsfjlOROhx60pI1GAWpRBQS7lihSDisxY_He6yWN
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1003.png" group-title="General",BCU Cosmo HDR
 http://1.1usd.tv/ch1003/mono.m3u8?token=1usdtv_klmnop.v2_jErwP1sPka77WPrkBMtDn9VGv_ZbSpjW-Hvv7txRA9CYQPKr-q-Z35wT7ngSPh4ro0CYhJiHZ4sTCZX3OrUf
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1445.png" group-title="General",BCU Survival OLD
+http://1.1usd.tv/ch1445/mono.m3u8?token=1usdtv_klmnop.v2_sLBXItVqcZ0LdXOEl6iwKgCWcSf5jgh0XgEMtejCPQuv6zbCKRfwYW4DYJkDeIhoTxMlK1HPEeGyKN4IwXMf
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1429.png" group-title="General",BCU TruMotion HD
+http://1.1usd.tv/ch1429/mono.m3u8?token=1usdtv_klmnop.v2_xKSE3Znflkhx7bvTKU8KjdYuBIYOiwbO7z-mtgiy8_W1sv38g0RTqWUVlpRMwduyofuoYReKlcP-xN6apMRD
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/145.png" group-title="General",BCU Сваты HDR
+http://1.1usd.tv/ch145/mono.m3u8?token=1usdtv_klmnop.v2_IjyomZBqPUcVkHabkN_trY6qhgTCjUvCt6w0lLvBppi7itKvx8385lpC_4WfoiPktHLfTApZBM1TmvJqIIg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1337.png" group-title="General",CA: Fight Network HD
+http://1.1usd.tv/ch1337/mono.m3u8?token=1usdtv_klmnop.v2_IjILoMuJbMYTw9FOgyN_T4kIY-Met55jSrzxEFB_nVCt-y6WyaRiEs3Yq7oCBrJsRXKU7EgNbAS4YeJ0nh41
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/86.png" group-title="General",Dazn 1 Bar HD
 http://1.1usd.tv/ch086/mono.m3u8?token=1usdtv_klmnop.v2_yNNOH0_nfU-TOpzWXeCON2C8GV4nqII3M5YfTefmKnxULs92Ggb1HS2cnfQoZ9nHuFrfZIf4gJMErPymow
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/35.png" group-title="General",Dazn 2 Bar HD
 http://1.1usd.tv/ch035/mono.m3u8?token=1usdtv_klmnop.v2_KaZnY_S-0gXNHxlA6z-oBcowcUm69hIFC1b8HBiSQG6xWn5WL0pDlzbjikEm3To6WfOowpch7QGL7_B4-g
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1292.png" group-title="General",Dazn Kabel 1 HD
+http://1.1usd.tv/ch1292/mono.m3u8?token=1usdtv_klmnop.v2_C4mgDIaXwAOLAX0ZhBTAsst9y8xiZfi83terUmS8fvy5PdeidpEdih9ZJ-b-K6uMnNOAc4dNR6G9-HUJoMLN
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1293.png" group-title="General",Dazn Kabel 2 HD
+http://1.1usd.tv/ch1293/mono.m3u8?token=1usdtv_klmnop.v2_QijzGDy04DIEsOfhSpkCTOGBFcYehnuHmvHg8eKcyPOJE7irDb1not1M5t-g3Wn8ySnse_wfCeMddrAxd7mo
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1281.png" group-title="General",EE: Duo 3
+http://1.1usd.tv/ch1281/mono.m3u8?token=1usdtv_klmnop.v2_gI8tjyUWefwh5ij85acT1JjjW7PKT2JJblDhktVXEvS0bUcNC2CIR14YhaS1-C26YuwLvjGaz_lIz8pduUNM
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1279.png" group-title="General",EE: Duo 4
+http://1.1usd.tv/ch1279/mono.m3u8?token=1usdtv_klmnop.v2_bQFnjrYTWW0ZixA7Cf3gj79cSIx0G4-iRpZI_O6xsi1kfqRHGMbuqleGuXRntmRbOuqZ_ACif8geSlZZAOWE
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1280.png" group-title="General",EE: Duo 5
+http://1.1usd.tv/ch1280/mono.m3u8?token=1usdtv_klmnop.v2_8IXFqfjKTTBku83xNwftCnY5gFdq_2QK4_Bk0-fq3RpCnXzu7kg5d9FYEsJFeC2NoG6B0HpRlTyhdvrGG4wM
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1282.png" group-title="General",EE: Duo 6
+http://1.1usd.tv/ch1282/mono.m3u8?token=1usdtv_klmnop.v2_tfnpjKPg1WibOR6Ke3URY4X64hQ9iQFPsVwWZ54g9931u9vuniQe_db-GLdfqQDmY8BgIaho-nWfTtXo0rcY
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1105.png" group-title="General",EE: ETV HD
 http://1.1usd.tv/ch1105/mono.m3u8?token=1usdtv_klmnop.v2_wHYDCxFmjUvKfbqJykSk9xAXc9GfpBgDGM_z4d1MGv7qcYab5gO_BTj6vn3C9GAHL8NwBEJK4qpebKGBQkyh
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1106.png" group-title="General",EE: ETV Plus HD
 http://1.1usd.tv/ch1106/mono.m3u8?token=1usdtv_klmnop.v2_8x_EgWa4wPVkalsK2z-VWslvRTdL227zdM4OOoJE3-bzg8SfPUUNuiAHhIp6zaGRDu0dJ_CNBZLZIOLqVvjH
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1107.png" group-title="General",EE: ETV2 HD
 http://1.1usd.tv/ch1107/mono.m3u8?token=1usdtv_klmnop.v2_SEVfQfQ4pclzG4jw6uVZiO31_WivHjGgUFT3wKhfErpB7nsNr1BGGRjU6heNdf5Cft7CTi1S31dA17xgX4dO
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1277.png" group-title="General",EE: Kanal 2 HD
+http://1.1usd.tv/ch1277/mono.m3u8?token=1usdtv_klmnop.v2_pQNlMrbakWgtruK-g0VqrEBzjydA4PAQ-XwVKFfTIiuhSg3J0k7hke8uJ1LZFdnKoTnpJ9-7XCQOR8q6JtF1
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1278.png" group-title="General",EE: TV6 HD
+http://1.1usd.tv/ch1278/mono.m3u8?token=1usdtv_klmnop.v2_RVQ2XOwz4oE0I2OxxFZs7hSN3UtwBprGUjMNfBFzItwsF58w4g-2Shg2O_q4K9JSahUS0UvplFLegCWLIobQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1213.png" group-title="General",FIFA+ Women HD
+http://1.1usd.tv/ch1213/mono.m3u8?token=1usdtv_klmnop.v2_hhtLxUinJA2fcZCdNA-ZVM_g9huYZ8MOukmyBD5DpdN3ULEFKoLM3jq_MMRkGBgtMy74oAxvUAxAF542rZuy
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/103.png" group-title="General",FX HD
 http://1.1usd.tv/ch103/mono.m3u8?token=1usdtv_klmnop.v2_Gp0ZLVSEg8qg4C7wF9JVeOxZWfFH5bRFtpu5NOGraiUxdlFb4tg8HVaBtq_nJOJOaIHln12Lt43QhWMRelQ
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/104.png" group-title="General",FX Life HD
 http://1.1usd.tv/ch104/mono.m3u8?token=1usdtv_klmnop.v2_DfblyQpcV_yozF-YfQcKz_-zhFAmuhpYcNrrkBPj0jD-uZCJFeTUR-juQ8mRRry_DlmV79jitU3fHc-BIT8
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/148.png" group-title="General",Galaxy HD
+http://1.1usd.tv/ch148/mono.m3u8?token=1usdtv_klmnop.v2_APs2l7rgLL7vKnLMaCTUehrzqx0Z22o9YaHwrpNGvR663Cg-g8VrSyX3Dicp0dflS27rCJr4qJEoZXVrov0
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1202.png" group-title="General",GE: Imedi
+http://1.1usd.tv/ch1202/mono.m3u8?token=1usdtv_klmnop.v2_2_bfJ2N3W48AhoqaV6xMTgMUN3_YmWa2bVxu3MzMk1iP0OnKleVnkRowErI90D72TQwE9YZRYfXWpZ6kHoYy
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1212.png" group-title="General",GE: Obieqtivi HD
+http://1.1usd.tv/ch1212/mono.m3u8?token=1usdtv_klmnop.v2_RPjGDHFP8ETvy-ptqU-S4dHEl-VMFVWXjsFiz0Hu2abqsG7RDmeR9OxqcuoyEplCd_w_2Ugtue5wQPHBmhw1
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1210.png" group-title="General",GE: TV25
+http://1.1usd.tv/ch1210/mono.m3u8?token=1usdtv_klmnop.v2__zxEIX3DxM8X4l6Vih74UYAcTDyUWB7zFKVo1o8ow4HXEByRb0BEZA5IWqpirs77lVTO1sXW_zJoSVJhWv3T
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/43.png" group-title="General",Gulli Girl
 http://1.1usd.tv/ch043/mono.m3u8?token=1usdtv_klmnop.v2_NvEvHZ2J0Pc3WQPxYGuik3alUP71g8lKJ3TFQ2SR3Z30XgSALdlLdic3qB3GYGi9rrGXCL4hprNR9MSWLg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/120.png" group-title="General",HТB Cтиль
+http://1.1usd.tv/ch120/mono.m3u8?token=1usdtv_klmnop.v2_KrNTT0tiAJfeQt6YiK7knn96OYjCCponVIFl4LpsLDQG-AOhZetIib5N7nEDvEKdHnak3DG0hj_xPrXa_2Y
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1118.png" group-title="General",IL: Baby TV
 http://1.1usd.tv/ch1118/mono.m3u8?token=1usdtv_klmnop.v2_1zPLHtjSR0n4-iSw-Y3W8rjVVGNJ1k5gxocvP3eKc-r8OAH0wwAiDytwXzBEKxBvacolkyAwwYCfklJy_U4g
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1119.png" group-title="General",IL: Channel 14 HD
@@ -107,6 +179,8 @@ http://1.1usd.tv/ch1185/mono.m3u8?token=1usdtv_klmnop.v2_pNzvWFXISNUgQvS9I_Fohai
 http://1.1usd.tv/ch1186/mono.m3u8?token=1usdtv_klmnop.v2_q7STbZPHtaL9a1vhg9_UV9hqGHSOMaEOQ14BORjUqXi8lIVuG9HNYOhJYKWFbzaTl2bIbT1xW3_VaSegTnoA
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1145.png" group-title="General",IL: ONE 2 HD
 http://1.1usd.tv/ch1145/mono.m3u8?token=1usdtv_klmnop.v2_KONMlVNOV5uqfnOOINXgF0Vt4zhHibjP-NKskZQfTPPbmZXaZVxCy0Sco6t4pTOVw5Fn5v66CwqId9nvq4TV
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1195.png" group-title="General",IL: ONE Doco
+http://1.1usd.tv/ch1195/mono.m3u8?token=1usdtv_klmnop.v2_uO_Z9QsIW8iS0i6oPP18ej7Ba3KB2rhCluO5jN-PgoJ9dT6GY7syUfyJoDJc-Ii3422gN0kcTqQ7JKyKhK2Z
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1182.png" group-title="General",IL: Reality HD
 http://1.1usd.tv/ch1182/mono.m3u8?token=1usdtv_klmnop.v2_omHQxV582nxKIcseyre05zmaZwqt9D3i4e3zSuzoGWgKMJRYgYG6bEwfHXcDvKR3Z8LjjaLRAxp1T49Fkb99
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1167.png" group-title="General",IL: Star Channel
@@ -119,6 +193,8 @@ http://1.1usd.tv/ch1189/mono.m3u8?token=1usdtv_klmnop.v2_OCVt3FnRu4wxPVNrHBnJzcF
 http://1.1usd.tv/ch1188/mono.m3u8?token=1usdtv_klmnop.v2_Iy4nUjZpQoEUTQO1Ku6WOwJ-ySRiTZv-7VUH1_CXSirck0qDh2kgU0Cph8BjTwPBn8oqOOl4DOQjBcdVhaWP
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1164.png" group-title="General",IL: Yam Tihoni 2
 http://1.1usd.tv/ch1164/mono.m3u8?token=1usdtv_klmnop.v2_NlL1rc1jObq_D9bFXzBOtchVQMBZG4KhcljN7erw9DJWMr5Cwr8GKcFZ1fg1qvYzybI3b1xbfJP4wDgBiJNS
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1191.png" group-title="General",IL: Yam Tihoni HD
+http://1.1usd.tv/ch1191/mono.m3u8?token=1usdtv_klmnop.v2_i_5zzuYq5UaOiyBh5UjY96cmUOYz31QQk1eILRHCVK1xHWs3bEtSAAZLaeVDGYaL_KVL3l4kNLUPFMEfFqPU
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1137.png" group-title="General",IL: YES Docu HD
 http://1.1usd.tv/ch1137/mono.m3u8?token=1usdtv_klmnop.v2_brPxsiiEHmaDXV1uyCTJvCv7h2qwwBsBpl33-YDEmmSFiVf2a0En_qy_HGQ8hwb-Cjf3cgcf2K1k3_MpGVil
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1158.png" group-title="General",IL: YES TV Action HD
@@ -161,12 +237,58 @@ http://1.1usd.tv/ch1057/mono.m3u8?token=1usdtv_klmnop.v2_1z1VV4bpr68W8tm9QLtmi2o
 http://1.1usd.tv/ch1058/mono.m3u8?token=1usdtv_klmnop.v2_73sEdUhmrqLkmpMgng_G8i2Oh02IVBqJPIbOzT1PTotrzDv9nC9s0n3DogmZaeqiPeknNaQoOZoG8QbUFnZz
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1060.png" group-title="General",MD: ТСВ HD
 http://1.1usd.tv/ch1060/mono.m3u8?token=1usdtv_klmnop.v2_NkJSUCU2HpN5dHWK3sv5F-pgbMGv8j81JQ7TQCURI9eTZqS225l3dL-LhsZbMbLfIUMDfOgdP5ffk8T3cRUf
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/130.png" group-title="General",Mezzo Live HD
+http://1.1usd.tv/ch130/mono.m3u8?token=1usdtv_klmnop.v2_3aia4K_pXyTsqMMlFr2x4s9-XqB4Gzau005eUL2-hsdbPMkc0uKzmLTbtDNzvFXRH2I2t1mZ8Gh3Vo99byY
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1231.png" group-title="General",MM Honey HD
+http://1.1usd.tv/ch1231/mono.m3u8?token=1usdtv_klmnop.v2_R_S7gWmQVstbT2PXOVYnDN9WeeDKchsWxLGOdrIfLNP8ftNO36b1YfxwTIOOHnCmF1x-L32pWO9h-HkOuqTp
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1247.png" group-title="General",MM Lesson HD
+http://1.1usd.tv/ch1247/mono.m3u8?token=1usdtv_klmnop.v2_xR3FkFyBN5lrx5VlvOqiR_DiVEHfIV5ZnL5MNFYn5i_pA6OCqM-f4_GG9QCySZCTM1dXm4NmXvHvMMA3cvg0
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1271.png" group-title="General",MM Live Planet HD
+http://1.1usd.tv/ch1271/mono.m3u8?token=1usdtv_klmnop.v2_JDDUJnkC2y8GFre1g-wBayCde6Mt6InuxifvEXazLgZrs1CHyQ-nMU7NVp4zrdICYcyyHLr2wNaPY8faq1Ne
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1235.png" group-title="General",MM Relax HD
+http://1.1usd.tv/ch1235/mono.m3u8?token=1usdtv_klmnop.v2_JJwP6SDaChymhoT5v0g8YIt7O2lYs2yULablPEk4URZ-_vHtRfuRwhABSeRTmYr8KGjcHDIbMo6gxp6NonH_
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1220.png" group-title="General",MM Rock HD
+http://1.1usd.tv/ch1220/mono.m3u8?token=1usdtv_klmnop.v2_5CTglR5c2X3RE4X16aTUgBU3KRV9wC0l7cHpgP1Q8hu1OB8P1OJnxFQPh49VYWTmwiM1v_L_DEN-Ndv0_dkI
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1248.png" group-title="General",MM Smile HD
+http://1.1usd.tv/ch1248/mono.m3u8?token=1usdtv_klmnop.v2_tvArC-KzUaGQOUi4jmIQ_kNyjA097Fy1E-046OShnpz3qKQvCTWBJANduw29R4b5D3IIvTS8sviQVE4WF78U
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1221.png" group-title="General",MM Tom and Jerry HD
+http://1.1usd.tv/ch1221/mono.m3u8?token=1usdtv_klmnop.v2_iN2d-GUx0SPCRE30LLxg24vfGzbnhTycVx2AeP5BRbG0kku7tt70L_EuGqjnojFeZ6t-nkWdP3XLhcFXYCMa
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1225.png" group-title="General",MM USSR Мультфильм HD
+http://1.1usd.tv/ch1225/mono.m3u8?token=1usdtv_klmnop.v2_2nKJzO0HFyMPjY5MxD5zxwAf8yr01mf6kZnyXxxAqbN6FqfiL1MGvyTUo1fbC_PzLvEudnmlemH-lOzcOyWL
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1226.png" group-title="General",MM USSR Сказки HD
+http://1.1usd.tv/ch1226/mono.m3u8?token=1usdtv_klmnop.v2_hZZaYFbbxuNZzsYoapWDPLSEQON4gZmOjGenGnguHCg2v6ctUf6qqh2RU_XjXAqfHpqcmBftaqc0v9o_batx
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1265.png" group-title="General",MM Walt Disney HD
+http://1.1usd.tv/ch1265/mono.m3u8?token=1usdtv_klmnop.v2_WZ_EPy2w0RQihsgymBroAav3S9RlZH1KdRV8vYXvINQQVJ7cpbrvvpOk9SHuez3S8l7GubNReO2IY8iuv331
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1228.png" group-title="General",MM World Hits HD
+http://1.1usd.tv/ch1228/mono.m3u8?token=1usdtv_klmnop.v2_QaE-p0ltr_m2IAqpHpWozROb9vVTLlrPsTcc-zPTWBS-iI1JkRwJmSKRon7RR7mhwsQ9HdPTzKXR4Te3InDh
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1240.png" group-title="General",MM Квартирник HD
+http://1.1usd.tv/ch1240/mono.m3u8?token=1usdtv_klmnop.v2_tTTT1TBwY6J3TyHPXK2_lraYYcZeUtTtmQQKhQ8eKRF6XQ2risOEO4E1lMvo2KPNfKgtHAvpyIj5pLd1AQRA
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1287.png" group-title="General",MS Animated HD
+http://1.1usd.tv/ch1287/mono.m3u8?token=1usdtv_klmnop.v2_keTjPxCUqjtv6GIniMnQRn0QpmNsXObS5EZFZHcjnad_2_5Nnt9DSxWfWCZrAWOszE_v9q3pov8tlBW8Mn3x
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1288.png" group-title="General",MS Crime HD
+http://1.1usd.tv/ch1288/mono.m3u8?token=1usdtv_klmnop.v2_0qZELmQh-c7iMCIXknVGfvI8f0-zXeI4hBqS25GGVFPg8pVa1KNcMIGe9Mi1JDDCVyh37b7Ie23y4AmNZyHL
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1289.png" group-title="General",MS Prisons HD
+http://1.1usd.tv/ch1289/mono.m3u8?token=1usdtv_klmnop.v2_CLs9ussHEwWER9XqfHg4-FuF3SioNVoBRWqCqmvYT5wo3P2VV0NSarkNx2NR5NQW65VVyEMSADnRY7f5epwc
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1290.png" group-title="General",MS Toons HD
+http://1.1usd.tv/ch1290/mono.m3u8?token=1usdtv_klmnop.v2_OO8zByPvVwlvlb6PkekT2l2FhwPc8VZr2p_2D0NppVhHKIV-KU6XBUTWCUVL1DSXQpLuTZ4i6WsPkxtMqK2M
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1291.png" group-title="General",MS Young Blood HD
+http://1.1usd.tv/ch1291/mono.m3u8?token=1usdtv_klmnop.v2_TUvv0p9sqWOcPLKMIEshRO3DlPS1JbTNvNIkuy-hrjbPHvh86A6iuXJ5aTmN_qkUm8ST5qBdt0DqDhjtfqfY
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1384.png" group-title="General",PT: Casa e Cozinha HD
+http://1.1usd.tv/ch1384/mono.m3u8?token=1usdtv_klmnop.v2_Ih0yc-91rHCXXdPrRJs2htHoEQJKfE-HjAZHPkN30VWOAK3Gpl_W4u5UGQC5qbym0J1Pq7KGd323xax5aeva
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1363.png" group-title="General",PT: Food Network HD
+http://1.1usd.tv/ch1363/mono.m3u8?token=1usdtv_klmnop.v2_to4kcW-YAIjQsekh-lXrvqvg-7MJ02wYWZ52tExE2f6XZIrvhiDoivDXppsYFTFmJ5G3O2inwHz_TZ7d1Yec
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1469.png" group-title="General",PT: SIC Notícias HD
+http://1.1usd.tv/ch1469/mono.m3u8?token=1usdtv_klmnop.v2_RZr3tp1FBrxCZigh_im1XQF83HaM4hjVnmUk-3cacFPLu305JM3-j3E1cA0mkJEop-x-k7jbx1SarfOVX-eZ
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1041.png" group-title="General",Quadro 4K
 http://1.1usd.tv/ch1041/mono.m3u8?token=1usdtv_klmnop.v2_JJug6WZHcGhGwqgFN3GE-gVDMlYLu_jmuY-ZpSh9jsUvSU_0UYUqAquFSptU_ka7MLUh_QMcP8sYv9ILXJ5o
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/127.png" group-title="General",RT HD
+http://1.1usd.tv/ch127/mono.m3u8?token=1usdtv_klmnop.v2_RlC6yjoibIeoUUiTlvQ8psQWAvsnGQXiWy41us3tdmyV_f9qUDbSttMaR__4Ybnpro9-R90XLS1-HgxPlZs
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/100.png" group-title="General",RTVI
 http://1.1usd.tv/ch100/mono.m3u8?token=1usdtv_klmnop.v2_6_Qe4_G6nljyaRcRSU6lKF8jRxWj9a_uLCCrlD03oOAjNLXQH4ndaKWmhM66cu_ivFNQchiUp0cOveU-aHY
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1114.png" group-title="General",SE: TV4 Fotboll HD
 http://1.1usd.tv/ch1114/mono.m3u8?token=1usdtv_klmnop.v2_iIuIJfXItBzA9Y59i_pSR-VQQrbYOniTetB3UQGJrdy404_7XzpWl-38877LTOR4cl0oZYuTu1L9kNe0jm94
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1344.png" group-title="General",Sky Crime HD
+http://1.1usd.tv/ch1344/mono.m3u8?token=1usdtv_klmnop.v2_dkIpGlfqkFv_5lBf7XZ6P1vgRaI1TwaghSPTquvrduLs1uQ1r-ZxLLILCpGvj3UVJtPQ5SqCUSI-xZ2Gegog
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1073.png" group-title="General",Sky High Dragon HD
 http://1.1usd.tv/ch1073/mono.m3u8?token=1usdtv_klmnop.v2_0jVc4Rm0ORAHSU8ZpShQ--SP_Frnzdg45eRm_cttRJw8vda3UPzYjq03BFs_uQn4K_QdDv2J_SNuP_cZQLne
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1068.png" group-title="General",Sky High Medy VHS HD
@@ -193,10 +315,130 @@ http://1.1usd.tv/ch1050/mono.m3u8?token=1usdtv_klmnop.v2_WFIP5YQugGrUExWi-DbF2ue
 http://1.1usd.tv/ch1051/mono.m3u8?token=1usdtv_klmnop.v2_-2K7Dpj41ocd_HCtU6Qq04xtcHHHQJ9n6tR5C6gA7jC7uQloYF0yAplGhusNIJLGzgLy5BGELCrK-esY8JJ4
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/42.png" group-title="General",TiJi
 http://1.1usd.tv/ch042/mono.m3u8?token=1usdtv_klmnop.v2_TA6HeK5TZRq-2xoc6pl1VOTH4MYVQ0OBoozth_Wsa3whZCded-sFqx-vDPnIltfFqnLx5JJ0f6JDHpLC4Q
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1353.png" group-title="General",TR: 360 HD
+http://1.1usd.tv/ch1353/mono.m3u8?token=1usdtv_klmnop.v2_3yzVpfSCmkJr8HOZGZPDvZ94BFIeZMvN_y9sX9-32dyCzB5czq8p6mYts489YNEDsKQ1SEUErKK7vrRMh8S-
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1354.png" group-title="General",TR: A Spor HD
+http://1.1usd.tv/ch1354/mono.m3u8?token=1usdtv_klmnop.v2_Rjg2AWQOEOXVyaOEzmQ4b7Ii6MUOfwLtf_cZTPfuAPxsZ4qdipI8-NAaMMVhOzEuLzoZnkg-GAMRf3re5NaO
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1355.png" group-title="General",TR: A2 TV HD
+http://1.1usd.tv/ch1355/mono.m3u8?token=1usdtv_klmnop.v2_1XTwvwmjlNLiQjXqhjua4Sc8MzkBSJ-K2R0xOGMGk9l5YDUci66ZUv-th9nVFNXhKcNIkRRVwUNXNPbVcEhE
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1356.png" group-title="General",TR: ATV HD
+http://1.1usd.tv/ch1356/mono.m3u8?token=1usdtv_klmnop.v2_o2pyFgFqkGM--_GGV-beBqqOKt0dzSgi8IL6W4YNUpB8BJe27gDYD8NFYc_IBKntb1-nXfwbBRzlL-Cm4Pks
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1376.png" group-title="General",TR: Disney Jr
+http://1.1usd.tv/ch1376/mono.m3u8?token=1usdtv_klmnop.v2_wPth4D4ZqnCYVgSBJRnSIKQ0cb0NN1_Z5qbwdVOGV59td4zzMZ-hTng1pKUKA868Yo89qu-IJMRCbmBil-0x
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1377.png" group-title="General",TR: Dizi Smart Max HD
+http://1.1usd.tv/ch1377/mono.m3u8?token=1usdtv_klmnop.v2_68XA3XTJ2SmI5hyMw6d-m3zblPXFt6rb5UotEqEZYks9OepKRU0Glw69RLO67n7r5V8Otf_QuEGsYjo0YqPh
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1378.png" group-title="General",TR: Dmax HD
+http://1.1usd.tv/ch1378/mono.m3u8?token=1usdtv_klmnop.v2_ZMutC7ZqqDkqOuLcBjdjhylxpEVvWTFA_DoxI7xDlrIM3ryQh5ARRNSz8JWJPtgB94XJ8UYZBkIiQbPc8czc
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1380.png" group-title="General",TR: Dream Turk
+http://1.1usd.tv/ch1380/mono.m3u8?token=1usdtv_klmnop.v2_X4-4S52JIc1qF2POceSVd588REjSkpB4Nrk9fA_KdOm8NVzHXN4n-WjYXWsJP4R7n1AIHZ0fPXjfr_shNP9L
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1382.png" group-title="General",TR: FB TV HD
+http://1.1usd.tv/ch1382/mono.m3u8?token=1usdtv_klmnop.v2_BUnFox_GqRPZcHWuVTeuHGIxeiJZVHrky5td-OATrlYhXcvyo6plGmbx-WSr-rsG48PpSA-oOFsSZywkI0Kj
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1468.png" group-title="General",TR: FX HD
+http://1.1usd.tv/ch1468/mono.m3u8?token=1usdtv_klmnop.v2_TUUAF_TZ2KZND-lCYfslmNhEYFeaxXeowvynxxtCN1LcC7q0B3S-MWG2CTLbkCWqz01ysluL9Rk7MlLyc7d6
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1386.png" group-title="General",TR: Haber Global HD
+http://1.1usd.tv/ch1386/mono.m3u8?token=1usdtv_klmnop.v2_Pm5VlNP1Y9Ipyphiuztk3ppFGeNLEomt4kNW5B4S0ZPdfE0uBzXyraeis0p_NbndXPO0hJNErXQ7L1N0D9Sa
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1387.png" group-title="General",TR: Haberturk HD
+http://1.1usd.tv/ch1387/mono.m3u8?token=1usdtv_klmnop.v2_yAfCUAX9LBdHCfHbS5U96WA_eQzTRx_nHrpDTSF2LTenfpoi3CfWUkp7WxlKRXpaFHZ7TRSKnm5B0pTW55Cg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1388.png" group-title="General",TR: Kanal 7 HD
+http://1.1usd.tv/ch1388/mono.m3u8?token=1usdtv_klmnop.v2_WXBDm1RfH8fOwYmgfkw6FSBzKWsTVuSWIx0UOATW0kwQUUTYhOK4Xijgo4o-CUNLe5F80OqmNMYgm4ApQTN9
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1389.png" group-title="General",TR: Kanal D HD
+http://1.1usd.tv/ch1389/mono.m3u8?token=1usdtv_klmnop.v2_uxYB6U08FGCzXyV0PmtZIeVEo1XDFLeZaSmFbHNfJRb8NyOtiDs_9Y-9VhK3NtBGBaVU_Efy3rYmFQ4-shrs
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1421.png" group-title="General",TR: Meltem TV HD
+http://1.1usd.tv/ch1421/mono.m3u8?token=1usdtv_klmnop.v2_jd6O7qFSYXSM5VOPY9VwIH4zZSHwt1fbzatqJW1O4ZHLD4zJ7w0j12dSssPzqCuFwo2vB7-YmoYVXfAIVi_-
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1390.png" group-title="General",TR: Minika Cocuk
+http://1.1usd.tv/ch1390/mono.m3u8?token=1usdtv_klmnop.v2_sdXOKwqXN6PuuxovbC7ehDsZXYXXR9BJbF6MOjajPE3rA5hi_rjyF-4ksOtU1VHWRwQqCiMpo6jR9V4VOgex
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1391.png" group-title="General",TR: Minika GO
+http://1.1usd.tv/ch1391/mono.m3u8?token=1usdtv_klmnop.v2_DxbAjxTsmycRhutydIACl6lTyKISI22p4ZD5sWNRWrvNGtsC-SvRItAFSCQt8jjuCyVkXJ5kSlams31PEFEW
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1395.png" group-title="General",TR: NBA TV HD
+http://1.1usd.tv/ch1395/mono.m3u8?token=1usdtv_klmnop.v2_TRi51gUuksxZ6_97XUq0p-dE4caGp8q4ioAuN0PpIjUCX_UrPnLjV1ReQIj4ggafyKWET_5GL3ftPIom5kLU
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1385.png" group-title="General",TR: Now HD
+http://1.1usd.tv/ch1385/mono.m3u8?token=1usdtv_klmnop.v2_MJfUjBIbH-0c3obEGNQSQENVGIfIT2QrpUvQ1CezYyCjaTBYcbAdOPnYnalFc_oIIe0jVulNUnklp5e8hR1S
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1465.png" group-title="General",TR: Nr1 HD
+http://1.1usd.tv/ch1465/mono.m3u8?token=1usdtv_klmnop.v2_IENJ8zcl1Z-_qHAy-7S6gdQkDc4JvSVRUpCS2zUcQJuPdEPsTrA3rIf49SQNBxHuUQBTAu75H1v4tHZFsbeJ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1467.png" group-title="General",TR: Nr1 Turk HD
+http://1.1usd.tv/ch1467/mono.m3u8?token=1usdtv_klmnop.v2_34WUqfmjoKmgCffDZGjz8v4NSMsYwfNpyM1QXWWtPk7VJE_yQDqFPmzNPQYe21LvUyAmxC8RUzCVNsPO9RAu
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1345.png" group-title="General",TR: Pijamaskeliler HD
+http://1.1usd.tv/ch1345/mono.m3u8?token=1usdtv_klmnop.v2_DH1Uiv7kZ-KOmvIbaApNlgWNQ2M3e_XAQ49Fc4NdJJm6ZotlFjXVwWj-Vy2tgpbRBC0E7cmcXuY3IU_ZP7jL
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1466.png" group-title="General",TR: Power Turk HD
+http://1.1usd.tv/ch1466/mono.m3u8?token=1usdtv_klmnop.v2_KDUHet0o9-WJ9NcSvBYZIJcszPX6_JJeU-Kx_q5TK_XLKanOUW9Vnr2HNo8l-bda_iH8rh30QxXvxq7lF_k6
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1383.png" group-title="General",TR: Semerkand TV HD
+http://1.1usd.tv/ch1383/mono.m3u8?token=1usdtv_klmnop.v2_73raR7DPA_cpEBPKVnUsbJpDHClJXikeMoQkkfaPHA9GgwbeRjEMVkqtBGN9Bh-C7kTwwBckMjk1RaEFnlgI
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1399.png" group-title="General",TR: Show HD
+http://1.1usd.tv/ch1399/mono.m3u8?token=1usdtv_klmnop.v2_czsjHv5HySN-nqUmgjbw14eBI6WqjDaJwOU7uhDgwwOU73PTOKNBSbDd7dCKP4rXbS7hwQJqSEN_HtqKeOHR
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1400.png" group-title="General",TR: Show Max HD
+http://1.1usd.tv/ch1400/mono.m3u8?token=1usdtv_klmnop.v2_d6coe_31e1Waz1cckNN09URh8HfyWaATREuWtq4h6h2857ZhlXCrc2385UNQlQ7NPaxNA8eMsxat181WPX0e
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1401.png" group-title="General",TR: Sinema 1001 HD
+http://1.1usd.tv/ch1401/mono.m3u8?token=1usdtv_klmnop.v2_eX8vGCtPe8AmPlX9Luck2XCxT7fZHmdh2eGSVu5-uGHQaE8BhWfEDr9L411zALM5g7HXhQ_JA4SYYgPxsiWq
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1402.png" group-title="General",TR: Sinema 1002 HD
+http://1.1usd.tv/ch1402/mono.m3u8?token=1usdtv_klmnop.v2_luPMinkxAmrqm7mTU8YyLT4SAKYc_846eUj-1A9K-nrHNg9pd72s4yoyQqjKRvjTYKYFMksJMd8GLxXfkZ-O
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1403.png" group-title="General",TR: Sinema Aile 2 HD
+http://1.1usd.tv/ch1403/mono.m3u8?token=1usdtv_klmnop.v2_iAhSe0gu-zACeYVqzFGzEEdxhPMKtcl0Tz_PD3e7hv_4sSKkLZkaI-1S_TQaQ7howJoxlofuX3z5n8Vrttuu
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1404.png" group-title="General",TR: Sinema Aile HD
+http://1.1usd.tv/ch1404/mono.m3u8?token=1usdtv_klmnop.v2_lU69B1rCNjEAwzqQnfYXXWPgzSVHzmCK8YHQGbfsrOMANDORz-Ab85XXGjhtgM3qF5DLR8-WEa0p-6KBRz34
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1405.png" group-title="General",TR: Sinema Aksion 2 HD
+http://1.1usd.tv/ch1405/mono.m3u8?token=1usdtv_klmnop.v2_2iOS76qg7v5s8hZ3nqBsw4vA-u_cRlF12-kzBMsG8kY6s7321_JgVGh9JtzEexFvgUD5JlJlyW8V-lsdK8-3
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1459.png" group-title="General",TR: Sinema Aksion HD
+http://1.1usd.tv/ch1459/mono.m3u8?token=1usdtv_klmnop.v2_Tuj7ptUShbCZ2JKE9FxpdgoykBKNu4BM9VqiL_1Yozr_W8ovPyrnFHqzAB91c4TMB4rVCDZYJSmGFfuoJXOH
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1406.png" group-title="General",TR: Sinema Komedi 2 HD
+http://1.1usd.tv/ch1406/mono.m3u8?token=1usdtv_klmnop.v2_iwHrZ3KRcgYBdK6hr7CgpLLxtiXePxTyPdRwPaHCulu1nuwrBZBphBTTrKU0GLv6htZ1E2p2FFZSEBdnjMDF
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1407.png" group-title="General",TR: Sinema Komedi HD
+http://1.1usd.tv/ch1407/mono.m3u8?token=1usdtv_klmnop.v2_7pX7XUqDHT6qrUjLJvsIA8AYhJ9W4H6rBqkrP-a_yO8b-ewfxMoPpFsNq99Bu585XQomxogwdDb28nMwhadB
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1457.png" group-title="General",TR: Sinema Yerli
+http://1.1usd.tv/ch1457/mono.m3u8?token=1usdtv_klmnop.v2_MecqYQYs2A6T4iNHhdIwtHCW9VN4DdMw83slXTZrvYQ45fwED-_K55EJObnciQhA6QinsfVzVfKP0Sig3u9B
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1458.png" group-title="General",TR: Sinema Yerli 2
+http://1.1usd.tv/ch1458/mono.m3u8?token=1usdtv_klmnop.v2_AiiECx_6n8zPe84popcygaGo7YQ5MSOJrg7JW4FI_ZQPmBb0pywdkMS1Lhrfo6P_m3bRXRYFWYKhffnt9Jsc
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1375.png" group-title="General",TR: Smart Cocuk HD
+http://1.1usd.tv/ch1375/mono.m3u8?token=1usdtv_klmnop.v2_AGG8SyhqcOwKTf70xbJUWwA9qWorLwogBTPHzyVyV26oukkOh_hWWOjJg1vOCFZgvjBqHGUUg2V9cV1Vdazg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1409.png" group-title="General",TR: Star TV HD
+http://1.1usd.tv/ch1409/mono.m3u8?token=1usdtv_klmnop.v2_9Kq0L69Xxv11sEdvSOQTSdpavk10FxTBv_LQMtqERUg_FNeYPX7XipUGse5ksu0FbNBQDV2zJOupKg2MhNL1
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1464.png" group-title="General",TR: Tgrt Haber HD
+http://1.1usd.tv/ch1464/mono.m3u8?token=1usdtv_klmnop.v2_zDZxIt8_5EaZG2G1l6kSFbNKscCHymJJ7vzWzWJU9blKeOTdnOdq1YSTA5GBsVWf8F_NnvUDPf4s1Ov6iFhK
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1451.png" group-title="General",TR: Tivibu Spor 1 HD
+http://1.1usd.tv/ch1451/mono.m3u8?token=1usdtv_klmnop.v2_LmyZQ33-xI86UUdzfY3yGaDoWaI7gj5H7nnk-TxBpjfO6XLjQJGskm_UhNccEmmrybkeH47s0m0c1tGo4eg8
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1452.png" group-title="General",TR: Tivibu Spor 2 HD
+http://1.1usd.tv/ch1452/mono.m3u8?token=1usdtv_klmnop.v2_6jFp9KrYmzJtXjLtTc8ktnLozV58GdzYZlLJsjMv5OgkmA6tSsMIiM9MSb1vk2JS3nJXRcFzk0wfJuYQBSIT
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1453.png" group-title="General",TR: Tivibu Spor 3 HD
+http://1.1usd.tv/ch1453/mono.m3u8?token=1usdtv_klmnop.v2_1_VKQGqMrstNUmqydByxKz3pO-fxrObBM8ZW9k3z39h36RJ8Y9BDIn40OmkGITBOPUuRfwYCQDH7n3NA7geZ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1347.png" group-title="General",TR: Tivibu Spor 4 HD
+http://1.1usd.tv/ch1347/mono.m3u8?token=1usdtv_klmnop.v2_hyNqM7X9OM0OK8eTduKRYZhJYWmETwi1Zn-tHNMgQiDg9tWep9VbT08ZABQ5WZ_aTFrxueTcvp5TlC7l18-L
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1411.png" group-title="General",TR: TLC HD
+http://1.1usd.tv/ch1411/mono.m3u8?token=1usdtv_klmnop.v2_h-QaoU_QHUG3DQlpQioadSPlWelHRHkLGqFwsd76rrZqa8Wnlexl5K0JYT7ofhFjqGyyei7sPpVntniG-S-3
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1419.png" group-title="General",TR: TRT 1 HD
+http://1.1usd.tv/ch1419/mono.m3u8?token=1usdtv_klmnop.v2_Lhi0WALzkyWMmxLGKd3riOVDX2ONSvAbsrozMH73cHT-ZlJBigE0CZOtsvWGce9OTMc4ivQ9qy_3c1PGVlwX
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1455.png" group-title="General",TR: TRT 4K UHD
+http://1.1usd.tv/ch1455/mono.m3u8?token=1usdtv_klmnop.v2_d1_GwDftVB4ZiKJttncWYoLip_lLq0jalGRx_e1Z8YTA9mY45exlq8PGraA8wjJKoNtFpffeJZ4x6lo_RMpI
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1359.png" group-title="General",TR: TRT Avaz HD
+http://1.1usd.tv/ch1359/mono.m3u8?token=1usdtv_klmnop.v2_nqS-Wl_4BK6mi8Enx7X3c374HG9VoFo5ZlwFqlcrguSRCrpN-RnFPs_bsfF1kuhnBqyp3EPB7IGUfAkEXXHX
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1412.png" group-title="General",TR: TRT Belgesel HD
+http://1.1usd.tv/ch1412/mono.m3u8?token=1usdtv_klmnop.v2_stVRxcifD5GCB34qEzqZPJqFQp99A1OYHq9HXBsJ0SQ6m4jBOrbCISe0g8C3Uc8nA-K89tVWTbYJCKe3ejrK
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1413.png" group-title="General",TR: TRT Cocuk HD
+http://1.1usd.tv/ch1413/mono.m3u8?token=1usdtv_klmnop.v2_mZRbiA92jIx84jurvoe_hbQdIByoR3yD0oWfaqfCWKpUIokr_1MbwRjzXoAAUtj0TFqzzi3OntfyWuqnGUiI
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1374.png" group-title="General",TR: TRT Eba TV Ortaokul HD
+http://1.1usd.tv/ch1374/mono.m3u8?token=1usdtv_klmnop.v2_vf97GK_Lh036zApmIUeExuBMbN76-wuRN5Z3HkN8LSp6Lul7-67Ki3peT9ylnnUzp9t5PL3iaQYEwO4vSiFX
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1414.png" group-title="General",TR: TRT Haber HD
+http://1.1usd.tv/ch1414/mono.m3u8?token=1usdtv_klmnop.v2_8c90HYXOVpvVVpUnWYvevvKV4QnVO0kUWRRSQ0yhWbIBHgBjWvVOLu5J6Z6kCXHRhSjzklkpnkzpRdSbHwUY
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1415.png" group-title="General",TR: TRT Muzik HD
+http://1.1usd.tv/ch1415/mono.m3u8?token=1usdtv_klmnop.v2_xhluAXEyIpz6erSIMLJraWAlKGm3eweAao99KIHoNDzNNB_kN6LDDII-1fm_MEiuCtmQ5vwl91htlnI6r5PB
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1416.png" group-title="General",TR: TRT Spor HD
+http://1.1usd.tv/ch1416/mono.m3u8?token=1usdtv_klmnop.v2_vgBApmfmMd9y0KFSDQHB94I1QJD0rbK9bxiZ57cfbGC38qys2e_CNBXFQ4aWhCxjSJsI3p3LJJHA7AA7EZ6j
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1417.png" group-title="General",TR: TRT Turk HD
+http://1.1usd.tv/ch1417/mono.m3u8?token=1usdtv_klmnop.v2_tM60B0YO0qTuosKW7zBugg057fPzK57FBfhlDxBN5rLO48IbbX9NA7MPM5-vrdlvVDyYEeddUQQvOD0cEvjp
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1418.png" group-title="General",TR: TRT World HD
+http://1.1usd.tv/ch1418/mono.m3u8?token=1usdtv_klmnop.v2_Tey_jn6zAEIMEZltqYUARhp7MebxHraJmhzKNQTbEpC5iDhgqz7eJphIqZ-NHiJHtur4pDC5UiP-IigLXj9_
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1420.png" group-title="General",TR: TV 100 HD
+http://1.1usd.tv/ch1420/mono.m3u8?token=1usdtv_klmnop.v2_FMxJ3BC62fwGj9Q2QM1CJ11JidagfiTUD8jKupl_TigEbtY3bFZKsFIziz4OcXxla81-99XTgLiB7EX8CZS8
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1460.png" group-title="General",TR: TV 4 HD
+http://1.1usd.tv/ch1460/mono.m3u8?token=1usdtv_klmnop.v2_3vVbefCJebkVXsSZRGC-skXCrNJ7XTQxVVLQVbzUz-0MfW2hH34VBmi4CFo4UD_cE6zj92bPvi50Y5jWt1EB
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1348.png" group-title="General",TR: TV 8.5 HD
+http://1.1usd.tv/ch1348/mono.m3u8?token=1usdtv_klmnop.v2_GsQnQDuGifS2nuRjxb_IzuJviGtK9Kk5CefXqd5yFEn-krfBUv__9mdBTESk0yePumrSVqY0Ue5jxlE3G5YN
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1422.png" group-title="General",TR: TV24 HD
+http://1.1usd.tv/ch1422/mono.m3u8?token=1usdtv_klmnop.v2_xlk_gm2FPrIid62S4GgRdUU5_j95ZxHU9Oarmy7cahcIiPWyqW95cvoIhF6sbFIjwB9JeYglprGWMQxsemy-
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/92.png" group-title="General",UA: 2+2 HD
 http://1.1usd.tv/ch092/mono.m3u8?token=1usdtv_klmnop.v2_n0yGwlUsjP3GLFLbjBuhfYq7krC9YiabMk1IQrDFeRR2tiPGsu70vP1VY5WqfWEoLin_BZqpo-gV6Cxa6w
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/87.png" group-title="General",UA: 5 канал HD
 http://1.1usd.tv/ch087/mono.m3u8?token=1usdtv_klmnop.v2_AWTmnpUDM_-fANRPAbw-us2oPrZBXcn9H9v6oS_SJxl-IrxOluGZ_8h2Kf0crOe39Mmebl4k67FABdl2tA
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1446.png" group-title="General",UA: ATR HD
+http://1.1usd.tv/ch1446/mono.m3u8?token=1usdtv_klmnop.v2_Ucs4ELUB-enlBFRyznnO3QO4ymeMcBjXnR_4DOsvZjfLAILw8AzZyVq7P9FmbOqy0f6lYIXMKKgeYFCn2V_b
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/83.png" group-title="General",UA: Апостроф TV HD
 http://1.1usd.tv/ch083/mono.m3u8?token=1usdtv_klmnop.v2_1pfWA-KT-n6D_OuC3VQMJ2hikGCSq5PiLoUryl0hPd1b3BS4NxsADkan5SDvcPvTQmJscbT9zmnzRL392g
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/90.png" group-title="General",UA: Дім HD
@@ -211,10 +453,16 @@ http://1.1usd.tv/ch089/mono.m3u8?token=1usdtv_klmnop.v2_JnJtwxpl6voagegmPoKchdMD
 http://1.1usd.tv/ch1177/mono.m3u8?token=1usdtv_klmnop.v2_XljbFxqN-zh2b0dIyEInEyGLiL6RMwMnwY2xzF2uRhhSngU_q2ZFyidE9SPd7Rxt2wpMkhiVJjqAalZ9-xHI
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1168.png" group-title="General",UK: Sky Sci-Fi HD
 http://1.1usd.tv/ch1168/mono.m3u8?token=1usdtv_klmnop.v2_uBX5_GnkrAAZq_FPfAF1eWNmgnNqeZiIpMV5Y_cmELcsVgVRYWX-hez7AJ9CX3hDso0g9MowZfLwJmd1H-1G
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1329.png" group-title="General",US: MLB Network HD
+http://1.1usd.tv/ch1329/mono.m3u8?token=1usdtv_klmnop.v2_558v09WD28NWEjSLTJOt_cvipa5kaqxfiDDzK8SNnlCguN0lxKN_y0k8BpPywvSWAMrKiZuxcpYNwCWUvkbm
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/108.png" group-title="General",US: NFL Red Zone HD
 http://1.1usd.tv/ch108/mono.m3u8?token=1usdtv_klmnop.v2_wCoPlhqH67yNNdYcUvS02pAr1Lp-SwMoyOqtg_spjx7eVOciiVMzAKQ5BHiNGE_OAhr1Kv5p3IzRdUtD7yo
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1067.png" group-title="General",US: NHL Network HD
 http://1.1usd.tv/ch1067/mono.m3u8?token=1usdtv_klmnop.v2_I_3AEQtovoo8N02TJ2-LBIbmPvDmdY3ELW70gfU0eA6zM1-Ag5mIB59hTIt_aL4s1Y0cEVcPe2wxJquY-aUI
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1334.png" group-title="General",US: Outside TV HD
+http://1.1usd.tv/ch1334/mono.m3u8?token=1usdtv_klmnop.v2_Fo-L8E0nmMsnRj466ptDMdlfSx-vImjViPWfwdTdd0ywvtfLcjcHVPELNk6Z7OUR3MrQKTkAlrPHAo8ZVtkm
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1335.png" group-title="General",US: World Fishing Network HD
+http://1.1usd.tv/ch1335/mono.m3u8?token=1usdtv_klmnop.v2_Mk0xpmPrItgvkQklLz-OJuXbvsOFo-Y_akp0WhaBYvfD17iN5tdiPk5wBC7D4mbJEUjrQRKreWKcEUlt_Pc2
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/11.png" group-title="General",Viju Explore HD
 http://1.1usd.tv/ch011/mono.m3u8?token=1usdtv_klmnop.v2_j0LGzxvGXwKW7OO6t9MmHzBxAKNosbOomQ1g0P4FaPMGbneeqRX8f8VSPHZl8z-mkv_AvqKlRuMkeGj9-g
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/18.png" group-title="General",Viju TV 1000 Action HD
@@ -229,14 +477,44 @@ http://1.1usd.tv/ch058/mono.m3u8?token=1usdtv_klmnop.v2_MnnopkBmjcLPml_j61oiW3vV
 http://1.1usd.tv/ch059/mono.m3u8?token=1usdtv_klmnop.v2_L8gc2TmCrAvRKxvYxdS8lhQvumx9nDaivb8pGBCzD4OPkqfWjuOHWeGPmMXpmldM2GdNNydiwpJTb38e6Q
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/60.png" group-title="General",Viju+ Premiere HD
 http://1.1usd.tv/ch060/mono.m3u8?token=1usdtv_klmnop.v2_0tjKCu0oSTvSnzTIV0VoGaWm2aqImqkhxsynjz37Xecl_5S_CAWm4Tq8WUOqinPrRtlYy1Bfyp0pkm_ScQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1316.png" group-title="General",Yosso TV 4K
+http://1.1usd.tv/ch1316/mono.m3u8?token=1usdtv_klmnop.v2_Ea-krf9hXzNUCUuKHjRl4c40StfbLfNBdtMCFxUrZhu3aOFopIpu6H887IIo2sPx11VjYLE4wiQq8VFTLhrT
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1310.png" group-title="General",Yosso TV Adrenaline
+http://1.1usd.tv/ch1310/mono.m3u8?token=1usdtv_klmnop.v2_kcKhQk68hsoflCkd5B4Y47Zps0eYK4I4JBablHVBX9LOuYEQAu6e98vZIUiDstTzHFev4ZLFad9AwGr0VDbk
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1312.png" group-title="General",Yosso TV Adventure
+http://1.1usd.tv/ch1312/mono.m3u8?token=1usdtv_klmnop.v2_x7AWx-Zfm2oY_s7MhLLWZ8_wZKPod3OrwKlDNL-z5KY_kstJjf28AKMVd30Klwgo7nvg2s6qernOMmICoRFY
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1308.png" group-title="General",Yosso TV Best
+http://1.1usd.tv/ch1308/mono.m3u8?token=1usdtv_klmnop.v2_m4efkOKBa66ftD0cVbzuQUT9OYi3hTJYmYIlAejrLgPUUooF9Ix_zafrEqxZs-OQcIiK5-gxLIcA-bBONSwp
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1001.png" group-title="General",Yosso TV C-Inquest
 http://1.1usd.tv/ch1001/mono.m3u8?token=1usdtv_klmnop.v2_FQNI1YEGaFUa9uPNl21jatg_garGuZ5iKFMUnc_u0vBn2puCgk607pMw9EjiT4ypbTd-dtlovk1w6pSu9P0p
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1315.png" group-title="General",Yosso TV C-Marvel
+http://1.1usd.tv/ch1315/mono.m3u8?token=1usdtv_klmnop.v2_8UFiRu4_c5-mWsAOJCSVSgjqrdLX-jdbgXYcrH12tRSiwvRHVUb11JSU-QDVwRAXjt8E8y5eTS4cOFq27BVg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1297.png" group-title="General",Yosso TV Grand
+http://1.1usd.tv/ch1297/mono.m3u8?token=1usdtv_klmnop.v2_gGuE1i_N_pX9xTRZNjsBvOjiDyXMG-aC91qw703FIaE4iQKi_TSQzOF9NvlCjHK7J1qpC1y33oWDrXz4tMRI
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1303.png" group-title="General",Yosso TV New Кино
+http://1.1usd.tv/ch1303/mono.m3u8?token=1usdtv_klmnop.v2_HjzWm1emyJu2CL9RAERqyfSdGBbBBY9M2Oq-pqnXUGt3Q4xH-2DvfOrhKDA3GMTxV9ZU6X78Ok7-K9oTxPRy
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1311.png" group-title="General",Yosso TV Oblivion
+http://1.1usd.tv/ch1311/mono.m3u8?token=1usdtv_klmnop.v2_ChjkVwW35b5ETWCzYwZ63MINoEFRLqkujNIl4_rtuX4_c-MuSwdHaqPC_N_lJWY_azFLDb5QXqPqebouosKi
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1298.png" group-title="General",Yosso TV VHS
+http://1.1usd.tv/ch1298/mono.m3u8?token=1usdtv_klmnop.v2__rwK-iRpmRg97dN41VxeNUxQib71sgsAc4_cGzf_j92NZSXCrc1MuvppR-NdSRHJcBAIcSg2jxpg1fBz9WfO
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1307.png" group-title="General",Yosso TV Забавное
+http://1.1usd.tv/ch1307/mono.m3u8?token=1usdtv_klmnop.v2_vdr1XO-t2AuhbgrDyY2XCvjKKkhRDewzX5LYOMatKwjZhzz-lZ0TfZ0xCZ1ilhQvv_jjf-X0AdnCKlELJLOp
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1309.png" group-title="General",Yosso TV Ковбойское
+http://1.1usd.tv/ch1309/mono.m3u8?token=1usdtv_klmnop.v2_BdMwkaK0o8NW1bRv8un0ncBCfPr6nGkQA20nz0Bi7xt0mGx0DUpZJI2yZ-uGxiXEnMB1yw5kQqGV0zdrGJpQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1300.png" group-title="General",Yosso TV Русские Фильмы
+http://1.1usd.tv/ch1300/mono.m3u8?token=1usdtv_klmnop.v2_JP2V5AvXerTG0aiFOmkKemjyQtL8W1EnuZXwQieoKc_PXI5O5tkp-xwA3twhrTHFHq-iigy0wpzNQidCRdnH
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1301.png" group-title="General",Yosso TV Советские Фильмы
+http://1.1usd.tv/ch1301/mono.m3u8?token=1usdtv_klmnop.v2_hMrDuV4RhCb9hYLFt6shNRvhnW6Kygtgxmg-qx6fp78naIgimJuOMvegAs2Ve5Hvz-qZCt6USKERzkjU8tot
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1304.png" group-title="General",Yosso TV Союзмульт
+http://1.1usd.tv/ch1304/mono.m3u8?token=1usdtv_klmnop.v2_eS2Ps9HermFOmfgFOd3nLC9R2uVyc8NvtKmOvW1GtezUlJwLR4QZQTH_RExmb5VLZu4_VJcer5Pjv2eIu4dc
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1306.png" group-title="General",Yosso TV Трагичное
+http://1.1usd.tv/ch1306/mono.m3u8?token=1usdtv_klmnop.v2_7mUgv3FkrDrU4TnadyoEZK_8Oe_sjT6o-08YLIbnmFUuzW_yavypb5gkmqzwTjRYNvmWSBpW3oqrPoZSwTSq
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/75.png" group-title="General",БОБЁР
 http://1.1usd.tv/ch075/mono.m3u8?token=1usdtv_klmnop.v2_PB9DLv5YAJBCCSWkL4lIrMBBa0-URO-1dojPD7JEIUd8XFNbV_kwuUPcJ_kGtTW3sGDXbcXzmR2k2KBt-A
-#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/37.png" group-title="General",Бокс ТВ
-http://1.1usd.tv/ch037/mono.m3u8?token=1usdtv_klmnop.v2_cFWzXTbMXqQ3ozOWN7hist2liuSv4ISmh2Edt5dOhJN05j3riZf0C1Hafe3umzIG51VrxDyIkbVtI1oS7w
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/119.png" group-title="General",В гостях у сказки HD
 http://1.1usd.tv/ch119/mono.m3u8?token=1usdtv_klmnop.v2__BaUValJnNROnU7PxVgIn1Tm6Vw0RLTzv7vso_6Na3b2JjNIBuFcgsDzdqAf9vKARSS-IYTD7LQYtS0QSZQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/141.png" group-title="General",В мире животных HD
+http://1.1usd.tv/ch141/mono.m3u8?token=1usdtv_klmnop.v2_JVFwYe_4hEBWKgZtqQwW7IZ3mNP2TIUU84Qd65mXzTHx1DnWofhQ2zoBtLaQ2ZU4r76QJXaqSy5SqP_z9GY
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1096.png" group-title="General",Вкус HD
 http://1.1usd.tv/ch1096/mono.m3u8?token=1usdtv_klmnop.v2_Q8CmJXY00HlBunLN7QUFOgIx-ad-UlSel28ohu2Mo71zVA0pibxFojnQf2H766Z3NMSoyWQZI9hqgZSTtnA4
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/44.png" group-title="General",Детский мир HD
@@ -253,6 +531,8 @@ http://1.1usd.tv/ch078/mono.m3u8?token=1usdtv_klmnop.v2_1ZtHu-K-hhdDjUsON8gKTErZ
 http://1.1usd.tv/ch080/mono.m3u8?token=1usdtv_klmnop.v2_f88kG8DLKrQ6y1M8qSMxPuK3eIoqupTUlwbPS12z86ygUvaGm0cshWzKZIwCfit9XO2XjbEOGW8GTIKE7w
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/110.png" group-title="General",Домашний HD
 http://1.1usd.tv/ch110/mono.m3u8?token=1usdtv_klmnop.v2_CR1O6O5Zmo9rjEyKG8JFNlR2JybDY8-b1vzGfLCvz_t4YRleHald_TnI2PMpWpabHMv7oxvoCNBuuGcSh0A
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/140.png" group-title="General",Душевное HD
+http://1.1usd.tv/ch140/mono.m3u8?token=1usdtv_klmnop.v2_YEnIsiFrEh_UKxD00PhgZnOTRCckiuIBMuhyNjKPb0_THin6ZoQpLrx_rzUJhFA4XI3szMfsZfgforIbqM8
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/33.png" group-title="General",ЕвроКино HD
 http://1.1usd.tv/ch033/mono.m3u8?token=1usdtv_klmnop.v2_ZAHNGxM2IIDS6Z3Ty-MXorLnRIAk6aC2C4N22DEIhutfIpVve_YxwdH0fuOagcL4G-Xi3byJNTfQTts0Vg
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/23.png" group-title="General",Звезда
@@ -271,26 +551,26 @@ http://1.1usd.tv/ch054/mono.m3u8?token=1usdtv_klmnop.v2_iXNt3FFR0IZ3bKA6AV3bPNv5
 http://1.1usd.tv/ch010/mono.m3u8?token=1usdtv_klmnop.v2_8fZGQxZv1EFckEz57GugQSS5pOcJxB1TFVWIanuCzJg9JLVmXl_k8nKZ7IOV0Bq9rlMKa3GMoYHhaX-LwQ
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/9.png" group-title="General",Кинохит HD
 http://1.1usd.tv/ch009/mono.m3u8?token=1usdtv_klmnop.v2_1e0YGGugEqCpQBtD0zjI7jAHtomq1b_ivNEP5Db75CEPR0IqyCbnsPuEdY1jzHuw3kzEKwBt4kHj0l2z
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/136.png" group-title="General",Комедийное HD
+http://1.1usd.tv/ch136/mono.m3u8?token=1usdtv_klmnop.v2_8Tap3SqyBx4Xu1e-SOKfQ5OnozyQbXa7f9iTuIlQzgxAm2jykUuBaHuVfsAcJf1fkftPo-6hWNDaJ8t3e7U
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/46.png" group-title="General",Кухня ТВ HD
 http://1.1usd.tv/ch046/mono.m3u8?token=1usdtv_klmnop.v2_H66kZnRvlrC3gRAwYOW9cHkS6pX5eVDPNyuEt4TmpEbX3KjAG8gYJJkK7_2gwqaofIwgSZT3QwvkxeutRw
-#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/34.png" group-title="General",КХЛ HD
-http://1.1usd.tv/ch034/mono.m3u8?token=1usdtv_klmnop.v2_DZdhV8Oi21TeARM44PA3imq7B4_qCEMhoVni6ostVZ5VPsswmxGeuhN-g-1hkovRo7IprAVZr1P0s9Bsyg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/133.png" group-title="General",Легенда
+http://1.1usd.tv/ch133/mono.m3u8?token=1usdtv_klmnop.v2_5BiLtyV6g0aNKYEN1mlH7tQOEuJgV6OJa2MeJ28-WnsXKt3erCvjxU6Dlh--CFHP_rBTS48R2kw0rc-LoRk
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/82.png" group-title="General",Мама
 http://1.1usd.tv/ch082/mono.m3u8?token=1usdtv_klmnop.v2_US-xTaCzo9NGYqrhBdgldiXwJmRwAFLicG0Sr0ycFB9mMrEd22zLBf8c0_tBkZpF27WiHJFvtFyUcQZ_5w
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/57.png" group-title="General",Матч! FHD
 http://1.1usd.tv/ch057/mono.m3u8?token=1usdtv_klmnop.v2_ns86sxTNy2m_qZjTRQQJeS7tvKzWY3pb31jUsKKa0pW50OCEKh-PU28eSXbUjMcUw-wROe2TG5YxEz6LWA
-#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/55.png" group-title="General",Матч! Арена FHD
-http://1.1usd.tv/ch055/mono.m3u8?token=1usdtv_klmnop.v2_4ud8-EfC3h2fJ7FzghV3vq1_IRkBrDT9tk4LLH86jwPwQG9HFt7lRmvSeKkms4bHaYvii_PukJj3tLZK3g
-#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/36.png" group-title="General",Матч! Боец HD
-http://1.1usd.tv/ch036/mono.m3u8?token=1usdtv_klmnop.v2_5jqguuSz9tklJOglCLtz_lrHmJ5sVCf8iAnj2sqTQiWkcWrBTt4rJz_hoFuYo_Eg7Ncry4suQY0qkDstOg
-#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/56.png" group-title="General",Матч! Игра FHD
-http://1.1usd.tv/ch056/mono.m3u8?token=1usdtv_klmnop.v2_p6EelFUkVm0ybarEi2TCK6YFW4rna9YSxgesBFoTWh9DGPoFEj32BXkVCPQAUqgxizeSxUmitpP0x8wDhg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/135.png" group-title="General",Матч! Премьер FHD
+http://1.1usd.tv/ch135/mono.m3u8?token=1usdtv_klmnop.v2_YxJrJ2TFdXCjzr8TyKQqRVxSRK5fpMMuFlVd4QFmu6CriKKriD1ZP4KQTjduHogEesnmYBpCMG5TYXS2Z_Y
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/62.png" group-title="General",Матч! Футбол 2 FHD
 http://1.1usd.tv/ch062/mono.m3u8?token=1usdtv_klmnop.v2_LK36qOeOaj7BIxUlokCkmI_z2BDzTYeaeNRAUW3f0wte0oc4jYbXMgtbaF5zvEfMFIGEEzRRk-Dmkr5KEw
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/63.png" group-title="General",Матч! Футбол 3 FHD
 http://1.1usd.tv/ch063/mono.m3u8?token=1usdtv_klmnop.v2__xTtGWwCoiTgkjn7F0_IWg-d5gnh-5SpfE2K4KGDqsTDkcYg2Ht1GzZA8ZCOuNsC4qd5kDMv_xN3fH-1rA
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/6.png" group-title="General",Москва 24
 http://1.1usd.tv/ch006/mono.m3u8?token=1usdtv_klmnop.v2_wW3YasFHHzoMqTvk493y_aDFhfN1_Uozc0lPE4OCyJ96wZ4W5WEci5HVimNOPb81MJZkjzaJliwt6C44
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/142.png" group-title="General",Моя Планета HD
+http://1.1usd.tv/ch142/mono.m3u8?token=1usdtv_klmnop.v2_9r56kX_k7luhBtrykLrSKmaDxsHZs10tEUxsRLeljEtpXEcO9X5pieqmoWuxCI0hFmttGcidsQs6PcILYxY
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/112.png" group-title="General",Мужское кино HD
 http://1.1usd.tv/ch112/mono.m3u8?token=1usdtv_klmnop.v2_Ud28ail1Zb_9vZYtu1IWDNLcG77z7pip9DyzGJIFmfIgsyWDlDAGrFqnTADz4N-f2Ca5AOAZ7LZ_IwtOX_g
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/20.png" group-title="General",МУЗ
@@ -299,6 +579,10 @@ http://1.1usd.tv/ch020/mono.m3u8?token=1usdtv_klmnop.v2_paPwczIUsWcKO3oPuyW1xIrM
 http://1.1usd.tv/ch045/mono.m3u8?token=1usdtv_klmnop.v2_vtJur0WcSjlEd1zR0eDbYxPw0liGRn_4j7pR-JDcHASUa_8UOMyTrRkKt_Xax8xiJaCbGgl3C3_KPBlXvw
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/73.png" group-title="General",Наука 2.0 HD
 http://1.1usd.tv/ch073/mono.m3u8?token=1usdtv_klmnop.v2_YIVqgd7h88KB_EgRz5MAD6YtgogOgbZ-oqIkmxcRj4bGc0AshOM4KXFFtmZ1crVyxXTs0iF76n65sqMFAg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/131.png" group-title="General",Наше HD
+http://1.1usd.tv/ch131/mono.m3u8?token=1usdtv_klmnop.v2_zbiR3hbc281a32VSUqjq-J_jkW3DZBIbrj0loJueyMMPLNck3yrQxmWNxnRNJxABixT3kilW5_q4-xXSWjA
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/139.png" group-title="General",Наше любимое HD
+http://1.1usd.tv/ch139/mono.m3u8?token=1usdtv_klmnop.v2_EUz2pvDkWCZqBHiobt30uX83wW-zRAt7h76kZR-6X3oEcL-o-mNe0cwFHbIwe_srW3jLDsr3Qzzc1T1J-Xk
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/15.png" group-title="General",Наше новое кино HD
 http://1.1usd.tv/ch015/mono.m3u8?token=1usdtv_klmnop.v2_hkZijemnmLhHTnz1vrMxpqZj5fSiNKy0_dmxeVRkfqdLiciuOFEgsc1TWq1roobcePZlINl6v5NfZsEdBQ
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/117.png" group-title="General",НСТ
@@ -309,6 +593,8 @@ http://1.1usd.tv/ch003/mono.m3u8?token=1usdtv_klmnop.v2_Lboq_XLYk-UEF5NV_I1MxyNg
 http://1.1usd.tv/ch085/mono.m3u8?token=1usdtv_klmnop.v2_OCGpWrRbt_LXlf-8p3L9uqsFUFto0Fqf-NTMjrngnaKbZm_vb9TTuSduqKc473CogYr6ehWLZGS1pwHmIQ
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1089.png" group-title="General",Первый HD Double
 http://1.1usd.tv/ch1089/mono.m3u8?token=1usdtv_klmnop.v2_jr4BzRWVVKeuVw0Q7SLDmxf_v-BZSPBDs7sWHkEXr8FAso6gqBxR3KimdfZx6ZZfDbpt-ikPif1JEG8K4vNA
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/143.png" group-title="General",Приключения HD
+http://1.1usd.tv/ch143/mono.m3u8?token=1usdtv_klmnop.v2_IhyRDFutfnlBN3BEhdgtER1qHcdyAzwWoc2jUdM6wmOllZzC-MWP25r7-c3J3JnwQfH5aIhqiBQX567e4-E
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/25.png" group-title="General",Пятница! HD
 http://1.1usd.tv/ch025/mono.m3u8?token=1usdtv_klmnop.v2_tmvMVm95I0jVDa9hJJvQHgc1PjqfiDDyfK2KL4Tx--yb2UViHKW3gyxcUkriefqasL1Pw7ejS6N3aVufBg
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/68.png" group-title="General",Пятый Канал HD
@@ -333,6 +619,8 @@ http://1.1usd.tv/ch102/mono.m3u8?token=1usdtv_klmnop.v2_jbJcgW0vEfSKTd3kJGFK89hv
 http://1.1usd.tv/ch115/mono.m3u8?token=1usdtv_klmnop.v2_dyMjt-OicEQ-mXjGpxRP1DEoqMz68OYCtTLf2H43hMyLHGZuNACjtC_qj4sDEPSDQZ6Rru8oqaD1IMqPras
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/101.png" group-title="General",Русский Иллюзион HD
 http://1.1usd.tv/ch101/mono.m3u8?token=1usdtv_klmnop.v2_Loyjb5lHfewPyKjYGxSxWzT8Ys6gqZSABZ1aaBdA1UxgRRXs8uhF1wnjvveiB5_8wl5zT6THdIuEY6ruqwc
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/132.png" group-title="General",Русский роман HD
+http://1.1usd.tv/ch132/mono.m3u8?token=1usdtv_klmnop.v2_khvngB5OtP_ySVDsN08TphJ_0iGohL8tnFGjbNtQyeXeQ-55vCHywx8aPRKpiwymRErmPTcBiAzGETZSdd0
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/26.png" group-title="General",Сарафан
 http://1.1usd.tv/ch026/mono.m3u8?token=1usdtv_klmnop.v2_crVGDGaSBhD39nwGYscyTrYeX9Jue5id0ep6mpNbdyDydRm2L2ySj7TA6IqI595ggtTppmvtIeaBXrZoSw
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/41.png" group-title="General",Солнце
@@ -347,8 +635,14 @@ http://1.1usd.tv/ch022/mono.m3u8?token=1usdtv_klmnop.v2_5k_rT2nhciGqO1U07dDLRGWN
 http://1.1usd.tv/ch005/mono.m3u8?token=1usdtv_klmnop.v2_Ee54QFzszbrXiy3ms2Pj840MOyvlYMtpTDXNniD8Y37_6eeKruzf4MU62lg4HqXc1PInnOYihx1AWJpo
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/14.png" group-title="General",ТНТ4 HD
 http://1.1usd.tv/ch014/mono.m3u8?token=1usdtv_klmnop.v2_2zGhQC2fE_wXOWI2a8ym2Hj5ANLpf74KwqZxhCvlS04kpMJpa0_TIASjbKvW4DgvIiqVYzkH-u4tU-T4sQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/122.png" group-title="General",Точка РФ HD
+http://1.1usd.tv/ch122/mono.m3u8?token=1usdtv_klmnop.v2_-urySj6gwMvy6S3gG3_b1oYZ7jinwm5llgqKE5UynbJ1h9xWRd3cupVEjIWnTECXN-B_8TQMLYRyoyaxRm4
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/109.png" group-title="General",Че
 http://1.1usd.tv/ch109/mono.m3u8?token=1usdtv_klmnop.v2_naySoLXpaUBDxt1lHQRWyg58U_PxWrkX1t6IJ7QALcczv0eY0DhUdKF83tPmNe4zIEpiW3mKFRGQdqK7Rqw
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/134.png" group-title="General",Шокирующее HD
+http://1.1usd.tv/ch134/mono.m3u8?token=1usdtv_klmnop.v2_fK9BkHaFX48grAEJGyOuvrIL31oJ3O8wX3CEvJ1IkLLuCcJX6tSkPS-EIIcFx6PblCOHx-kX8YoEBaEExC8
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1428.png" group-title="Kids",BCU Kids 4K
+http://1.1usd.tv/ch1428/mono.m3u8?token=1usdtv_klmnop.v2_LnSVsv-7gyn3nuJM8qdWWcJCGk5zjcJRmXg5dWR5hZS-cqzVxKRBmMem3wci87oh-pb3XUkpJ0McKynt_Hab
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/81.png" group-title="Kids",Cartoon Network
 http://1.1usd.tv/ch081/mono.m3u8?token=1usdtv_klmnop.v2_Y3JgxOfkbXiK3C-zbTZlKVcFGltNQw09Ypf7sIBRBx4z27cWuvQIzet4ZrzcZ7MlUwbvLWi0lpMGDBey0A
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1027.png" group-title="Kids",Cartoons 90
@@ -357,10 +651,20 @@ http://1.1usd.tv/ch1027/mono.m3u8?token=1usdtv_klmnop.v2_ej25T4RguevAnwY5jTbFTK3
 http://1.1usd.tv/ch1029/mono.m3u8?token=1usdtv_klmnop.v2_70VzqHhW7J7TUbw-rUdTpC_D8WGeM0b4W677ZOY_5q_RPq1ki49kZZ9tbJUZrpZ7Xg9d3NfoV5R2EvZop-vz
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1028.png" group-title="Kids",Cartoons Short
 http://1.1usd.tv/ch1028/mono.m3u8?token=1usdtv_klmnop.v2_D8b7xlUpfefa85E7tC56fTZBZLR83d1dJpl4fHKzqhH3_4OB5LnLj0o9SQT95vxv_FFkSaa2KRLZCuUelTfi
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1194.png" group-title="Kids",IL: Cellcom Movies Kids HD
+http://1.1usd.tv/ch1194/mono.m3u8?token=1usdtv_klmnop.v2_G92D0fhB5ahr9Lj3vWObeMihDRTyTZ4jcV56lHvn9oa6iKW0HjmYcQmwwMWBGPmJfIRw83JcvifQCQVujpYw
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1151.png" group-title="Kids",IL: YES Movies Kids HD
 http://1.1usd.tv/ch1151/mono.m3u8?token=1usdtv_klmnop.v2_Y3v2TdP40gLmrPW1JuiPImHTlsfjY58noVXCF-fiKG8C4flrKL2LwUwnsjKd6qdY3IWcf9psd1yA4vutEJYb
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1349.png" group-title="Kids",TR: Cartoonito
+http://1.1usd.tv/ch1349/mono.m3u8?token=1usdtv_klmnop.v2_UX3nnl3GPJ7CCkYDENVUY3s-koulce_IYbwc3knkWDS3BVftX7TITCYRUjHfXqjHtQ0nkDve8a3pr6zsjGqd
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1314.png" group-title="Kids",Yosso TV Cartoon
+http://1.1usd.tv/ch1314/mono.m3u8?token=1usdtv_klmnop.v2_wiL65-L3JqB0lGnIWFWQCX4zFTVvCFu57cUMR9IKcrNvgFGd91k-hAJwyBw9dDA2WO7KWBz33M9-ahlvjIHy
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1299.png" group-title="Kids",Yosso TV Kids
+http://1.1usd.tv/ch1299/mono.m3u8?token=1usdtv_klmnop.v2_MM_-JEYX94eOWt9vZb58veYiRr-AYs3IgkUiYBknL3tOOIU3lDvIFxfw0XZap8CkuNhfuHEfAKLGRXQlS5sg
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1116.png" group-title="Movies",4Ever Cinema HD
 http://1.1usd.tv/ch1116/mono.m3u8?token=1usdtv_klmnop.v2_YZUC_6J5dh8IhDeznlEZASBPIbuBDJ70Ng9m7_e1tRieDRyGTppmvEyDy_2qsGmfLN_awWP54wh7IzWZmFzz
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1478.png" group-title="Movies",AM: Cineman
+http://1.1usd.tv/ch1478/mono.m3u8?token=1usdtv_klmnop.v2_K-wCshspQGyWlykkmkx30b_N0kv5nVlSwxDGbnXNDYAVfGE9lYjbxnAPGxKY105XU_V8WpQDXamj1QAfY-h7
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1075.png" group-title="Movies",AM: Shant Film
 http://1.1usd.tv/ch1075/mono.m3u8?token=1usdtv_klmnop.v2_Q5ZufHI8jV_UaFBfrqC8IvTkbXdCHKoON5MHjhWzZOJ9eZWWCAbvW9GODAC-ASr01wicxzGToQvbr_OUAed5
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1030.png" group-title="Movies",CineMan
@@ -381,6 +685,12 @@ http://1.1usd.tv/ch1038/mono.m3u8?token=1usdtv_klmnop.v2_dks_t2g_1-KWnAIcuhKOVCW
 http://1.1usd.tv/ch1074/mono.m3u8?token=1usdtv_klmnop.v2_P9XJqBAqLaOV0liF96u2OAt0JAbesSJcSGSHWXcEpRAp4RVG89FqJqVhYSXyQ6fU3XLWsjVn5N4JZLRKCc72
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1037.png" group-title="Movies",CineMan Комедия
 http://1.1usd.tv/ch1037/mono.m3u8?token=1usdtv_klmnop.v2_0jffsiSAbyVVClQHd8USBhHrdLpMdgd7BhQn-7tqzkQqNHN3MBVWnSfwyBGGekcTYcnzT7aJ-p7solHBPFb5
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1327.png" group-title="Movies",CineMan Лесник
+http://1.1usd.tv/ch1327/mono.m3u8?token=1usdtv_klmnop.v2_eZ5c7yAH9qYNR2UEaWDoeg3BhMLMHc5xD8l29-3VeB7ibHjoUA5yXzG53OAIrAka5UUPajZtp1gdtGeLV-oR
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1325.png" group-title="Movies",CineMan Ментовские войны
+http://1.1usd.tv/ch1325/mono.m3u8?token=1usdtv_klmnop.v2_ZpKnOX45mAgcs6sCdCSYt2aik-9C1TiYVOwKW4FhNSyJl8nikC7NuODdfVLr1itLrqJ5WxGXPIRgRiREgh6R
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1326.png" group-title="Movies",CineMan ПёС
+http://1.1usd.tv/ch1326/mono.m3u8?token=1usdtv_klmnop.v2_ur5AAhI0M7uqx6k2fxk1bdhGZ_J-1t6eQvVJljskPLvYCf_ZJ9n5VWf8CoEdxMbdcKsCaIXmo7DrBdeIZr4c
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1039.png" group-title="Movies",CineMan РуКино
 http://1.1usd.tv/ch1039/mono.m3u8?token=1usdtv_klmnop.v2_g_A5YFi28YIUdm9rThXDz1PZCenZWKaN2YPVg0VE3EvOx2bpt_KWovPH1IXrm6NOj10t0ww17yGz1QRjiCk7
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1040.png" group-title="Movies",CineMan Сваты
@@ -393,6 +703,8 @@ http://1.1usd.tv/ch1161/mono.m3u8?token=1usdtv_klmnop.v2_CbwP05OBThDREYngGnZC_Rn
 http://1.1usd.tv/ch1172/mono.m3u8?token=1usdtv_klmnop.v2_q-tP2Jbrn2SKXzg0JP5upsMt-G_l3nFWQYh01yA_yAUxENjz0IfYu2hheCWMO6L9j3PG2JTDxubAoSsAcdvh
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1140.png" group-title="Movies",IL: HOT Cinema 3 HD
 http://1.1usd.tv/ch1140/mono.m3u8?token=1usdtv_klmnop.v2_wvBPvM3n_L1FkgfHTWRC8Yw0YzRAIFd1w4DmsopPfW0odJ-2LuGiGb_5AdY_9flwoIOPP2zSuHm7voi-m_Yk
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1192.png" group-title="Movies",IL: HOT Cinema 4 HD
+http://1.1usd.tv/ch1192/mono.m3u8?token=1usdtv_klmnop.v2_EuQcaO5rMUhGz6mJLccfc2LG-M7gnc7tSl3HDUCzS0jzE3S1rmk_rCJWPZeFVzktqLt_euhwZAF4EdXz2FkJ
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1153.png" group-title="Movies",IL: HOT Cinema Family HD
 http://1.1usd.tv/ch1153/mono.m3u8?token=1usdtv_klmnop.v2_T1sLgiOo3Q34hKielQ8rjJjlzNHoqEDBIK84_qjzK-2s-a5RwtkNaP1jHY5sybLsiGoVWwRUp7GJM6yx06B5
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1133.png" group-title="Movies",IL: HOT Cinema Israeli HD
@@ -407,16 +719,34 @@ http://1.1usd.tv/ch1149/mono.m3u8?token=1usdtv_klmnop.v2_zXbLq1aj2Q63UcMpXU41Mzs
 http://1.1usd.tv/ch1150/mono.m3u8?token=1usdtv_klmnop.v2_HTPAQ7S406dWFb3HDWRXd2g64VEQ_3GT4aI2vMA-ojtqW1m7wbvdvfcOIxFFfVvCpPJ8sgeAfwh8Uf3NXXhm
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1055.png" group-title="Movies",MD: Cinema1 HD
 http://1.1usd.tv/ch1055/mono.m3u8?token=1usdtv_klmnop.v2_HjWS2xilY6gcp_3ZBbM1Uecbmz4paMhcL94vUxcUXW9f3H7aaRxDN9vR7YvVYJNXvllZLm4NoDjQGxNQnV4Z
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1394.png" group-title="Movies",TR: Movie Smart Turk HD
+http://1.1usd.tv/ch1394/mono.m3u8?token=1usdtv_klmnop.v2_m72JgeVmNR09j-PMuXi7gr0LooYtTYXumTEOb5wNPg3f15rC5mTK36SFDS9Svc_R8mUnM_76Tu3UxW2Wq_cm
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1103.png" group-title="Music",FI: MTV Urheilu 1 HD
 http://1.1usd.tv/ch1103/mono.m3u8?token=1usdtv_klmnop.v2_xAsbdBqKXCUcbSTD1YxVpgerLSecPg4Te9KaUT0VlyuOqCEz3FemcdU09aSUizEDQkpn9taetLXvUN4npDBu
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1090.png" group-title="Music",FI: MTV Urheilu 2 HD
 http://1.1usd.tv/ch1090/mono.m3u8?token=1usdtv_klmnop.v2_rOhehrEWOrrbDXJpx4SnISI8byHGROcJnWmHkSvyUxmN6PxwAoYM7eX1cFYIxYXy2-6-v3LR3T3W-XiWI4g1
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/radio_swh_tv.png" group-title="Music",Radio SWH TV
-https://00ff00.latnet.media/edge/swh_tv.smil/playlist.m3u8
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1305.png" group-title="Music",Yosso TV Music Hits
+http://1.1usd.tv/ch1305/mono.m3u8?token=1usdtv_klmnop.v2_kqnRRWESxekFyiT_4Mxc6DRyhoECFA6kX6YbS87ENHwwKSL9Gicbdp1vtRDvFkUm5U3a7FzZYhGNM5jxv806
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1470.png" group-title="News",AM: FreeNews
+http://1.1usd.tv/ch1470/mono.m3u8?token=1usdtv_klmnop.v2_8_-KLFXYf0EVVuWxW-0RElDjRNRdNtatkHyJUpdVnlBVFCRnL4gHoH-XyBCrE9KQCrsHoIcuUN3M78I1WKfK
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1477.png" group-title="News",AM: Tuntunik
+http://1.1usd.tv/ch1477/mono.m3u8?token=1usdtv_klmnop.v2_UUHJrWaaoPPm5dW5yAoN9ar4YO1ua8bd8CH1clCCbzJRTPjCLFKvQmjE98hlvW-DlZneTsmL20Tqi4aA8TK9
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1026.png" group-title="News",BCU Family HDR
 http://1.1usd.tv/ch1026/mono.m3u8?token=1usdtv_klmnop.v2_Tvi4soVXJtXu1-uFDsidJ_0yjSegdCwS__r61M1hLM7tWuP9_5dwwSROWmniCso_mZqBOsHwR6-zwl-DQpeA
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1444.png" group-title="News",BCU Survival HD
+http://1.1usd.tv/ch1444/mono.m3u8?token=1usdtv_klmnop.v2_jNiXTVhmMeA55LDwTeI36AnksEzJdgHAiaPSw7AHpOBjw_bmJ_PvgI2wZgcv7r_nAsiNOIqn03b96saUtNIr
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1082.png" group-title="News",EE: TV3 HD
 http://1.1usd.tv/ch1082/mono.m3u8?token=1usdtv_klmnop.v2_EjskZdWE6fkPVAeQ1GLzL37PjiJy6sxFW-gpf77I3IUDi4WVT5dNOZeiT8Gcww2TaJCu2KTFbGlQepKsG20-
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1204.png" group-title="News",GE: Maestro TV
+http://1.1usd.tv/ch1204/mono.m3u8?token=1usdtv_klmnop.v2_bwa3JkMt0DW1dH4Vt8jQI2lQHmbdqI4fpIIaxjmeEPTS0w30WsLVgIYvvi4HbKavjc01N0s3mzvlV-PTrTo1
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1208.png" group-title="News",GE: Palitra News
+http://1.1usd.tv/ch1208/mono.m3u8?token=1usdtv_klmnop.v2_WllZtQPsazz4lM1HEfWC7wneXeqyPEXiX5Z62Oh52a3esY38LI-AeoabWPwemMZU37Z8UrKevcd5d65UAWac
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1200.png" group-title="News",GE: Pirveli HD
+http://1.1usd.tv/ch1200/mono.m3u8?token=1usdtv_klmnop.v2_NmRPAsYJMxHqSduEFy_3RYoKej_I9WoDuBbbc5X1H2SuWd9CadiKzR2ZadoRRVkgK1leDR6kzCjNOAvC4Xd6
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1203.png" group-title="News",GE: Region News
+http://1.1usd.tv/ch1203/mono.m3u8?token=1usdtv_klmnop.v2_AoUT2zezlyo_d1qB3TbllKN5a43cBqc5cWidei9XXq-EXi_MO9I7r3DuuTMUEXb_GoWMwyC9_3FfZu3lhb_t
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1198.png" group-title="News",GE: Trialeti
+http://1.1usd.tv/ch1198/mono.m3u8?token=1usdtv_klmnop.v2_K2k6q0hLp87XmWO0TPMcB1OuvKfYCg-jOs6JlbiddwMY2fVjWwsZOaDt0jHMrYruRAtsOY-DImGEYNpaZoX9
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1124.png" group-title="News",IL: Food Channel HD
 http://1.1usd.tv/ch1124/mono.m3u8?token=1usdtv_klmnop.v2_EdG4WR_9Gtby_TUv50D75WyKTGbCe9tnIEAKdwXZW6U4P0q5zPtqhcO_aZQWK-9YLbc588v15gq1lmPscQJw
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1181.png" group-title="News",IL: Makan 33 HD
@@ -431,12 +761,36 @@ http://1.1usd.tv/ch1190/mono.m3u8?token=1usdtv_klmnop.v2_FFx7iEDZly5B7K4cvd-iIG7
 http://1.1usd.tv/ch1152/mono.m3u8?token=1usdtv_klmnop.v2__XukT6VCM5qAu9RLnDcWR4xhP1LtrUq8SUJU8f9M2CkwmzsGSgzRhPkFmlw3_ElI5grx_wXa-HdW9_1EJDVr
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1101.png" group-title="News",LV: TV3 Life
 http://1.1usd.tv/ch1101/mono.m3u8?token=1usdtv_klmnop.v2_avflZMqBfQA41rJ1asr1-6ygnGCB-3aNE0WhdKOm2gKy-V1k7VE4DwsN5m0HEM3XvttNts53c1URqi6ZLWit
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1262.png" group-title="News",MM Flip UHD
+http://1.1usd.tv/ch1262/mono.m3u8?token=1usdtv_klmnop.v2_nDOE5U3i7Vbs39zmXQIg-f2QPS2otZTsSHvKfzFdz6e0R8EaRZaXFmw2dwZ3aZybsdjDbarwaDvESalJAZ__
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/121.png" group-title="News",RIC TV HD
+http://1.1usd.tv/ch121/mono.m3u8?token=1usdtv_klmnop.v2_ynuO1KSsd8nr6mky4u3UWarAKz1_O4yFXBcFTOgp9KQndfuDej75r79drmtLeAYGbU1YPsI3-DWjHrj2HvY
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1070.png" group-title="News",Sky High RED S HD
 http://1.1usd.tv/ch1070/mono.m3u8?token=1usdtv_klmnop.v2_RLbHFeh_eyda6tEKBZKEDv0PS6Xcu2rX94B6exrDwoUmLaKtFptTECUdqBZ5p7GcrBumSTDbVNn-S2M8g8PP
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1069.png" group-title="News",Sky High Romix HD
 http://1.1usd.tv/ch1069/mono.m3u8?token=1usdtv_klmnop.v2_qCFZGVZrcixRfOFNgvMZr7U3LNJkcUfS3lnD2QHgFZjWKaSISelC4AwTDMrJt808Uu7vpWgebBTdwzyRniyw
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1043.png" group-title="News",Sky Select 1 HD
 http://1.1usd.tv/ch1043/mono.m3u8?token=1usdtv_klmnop.v2_LwEaGLaJ1i8LnHZ0pf0Sccuwk-58xq9vb73AsaG3Vdwkj0dSepBrN3_-n5XvDvLKoVsCUuiOEfp9HjFCUmsD
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1357.png" group-title="News",TR: BBC Earth HD
+http://1.1usd.tv/ch1357/mono.m3u8?token=1usdtv_klmnop.v2_D6H4bJ8iGSzkF-afU3ARP_WuqYvq9yiCV14h5BZyJ5_5L3iBER97ZWUgQuVfN19KkwS3yDNe6I-agAI028xk
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1454.png" group-title="News",TR: Beyaz TV HD
+http://1.1usd.tv/ch1454/mono.m3u8?token=1usdtv_klmnop.v2_OOj3omN-STnCzIukirLsSsL2Pc77ePb3Sj3e3xhGNQliTctxfD69UyfmZhMLg9lu0SomQRjAT8PEEFDWF0DQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1370.png" group-title="News",TR: Bloomberg HT HD
+http://1.1usd.tv/ch1370/mono.m3u8?token=1usdtv_klmnop.v2_p4mJMgo3EjYL1mK8eqqYSXLrvIPocmnj06e-bL2XxshKtY9iKw_R18Gh6fhsqWDfjAKyOmRiiEV4RqbJj3f7
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1371.png" group-title="News",TR: CNN HD
+http://1.1usd.tv/ch1371/mono.m3u8?token=1usdtv_klmnop.v2_ig-U2m2STq2JSIZjwIS_ONkvph9NmxXopq0s_B6D8cCN3C1wfbMgVe82R4MnDw5laNdBePAXXOKPLxAFzNpG
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1379.png" group-title="News",TR: Kanal V Antalya HD
+http://1.1usd.tv/ch1379/mono.m3u8?token=1usdtv_klmnop.v2_32J5kDww5duxQ0ZSkUbaURfJppCmunjqQhY5QaoiFlzzvkVSg62DUnWEks-vglD_QodXDAbazTbxvv6QVMHZ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1408.png" group-title="News",TR: Spor Smart HD
+http://1.1usd.tv/ch1408/mono.m3u8?token=1usdtv_klmnop.v2_Dbtg6Dw0CJc6uq_VaXTeDqoUUR46xrlPiSxwNZJxLzO49_YnIMSp7Fx4Zq_2u0zBYcdqHvjrq2XsVdiqhufW
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1410.png" group-title="News",TR: Teve2 HD
+http://1.1usd.tv/ch1410/mono.m3u8?token=1usdtv_klmnop.v2_VTr91Z1GU0FtcWHNhgUFnJQCx2etdWIiUNacZM950LZkx04zoP6SS9W1Q2RzLFwRO-dlXAQqGSQWb3D-aZFF
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1423.png" group-title="News",TR: TV8 HD
+http://1.1usd.tv/ch1423/mono.m3u8?token=1usdtv_klmnop.v2_nLvkd7voN-I47vQegFoYq5On8wDFEm_gxDWcxVokgZTEs28VtVne1on0FUNTMxxRVWWYN6rYjvN_ou_5ppMl
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/129.png" group-title="News",UA: RAZ 3 HD
+http://1.1usd.tv/ch129/mono.m3u8?token=1usdtv_klmnop.v2_1Nls6pfKccRidHXUJNx5k8YQe3JqWoxI5k0Fr71NZRONgkiOW3dpLPlwbG5sJsqwav_eczIzgI7hXPDwAFM
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1328.png" group-title="News",US: NFL Network HD
+http://1.1usd.tv/ch1328/mono.m3u8?token=1usdtv_klmnop.v2_AJKL-sn4xbzk0MJc_9ynFqNocck4BiYyq97eLUaqSjLTjhmqAyiwt9SV3rQD5Ky3KFSUs8J5Xw5gLdWWN7J_
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1002.png" group-title="News",Yosso TV C-Comedy
 http://1.1usd.tv/ch1002/mono.m3u8?token=1usdtv_klmnop.v2_MlsupHINg4FjuC45w8mZL2VXBYN0z-zH8cgg8nvKBklolsrjNGNeV2HslKEv67Lu-TRajhodWUYpg6MXyP1d
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/118.png" group-title="News",Время
@@ -467,6 +821,8 @@ http://1.1usd.tv/ch048/mono.m3u8?token=1usdtv_klmnop.v2_GQCbDr0FNEtKAWwBo7ktGOF3
 https://09e3020901654256a51f2f2e9213765a.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG-gb_IconFilmChannelClassics/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://bhoomtv.org/wp-content/uploads/2025/08/ChatGPT-Image-Oct-15-2025-09_14_37-AM-1-200x300.png" group-title="Other",Super Simple Songs (2)
 https://0382bfba09344049b3c9928a390b1035.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG_SuperSimpleSongs/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png" group-title="Sport",Red Bull TV US (1080p)
+https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1098.png" group-title="Sports",AL: Tring Sport 1 HD
 http://1.1usd.tv/ch1098/mono.m3u8?token=1usdtv_klmnop.v2_v0CDiQKdyO2byMLzSxeDjeOYNDNCCJneyIuNdVR87SCw4ezuvF1oYgl2hOqFRxjgWrptZcjcBZ3vdnhbpqB7
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1099.png" group-title="Sports",AL: Tring Sport 2 HD
@@ -477,10 +833,28 @@ http://1.1usd.tv/ch1062/mono.m3u8?token=1usdtv_klmnop.v2_N37yM3E4IBDFerafUU5gCOk
 http://1.1usd.tv/ch1066/mono.m3u8?token=1usdtv_klmnop.v2_LWk75pWpT1OreyDgjnYpSK2Ug7iLQ63WYZD-ilPi9Pu1nnZBq3CTp23gLeKtjCeHRoIFeR6O5lUPsF0s0qkJ
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1115.png" group-title="Sports",BG: MAX Sport 4 HD
 http://1.1usd.tv/ch1115/mono.m3u8?token=1usdtv_klmnop.v2_zaEEhPXBeo6QyYdk_WJTLxgoK8sxcttP_PCgeteLJviNnLVh2ZiOdVBxJ_asG2mjwPFEnuP4TACRY0hB-MTa
-#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/39.png" group-title="Sports",Eurosport 1 HD
-http://1.1usd.tv/ch039/mono.m3u8?token=1usdtv_klmnop.v2_k_EeBdvP59j8TwBEkWovNe9mk1kN2Jyrzd4RuVq5fZlYBHsis7kfgGjfHHv9BoFmoy6iBbveubdRjmgDqA
-#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/71.png" group-title="Sports",Eurosport 2 HD
-http://1.1usd.tv/ch071/mono.m3u8?token=1usdtv_klmnop.v2_QVTuvNvFWxrz1QlLOY4fdwQgZtt2ULeAOPgPsBYEF7kFybbyOwjA2TG4HMrdDK0KLLz6XkyqM7mGI0qsPQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/144.png" group-title="Sports",FI: MTV Max HD
+http://1.1usd.tv/ch144/mono.m3u8?token=1usdtv_klmnop.v2_IOSpGbXZmH_27-ILin9YJEZZwKROZ0TwHjnqDHtVxODiBIYoXQ0kJ_CpBC65pA2YY2vlv6z0VnJDRqt31Gk
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1205.png" group-title="Sports",GE: Ajara HD
+http://1.1usd.tv/ch1205/mono.m3u8?token=1usdtv_klmnop.v2_SzszXPUo7V46jyUHrSzoFRnHMFlNXrQ6n3-ofTe8rCXVa9IpLqaNtipFS2OODt336376PUUN275pa0yPVhh6
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1211.png" group-title="Sports",GE: Formula HD
+http://1.1usd.tv/ch1211/mono.m3u8?token=1usdtv_klmnop.v2_UafKD7aD91sIoHxZJyLDTcObShPcShukauGlJr1mEa51MEGm89F-VHMLfH0RtzZ8q5e7QcxRW07Pw778w7uR
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1207.png" group-title="Sports",GE: Rustavi 2
+http://1.1usd.tv/ch1207/mono.m3u8?token=1usdtv_klmnop.v2_79fHrN5PWw5OTCvvSlLtNdAW2G27NAv3pRE7QhIPlRuKAHDVnRqMOneBPrptugmfLMBLfrbhLVhCCMD7gMdG
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1199.png" group-title="Sports",GE: Setanta Sports 1 Georgia HD
+http://1.1usd.tv/ch1199/mono.m3u8?token=1usdtv_klmnop.v2_HcmgRpUYmjHgwLb6S9OQkDy4cOjZUTzJakd8xPhvLdrJj8EuvO0lCZYhQmXzSeUDyhN2wq_KnYgPdkLRYACw
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1338.png" group-title="Sports",HR: Arena Sport 1 HD
+http://1.1usd.tv/ch1338/mono.m3u8?token=1usdtv_klmnop.v2_my007HMkNmhbewliI1a8RnPosYh8hzTLv2gv31pEXIZ67EuwId4CYu8mW6vV6x6cI8XrBRh6zWDOvi0zHnUr
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1339.png" group-title="Sports",HR: Arena Sport 2 HD
+http://1.1usd.tv/ch1339/mono.m3u8?token=1usdtv_klmnop.v2__sTBdHjvM4ehEsG_3ghiB8j8KkZ4HH61pyNPr7HshuxUcPTxUCYfll8QZj_7IMdVY-bQ0ZJcKBBp6k3dzOVn
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1340.png" group-title="Sports",HR: Arena Sport 3 HD
+http://1.1usd.tv/ch1340/mono.m3u8?token=1usdtv_klmnop.v2_QdwGfnZF8uRGf8jaODd1TE16A52INOLihQReS6s9C5Yc9EBmNcTlht06rD0Knsg5k1Iw12vO2c-EQmqnjVVh
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1341.png" group-title="Sports",HR: Arena Sport 4 HD
+http://1.1usd.tv/ch1341/mono.m3u8?token=1usdtv_klmnop.v2_vydy-pCvJAxyk3U9KPdlkrKAlOkrBNYjtMhW22e8yLs2VT__l9Hsx9J8k4gdyJ87IeZVSzLGLBH4nzOWmEe2
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1342.png" group-title="Sports",HR: Arena Sport 5 HD
+http://1.1usd.tv/ch1342/mono.m3u8?token=1usdtv_klmnop.v2_j8Z2tj5F2yZFm8W305OiD8ZE-G3nzViMW4cTMOora2BCdLz7QuQ685goufOzq2p9ieAF_5koz7Gq55vi9CXW
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1343.png" group-title="Sports",HR: Arena Sport 6 HD
+http://1.1usd.tv/ch1343/mono.m3u8?token=1usdtv_klmnop.v2_qLd1BpG8M8Uwc9I7htnqIsS4_lz5a59bS_ZakyQpNkVDWj1Ph7LMNvA7yyWfDeftrN8rsQDlQjoTI0Jhih8M
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1128.png" group-title="Sports",IL: Sport 1 HD
 http://1.1usd.tv/ch1128/mono.m3u8?token=1usdtv_klmnop.v2_kk6ByXtNeCOg-JXnfsnEXZkIxeiqFFBLw9DXHhCCqVVnLRKSa31AHV1r2d0RVItIhZ9nFklVBZ4e9fBUgQ3-
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1129.png" group-title="Sports",IL: Sport 2 HD
@@ -501,6 +875,10 @@ http://1.1usd.tv/ch1134/mono.m3u8?token=1usdtv_klmnop.v2_2cfRcVXzIBK34hmuqI5sHWG
 http://1.1usd.tv/ch1156/mono.m3u8?token=1usdtv_klmnop.v2_C2_LPMto79j8GZHvNPG5HtOhWHXb3Tj-CrJ7zUDk7_9mAL18tGTmgUTi1_FFXcogcdM854p9ej-De66CU8mv
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1092.png" group-title="Sports",KZ: Q Sport League HD
 http://1.1usd.tv/ch1092/mono.m3u8?token=1usdtv_klmnop.v2_mFM54DdAO8bL3DRGmEguVb538GpjnoMFAELL-EL5tHXFUfDNAMo3vuR3vMPGnr83lp4-DYALo1hnqCDNlSFl
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/137.png" group-title="Sports",LT: Go3 Sport 1 HD
+http://1.1usd.tv/ch137/mono.m3u8?token=1usdtv_klmnop.v2_YFZFv6aGTeYTZcmzh5xf6uvEsL6ZvhEVe4hUe1bzohDeQksw4rg8KWnVPtg7qKexZ12m6C1FCFEMnDkyS0E
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1296.png" group-title="Sports",MD: Setanta Sports HD
+http://1.1usd.tv/ch1296/mono.m3u8?token=1usdtv_klmnop.v2_Zlv80UmDpAFkK0IIF_HCeD4DiJAN1WXllTf1a__9JLOJEnbIyw1_u-b_keW7ZliwmQkenf7CiqPgCWC_54uB
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1108.png" group-title="Sports",RO: Digi Sport 1 HD
 http://1.1usd.tv/ch1108/mono.m3u8?token=1usdtv_klmnop.v2_bPxJnmRrSr_UlBEo_nrLGK71mOrhs_tBt8ga6AukccCkn7xaMvjs0z4jRUV2kP_HSb4VavI55G2qUi7aNAJI
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1112.png" group-title="Sports",RO: Digi Sport 2 HD
@@ -513,25 +891,125 @@ http://1.1usd.tv/ch1117/mono.m3u8?token=1usdtv_klmnop.v2_ffrx46UcXONzJ9TA6VRzRIZ
 http://1.1usd.tv/ch1110/mono.m3u8?token=1usdtv_klmnop.v2_xhJZdMg8moBwqcA1bzVBS33qKgvD3x10zWKbeiovXPnuey9hckOgqPoQazIwWO5EYVo8Uw0Ql36vH6A5gYWe
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1111.png" group-title="Sports",SE: V Sport Golf HD
 http://1.1usd.tv/ch1111/mono.m3u8?token=1usdtv_klmnop.v2_KxpeOwAwh9EQNO9PnIyHJOJspjOjP-lZ18v2QZ10p9QVOsvytRTDQTIurJ2TGrAEC-bLuOu76I3ch6J8bq8W
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1321.png" group-title="Sports",Sky Sport 7 HD
+http://1.1usd.tv/ch1321/mono.m3u8?token=1usdtv_klmnop.v2_2ahABwOC5GL8GuaIKbSerd1cV7G8v7pLnGzMPVzLpNi8sM9obDLQ6x4o3EzaLcocEA0PzBXHr8vrciDdi53V
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1322.png" group-title="Sports",Sky Sport 9 HD
+http://1.1usd.tv/ch1322/mono.m3u8?token=1usdtv_klmnop.v2_RI6HimdA-_PhZsQrfAt3gTwgO50JKj4ZWdufA5A7x8lBvDDBhz5w5vO4nPnyWp--3CUjFXGsyc4iz8krX-sd
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1283.png" group-title="Sports",Sky Sport Austria 2 HD
+http://1.1usd.tv/ch1283/mono.m3u8?token=1usdtv_klmnop.v2_lx3PJeolBBRyDb_A1tiwSH7ixJwS73J4lrdl-IYqgPuMeSLB_2JgS_M3lXGkGgY0Eruh8vbHYViBlXrb9CAO
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1284.png" group-title="Sports",Sky Sport Austria 3 HD
+http://1.1usd.tv/ch1284/mono.m3u8?token=1usdtv_klmnop.v2_Igslg79EhUeoWuA7kq44zSIhQWZAOCMPI7M2lYpMJNKmZA1RkPYGrzgJTSILlJhqlErRgNtYZ5auSDa2R7EE
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1285.png" group-title="Sports",Sky Sport Austria 4 HD
+http://1.1usd.tv/ch1285/mono.m3u8?token=1usdtv_klmnop.v2__G2xPDOd6eeFySKhXpwPUbj_6jlNDQ8cJzRE4PEO080n_wsZDnfyW85vQTH81NT8qSJKAKGimUkShGo_D2Sd
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1317.png" group-title="Sports",Sky Sport Austria 5 HD
+http://1.1usd.tv/ch1317/mono.m3u8?token=1usdtv_klmnop.v2_wvbT_Wq1Llal-S1-mZScSqJRdMWkUdWj0-tuPfQE8S6bWFcJ_McS8t6Z7LQteBTn48fL9gjnxuvRv-kSn9oT
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1318.png" group-title="Sports",Sky Sport Austria 6 HD
+http://1.1usd.tv/ch1318/mono.m3u8?token=1usdtv_klmnop.v2_xRT-jufUcPiC7LWemf1pGw7ylb_qQjwoWKS5FfFQ44Q1VB6W5tNQR40Fh1WdcCk41jdE2oWYsXzAHT_S7Lon
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1319.png" group-title="Sports",Sky Sport Austria 7 HD
+http://1.1usd.tv/ch1319/mono.m3u8?token=1usdtv_klmnop.v2_IRMUGSXTjLMkWqtoEcF44poJ4sWZMpuWuWbt92sUBmna-Zzu8PeyeK7xnGNFOR4q2r3g9jx5AJ8aa9idLu-S
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1431.png" group-title="Sports",Sky Sport F1 Kabel HD
+http://1.1usd.tv/ch1431/mono.m3u8?token=1usdtv_klmnop.v2_M9XDCoKY6YwJeMeYrofioujYm7q84W-paNt3nbtX62Rl2o7zhAIbGNTg3NEx1FmocOiRtUVl30xxEZ2lyys-
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1063.png" group-title="Sports",SR: Arena Sport Premium 1 HD
 http://1.1usd.tv/ch1063/mono.m3u8?token=1usdtv_klmnop.v2_u4PVaAYj0HRy6Xe_iJAZ6nyf9YZY3bTosnUg9HpQMMfq6oPVKiek-L9twQrgd5YN7W6aOcFIaHV5UGthvIkh
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1064.png" group-title="Sports",SR: Arena Sport Premium 2 HD
 http://1.1usd.tv/ch1064/mono.m3u8?token=1usdtv_klmnop.v2_38VVs3I6IHFU4RV6cIw2qZsHn9qjhHQExmRORZe_peeKSdrLBIGoVIr_4cGQ78vnjUQUh7cqKChe6tQ1o0s5
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1065.png" group-title="Sports",SR: Arena Sport Premium 3 HD
 http://1.1usd.tv/ch1065/mono.m3u8?token=1usdtv_klmnop.v2_qWBrjxIFAyTuT6-kOQkvHDgibqEh2KXyQvXp-rrXo0vwXp46XKgcwK_qop0gaGfoMJOsmX0j8ZO_Qu2vF95D
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1393.png" group-title="Sports",TR: Bein Box Office 1 HD
+http://1.1usd.tv/ch1393/mono.m3u8?token=1usdtv_klmnop.v2_Ly94Crs5gJ-8JOuKAG5xRMtw882DvdvhzwDwmmgmS3klLVRKpCVkHVTmsCyhPF3jvSiw3QcoML4OfI-z3uFN
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1392.png" group-title="Sports",TR: Bein Box Office 2 HD
+http://1.1usd.tv/ch1392/mono.m3u8?token=1usdtv_klmnop.v2_FAq2NZCMM_ig6GCDcSv1pRc-KlC6bPo3_sKGCAy9uQlV0W9eJNMonIXjpPyfMWD3H-OIgho4TEFyOMkVzbhh
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1358.png" group-title="Sports",TR: Bein Gurme HD
+http://1.1usd.tv/ch1358/mono.m3u8?token=1usdtv_klmnop.v2_-VULftfskEbw3YDB0bpFsEtHihjHxwy0iCNDOykkDTs1xWKWOz28d0n5ExgFPklCBL9YGIGGmasxGTjpJnz9
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1360.png" group-title="Sports",TR: Bein IZ HD
+http://1.1usd.tv/ch1360/mono.m3u8?token=1usdtv_klmnop.v2_iIDRnoivAsDTq0HHfwLJBsMo1IHokswDDZF6jAjg5wesxptcxQBVI0AgH1LQM_VRz46wxuem-Z-KwK_qTodC
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1352.png" group-title="Sports",TR: Bein Movies Action  HD
+http://1.1usd.tv/ch1352/mono.m3u8?token=1usdtv_klmnop.v2_aAnFsykAP-K1Ivm6gHJ4HZFTniXt-NX9wDWe9hxsi5ciHauO84HfzrsQKXeaAgBaS4BDtkMYlPZc9xD3qipU
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1361.png" group-title="Sports",TR: Bein Movies Action 2 HD
+http://1.1usd.tv/ch1361/mono.m3u8?token=1usdtv_klmnop.v2_5-bomPjDytPiCBPj-0s_Z6OiPjRelXYlKgSkXftXxY6Xy5XoAUF3hW7bNzE5RmdO8-POwyQeWfavBEIuJ-T6
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1364.png" group-title="Sports",TR: Bein Movies Premiere 2 HD
+http://1.1usd.tv/ch1364/mono.m3u8?token=1usdtv_klmnop.v2_7hBm6EgjntqsugTeoZvOZUdfmzi8A0R8Ju55HI3MY-xNMaVaPTPNVPXpfooIHw31Hi4c-6tr5rsTZeKaDW7J
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1365.png" group-title="Sports",TR: Bein Movies Premiere HD
+http://1.1usd.tv/ch1365/mono.m3u8?token=1usdtv_klmnop.v2_glJP-xjceEpRvTqkikheIOxuHxbOBsgDe0FwQsVT7QBFVv7ZvZpgQb1q4MA_5LEVGGhBnZDJumvDkV7hFO7q
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1366.png" group-title="Sports",TR: Bein Movies Stars HD
+http://1.1usd.tv/ch1366/mono.m3u8?token=1usdtv_klmnop.v2_6aQrhiBAbSTA3ychD8Aq0uFYy9jaYAiSdoYmq9LDkOMLH1WjgSqqnIsJU_alrAYfo2FuCXt69TruiULf-o23
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1367.png" group-title="Sports",TR: Bein Movies Turk HD
+http://1.1usd.tv/ch1367/mono.m3u8?token=1usdtv_klmnop.v2_372wVFU15C7P-XrikgdfKTcLzTBxozG0P-HTtoEy87O63whyDRXj6pJfo0e3MUKSJxB1aFKa0luA9uYRhMtN
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1362.png" group-title="Sports",TR: Bein Series 1 HD
+http://1.1usd.tv/ch1362/mono.m3u8?token=1usdtv_klmnop.v2_-P1Z0tjDH1lRblq48C_Y9WlNaFScg-WtB6GNtRW_8WQ-Mgvf-0zkgr8hXb_29_5T7-UoFjPc8gAYDKQEDoh4
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1369.png" group-title="Sports",TR: Bein Series 2 HD
+http://1.1usd.tv/ch1369/mono.m3u8?token=1usdtv_klmnop.v2_3quT3xfanwWp2s9OijiJlYS2XaZAAvsryE5MLXTHy7eLZWf14EuGSnXVZoSIWosVb3bafhWRbhj4QPo_pbhW
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1368.png" group-title="Sports",TR: Bein Series 3 HD
+http://1.1usd.tv/ch1368/mono.m3u8?token=1usdtv_klmnop.v2_x3tRkByLunl5Llk0MMFMUYacSkJheWfv2BaN2uTbuWgAn6wxlyyAz8iJGe8Yk7pXdB6Ceb43FxDpeZIWOGd9
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1372.png" group-title="Sports",TR: Bein Series 4 HD
+http://1.1usd.tv/ch1372/mono.m3u8?token=1usdtv_klmnop.v2_yBLVLuSRACBhbAFWjP2JEM8VkCxg3NRSpwHWslneyeAaq8bpOPAz-IhgmUyivuik-BuaOm5nOL2w4VclCp1C
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1424.png" group-title="Sports",TR: Bein Sports 1 HD
+http://1.1usd.tv/ch1424/mono.m3u8?token=1usdtv_klmnop.v2_VSuyNfSLmyPL0Jo5Lr2ad726XFQzm-iRWWvx_J0r3TD8aRA8mHgmXE64PUq_jctKAWkgdoMBKQ3Vb5Xc6nLz
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1425.png" group-title="Sports",TR: Bein Sports 2 HD
+http://1.1usd.tv/ch1425/mono.m3u8?token=1usdtv_klmnop.v2_decvStbVDbreUW8RwCfVp5W-IZJsUySKJ7hBFydOtfzoTv7BqQi8siR23IlsOnDXKy0dFszzC4zZmKwvlRsN
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1426.png" group-title="Sports",TR: Bein Sports 3 HD
+http://1.1usd.tv/ch1426/mono.m3u8?token=1usdtv_klmnop.v2_ytKl2wIUQLPSJCyxx5QrgOq9EzN7OSH-D0xGraf1Ni5t3gkKlPcIXpsoTB3NEkTOAwciWbYrNie9ardjzlHC
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1448.png" group-title="Sports",TR: Bein Sports 4 HD
+http://1.1usd.tv/ch1448/mono.m3u8?token=1usdtv_klmnop.v2_xkoMwvfaahUPBthm3hf2XV0uzKWSAg-HnIZe2l2yj2bzxE_x_B5OAra_CqhfQ9TJ-ZmpKJTqRUSlPHoWuLFi
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1461.png" group-title="Sports",TR: Bein Sports 5 HD
+http://1.1usd.tv/ch1461/mono.m3u8?token=1usdtv_klmnop.v2_BK9PAB_T5OweYoQHyD3jD8bEDzBgW_l6haz5gB4JqH_HvL6N7C4nkB4U55VwhiT1gHuGbjFjFDRIs1Vgw8iq
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1351.png" group-title="Sports",TR: Bein Sports Haber HD
+http://1.1usd.tv/ch1351/mono.m3u8?token=1usdtv_klmnop.v2_d7K-8CGeLh194u99x1AVWhTNEXHXt-eJBAdd5Xn41jt14pzCkWo7oQvPmWosu1Fcln1Id1gw3ot4hVQnhawg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1449.png" group-title="Sports",TR: Bein Sports MAX 1 HD
+http://1.1usd.tv/ch1449/mono.m3u8?token=1usdtv_klmnop.v2__Qmn74tfTf5G7a0jGbOleCIFPIVIlkLJ6R5QyPoud0qjYinQddcxKQo_GMyWIUXXtO4TRypNCRnw2eUX82eU
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1450.png" group-title="Sports",TR: Bein Sports MAX 2 HD
+http://1.1usd.tv/ch1450/mono.m3u8?token=1usdtv_klmnop.v2__pAPeIik_3HJX7a3uwfjzxhwBPYZYYyrIftpAb8rAgx6rN-E4SocZ9igeNdZTdwPV6opUpi-MgE44al12Lnh
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1398.png" group-title="Sports",TR: S Sport 2 HD
+http://1.1usd.tv/ch1398/mono.m3u8?token=1usdtv_klmnop.v2_Cusdke6ArEEUGL2766glRQSnvtIpNwmc-X8HqqId-CNoAAyB99rJqI3wNp5DaJFKCm01eBqwyTvg0aquUzvw
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1397.png" group-title="Sports",TR: S Sport HD
+http://1.1usd.tv/ch1397/mono.m3u8?token=1usdtv_klmnop.v2_Toj8YfN8PAp2keOayEtnRxO-wgEB8RKHFXQCW6xQnmf8P2S5LU3lis2cDgTBpmCoYcx2WYGEKOeY0TiLpO1U
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/146.png" group-title="Sports",UA: Setanta Sports Ukraine HD
+http://1.1usd.tv/ch146/mono.m3u8?token=1usdtv_klmnop.v2_ddKBpA_slunMeEpxW43zRSjHDugu3yUE9BQpckHA6SgL0opPVqHv1noaKPWkeaQ-H_c2FctpySYrqkXfUL0
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1061.png" group-title="Sports",UK: Sky Sports News HD
 http://1.1usd.tv/ch1061/mono.m3u8?token=1usdtv_klmnop.v2_jLj31uupoglYJFT5j8_p-SPbZYU3WquxCfR5A2gT621PNZwM4d-WgiYTAOYnP3oe2pqYOtqz5wM_Yirfe5xm
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/74.png" group-title="Sports",UK: Sky Sports Plus HD
 http://1.1usd.tv/ch074/mono.m3u8?token=1usdtv_klmnop.v2_whBzKfQMSmYUe3e_EK_xUUYfZspWVQKw5T7n5fewpD6bmTFRILwpxyKNzEq7AA278MoCcwpp_duImGLhIg
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1100.png" group-title="Sports",UK: Sky Sports Racing HD
 http://1.1usd.tv/ch1100/mono.m3u8?token=1usdtv_klmnop.v2_Wa0BHLQZ1OVaN3U6WL_axO_WiwoAnU6CfehulgaeoJkss-L9tvH8WvL_Y-MneUqSAbrtIiFt3XBXNBuvc7WC
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1330.png" group-title="Sports",US: CBS Sports Network HD
+http://1.1usd.tv/ch1330/mono.m3u8?token=1usdtv_klmnop.v2_5w88RZYMIjm5h5361bSptqnRGj2VEfcOlCindNB5DR04PHiFY30JQyK6Pd0ZFZu4M_nI149UknFHiJS3s6IG
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1331.png" group-title="Sports",US: FOX Sports 1 HD
+http://1.1usd.tv/ch1331/mono.m3u8?token=1usdtv_klmnop.v2_IHKA38GAmup-MLcDF-i6dkC5hFCpLOMc2PhICVOucx0tOsNDGAjx-GkGh0-lui8uGc_hOLpgRjwn8knGOEwx
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1332.png" group-title="Sports",US: FOX Sports 2 HD
+http://1.1usd.tv/ch1332/mono.m3u8?token=1usdtv_klmnop.v2__YYGujtP7ZtfFm9_6OWG3qVUiYvCeBEBPog7kHpLbqyHXtMaHr3QlMeJ39tzBUw7kqSjcev-sTlKPCuauODP
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1336.png" group-title="Sports",US: FUBO Sports Network HD
+http://1.1usd.tv/ch1336/mono.m3u8?token=1usdtv_klmnop.v2_bii1nIl4Gmmb5HA57EWjgKCm0DiaqGeeYKUMDaM9qHGiSZo_vBCxayEb0zMlFz-LilryV6Y5km7fAYpKtw1q
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/1333.png" group-title="Sports",US: NBC Sports Network HD
+http://1.1usd.tv/ch1333/mono.m3u8?token=1usdtv_klmnop.v2_LGMM63pPzDVPjpsg_8IxN5gQLi1lSpPD9z-V7yuyq9MLH6HSDXQciVEsPRbHpY0fI2_MAelqLdNZTo23jcbk
 #EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/106.png" group-title="Sports",КВН ТВ
 http://1.1usd.tv/ch106/mono.m3u8?token=1usdtv_klmnop.v2_HL2HCdcI9QHCxn42jiwoW-cD1esrKYJ7veHxxfEoyQoDiF7dWnKT0Ht3mjUorg6ddIJXycJTihhhGLVBG0M
-#EXTINF:-1 tvg-logo="https://live.fanmingming.com/tv/CGTN.png" group-title="🇨🇳 央视频道",CGTN
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/39.png" group-title="Спорт",Eurosport 1 HD
+http://1.1usd.tv/ch039/mono.m3u8?token=1usdtv_klmnop.v2_k_EeBdvP59j8TwBEkWovNe9mk1kN2Jyrzd4RuVq5fZlYBHsis7kfgGjfHHv9BoFmoy6iBbveubdRjmgDqA
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/71.png" group-title="Спорт",Eurosport 2 HD
+http://1.1usd.tv/ch071/mono.m3u8?token=1usdtv_klmnop.v2_QVTuvNvFWxrz1QlLOY4fdwQgZtt2ULeAOPgPsBYEF7kFybbyOwjA2TG4HMrdDK0KLLz6XkyqM7mGI0qsPQ
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/37.png" group-title="Спорт",Бокс ТВ
+http://1.1usd.tv/ch037/mono.m3u8?token=1usdtv_klmnop.v2_cFWzXTbMXqQ3ozOWN7hist2liuSv4ISmh2Edt5dOhJN05j3riZf0C1Hafe3umzIG51VrxDyIkbVtI1oS7w
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/34.png" group-title="Спорт",КХЛ HD
+http://1.1usd.tv/ch034/mono.m3u8?token=1usdtv_klmnop.v2_DZdhV8Oi21TeARM44PA3imq7B4_qCEMhoVni6ostVZ5VPsswmxGeuhN-g-1hkovRo7IprAVZr1P0s9Bsyg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/138.png" group-title="Спорт",КХЛ Prime HD
+http://1.1usd.tv/ch138/mono.m3u8?token=1usdtv_klmnop.v2_1zYGFzsLvvlZ3EBe9Fxl9dbgeslJaQ6n6U4tLYhF5Vm4fXMlbg2dxHED50HOouPZZFAczVj_e-xAJkUwQ1Q
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/55.png" group-title="Спорт",Матч! Арена FHD
+http://1.1usd.tv/ch055/mono.m3u8?token=1usdtv_klmnop.v2_4ud8-EfC3h2fJ7FzghV3vq1_IRkBrDT9tk4LLH86jwPwQG9HFt7lRmvSeKkms4bHaYvii_PukJj3tLZK3g
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/36.png" group-title="Спорт",Матч! Боец HD
+http://1.1usd.tv/ch036/mono.m3u8?token=1usdtv_klmnop.v2_5jqguuSz9tklJOglCLtz_lrHmJ5sVCf8iAnj2sqTQiWkcWrBTt4rJz_hoFuYo_Eg7Ncry4suQY0qkDstOg
+#EXTINF:-1 tvg-logo="http://1usd.tv/images/chIcons/56.png" group-title="Спорт",Матч! Игра FHD
+http://1.1usd.tv/ch056/mono.m3u8?token=1usdtv_klmnop.v2_p6EelFUkVm0ybarEi2TCK6YFW4rna9YSxgesBFoTWh9DGPoFEj32BXkVCPQAUqgxizeSxUmitpP0x8wDhg
+#EXTINF:-1 tvg-logo="https://tb.zbds.top/logo/CGTN.png" group-title="央视频道",CGTN
 https://0472.org/hls/cgtn.m3u8
-#EXTINF:-1 tvg-logo="https://live.fanmingming.com/tv/CGTN%E7%BA%AA%E5%BD%95.png" group-title="🇨🇳 央视频道",CGTN 纪录
-https://0472.org/hls/cgtnd.m3u8
-#EXTINF:-1 tvg-logo="https://live.fanmingming.com/tv/CGTN%E8%A5%BF%E8%AF%AD.png" group-title="🇨🇳 央视频道",CGTN 西语
+#EXTINF:-1 tvg-logo="https://tb.zbds.top/logo/CGTN西语.png" group-title="央视频道",CGTN西语
 https://0472.org/hls/cgtnx.m3u8
-#EXTINF:-1 tvg-logo="https://live.fanmingming.com/tv/CGTN%E9%98%BF%E8%AF%AD.png" group-title="🇨🇳 央视频道",CGTN 阿语
+#EXTINF:-1 tvg-logo="https://tb.zbds.top/logo/CGTN阿语.png" group-title="央视频道",CGTN阿语
 https://0472.org/hls/cgtna.m3u8
+#EXTINF:-1 tvg-logo="https://tb.zbds.top/logo/CGTN纪录.png" group-title="纪录频道",CGTN纪录
+https://0472.org/hls/cgtnd.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/WrNxg2k.png" group-title="🌐 قنوات عالمية",🇮🇹 Bike Channel HD
+https://018e1901ad234f04ae16388eda6778e5.msvdn.net/live/S94763187/reFXDHQfBndw/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/cFrNsXn.png" group-title="🎵 موسيقى وطرب",🇱🇻 Radio SWH TV
+https://00ff00.latnet.media/edge/swh_tv.smil/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/uJC8rXr.png" group-title="📺 مسلسلات ودراما",🇫🇷 Sony One Blacklist
+https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-822-FR-SONYONETHEBLACKLIST-LG_FR/playlist.m3u8
