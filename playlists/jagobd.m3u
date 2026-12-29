@@ -1,81 +1,81 @@
 #EXTM3U
+#EXTINF:-1 tvg-name="Ananda TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2018/04/Anandatvupdate-155x158.webp" group-title="bangla-channel",Ananda TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/playlist.m3u8?st=1IaKIpYyJyLkK5bwQKDEHg&e=1798543716&n=20.65
+#EXTINF:-1 tvg-name="Al Jazeera" tvg-logo="https://www.jagobd.com/wp-content/uploads/2019/09/AljazeeraTV-170x170.webp" group-title="bangla-channel",Al Jazeera
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/aljazeera.stream/playlist.m3u8?st=exQX5LelcVeoKgEZKSJu3w&e=1798543716&n=20.65
 #EXTINF:-1 tvg-name="Asian TV" tvg-logo="" group-title="bangla-channel",Asian TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/asian-test-sample-ok-d.stream/playlist.m3u8?st=14xiJejab7_QFx8IwaJ3Yw&e=1798542754&n=48.202
-#EXTINF:-1 tvg-name="Al JazeeraLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2019/09/AljazeeraTV-170x170.webp" group-title="bangla-channel",Al JazeeraLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/aljazeera.stream/playlist.m3u8?st=AhuH75VAEKE97UwAYJAGkA&e=1798542755&n=48.202
-#EXTINF:-1 tvg-name="ATN Bangla UKLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/atnbanglauk11-155x158.webp" group-title="bangla-channel",ATN Bangla UKLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8?st=Hs3HeljaT__J2ax8pF1lkA&e=1798542755&n=48.202
-#EXTINF:-1 tvg-name="Ananda TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2018/04/Anandatvupdate-155x158.webp" group-title="bangla-channel",Ananda TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/playlist.m3u8?st=fwi0Dy514qzZ3KvpRs4rEg&e=1798542755&n=48.202
-#EXTINF:-1 tvg-name="ATN Islamic TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/atnislamictv-155x158.webp" group-title="bangla-channel",ATN Islamic TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnislamictv.stream/playlist.m3u8?st=xLHpIc_vu45eZJuT0d3ZBQ&e=1798542755&n=48.202
-#EXTINF:-1 tvg-name="ATN BanglaLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/atn-bangla1-155x158.webp" group-title="bangla-channel",ATN BanglaLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbd-8-org.stream/playlist.m3u8?st=prj4AuUtLWXMdZFXWIcAHg&e=1798542755&n=48.202
-#EXTINF:-1 tvg-name="ATN MusicLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/atnmusic-155x158.webp" group-title="bangla-channel",ATN MusicLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnmusic.stream/playlist.m3u8?st=drXM6PsGuuT2oI9Xqs1H7A&e=1798542757&n=48.202
-#EXTINF:-1 tvg-name="ATN NewsLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/08/atn-news-150x150.webp" group-title="bangla-channel",ATN NewsLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnws-sg.stream/playlist.m3u8?st=bc7yjz07ACtzwVDs5P0-Rw&e=1798542757&n=48.202
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/asian-test-sample-ok-d.stream/playlist.m3u8?st=ODH4_-8Z9D1aFEaRrkM7rg&e=1798543716&n=20.65
+#EXTINF:-1 tvg-name="ATN Bangla" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/atn-bangla1-155x158.webp" group-title="bangla-channel",ATN Bangla
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbd-8-org.stream/playlist.m3u8?st=p81L6chN30QCF7Ez3fTCCg&e=1798543716&n=20.65
+#EXTINF:-1 tvg-name="ATN Bangla UK" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/atnbanglauk11-155x158.webp" group-title="bangla-channel",ATN Bangla UK
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8?st=ybQIWAfTWJSiWwcWO4Quxw&e=1798543717&n=20.65
+#EXTINF:-1 tvg-name="ATN Islamic TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/atnislamictv-155x158.webp" group-title="bangla-channel",ATN Islamic TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnislamictv.stream/playlist.m3u8?st=4T0LSrLad1YzJ4o6URU0Hw&e=1798543717&n=20.65
+#EXTINF:-1 tvg-name="ATN News" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/08/atn-news-150x150.webp" group-title="bangla-channel",ATN News
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnws-sg.stream/playlist.m3u8?st=OYIJV7WhBBFTK76kFxiTTg&e=1798543719&n=20.65
 #EXTINF:-1 tvg-name="Banglavision" tvg-logo="" group-title="bangla-channel",Banglavision
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/banglav000.stream/playlist.m3u8?st=x8sBkolJcKwCf5thKgPZyA&e=1798542758&n=48.202
-#EXTINF:-1 tvg-name="BiswaBangla 24Live TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2022/03/Logo-Still-155x155.webp" group-title="bangla-channel",BiswaBangla 24Live TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/biswabanglatv.stream/playlist.m3u8?st=t4z3VjFTVhNQBOIum43yZw&e=1798542758&n=48.202
-#EXTINF:-1 tvg-name="Btv ChittagongLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/08/3WUFkD8-132x91.webp" group-title="bangla-channel",Btv ChittagongLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvnational-ctg.stream/playlist.m3u8?st=qoJcuhpz21HK5957_kRp5w&e=1798542758&n=48.202
-#EXTINF:-1 tvg-name="Boishakhi TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/10/BoishakhiTV-150x1501-150x150.webp" group-title="bangla-channel",Boishakhi TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/boishakhitv-org.stream/playlist.m3u8?st=DERnwiSAwNllVx3kCfKBWA&e=1798542758&n=48.202
-#EXTINF:-1 tvg-name="BTV NationalLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/08/btvctg.png" group-title="bangla-channel",BTV NationalLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvnational1.stream/playlist.m3u8?st=15-VFUxuGvYIYz8c-lGUFg&e=1798542760&n=48.202
-#EXTINF:-1 tvg-name="BTV NewsLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/12/btv-news--170x170.webp" group-title="bangla-channel",BTV NewsLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvbd-office-sg.stream/playlist.m3u8?st=nTzkpa-ku4n2jP9uZoKhhg&e=1798542760&n=48.202
-#EXTINF:-1 tvg-name="CB24 TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/01/CB24-PP-LOGO-170x170.webp" group-title="bangla-channel",CB24 TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/cb24.stream/playlist.m3u8?st=dRcjfOPO-xER9-DI2lZ9VQ&e=1798542760&n=48.202
-#EXTINF:-1 tvg-name="Channel S UKLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/channelsukup-150x150.webp" group-title="bangla-channel",Channel S UKLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/chsukoff.stream/playlist.m3u8?st=zN4act2ftsiuP-Mb05W28Q&e=1798542761&n=48.202
-#EXTINF:-1 tvg-name="Channel 9Live TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/10/ch9-150x150-150x150.webp" group-title="bangla-channel",Channel 9Live TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel9hd.stream/playlist.m3u8?st=ri2fprnz0hQqL8drcgnbIg&e=1798542761&n=48.202
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/banglav000.stream/playlist.m3u8?st=DkNz4OezDNDKY2GwH_CW8A&e=1798543719&n=20.65
+#EXTINF:-1 tvg-name="ATN Music" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/atnmusic-155x158.webp" group-title="bangla-channel",ATN Music
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnmusic.stream/playlist.m3u8?st=FKVCRDfvKqH9wlttSNisag&e=1798543719&n=20.65
+#EXTINF:-1 tvg-name="Boishakhi TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/10/BoishakhiTV-150x1501-150x150.webp" group-title="bangla-channel",Boishakhi TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/boishakhitv-org.stream/playlist.m3u8?st=K7Go-uw1TgebG_DpC5ZrMQ&e=1798543720&n=20.65
+#EXTINF:-1 tvg-name="BiswaBangla 24" tvg-logo="https://www.jagobd.com/wp-content/uploads/2022/03/Logo-Still-155x155.webp" group-title="bangla-channel",BiswaBangla 24
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/biswabanglatv.stream/playlist.m3u8?st=0OVgsDL7JB9heF8KVjsgQg&e=1798543720&n=20.65
+#EXTINF:-1 tvg-name="Btv Chittagong" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/08/3WUFkD8-132x91.webp" group-title="bangla-channel",Btv Chittagong
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvnational-ctg.stream/playlist.m3u8?st=cB5LOnDyu5TcxMkM7_v6lA&e=1798543721&n=20.65
+#EXTINF:-1 tvg-name="BTV National" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/08/btvctg.png" group-title="bangla-channel",BTV National
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvnational1.stream/playlist.m3u8?st=TjSmQuh41NsVH2EX9E6Egg&e=1798543723&n=20.65
+#EXTINF:-1 tvg-name="BTV News" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/12/btv-news--170x170.webp" group-title="bangla-channel",BTV News
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/btvbd-office-sg.stream/playlist.m3u8?st=Q3ZTZWQewfbekx3N8i5VQQ&e=1798543723&n=20.65
+#EXTINF:-1 tvg-name="CB24 TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/01/CB24-PP-LOGO-170x170.webp" group-title="bangla-channel",CB24 TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/cb24.stream/playlist.m3u8?st=hB6VC7Cz4Xut2vwSna5TGA&e=1798543724&n=20.65
 #EXTINF:-1 tvg-name="Channel 24" tvg-logo="" group-title="bangla-channel",Channel 24
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel24-sg-e8e.stream/playlist.m3u8?st=OXAMKdP-eE3-OrOFKC0VgA&e=1798542762&n=48.202
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel24-sg-e8e.stream/playlist.m3u8?st=EsfvV4t9FQHeXCnEgHYJcQ&e=1798543724&n=20.65
+#EXTINF:-1 tvg-name="Channel 9" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/10/ch9-150x150-150x150.webp" group-title="bangla-channel",Channel 9
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel9hd.stream/playlist.m3u8?st=APsJmpvaHOpH_bs-SgBAoA&e=1798543724&n=20.65
+#EXTINF:-1 tvg-name="Channel S UK" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/channelsukup-150x150.webp" group-title="bangla-channel",Channel S UK
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/chsukoff.stream/playlist.m3u8?st=lgCZ5t18cwQyAt5aJjMl-g&e=1798543724&n=20.65
 #EXTINF:-1 tvg-name="Channeli" tvg-logo="" group-title="bangla-channel",Channeli
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/playlist.m3u8?st=VvNrXrmDh7yum_NaSFZrAA&e=1798542763&n=48.202
-#EXTINF:-1 tvg-name="DBC NewsLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/dbc-news-155x158.webp" group-title="bangla-channel",DBC NewsLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/dbcnews.stream/playlist.m3u8?st=UopjSdm21r2SEJxu6yPuaA&e=1798542763&n=48.202
-#EXTINF:-1 tvg-name="Ekattor TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/10/ekattors-150x150-150x150.webp" group-title="bangla-channel",Ekattor TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekattor.stream/playlist.m3u8?st=xMnGjj88Mas2vojCkRIDbQ&e=1798542764&n=48.202
-#EXTINF:-1 tvg-name="Ekhon TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/08/ekhontv-155x155.webp" group-title="bangla-channel",Ekhon TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/playlist.m3u8?st=LQiUmytnCL1ATBJbsH-EQQ&e=1798542765&n=48.202
-#EXTINF:-1 tvg-name="Ekushey TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/ekusheytv-155x158.webp" group-title="bangla-channel",Ekushey TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/playlist.m3u8?st=Tc2Jkm7C_oKcGBG7v0EIuQ&e=1798542765&n=48.202
-#EXTINF:-1 tvg-name="DesheBideshe TV | CanadaLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/08/deshebideshe-1-170x170.webp" group-title="bangla-channel",DesheBideshe TV | CanadaLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshebideshe.stream/playlist.m3u8?st=BUDit7spCL0fOXKHUE8jvg&e=1798542765&n=48.202
-#EXTINF:-1 tvg-name="Gazi Television – GTVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/11/gtv-170x170.webp" group-title="bangla-channel",Gazi Television – GTVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/playlist.m3u8?st=_Wooo2lbBkHEwu1pG6m_kQ&e=1798542765&n=48.202
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/playlist.m3u8?st=NEpkyTNh_zziORVlHTnaTQ&e=1798543727&n=20.65
+#EXTINF:-1 tvg-name="DBC News" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/dbc-news-155x158.webp" group-title="bangla-channel",DBC News
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/dbcnews.stream/playlist.m3u8?st=2z1nPEnnPNTXDavibgAM8g&e=1798543727&n=20.65
+#EXTINF:-1 tvg-name="Ekattor TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/10/ekattors-150x150-150x150.webp" group-title="bangla-channel",Ekattor TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekattor.stream/playlist.m3u8?st=1S-Xrw3DKMgRlQ94Puxyfg&e=1798543727&n=20.65
+#EXTINF:-1 tvg-name="DesheBideshe TV | Canada" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/08/deshebideshe-1-170x170.webp" group-title="bangla-channel",DesheBideshe TV | Canada
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshebideshe.stream/playlist.m3u8?st=lhIotm5eD21PwDaSecmUFA&e=1798543727&n=20.65
+#EXTINF:-1 tvg-name="Ekhon TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/08/ekhontv-155x155.webp" group-title="bangla-channel",Ekhon TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/playlist.m3u8?st=an-FMM2pqti1AGeGgLRMNA&e=1798543727&n=20.65
+#EXTINF:-1 tvg-name="Ekushey TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/ekusheytv-155x158.webp" group-title="bangla-channel",Ekushey TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/playlist.m3u8?st=M26J--bqM5x83KJC-D9vHA&e=1798543728&n=20.65
+#EXTINF:-1 tvg-name="Jago News 24" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/08/pran-RFL-170x170.webp" group-title="bangla-channel",Jago News 24
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/jagonews24.stream/playlist.m3u8?st=OTKB8A6xEAZPw8BEX3n7Og&e=1798543731&n=20.65
 #EXTINF:-1 tvg-name="Independent TV" tvg-logo="" group-title="bangla-channel",Independent TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/independent-8-org.stream/playlist.m3u8?st=s10xcACub8bqXYXSiBHbeQ&e=1798542767&n=48.202
-#EXTINF:-1 tvg-name="Jago News 24Live TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/08/pran-RFL-170x170.webp" group-title="bangla-channel",Jago News 24Live TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/jagonews24.stream/playlist.m3u8?st=4qrTQH8vGTa5DIzF9EGjew&e=1798542767&n=48.202
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/independent-8-org.stream/playlist.m3u8?st=4h4Qmo98mC800qXxNTnMCA&e=1798543731&n=20.65
+#EXTINF:-1 tvg-name="Gazi Television – GTV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/11/gtv-170x170.webp" group-title="bangla-channel",Gazi Television – GTV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/playlist.m3u8?st=JATmckMM-8P6_qDC3lSD_Q&e=1798543731&n=20.65
 #EXTINF:-1 tvg-name="Jamuna TV" tvg-logo="" group-title="bangla-channel",Jamuna TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/jamuna-test-sample-ok.stream/playlist.m3u8?st=vTQ76YOOjc7FeVEPtrzYdg&e=1798542768&n=48.202
-#EXTINF:-1 tvg-name="MillenniumTV | USALive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/mileninumTV-155x158.webp" group-title="bangla-channel",MillenniumTV | USALive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/millenniumtv-odr-up2.stream/playlist.m3u8?st=p11qE6yvRu-JpRkAOtlHbQ&e=1798542768&n=48.202
-#EXTINF:-1 tvg-name="Mohona TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/mohona-155x158.webp" group-title="bangla-channel",Mohona TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mohonatv.stream/playlist.m3u8?st=0VGQM1NAbpKdzmbt2qrZBQ&e=1798542769&n=48.202
-#EXTINF:-1 tvg-name="Movie BanglaLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla-155x158.webp" group-title="bangla-channel",Movie BanglaLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/moviebanglalink2.stream/playlist.m3u8?st=akKrzLKGIP3HZhCen1nnRA&e=1798542769&n=48.202
-#EXTINF:-1 tvg-name="My TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/mytv-155x158.webp" group-title="bangla-channel",My TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mytv-up-off.stream/playlist.m3u8?st=1VFV8vblJPtlOKMnuNW40w&e=1798542769&n=48.202
-#EXTINF:-1 tvg-name="NEWS24 TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/08/news24-150x150.webp" group-title="bangla-channel",NEWS24 TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/news24local.stream/playlist.m3u8?st=T9apkBiDccpcGuNONchGQA&e=1798542770&n=48.202
-#EXTINF:-1 tvg-name="Nexus TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2021/07/nexustv-155x155.webp" group-title="bangla-channel",Nexus TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/nexustv.stream/playlist.m3u8?st=KZ9SCYKmEpgGG65XoDS3OA&e=1798542770&n=48.202
-#EXTINF:-1 tvg-name="Ntv EuropeLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/ntveurope-155x158.webp" group-title="bangla-channel",Ntv EuropeLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8?st=grnY-fiXfsglU2-zulwz-Q&e=1798542771&n=48.202
-#EXTINF:-1 tvg-name="RTVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/rtvbd-155x158.webp" group-title="bangla-channel",RTVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/playlist.m3u8?st=SGP0NjIW42CJ4VYHmKK8jw&e=1798542772&n=48.202
-#EXTINF:-1 tvg-name="SA TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/satvs-155x158.webp" group-title="bangla-channel",SA TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/satvoff5666.stream/playlist.m3u8?st=T-rzJ8w0u6vQ7xwN7Rjuvg&e=1798542772&n=48.202
-#EXTINF:-1 tvg-name="Somoy NewsLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/somoynews-155x158.webp" group-title="bangla-channel",Somoy NewsLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/somoyt000011226615544544.stream/playlist.m3u8?st=Gdk6NzRNsxZiFzjaqaKIfg&e=1798542772&n=48.202
-#EXTINF:-1 tvg-name="Songsad TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/songsodtv-155x158.webp" group-title="bangla-channel",Songsad TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/songsodtv-world.stream/playlist.m3u8?st=utlywfVQUTJ4XaA8sOjS6w&e=1798542773&n=48.202
-#EXTINF:-1 tvg-name="Varendra TVLive TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/varendro-tv-155x158.webp" group-title="bangla-channel",Varendra TVLive TV
-https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/varendratv.stream/playlist.m3u8?st=1DacpOOQHLZAzDLFyJNS1A&e=1798542773&n=48.202
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/jamuna-test-sample-ok.stream/playlist.m3u8?st=Gx52pyh74N0aMnv5xdYJBg&e=1798543731&n=20.65
+#EXTINF:-1 tvg-name="MillenniumTV | USA" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/mileninumTV-155x158.webp" group-title="bangla-channel",MillenniumTV | USA
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/millenniumtv-odr-up2.stream/playlist.m3u8?st=Ymyod9zRk2KxO9oTHa7AVw&e=1798543731&n=20.65
+#EXTINF:-1 tvg-name="Mohona TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/mohona-155x158.webp" group-title="bangla-channel",Mohona TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mohonatv.stream/playlist.m3u8?st=BjxK6sZrO6PWfbA50APABQ&e=1798543732&n=20.65
+#EXTINF:-1 tvg-name="Movie Bangla" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla-155x158.webp" group-title="bangla-channel",Movie Bangla
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/moviebanglalink2.stream/playlist.m3u8?st=I4mHn_sPfv9pjvP06p89Zw&e=1798543734&n=20.65
+#EXTINF:-1 tvg-name="NEWS24 TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/08/news24-150x150.webp" group-title="bangla-channel",NEWS24 TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/news24local.stream/playlist.m3u8?st=nqkcDycZuveGSMGozSWgeA&e=1798543734&n=20.65
+#EXTINF:-1 tvg-name="My TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/mytv-155x158.webp" group-title="bangla-channel",My TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mytv-up-off.stream/playlist.m3u8?st=vKX7laeeB9AQVrBbEdJNKg&e=1798543734&n=20.65
+#EXTINF:-1 tvg-name="Nexus TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2021/07/nexustv-155x155.webp" group-title="bangla-channel",Nexus TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/nexustv.stream/playlist.m3u8?st=-sFMcgWXmmOa9GMefLAxLQ&e=1798543734&n=20.65
+#EXTINF:-1 tvg-name="Ntv Europe" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/ntveurope-155x158.webp" group-title="bangla-channel",Ntv Europe
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8?st=13J7myvjlFBkJpL6MxIp5g&e=1798543734&n=20.65
+#EXTINF:-1 tvg-name="RTV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/rtvbd-155x158.webp" group-title="bangla-channel",RTV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/playlist.m3u8?st=0qBMXF6klr7ZB9NFa1EgwQ&e=1798543736&n=20.65
+#EXTINF:-1 tvg-name="Varendra TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/varendro-tv-155x158.webp" group-title="bangla-channel",Varendra TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/varendratv.stream/playlist.m3u8?st=KPdhrJSHGWx6jvMH-3_YRw&e=1798543737&n=20.65
+#EXTINF:-1 tvg-name="SA TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/satvs-155x158.webp" group-title="bangla-channel",SA TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/satvoff5666.stream/playlist.m3u8?st=qeXXXTFQ7vkew31vfKt6Zg&e=1798543737&n=20.65
+#EXTINF:-1 tvg-name="Songsad TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2017/01/songsodtv-155x158.webp" group-title="bangla-channel",Songsad TV
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/songsodtv-world.stream/playlist.m3u8?st=oddF8xKEs3yE7PH7SW_Rdw&e=1798543737&n=20.65
+#EXTINF:-1 tvg-name="Somoy News" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/somoynews-155x158.webp" group-title="bangla-channel",Somoy News
+https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/somoyt000011226615544544.stream/playlist.m3u8?st=p9UIaXOm-CBZDfKPlvT5jg&e=1798543737&n=20.65
