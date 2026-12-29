@@ -1,7 +1,8 @@
-"""JagoBD scraper integrated with TestBot pipeline -> playlists/jagobd.m3u"""
+"""Standalone JagoBD scraper test -> playlists/jagobd.m3u"""
 from __future__ import annotations
 
 import ast
+import datetime
 import json
 import os
 import re
@@ -17,14 +18,17 @@ from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from auto_update import USER_AGENT, log, normalize_category_label, parse_m3u_to_channel_dicts
-from merge_source_playlists import save_channels
-
 warnings.filterwarnings("ignore")
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 BASE = "https://www.jagobd.com"
 JAGOBD_SOURCE_LABEL = "jagobd_scraper"
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/125.0.0.0 Safari/537.36"
+)
 
 DEFAULT_CATEGORIES = [
     f"{BASE}/category/bangla-channel",
@@ -55,6 +59,67 @@ OUTPUT_M3U = "playlists/jagobd.m3u"
 OUTPUT_JSON = "data/jagobd_channels.json"
 
 
+def log(msg: str) -> None:
+    ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    print(f"[{ts}] {msg}")
+
+
+def normalize_category_label(label: str) -> str:
+    cleaned = re.sub(r"\s+", " ", (label or "").strip())
+    return cleaned or "Bangladesh / Entertainment"
+
+
+def parse_m3u_to_channel_dicts(m3u_text: str) -> Tuple[Dict[str, str], List[Dict[str, str]]]:
+    header: Dict[str, str] = {}
+    entries: List[Dict[str, str]] = []
+    current_name = ""
+    current_group = "Bangladesh / Entertainment"
+    current_logo = ""
+
+    for raw_line in (m3u_text or "").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#EXTM3U"):
+            continue
+        if line.startswith("#EXTINF:"):
+            group_m = re.search(r'group-title="([^"]*)"', line)
+            logo_m = re.search(r'tvg-logo="([^"]*)"', line)
+            current_group = group_m.group(1).strip() if group_m else "Bangladesh / Entertainment"
+            current_logo = logo_m.group(1).strip() if logo_m else ""
+            current_name = line.split(",", 1)[1].strip() if "," in line else "JagoBD Channel"
+        elif not line.startswith("#"):
+            entries.append({
+                "name": current_name or "JagoBD Channel",
+                "group": current_group,
+                "logo": current_logo,
+                "url": line,
+            })
+            current_name = ""
+            current_group = "Bangladesh / Entertainment"
+            current_logo = ""
+    return header, entries
+
+
+def _escape_m3u_attr(value: str) -> str:
+    return (value or "").replace('"', "").replace("\n", " ").replace("\r", " ").strip()
+
+
+def save_channels_m3u(output_path: str, items: List[Dict[str, str]]) -> None:
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+    lines: List[str] = ["#EXTM3U"]
+    for item in items:
+        name = _escape_m3u_attr(item.get("name") or "JagoBD Channel")
+        group = _escape_m3u_attr(item.get("group") or "Bangladesh / Entertainment")
+        logo = _escape_m3u_attr(item.get("logo") or "")
+        url = (item.get("url") or "").strip()
+        if not url:
+            continue
+        extinf = f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{logo}" group-title="{group}",{name}'
+        lines.append(extinf)
+        lines.append(url)
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def get_categories() -> List[str]:
     raw = (os.getenv("JAGOBD_CATEGORIES") or "").strip()
     if not raw:
@@ -72,7 +137,7 @@ def get_categories() -> List[str]:
 
 def clean_stream_url(raw_url: str) -> str:
     """Remove trailing query auth tokens and pipe header suffixes."""
-    url = (raw_url or "").strip().replace("\\/", "/")
+    url = (raw_url or "").strip().replace("\/", "/")
     if "|" in url:
         url = url.split("|", 1)[0].strip()
     url = re.sub(r"[?&]wmsAuthSign=[^&]*", "", url)
@@ -97,11 +162,7 @@ def make_session(warm_base: bool = True) -> requests.Session:
     s.mount("http://", adapter)
     s.mount("https://", adapter)
     s.headers.update({
-        "User-Agent": USER_AGENT or (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/125.0.0.0 Safari/537.36"
-        ),
+        "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.5",
         "Connection": "keep-alive",
@@ -286,7 +347,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
         seg = seg.strip()
         if not seg:
             continue
-        m = re.match(r"""^(\[[\s\S]*?\])\.join\(['"]?['"]?\)""", seg)
+        m = re.match(r"""^(\[[\s\S]*?\])\.join\(['"']?['"']?\)""", seg)
         if m:
             try:
                 arr = ast.literal_eval(m.group(1))
@@ -294,7 +355,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
                 continue
             except Exception:
                 pass
-        m = re.match(r"""^([a-zA-Z_$][\w$]*)\.join\(['"]?['"]?\)""", seg)
+        m = re.match(r"""^([a-zA-Z_$][\w$]*)\.join\(['"']?['"']?\)""", seg)
         if m:
             vn = m.group(1)
             vm = re.search(
@@ -310,20 +371,20 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
                 except Exception:
                     pass
         m = re.match(
-            r"""^document\.getElementById\(\s*['"]?([a-zA-Z0-9_\-]+)['"]?\s*\)\.innerHTML""",
+            r"""^document\.getElementById\(\s*['"']?([a-zA-Z0-9_\-]+)['"']?\s*\)\.innerHTML""",
             seg,
         )
         if m:
             eid = m.group(1)
             em = re.search(
-                rf"""<(?:span|div|p|b|i|strong|a)[^>]*\bid\s*=\s*['"]?{re.escape(eid)}['"]?[^>]*>([\s\S]*?)<\/""",
+                rf"""<(?:span|div|p|b|i|strong|a)[^>]*\bid\s*=\s*['"']?{re.escape(eid)}['"']?[^>]*>([\s\S]*?)<\/""",
                 html_text,
                 re.IGNORECASE,
             )
             if em:
                 parts.append(em.group(1).strip())
                 continue
-        m = re.match(r"""^['"]([^'"]*)['"]$""", seg)
+        m = re.match(r"""^['"']([^'"']*)['"']$""", seg)
         if m:
             parts.append(m.group(1))
             continue
@@ -337,7 +398,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
         if m:
             vn = m.group(1)
             vm = re.search(
-                rf"""(?:var|let|const)\s+{re.escape(vn)}\s*=\s*['"]([^'"]+)['"]""",
+                rf"""(?:var|let|const)\s+{re.escape(vn)}\s*=\s*['"']([^'"']+)['"']""",
                 html_text,
             )
             if vm:
@@ -355,7 +416,7 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
                     continue
                 except Exception:
                     pass
-    return "".join(parts).replace("\\/", "/")
+    return "".join(parts).replace("\/", "/")
 
 
 def find_m3u8_direct(html_text: str) -> Optional[str]:
@@ -369,11 +430,11 @@ def find_m3u8_direct(html_text: str) -> Optional[str]:
 
 def find_embed_url(html_text: str) -> Optional[str]:
     pats = [
-        r"""<iframe[^>]+src\s*=\s*["']?\s*(https?://[^"'>\s]*embed\.php[^"'>\s]*)""",
-        r"""<iframe[^>]+src\s*=\s*["']?\s*(//[^"'>\s]*embed\.php[^"'>\s]*)""",
-        r"""<iframe[^>]+src\s*=\s*["']?\s*(/[^"'>\s]*embed\.php[^"'>\s]*)""",
-        r"""<iframe[^>]+src\s*=\s*["']\s*(https?://[^"'>\s]+)["']""",
-        r"""<iframe[^>]+src\s*=\s*(https?://[^"'>\s]+)""",
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(https?://[^"'<>\s]*embed\.php[^"'<>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(//[^"'<>\s]*embed\.php[^"'<>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']?\s*(/[^"'<>\s]*embed\.php[^"'<>\s]*)""",
+        r"""<iframe[^>]+src\s*=\s*["']\s*(https?://[^"'<>\s]+)["']""",
+        r"""<iframe[^>]+src\s*=\s*(https?://[^"'<>\s]+)""",
     ]
     for pat in pats:
         m = re.search(pat, html_text, re.IGNORECASE)
@@ -423,15 +484,15 @@ def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
         except Exception:
             continue
 
-    m = re.search(r"""hls\.loadSource\s*\(\s*['"]([^'"]+)['"]""", embed_html, re.I)
+    m = re.search(r"""hls\.loadSource\s*\(\s*['"']([^'"']+)['"']""", embed_html, re.I)
     if m:
         return clean_stream_url(m.group(1)), "hls_load_source"
 
     for pat in [
-        r"""['"](https?://[^'"]+\.m3u8[^'"]*)['"]""",
-        r"""file\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
-        r"""src\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
-        r"""source\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
+        r"""['"'](https?://[^'"']+\.m3u8[^'"']*)['"']""",
+        r"""file\s*:\s*['"']([^'"']+\.m3u8[^'"']*)['"']""",
+        r"""src\s*:\s*['"']([^'"']+\.m3u8[^'"']*)['"']""",
+        r"""source\s*:\s*['"']([^'"']+\.m3u8[^'"']*)['"']""",
     ]:
         m = re.search(pat, embed_html, re.I)
         if m and m.group(1).startswith("http"):
@@ -585,7 +646,7 @@ def scrape_jagobd_channels() -> Tuple[bool, List[Dict[str, str]], str]:
             except Exception:
                 continue
 
-    os.makedirs(os.path.dirname(OUTPUT_JSON), exist_ok=True)
+    os.makedirs(os.path.dirname(OUTPUT_JSON) or ".", exist_ok=True)
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
 
@@ -633,7 +694,7 @@ def main() -> int:
     if not ok or not items:
         log(f"Keeping existing {OUTPUT_M3U}; no new JagoBD channels ({reason}).")
         return 0
-    save_channels(OUTPUT_M3U, items)
+    save_channels_m3u(OUTPUT_M3U, items)
     return 0
 
 
