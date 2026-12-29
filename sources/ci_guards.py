@@ -205,7 +205,7 @@ def safe_git_commit(message: str) -> int:
         "synthesized_channel_scraper.m3u",
         "synthesized_verified_streams.txt",
         "playlists/cdn_discovery.m3u",
-        "cloudfront_discovery/cloudfront_stats.json",
+        "data/cloudfront_stats.json",
         "data/source_health.json",
         "data/source_history.json",
         "data/source_intelligence.json",
