@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Universal CDN IPTV Discovery v1.4.5 (Standalone / No config.ini)
 
@@ -17,7 +15,7 @@ Fixes & upgrades in v1.4.5:
 - Fixes GitLab/Codeberg path encoding and guards against oversized responses.
 - Keeps CLI flags (--workers, --max-checks, --prune-days, --no-prune,
   --no-verify, --no-deep-verify, --output-dir) and preserves
-  discovered_imported.m3u entries safely when merging.
+  playlists/source_discovery.m3u entries safely when merging.
 """
 
 import argparse
@@ -1047,7 +1045,7 @@ class Discovery:
 
     def seed_existing_playlist(self):
         """Import existing M3U entries into SQLite without probing thousands at once."""
-        playlist = self.root / "discovered_imported.m3u"
+        playlist = self.root / "playlists" / "source_discovery.m3u"
         if not playlist.exists():
             return 0
 
@@ -1195,7 +1193,7 @@ class Discovery:
                 target = backup_dir / f"{source.stem}_{stamp}{source.suffix}"
                 shutil.copy2(source, target)
 
-        imported = self.root / "discovered_imported.m3u"
+        imported = self.root / "playlists" / "source_discovery.m3u"
         if imported.exists() and imported.stat().st_size:
             target = backup_dir / f"discovered_imported_{stamp}.m3u"
             shutil.copy2(imported, target)
@@ -1444,7 +1442,7 @@ class Discovery:
         })
 
     def merge(self, rows):
-        target = self.root / "discovered_imported.m3u"
+        target = self.root / "playlists" / "source_discovery.m3u"
         old = (
             target.read_text(encoding="utf-8", errors="ignore").splitlines()
             if target.exists() else ["#EXTM3U"]
