@@ -157,15 +157,6 @@ def save_channels(path: str, items: list[dict]) -> None:
 def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]:
     """Build individual M3U files for active collectors only."""
     folder.mkdir(exist_ok=True)
-    copies = {
-        "cdn_discovery": "cloudfront_discovery/cloudfront_channels.m3u",
-    }
-    for name, src in copies.items():
-        if Path(src).exists():
-            write_atomic(
-                folder / f"{name}.m3u",
-                Path(src).read_text(encoding="utf-8", errors="ignore"),
-            )
     names = ["public", "aynaott", "jagobd", "cdn_discovery", "source_discovery"]
     return [(n, folder / f"{n}.m3u") for n in names]
 
