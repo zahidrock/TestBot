@@ -12,7 +12,7 @@ import time
 import warnings
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict, List, Optional, Tuple
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 import urllib3
@@ -500,6 +500,15 @@ def find_embed_url(html_text: str) -> Optional[str]:
     return None
 
 
+def extract_script_srcs(html_text: str, base_url: str) -> List[str]:
+    srcs: List[str] = []
+    for m in re.findall(r"""<script[^>]+src\s*=\s*["']([^"']+)["']""", html_text or "", re.I):
+        full = urljoin(base_url, html.unescape(m).strip())
+        if _is_valid_http_url(full) and full not in srcs:
+            srcs.append(full)
+    return srcs
+
+
 def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
     unpacked = _try_unpack_eval(embed_html)
     combined = f"{embed_html}\n{unpacked}" if unpacked else embed_html
@@ -572,6 +581,7 @@ def extract_stream(channel: Dict) -> Dict:
         "error": None,
         "iframe_count": 0,
         "embed_snippet": None,
+        "embed_scripts": [],
     }
     if is_skip_url(url):
         result["status"] = "skipped_radio_news"
@@ -628,6 +638,8 @@ def extract_stream(channel: Dict) -> Dict:
         return result
 
     result["embed_snippet"] = re.sub(r"\s+", " ", embed_html)[:300]
+    script_srcs = extract_script_srcs(embed_html, embed_url)
+    result["embed_scripts"] = script_srcs[:8]
 
     stream_url, method = resolve_embed_html(embed_html)
     if stream_url:
@@ -638,6 +650,21 @@ def extract_stream(channel: Dict) -> Dict:
             method=method,
         )
         return result
+
+    for js_url in script_srcs[:5]:
+        try:
+            js_text = fetch(session, js_url, referer=embed_url)
+            stream_url, method = resolve_embed_html(js_text)
+            if stream_url:
+                result.update(
+                    stream_url=stream_url,
+                    stream_type="m3u8" if ".m3u8" in stream_url.lower() else "stream",
+                    status="ok",
+                    method=f"script:{method}",
+                )
+                return result
+        except Exception:
+            continue
 
     nested_url = find_embed_url(embed_html)
     if nested_url and nested_url != embed_url:
