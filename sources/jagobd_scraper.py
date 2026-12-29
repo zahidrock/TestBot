@@ -12,6 +12,7 @@ from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 import requests
+import urllib3
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -20,13 +21,13 @@ from auto_update import USER_AGENT, log, normalize_category_label, parse_m3u_to_
 from merge_source_playlists import save_channels
 
 warnings.filterwarnings("ignore")
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 BASE = "https://www.jagobd.com"
 JAGOBD_SOURCE_LABEL = "jagobd_scraper"
 
-CATEGORIES = [
+DEFAULT_CATEGORIES = [
     f"{BASE}/category/bangla-channel",
-    f"{BASE}/category/islamic",
 ]
 
 SKIP_URL_KEYWORDS = [
@@ -47,11 +48,26 @@ EXCLUDED_HREFS = [
     "/wp-", "feed", "sitemap",
 ]
 
-WORKERS = 10
+WORKERS = 6
 TIMEOUT = 25
 RETRY_COUNT = 3
 OUTPUT_M3U = "playlists/jagobd.m3u"
 OUTPUT_JSON = "data/jagobd_channels.json"
+
+
+def get_categories() -> List[str]:
+    raw = (os.getenv("JAGOBD_CATEGORIES") or "").strip()
+    if not raw:
+        return list(DEFAULT_CATEGORIES)
+    cats: List[str] = []
+    for part in raw.split(","):
+        u = part.strip()
+        if not u:
+            continue
+        if not u.startswith("http"):
+            u = f"{BASE}/{u.lstrip('/')}"
+        cats.append(u)
+    return cats or list(DEFAULT_CATEGORIES)
 
 
 def clean_stream_url(raw_url: str) -> str:
@@ -69,7 +85,7 @@ def _is_valid_http_url(url: str) -> bool:
     return parsed.scheme in ("http", "https") and bool(parsed.netloc)
 
 
-def make_session() -> requests.Session:
+def make_session(warm_base: bool = True) -> requests.Session:
     s = requests.Session()
     retry = Retry(
         total=RETRY_COUNT,
@@ -77,7 +93,7 @@ def make_session() -> requests.Session:
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=["GET"],
     )
-    adapter = HTTPAdapter(max_retries=retry)
+    adapter = HTTPAdapter(max_retries=retry, pool_connections=WORKERS, pool_maxsize=WORKERS)
     s.mount("http://", adapter)
     s.mount("https://", adapter)
     s.headers.update({
@@ -90,10 +106,11 @@ def make_session() -> requests.Session:
         "Accept-Language": "en-US,en;q=0.5",
         "Connection": "keep-alive",
     })
-    try:
-        s.get(BASE, timeout=TIMEOUT, verify=False)
-    except Exception:
-        pass
+    if warm_base:
+        try:
+            s.get(BASE, timeout=TIMEOUT, verify=False)
+        except Exception:
+            pass
     return s
 
 
@@ -128,10 +145,12 @@ def is_valid_channel_url(href: str) -> bool:
     return True
 
 
-def get_channels_from_category(session: requests.Session, cat_url: str) -> Dict[str, Tuple[str, str]]:
+def get_channels_from_category(session: requests.Session, cat_url: str) -> Tuple[Dict[str, Tuple[str, str]], bool]:
     channels: Dict[str, Tuple[str, str]] = {}
+    ok = False
     try:
-        html_text = fetch(session, cat_url)
+        html_text = fetch(session, cat_url, referer=BASE + "/")
+        ok = True
         soup = BeautifulSoup(html_text, "html.parser")
 
         for aside in soup.select("aside.widget_ccr_channel_list"):
@@ -146,9 +165,9 @@ def get_channels_from_category(session: requests.Session, cat_url: str) -> Dict[
                 img = li.select_one("img")
                 logo = ""
                 if img:
-                    logo = img.get("src", "")
+                    logo = (img.get("src") or img.get("data-src") or "").strip()
                     if not name:
-                        name = img.get("alt", "")
+                        name = (img.get("alt") or "").strip()
                     if logo and not logo.startswith("http"):
                         logo = BASE + "/" + logo.lstrip("/")
                 if name and href not in channels:
@@ -164,22 +183,27 @@ def get_channels_from_category(session: requests.Session, cat_url: str) -> Dict[
                 logo = ""
                 if img:
                     if not title:
-                        title = img.get("alt", "").strip()
-                    logo = img.get("src", "")
+                        title = (img.get("alt") or "").strip()
+                    logo = (img.get("src") or img.get("data-src") or "").strip()
                     if logo and not logo.startswith("http"):
                         logo = BASE + "/" + logo.lstrip("/")
                 if title:
                     channels[href] = (title, logo)
     except Exception as exc:
         log(f"JagoBD category fetch error ({cat_url}): {exc}")
-    return channels
+    return channels, ok
 
 
 def collect_all_channels(session: requests.Session) -> List[Dict]:
     merged: Dict[str, Dict] = {}
-    for cat_url in CATEGORIES:
+    categories = get_categories()
+    any_category_ok = False
+
+    for cat_url in categories:
         cat_name = cat_url.rstrip("/").split("/")[-1]
-        ch = get_channels_from_category(session, cat_url)
+        ch, ok = get_channels_from_category(session, cat_url)
+        if ok:
+            any_category_ok = True
         for url, (name, logo) in ch.items():
             if url not in merged:
                 merged[url] = {"name": name, "logo": logo, "categories": [cat_name]}
@@ -190,6 +214,11 @@ def collect_all_channels(session: requests.Session) -> List[Dict]:
                     merged[url]["name"] = name
                 if logo and not merged[url]["logo"]:
                     merged[url]["logo"] = logo
+
+    if not any_category_ok:
+        log("JagoBD all configured categories failed; skipping page extraction.")
+        return []
+
     result = [
         {"name": v["name"], "page_url": k, "logo": v["logo"], "categories": v["categories"]}
         for k, v in merged.items()
@@ -411,7 +440,8 @@ def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
     return None, "not_found"
 
 
-def extract_stream(session: requests.Session, channel: Dict) -> Dict:
+def extract_stream(channel: Dict) -> Dict:
+    session = make_session(warm_base=False)
     url = channel["page_url"]
     result = {
         **channel,
@@ -513,7 +543,7 @@ def load_jagobd_playlist() -> Tuple[bool, List[Dict[str, str]], str]:
     if not feed_url:
         return False, [], "jagobd_not_configured"
     try:
-        resp = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=20)
+        resp = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=20, verify=False)
         resp.raise_for_status()
         _, entries = parse_m3u_to_channel_dicts(resp.text)
     except Exception as exc:
@@ -529,6 +559,7 @@ def load_jagobd_playlist() -> Tuple[bool, List[Dict[str, str]], str]:
         items.append({
             "name": name,
             "epg_name": name,
+            "logo": (e.get("logo") or "").strip(),
             "group": normalize_category_label(e.get("group") or "Bangladesh / Entertainment"),
             "url": cleaned,
             "source_url": JAGOBD_SOURCE_LABEL,
@@ -540,14 +571,14 @@ def load_jagobd_playlist() -> Tuple[bool, List[Dict[str, str]], str]:
 
 
 def scrape_jagobd_channels() -> Tuple[bool, List[Dict[str, str]], str]:
-    session = make_session()
+    session = make_session(warm_base=True)
     channels = collect_all_channels(session)
     if not channels:
         return False, [], "jagobd_no_channels"
 
     results: List[Dict] = []
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        futures = {pool.submit(extract_stream, session, ch): ch for ch in channels}
+        futures = {pool.submit(extract_stream, ch): ch for ch in channels}
         for future in as_completed(futures):
             try:
                 results.append(future.result())
@@ -572,6 +603,7 @@ def scrape_jagobd_channels() -> Tuple[bool, List[Dict[str, str]], str]:
         items.append({
             "name": name,
             "epg_name": name,
+            "logo": (r.get("logo") or "").strip(),
             "group": normalize_category_label(cats),
             "url": cleaned,
             "source_url": r.get("page_url") or BASE,
