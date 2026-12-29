@@ -1228,7 +1228,6 @@ class Discovery:
                     logging.warning("Could not remove old backup: %s", old)
 
     def save(self):
-        self.seed_existing_playlist()
         history = self.load_history()
         current_keys = set(self.channels)
         rows_by_key = {}
@@ -1401,10 +1400,7 @@ class Discovery:
                     f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}',
                     row["url"],
                 ])
-        atomic_write(self.out / "cloudfront_channels.m3u", "\n".join(playlist) + "\n")
-
-        if self.settings.get("merge_into_imported", True):
-            self.merge(export_rows)
+        atomic_write(self.root / "playlists" / "cdn_discovery.m3u", "\n".join(playlist) + "\n")
 
         db_total = self.db.execute("SELECT COUNT(*) FROM discoveries").fetchone()[0]
         db_status_counts = {
@@ -1440,43 +1436,6 @@ class Discovery:
             "verification_checks_this_run": checks_done,
             **dict(self.stats),
         })
-
-    def merge(self, rows):
-        target = self.root / "playlists" / "source_discovery.m3u"
-        old = (
-            target.read_text(encoding="utf-8", errors="ignore").splitlines()
-            if target.exists() else ["#EXTM3U"]
-        )
-        known = {
-            normalize_url_key(line) for line in old
-            if line.strip() and not line.lstrip().startswith("#")
-        }
-        known.discard("")
-        extra = []
-        added_count = 0
-        for row in rows:
-            if row["status"] != "verified_manifest":
-                continue
-            norm_u = normalize_url_key(row["url"])
-            if not norm_u or norm_u in known:
-                continue
-            known.add(norm_u)
-            name = str(row.get("name", "Unknown")).replace("\r", " ").replace("\n", " ")
-            group = str(row.get("group", "General")).replace('"', "'")
-            extra.append(f'#EXTINF:-1 group-title="{group}",{name}')
-            ref = str(row.get("referer") or "").replace("\r", "").replace("\n", "").strip()
-            ua = str(row.get("user_agent") or "").replace("\r", "").replace("\n", "").strip()
-            if ref:
-                extra.append(f"#EXTVLCOPT:http-referrer={ref}")
-            if ua:
-                extra.append(f"#EXTVLCOPT:http-user-agent={ua}")
-            extra.append(row["url"])
-            added_count += 1
-        if extra:
-            if not any(line.strip().upper() == "#EXTM3U" for line in old):
-                old.insert(0, "#EXTM3U")
-            atomic_write(target, "\n".join(old + extra) + "\n")
-            self.stats["merged_new_channels"] += added_count
 
     def run(self):
         logging.info(
