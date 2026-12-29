@@ -3,6 +3,9 @@ name: Test JagoBD Scraper (Temporary)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test-jagobd:
     runs-on: ubuntu-latest
@@ -31,17 +34,17 @@ jobs:
           echo "=== Output Files ==="
           ls -la playlists/ data/ 2>/dev/null || true
           echo "=== JagoBD JSON Status Summary ==="
-          python -c "
-          import json, os, collections
-          p = 'data/jagobd_channels.json'
+          python - <<'EOF'
+          import collections, json, os
+          p = "data/jagobd_channels.json"
           if os.path.exists(p):
-              data = json.load(open(p, encoding='utf-8'))
-              counts = collections.Counter(r.get('status') for r in data)
-              print('Total entries:', len(data))
-              print('Status counts:', dict(counts))
+              data = json.load(open(p, encoding="utf-8"))
+              counts = collections.Counter(r.get("status") for r in data)
+              print("Total entries:", len(data))
+              print("Status counts:", dict(counts))
           else:
-              print('data/jagobd_channels.json not found')
-          "
+              print("data/jagobd_channels.json not found")
+          EOF
 
       - name: Upload test artifacts
         if: always()
@@ -56,19 +59,20 @@ jobs:
       - name: Inspect first 3 JagoBD entries
         if: always()
         run: |
-          python -c "
+          python - <<'EOF'
           import json, os
-          p = 'data/jagobd_channels.json'
+          p = "data/jagobd_channels.json"
           if not os.path.exists(p):
-              print('data/jagobd_channels.json not found')
+              print("data/jagobd_channels.json not found")
               raise SystemExit(0)
-          data = json.load(open(p, encoding='utf-8'))
+          data = json.load(open(p, encoding="utf-8"))
           for r in data[:3]:
               print(
-                  r.get('name'),
-                  '|', r.get('page_url'),
-                  '| iframes:', r.get('iframe_count'),
-                  '| embed:', r.get('embed_url'),
-                  '| err:', r.get('error'),
+                  r.get("name"),
+                  "|", r.get("page_url"),
+                  "| iframes:", r.get("iframe_count"),
+                  "| embed:", r.get("embed_url"),
+                  "| err:", r.get("error"),
+                  "| snippet:", r.get("embed_snippet"),
               )
-          "
+          EOF
