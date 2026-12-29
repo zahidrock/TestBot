@@ -1,0 +1,70 @@
+name: Test JagoBD Scraper (Temporary)
+
+on:
+  workflow_dispatch:
+    inputs:
+      categories:
+        description: "Comma-separated JagoBD category URLs"
+        required: false
+        default: "https://www.jagobd.com/category/bangla-channel"
+        type: string
+
+jobs:
+  test-jagobd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install requests beautifulsoup4 urllib3
+          fi
+
+      - name: Compile check jagobd_scraper.py
+        run: python -m py_compile sources/jagobd_scraper.py
+
+      - name: Run JagoBD scraper
+        env:
+          JAGOBD_CATEGORIES: ${{ inputs.categories }}
+        run: |
+          python sources/jagobd_scraper.py
+
+      - name: Show summary of results
+        if: always()
+        run: |
+          echo "=== Output Files ==="
+          ls -la playlists/ data/ 2>/dev/null || true
+          echo "=== JagoBD JSON Status Summary ==="
+          python -c "
+          import json, os, collections
+          p = 'data/jagobd_channels.json'
+          if os.path.exists(p):
+              data = json.load(open(p, encoding='utf-8'))
+              counts = collections.Counter(r.get('status') for r in data)
+              print('Total entries:', len(data))
+              print('Status counts:', dict(counts))
+          else:
+              print('data/jagobd_channels.json not found')
+          "
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jagobd-test-output
+          path: |
+            playlists/jagobd.m3u
+            data/jagobd_channels.json
+          if-no-files-found: warn
