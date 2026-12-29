@@ -6,19 +6,23 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import ipaddress
 import re
-import socket
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 UA = "Mozilla/5.0"
-
 EXTINF_RE = re.compile(r"^#EXTINF", re.IGNORECASE)
+ATTR_RE = re.compile(r'\s+[a-zA-Z0-9_-]+="[^"]*"')
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 def clean_stream_url(raw_url: str) -> str:
@@ -27,6 +31,27 @@ def clean_stream_url(raw_url: str) -> str:
     if "|" in url:
         url = url.split("|", 1)[0].strip()
     return url.strip()
+
+
+def _parse_kv_headers(raw_spec: str) -> dict[str, str]:
+    found: dict[str, str] = {}
+    mapping = {
+        "user-agent": "User-Agent",
+        "http-user-agent": "User-Agent",
+        "referrer": "Referer",
+        "referer": "Referer",
+        "http-referrer": "Referer",
+        "origin": "Origin",
+        "http-origin": "Origin",
+    }
+    for part in raw_spec.split("&"):
+        if "=" not in part:
+            continue
+        k, v = part.split("=", 1)
+        header_name = mapping.get(k.strip().lower())
+        if header_name and v.strip():
+            found[header_name] = v.strip()
+    return found
 
 
 def parse_m3u_entries(path: Path, source_tag: str) -> list[tuple[str, str, str]]:
@@ -48,16 +73,34 @@ def parse_m3u_entries(path: Path, source_tag: str) -> list[tuple[str, str, str]]
         if line.startswith("#"):
             pending_props.append(line)
             continue
+
+        pipe_extra = line.partition("|")[2]
         url = clean_stream_url(line)
-        for part in line.partition("|")[2].split("&"):
-            k, _, v = part.partition("=")
-            opt = {"user-agent": "http-user-agent", "referer": "http-referrer",
-                   "referrer": "http-referrer", "origin": "http-origin"}.get(k.lower())
-            if opt and v:
-                pending_props.append(f"#EXTVLCOPT:{opt}={v}")
+        if not url.lower().startswith(("http://", "https://")):
+            pending_extinf = None
+            pending_props = []
+            continue
+
+        if pipe_extra:
+            parsed_pipe = _parse_kv_headers(pipe_extra)
+            vlc_map = {
+                "Referer": "http-referrer",
+                "User-Agent": "http-user-agent",
+                "Origin": "http-origin",
+            }
+            for h_key, h_val in parsed_pipe.items():
+                opt_name = vlc_map.get(h_key)
+                if opt_name and not any(p.startswith(f"#EXTVLCOPT:{opt_name}=") for p in pending_props):
+                    pending_props.append(f"#EXTVLCOPT:{opt_name}={h_val}")
+
         extinf = pending_extinf or f'#EXTINF:-1 group-title="{source_tag}",{source_tag}'
         if "group-title=" not in extinf:
-            extinf = extinf.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{source_tag}"', 1)
+            if "," in extinf:
+                prefix, suffix = extinf.split(",", 1)
+                extinf = f'{prefix} group-title="{source_tag}",{suffix}'
+            else:
+                extinf = f'{extinf} group-title="{source_tag}"'
+
         meta_block = "\n".join([extinf, *pending_props])
         entries.append((url, meta_block, source_tag))
         pending_extinf = None
@@ -69,39 +112,52 @@ def parse_m3u_entries(path: Path, source_tag: str) -> list[tuple[str, str, str]]
 def key(url: str) -> str:
     """Ignore scheme/host case and default port; preserve path and query."""
     p = urlsplit(clean_stream_url(url))
+    scheme = p.scheme.lower()
     host = p.netloc.lower()
-    host = host.removesuffix(":80" if p.scheme.lower() == "http" else ":443")
-    return urlunsplit((p.scheme.lower(), host, p.path, p.query, ""))
+    if scheme == "http" and host.endswith(":80"):
+        host = host[:-3]
+    elif scheme == "https" and host.endswith(":443"):
+        host = host[:-4]
+    return urlunsplit((scheme, host, p.path, p.query, ""))
 
 
-def headers_for(meta: list[str], url: str) -> dict[str, str]:
+def headers_for(meta: list[str], raw_url: str) -> dict[str, str]:
     h = {"User-Agent": UA}
-    names = {
-        "user-agent": "User-Agent",
-        "referrer": "Referer",
-        "referer": "Referer",
-        "origin": "Origin",
-    }
-    pairs = [m.split(":", 1)[1] for m in meta if m.startswith("#EXTVLCOPT:http-")]
-    pairs = [p.removeprefix("http-") for p in pairs] + url.split("|")[1:]
-    for part in "&".join(pairs).split("&"):
-        k, _, v = part.partition("=")
-        if k.lower() in names and v:
-            h[names[k.lower()]] = v
+    for m in meta:
+        if m.startswith("#EXTVLCOPT:"):
+            spec = m.split(":", 1)[1].strip()
+            h.update(_parse_kv_headers(spec))
+    if "|" in raw_url:
+        h.update(_parse_kv_headers(raw_url.split("|", 1)[1]))
     return h
 
 
-def fetch(url: str, headers: dict[str, str], timeout: float) -> tuple[str, bytes]:
-    host = urlsplit(url).hostname
-    for info in socket.getaddrinfo(host, None):
-        if not ipaddress.ip_address(info[4][0]).is_global:
-            raise ValueError("private address")
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        first = r.read(4096)
-        if first.lstrip().startswith(b"#EXTM3U"):
-            first += r.read(1_000_000)
-        return r.geturl(), first
+def fetch(url: str, headers: dict[str, str], timeout: float, max_redirects: int = 4) -> tuple[str, bytes]:
+    current_url = clean_stream_url(url)
+    opener = urllib.request.build_opener(_NoRedirectHandler())
+
+    for _ in range(max_redirects + 1):
+        scheme = urlsplit(current_url).scheme.lower()
+        if scheme not in ("http", "https"):
+            raise ValueError(f"Unsupported URL scheme: {scheme}")
+        req = urllib.request.Request(current_url, headers=headers)
+        try:
+            with opener.open(req, timeout=timeout) as r:
+                first = r.read(4096)
+                if first.lstrip().startswith(b"#EXTM3U"):
+                    first += r.read(250_000)
+                return r.geturl(), first
+        except urllib.error.HTTPError as err:
+            if err.code in (301, 302, 303, 307, 308):
+                location = err.headers.get("Location")
+                err.close()
+                if not location:
+                    raise
+                current_url = urljoin(current_url, location.strip())
+                continue
+            err.close()
+            raise
+    raise ValueError("Too many redirects")
 
 
 def alive(item: tuple[list[str], str], timeout: float = 6) -> bool:
@@ -114,9 +170,9 @@ def alive(item: tuple[list[str], str], timeout: float = 6) -> bool:
             if not head.startswith(b"#extm3u"):
                 return bool(head) and not head.startswith((b"<!doctype", b"<html", b"{"))
             uris = [
-                l.strip()
-                for l in body.decode(errors="ignore").splitlines()
-                if l.strip() and not l.startswith("#")
+                line.strip()
+                for line in body.decode("utf-8", errors="ignore").splitlines()
+                if line.strip() and not line.startswith("#")
             ]
             if not uris:
                 return False
@@ -130,7 +186,7 @@ def alive(item: tuple[list[str], str], timeout: float = 6) -> bool:
 
 def write_atomic(target: Path, content: str) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
-    tmp = target.with_suffix(target.suffix + ".tmp")
+    tmp = target.with_name(f".{target.name}.{time.time_ns()}.tmp")
     tmp.write_text(content, encoding="utf-8")
     tmp.replace(target)
 
@@ -142,16 +198,18 @@ def save_channels(path: str, items: list[dict]) -> None:
     lines = ["#EXTM3U"]
     for it in items:
         cleaned = clean_stream_url(it.get("url") or "")
-        if not cleaned:
+        if not cleaned.lower().startswith(("http://", "https://")):
             continue
-        lines.append(
-            f'#EXTINF:-1 group-title="{it.get("group") or "Unsorted"}",{it.get("name") or "Unknown"}'
-        )
+        group = (it.get("group") or "Unsorted").replace('"', "'")
+        name = (it.get("name") or "Unknown").replace("\r", " ").replace("\n", " ").strip()
+        lines.append(f'#EXTINF:-1 group-title="{group}",{name}')
         for field, opt in (("referer", "http-referrer"), ("user_agent", "http-user-agent")):
-            if it.get(field):
-                lines.append(f"#EXTVLCOPT:{opt}={it[field]}")
+            val = (it.get(field) or "").strip()
+            if val:
+                lines.append(f"#EXTVLCOPT:{opt}={val}")
         lines.append(cleaned)
-    write_atomic(Path(path), "\n".join(lines) + "\n")
+    if len(lines) > 1:
+        write_atomic(Path(path), "\n".join(lines) + "\n")
 
 
 def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]:
@@ -163,19 +221,23 @@ def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]
 
 def channel_key(name: str) -> str:
     """Normalize channel names by removing quality tags and brackets."""
-    name = re.sub(
+    cleaned = re.sub(
         r"\[.*?\]|\(.*?\)|\b(?:fhd|uhd|hd|sd|4k|\d{3,4}p)\b",
         " ",
-        name.lower(),
+        (name or "").lower(),
     )
-    return "".join(c for c in name if unicodedata.category(c)[0] in "LMN")
+    return "".join(c for c in cleaned if unicodedata.category(c)[0] in "LMN")
 
 
 def entry_name(block: str) -> str:
     """Return clean channel name or empty string if generic/domain-only."""
-    meta, url = block.split("\n")[0], block.split("\n")[-1]
-    name = re.sub(r'="[^"]*"', "", meta).partition(",")[2].strip()
-    if name.lower() == "unknown" or (urlsplit(url).netloc and urlsplit(url).netloc in name):
+    parts = block.split("\n")
+    meta = parts[0]
+    url = parts[-1]
+    cleaned_meta = ATTR_RE.sub("", meta)
+    name = cleaned_meta.partition(",")[2].strip()
+    host = (urlsplit(clean_stream_url(url)).hostname or "").lower()
+    if not name or name.lower() == "unknown" or (host and host in name.lower()):
         return ""
     return name
 
@@ -183,30 +245,31 @@ def entry_name(block: str) -> str:
 def custom_names(path: Path = Path("custom_channels.txt")) -> list[str]:
     if not path.exists():
         return []
-    lines = [l.strip() for l in path.read_text(encoding="utf-8", errors="ignore").splitlines()]
-    return [l.split("|")[0].strip() for l in lines if l and not l.startswith("#")]
+    lines = [line.strip() for line in path.read_text(encoding="utf-8", errors="ignore").splitlines()]
+    return [line.split("|", 1)[0].strip() for line in lines if line and not line.startswith("#")]
 
 
 def check_and_export(blocks: list[str], args) -> None:
-    wanted = [channel_key(n) for n in custom_names()]
-    # Prioritize custom channels first so they are not skipped if time runs out
-    blocks = sorted(blocks, key=lambda b: channel_key(entry_name(b)) not in wanted)
-    deadline = time.time() + args.max_minutes * 60
+    wanted = [channel_key(n) for n in custom_names() if channel_key(n)]
+    wanted_set = set(wanted)
+    blocks = sorted(blocks, key=lambda b: channel_key(entry_name(b)) not in wanted_set)
+    deadline = time.monotonic() + max(0.0, args.max_minutes) * 60.0
 
     def check(block: str):
-        if time.time() >= deadline:
+        if time.monotonic() >= deadline:
             return None
         lines = block.split("\n")
-        start = time.time()
-        return time.time() - start if alive((lines[:-1], lines[-1])) else False
+        start = time.monotonic()
+        return (time.monotonic() - start) if alive((lines[:-1], lines[-1])) else False
 
-    with ThreadPoolExecutor(args.workers) as pool:
+    workers = max(1, min(args.workers, 64))
+    with ThreadPoolExecutor(workers) as pool:
         results = list(pool.map(check, blocks))
+
     active = [(b, t) for b, t in zip(blocks, results) if t is not None and t is not False]
-    print(
-        f"[CHECK] active={len(active)} dead={sum(r is False for r in results)} "
-        f"unchecked={results.count(None)}"
-    )
+    dead_count = sum(r is False for r in results)
+    unchecked_count = results.count(None)
+    print(f"[CHECK] active={len(active)} dead={dead_count} unchecked={unchecked_count}")
     if not active:
         print("[CHECK] No active links found; keeping previous files.")
         return
@@ -217,7 +280,7 @@ def check_and_export(blocks: list[str], args) -> None:
 
     save(args.checked, [b for b, _ in active])
     best: dict[str, str] = {}
-    for block, _ in sorted(active, key=lambda x: x[1]):  # fastest link first
+    for block, _ in sorted(active, key=lambda x: x[1]):
         k = channel_key(entry_name(block))
         if k:
             best.setdefault(k, block)
@@ -236,7 +299,7 @@ def main() -> int:
     )
     parser.add_argument("--min-entries", type=int, default=1)
     parser.add_argument("--no-check", action="store_true")
-    parser.add_argument("--workers", type=int, default=100)
+    parser.add_argument("--workers", type=int, default=32)
     parser.add_argument("--max-minutes", type=float, default=90)
     args = parser.parse_args()
     individual = build_individual()
@@ -260,11 +323,14 @@ def main() -> int:
         items = parse_m3u_entries(path, tag)
         added = 0
         for url, meta, _ in items:
-            url = clean_stream_url(url)
-            if not url.startswith(("http://", "https://")) or key(url) in seen_urls:
+            cleaned = clean_stream_url(url)
+            if not cleaned.lower().startswith(("http://", "https://")):
                 continue
-            seen_urls.add(key(url))
-            merged_blocks.append(f"{meta}\n{url}")
+            u_key = key(cleaned)
+            if u_key in seen_urls:
+                continue
+            seen_urls.add(u_key)
+            merged_blocks.append(f"{meta}\n{cleaned}")
             added += 1
         counts[tag] = added
         print(f"[MERGE] {tag}: {added} unique entries from {path}")
