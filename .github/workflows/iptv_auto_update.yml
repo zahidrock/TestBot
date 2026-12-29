@@ -147,8 +147,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |-
-          if [ -f scripts/ci_guards.py ]; then
-            python scripts/ci_guards.py check-rate-limit --min-core 25 --min-search 5
+          if [ -f sources/ci_guards.py ]; then
+            python sources/ci_guards.py check-rate-limit --min-core 25 --min-search 5
           fi
           echo "intensity=high" >> "$GITHUB_OUTPUT"
 
@@ -190,8 +190,8 @@ jobs:
       - name: Commit and push discovery outputs
         run: |-
           set -euo pipefail
-          if [ -f scripts/ci_guards.py ]; then
-            python scripts/ci_guards.py safe-git-commit --message "chore: update discovery outputs [skip ci]"
+          if [ -f sources/ci_guards.py ]; then
+            python sources/ci_guards.py safe-git-commit --message "chore: update discovery outputs [skip ci]"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -278,7 +278,7 @@ jobs:
           JAGOBD_PLAYLIST_URL: ${{ secrets.JAGOBD_PLAYLIST_URL }}
 
       - name: Merge and check source playlists
-        run: python merge_source_playlists.py
+        run: python sources/merge_source_playlists.py
 
       - name: Commit and push
         run: |-
