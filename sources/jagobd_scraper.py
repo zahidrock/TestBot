@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import ast
+import base64
 import datetime
+import html
 import json
 import os
 import re
@@ -137,7 +139,7 @@ def get_categories() -> List[str]:
 
 def clean_stream_url(raw_url: str) -> str:
     """Remove trailing query auth tokens and pipe header suffixes."""
-    url = (raw_url or "").strip().replace("\\/", "/")
+    url = html.unescape((raw_url or "").strip()).replace("\\/", "/")
     if "|" in url:
         url = url.split("|", 1)[0].strip()
     url = re.sub(r"[?&]wmsAuthSign=[^&]*", "", url)
@@ -219,14 +221,14 @@ def get_channels_from_category(session: requests.Session, cat_url: str) -> Tuple
                 a_tags = li.select("a[href]")
                 if not a_tags:
                     continue
-                href = a_tags[-1].get("href", "").strip()
+                href = html.unescape(a_tags[-1].get("href", "")).strip()
                 if not is_valid_channel_url(href):
                     continue
                 name = (a_tags[-1].get("title") or a_tags[-1].get_text(strip=True) or "").strip()
                 img = li.select_one("img")
                 logo = ""
                 if img:
-                    logo = (img.get("src") or img.get("data-src") or "").strip()
+                    logo = html.unescape((img.get("src") or img.get("data-src") or "")).strip()
                     if not name:
                         name = (img.get("alt") or "").strip()
                     if logo and not logo.startswith("http"):
@@ -236,7 +238,7 @@ def get_channels_from_category(session: requests.Session, cat_url: str) -> Tuple
 
         if not channels:
             for a in soup.find_all("a", href=True):
-                href = a["href"].strip()
+                href = html.unescape(a["href"]).strip()
                 if not is_valid_channel_url(href) or href in channels:
                     continue
                 title = (a.get("title") or a.get_text(strip=True) or "").strip()
@@ -245,7 +247,7 @@ def get_channels_from_category(session: requests.Session, cat_url: str) -> Tuple
                 if img:
                     if not title:
                         title = (img.get("alt") or "").strip()
-                    logo = (img.get("src") or img.get("data-src") or "").strip()
+                    logo = html.unescape((img.get("src") or img.get("data-src") or "")).strip()
                     if logo and not logo.startswith("http"):
                         logo = BASE + "/" + logo.lstrip("/")
                 if title:
@@ -419,16 +421,64 @@ def resolve_js_url(func_name: str, html_text: str, _depth: int = 0) -> str:
     return "".join(parts).replace("\\/", "/")
 
 
+def _unpack_js(p: str, a: int, c: int, k: List[str]) -> str:
+    def _base(num: int, radix: int) -> str:
+        chars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        if num == 0:
+            return "0"
+        out = []
+        while num:
+            out.append(chars[num % radix])
+            num //= radix
+        return "".join(reversed(out))
+
+    mapping: Dict[str, str] = {}
+    for i in range(c - 1, -1, -1):
+        token = k[i] if i < len(k) and k[i] else _base(i, a)
+        mapping[_base(i, a)] = token
+
+    return re.sub(r"\b\w+\b", lambda m: mapping.get(m.group(0), m.group(0)), p)
+
+
+def _try_unpack_eval(text: str) -> str:
+    m = re.search(
+        r"eval\(function\(p,a,c,k,e,[dr]\)\{[\s\S]*?\}\(\s*'([\s\S]*?)',\s*(\d+),\s*(\d+),\s*'([\s\S]*?)'\.split\('\|'\)",
+        text,
+    )
+    if not m:
+        return ""
+    p, a_s, c_s, k_s = m.group(1), m.group(2), m.group(3), m.group(4)
+    p = p.replace("\\'", "'").replace('\\"', '"').replace("\\\\", "\\")
+    try:
+        return _unpack_js(p, int(a_s), int(c_s), k_s.split("|"))
+    except Exception:
+        return ""
+
+
+def _decode_base64_streams(text: str) -> List[str]:
+    found: List[str] = []
+    for b64 in re.findall(r"atob\(\s*['\"]([A-Za-z0-9+/=]{16,})['\"]\s*\)", text):
+        try:
+            decoded = base64.b64decode(b64 + "==").decode("utf-8", errors="ignore")
+            for u in re.findall(r"https?://[^\s\"'<>\\\]]+", decoded):
+                found.append(clean_stream_url(u))
+        except Exception:
+            continue
+    return found
+
+
 def find_m3u8_direct(html_text: str) -> Optional[str]:
+    text = html.unescape(html_text or "").replace("\\/", "/")
     m = re.search(
         r"""(https?://[^\s"'<>\[\]\\]+\.m3u8(?:[^\s"'<>\[\]\\]*)?)""",
-        html_text,
+        text,
         re.IGNORECASE,
     )
     return clean_stream_url(m.group(1)) if m else None
 
 
 def find_embed_url(html_text: str) -> Optional[str]:
+    text = html.unescape(html_text or "")
     pats = [
         r"""<iframe[^>]+src\s*=\s*["']?\s*(https?://[^"'>\s]*embed\.php[^"'>\s]*)""",
         r"""<iframe[^>]+src\s*=\s*["']?\s*(//[^"'>\s]*embed\.php[^"'>\s]*)""",
@@ -437,9 +487,9 @@ def find_embed_url(html_text: str) -> Optional[str]:
         r"""<iframe[^>]+src\s*=\s*(https?://[^"'>\s]+)""",
     ]
     for pat in pats:
-        m = re.search(pat, html_text, re.IGNORECASE)
+        m = re.search(pat, text, re.IGNORECASE)
         if m:
-            src = m.group(1).strip()
+            src = html.unescape(m.group(1)).strip()
             if "radio.php" in src.lower():
                 continue
             if src.startswith("//"):
@@ -451,32 +501,39 @@ def find_embed_url(html_text: str) -> Optional[str]:
 
 
 def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
-    direct = find_m3u8_direct(embed_html)
+    unpacked = _try_unpack_eval(embed_html)
+    combined = f"{embed_html}\n{unpacked}" if unpacked else embed_html
+
+    direct = find_m3u8_direct(combined)
     if direct:
-        return direct, "direct_in_embed"
+        return direct, "direct_in_embed" + ("_unpacked" if unpacked else "")
+
+    for decoded_url in _decode_base64_streams(combined):
+        if _is_valid_http_url(decoded_url):
+            return decoded_url, "base64_atob"
 
     for keyword in ["src", "file", "source", "url", "stream"]:
-        m = re.search(rf"""{keyword}\s*:\s*([a-zA-Z_$][\w$]*)\s*\(\s*\)""", embed_html, re.IGNORECASE)
+        m = re.search(rf"""{keyword}\s*:\s*([a-zA-Z_$][\w$]*)\s*\(\s*\)""", combined, re.IGNORECASE)
         if m:
             fn = m.group(1)
-            resolved = clean_stream_url(resolve_js_url(fn, embed_html))
+            resolved = clean_stream_url(resolve_js_url(fn, combined))
             if resolved.startswith("http"):
                 return resolved, f"js_func:{fn}"
 
     m = re.search(
         r"""sources\s*:\s*\[\s*\{[^}]*?src\s*:\s*([a-zA-Z_$][\w$]*)\s*\(\s*\)""",
-        embed_html,
+        combined,
         re.IGNORECASE | re.DOTALL,
     )
     if m:
-        resolved = clean_stream_url(resolve_js_url(m.group(1), embed_html))
+        resolved = clean_stream_url(resolve_js_url(m.group(1), combined))
         if resolved.startswith("http"):
             return resolved, f"js_func_sources:{m.group(1)}"
 
-    all_funcs = re.findall(r"""function\s+([a-zA-Z_$][\w$]*)\s*\(\s*\)\s*\{""", embed_html)
+    all_funcs = re.findall(r"""function\s+([a-zA-Z_$][\w$]*)\s*\(\s*\)\s*\{""", combined)
     for fn in all_funcs:
         try:
-            resolved = clean_stream_url(resolve_js_url(fn, embed_html))
+            resolved = clean_stream_url(resolve_js_url(fn, combined))
             if resolved.startswith("http") and len(resolved) > 15 and any(
                 x in resolved.lower() for x in [".m3u8", "stream", "live", "hls", "manifest", "play"]
             ):
@@ -484,7 +541,7 @@ def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
         except Exception:
             continue
 
-    m = re.search(r"""hls\.loadSource\s*\(\s*['"]([^'"]+)['"]""", embed_html, re.I)
+    m = re.search(r"""hls\.loadSource\s*\(\s*['"]([^'"]+)['"]""", combined, re.I)
     if m:
         return clean_stream_url(m.group(1)), "hls_load_source"
 
@@ -493,8 +550,9 @@ def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
         r"""file\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
         r"""src\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
         r"""source\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]""",
+        r"""["'](?:url|file|src|hls|manifest|stream)["']\s*:\s*["'](https?://[^"']+(?:\.m3u8|m3u8|playlist)[^"']*)["']""",
     ]:
-        m = re.search(pat, embed_html, re.I)
+        m = re.search(pat, combined, re.I)
         if m and m.group(1).startswith("http"):
             return clean_stream_url(m.group(1)), "config_pattern"
 
@@ -513,6 +571,7 @@ def extract_stream(channel: Dict) -> Dict:
         "method": None,
         "error": None,
         "iframe_count": 0,
+        "embed_snippet": None,
     }
     if is_skip_url(url):
         result["status"] = "skipped_radio_news"
@@ -567,6 +626,8 @@ def extract_stream(channel: Dict) -> Dict:
         result["status"] = "embed_error"
         result["error"] = "embed_fetch_failed_after_retries"
         return result
+
+    result["embed_snippet"] = re.sub(r"\s+", " ", embed_html)[:300]
 
     stream_url, method = resolve_embed_html(embed_html)
     if stream_url:
