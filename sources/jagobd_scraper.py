@@ -521,6 +521,15 @@ def resolve_embed_html(embed_html: str) -> Tuple[Optional[str], str]:
         if _is_valid_http_url(decoded_url):
             return decoded_url, "base64_atob"
 
+    for m in re.findall(
+        r"""data-(?:src|stream|hls|url|file|source|playlist)\s*=\s*["']([^"']+)["']""",
+        combined,
+        re.I,
+    ):
+        cand = clean_stream_url(m)
+        if _is_valid_http_url(cand):
+            return cand, "data_attr"
+
     for keyword in ["src", "file", "source", "url", "stream"]:
         m = re.search(rf"""{keyword}\s*:\s*([a-zA-Z_$][\w$]*)\s*\(\s*\)""", combined, re.IGNORECASE)
         if m:
@@ -582,6 +591,7 @@ def extract_stream(channel: Dict) -> Dict:
         "iframe_count": 0,
         "embed_snippet": None,
         "embed_scripts": [],
+        "inline_script_hints": [],
     }
     if is_skip_url(url):
         result["status"] = "skipped_radio_news"
@@ -641,6 +651,9 @@ def extract_stream(channel: Dict) -> Dict:
     script_srcs = extract_script_srcs(embed_html, embed_url)
     result["embed_scripts"] = script_srcs[:8]
 
+    inline_blocks = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", embed_html, re.I)
+    result["inline_script_hints"] = [re.sub(r"\s+", " ", b).strip()[:200] for b in inline_blocks[:3] if b.strip()]
+
     stream_url, method = resolve_embed_html(embed_html)
     if stream_url:
         result.update(
@@ -651,7 +664,7 @@ def extract_stream(channel: Dict) -> Dict:
         )
         return result
 
-    for js_url in script_srcs[:5]:
+    for js_url in script_srcs[:6]:
         try:
             js_text = fetch(session, js_url, referer=embed_url)
             stream_url, method = resolve_embed_html(js_text)
