@@ -198,7 +198,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           for f in \
-            discovered_imported.m3u \
+            playlists/source_discovery.m3u \
             cloudfront_discovery/cloudfront_channels.m3u \
             cloudfront_discovery/cloudfront_stats.json; do
             if [ -f "$f" ]; then
