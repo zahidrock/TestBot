@@ -15,7 +15,7 @@ Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.2 - Regi
     7. SQLite Self-Learning Store (`data/discovery_learning.db`) scoring domains & sources
 - Strictly blocks HTML responses, validates `Content-Type` and M3U/stream URLs,
   maintains a persistent bad/HTML URL blocklist (`bad_stream_urls.json`), and
-  sanitizes `discovered_imported.m3u` before writing.
+  sanitizes `playlists/source_discovery.m3u` before writing.
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ MINED_PATTERNS_JSON = Path(os.getenv("MINED_PATTERNS_JSON", "data/mined_scraper_
 SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "data/source_history.json"))
 DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "data/domain_headers.json"))
 BAD_URLS_JSON = Path(os.getenv("BAD_STREAM_URLS_JSON", "bad_stream_urls.json"))
-IMPORTED_PLAYLIST_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "discovered_imported.m3u"))
+IMPORTED_PLAYLIST_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "playlists/source_discovery.m3u"))
 DISCOVERY_DB_PATH = Path(os.getenv("DISCOVERY_DB_PATH", "data/discovery_learning.db"))
 SOURCES_REGISTRY_JSON = Path(os.getenv("SOURCES_REGISTRY_JSON", "config/sources_registry.json"))
 
@@ -2299,7 +2299,7 @@ def update_readme_stats(
         f"- **Direct Streams:** {direct_cnt}",
         f"- **JSON API Streams:** {json_api_cnt}",
         f"- **API Routes:** {api_routes_cnt}",
-        f"- **Imported M3U Entries (`discovered_imported.m3u`):** {m3u_entries_cnt}",
+        f"- **Imported M3U Entries (`playlists/source_discovery.m3u`):** {m3u_entries_cnt}",
         README_STATS_END,
     ]
     stats_block = nl.join(block_lines)
