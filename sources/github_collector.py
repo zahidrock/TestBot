@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Collect channels from active public IPTV playlists on GitHub -> playlists/github.m3u
+"""Collect channels from public IPTV lists.
+
+  fixed iptv-org / Free-TV lists         -> playlists/public.m3u  (no size cap)
+  active IPTV playlists found on GitHub  -> playlists/github.m3u
 
 "Active" means: the repo was pushed recently AND at least one sampled stream answers.
 Every stream is checked again by merge_source_playlists.py.
@@ -10,6 +13,7 @@ import datetime
 import ipaddress
 import json
 import os
+import re
 import socket
 import tempfile
 import time
@@ -20,11 +24,22 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from merge_source_playlists import (
-    alive, channel_key, custom_names, entry_name, key, parse_m3u_entries, write_atomic,
+    alive, channel_key, custom_names, entry_name, key, parse_m3u_entries, save_channels,
+    write_atomic,
 )
 
 OUTPUT = Path("playlists/github.m3u")
 STATE = Path("data/github_playlists.json")
+PUBLIC_OUTPUT = Path("playlists/public.m3u")
+
+# Add a new fixed M3U source here, one URL per line.
+PUBLIC_M3U = [
+    "https://iptv-org.github.io/iptv/index.m3u",
+    "https://iptv-org.github.io/iptv/countries/bd.m3u",
+    "https://iptv-org.github.io/iptv/countries/in.m3u",
+    "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+]
+PUBLIC_JSON = "https://iptv-org.github.io/api/streams.json"
 
 QUERIES = [
     "iptv in:name,description", "topic:iptv", "topic:m3u", "m3u playlist in:name,description",
@@ -140,6 +155,64 @@ def load_playlist(raw_url: str) -> list[tuple[str, str, str]]:
         return parse_m3u_entries(path, "GitHub")
 
 
+def fetch_bytes(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read(25_000_000)
+
+
+def public_m3u_items(url: str) -> list[dict]:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "list.m3u"
+        path.write_bytes(fetch_bytes(url))
+        entries = parse_m3u_entries(path, "Unsorted")
+    items = []
+    for stream_url, meta, _ in entries:
+        lines = meta.split("\n")
+        group = re.search(r'group-title="([^"]*)"', lines[0])
+        title = re.sub(r'[\w-]+="[^"]*"', "", lines[0]).partition(",")[2].strip()
+        opts = dict(
+            line.split(":", 1)[1].split("=", 1)
+            for line in lines[1:] if line.startswith("#EXTVLCOPT:") and "=" in line
+        )
+        items.append({
+            "url": stream_url,
+            "name": title or "Channel",
+            "group": group.group(1) if group else "Unsorted",
+            "referer": opts.get("http-referrer", ""),
+            "user_agent": opts.get("http-user-agent", ""),
+        })
+    return items
+
+
+def public_json_items(url: str) -> list[dict]:
+    return [
+        {
+            "url": str(rec.get("url") or ""),
+            "name": str(rec.get("title") or rec.get("channel") or "Channel"),
+            "group": "Unsorted",
+            "referer": str(rec.get("referrer") or ""),
+            "user_agent": str(rec.get("user_agent") or ""),
+        }
+        for rec in json.loads(fetch_bytes(url)) if isinstance(rec, dict)
+    ]
+
+
+def collect_public() -> None:
+    unique: dict[str, dict] = {}
+    for parse, url in [(public_m3u_items, u) for u in PUBLIC_M3U] + [(public_json_items, PUBLIC_JSON)]:
+        try:
+            items = parse(url)
+        except Exception as exc:
+            print(f"[PUBLIC] {url}: failed ({type(exc).__name__})")
+            continue
+        print(f"[PUBLIC] {url}: {len(items)}")
+        for item in items:
+            unique.setdefault(item["url"], item)
+    save_channels(str(PUBLIC_OUTPUT), list(unique.values()))  # keeps the old file if empty
+    print(f"[PUBLIC] public.m3u: {len(unique)}")
+
+
 def has_live_stream(entries: list[tuple[str, str, str]]) -> bool:
     step = max(1, len(entries) // SAMPLE)
     for url, meta, _ in entries[::step][:SAMPLE]:
@@ -150,6 +223,7 @@ def has_live_stream(entries: list[tuple[str, str, str]]) -> bool:
 
 def main() -> int:
     deadline = time.monotonic() + TIME_BUDGET
+    collect_public()
     try:
         state = json.loads(STATE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
