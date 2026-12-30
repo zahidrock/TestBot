@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ENGINE: {"output": "playlists/aynaott.m3u", "priority": 10, "timeout": 10}
 """AynaOTT scraper -> playlists/aynaott.m3u (standalone, no auto_update dependency)"""
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ from concurrent.futures import TimeoutError as FuturesTimeoutError
 from typing import Any, Dict, List, Optional, Set, Tuple
 from urllib.parse import urlparse
 
-from merge_source_playlists import save_channels
+from engine import save_channels
 
 AYNAOTT_ENABLED = os.getenv("AYNAOTT_ENABLED", "true").lower() in ("1", "true", "yes", "on")
 AYNAOTT_BASE_URL = os.getenv("AYNAOTT_BASE_URL", "https://web.aynaott.com").rstrip("/")
