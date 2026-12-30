@@ -260,11 +260,6 @@ jobs:
           fi
           python -m pip install requests beautifulsoup4 urllib3
 
-      - name: Collect public sources
-        continue-on-error: true
-        timeout-minutes: 10
-        run: python sources/public_sources.py
-
       - name: Run AynaOTT scraper
         continue-on-error: true
         timeout-minutes: 10
@@ -277,7 +272,7 @@ jobs:
         env:
           JAGOBD_PLAYLIST_URL: ${{ secrets.JAGOBD_PLAYLIST_URL }}
 
-      - name: Collect active GitHub playlists
+      - name: Collect public and GitHub playlists
         continue-on-error: true
         timeout-minutes: 18
         env:
