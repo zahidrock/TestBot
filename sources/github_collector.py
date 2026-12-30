@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ENGINE: {"output": "playlists/github.m3u", "priority": 40, "timeout": 18, "data": ["data/github_playlists.json"]}
 """Collect channels from public IPTV lists.
 
   fixed iptv-org / Free-TV lists  (no size cap)
@@ -6,7 +7,7 @@
   both -> playlists/github.m3u
 
 "Active" means: the repo was pushed recently AND at least one sampled stream answers.
-Every stream is checked again by merge_source_playlists.py.
+Every stream is checked again by engine.py.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from merge_source_playlists import (
+from engine import (
     alive, channel_key, custom_names, entry_name, key, parse_m3u_entries, save_channels,
     write_atomic,
 )
