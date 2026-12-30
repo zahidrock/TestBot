@@ -215,7 +215,7 @@ def save_channels(path: str, items: list[dict]) -> None:
 def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]:
     """Build individual M3U files for active collectors only."""
     folder.mkdir(exist_ok=True)
-    names = ["public", "aynaott", "jagobd", "cdn_discovery", "source_discovery"]
+    names = ["aynaott", "jagobd", "public", "cdn_discovery", "source_discovery"]
     return [(n, folder / f"{n}.m3u") for n in names]
 
 
@@ -247,6 +247,25 @@ def custom_names(path: Path = Path("custom_channels.txt")) -> list[str]:
         return []
     lines = [line.strip() for line in path.read_text(encoding="utf-8", errors="ignore").splitlines()]
     return [line.split("|", 1)[0].strip() for line in lines if line and not line.startswith("#")]
+
+
+def custom_source_rank(folder: Path = Path("playlists")):
+    """Source priority for custom channels: AynaOTT, gpcdn.net, JagoBD, then the rest."""
+    def urls(name: str) -> set[str]:
+        return {key(u) for u, _, _ in parse_m3u_entries(folder / f"{name}.m3u", name)}
+
+    aynaott, jagobd = urls("aynaott"), urls("jagobd")
+
+    def rank(block: str) -> int:
+        url = block.split("\n")[-1]
+        host = (urlsplit(url).hostname or "").lower()
+        if key(url) in aynaott:
+            return 0
+        if host == "gpcdn.net" or host.endswith(".gpcdn.net"):
+            return 1
+        return 2 if key(url) in jagobd else 3
+
+    return rank
 
 
 def check_and_export(blocks: list[str], args) -> None:
@@ -285,7 +304,20 @@ def check_and_export(blocks: list[str], args) -> None:
         if k:
             best.setdefault(k, block)
     save("clean_playlist.m3u", sorted(best.values(), key=lambda b: entry_name(b).lower()))
-    save("custom_playlist.m3u", [best[k] for k in dict.fromkeys(wanted) if k in best])
+    # Custom channels first, in custom_channels.txt order; then the rest of the clean list.
+    # Per custom channel: best source first, then the fastest link within that source.
+    rank = custom_source_rank()
+    preferred: dict[str, str] = {}
+    for block, _ in sorted(active, key=lambda x: (rank(x[0]), x[1])):
+        k = channel_key(entry_name(block))
+        if k in wanted_set:
+            preferred.setdefault(k, block)
+    top = [preferred[k] for k in dict.fromkeys(wanted) if k in preferred]
+    rest = sorted(
+        (b for k, b in best.items() if k not in wanted_set),
+        key=lambda b: entry_name(b).lower(),
+    )
+    save("custom_playlist.m3u", top + rest)
 
 
 def main() -> int:
