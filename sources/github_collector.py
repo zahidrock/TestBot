@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Collect channels from public IPTV lists.
 
-  fixed iptv-org / Free-TV lists         -> playlists/public.m3u  (no size cap)
-  active IPTV playlists found on GitHub  -> playlists/github.m3u
+  fixed iptv-org / Free-TV lists  (no size cap)
+  active IPTV playlists found on GitHub  (capped)
+  both -> playlists/github.m3u
 
 "Active" means: the repo was pushed recently AND at least one sampled stream answers.
 Every stream is checked again by merge_source_playlists.py.
@@ -30,7 +31,6 @@ from merge_source_playlists import (
 
 OUTPUT = Path("playlists/github.m3u")
 STATE = Path("data/github_playlists.json")
-PUBLIC_OUTPUT = Path("playlists/public.m3u")
 
 # Add a new fixed M3U source here, one URL per line.
 PUBLIC_M3U = [
@@ -198,7 +198,7 @@ def public_json_items(url: str) -> list[dict]:
     ]
 
 
-def collect_public() -> None:
+def collect_public() -> list[str]:
     unique: dict[str, dict] = {}
     for parse, url in [(public_m3u_items, u) for u in PUBLIC_M3U] + [(public_json_items, PUBLIC_JSON)]:
         try:
@@ -209,8 +209,11 @@ def collect_public() -> None:
         print(f"[PUBLIC] {url}: {len(items)}")
         for item in items:
             unique.setdefault(item["url"], item)
-    save_channels(str(PUBLIC_OUTPUT), list(unique.values()))  # keeps the old file if empty
-    print(f"[PUBLIC] public.m3u: {len(unique)}")
+    print(f"[PUBLIC] unique: {len(unique)}")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "public.m3u"
+        save_channels(str(path), list(unique.values()))
+        return [f"{meta}\n{url}" for url, meta, _ in parse_m3u_entries(path, "Unsorted")]
 
 
 def has_live_stream(entries: list[tuple[str, str, str]]) -> bool:
@@ -223,7 +226,7 @@ def has_live_stream(entries: list[tuple[str, str, str]]) -> bool:
 
 def main() -> int:
     deadline = time.monotonic() + TIME_BUDGET
-    collect_public()
+    public = collect_public()
     try:
         state = json.loads(STATE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -269,8 +272,23 @@ def main() -> int:
     active_count = sum(bool(r) for r in results)
     print(f"[GITHUB] repos={len(state)} playlists={len(jobs)} active={active_count} "
           f"unique={len(unique)} saved={len(blocks)}")
-    if blocks:
-        write_atomic(OUTPUT, "\n".join(["#EXTM3U", *blocks]) + "\n")
+    # One playlist: fixed public lists first, then what the GitHub search found.
+    combined = public + blocks
+    if (not public or not blocks) and OUTPUT.exists():
+        # One part came back empty: keep last run's entries so it does not vanish.
+        previous = parse_m3u_entries(OUTPUT, "GitHub")
+        combined += [f"{meta}\n{url}" for url, meta, _ in previous]
+    merged: dict[str, str] = {}
+    for block in combined:
+        merged.setdefault(key(block.split("\n")[-1]), block)
+    final = list(merged.values())
+    if not public:
+        final = final[:len(blocks) + 30000]  # bound growth while the public lists are down
+    elif not blocks:
+        final = final[:len(public) + MAX_ENTRIES]
+    print(f"[GITHUB] github.m3u: {len(final)}")
+    if final:
+        write_atomic(OUTPUT, "\n".join(["#EXTM3U", *final]) + "\n")
     return 0
 
 
