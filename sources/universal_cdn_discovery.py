@@ -36,6 +36,7 @@ from urllib.parse import quote, urljoin, urlparse
 
 try:
     import requests
+    import urllib3
 except ImportError:
     print("Missing dependency. Install with: python -m pip install requests")
     raise SystemExit(2)
@@ -332,7 +333,44 @@ def extract_first_child_url(manifest_text, base_url):
     return ""
 
 
-def _fetch_safe_redirects(session, url, headers, timeout, verify_ssl, max_redirects=MAX_REDIRECTS):
+def _read_limited(response, max_bytes, deadline, partial_ok):
+    """Buffer at most max_bytes of a streamed body, so endless live streams cannot hang."""
+    def chunks():
+        read1 = getattr(response.raw, "read1", None)
+        if read1 is None:  # urllib3 < 2
+            yield from response.iter_content(chunk_size=4096)
+            return
+        # read1 returns as soon as any data arrives, so a trickling server
+        # cannot keep us away from the deadline check.
+        try:
+            while True:
+                chunk = read1(4096, decode_content=True)
+                if not chunk:
+                    return
+                yield chunk
+        except (urllib3.exceptions.HTTPError, OSError) as exc:
+            raise requests.ConnectionError(exc) from exc
+
+    body = bytearray()
+    try:
+        for chunk in chunks():
+            body.extend(chunk)
+            if len(body) >= max_bytes:
+                break
+            if time.monotonic() >= deadline:
+                if partial_ok:
+                    break
+                raise requests.Timeout("Response body exceeded total time limit.")
+    except requests.RequestException:
+        response.close()
+        raise
+    response._content = bytes(body[:max_bytes])
+    response._content_consumed = True
+    response.close()
+
+
+def _fetch_safe_redirects(session, url, headers, timeout, verify_ssl, max_redirects=MAX_REDIRECTS,
+                          max_bytes=None, partial_ok=False):
     """Fetch URL while validating every redirect target against the SSRF guard."""
     current_url = clean_url(url)
     if not current_url:
@@ -350,6 +388,7 @@ def _fetch_safe_redirects(session, url, headers, timeout, verify_ssl, max_redire
             timeout=timeout,
             verify=verify_ssl,
             allow_redirects=False,
+            stream=True,
         )
         if response.is_redirect or response.is_permanent_redirect:
             location = response.headers.get("Location", "")
@@ -359,6 +398,13 @@ def _fetch_safe_redirects(session, url, headers, timeout, verify_ssl, max_redire
                 raise ValueError("Redirected to unsafe or invalid URL.")
             current_url = next_url
             continue
+        # One byte over the cap lets callers' size checks still reject oversized files.
+        _read_limited(
+            response,
+            max_bytes or MAX_RESPONSE_BYTES + 1,
+            time.monotonic() + max(30, timeout * 3),
+            partial_ok,
+        )
         return response
 
     raise requests.TooManyRedirects(f"Exceeded {max_redirects} redirects.")
@@ -953,7 +999,8 @@ class Discovery:
         try:
             with requests.Session() as probe_session:
                 response = _fetch_safe_redirects(
-                    probe_session, url, headers, self.timeout, self.ssl
+                    probe_session, url, headers, self.timeout, self.ssl,
+                    max_bytes=65536, partial_ok=True,
                 )
                 with response:
                     final_host = (urlparse(response.url).hostname or "").lower()
@@ -995,6 +1042,8 @@ class Discovery:
                                             },
                                             min(self.timeout, 10),
                                             self.ssl,
+                                            max_bytes=16384,
+                                            partial_ok=True,
                                         )
                                         with child_resp:
                                             if child_resp.ok:
