@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Collect channels from active public IPTV playlists on GitHub -> playlists/github.m3u
+
+"Active" means: the repo was pushed recently AND at least one sampled stream answers.
+Every stream is checked again by merge_source_playlists.py.
+"""
+from __future__ import annotations
+
+import datetime
+import ipaddress
+import json
+import os
+import socket
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from merge_source_playlists import (
+    alive, channel_key, custom_names, entry_name, key, parse_m3u_entries, write_atomic,
+)
+
+OUTPUT = Path("playlists/github.m3u")
+STATE = Path("data/github_playlists.json")
+
+QUERIES = [
+    "iptv in:name,description", "topic:iptv", "topic:m3u", "m3u playlist in:name,description",
+    "m3u8 live tv in:name,description,readme", "bangla iptv", "bangladesh tv m3u",
+    "bengali iptv", "sports iptv m3u8", "hindi iptv m3u",
+]
+
+ACTIVE_DAYS = int(os.getenv("GITHUB_ACTIVE_DAYS", "30"))
+SEARCH_PAGES = int(os.getenv("GITHUB_SEARCH_PAGES", "3"))
+MAX_TREE_CALLS = int(os.getenv("GITHUB_MAX_TREE_CALLS", "300"))
+MAX_FILES_PER_REPO = int(os.getenv("GITHUB_MAX_FILES_PER_REPO", "20"))
+MAX_ENTRIES = int(os.getenv("GITHUB_MAX_ENTRIES", "10000"))
+TIME_BUDGET = float(os.getenv("GITHUB_TIME_BUDGET_SEC", "720"))
+MAX_FILE_BYTES = 8_000_000
+SAMPLE = 5
+
+
+class RateLimited(Exception):
+    pass
+
+
+def api(url: str) -> dict:
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "TestBot-IPTV"}
+    token = os.getenv("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as exc:
+        if exc.code in (403, 429):
+            raise RateLimited(url) from exc
+        raise
+
+
+def search_repos() -> dict[str, dict]:
+    since = (datetime.date.today() - datetime.timedelta(days=ACTIVE_DAYS)).isoformat()
+    found: dict[str, dict] = {}
+    pause = 2.5 if os.getenv("GITHUB_TOKEN") else 7.0  # search API is limited per minute
+    for query in QUERIES:
+        for page in range(1, SEARCH_PAGES + 1):
+            params = urllib.parse.urlencode({
+                "q": f"{query} pushed:>{since}", "sort": "updated", "per_page": 100, "page": page,
+            })
+            try:
+                items = api(f"https://api.github.com/search/repositories?{params}").get("items", [])
+            except RateLimited:
+                print("[GITHUB] search rate limit reached")
+                return found
+            except Exception as exc:
+                print(f"[GITHUB] search failed ({query}): {type(exc).__name__}")
+                break
+            for repo in items:
+                found[repo["full_name"]] = {
+                    "branch": repo.get("default_branch") or "main",
+                    "pushed_at": repo.get("pushed_at") or "",
+                }
+            time.sleep(pause)
+            if len(items) < 100:
+                break
+    return found
+
+
+def update_state(state: dict, found: dict[str, dict]) -> None:
+    """List playlist files, only for repos that are new or changed since the last run."""
+    calls = 0
+    for name, info in sorted(found.items(), key=lambda kv: kv[1]["pushed_at"], reverse=True):
+        old = state.get(name, {})
+        if old.get("pushed_at") == info["pushed_at"]:
+            continue
+        if calls >= MAX_TREE_CALLS:
+            break
+        calls += 1
+        branch = urllib.parse.quote(info["branch"], safe="")
+        try:
+            tree = api(f"https://api.github.com/repos/{name}/git/trees/{branch}?recursive=1")
+        except RateLimited:
+            print("[GITHUB] API rate limit reached; continuing with known repos")
+            break
+        except Exception:
+            continue
+        paths = [
+            item["path"] for item in tree.get("tree", [])
+            if item.get("type") == "blob"
+            and item.get("path", "").lower().endswith((".m3u", ".m3u8"))
+            and 0 < item.get("size", 0) <= MAX_FILE_BYTES
+        ][:MAX_FILES_PER_REPO]
+        files = old.get("files", {})
+        state[name] = {**info, "files": {p: files.get(p, {}) for p in paths}}
+    print(f"[GITHUB] listed files for {calls} new/changed repos")
+
+
+def is_public_url(url: str) -> bool:
+    try:
+        host = urllib.parse.urlsplit(url).hostname or ""
+        return all(
+            ipaddress.ip_address(i[4][0].split("%")[0]).is_global
+            for i in socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+        )
+    except (OSError, ValueError):
+        return False
+
+
+def load_playlist(raw_url: str) -> list[tuple[str, str, str]]:
+    req = urllib.request.Request(raw_url, headers={"User-Agent": "TestBot-IPTV"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = r.read(MAX_FILE_BYTES)
+    if b"#EXT-X-TARGETDURATION" in data or b"#EXT-X-STREAM-INF" in data:
+        return []  # a single HLS stream manifest, not a channel list
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "list.m3u"
+        path.write_bytes(data)
+        return parse_m3u_entries(path, "GitHub")
+
+
+def has_live_stream(entries: list[tuple[str, str, str]]) -> bool:
+    step = max(1, len(entries) // SAMPLE)
+    for url, meta, _ in entries[::step][:SAMPLE]:
+        if is_public_url(url) and alive((meta.split("\n"), url), timeout=5):
+            return True
+    return False
+
+
+def main() -> int:
+    deadline = time.monotonic() + TIME_BUDGET
+    try:
+        state = json.loads(STATE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        state = {}
+
+    update_state(state, search_repos())
+
+    cutoff = (datetime.date.today() - datetime.timedelta(days=ACTIVE_DAYS)).isoformat()
+    state = {n: r for n, r in state.items() if r.get("pushed_at", "") >= cutoff}
+    jobs = [(n, r, p) for n, r in state.items() for p in r.get("files", {})]
+    # Playlists that were active last time first, then never checked, then the oldest check.
+    jobs.sort(key=lambda j: (
+        not j[1]["files"][j[2]].get("active", False), j[1]["files"][j[2]].get("checked", 0),
+    ))
+
+    def process(job):
+        name, repo, path = job
+        if time.monotonic() >= deadline:
+            return []
+        raw = "https://raw.githubusercontent.com/{}/{}/{}".format(
+            name, urllib.parse.quote(repo["branch"]), urllib.parse.quote(path))
+        try:
+            entries = load_playlist(raw)
+            active = bool(entries) and has_live_stream(entries)
+        except Exception:
+            entries, active = [], False
+        repo["files"][path] = {"active": active, "checked": int(time.time()), "entries": len(entries)}
+        return entries if active else []
+
+    with ThreadPoolExecutor(16) as pool:
+        results = list(pool.map(process, jobs))
+
+    wanted = {channel_key(n) for n in custom_names()} - {""}
+    unique: dict[str, str] = {}
+    for entries in results:
+        for url, meta, _ in entries:
+            unique.setdefault(key(url), f"{meta}\n{url}")
+    # Custom channels go first so the size cap never drops them.
+    blocks = sorted(unique.values(), key=lambda b: channel_key(entry_name(b)) not in wanted)
+    blocks = blocks[:MAX_ENTRIES]
+
+    write_atomic(STATE, json.dumps(state, ensure_ascii=False, separators=(",", ":")))
+    active_count = sum(bool(r) for r in results)
+    print(f"[GITHUB] repos={len(state)} playlists={len(jobs)} active={active_count} "
+          f"unique={len(unique)} saved={len(blocks)}")
+    if blocks:
+        write_atomic(OUTPUT, "\n".join(["#EXTM3U", *blocks]) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
