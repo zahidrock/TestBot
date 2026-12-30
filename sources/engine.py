@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import functools
+import hashlib
 import io
 import json
 import os
@@ -38,6 +39,8 @@ ROOT = Path(__file__).resolve().parents[1]  # repo root
 HOST_PRIORITY = {"gpcdn.net": 20}  # host rule for custom channels (smaller = preferred)
 ENGINE_RE = re.compile(r"^# ENGINE: (\{.*\})\s*$", re.MULTILINE)
 BUILD_LIMIT_MIN = 105  # keep below the workflow job timeout (120)
+DEAD_CACHE = Path("data/dead_links.json")
+DEAD_RETRY_HOURS = 24  # a dead link is skipped this long, leaving time for new ones
 MAX_CHECK_MIN = 70
 
 
@@ -90,7 +93,7 @@ def commit(group: str) -> int:
             paths += [str(src["output"]), *src["data"]]
     if group == "build":
         paths += ["master_playlist.m3u", "clean_playlist.m3u", "custom_playlist.m3u",
-                  "playlists/checked_playlist.m3u"]
+                  "playlists/checked_playlist.m3u", str(DEAD_CACHE)]
     paths = [p for p in paths if Path(p).exists()]
 
     def git(*args: str) -> int:
@@ -535,24 +538,47 @@ def check_and_export(blocks: list[str], args) -> None:
                                            categorize(b) is None))
     deadline = time.monotonic() + max(0.0, args.max_minutes) * 60.0
 
+    try:
+        cache = json.loads(DEAD_CACHE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    now = int(time.time())
+    cache = {h: t for h, t in cache.items() if now - t < DEAD_RETRY_HOURS * 3600}
+
+    def link_id(block: str) -> str:
+        return hashlib.sha1(block.split("\n")[-1].encode()).hexdigest()[:16]
+
     def check(block: str):
+        # Custom channels are always rechecked; other recently dead links are skipped.
+        if link_id(block) in cache and channel_key(entry_name(block)) not in wanted_set:
+            return "skipped"
         if time.monotonic() >= deadline:
             return None
         lines = block.split("\n")
         start = time.monotonic()
         return (time.monotonic() - start) if alive((lines[:-1], lines[-1])) else False
 
-    workers = max(1, min(args.workers, 64))
+    workers = max(1, min(args.workers, 128))
     with ThreadPoolExecutor(workers) as pool:
         results = list(pool.map(check, blocks))
 
-    active = [(b, t) for b, t in zip(blocks, results) if t is not None and t is not False]
+    active = [(b, t) for b, t in zip(blocks, results) if isinstance(t, float)]
+    skipped = results.count("skipped")
     dead_count = sum(r is False for r in results)
     unchecked_count = results.count(None)
-    print(f"[CHECK] active={len(active)} dead={dead_count} unchecked={unchecked_count}")
+    print(f"[CHECK] active={len(active)} dead={dead_count} unchecked={unchecked_count} skipped_dead={skipped}")
     if not active:
         print("[CHECK] No active links found; keeping previous files.")
         return
+
+    # Do not remember failures from a run where almost everything failed (network trouble).
+    if len(active) >= 0.2 * (len(active) + dead_count):
+        for block, result in zip(blocks, results):
+            if result is False:
+                cache[link_id(block)] = now
+            elif isinstance(result, float):
+                cache.pop(link_id(block), None)
+        write_atomic(DEAD_CACHE, json.dumps(cache, separators=(",", ":")))
 
     def save(path: str | Path, items: list[str]) -> None:
         write_atomic(Path(path), "\n".join(["#EXTM3U", *items]) + "\n")
@@ -619,7 +645,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("master_playlist.m3u"))
     parser.add_argument("--checked", type=Path, default=Path("playlists/checked_playlist.m3u"))
     parser.add_argument("--no-check", action="store_true")
-    parser.add_argument("--workers", type=int, default=32)
+    parser.add_argument("--workers", type=int, default=64)
     parser.add_argument("--max-minutes", type=float, default=None)
     args = parser.parse_args()
     os.chdir(ROOT)
