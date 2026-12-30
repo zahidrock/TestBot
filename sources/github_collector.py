@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ENGINE: {"output": "playlists/github.m3u", "priority": 40, "timeout": 18, "data": ["data/github_playlists.json"]}
+# ENGINE: {"output": "playlists/github.m3u", "priority": 40, "timeout": 20, "data": ["data/github_playlists.json"]}
 """Collect channels from public IPTV lists.
 
   fixed iptv-org / Free-TV lists  (no size cap)
@@ -46,13 +46,14 @@ QUERIES = [
     "iptv in:name,description", "topic:iptv", "topic:m3u", "m3u playlist in:name,description",
     "m3u8 live tv in:name,description,readme", "bangla iptv", "bangladesh tv m3u",
     "bengali iptv", "sports iptv m3u8", "hindi iptv m3u",
+    "kolkata iptv", "bdix iptv", "movies m3u iptv", "cartoon kids iptv", "free iptv playlist",
 ]
 
 ACTIVE_DAYS = int(os.getenv("GITHUB_ACTIVE_DAYS", "30"))
-SEARCH_PAGES = int(os.getenv("GITHUB_SEARCH_PAGES", "3"))
+SEARCH_PAGES = int(os.getenv("GITHUB_SEARCH_PAGES", "5"))
 MAX_TREE_CALLS = int(os.getenv("GITHUB_MAX_TREE_CALLS", "300"))
-MAX_FILES_PER_REPO = int(os.getenv("GITHUB_MAX_FILES_PER_REPO", "20"))
-MAX_ENTRIES = int(os.getenv("GITHUB_MAX_ENTRIES", "10000"))
+MAX_FILES_PER_REPO = int(os.getenv("GITHUB_MAX_FILES_PER_REPO", "40"))
+MAX_ENTRIES = int(os.getenv("GITHUB_MAX_ENTRIES", "25000"))
 TIME_BUDGET = float(os.getenv("GITHUB_TIME_BUDGET_SEC", "720"))
 MAX_FILE_BYTES = 8_000_000
 SAMPLE = 5
