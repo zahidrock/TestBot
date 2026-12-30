@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ENGINE: {"output": "playlists/github.m3u", "priority": 40, "timeout": 20, "data": ["data/github_playlists.json"]}
+# ENGINE: {"output": "playlists/github.m3u", "priority": 40, "timeout": 25, "data": ["data/github_playlists.json"]}
 """Collect channels from public IPTV lists.
 
   fixed iptv-org / Free-TV lists  (no size cap)
@@ -231,7 +231,6 @@ def has_live_stream(entries: list[tuple[str, str, str]]) -> bool:
 
 
 def main() -> int:
-    deadline = time.monotonic() + TIME_BUDGET
     public = collect_public()
     try:
         state = json.loads(STATE.read_text(encoding="utf-8"))
@@ -239,6 +238,8 @@ def main() -> int:
         state = {}
 
     update_state(state, search_repos())
+    # The budget is for downloading playlists, so it starts after search and listing.
+    deadline = time.monotonic() + TIME_BUDGET
 
     cutoff = (datetime.date.today() - datetime.timedelta(days=ACTIVE_DAYS)).isoformat()
     state = {n: r for n, r in state.items() if r.get("pushed_at", "") >= cutoff}
