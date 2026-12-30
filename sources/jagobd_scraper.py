@@ -1,3 +1,4 @@
+# ENGINE: {"output": "playlists/jagobd.m3u", "priority": 30, "timeout": 5, "data": ["data/jagobd_channels.json"]}
 """Standalone JagoBD scraper test -> playlists/jagobd.m3u"""
 from __future__ import annotations
 
