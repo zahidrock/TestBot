@@ -165,12 +165,10 @@ def get_categories() -> List[str]:
 
 
 def clean_stream_url(raw_url: str) -> str:
-    """Remove trailing query auth tokens and pipe header suffixes."""
+    """Remove pipe header suffixes; keep query auth tokens."""
     url = html.unescape((raw_url or "").strip()).replace("\\/", "/")
     if "|" in url:
         url = url.split("|", 1)[0].strip()
-    url = re.sub(r"[?&]wmsAuthSign=[^&]*", "", url)
-    url = re.sub(r"\?&+$", "", url)
     return url.strip()
 
 
