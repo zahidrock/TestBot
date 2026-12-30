@@ -1,3 +1,4 @@
+# ENGINE: {"output": "playlists/cdn_discovery.m3u", "priority": 50, "timeout": 18, "group": "discovery", "data": ["data/cloudfront_stats.json"], "args": ["--workers", "8", "--max-checks", "300", "--prune-days", "30"]}
 """
 Universal CDN IPTV Discovery v1.4.5 (Standalone / No config.ini)
 
