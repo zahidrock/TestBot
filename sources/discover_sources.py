@@ -14,7 +14,7 @@ Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.2 - Regi
     6. Search Engine Discovery (runs DuckDuckGo HTML + optional public index queries)
     7. SQLite Self-Learning Store (`data/discovery_learning.db`) scoring domains & sources
 - Strictly blocks HTML responses, validates `Content-Type` and M3U/stream URLs,
-  maintains a persistent bad/HTML URL blocklist (`bad_stream_urls.json`), and
+  maintains a persistent bad/HTML URL blocklist (`data/bad_stream_urls.json`), and
   sanitizes `playlists/source_discovery.m3u` before writing.
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ DISCOVERED_SOURCES_JSON = Path(os.getenv("DISCOVERED_SOURCES_JSON", "data/discov
 MINED_PATTERNS_JSON = Path(os.getenv("MINED_PATTERNS_JSON", "data/mined_scraper_patterns.json"))
 SOURCE_HISTORY_JSON = Path(os.getenv("SOURCE_HISTORY_JSON", "data/source_history.json"))
 DOMAIN_HEADERS_JSON = Path(os.getenv("DOMAIN_HEADERS_JSON", "data/domain_headers.json"))
-BAD_URLS_JSON = Path(os.getenv("BAD_STREAM_URLS_JSON", "bad_stream_urls.json"))
+BAD_URLS_JSON = Path(os.getenv("BAD_STREAM_URLS_JSON", "data/bad_stream_urls.json"))
 IMPORTED_PLAYLIST_M3U = Path(os.getenv("DISCOVERED_IMPORTED_M3U", "playlists/source_discovery.m3u"))
 DISCOVERY_DB_PATH = Path(os.getenv("DISCOVERY_DB_PATH", "data/discovery_learning.db"))
 SOURCES_REGISTRY_JSON = Path(os.getenv("SOURCES_REGISTRY_JSON", "config/sources_registry.json"))
@@ -837,8 +837,6 @@ def clean_url(raw_u: str, base_url: str = "") -> str:
         u.replace("\\/", "/")
         .replace("\\u002f", "/")
         .replace("\\u002F", "/")
-        .replace("%2f", "/")
-        .replace("%2F", "/")
         .strip()
         .rstrip(".,;'\"])}> ")
     )
@@ -1947,6 +1945,7 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
     pending_extinf = ""
     pending_group = default_group
     pending_referer = ""
+    pending_origin = ""
     pending_ua = ""
 
     for raw_line in lines:
@@ -1957,12 +1956,14 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
             pending_extinf = ""
             pending_group = default_group
             pending_referer = ""
+            pending_origin = ""
             pending_ua = ""
             continue
         if line.upper().startswith("#EXTINF"):
             pending_extinf = line
             pending_group = default_group
             pending_referer = ""
+            pending_origin = ""
             pending_ua = ""
             m_grp = re.search(r'group-title=(?:"([^"]*)"|\'([^\']*)\')', line, re.I)
             if m_grp:
@@ -1976,8 +1977,10 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
             if sep:
                 k_low = opt_k.strip().lower()
                 v_clean = opt_v.strip().strip('"').strip()
-                if k_low in ("http-referrer", "http-referer", "http-origin"):
+                if k_low in ("http-referrer", "http-referer"):
                     pending_referer = v_clean
+                elif k_low == "http-origin":
+                    pending_origin = v_clean
                 elif k_low == "http-user-agent":
                     pending_ua = v_clean
             continue
@@ -1991,12 +1994,14 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
             pending_extinf = ""
             pending_group = default_group
             pending_referer = ""
+            pending_origin = ""
             pending_ua = ""
             continue
 
         if not pending_extinf and not is_likely_media_or_playlist_url(stream_u):
             pending_group = default_group
             pending_referer = ""
+            pending_origin = ""
             pending_ua = ""
             continue
 
@@ -2013,12 +2018,15 @@ def parse_playlist_feed_to_entries(feed_url: str, default_group: str = "Bangla")
         }
         if pending_referer:
             entry_obj["referer"] = pending_referer
+        if pending_origin:
+            entry_obj["origin"] = pending_origin
         if pending_ua:
             entry_obj["user_agent"] = pending_ua
         entries.append(entry_obj)
         pending_extinf = ""
         pending_group = default_group
         pending_referer = ""
+        pending_origin = ""
         pending_ua = ""
 
     if not entries and has_m3u_header and not is_html_document(txt[:1024], ctype):
@@ -2147,13 +2155,18 @@ def sanitize_m3u_entries(entries: Iterable[Dict[str, str]]) -> List[Dict[str, st
         grp = re.sub(r'[\r\n"]+', " ", str(item.get("group") or "").strip())
         if not grp or contains_html_markup(grp):
             grp = "General"
-        clean_entries.append({
+        entry = {
             "name": name,
             "group": grp,
             "url": u,
             "source_type": str(item.get("source_type") or "playlist"),
             "source_url": str(item.get("source_url") or u),
-        })
+        }
+        for field in ("referer", "origin", "user_agent"):
+            value = re.sub(r"[\r\n]+", " ", str(item.get(field) or "")).strip()
+            if value:
+                entry[field] = value
+        clean_entries.append(entry)
     return clean_entries
 
 
@@ -2165,6 +2178,9 @@ def render_imported_m3u(entries: Iterable[Dict[str, str]]) -> str:
         name = item["name"]
         grp = item["group"]
         lines.append(f'#EXTINF:-1 group-title="{grp}",{name}')
+        for field, opt in (("referer", "http-referrer"), ("origin", "http-origin"), ("user_agent", "http-user-agent")):
+            if item.get(field):
+                lines.append(f"#EXTVLCOPT:{opt}={item[field]}")
         lines.append(u)
     return "\n".join(lines) + "\n"
 
