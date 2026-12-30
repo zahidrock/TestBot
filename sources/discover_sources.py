@@ -1,3 +1,4 @@
+# ENGINE: {"output": "playlists/source_discovery.m3u", "priority": 60, "timeout": 22, "group": "discovery", "data": ["data/discovered_sources.json", "data/bad_stream_urls.json", "data/mined_scraper_patterns.json", "data/synthesized_endpoints.json"]}
 """
 Autonomous Multi-Platform OTT & Recursive Scraper Discovery Engine (V10.2 - Registry + Full / No-Skip)
 -----------------------------------------------------------------------------------------------------
