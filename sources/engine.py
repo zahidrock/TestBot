@@ -434,6 +434,8 @@ def channel_database() -> tuple[dict, dict]:
 
     by_name: dict[str, str | None] = {}
     for c in sorted(channels, key=preference):
+        if c.get("is_nsfw") == "TRUE":
+            continue
         result = category(kinds_of[c["id"]], main_language.get(c["id"], ""), c["country"])
         by_id[c["id"].lower()] = result
         for alias in [c["name"], *c["alt_names"].split(";")]:
@@ -490,6 +492,33 @@ def categorize(block: str) -> str | None:
     if has(r"english", text) or re.search(r'tvg-id="[^"]*\.(?:us|uk|ca|au)\b', info):
         return f"English {kind}"
     return None
+
+
+def name_variants(name: str) -> list[str]:
+    """Spellings to look up: 'BD: Somoy TV HD' -> somoytv, somoy."""
+    plain = re.sub(r"^\s*[A-Za-z]{2}\s*[:|\u2013-]\s+", "", name)
+    found = []
+    for k in (channel_key(name), channel_key(plain)):
+        found += [k, k[:-2] if k.endswith("tv") else k + "tv"]
+    return [k for k in found if len(k) >= 3]
+
+
+def is_real_channel(block: str, wanted: set[str]) -> bool:
+    """True when the entry is in the world channel database or in your own lists."""
+    name = entry_name(block)
+    if not name:
+        return False
+    k = channel_key(name)
+    if k in wanted or any(channel_key(n) == k and v for n, v in OVERRIDES.items()):
+        return True
+    by_id, by_name = channel_database()
+    tvg = re.search(r'tvg-id="([^"]+)"', block.split("\n")[0])
+    if tvg and tvg.group(1).lower().split("@")[0] in by_id:
+        return True
+    if any(v in by_name for v in name_variants(name)):
+        return True
+    # Bangladeshi channels the database spells differently.
+    return bool(re.search(rf"\b(?:{KNOWN_CHANNELS['Bangladesh']})\b", " ".join(re.findall(r"\w+", name.lower()))))
 
 
 def set_group(block: str, group: str) -> str:
@@ -630,7 +659,15 @@ def build(args) -> int:
             added += 1
         print(f"[MERGE] {tag}: {added} unique entries from {path}")
 
-    print(f"[MERGE] Total unique channels: {len(blocks)}")
+    print(f"[MERGE] Total unique links: {len(blocks)}")
+    # Keep only channels that exist; each source file still holds everything it collected.
+    if not channel_database()[1]:
+        print("[FILTER] channel database unavailable; keeping previous playlists.")
+        return 0
+    wanted = {channel_key(n) for n in custom_names()} - {""}
+    total = len(blocks)
+    blocks = [b for b in blocks if is_real_channel(b, wanted)]
+    print(f"[FILTER] matched={len(blocks)} dropped={total - len(blocks)}")
     if not blocks:
         print("[MERGE] Nothing to merge; keeping previous files.")
         return 1
