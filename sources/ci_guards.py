@@ -196,7 +196,7 @@ def safe_git_commit(message: str) -> int:
         "playlist.last_good.m3u",
         "playlists/source_discovery.m3u",
         "data/discovered_sources.json",
-        "bad_stream_urls.json",
+        "data/bad_stream_urls.json",
         "data/mined_scraper_patterns.json",
         "data/synthesized_endpoints.json",
         "synthesized_ott_scraper.json",
@@ -212,7 +212,7 @@ def safe_git_commit(message: str) -> int:
         "data/source_failure_state.json",
         "data/performance_history.json",
         "data/performance_dashboard.json",
-        "dashboard.md",
+        "data/dashboard.md",
         "README.md",
     ]
     existing_paths = [p for p in candidates if Path(p).exists()]
