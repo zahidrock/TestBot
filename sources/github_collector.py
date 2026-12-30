@@ -171,6 +171,7 @@ def public_m3u_items(url: str) -> list[dict]:
     for stream_url, meta, _ in entries:
         lines = meta.split("\n")
         group = re.search(r'group-title="([^"]*)"', lines[0])
+        tvg = re.search(r'tvg-id="([^"]*)"', lines[0])
         title = re.sub(r'[\w-]+="[^"]*"', "", lines[0]).partition(",")[2].strip()
         opts = dict(
             line.split(":", 1)[1].split("=", 1)
@@ -178,6 +179,7 @@ def public_m3u_items(url: str) -> list[dict]:
         )
         items.append({
             "url": stream_url,
+            "tvg_id": tvg.group(1) if tvg else "",
             "name": title or "Channel",
             "group": group.group(1) if group else "Unsorted",
             "referer": opts.get("http-referrer", ""),
@@ -190,6 +192,8 @@ def public_json_items(url: str) -> list[dict]:
     return [
         {
             "url": str(rec.get("url") or ""),
+            "tvg_id": "@".join(str(v) for v in (rec.get("channel"), rec.get("feed")) if v)
+            if rec.get("channel") else "",
             "name": str(rec.get("title") or rec.get("channel") or "Channel"),
             "group": "Unsorted",
             "referer": str(rec.get("referrer") or ""),
