@@ -215,7 +215,7 @@ def save_channels(path: str, items: list[dict]) -> None:
 def build_individual(folder: Path = Path("playlists")) -> list[tuple[str, Path]]:
     """Build individual M3U files for active collectors only."""
     folder.mkdir(exist_ok=True)
-    names = ["aynaott", "jagobd", "public", "cdn_discovery", "source_discovery", "github"]
+    names = ["aynaott", "jagobd", "github", "cdn_discovery", "source_discovery"]
     return [(n, folder / f"{n}.m3u") for n in names]
 
 
