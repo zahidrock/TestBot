@@ -7,6 +7,9 @@ Optional keys: "group" ("build" or "discovery"), "data" (files to commit), "args
 from __future__ import annotations
 
 import argparse
+import csv
+import functools
+import io
 import json
 import os
 import subprocess
@@ -16,6 +19,7 @@ import time
 import unicodedata
 import urllib.error
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -290,7 +294,9 @@ def save_channels(path: str, items: list[dict]) -> None:
             continue
         group = (it.get("group") or "Unsorted").replace('"', "'")
         name = (it.get("name") or "Unknown").replace("\r", " ").replace("\n", " ").strip()
-        lines.append(f'#EXTINF:-1 group-title="{group}",{name}')
+        tvg_id = (it.get("tvg_id") or "").replace('"', "").strip()
+        tvg = f'tvg-id="{tvg_id}" ' if tvg_id else ""
+        lines.append(f'#EXTINF:-1 {tvg}group-title="{group}",{name}')
         for field, opt in (("referer", "http-referrer"), ("user_agent", "http-user-agent")):
             val = (it.get(field) or "").strip()
             if val:
@@ -330,6 +336,177 @@ def custom_names(path: Path = Path("custom_channels.txt")) -> list[str]:
     return [line.split("|", 1)[0].strip() for line in lines if line and not line.startswith("#")]
 
 
+# ---- Categories: edit these lists to move or add channels ------------------------
+LANGUAGES = ("Kolkata", "Hindi", "English")
+KINDS = ("Movies", "Music", "Sports", "Cartoon")
+# "Bangladesh" holds every Bangladeshi channel, whatever its type.
+CATEGORY_ORDER = ["Bangladesh"] + [f"{lang} {kind}" for lang in LANGUAGES for kind in KINDS]
+
+# Your corrections win over everything: "channel name": "Bangladesh" (or None to exclude).
+OVERRIDES: dict[str, str | None] = {
+    # foreign channels that share a name with a Bangladeshi one
+    "RTV Rwanda": None, "TR: NTV HD": None, "АВТО 24": None, "IL: Channel 24": None,
+    "IL: Health Channel HD": None, "AM: BunTV HD": None, "AM: JanTV": None,
+}
+
+# iptv-org's channel database: the language and type of each channel.
+DATABASE = "https://raw.githubusercontent.com/iptv-org/database/master/data/"
+LANGUAGE_CODES = {"ben": "Kolkata", "hin": "Hindi", "eng": "English"}
+COUNTRY_ORDER = ("BD", "IN", "US", "UK", "CA", "AU")  # which namesake wins
+
+# Only for channels the database does not know.
+KNOWN_CHANNELS = {
+    "Kolkata Movies": r"jalsha movies|zee bangla cinema|colors bangla cinema|ruposhi bangla",
+    "Kolkata Music": r"sangeet bangla",
+    "Bangladesh": r"btv|bangladesh television|sangsad|atn (bangla|news)|channel (i|9|24)|ntv|rtv|ekushey"
+                  r"|etv bangla|boishakhi|banglavision|bangla ?vision|desh tv|my tv|mohona|bijoy|somoy"
+                  r"|independent (tv|television)|maasranga|gazi tv|gtv|ekattor|71 tv|asian tv|sa tv"
+                  r"|ananda tv|gaan bangla|jamuna|deepto|dbc|news ?24|duronto|nagorik|bangla tv|t sports"
+                  r"|ekhon tv|nexus tv|global tv",
+    "Hindi Movies": r"zee cinema|zee action|zee bollywood|zee classic|sony max|sony wah|star gold"
+                    r"|and pictures?|colors cineplex|b4u movies|b4u kadak",
+    "Hindi Music": r"9xm|9x jalwa|b4u music|mtv beats|mastiii?|zoom tv|zing",
+    "Hindi Sports": r"star sports [123] hindi|star sports hindi|sony sports ten 3|sony ten 3",
+    "Hindi Cartoon": r"pogo|hungama|super hungama|nick sonic|sonic(?! the)|nick hindi|sony yay|disney channel india",
+    "English Movies": r"star movies|sony pix|hbo|cinemax|movies now|mnx|romedy now|mn plus",
+    "English Music": r"mtv hits|vh1|trace urban|clubland",
+    "English Sports": r"star sports select|sony sports ten [125]|sony ten [125]|willow"
+                      r"|sky sports|tnt sports|bein sports english|euro ?sport",
+    "English Cartoon": r"cartoon network|disney (junior|xd)|nickelodeon|nick jr|boomerang|cbeebies",
+}
+KIND_WORDS = {
+    "Cartoon": r"cartoons?|kids|animation|toons?",
+    "Sports": r"sports?|cricket|football",
+    "Movies": r"movies?|cinema|films?",
+    "Music": r"music|sangeet|songs",
+}
+# Other languages: never guess Bangla, Hindi or English for these.
+OTHER_LANGUAGE = (r"tamil|telugu|kannada|malayalam|marathi|punjabi|bhojpuri|gujarati|odia|urdu|arabic"
+                  r"|espanol|español|latino|french|francais|deutsch|italia|turk|russian|persian|hindko"
+                  r"|latin america|brazil|brasil|czech|poland|polska|hungary|germany|italy|romania|russia|vietnam"
+                  r"|arabia|franco|franc[e]|spain|portugal|cee|mundi|canzoni|oman")
+
+
+def _download_csv(name: str) -> list[dict]:
+    req = urllib.request.Request(DATABASE + name, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as response:
+        return list(csv.DictReader(io.StringIO(response.read().decode("utf-8"))))
+
+
+@functools.lru_cache(maxsize=1)
+def channel_database() -> tuple[dict, dict]:
+    """({tvg-id: category}, {name key: category}). None means known, but not one of ours."""
+    try:
+        channels, feeds = _download_csv("channels.csv"), _download_csv("feeds.csv")
+    except (OSError, ValueError, csv.Error) as exc:
+        print(f"[CATEGORY] channel database unavailable ({type(exc).__name__}); using name rules")
+        return {}, {}
+
+    def category(kinds: set[str], languages: str, country: str) -> str | None:
+        if country == "BD":
+            return "Bangladesh"
+        kind = next((k for code, k in (("sports", "Sports"), ("movies", "Movies"), ("music", "Music"),
+                                       ("animation", "Cartoon"), ("kids", "Cartoon")) if code in kinds), None)
+        lang = next((LANGUAGE_CODES[c] for c in languages.split(";") if c in LANGUAGE_CODES), None)
+        if lang == "Kolkata" and country != "IN":
+            return None
+        return f"{lang} {kind}" if kind and lang else None
+
+    kinds_of = {c["id"]: set(c["categories"].split(";")) for c in channels}
+    country_of = {c["id"]: c["country"] for c in channels}
+    by_id: dict[str, str | None] = {}
+    main_language: dict[str, str] = {}
+    for feed in feeds:
+        cid = feed["channel"]
+        by_id[f"{cid}@{feed['id']}".lower()] = category(
+            kinds_of.get(cid, set()), feed["languages"], country_of.get(cid, ""))
+        if feed["is_main"] == "TRUE":
+            main_language[cid] = feed["languages"]
+
+    def preference(c: dict) -> tuple[bool, int]:
+        country = c["country"]
+        return bool(c["closed"]), (COUNTRY_ORDER.index(country) if country in COUNTRY_ORDER else 99)
+
+    by_name: dict[str, str | None] = {}
+    for c in sorted(channels, key=preference):
+        result = category(kinds_of[c["id"]], main_language.get(c["id"], ""), c["country"])
+        by_id[c["id"].lower()] = result
+        for alias in [c["name"], *c["alt_names"].split(";")]:
+            if len(k := channel_key(alias)) >= 3:
+                by_name.setdefault(k, result)
+    print(f"[CATEGORY] channel database: {len(channels)} channels")
+    return by_id, by_name
+
+
+def categorize(block: str) -> str | None:
+    """Return one of CATEGORY_ORDER, or None when the language or type is unclear."""
+    info = block.split("\n")[0]
+    words = lambda text: " ".join(re.sub(r"[^\w\u0980-\u09ff]+", " ", text.lower()).split())
+    name = words(entry_name(block).replace("&", " and "))
+    group_match = re.search(r'group-title="([^"]*)"', info)
+    group = words(group_match.group(1)) if group_match else ""
+    text = f"{name} {group}"
+    has = lambda pattern, where: re.search(rf"\b(?:{pattern})\b", where)
+    if not name:
+        return None
+    k = channel_key(entry_name(block))
+    for wanted, category in OVERRIDES.items():
+        if channel_key(wanted) == k:
+            return category
+
+    by_id, by_name = channel_database()
+    tvg = re.search(r'tvg-id="([^"]+)"', info)
+    if tvg:
+        for candidate in (tvg.group(1).lower(), tvg.group(1).lower().split("@")[0]):
+            if candidate in by_id:
+                return by_id[candidate]
+    if k in by_name:
+        return by_name[k]
+    if has(OTHER_LANGUAGE, text):
+        return None
+    for category, pattern in KNOWN_CHANNELS.items():
+        if has(pattern, name):
+            return category
+
+    if re.search(r'tvg-id="[^"]*\.bd\b', info) or has(r"bangladesh|বাংলা", text) or has("bangla channel", group):
+        return "Bangladesh"
+
+    # The name is more reliable than the group, so look there first.
+    kind = next((k for k, p in KIND_WORDS.items() if has(p, name)), None) or next(
+        (k for k, p in KIND_WORDS.items() if has(p, group)), None)
+    if has(r"bangla|bengali|kolkata", text):
+        if has(r"zee|star|colors|jalsha|ruposhi|sony aath|enter ?10|kolkata", name):
+            return f"Kolkata {kind}" if kind else None
+        return "Bangladesh"
+    if not kind:
+        return None
+    if has(r"hindi|bollywood", text):
+        return f"Hindi {kind}"
+    if has(r"english", text) or re.search(r'tvg-id="[^"]*\.(?:us|uk|ca|au)\b', info):
+        return f"English {kind}"
+    return None
+
+
+def set_group(block: str, group: str) -> str:
+    info, newline, rest = block.partition("\n")
+    if 'group-title="' in info:
+        info = re.sub(r'group-title="[^"]*"', f'group-title="{group}"', info)
+    else:
+        info = re.sub(r"^(#EXTINF:\s*-?[\d.]+)", rf'\1 group-title="{group}"', info)
+    return info + newline + rest
+
+
+def apply_category(block: str) -> str:
+    category = categorize(block)
+    return set_group(block, category) if category else block
+
+
+def category_sort_key(block: str) -> tuple[int, str]:
+    category = categorize(block)
+    rank = CATEGORY_ORDER.index(category) if category else len(CATEGORY_ORDER)
+    return rank, entry_name(block).lower()
+
+
 def custom_source_rank():
     """Rank a custom-channel link by its source's priority, or by HOST_PRIORITY."""
     priorities: dict[str, int] = {}
@@ -353,7 +530,9 @@ def custom_source_rank():
 def check_and_export(blocks: list[str], args) -> None:
     wanted = [channel_key(n) for n in custom_names() if channel_key(n)]
     wanted_set = set(wanted)
-    blocks = sorted(blocks, key=lambda b: channel_key(entry_name(b)) not in wanted_set)
+    # Check custom channels first, then category channels, so the time limit drops neither.
+    blocks = sorted(blocks, key=lambda b: (channel_key(entry_name(b)) not in wanted_set,
+                                           categorize(b) is None))
     deadline = time.monotonic() + max(0.0, args.max_minutes) * 60.0
 
     def check(block: str):
@@ -385,7 +564,9 @@ def check_and_export(blocks: list[str], args) -> None:
         k = channel_key(entry_name(block))
         if k:
             best.setdefault(k, block)
-    save("clean_playlist.m3u", sorted(best.values(), key=lambda b: entry_name(b).lower()))
+    # Bangladesh and the other categories first (in CATEGORY_ORDER), everything else after them by name.
+    save("clean_playlist.m3u",
+         [apply_category(b) for b in sorted(best.values(), key=category_sort_key)])
     # Custom channels first, in custom_channels.txt order; then the rest of the clean list.
     # Per custom channel: best source first, then the fastest link within that source.
     rank = custom_source_rank()
@@ -395,11 +576,10 @@ def check_and_export(blocks: list[str], args) -> None:
         if k in wanted_set:
             preferred.setdefault(k, block)
     top = [preferred[k] for k in dict.fromkeys(wanted) if k in preferred]
-    rest = sorted(
-        (b for k, b in best.items() if k not in wanted_set),
-        key=lambda b: entry_name(b).lower(),
-    )
-    save("custom_playlist.m3u", top + rest)
+    rest = sorted((b for k, b in best.items() if k not in wanted_set), key=category_sort_key)
+    save("custom_playlist.m3u", [apply_category(b) for b in top + rest])
+    counts = Counter(categorize(b) for b in best.values())
+    print("[CATEGORY] " + ", ".join(f"{c}={counts[c]}" for c in CATEGORY_ORDER))
 
 
 def build(args) -> int:
