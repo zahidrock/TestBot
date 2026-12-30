@@ -340,10 +340,12 @@ def custom_names(path: Path = Path("custom_channels.txt")) -> list[str]:
 
 
 # ---- Categories: edit these lists to move or add channels ------------------------
-LANGUAGES = ("Kolkata", "Hindi", "English")
+LANGUAGES = ("Hindi", "English", "Kolkata")
 KINDS = ("Movies", "Music", "Sports", "Cartoon")
+# Playlist order after your custom list: Bangladesh, then type by type (Hindi, English, Kolkata).
 # "Bangladesh" holds every Bangladeshi channel, whatever its type.
-CATEGORY_ORDER = ["Bangladesh"] + [f"{lang} {kind}" for lang in LANGUAGES for kind in KINDS]
+CATEGORY_ORDER = ["Bangladesh"] + [f"{lang} {kind}" for kind in KINDS for lang in LANGUAGES]
+CUSTOM_GROUP = "My Channels"  # group shown for custom_channels.txt entries
 
 # Your corrections win over everything: "channel name": "Bangladesh" (or None to exclude).
 OVERRIDES: dict[str, str | None] = {
@@ -603,7 +605,8 @@ def check_and_export(blocks: list[str], args) -> None:
             preferred.setdefault(k, block)
     top = [preferred[k] for k in dict.fromkeys(wanted) if k in preferred]
     rest = sorted((b for k, b in best.items() if k not in wanted_set), key=category_sort_key)
-    save("custom_playlist.m3u", [apply_category(b) for b in top + rest])
+    save("custom_playlist.m3u",
+         [set_group(b, CUSTOM_GROUP) for b in top] + [apply_category(b) for b in rest])
     counts = Counter(categorize(b) for b in best.values())
     print("[CATEGORY] " + ", ".join(f"{c}={counts[c]}" for c in CATEGORY_ORDER))
 
