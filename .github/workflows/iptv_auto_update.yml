@@ -277,8 +277,15 @@ jobs:
         env:
           JAGOBD_PLAYLIST_URL: ${{ secrets.JAGOBD_PLAYLIST_URL }}
 
+      - name: Collect active GitHub playlists
+        continue-on-error: true
+        timeout-minutes: 18
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python sources/github_collector.py
+
       - name: Merge and check source playlists
-        run: python sources/merge_source_playlists.py
+        run: python sources/merge_source_playlists.py --max-minutes 70
 
       - name: Commit and push
         run: |-
@@ -289,6 +296,7 @@ jobs:
           for f in \
             playlists \
             data/jagobd_channels.json \
+            data/github_playlists.json \
             master_playlist.m3u \
             clean_playlist.m3u \
             custom_playlist.m3u; do
