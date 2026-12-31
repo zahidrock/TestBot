@@ -359,6 +359,9 @@ DATABASE = "https://raw.githubusercontent.com/iptv-org/database/master/data/"
 LANGUAGE_CODES = {"ben": "Kolkata", "hin": "Hindi", "eng": "English"}
 COUNTRY_ORDER = ("BD", "IN", "US", "UK", "CA", "AU")  # which namesake wins
 
+# Scripts that are never Bangla, Hindi or English (Cyrillic, Arabic, Thai, Korean, Japanese, Chinese).
+FOREIGN_SCRIPT = re.compile("[\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+
 # Only for channels the database does not know.
 KNOWN_CHANNELS = {
     "Kolkata Movies": r"jalsha movies|zee bangla cinema|colors bangla cinema|ruposhi bangla",
@@ -399,13 +402,17 @@ def _download_csv(name: str) -> list[dict]:
 
 
 @functools.lru_cache(maxsize=1)
-def channel_database() -> tuple[dict, dict]:
-    """({tvg-id: category}, {name key: category}). None means known, but not one of ours."""
+def channel_database() -> tuple[dict, dict, dict, dict]:
+    """({tvg-id: category}, {name key: category}, {tvg-id: keep?}, {name key: keep?}).
+
+    Category None means known, but not one of ours. "keep" is True for Bangla, Hindi,
+    English and Bangladeshi channels.
+    """
     try:
         channels, feeds = _download_csv("channels.csv"), _download_csv("feeds.csv")
     except (OSError, ValueError, csv.Error) as exc:
         print(f"[CATEGORY] channel database unavailable ({type(exc).__name__}); using name rules")
-        return {}, {}
+        return {}, {}, {}, {}
 
     def category(kinds: set[str], languages: str, country: str) -> str | None:
         if country == "BD":
@@ -419,12 +426,18 @@ def channel_database() -> tuple[dict, dict]:
 
     kinds_of = {c["id"]: set(c["categories"].split(";")) for c in channels}
     country_of = {c["id"]: c["country"] for c in channels}
+    def keep(languages: str, country: str) -> bool:
+        return country == "BD" or bool(LANGUAGE_CODES.keys() & set(languages.split(";")))
+
     by_id: dict[str, str | None] = {}
+    keep_id: dict[str, bool] = {}
+    keep_name: dict[str, bool] = {}
     main_language: dict[str, str] = {}
     for feed in feeds:
         cid = feed["channel"]
         by_id[f"{cid}@{feed['id']}".lower()] = category(
             kinds_of.get(cid, set()), feed["languages"], country_of.get(cid, ""))
+        keep_id[f"{cid}@{feed['id']}".lower()] = keep(feed["languages"], country_of.get(cid, ""))
         if feed["is_main"] == "TRUE":
             main_language[cid] = feed["languages"]
 
@@ -438,11 +451,20 @@ def channel_database() -> tuple[dict, dict]:
             continue
         result = category(kinds_of[c["id"]], main_language.get(c["id"], ""), c["country"])
         by_id[c["id"].lower()] = result
+        wanted = keep(main_language.get(c["id"], ""), c["country"])
+        keep_id[c["id"].lower()] = wanted
         for alias in [c["name"], *c["alt_names"].split(";")]:
             if len(k := channel_key(alias)) >= 3:
                 by_name.setdefault(k, result)
+                keep_name.setdefault(k, wanted)
+    # Feed names such as "DW English" are channels of their own in playlists.
+    name_of = {c["id"]: c["name"] for c in channels}
+    for feed in feeds:
+        if feed["name"] in ("English", "Hindi", "Bangla", "Bengali") and feed["channel"] in name_of:
+            keep_name.setdefault(channel_key(f"{name_of[feed['channel']]} {feed['name']}"),
+                                 keep(feed["languages"], country_of.get(feed["channel"], "")))
     print(f"[CATEGORY] channel database: {len(channels)} channels")
-    return by_id, by_name
+    return by_id, by_name, keep_id, keep_name
 
 
 def categorize(block: str) -> str | None:
@@ -461,7 +483,7 @@ def categorize(block: str) -> str | None:
         if channel_key(wanted) == k:
             return category
 
-    by_id, by_name = channel_database()
+    by_id, by_name, _, _ = channel_database()
     tvg = re.search(r'tvg-id="([^"]+)"', info)
     if tvg:
         for candidate in (tvg.group(1).lower(), tvg.group(1).lower().split("@")[0]):
@@ -504,21 +526,28 @@ def name_variants(name: str) -> list[str]:
 
 
 def is_real_channel(block: str, wanted: set[str]) -> bool:
-    """True when the entry is in the world channel database or in your own lists."""
+    """True for your own list, and for known Bangla, Hindi, English or Bangladeshi channels."""
     name = entry_name(block)
     if not name:
         return False
     k = channel_key(name)
     if k in wanted or any(channel_key(n) == k and v for n, v in OVERRIDES.items()):
         return True
-    by_id, by_name = channel_database()
+    words = " ".join(re.sub(r"[^\w\u0980-\u09ff]+", " ", name.lower()).split())
+    says_ours = re.search(r"\b(?:english|hindi|bangla|bengali)\b", words)
+    if FOREIGN_SCRIPT.search(name) or (not says_ours and re.search(rf"\b(?:{OTHER_LANGUAGE})\b", words)):
+        return False
+    _, _, keep_id, keep_name = channel_database()
     tvg = re.search(r'tvg-id="([^"]+)"', block.split("\n")[0])
-    if tvg and tvg.group(1).lower().split("@")[0] in by_id:
-        return True
-    if any(v in by_name for v in name_variants(name)):
-        return True
+    if tvg:
+        for candidate in (tvg.group(1).lower(), tvg.group(1).lower().split("@")[0]):
+            if candidate in keep_id:
+                return keep_id[candidate]
+    for variant in name_variants(name):
+        if variant in keep_name:
+            return keep_name[variant]
     # Bangladeshi channels the database spells differently.
-    return bool(re.search(rf"\b(?:{KNOWN_CHANNELS['Bangladesh']})\b", " ".join(re.findall(r"\w+", name.lower()))))
+    return bool(re.search(rf"\b(?:{KNOWN_CHANNELS['Bangladesh']})\b", words))
 
 
 def set_group(block: str, group: str) -> str:
