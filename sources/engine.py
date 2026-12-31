@@ -35,9 +35,12 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
         return None
 
 
+import learning
+
 ROOT = Path(__file__).resolve().parents[1]  # repo root
 BLOCKED_HOSTS = ("jagobd.com", "jagobd.com.bd")  # links from these never enter the playlists
 # Host rules for custom channels (smaller = preferred). AynaOTT is 10, other sources 40 and up.
+LEARNED_FROM = 40  # sources with this priority or higher are reordered by what was learned
 HOST_PRIORITY = (
     (re.compile(r"(^|\.)gpcdn\.net$"), 20),
     (re.compile(r"(^|\.)yuppcdn\.net$|^yupp[\w-]*\.akamaized\.net$"), 30),  # YuppTV
@@ -76,10 +79,15 @@ def load_sources() -> list[dict]:
 def run_sources(group: str) -> None:
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join([str(ROOT), str(ROOT / "sources"), env.get("PYTHONPATH", "")])
+    memory = learning.load()
     for src in load_sources():
         if src["group"] != group:
             continue
-        name = src["script"].name
+        name, stem = src["script"].name, src["script"].stem
+        if not learning.should_run(memory, stem):
+            print(f"[LEARN] {name}: nothing working lately, skipping this run", flush=True)
+            continue
+        previous, started, code = learning.snapshot(src["output"]), time.monotonic(), None
         print(f"[ENGINE] running {name}", flush=True)
         try:
             code = subprocess.run(
@@ -89,6 +97,8 @@ def run_sources(group: str) -> None:
             print(f"[ENGINE] {name} exit={code}", flush=True)
         except subprocess.TimeoutExpired:
             print(f"[ENGINE] {name} timed out after {src['timeout']:g} min", flush=True)
+        learning.finish_run(memory, stem, src["output"], previous, code == 0, time.monotonic() - started)
+    learning.save(memory)
 
 
 def resolve_rebase_conflicts() -> bool:
@@ -125,6 +135,9 @@ def commit(group: str) -> int:
     if group == "build":
         paths += ["master_playlist.m3u", "clean_playlist.m3u", "custom_playlist.m3u",
                   "playlists/checked_playlist.m3u", str(DEAD_CACHE), str(MISSING_REPORT)]
+    paths.append(str(learning.STORE))
+    if group == "build":
+        paths.append(str(learning.REPORT))
     paths = [p for p in paths if Path(p).exists()]
 
     def git(*args: str) -> int:
@@ -675,11 +688,15 @@ def category_sort_key(block: str) -> tuple[int, str]:
 
 def custom_source_rank():
     """Rank a custom-channel link by its source's priority, or by HOST_PRIORITY."""
-    priorities: dict[str, int] = {}
+    priorities: dict[str, float] = {}
+    memory = learning.load()
     for src in load_sources():
+        priority = src["priority"]
+        if priority >= LEARNED_FROM:  # fixed favourites stay; the rest are ordered by success rate
+            priority = LEARNED_FROM + 1 - learning.score(memory, src["script"].stem)
         for url, _, _ in parse_m3u_entries(src["output"], src["script"].stem):
             u_key = key(clean_stream_url(url))
-            priorities[u_key] = min(src["priority"], priorities.get(u_key, src["priority"]))
+            priorities[u_key] = min(priority, priorities.get(u_key, priority))
 
     def rank(block: str) -> int:
         url = block.split("\n")[-1]
@@ -693,12 +710,13 @@ def custom_source_rank():
     return rank
 
 
-def check_and_export(blocks: list[str], args) -> None:
+def check_and_export(blocks: list[str], args, scores: dict[str, float] | None = None):
     wanted = [channel_key(n) for n in custom_names() if channel_key(n)]
     wanted_set = set(wanted)
     # Check custom channels first, then category channels, so the time limit drops neither.
     blocks = sorted(blocks, key=lambda b: (channel_key(entry_name(b)) not in wanted_set,
-                                           categorize(b) is None))
+                                           categorize(b) is None,
+                                           -(scores or {}).get(b.split("\n")[-1], 0.5)))
     deadline = time.monotonic() + max(0.0, args.max_minutes) * 60.0
 
     try:
@@ -776,8 +794,14 @@ def check_and_export(blocks: list[str], args) -> None:
     rest = sorted(open_best.values(), key=category_sort_key)
     save("custom_playlist.m3u",
          [set_group(b, CUSTOM_GROUP) for b in top] + [apply_category(b) for b in rest])
+    outcome = {
+        "good": {key(b.split("\n")[-1]) for b, _ in active},
+        "bad": {key(b.split("\n")[-1]) for b, r in zip(blocks, results) if r is False or r == "skipped"},
+        "preferred": preferred,
+    }
     counts = Counter(categorize(b) for b in best.values())
     print("[CATEGORY] " + ", ".join(f"{c}={counts[c]}" for c in CATEGORY_ORDER))
+    return outcome
 
 
 def is_radio(meta: str) -> bool:
@@ -792,6 +816,9 @@ def build(args) -> int:
     """Merge every source playlist (best priority first), check streams, export."""
     seen_urls: set[str] = set()
     blocks: list[str] = []
+    memory = learning.load()
+    links: dict[str, set] = {}  # which source offered which link
+    scores: dict[str, float] = {}
     for src in sorted(load_sources(), key=lambda x: x["priority"]):
         tag, path = src["script"].stem, src["output"]
         added = 0
@@ -805,6 +832,8 @@ def build(args) -> int:
             if is_radio(meta):
                 continue
             u_key = key(cleaned)
+            links.setdefault(tag, set()).add(u_key)
+            scores[cleaned] = max(scores.get(cleaned, 0.0), learning.score(memory, tag))
             if u_key in seen_urls:
                 continue
             seen_urls.add(u_key)
@@ -818,6 +847,15 @@ def build(args) -> int:
         print("[FILTER] channel database unavailable; keeping previous playlists.")
         return 0
     wanted = {channel_key(n) for n in custom_names()} - {""}
+    remembered = 0
+    for block in learning.recall(memory, wanted):
+        url = block.split("\n")[-1]
+        host = (urlsplit(url).hostname or "").lower()
+        if key(url) not in seen_urls and not any(host == d or host.endswith("." + d) for d in BLOCKED_HOSTS):
+            seen_urls.add(key(url))
+            blocks.append(block)
+            remembered += 1
+    print(f"[LEARN] retrying {remembered} remembered custom-channel links")
     total = len(blocks)
     blocks = [b for b in blocks if is_real_channel(b, wanted)]
     print(f"[FILTER] matched={len(blocks)} dropped={total - len(blocks)}")
@@ -825,8 +863,12 @@ def build(args) -> int:
         print("[MERGE] Nothing to merge; keeping previous files.")
         return 1
     write_atomic(args.output, "\n".join(["#EXTM3U", *blocks]) + "\n")
-    if not args.no_check:
-        check_and_export(blocks, args)
+    if not args.no_check and (outcome := check_and_export(blocks, args, scores)):
+        learning.record_results(memory, links, outcome["good"], outcome["bad"])
+        for channel, block in outcome["preferred"].items():
+            learning.remember(memory, channel, block)
+        learning.save(memory)
+        learning.write_report(memory)
     return 0
 
 
