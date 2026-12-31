@@ -45,6 +45,7 @@ HOST_PRIORITY = (
 ENGINE_RE = re.compile(r"^# ENGINE: (\{.*\})\s*$", re.MULTILINE)
 BUILD_LIMIT_MIN = 105  # keep below the workflow job timeout (120)
 DEAD_CACHE = Path("data/dead_links.json")
+MISSING_REPORT = Path("data/missing_custom.txt")  # custom channels with no working link
 DEAD_RETRY_HOURS = 24  # a dead link is skipped this long, leaving time for new ones
 MAX_CHECK_MIN = 70
 
@@ -123,7 +124,7 @@ def commit(group: str) -> int:
             paths += [str(src["output"]), *src["data"]]
     if group == "build":
         paths += ["master_playlist.m3u", "clean_playlist.m3u", "custom_playlist.m3u",
-                  "playlists/checked_playlist.m3u", str(DEAD_CACHE)]
+                  "playlists/checked_playlist.m3u", str(DEAD_CACHE), str(MISSING_REPORT)]
     paths = [p for p in paths if Path(p).exists()]
 
     def git(*args: str) -> int:
@@ -764,6 +765,9 @@ def check_and_export(blocks: list[str], args) -> None:
         if k in wanted_set and not GEO_BLOCKED.search(block.split("\n")[0]):
             preferred.setdefault(k, block)
     top = [preferred[k] for k in dict.fromkeys(wanted) if k in preferred]
+    missing = {channel_key(n): n for n in custom_names() if channel_key(n) not in preferred and channel_key(n)}
+    write_atomic(MISSING_REPORT, "".join(f"{n}\n" for n in missing.values()))
+    print(f"[CUSTOM] found={len(top)} missing={len(missing)} (see {MISSING_REPORT})")
     open_best: dict[str, str] = {}
     for block, _ in sorted(active, key=lambda x: x[1]):
         k = channel_key(entry_name(block))
