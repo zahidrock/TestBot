@@ -36,6 +36,7 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
 
 
 ROOT = Path(__file__).resolve().parents[1]  # repo root
+BLOCKED_HOSTS = ("jagobd.com", "jagobd.com.bd")  # links from these never enter the playlists
 HOST_PRIORITY = {"gpcdn.net": 20}  # host rule for custom channels (smaller = preferred)
 ENGINE_RE = re.compile(r"^# ENGINE: (\{.*\})\s*$", re.MULTILINE)
 BUILD_LIMIT_MIN = 105  # keep below the workflow job timeout (120)
@@ -679,6 +680,9 @@ def build(args) -> int:
         for url, meta, _ in parse_m3u_entries(path, tag):
             cleaned = clean_stream_url(url)
             if not cleaned.lower().startswith(("http://", "https://")):
+                continue
+            host = (urlsplit(cleaned).hostname or "").lower()
+            if any(host == d or host.endswith("." + d) for d in BLOCKED_HOSTS):
                 continue
             u_key = key(cleaned)
             if u_key in seen_urls:
