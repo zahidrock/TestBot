@@ -90,6 +90,31 @@ def run_sources(group: str) -> None:
             print(f"[ENGINE] {name} timed out after {src['timeout']:g} min", flush=True)
 
 
+def resolve_rebase_conflicts() -> bool:
+    """A file deleted on GitHub during the run stays deleted; otherwise keep this run's copy."""
+    def run(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-c", "core.editor=true", "-c", "core.quotePath=false", *args],
+                              capture_output=True, text=True)
+
+    stages: dict[str, set[str]] = {}
+    for line in run("ls-files", "-u").stdout.splitlines():
+        info, path = line.split("\t", 1)
+        stages.setdefault(path, set()).add(info.split()[2])
+    if not stages:
+        return False
+    for path, present in stages.items():
+        # During a rebase, stage 2 is GitHub's copy and stage 3 is this run's.
+        if "2" in present and "3" in present:
+            run("checkout", "--theirs", "--", path)
+            run("add", "-f", "--", path)
+        else:
+            print(f"[ENGINE] {path} was deleted on one side; keeping it deleted")
+            run("rm", "-f", "-q", "--", path)
+    if run("diff", "--cached", "--quiet").returncode == 0:
+        return run("rebase", "--skip").returncode == 0
+    return run("rebase", "--continue").returncode == 0
+
+
 def commit(group: str) -> int:
     """Commit what this group produced, then push (this run's copy wins on conflicts)."""
     paths = []
@@ -115,7 +140,8 @@ def commit(group: str) -> int:
         return 1
     branch = os.getenv("GITHUB_REF_NAME", "main")
     for attempt in range(1, 6):
-        if git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", branch) == 0:
+        pulled = git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", branch) == 0
+        if pulled or resolve_rebase_conflicts():
             if git("push", "origin", f"HEAD:{branch}") == 0:
                 return 0
         else:
@@ -417,6 +443,8 @@ KINDS = ("Movies", "Music", "Sports", "Cartoon")
 # Playlist order after your custom list: Bangladesh, then type by type (Hindi, English, Kolkata).
 # "Bangladesh" holds every Bangladeshi channel, whatever its type.
 CATEGORY_ORDER = ["Bangladesh"] + [f"{lang} {kind}" for kind in KINDS for lang in LANGUAGES]
+CATEGORY_ORDER.append("Documentary")  # one group for all languages
+GEO_BLOCKED = re.compile(r"geo[\s_-]?block", re.IGNORECASE)  # left out of custom_playlist.m3u
 CUSTOM_GROUP = "My Channels"  # group shown for custom_channels.txt entries
 
 # Your corrections win over everything: "channel name": "Bangladesh" (or None to exclude).
@@ -492,6 +520,8 @@ def channel_database() -> tuple[dict, dict, dict, dict]:
         kind = next((k for code, k in (("sports", "Sports"), ("movies", "Movies"), ("music", "Music"),
                                        ("animation", "Cartoon"), ("kids", "Cartoon")) if code in kinds), None)
         lang = next((LANGUAGE_CODES[c] for c in languages.split(";") if c in LANGUAGE_CODES), None)
+        if not kind and "documentary" in kinds and lang:
+            return "Documentary"
         if lang == "Kolkata" and country != "IN":
             return None
         return f"{lang} {kind}" if kind and lang else None
@@ -580,7 +610,7 @@ def categorize(block: str) -> str | None:
             return f"Kolkata {kind}" if kind else None
         return "Bangladesh"
     if not kind:
-        return None
+        return "Documentary" if has(r"documentary|documentaries", text) else None
     if has(r"hindi|bollywood", text):
         return f"Hindi {kind}"
     if has(r"english", text) or re.search(r'tvg-id="[^"]*\.(?:us|uk|ca|au)\b', info):
@@ -731,10 +761,15 @@ def check_and_export(blocks: list[str], args) -> None:
     preferred: dict[str, str] = {}
     for block, _ in sorted(active, key=lambda x: (rank(x[0]), x[1])):
         k = channel_key(entry_name(block))
-        if k in wanted_set:
+        if k in wanted_set and not GEO_BLOCKED.search(block.split("\n")[0]):
             preferred.setdefault(k, block)
     top = [preferred[k] for k in dict.fromkeys(wanted) if k in preferred]
-    rest = sorted((b for k, b in best.items() if k not in wanted_set), key=category_sort_key)
+    open_best: dict[str, str] = {}
+    for block, _ in sorted(active, key=lambda x: x[1]):
+        k = channel_key(entry_name(block))
+        if k and k not in wanted_set and not GEO_BLOCKED.search(block.split("\n")[0]):
+            open_best.setdefault(k, block)
+    rest = sorted(open_best.values(), key=category_sort_key)
     save("custom_playlist.m3u",
          [set_group(b, CUSTOM_GROUP) for b in top] + [apply_category(b) for b in rest])
     counts = Counter(categorize(b) for b in best.values())
