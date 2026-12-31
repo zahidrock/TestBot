@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from engine import (
-    alive, channel_database, channel_key, custom_names, entry_name, is_real_channel, key,
+    alive, channel_database, channel_key, clean_stream_url, custom_names, entry_name, is_real_channel, key,
     parse_m3u_entries, save_channels, write_atomic,
 )
 
@@ -46,7 +46,7 @@ QUERIES = [
     "iptv in:name,description", "topic:iptv", "topic:m3u", "m3u playlist in:name,description",
     "m3u8 live tv in:name,description,readme", "bangla iptv", "bangladesh tv m3u",
     "bengali iptv", "sports iptv m3u8", "hindi iptv m3u",
-    "kolkata iptv", "bdix iptv", "movies m3u iptv", "cartoon kids iptv", "free iptv playlist",
+    "kolkata iptv", "bdix iptv", "বাংলা iptv", "ott m3u playlist", "fast channels m3u", "cdn m3u8 live", "movies m3u iptv", "cartoon kids iptv", "free iptv playlist",
 ]
 
 ACTIVE_DAYS = int(os.getenv("GITHUB_ACTIVE_DAYS", "30"))
@@ -57,6 +57,8 @@ MAX_ENTRIES = int(os.getenv("GITHUB_MAX_ENTRIES", "25000"))
 TIME_BUDGET = float(os.getenv("GITHUB_TIME_BUDGET_SEC", "720"))
 MAX_FILE_BYTES = 8_000_000
 SAMPLE = 5
+TOP_OWNERS = 25
+CHECKED = Path("playlists/checked_playlist.m3u")  # links that passed the last full check
 LISTING_VERSION = 2  # bump to list every known repo again (e.g. after adding a file type)
 PLAYLIST_TYPES = (".m3u", ".m3u8", ".json", ".txt")
 NOT_CHANNEL_FILES = re.compile(
@@ -114,10 +116,35 @@ def search_repos() -> dict[str, dict]:
     return found
 
 
+def expand_owners(state: dict, found: dict[str, dict]) -> None:
+    """Look at other repos of the owners whose playlists gave the most working channels."""
+    score: dict[str, int] = {}
+    for name, repo in state.items():
+        owner = name.split("/")[0]
+        score[owner] = score.get(owner, 0) + sum(f.get("good", 0) for f in repo.get("files", {}).values())
+    cutoff = (datetime.date.today() - datetime.timedelta(days=ACTIVE_DAYS)).isoformat()
+    added = 0
+    for owner in sorted((o for o in score if score[o]), key=score.get, reverse=True)[:TOP_OWNERS]:
+        try:
+            repos = api(f"https://api.github.com/users/{owner}/repos?sort=pushed&per_page=30")
+        except RateLimited:
+            break
+        except Exception:
+            continue
+        for repo in repos:
+            pushed = repo.get("pushed_at") or ""
+            if pushed[:10] >= cutoff and repo["full_name"] not in state:
+                found[repo["full_name"]] = {
+                    "branch": repo.get("default_branch") or "main", "pushed_at": pushed, "preferred": True}
+                added += 1
+    print(f"[GITHUB] {added} new repos from productive owners")
+
+
 def update_state(state: dict, found: dict[str, dict]) -> None:
     """List playlist files, only for repos that are new or changed since the last run."""
     calls = 0
-    for name, info in sorted(found.items(), key=lambda kv: kv[1]["pushed_at"], reverse=True):
+    order = sorted(found.items(), key=lambda kv: (kv[1].get("preferred", False), kv[1]["pushed_at"]), reverse=True)
+    for name, info in order:
         old = state.get(name, {})
         if old.get("pushed_at") == info["pushed_at"] and old.get("v") == LISTING_VERSION:
             continue
@@ -143,6 +170,7 @@ def update_state(state: dict, found: dict[str, dict]) -> None:
             key=lambda p: not p.lower().endswith((".m3u", ".m3u8")),  # real playlists first
         )[:MAX_FILES_PER_REPO]
         files = old.get("files", {})
+        info = {k: v for k, v in info.items() if k != "preferred"}
         state[name] = {**info, "v": LISTING_VERSION, "files": {p: files.get(p, {}) for p in paths}}
     print(f"[GITHUB] listed files for {calls} new/changed repos")
 
@@ -294,15 +322,19 @@ def main() -> int:
     except (OSError, ValueError):
         state = {}
 
-    update_state(state, search_repos())
+    found = search_repos()
+    expand_owners(state, found)
+    update_state(state, found)
+    working = {key(clean_stream_url(u)) for u, _, _ in parse_m3u_entries(CHECKED, "checked")}
     # The budget is for downloading playlists, so it starts after search and listing.
     deadline = time.monotonic() + TIME_BUDGET
 
     cutoff = (datetime.date.today() - datetime.timedelta(days=ACTIVE_DAYS)).isoformat()
     state = {n: r for n, r in state.items() if r.get("pushed_at", "") >= cutoff}
     jobs = [(n, r, p) for n, r in state.items() for p in r.get("files", {})]
-    # Playlists that were active last time first, then never checked, then the oldest check.
+    # Most working channels first, then active, then never checked, then the oldest check.
     jobs.sort(key=lambda j: (
+        -j[1]["files"][j[2]].get("good", 0),
         not j[1]["files"][j[2]].get("active", False), j[1]["files"][j[2]].get("checked", 0),
     ))
 
@@ -322,7 +354,9 @@ def main() -> int:
             active = bool(entries) and has_live_stream(entries)
         except Exception:
             entries, active = [], False
-        repo["files"][path] = {"active": active, "checked": int(time.time()), "entries": len(entries)}
+        good = sum(key(clean_stream_url(u)) in working for u, _, _ in entries)
+        repo["files"][path] = {
+            "active": active, "checked": int(time.time()), "entries": len(entries), "good": good}
         return entries if active else []
 
     with ThreadPoolExecutor(16) as pool:
