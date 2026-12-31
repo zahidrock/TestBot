@@ -239,7 +239,12 @@ def fetch(url: str, headers: dict[str, str], timeout: float, max_redirects: int 
         req = urllib.request.Request(current_url, headers=headers)
         try:
             with opener.open(req, timeout=timeout) as r:
+                kind = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                if kind in ("audio/mpeg", "audio/aac", "audio/aacp", "audio/ogg"):
+                    raise ValueError("audio only")
                 first = r.read(4096)
+                if first[:1] == b"G":  # MPEG-TS: read enough to find the stream table
+                    first += r.read(60_000)
                 if first.lstrip().startswith(b"#EXTM3U"):
                     first += r.read(250_000)
                 return r.geturl(), first
@@ -256,7 +261,66 @@ def fetch(url: str, headers: dict[str, str], timeout: float, max_redirects: int 
     raise ValueError("Too many redirects")
 
 
+VIDEO_CODECS = re.compile(r"avc|hvc1|hev1|vp0?[89]|av01|dvh|mp4v")
+TS_VIDEO = {0x01, 0x02, 0x10, 0x1B, 0x20, 0x24, 0x42, 0xD1, 0xEA}
+TS_AUDIO = {0x03, 0x04, 0x0F, 0x11, 0x81, 0x87}
+
+
+def media_has_video(data: bytes) -> bool | None:
+    """True/False for video/audio-only media; None when it cannot be told."""
+    if data.startswith((b"ID3", b"\xff\xf1", b"\xff\xf9", b"\xff\xfb", b"\xff\xf3")):
+        return False  # raw AAC or MP3
+    if len(data) < 376 or data[0] != 0x47 or data[188] != 0x47:
+        return None
+    pmt_pids: set[int] = set()
+    for i in range(0, len(data) - 187, 188):
+        packet = data[i:i + 188]
+        if packet[0] != 0x47 or not packet[1] & 0x40:  # only packets that start a table
+            continue
+        pid = ((packet[1] & 0x1F) << 8) | packet[2]
+        if pid and pid not in pmt_pids:
+            continue
+        start = 4 + (1 + packet[4] if packet[3] & 0x20 else 0)  # skip adaptation field
+        if start >= 188:
+            continue
+        table = packet[start + 1 + packet[start]:]
+        if len(table) < 12:
+            continue
+        end = min(len(table), 3 + (((table[1] & 0x0F) << 8) | table[2]) - 4)
+        if pid == 0:
+            for j in range(8, end - 3, 4):
+                if table[j] or table[j + 1]:
+                    pmt_pids.add(((table[j + 2] & 0x1F) << 8) | table[j + 3])
+            continue
+        types, j = set(), 12 + (((table[10] & 0x0F) << 8) | table[11])
+        while j + 5 <= end:
+            types.add(table[j])
+            j += 5 + (((table[j + 3] & 0x0F) << 8) | table[j + 4])
+        if types & TS_VIDEO:
+            return True
+        return False if types and types <= TS_AUDIO | {0x15, 0x86} else None
+    return None
+
+
+def master_video(lines: list[str]) -> tuple[bool, str | None]:
+    """(audio_only, variant to probe) for a master playlist."""
+    variants = []
+    for i, line in enumerate(lines):
+        if line.startswith("#EXT-X-STREAM-INF"):
+            uri = next((x for x in lines[i + 1:] if x and not x.startswith("#")), None)
+            if uri:
+                codecs = re.search(r'CODECS="([^"]*)"', line)
+                video = "RESOLUTION=" in line or bool(codecs and VIDEO_CODECS.search(codecs.group(1)))
+                variants.append((video, bool(codecs), uri))
+    for video, _, uri in variants:
+        if video:
+            return False, uri
+    audio_only = bool(variants) and all(has_codecs for _, has_codecs, _ in variants)
+    return audio_only, variants[0][2] if variants else None
+
+
 def alive(item: tuple[list[str], str], timeout: float = 6) -> bool:
+    """True when the stream answers and is not audio only."""
     meta, url = item
     try:
         target, headers = clean_stream_url(url), headers_for(meta, url)
@@ -264,18 +328,21 @@ def alive(item: tuple[list[str], str], timeout: float = 6) -> bool:
             final, body = fetch(target, headers, timeout)
             head = body.lstrip()[:200].lower()
             if not head.startswith(b"#extm3u"):
-                return bool(head) and not head.startswith((b"<!doctype", b"<html", b"{"))
-            uris = [
-                line.strip()
-                for line in body.decode("utf-8", errors="ignore").splitlines()
-                if line.strip() and not line.startswith("#")
-            ]
+                if not head or head.startswith((b"<!doctype", b"<html", b"{")):
+                    return False
+                return media_has_video(body) is not False
+            lines = [x.strip() for x in body.decode("utf-8", errors="ignore").splitlines()]
+            uris = [x for x in lines if x and not x.startswith("#")]
             if not uris:
                 return False
-            is_master = b"#EXT-X-STREAM-INF" in body
-            target = urljoin(final, uris[0] if is_master else uris[-1])
-        fetch(target, headers, timeout)
-        return True
+            if b"#EXT-X-STREAM-INF" in body:
+                audio_only, variant = master_video(lines)
+                if audio_only:
+                    return False
+                target = urljoin(final, variant or uris[0])
+            else:
+                target = urljoin(final, uris[-1])
+        return media_has_video(fetch(target, headers, timeout)[1]) is not False
     except Exception:
         return False
 
@@ -670,6 +737,14 @@ def check_and_export(blocks: list[str], args) -> None:
     print("[CATEGORY] " + ", ".join(f"{c}={counts[c]}" for c in CATEGORY_ORDER))
 
 
+def is_radio(meta: str) -> bool:
+    """Radio stations are audio only, so they are left out."""
+    info = meta.split("\n")[0]
+    group = re.search(r'group-title="([^"]*)"', info)
+    text = f"{info.rpartition(',')[2]} {group.group(1) if group else ''}".lower()
+    return bool(re.search(r"\b(?:radio|fm)\b", text)) and not re.search(r"\btv\b", text)
+
+
 def build(args) -> int:
     """Merge every source playlist (best priority first), check streams, export."""
     seen_urls: set[str] = set()
@@ -683,6 +758,8 @@ def build(args) -> int:
                 continue
             host = (urlsplit(cleaned).hostname or "").lower()
             if any(host == d or host.endswith("." + d) for d in BLOCKED_HOSTS):
+                continue
+            if is_radio(meta):
                 continue
             u_key = key(cleaned)
             if u_key in seen_urls:
