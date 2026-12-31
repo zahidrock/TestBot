@@ -26,8 +26,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from engine import (
-    alive, channel_key, custom_names, entry_name, key, parse_m3u_entries, save_channels,
-    write_atomic,
+    alive, channel_database, channel_key, custom_names, entry_name, is_real_channel, key,
+    parse_m3u_entries, save_channels, write_atomic,
 )
 
 OUTPUT = Path("playlists/github.m3u")
@@ -57,6 +57,15 @@ MAX_ENTRIES = int(os.getenv("GITHUB_MAX_ENTRIES", "25000"))
 TIME_BUDGET = float(os.getenv("GITHUB_TIME_BUDGET_SEC", "720"))
 MAX_FILE_BYTES = 8_000_000
 SAMPLE = 5
+LISTING_VERSION = 2  # bump to list every known repo again (e.g. after adding a file type)
+PLAYLIST_TYPES = (".m3u", ".m3u8", ".json", ".txt")
+NOT_CHANNEL_FILES = re.compile(
+    r"(^|/)(node_modules/|\.|package(-lock)?\.json|tsconfig|composer|manifest\.json|requirements|license|robots)",
+    re.IGNORECASE,
+)
+STREAM_URL = re.compile(r"^https?://\S+?(\.m3u8|\.mpd|\.ts(\?|$)|/live/|/hls/|:\d{2,5}/)", re.IGNORECASE)
+URL_KEYS = ("url", "stream_url", "streamurl", "stream", "link", "src", "file", "playurl", "m3u8")
+NAME_KEYS = ("name", "title", "channel_name", "channelname", "channel")
 
 
 class RateLimited(Exception):
@@ -110,7 +119,7 @@ def update_state(state: dict, found: dict[str, dict]) -> None:
     calls = 0
     for name, info in sorted(found.items(), key=lambda kv: kv[1]["pushed_at"], reverse=True):
         old = state.get(name, {})
-        if old.get("pushed_at") == info["pushed_at"]:
+        if old.get("pushed_at") == info["pushed_at"] and old.get("v") == LISTING_VERSION:
             continue
         if calls >= MAX_TREE_CALLS:
             break
@@ -123,14 +132,18 @@ def update_state(state: dict, found: dict[str, dict]) -> None:
             break
         except Exception:
             continue
-        paths = [
-            item["path"] for item in tree.get("tree", [])
-            if item.get("type") == "blob"
-            and item.get("path", "").lower().endswith((".m3u", ".m3u8"))
-            and 0 < item.get("size", 0) <= MAX_FILE_BYTES
-        ][:MAX_FILES_PER_REPO]
+        paths = sorted(
+            (
+                item["path"] for item in tree.get("tree", [])
+                if item.get("type") == "blob"
+                and item.get("path", "").lower().endswith(PLAYLIST_TYPES)
+                and not NOT_CHANNEL_FILES.search(item["path"])
+                and 0 < item.get("size", 0) <= MAX_FILE_BYTES
+            ),
+            key=lambda p: not p.lower().endswith((".m3u", ".m3u8")),  # real playlists first
+        )[:MAX_FILES_PER_REPO]
         files = old.get("files", {})
-        state[name] = {**info, "files": {p: files.get(p, {}) for p in paths}}
+        state[name] = {**info, "v": LISTING_VERSION, "files": {p: files.get(p, {}) for p in paths}}
     print(f"[GITHUB] listed files for {calls} new/changed repos")
 
 
@@ -145,6 +158,38 @@ def is_public_url(url: str) -> bool:
         return False
 
 
+def json_channels(node, group: str = ""):
+    """Yield channel dicts from any JSON shape."""
+    if isinstance(node, list):
+        for child in node:
+            yield from json_channels(child, group)
+    elif isinstance(node, dict):
+        low = {str(k).lower(): v for k, v in node.items()}
+        text = lambda *keys: next((str(low[k]).strip() for k in keys if isinstance(low.get(k), str) and low[k].strip()), "")
+        url = next((v for k in URL_KEYS if isinstance(v := low.get(k), str) and STREAM_URL.match(v)), "")
+        name = text(*NAME_KEYS)
+        own_group = text("group", "group_title", "category") or group
+        if url and name:
+            yield {"url": url, "name": name, "group": own_group or "Unsorted",
+                   "tvg_id": text("tvg_id", "tvg-id"), "referer": text("referer", "referrer"),
+                   "user_agent": text("user_agent", "useragent", "user-agent")}
+        for value in node.values():
+            if isinstance(value, (dict, list)):
+                yield from json_channels(value, name if not url and name else own_group)
+
+
+def text_channels(text: str):
+    """Yield channels from 'name,link' lines ('group,#genre#' starts a group)."""
+    group = "Unsorted"
+    for line in text.splitlines():
+        name, _, url = line.strip().partition(",")
+        url = url.strip()
+        if url == "#genre#":
+            group = name.strip() or group
+        elif name.strip() and STREAM_URL.match(url):
+            yield {"url": url.split("$")[0].split("#")[0], "name": name.strip(), "group": group}
+
+
 def load_playlist(raw_url: str) -> list[tuple[str, str, str]]:
     req = urllib.request.Request(raw_url, headers={"User-Agent": "TestBot-IPTV"})
     with urllib.request.urlopen(req, timeout=15) as r:
@@ -153,7 +198,19 @@ def load_playlist(raw_url: str) -> list[tuple[str, str, str]]:
         return []  # a single HLS stream manifest, not a channel list
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "list.m3u"
-        path.write_bytes(data)
+        if b"#EXTINF" in data:
+            path.write_bytes(data)
+        else:
+            text = data.decode("utf-8-sig", errors="ignore")
+            if raw_url.lower().endswith(".json"):
+                items = list(json_channels(json.loads(text)))
+            elif raw_url.lower().endswith(".txt"):
+                items = list(text_channels(text))
+            else:
+                return []
+            if not items:
+                return []
+            save_channels(str(path), items)
         return parse_m3u_entries(path, "GitHub")
 
 
@@ -249,6 +306,9 @@ def main() -> int:
         not j[1]["files"][j[2]].get("active", False), j[1]["files"][j[2]].get("checked", 0),
     ))
 
+    wanted = {channel_key(n) for n in custom_names()} - {""}
+    filtering = bool(channel_database()[1])
+
     def process(job):
         name, repo, path = job
         if time.monotonic() >= deadline:
@@ -257,6 +317,8 @@ def main() -> int:
             name, urllib.parse.quote(repo["branch"]), urllib.parse.quote(path))
         try:
             entries = load_playlist(raw)
+            if filtering:  # keep only wanted-language channels, before any limit applies
+                entries = [e for e in entries if is_real_channel(f"{e[1]}\n{e[0]}", wanted)]
             active = bool(entries) and has_live_stream(entries)
         except Exception:
             entries, active = [], False
@@ -266,7 +328,6 @@ def main() -> int:
     with ThreadPoolExecutor(16) as pool:
         results = list(pool.map(process, jobs))
 
-    wanted = {channel_key(n) for n in custom_names()} - {""}
     unique: dict[str, str] = {}
     for entries in results:
         for url, meta, _ in entries:
