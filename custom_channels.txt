@@ -3,6 +3,7 @@ Zee Bangla
 Colors Bangla
 Jalsha Movies
 B Prime Bangla
+Sony Aath
 Gazi TV
 Nagorik TV
 Jamuna TV
@@ -57,7 +58,6 @@ Sony Movies
 Cinemax
 Action 24
 Nickelodeon (Nick)
-Pogo
 Cartoon Network
 Hungama TV
 Disney Channel
