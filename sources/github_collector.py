@@ -88,12 +88,19 @@ def api(url: str) -> dict:
         raise
 
 
-def search_repos() -> dict[str, dict]:
+def search_repos(state: dict | None = None) -> dict[str, dict]:
     since = (datetime.date.today() - datetime.timedelta(days=ACTIVE_DAYS)).isoformat()
     found: dict[str, dict] = {}
     pause = 2.5 if os.getenv("GITHUB_TOKEN") else 7.0  # search API is limited per minute
+    history: dict[str, list] = {}  # query -> [repos known from it, working links they gave]
+    for repo in (state or {}).values():
+        tally = history.setdefault(repo.get("query", ""), [0, 0])
+        tally[0] += 1
+        tally[1] += sum(f.get("good", 0) for f in repo.get("files", {}).values())
     for query in QUERIES:
-        for page in range(1, SEARCH_PAGES + 1):
+        repos_seen, good = history.get(query, [0, 0])
+        pages = 2 if repos_seen >= 10 and not good else SEARCH_PAGES  # look less where nothing works
+        for page in range(1, pages + 1):
             params = urllib.parse.urlencode({
                 "q": f"{query} pushed:>{since}", "sort": "updated", "per_page": 100, "page": page,
             })
@@ -106,10 +113,11 @@ def search_repos() -> dict[str, dict]:
                 print(f"[GITHUB] search failed ({query}): {type(exc).__name__}")
                 break
             for repo in items:
-                found[repo["full_name"]] = {
+                found.setdefault(repo["full_name"], {
                     "branch": repo.get("default_branch") or "main",
                     "pushed_at": repo.get("pushed_at") or "",
-                }
+                    "query": (state or {}).get(repo["full_name"], {}).get("query") or query,
+                })
             time.sleep(pause)
             if len(items) < 100:
                 break
@@ -322,7 +330,7 @@ def main() -> int:
     except (OSError, ValueError):
         state = {}
 
-    found = search_repos()
+    found = search_repos(state)
     expand_owners(state, found)
     update_state(state, found)
     working = {key(clean_stream_url(u)) for u, _, _ in parse_m3u_entries(CHECKED, "checked")}
@@ -343,7 +351,10 @@ def main() -> int:
 
     def process(job):
         name, repo, path = job
-        if time.monotonic() >= deadline:
+        old = repo["files"][path]
+        # A file with nothing working three times in a row is retried only every three days.
+        if time.monotonic() >= deadline or (
+                old.get("fails", 0) >= 3 and time.time() - old.get("checked", 0) < 3 * 86400):
             return []
         raw = "https://raw.githubusercontent.com/{}/{}/{}".format(
             name, urllib.parse.quote(repo["branch"]), urllib.parse.quote(path))
@@ -356,7 +367,8 @@ def main() -> int:
             entries, active = [], False
         good = sum(key(clean_stream_url(u)) in working for u, _, _ in entries)
         repo["files"][path] = {
-            "active": active, "checked": int(time.time()), "entries": len(entries), "good": good}
+            "active": active, "checked": int(time.time()), "entries": len(entries), "good": good,
+            "fails": 0 if active else old.get("fails", 0) + 1}
         return entries if active else []
 
     with ThreadPoolExecutor(16) as pool:
