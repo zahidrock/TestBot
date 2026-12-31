@@ -37,7 +37,11 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
 
 ROOT = Path(__file__).resolve().parents[1]  # repo root
 BLOCKED_HOSTS = ("jagobd.com", "jagobd.com.bd")  # links from these never enter the playlists
-HOST_PRIORITY = {"gpcdn.net": 20}  # host rule for custom channels (smaller = preferred)
+# Host rules for custom channels (smaller = preferred). AynaOTT is 10, other sources 40 and up.
+HOST_PRIORITY = (
+    (re.compile(r"(^|\.)gpcdn\.net$"), 20),
+    (re.compile(r"(^|\.)yuppcdn\.net$|^yupp[\w-]*\.akamaized\.net$"), 30),  # YuppTV
+)
 ENGINE_RE = re.compile(r"^# ENGINE: (\{.*\})\s*$", re.MULTILINE)
 BUILD_LIMIT_MIN = 105  # keep below the workflow job timeout (120)
 DEAD_CACHE = Path("data/dead_links.json")
@@ -650,8 +654,8 @@ def custom_source_rank():
         url = block.split("\n")[-1]
         host = (urlsplit(url).hostname or "").lower()
         best = priorities.get(key(url), 1000)
-        for domain, priority in HOST_PRIORITY.items():
-            if host == domain or host.endswith("." + domain):
+        for pattern, priority in HOST_PRIORITY:
+            if pattern.search(host):
                 best = min(best, priority)
         return best
 
