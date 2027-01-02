@@ -1,3 +1,20 @@
+# Fixed link:  Channel Name | http://link
+# Categories: delete a 'category:' line to hide that category.
+category: Bangladesh
+category: Hindi Movies
+category: English Movies
+category: Kolkata Movies
+category: Hindi Music
+category: English Music
+category: Kolkata Music
+category: Hindi Sports
+category: English Sports
+category: Kolkata Sports
+category: Hindi Cartoon
+category: English Cartoon
+category: Kolkata Cartoon
+category: Documentary
+
 Star Jalsha
 Zee Bangla
 Colors Bangla
