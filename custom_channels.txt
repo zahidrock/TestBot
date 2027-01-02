@@ -1,9 +1,9 @@
 # Fixed link:  Channel Name | http://link
 # Categories: delete a 'category:' line to hide that category.
 category: Bangladesh
+category: Kolkata Movies
 category: Hindi Movies
 category: English Movies
-category: Kolkata Movies
 category: Hindi Music
 category: English Music
 category: Kolkata Music
@@ -15,8 +15,8 @@ category: English Cartoon
 category: Kolkata Cartoon
 category: Documentary
 
-Star Jalsha
-Zee Bangla
+Star Jalsha | https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8
+Zee Bangla | https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeBanglaHD.m3u8
 Colors Bangla
 Jalsha Movies
 B Prime Bangla
