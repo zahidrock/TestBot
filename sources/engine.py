@@ -605,7 +605,39 @@ def channel_database() -> tuple[dict, dict, dict, dict]:
     return by_id, by_name, keep_id, keep_name
 
 
+# Bangladeshi channels whose names do not say "Bangla". The whole name must match.
+BD_NAMES = re.compile(
+    r"(?:atn|atn news|btv(?: ctg| national| world| news)?|sangsad|channel (?:i|1|9|16|24|s)|ntv|rtv"
+    r"|ekushey|boishakhi|desh|my|mohona|bijoy|somoy(?: news)?|independent|maasranga|gazi|gtv|ekattor"
+    r"|71|asian|sa|ananda|jamuna|deepto|dbc(?: news)?|news ?24(?: bd)?|duronto|nagorik|t sports|ekhon"
+    r"|nexus|global|deshi|rajdhani|matribhumi|news ?21|nrb|green)(?: tv)?")
+
+
+def is_bangla(block: str) -> bool:
+    """True only for Bangladeshi or Bangla-language channels, not foreign namesakes."""
+    info = block.split("\n")[0]
+    name = entry_name(block).lower()
+    if re.search(r"bangla|bengali|বাংলা", name) or re.search(r'tvg-id="[^"]*\.bd\b', info):
+        return True
+    if re.match(r"\s*bd\s*[:|]", name):
+        return True
+    if re.match(r"\s*[a-z]{2,3}\s*:", name) or re.search(r'tvg-id="[^"]*\.(?!bd\b)[a-z]{2}(?:@|")', info):
+        return False
+    plain = re.sub(r"\[.*?\]|\(.*?\)|\b(?:fhd|uhd|hd|sd|4k|\d{3,4}p)\b", " ", name)
+    return bool(BD_NAMES.fullmatch(" ".join(plain.split())))
+
+
 def categorize(block: str) -> str | None:
+    """Like guess_category, but "Bangladesh" is only for Bangladeshi or Bangla channels."""
+    category = guess_category(block)
+    if category == "Bangladesh" and not is_bangla(block):
+        name = channel_key(entry_name(block))
+        if not any(channel_key(k) == name and v == "Bangladesh" for k, v in OVERRIDES.items()):
+            return None
+    return category
+
+
+def guess_category(block: str) -> str | None:
     """Return one of CATEGORY_ORDER, or None when the language or type is unclear."""
     info = block.split("\n")[0]
     words = lambda text: " ".join(re.sub(r"[^\w\u0980-\u09ff]+", " ", text.lower()).split())
@@ -699,7 +731,12 @@ def set_group(block: str, group: str) -> str:
 
 def apply_category(block: str) -> str:
     category = categorize(block)
-    return set_group(block, category) if category else block
+    if category:
+        return set_group(block, category)
+    # A source's own "Bangladesh" group is not trusted either.
+    if re.search(r'group-title="[^"]*bangla[^"]*"', block.split("\n")[0], re.IGNORECASE) and not is_bangla(block):
+        return set_group(block, "Others")
+    return block
 
 
 def category_sort_key(block: str) -> tuple[int, str]:
