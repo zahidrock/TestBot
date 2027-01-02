@@ -1,9 +1,9 @@
-# Source performance (2027-01-02 05:55 UTC)
+# Source performance (2027-01-02 06:53 UTC)
 
 | Source | Links | Checked | Working | Success | Last run |
 |---|---|---|---|---|---|
-| universal_cdn_discovery | 2479 | 401 | 382 | 92% | ok |
-| forge_collector | 697 | 673 | 454 | 70% | ok |
-| discover_sources | 16293 | 5063 | 3096 | 61% | ok |
-| aynaott_scraper | 232 | 158 | 54 | 46% | ok |
-| github_collector | 37980 | 24110 | 10554 | 42% | ok |
+| universal_cdn_discovery | 2500 | 399 | 378 | 93% | ok |
+| forge_collector | 697 | 673 | 450 | 69% | ok |
+| discover_sources | 16287 | 5063 | 3081 | 61% | ok |
+| aynaott_scraper | 232 | 158 | 55 | 44% | ok |
+| github_collector | 37989 | 24116 | 11041 | 43% | ok |
