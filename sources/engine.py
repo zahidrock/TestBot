@@ -480,7 +480,7 @@ KINDS = ("Movies", "Music", "Sports", "Cartoon")
 # "Bangladesh" holds every Bangladeshi channel, whatever its type.
 CATEGORY_ORDER = ["Bangladesh"] + [f"{lang} {kind}" for kind in KINDS for lang in LANGUAGES]
 CATEGORY_ORDER.append("Documentary")  # one group for all languages
-GEO_BLOCKED = re.compile(r"geo[\s_-]?block", re.IGNORECASE)  # left out of custom_playlist.m3u
+HIDDEN = re.compile(r"geo[\s_-]?block|\bads?[\s_-]?only\b", re.IGNORECASE)  # left out of the playlists
 CUSTOM_GROUP = "My Channels"  # group shown for custom_channels.txt entries
 
 # Your corrections win over everything: "channel name": "Bangladesh" (or None to exclude).
@@ -791,7 +791,7 @@ def check_and_export(blocks: list[str], args, scores: dict[str, float] | None = 
     best: dict[str, str] = {}
     for block, _ in sorted(active, key=lambda x: x[1]):
         k = channel_key(entry_name(block))
-        if k:
+        if k and not HIDDEN.search(block.split("\n")[0]):
             best.setdefault(k, block)
     # Bangladesh and the other categories first (in CATEGORY_ORDER), everything else after them by name.
     save("clean_playlist.m3u",
@@ -802,7 +802,7 @@ def check_and_export(blocks: list[str], args, scores: dict[str, float] | None = 
     preferred: dict[str, str] = {}
     for block, _ in sorted(active, key=lambda x: (rank(x[0]), x[1])):
         k = channel_key(entry_name(block))
-        if k in wanted_set and not GEO_BLOCKED.search(block.split("\n")[0]):
+        if k in wanted_set and not HIDDEN.search(block.split("\n")[0]):
             preferred.setdefault(k, block)
     # A pinned link always wins, whether or not it passed the check.
     pinned = pinned_links()
@@ -821,7 +821,7 @@ def check_and_export(blocks: list[str], args, scores: dict[str, float] | None = 
     open_best: dict[str, str] = {}
     for block, _ in sorted(active, key=lambda x: x[1]):
         k = channel_key(entry_name(block))
-        if k and k not in wanted_set and not GEO_BLOCKED.search(block.split("\n")[0]):
+        if k and k not in wanted_set and not HIDDEN.search(block.split("\n")[0]):
             open_best.setdefault(k, block)
     selected = selected_categories()
     rest = sorted((b for b in open_best.values() if categorize(b) in selected), key=category_sort_key)
