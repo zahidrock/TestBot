@@ -22562,6 +22562,8 @@ https://live02-seg.msf.cdn.mediaset.net/live/ch-kq/kq-clr.isml/index.m3u8
 https://sportsitalia-samsungitaly.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Italy",Donna TV Ⓢ
 https://5f11919dca3bd.streamlock.net/donnatv/donnatv/playlist.m3u8
+#EXTINF:-1 group-title="Italy",IlSole24OreTV
+https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8
 #EXTINF:-1 group-title="Italy",SuperTennis
 https://live-embed.supertennix.hiway.media/restreamer/supertennix_client/gpu-a-c0-16/restreamer/outgest/aa3673f1-e178-44a9-a947-ef41db73211a/manifest.m3u8
 #EXTINF:-1 group-title="Italy",Alma TV
@@ -22576,8 +22578,6 @@ https://kk.fluid.stream/KKMulti/smil:KissKissTV.smil/playlist.m3u8
 https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S38122967/2lyQRIAAGgRR/playlist.m3u8
 #EXTINF:-1 group-title="Italy",MAN-GA
 https://c65b9e710bde44819015af98e72cd7ab.msvdn.net/live/S93572876/aILSQPYFY3pF/playlist.m3u
-#EXTINF:-1 group-title="Italy",Radio24-IlSole24OreTV
-https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8
 #EXTINF:-1 group-title="Italy",Gambero Rosso
 https://cdndirector.dailymotion.com/cdn/live/video/x9us6y4.m3u8?sec=h5bGwJYFZy9AO66NpfTxbhTni9e637DUu_SUPhn3MewWKmiD4Rmw0UuwfufSVb3G
 #EXTINF:-1 group-title="Italy",RadioFreccia
@@ -22592,6 +22592,8 @@ https://legaseriea-live-prd.cdn.netrw.it/out/v1/s-prd/ch-01-prd-s-v2/hls-ch-01-p
 https://d3k8wzt41aflvx.cloudfront.net/RAIHD/Live.m3u8
 #EXTINF:-1 group-title="Italy",Rai Italia Nord America
 https://d3k8wzt41aflvx.cloudfront.net/RAIUSA/Live.m3u8
+#EXTINF:-1 group-title="Italy",BIKE Channel
+https://streamcdnf45-018e1901ad234f04ae16388eda6778e5.msvdn.net/live/S94763187/reFXDHQfBndw/playlist.m3u8
 #EXTINF:-1 group-title="Italy",Radio Montecarlo TV Ⓖ
 https://live02-seg.msr.cdn.mediaset.net/live/ch-bb/bb-clr.isml/index.m3u8
 #EXTINF:-1 group-title="Italy",Virgin Radio TV Ⓖ
@@ -25137,404 +25139,404 @@ https://r.il.cdn-redge.media/livehls/oil/freetv/live/yalduti_songs/live.livx/pla
 http://183.207.249.15/PLTV/4/224/3221225933/index.m3u8
 #EXTINF:-1 group-title="Kids",Yoyo
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/yoyo/live.livx/playlist.m3u8
-#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 13656
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_13656.ts
-#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 13657
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_13657.ts
-#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 13658
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_13658.ts
-#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 13659
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_13659.ts
-#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 13660
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_13660.ts
-#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 13661
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_13661.ts
-#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 13662
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_13662.ts
-#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 13663
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_13663.ts
-#EXTINF:-1 group-title="Playlist",Index 7 18386002
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18386002.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18386003
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18386003.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18386004
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18386004.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18386005
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18386005.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18386006
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18386006.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 7 18386007
-https://d7x8z4yuq42qn.cloudfront.net/index_7_18386007.ts?m=1685454710
-#EXTINF:-1 group-title="Playlist",Index 3 11521632
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521632.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521633
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521633.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521634
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521634.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521635
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521635.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521636
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521636.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521637
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521637.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521638
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521638.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521639
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521639.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521640
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521640.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Index 3 11521641
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11521641.ts?m=1728054567
-#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 13655
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_13655.ts
-#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 13656
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_13656.ts
-#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 13657
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_13657.ts
-#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 13658
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_13658.ts
-#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 13659
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_13659.ts
-#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 13660
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_13660.ts
-#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 13661
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_13661.ts
-#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 13662
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_13662.ts
-#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 13627
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_13627.ts
-#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 13628
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_13628.ts
-#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 13629
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_13629.ts
-#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 13630
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_13630.ts
-#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 13631
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_13631.ts
-#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 13632
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_13632.ts
-#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 13633
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_13633.ts
-#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 13634
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_13634.ts
-#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 13656
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_13656.ts
-#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 13657
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_13657.ts
-#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 13658
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_13658.ts
-#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 13659
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_13659.ts
-#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 13660
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_13660.ts
-#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 13661
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_13661.ts
-#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 13662
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_13662.ts
-#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 13663
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_13663.ts
-#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 13660
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_13660.ts
-#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 13661
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_13661.ts
-#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 13662
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_13662.ts
-#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 13663
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_13663.ts
-#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 13664
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_13664.ts
-#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 13665
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_13665.ts
-#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 13666
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_13666.ts
-#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 13667
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_13667.ts
-#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 13655
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_13655.ts
-#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 13656
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_13656.ts
-#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 13657
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_13657.ts
-#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 13658
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_13658.ts
-#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 13659
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_13659.ts
-#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 13660
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_13660.ts
-#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 13661
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_13661.ts
-#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 13662
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_13662.ts
-#EXTINF:-1 group-title="Playlist",Index 5 65578694
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578694.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578695
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578695.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578696
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578696.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578697
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578697.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578698
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578698.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578699
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578699.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578700
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578700.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578701
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578701.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578702
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578702.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 65578703
-https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65578703.ts?m=1598670020
-#EXTINF:-1 group-title="Playlist",Index 5 18548833
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18548833.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18548834
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18548834.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18548835
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18548835.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18548836
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18548836.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18548837
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18548837.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18548838
-https://d2o3r1shda7xvv.cloudfront.net/index_5_18548838.ts?m=1783949155
-#EXTINF:-1 group-title="Playlist",Index 5 18377436
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18377436.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18377437
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18377437.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18377438
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18377438.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18377439
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18377439.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18377440
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18377440.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Index 5 18377441
-https://d2dsoyvkr33m05.cloudfront.net/index_5_18377441.ts?m=1688380915
-#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 50150
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_50150.ts
-#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 50151
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_50151.ts
-#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 50152
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_50152.ts
-#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 50153
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_50153.ts
-#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 50154
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_50154.ts
-#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 50155
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_50155.ts
-#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 50156
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_50156.ts
-#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 50157
-https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_50157.ts
+#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 17342
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_17342.ts
+#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 17343
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_17343.ts
+#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 17344
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_17344.ts
+#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 17345
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_17345.ts
+#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 17346
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_17346.ts
+#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 17347
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_17347.ts
+#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 17348
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_17348.ts
+#EXTINF:-1 group-title="Playlist",Media Usjuoxhld B1928000 17349
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/media-usjuoxhld_b1928000_17349.ts
+#EXTINF:-1 group-title="Playlist",Index 7 18388471
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18388471.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18388472
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18388472.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18388473
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18388473.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18388474
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18388474.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18388475
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18388475.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 7 18388476
+https://d7x8z4yuq42qn.cloudfront.net/index_7_18388476.ts?m=1685454710
+#EXTINF:-1 group-title="Playlist",Index 3 11524087
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524087.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524088
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524088.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524089
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524089.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524090
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524090.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524091
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524091.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524092
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524092.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524093
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524093.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524094
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524094.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524095
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524095.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Index 3 11524096
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3_11524096.ts?m=1728054567
+#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 17342
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_17342.ts
+#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 17343
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_17343.ts
+#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 17344
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_17344.ts
+#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 17345
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_17345.ts
+#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 17346
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_17346.ts
+#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 17347
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_17347.ts
+#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 17348
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_17348.ts
+#EXTINF:-1 group-title="Playlist",Media U59Xjohsf B1928000 17349
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/media-u59xjohsf_b1928000_17349.ts
+#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 17313
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_17313.ts
+#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 17314
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_17314.ts
+#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 17315
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_17315.ts
+#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 17316
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_17316.ts
+#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 17317
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_17317.ts
+#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 17318
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_17318.ts
+#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 17319
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_17319.ts
+#EXTINF:-1 group-title="Playlist",Media U8Gq1Tgge B1928000 17320
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/media-u8gq1tgge_b1928000_17320.ts
+#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 17342
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_17342.ts
+#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 17343
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_17343.ts
+#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 17344
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_17344.ts
+#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 17345
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_17345.ts
+#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 17346
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_17346.ts
+#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 17347
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_17347.ts
+#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 17348
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_17348.ts
+#EXTINF:-1 group-title="Playlist",Media U3Key8Nf4 B2628000 17349
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/media-u3key8nf4_b2628000_17349.ts
+#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 17347
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_17347.ts
+#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 17348
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_17348.ts
+#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 17349
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_17349.ts
+#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 17350
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_17350.ts
+#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 17351
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_17351.ts
+#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 17352
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_17352.ts
+#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 17353
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_17353.ts
+#EXTINF:-1 group-title="Playlist",Media Uzbvn0Tsn B2628000 17354
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/media-uzbvn0tsn_b2628000_17354.ts
+#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 17342
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_17342.ts
+#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 17343
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_17343.ts
+#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 17344
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_17344.ts
+#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 17345
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_17345.ts
+#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 17346
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_17346.ts
+#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 17347
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_17347.ts
+#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 17348
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_17348.ts
+#EXTINF:-1 group-title="Playlist",Media U4R8A9Qxg B1928000 17349
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/media-u4r8a9qxg_b1928000_17349.ts
+#EXTINF:-1 group-title="Playlist",Index 5 65582380
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582380.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582381
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582381.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582382
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582382.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582383
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582383.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582384
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582384.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582385
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582385.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582386
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582386.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582387
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582387.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582388
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582388.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 65582389
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5_65582389.ts?m=1598670020
+#EXTINF:-1 group-title="Playlist",Index 5 18551303
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18551303.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18551304
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18551304.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18551305
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18551305.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18551306
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18551306.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18551307
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18551307.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18551308
+https://d2o3r1shda7xvv.cloudfront.net/index_5_18551308.ts?m=1783949155
+#EXTINF:-1 group-title="Playlist",Index 5 18379920
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18379920.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18379921
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18379921.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18379922
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18379922.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18379923
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18379923.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18379924
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18379924.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Index 5 18379925
+https://d2dsoyvkr33m05.cloudfront.net/index_5_18379925.ts?m=1688380915
+#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 53837
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_53837.ts
+#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 53838
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_53838.ts
+#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 53839
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_53839.ts
+#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 53840
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_53840.ts
+#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 53841
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_53841.ts
+#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 53842
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_53842.ts
+#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 53843
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_53843.ts
+#EXTINF:-1 group-title="Playlist",Media U6I8Ro35F B1928000 53844
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/media-u6i8ro35f_b1928000_53844.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74310.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80454.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74311.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80455.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74312.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80456.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74313.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80457.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74314.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80458.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74315.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80459.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74316.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80460.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74317.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80461.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74318.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80462.ts
 #EXTINF:-1 group-title="Playlist",Erodekrishnatv
-http://103.110.236.141:8080/hls/erodekrishnatv/74319.ts
-#EXTINF:-1 group-title="Playlist",13 0 S000748
-http://103.175.73.12:8080/live/13/13_0_s000748.m4s
-#EXTINF:-1 group-title="Playlist",13 0 S000749
-http://103.175.73.12:8080/live/13/13_0_s000749.m4s
-#EXTINF:-1 group-title="Playlist",13 0 S000750
-http://103.175.73.12:8080/live/13/13_0_s000750.m4s
-#EXTINF:-1 group-title="Playlist",143 0 S000729
-http://103.175.73.12:8080/live/143/143_0_s000729.m4s
-#EXTINF:-1 group-title="Playlist",143 0 S000730
-http://103.175.73.12:8080/live/143/143_0_s000730.m4s
-#EXTINF:-1 group-title="Playlist",143 0 S000731
-http://103.175.73.12:8080/live/143/143_0_s000731.m4s
-#EXTINF:-1 group-title="Playlist",15 0 S000746
-http://103.175.73.12:8080/live/15/15_0_s000746.m4s
-#EXTINF:-1 group-title="Playlist",15 0 S000747
-http://103.175.73.12:8080/live/15/15_0_s000747.m4s
-#EXTINF:-1 group-title="Playlist",15 0 S000748
-http://103.175.73.12:8080/live/15/15_0_s000748.m4s
-#EXTINF:-1 group-title="Playlist",151 0 S000732
-http://103.175.73.12:8080/live/151/151_0_s000732.ts
-#EXTINF:-1 group-title="Playlist",151 0 S000733
-http://103.175.73.12:8080/live/151/151_0_s000733.ts
-#EXTINF:-1 group-title="Playlist",151 0 S000734
-http://103.175.73.12:8080/live/151/151_0_s000734.ts
-#EXTINF:-1 group-title="Playlist",155 0 S000729
-http://103.175.73.12:8080/live/155/155_0_s000729.m4s
-#EXTINF:-1 group-title="Playlist",155 0 S000730
-http://103.175.73.12:8080/live/155/155_0_s000730.m4s
-#EXTINF:-1 group-title="Playlist",155 0 S000731
-http://103.175.73.12:8080/live/155/155_0_s000731.m4s
-#EXTINF:-1 group-title="Playlist",157 0 S000729
-http://103.175.73.12:8080/live/157/157_0_s000729.m4s
-#EXTINF:-1 group-title="Playlist",157 0 S000730
-http://103.175.73.12:8080/live/157/157_0_s000730.m4s
-#EXTINF:-1 group-title="Playlist",157 0 S000731
-http://103.175.73.12:8080/live/157/157_0_s000731.m4s
-#EXTINF:-1 group-title="Playlist",158 0 S000730
-http://103.175.73.12:8080/live/158/158_0_s000730.m4s
-#EXTINF:-1 group-title="Playlist",158 0 S000731
-http://103.175.73.12:8080/live/158/158_0_s000731.m4s
-#EXTINF:-1 group-title="Playlist",158 0 S000732
-http://103.175.73.12:8080/live/158/158_0_s000732.m4s
-#EXTINF:-1 group-title="Playlist",159 0 S000730
-http://103.175.73.12:8080/live/159/159_0_s000730.m4s
-#EXTINF:-1 group-title="Playlist",159 0 S000731
-http://103.175.73.12:8080/live/159/159_0_s000731.m4s
-#EXTINF:-1 group-title="Playlist",159 0 S000732
-http://103.175.73.12:8080/live/159/159_0_s000732.m4s
-#EXTINF:-1 group-title="Playlist",18 0 S000747
-http://103.175.73.12:8080/live/18/18_0_s000747.ts
-#EXTINF:-1 group-title="Playlist",18 0 S000748
-http://103.175.73.12:8080/live/18/18_0_s000748.ts
-#EXTINF:-1 group-title="Playlist",18 0 S000749
-http://103.175.73.12:8080/live/18/18_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",19 0 S000747
-http://103.175.73.12:8080/live/19/19_0_s000747.ts
-#EXTINF:-1 group-title="Playlist",19 0 S000748
-http://103.175.73.12:8080/live/19/19_0_s000748.ts
-#EXTINF:-1 group-title="Playlist",19 0 S000749
-http://103.175.73.12:8080/live/19/19_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",197 0 S000704
-http://103.175.73.12:8080/live/197/197_0_s000704.m4s
-#EXTINF:-1 group-title="Playlist",197 0 S000705
-http://103.175.73.12:8080/live/197/197_0_s000705.m4s
-#EXTINF:-1 group-title="Playlist",197 0 S000706
-http://103.175.73.12:8080/live/197/197_0_s000706.m4s
-#EXTINF:-1 group-title="Playlist",198 0 S000703
-http://103.175.73.12:8080/live/198/198_0_s000703.m4s
-#EXTINF:-1 group-title="Playlist",198 0 S000704
-http://103.175.73.12:8080/live/198/198_0_s000704.m4s
-#EXTINF:-1 group-title="Playlist",198 0 S000705
-http://103.175.73.12:8080/live/198/198_0_s000705.m4s
-#EXTINF:-1 group-title="Playlist",23 0 S000747
-http://103.175.73.12:8080/live/23/23_0_s000747.ts
-#EXTINF:-1 group-title="Playlist",23 0 S000748
-http://103.175.73.12:8080/live/23/23_0_s000748.ts
-#EXTINF:-1 group-title="Playlist",23 0 S000749
-http://103.175.73.12:8080/live/23/23_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",237 0 S000703
-http://103.175.73.12:8080/live/237/237_0_s000703.m4s
-#EXTINF:-1 group-title="Playlist",237 0 S000704
-http://103.175.73.12:8080/live/237/237_0_s000704.m4s
-#EXTINF:-1 group-title="Playlist",237 0 S000705
-http://103.175.73.12:8080/live/237/237_0_s000705.m4s
-#EXTINF:-1 group-title="Playlist",25 0 S000748
-http://103.175.73.12:8080/live/25/25_0_s000748.ts
-#EXTINF:-1 group-title="Playlist",25 0 S000749
-http://103.175.73.12:8080/live/25/25_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",25 0 S000750
-http://103.175.73.12:8080/live/25/25_0_s000750.ts
-#EXTINF:-1 group-title="Playlist",256 0 S000731
-http://103.175.73.12:8080/live/256/256_0_s000731.m4s
-#EXTINF:-1 group-title="Playlist",256 0 S000732
-http://103.175.73.12:8080/live/256/256_0_s000732.m4s
-#EXTINF:-1 group-title="Playlist",256 0 S000733
-http://103.175.73.12:8080/live/256/256_0_s000733.m4s
-#EXTINF:-1 group-title="Playlist",257 0 S000717
-http://103.175.73.12:8080/live/257/257_0_s000717.m4s
-#EXTINF:-1 group-title="Playlist",257 0 S000718
-http://103.175.73.12:8080/live/257/257_0_s000718.m4s
-#EXTINF:-1 group-title="Playlist",257 0 S000719
-http://103.175.73.12:8080/live/257/257_0_s000719.m4s
-#EXTINF:-1 group-title="Playlist",270 0 S000748
-http://103.175.73.12:8080/live/270/270_0_s000748.ts
-#EXTINF:-1 group-title="Playlist",270 0 S000749
-http://103.175.73.12:8080/live/270/270_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",270 0 S000750
-http://103.175.73.12:8080/live/270/270_0_s000750.ts
-#EXTINF:-1 group-title="Playlist",271 0 S000717
-http://103.175.73.12:8080/live/271/271_0_s000717.m4s
-#EXTINF:-1 group-title="Playlist",271 0 S000718
-http://103.175.73.12:8080/live/271/271_0_s000718.m4s
-#EXTINF:-1 group-title="Playlist",271 0 S000719
-http://103.175.73.12:8080/live/271/271_0_s000719.m4s
-#EXTINF:-1 group-title="Playlist",274 0 S000748
-http://103.175.73.12:8080/live/274/274_0_s000748.ts
-#EXTINF:-1 group-title="Playlist",274 0 S000749
-http://103.175.73.12:8080/live/274/274_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",274 0 S000750
-http://103.175.73.12:8080/live/274/274_0_s000750.ts
-#EXTINF:-1 group-title="Playlist",29 0 S000748
-http://103.175.73.12:8080/live/29/29_0_s000748.ts
-#EXTINF:-1 group-title="Playlist",29 0 S000749
-http://103.175.73.12:8080/live/29/29_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",29 0 S000750
-http://103.175.73.12:8080/live/29/29_0_s000750.ts
-#EXTINF:-1 group-title="Playlist",318 0 S000731
-http://103.175.73.12:8080/live/318/318_0_s000731.m4s
-#EXTINF:-1 group-title="Playlist",318 0 S000732
-http://103.175.73.12:8080/live/318/318_0_s000732.m4s
-#EXTINF:-1 group-title="Playlist",318 0 S000733
-http://103.175.73.12:8080/live/318/318_0_s000733.m4s
-#EXTINF:-1 group-title="Playlist",345 0 S000732
-http://103.175.73.12:8080/live/345/345_0_s000732.m4s
-#EXTINF:-1 group-title="Playlist",345 0 S000733
-http://103.175.73.12:8080/live/345/345_0_s000733.m4s
-#EXTINF:-1 group-title="Playlist",345 0 S000734
-http://103.175.73.12:8080/live/345/345_0_s000734.m4s
-#EXTINF:-1 group-title="Playlist",378 0 S000704
-http://103.175.73.12:8080/live/378/378_0_s000704.m4s
-#EXTINF:-1 group-title="Playlist",378 0 S000705
-http://103.175.73.12:8080/live/378/378_0_s000705.m4s
-#EXTINF:-1 group-title="Playlist",378 0 S000706
-http://103.175.73.12:8080/live/378/378_0_s000706.m4s
-#EXTINF:-1 group-title="Playlist",379 0 S000704
-http://103.175.73.12:8080/live/379/379_0_s000704.m4s
-#EXTINF:-1 group-title="Playlist",379 0 S000705
-http://103.175.73.12:8080/live/379/379_0_s000705.m4s
-#EXTINF:-1 group-title="Playlist",379 0 S000706
-http://103.175.73.12:8080/live/379/379_0_s000706.m4s
-#EXTINF:-1 group-title="Playlist",44 0 S000749
-http://103.175.73.12:8080/live/44/44_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",44 0 S000750
-http://103.175.73.12:8080/live/44/44_0_s000750.ts
-#EXTINF:-1 group-title="Playlist",44 0 S000751
-http://103.175.73.12:8080/live/44/44_0_s000751.ts
-#EXTINF:-1 group-title="Playlist",51 0 S000749
-http://103.175.73.12:8080/live/51/51_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",51 0 S000750
-http://103.175.73.12:8080/live/51/51_0_s000750.ts
-#EXTINF:-1 group-title="Playlist",51 0 S000751
-http://103.175.73.12:8080/live/51/51_0_s000751.ts
-#EXTINF:-1 group-title="Playlist",52 0 S000749
-http://103.175.73.12:8080/live/52/52_0_s000749.ts
-#EXTINF:-1 group-title="Playlist",52 0 S000750
-http://103.175.73.12:8080/live/52/52_0_s000750.ts
-#EXTINF:-1 group-title="Playlist",52 0 S000751
-http://103.175.73.12:8080/live/52/52_0_s000751.ts
-#EXTINF:-1 group-title="Playlist",664 0 S000705
-http://103.175.73.12:8080/live/664/664_0_s000705.m4s
-#EXTINF:-1 group-title="Playlist",664 0 S000706
-http://103.175.73.12:8080/live/664/664_0_s000706.m4s
-#EXTINF:-1 group-title="Playlist",664 0 S000707
-http://103.175.73.12:8080/live/664/664_0_s000707.m4s
-#EXTINF:-1 group-title="Playlist",Snbcinema 4458
-http://103.182.83.246/hls/snbcinema-4458.ts
-#EXTINF:-1 group-title="Playlist",Snbcinema 4459
-http://103.182.83.246/hls/snbcinema-4459.ts
-#EXTINF:-1 group-title="Playlist",Snbcinema 4460
-http://103.182.83.246/hls/snbcinema-4460.ts
-#EXTINF:-1 group-title="Playlist",Snbcinema 4461
-http://103.182.83.246/hls/snbcinema-4461.ts
-#EXTINF:-1 group-title="Playlist",Snbcinema 4462
-http://103.182.83.246/hls/snbcinema-4462.ts
-#EXTINF:-1 group-title="Playlist",Media W54225199 58797
-http://103.190.133.68:1935/news21live/live/media_w54225199_58797.ts
-#EXTINF:-1 group-title="Playlist",Media W54225199 58798
-http://103.190.133.68:1935/news21live/live/media_w54225199_58798.ts
-#EXTINF:-1 group-title="Playlist",Media W54225199 58799
-http://103.190.133.68:1935/news21live/live/media_w54225199_58799.ts
+http://103.110.236.141:8080/hls/erodekrishnatv/80463.ts
+#EXTINF:-1 group-title="Playlist",13 0 S004435
+http://103.175.73.12:8080/live/13/13_0_s004435.m4s
+#EXTINF:-1 group-title="Playlist",13 0 S004436
+http://103.175.73.12:8080/live/13/13_0_s004436.m4s
+#EXTINF:-1 group-title="Playlist",13 0 S004437
+http://103.175.73.12:8080/live/13/13_0_s004437.m4s
+#EXTINF:-1 group-title="Playlist",143 0 S004415
+http://103.175.73.12:8080/live/143/143_0_s004415.m4s
+#EXTINF:-1 group-title="Playlist",143 0 S004416
+http://103.175.73.12:8080/live/143/143_0_s004416.m4s
+#EXTINF:-1 group-title="Playlist",143 0 S004417
+http://103.175.73.12:8080/live/143/143_0_s004417.m4s
+#EXTINF:-1 group-title="Playlist",15 0 S004432
+http://103.175.73.12:8080/live/15/15_0_s004432.m4s
+#EXTINF:-1 group-title="Playlist",15 0 S004433
+http://103.175.73.12:8080/live/15/15_0_s004433.m4s
+#EXTINF:-1 group-title="Playlist",15 0 S004434
+http://103.175.73.12:8080/live/15/15_0_s004434.m4s
+#EXTINF:-1 group-title="Playlist",151 0 S004418
+http://103.175.73.12:8080/live/151/151_0_s004418.ts
+#EXTINF:-1 group-title="Playlist",151 0 S004419
+http://103.175.73.12:8080/live/151/151_0_s004419.ts
+#EXTINF:-1 group-title="Playlist",151 0 S004420
+http://103.175.73.12:8080/live/151/151_0_s004420.ts
+#EXTINF:-1 group-title="Playlist",155 0 S004415
+http://103.175.73.12:8080/live/155/155_0_s004415.m4s
+#EXTINF:-1 group-title="Playlist",155 0 S004416
+http://103.175.73.12:8080/live/155/155_0_s004416.m4s
+#EXTINF:-1 group-title="Playlist",155 0 S004417
+http://103.175.73.12:8080/live/155/155_0_s004417.m4s
+#EXTINF:-1 group-title="Playlist",157 0 S004416
+http://103.175.73.12:8080/live/157/157_0_s004416.m4s
+#EXTINF:-1 group-title="Playlist",157 0 S004417
+http://103.175.73.12:8080/live/157/157_0_s004417.m4s
+#EXTINF:-1 group-title="Playlist",157 0 S004418
+http://103.175.73.12:8080/live/157/157_0_s004418.m4s
+#EXTINF:-1 group-title="Playlist",158 0 S004416
+http://103.175.73.12:8080/live/158/158_0_s004416.m4s
+#EXTINF:-1 group-title="Playlist",158 0 S004417
+http://103.175.73.12:8080/live/158/158_0_s004417.m4s
+#EXTINF:-1 group-title="Playlist",158 0 S004418
+http://103.175.73.12:8080/live/158/158_0_s004418.m4s
+#EXTINF:-1 group-title="Playlist",159 0 S004416
+http://103.175.73.12:8080/live/159/159_0_s004416.m4s
+#EXTINF:-1 group-title="Playlist",159 0 S004417
+http://103.175.73.12:8080/live/159/159_0_s004417.m4s
+#EXTINF:-1 group-title="Playlist",159 0 S004418
+http://103.175.73.12:8080/live/159/159_0_s004418.m4s
+#EXTINF:-1 group-title="Playlist",18 0 S004433
+http://103.175.73.12:8080/live/18/18_0_s004433.ts
+#EXTINF:-1 group-title="Playlist",18 0 S004434
+http://103.175.73.12:8080/live/18/18_0_s004434.ts
+#EXTINF:-1 group-title="Playlist",18 0 S004435
+http://103.175.73.12:8080/live/18/18_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",19 0 S004433
+http://103.175.73.12:8080/live/19/19_0_s004433.ts
+#EXTINF:-1 group-title="Playlist",19 0 S004434
+http://103.175.73.12:8080/live/19/19_0_s004434.ts
+#EXTINF:-1 group-title="Playlist",19 0 S004435
+http://103.175.73.12:8080/live/19/19_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",197 0 S004390
+http://103.175.73.12:8080/live/197/197_0_s004390.m4s
+#EXTINF:-1 group-title="Playlist",197 0 S004391
+http://103.175.73.12:8080/live/197/197_0_s004391.m4s
+#EXTINF:-1 group-title="Playlist",197 0 S004392
+http://103.175.73.12:8080/live/197/197_0_s004392.m4s
+#EXTINF:-1 group-title="Playlist",198 0 S004389
+http://103.175.73.12:8080/live/198/198_0_s004389.m4s
+#EXTINF:-1 group-title="Playlist",198 0 S004390
+http://103.175.73.12:8080/live/198/198_0_s004390.m4s
+#EXTINF:-1 group-title="Playlist",198 0 S004391
+http://103.175.73.12:8080/live/198/198_0_s004391.m4s
+#EXTINF:-1 group-title="Playlist",23 0 S004434
+http://103.175.73.12:8080/live/23/23_0_s004434.ts
+#EXTINF:-1 group-title="Playlist",23 0 S004435
+http://103.175.73.12:8080/live/23/23_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",23 0 S004436
+http://103.175.73.12:8080/live/23/23_0_s004436.ts
+#EXTINF:-1 group-title="Playlist",237 0 S004389
+http://103.175.73.12:8080/live/237/237_0_s004389.m4s
+#EXTINF:-1 group-title="Playlist",237 0 S004390
+http://103.175.73.12:8080/live/237/237_0_s004390.m4s
+#EXTINF:-1 group-title="Playlist",237 0 S004391
+http://103.175.73.12:8080/live/237/237_0_s004391.m4s
+#EXTINF:-1 group-title="Playlist",25 0 S004434
+http://103.175.73.12:8080/live/25/25_0_s004434.ts
+#EXTINF:-1 group-title="Playlist",25 0 S004435
+http://103.175.73.12:8080/live/25/25_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",25 0 S004436
+http://103.175.73.12:8080/live/25/25_0_s004436.ts
+#EXTINF:-1 group-title="Playlist",256 0 S004417
+http://103.175.73.12:8080/live/256/256_0_s004417.m4s
+#EXTINF:-1 group-title="Playlist",256 0 S004418
+http://103.175.73.12:8080/live/256/256_0_s004418.m4s
+#EXTINF:-1 group-title="Playlist",256 0 S004419
+http://103.175.73.12:8080/live/256/256_0_s004419.m4s
+#EXTINF:-1 group-title="Playlist",257 0 S004404
+http://103.175.73.12:8080/live/257/257_0_s004404.m4s
+#EXTINF:-1 group-title="Playlist",257 0 S004405
+http://103.175.73.12:8080/live/257/257_0_s004405.m4s
+#EXTINF:-1 group-title="Playlist",257 0 S004406
+http://103.175.73.12:8080/live/257/257_0_s004406.m4s
+#EXTINF:-1 group-title="Playlist",270 0 S004434
+http://103.175.73.12:8080/live/270/270_0_s004434.ts
+#EXTINF:-1 group-title="Playlist",270 0 S004435
+http://103.175.73.12:8080/live/270/270_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",270 0 S004436
+http://103.175.73.12:8080/live/270/270_0_s004436.ts
+#EXTINF:-1 group-title="Playlist",271 0 S004404
+http://103.175.73.12:8080/live/271/271_0_s004404.m4s
+#EXTINF:-1 group-title="Playlist",271 0 S004405
+http://103.175.73.12:8080/live/271/271_0_s004405.m4s
+#EXTINF:-1 group-title="Playlist",271 0 S004406
+http://103.175.73.12:8080/live/271/271_0_s004406.m4s
+#EXTINF:-1 group-title="Playlist",274 0 S004435
+http://103.175.73.12:8080/live/274/274_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",274 0 S004436
+http://103.175.73.12:8080/live/274/274_0_s004436.ts
+#EXTINF:-1 group-title="Playlist",274 0 S004437
+http://103.175.73.12:8080/live/274/274_0_s004437.ts
+#EXTINF:-1 group-title="Playlist",29 0 S004434
+http://103.175.73.12:8080/live/29/29_0_s004434.ts
+#EXTINF:-1 group-title="Playlist",29 0 S004435
+http://103.175.73.12:8080/live/29/29_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",29 0 S004436
+http://103.175.73.12:8080/live/29/29_0_s004436.ts
+#EXTINF:-1 group-title="Playlist",318 0 S004418
+http://103.175.73.12:8080/live/318/318_0_s004418.m4s
+#EXTINF:-1 group-title="Playlist",318 0 S004419
+http://103.175.73.12:8080/live/318/318_0_s004419.m4s
+#EXTINF:-1 group-title="Playlist",318 0 S004420
+http://103.175.73.12:8080/live/318/318_0_s004420.m4s
+#EXTINF:-1 group-title="Playlist",345 0 S004418
+http://103.175.73.12:8080/live/345/345_0_s004418.m4s
+#EXTINF:-1 group-title="Playlist",345 0 S004419
+http://103.175.73.12:8080/live/345/345_0_s004419.m4s
+#EXTINF:-1 group-title="Playlist",345 0 S004420
+http://103.175.73.12:8080/live/345/345_0_s004420.m4s
+#EXTINF:-1 group-title="Playlist",378 0 S004390
+http://103.175.73.12:8080/live/378/378_0_s004390.m4s
+#EXTINF:-1 group-title="Playlist",378 0 S004391
+http://103.175.73.12:8080/live/378/378_0_s004391.m4s
+#EXTINF:-1 group-title="Playlist",378 0 S004392
+http://103.175.73.12:8080/live/378/378_0_s004392.m4s
+#EXTINF:-1 group-title="Playlist",379 0 S004391
+http://103.175.73.12:8080/live/379/379_0_s004391.m4s
+#EXTINF:-1 group-title="Playlist",379 0 S004392
+http://103.175.73.12:8080/live/379/379_0_s004392.m4s
+#EXTINF:-1 group-title="Playlist",379 0 S004393
+http://103.175.73.12:8080/live/379/379_0_s004393.m4s
+#EXTINF:-1 group-title="Playlist",44 0 S004435
+http://103.175.73.12:8080/live/44/44_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",44 0 S004436
+http://103.175.73.12:8080/live/44/44_0_s004436.ts
+#EXTINF:-1 group-title="Playlist",44 0 S004437
+http://103.175.73.12:8080/live/44/44_0_s004437.ts
+#EXTINF:-1 group-title="Playlist",51 0 S004435
+http://103.175.73.12:8080/live/51/51_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",51 0 S004436
+http://103.175.73.12:8080/live/51/51_0_s004436.ts
+#EXTINF:-1 group-title="Playlist",51 0 S004437
+http://103.175.73.12:8080/live/51/51_0_s004437.ts
+#EXTINF:-1 group-title="Playlist",52 0 S004435
+http://103.175.73.12:8080/live/52/52_0_s004435.ts
+#EXTINF:-1 group-title="Playlist",52 0 S004436
+http://103.175.73.12:8080/live/52/52_0_s004436.ts
+#EXTINF:-1 group-title="Playlist",52 0 S004437
+http://103.175.73.12:8080/live/52/52_0_s004437.ts
+#EXTINF:-1 group-title="Playlist",664 0 S004391
+http://103.175.73.12:8080/live/664/664_0_s004391.m4s
+#EXTINF:-1 group-title="Playlist",664 0 S004392
+http://103.175.73.12:8080/live/664/664_0_s004392.m4s
+#EXTINF:-1 group-title="Playlist",664 0 S004393
+http://103.175.73.12:8080/live/664/664_0_s004393.m4s
+#EXTINF:-1 group-title="Playlist",Snbcinema 6124
+http://103.182.83.246/hls/snbcinema-6124.ts
+#EXTINF:-1 group-title="Playlist",Snbcinema 6125
+http://103.182.83.246/hls/snbcinema-6125.ts
+#EXTINF:-1 group-title="Playlist",Snbcinema 6126
+http://103.182.83.246/hls/snbcinema-6126.ts
+#EXTINF:-1 group-title="Playlist",Snbcinema 6127
+http://103.182.83.246/hls/snbcinema-6127.ts
+#EXTINF:-1 group-title="Playlist",Snbcinema 6128
+http://103.182.83.246/hls/snbcinema-6128.ts
+#EXTINF:-1 group-title="Playlist",Media W54225199 60272
+http://103.190.133.68:1935/news21live/live/media_w54225199_60272.ts
+#EXTINF:-1 group-title="Playlist",Media W54225199 60273
+http://103.190.133.68:1935/news21live/live/media_w54225199_60273.ts
+#EXTINF:-1 group-title="Playlist",Media W54225199 60274
+http://103.190.133.68:1935/news21live/live/media_w54225199_60274.ts
 #EXTINF:-1 group-title="Direct TS",Schedulemaster
 https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8
 #EXTINF:-1 group-title="Direct TS",Afd2E335B0Ba40Eb9Bdf1096118C6Ede
@@ -33278,152 +33280,144 @@ https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720
 #EXTINF:-1 group-title="JSON API",Chunks
 https://aajtaklive-amd.akamaized.net/hls/live/2014416-b/aajtak/aajtaklive/live_720p/chunks.m3u8
 #EXTINF:-1 group-title="JSON API",178 Audio 198800 Eng Iv 1=196800 Video Iv 1=1067600
-https://ec04-pop1-hlc.tv360.vn/bpk-token/37sfazwz5jcgmnwp67w55zcqm3p6iudg/bpk-tv/178/output/178-audio_198800_eng_iv_1=196800-video_iv_1=1067600.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/luymoobq335draasiwnvymghhbotbrzy/bpk-tv/178/output/178-audio_198800_eng_iv_1=196800-video_iv_1=1067600.m3u8
 #EXTINF:-1 group-title="JSON API",178 Audio 198800 Eng Iv 1=196800 Video Iv 1=1884800
-https://ec04-pop1-hlc.tv360.vn/bpk-token/37sfazwz5jcgmnwp67w55zcqm3p6iudg/bpk-tv/178/output/178-audio_198800_eng_iv_1=196800-video_iv_1=1884800.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/luymoobq335draasiwnvymghhbotbrzy/bpk-tv/178/output/178-audio_198800_eng_iv_1=196800-video_iv_1=1884800.m3u8
 #EXTINF:-1 group-title="JSON API",178 Audio 198800 Eng Iv 1=196800 Video Iv 1=3417600
-https://ec04-pop1-hlc.tv360.vn/bpk-token/37sfazwz5jcgmnwp67w55zcqm3p6iudg/bpk-tv/178/output/178-audio_198800_eng_iv_1=196800-video_iv_1=3417600.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/luymoobq335draasiwnvymghhbotbrzy/bpk-tv/178/output/178-audio_198800_eng_iv_1=196800-video_iv_1=3417600.m3u8
 #EXTINF:-1 group-title="JSON API",178 Audio 198800 Eng Iv 1=196800 Video Iv 1=5256400
-https://ec04-pop1-hlc.tv360.vn/bpk-token/37sfazwz5jcgmnwp67w55zcqm3p6iudg/bpk-tv/178/output/178-audio_198800_eng_iv_1=196800-video_iv_1=5256400.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/luymoobq335draasiwnvymghhbotbrzy/bpk-tv/178/output/178-audio_198800_eng_iv_1=196800-video_iv_1=5256400.m3u8
 #EXTINF:-1 group-title="JSON API",433 Audio 198800 Eng Iv 2=196800 Video Iv 2=1067600
-https://ec02-pop1-hlc.tv360.vn/bpk-token/5xpcygph2a4bsk7qrojozxrmdhw54laz/bpk-tv/433/output/433-audio_198800_eng_iv_2=196800-video_iv_2=1067600.m3u8
+https://ec01-pop1-hlc.tv360.vn/bpk-token/knpiebo4wc7ql4t3actfexucavjv5aqf/bpk-tv/433/output/433-audio_198800_eng_iv_2=196800-video_iv_2=1067600.m3u8
 #EXTINF:-1 group-title="JSON API",433 Audio 198800 Eng Iv 2=196800 Video Iv 2=1884800
-https://ec02-pop1-hlc.tv360.vn/bpk-token/5xpcygph2a4bsk7qrojozxrmdhw54laz/bpk-tv/433/output/433-audio_198800_eng_iv_2=196800-video_iv_2=1884800.m3u8
+https://ec01-pop1-hlc.tv360.vn/bpk-token/knpiebo4wc7ql4t3actfexucavjv5aqf/bpk-tv/433/output/433-audio_198800_eng_iv_2=196800-video_iv_2=1884800.m3u8
 #EXTINF:-1 group-title="JSON API",433 Audio 198800 Eng Iv 2=196800 Video Iv 2=3417600
-https://ec02-pop1-hlc.tv360.vn/bpk-token/5xpcygph2a4bsk7qrojozxrmdhw54laz/bpk-tv/433/output/433-audio_198800_eng_iv_2=196800-video_iv_2=3417600.m3u8
+https://ec01-pop1-hlc.tv360.vn/bpk-token/knpiebo4wc7ql4t3actfexucavjv5aqf/bpk-tv/433/output/433-audio_198800_eng_iv_2=196800-video_iv_2=3417600.m3u8
 #EXTINF:-1 group-title="JSON API",433 Audio 198800 Eng Iv 2=196800 Video Iv 2=5256400
-https://ec02-pop1-hlc.tv360.vn/bpk-token/5xpcygph2a4bsk7qrojozxrmdhw54laz/bpk-tv/433/output/433-audio_198800_eng_iv_2=196800-video_iv_2=5256400.m3u8
+https://ec01-pop1-hlc.tv360.vn/bpk-token/knpiebo4wc7ql4t3actfexucavjv5aqf/bpk-tv/433/output/433-audio_198800_eng_iv_2=196800-video_iv_2=5256400.m3u8
 #EXTINF:-1 group-title="JSON API",191 Audio 214835 Und Iv 1=214800 Video Iv 1=1064800
-https://ec03-pop1-hlc.tv360.vn/bpk-token/gv2pmb6uphrapwkakggdi5hwa42xj5qh/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=1064800.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/ndj6qgjjhxkrtw74nk5gtu7idfunh2az/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=1064800.m3u8
 #EXTINF:-1 group-title="JSON API",191 Audio 214835 Und Iv 1=214800 Video Iv 1=1882000
-https://ec03-pop1-hlc.tv360.vn/bpk-token/gv2pmb6uphrapwkakggdi5hwa42xj5qh/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=1882000.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/ndj6qgjjhxkrtw74nk5gtu7idfunh2az/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=1882000.m3u8
 #EXTINF:-1 group-title="JSON API",191 Audio 214835 Und Iv 1=214800 Video Iv 1=3414800
-https://ec03-pop1-hlc.tv360.vn/bpk-token/gv2pmb6uphrapwkakggdi5hwa42xj5qh/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=3414800.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/ndj6qgjjhxkrtw74nk5gtu7idfunh2az/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=3414800.m3u8
 #EXTINF:-1 group-title="JSON API",191 Audio 214835 Und Iv 1=214800 Video Iv 1=5254000
-https://ec03-pop1-hlc.tv360.vn/bpk-token/gv2pmb6uphrapwkakggdi5hwa42xj5qh/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=5254000.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/ndj6qgjjhxkrtw74nk5gtu7idfunh2az/bpk-tv/191/output/191-audio_214835_und_iv_1=214800-video_iv_1=5254000.m3u8
 #EXTINF:-1 group-title="JSON API",166 Audio 214835 Und=214800 Video=1064800
-https://ec05-pop1-hlc.tv360.vn/bpk-token/y2b7sxwjrxwv5ovul3k4pa7zl3dih6k6/bpk-tv/166/output/166-audio_214835_und=214800-video=1064800.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/ac4ui2y7kv4wwp4ly3eadokenmalsrdl/bpk-tv/166/output/166-audio_214835_und=214800-video=1064800.m3u8
 #EXTINF:-1 group-title="JSON API",166 Audio 214835 Und=214800 Video=1882000
-https://ec05-pop1-hlc.tv360.vn/bpk-token/y2b7sxwjrxwv5ovul3k4pa7zl3dih6k6/bpk-tv/166/output/166-audio_214835_und=214800-video=1882000.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/ac4ui2y7kv4wwp4ly3eadokenmalsrdl/bpk-tv/166/output/166-audio_214835_und=214800-video=1882000.m3u8
 #EXTINF:-1 group-title="JSON API",166 Audio 214835 Und=214800 Video=3414800
-https://ec05-pop1-hlc.tv360.vn/bpk-token/y2b7sxwjrxwv5ovul3k4pa7zl3dih6k6/bpk-tv/166/output/166-audio_214835_und=214800-video=3414800.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/ac4ui2y7kv4wwp4ly3eadokenmalsrdl/bpk-tv/166/output/166-audio_214835_und=214800-video=3414800.m3u8
 #EXTINF:-1 group-title="JSON API",166 Audio 214835 Und=214800 Video=5254000
-https://ec05-pop1-hlc.tv360.vn/bpk-token/y2b7sxwjrxwv5ovul3k4pa7zl3dih6k6/bpk-tv/166/output/166-audio_214835_und=214800-video=5254000.m3u8
-#EXTINF:-1 group-title="JSON API",F6392E5D A1Db 4801 9Dd1 3E3E0Abd5138
-https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/f6392e5d-a1db-4801-9dd1-3e3e0abd5138/0.m3u8
-#EXTINF:-1 group-title="JSON API",F6392E5D A1Db 4801 9Dd1 3E3E0Abd5138
-https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/f6392e5d-a1db-4801-9dd1-3e3e0abd5138/1.m3u8
-#EXTINF:-1 group-title="JSON API",F6392E5D A1Db 4801 9Dd1 3E3E0Abd5138
-https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/f6392e5d-a1db-4801-9dd1-3e3e0abd5138/2.m3u8
-#EXTINF:-1 group-title="JSON API",7Bf90C04 5Cbc 4E6C A48F 66610B181Fe8
-https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/7bf90c04-5cbc-4e6c-a48f-66610b181fe8/0.m3u8
-#EXTINF:-1 group-title="JSON API",7Bf90C04 5Cbc 4E6C A48F 66610B181Fe8
-https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/7bf90c04-5cbc-4e6c-a48f-66610b181fe8/1.m3u8
-#EXTINF:-1 group-title="JSON API",7Bf90C04 5Cbc 4E6C A48F 66610B181Fe8
-https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/7bf90c04-5cbc-4e6c-a48f-66610b181fe8/2.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/ac4ui2y7kv4wwp4ly3eadokenmalsrdl/bpk-tv/166/output/166-audio_214835_und=214800-video=5254000.m3u8
+#EXTINF:-1 group-title="JSON API",1F4Aec12 2A87 415F 9D8B F1A504307Cb1
+https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/1f4aec12-2a87-415f-9d8b-f1a504307cb1/0.m3u8
+#EXTINF:-1 group-title="JSON API",1F4Aec12 2A87 415F 9D8B F1A504307Cb1
+https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/1f4aec12-2a87-415f-9d8b-f1a504307cb1/1.m3u8
+#EXTINF:-1 group-title="JSON API",1F4Aec12 2A87 415F 9D8B F1A504307Cb1
+https://d3fo5l6kdk2w79.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-to32qiaqd9f4c/1f4aec12-2a87-415f-9d8b-f1a504307cb1/2.m3u8
+#EXTINF:-1 group-title="JSON API",Ef7A0D75 Cbb6 4E02 A06A 6A7F0D5C7789
+https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/ef7a0d75-cbb6-4e02-a06a-6a7f0d5c7789/0.m3u8
+#EXTINF:-1 group-title="JSON API",Ef7A0D75 Cbb6 4E02 A06A 6A7F0D5C7789
+https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/ef7a0d75-cbb6-4e02-a06a-6a7f0d5c7789/1.m3u8
+#EXTINF:-1 group-title="JSON API",Ef7A0D75 Cbb6 4E02 A06A 6A7F0D5C7789
+https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/ef7a0d75-cbb6-4e02-a06a-6a7f0d5c7789/2.m3u8
 #EXTINF:-1 group-title="JSON API",146 Audio 198800 Eng Iv 3=196800 Video Iv 3=1067600
-https://ec03-pop1-hlc.tv360.vn/bpk-token/wr4okouko3ytvrsfiky3k6hfhk2hrzj2/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=1067600.m3u8
+https://ec02-pop1-hlc.tv360.vn/bpk-token/m6friyqkmuuwfd5ss3awncyumjtywfdc/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=1067600.m3u8
 #EXTINF:-1 group-title="JSON API",146 Audio 198800 Eng Iv 3=196800 Video Iv 3=1884800
-https://ec03-pop1-hlc.tv360.vn/bpk-token/wr4okouko3ytvrsfiky3k6hfhk2hrzj2/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=1884800.m3u8
+https://ec02-pop1-hlc.tv360.vn/bpk-token/m6friyqkmuuwfd5ss3awncyumjtywfdc/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=1884800.m3u8
 #EXTINF:-1 group-title="JSON API",146 Audio 198800 Eng Iv 3=196800 Video Iv 3=3417600
-https://ec03-pop1-hlc.tv360.vn/bpk-token/wr4okouko3ytvrsfiky3k6hfhk2hrzj2/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=3417600.m3u8
+https://ec02-pop1-hlc.tv360.vn/bpk-token/m6friyqkmuuwfd5ss3awncyumjtywfdc/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=3417600.m3u8
 #EXTINF:-1 group-title="JSON API",146 Audio 198800 Eng Iv 3=196800 Video Iv 3=5256400
-https://ec03-pop1-hlc.tv360.vn/bpk-token/wr4okouko3ytvrsfiky3k6hfhk2hrzj2/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=5256400.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Njawmzisinrpbwuioje3Otg4Nzm2Mzisimnoyw5Uzwwiojixmtg3Ndi1Mdusim1Hyyi6Imjyb3Dzzxjfntu3Ode3Mdyifq
-https://cdn2.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NjAwMzIsInRpbWUiOjE3OTg4NzM2MzIsImNoYW5uZWwiOjIxMTg3NDI1MDUsIm1hYyI6ImJyb3dzZXJfNTU3ODE3MDYifQ.XZvAgOthqtMv9kdleI4U2v1YwEPuvab5iG6QZ8U1ZKA/index.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Njawmzmsinrpbwuioje3Otg4Nzm2Mzmsimnoyw5Uzwwiojixmtg3Ndi2Mzisim1Hyyi6Imjyb3Dzzxjfndm4Odcwntmifq
-https://cdn2.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NjAwMzMsInRpbWUiOjE3OTg4NzM2MzMsImNoYW5uZWwiOjIxMTg3NDI2MzIsIm1hYyI6ImJyb3dzZXJfNDM4ODcwNTMifQ.foNr_CFq37kjjEJufC6j49WRbloXrj74hiEVlf3bVVI/index.m3u8
-#EXTINF:-1 group-title="JSON API",Dec7D9Eb 3C21 42B1 8106 2E3C0C21Ead6
-https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/dec7d9eb-3c21-42b1-8106-2e3c0c21ead6/0.m3u8
-#EXTINF:-1 group-title="JSON API",Dec7D9Eb 3C21 42B1 8106 2E3C0C21Ead6
-https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/dec7d9eb-3c21-42b1-8106-2e3c0c21ead6/1.m3u8
-#EXTINF:-1 group-title="JSON API",Dec7D9Eb 3C21 42B1 8106 2E3C0C21Ead6
-https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/dec7d9eb-3c21-42b1-8106-2e3c0c21ead6/2.m3u8
-#EXTINF:-1 group-title="JSON API",7B8De06C Bef3 4A01 8127 C1Cf0D359A3C
-https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/7b8de06c-bef3-4a01-8127-c1cf0d359a3c/0.m3u8
-#EXTINF:-1 group-title="JSON API",7B8De06C Bef3 4A01 8127 C1Cf0D359A3C
-https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/7b8de06c-bef3-4a01-8127-c1cf0d359a3c/1.m3u8
-#EXTINF:-1 group-title="JSON API",7B8De06C Bef3 4A01 8127 C1Cf0D359A3C
-https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/7b8de06c-bef3-4a01-8127-c1cf0d359a3c/2.m3u8
-#EXTINF:-1 group-title="JSON API",563C2274 4E75 4F26 9813 07120964B7Fd
-https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/563c2274-4e75-4f26-9813-07120964b7fd/0.m3u8
-#EXTINF:-1 group-title="JSON API",563C2274 4E75 4F26 9813 07120964B7Fd
-https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/563c2274-4e75-4f26-9813-07120964b7fd/1.m3u8
-#EXTINF:-1 group-title="JSON API",563C2274 4E75 4F26 9813 07120964B7Fd
-https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/563c2274-4e75-4f26-9813-07120964b7fd/2.m3u8
-#EXTINF:-1 group-title="JSON API",4035867E 5F31 4A9E A93A Cea409A8C562
-https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/4035867e-5f31-4a9e-a93a-cea409a8c562/0.m3u8
-#EXTINF:-1 group-title="JSON API",4035867E 5F31 4A9E A93A Cea409A8C562
-https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/4035867e-5f31-4a9e-a93a-cea409a8c562/1.m3u8
-#EXTINF:-1 group-title="JSON API",4035867E 5F31 4A9E A93A Cea409A8C562
-https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/4035867e-5f31-4a9e-a93a-cea409a8c562/2.m3u8
-#EXTINF:-1 group-title="JSON API",9378908E Df63 4Fb7 A82B B231080E1Df7
-https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/9378908e-df63-4fb7-a82b-b231080e1df7/0.m3u8
-#EXTINF:-1 group-title="JSON API",9378908E Df63 4Fb7 A82B B231080E1Df7
-https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/9378908e-df63-4fb7-a82b-b231080e1df7/1.m3u8
-#EXTINF:-1 group-title="JSON API",9378908E Df63 4Fb7 A82B B231080E1Df7
-https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/9378908e-df63-4fb7-a82b-b231080e1df7/2.m3u8
+https://ec02-pop1-hlc.tv360.vn/bpk-token/m6friyqkmuuwfd5ss3awncyumjtywfdc/bpk-tv/146/output/146-audio_198800_eng_iv_3=196800-video_iv_3=5256400.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Nzq3Odisinrpbwuioje3Otg4Odgzodisimnoyw5Uzwwiojixmtg3Ndi1Mdusim1Hyyi6Imjyb3Dzzxjfnjyymtmxntqifq
+https://cdn2.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NzQ3ODIsInRpbWUiOjE3OTg4ODgzODIsImNoYW5uZWwiOjIxMTg3NDI1MDUsIm1hYyI6ImJyb3dzZXJfNjYyMTMxNTQifQ.n8Ir0KwfLOtMcP7ngwbS94tLepytcWTwlPBX9LKo8FQ/index.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Nzq3Odusinrpbwuioje3Otg4Odgzodusimnoyw5Uzwwiojixmtg3Ndi2Mzisim1Hyyi6Imjyb3Dzzxjfmtc2Ody4Nziifq
+https://cdn4.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NzQ3ODUsInRpbWUiOjE3OTg4ODgzODUsImNoYW5uZWwiOjIxMTg3NDI2MzIsIm1hYyI6ImJyb3dzZXJfMTc2ODY4NzIifQ.zLm0i8RVs3UyVx93fnQsMGQmUj0Cn1UFIhpO9WXsUYc/index.m3u8
+#EXTINF:-1 group-title="JSON API",6Da17De4 9513 4781 9Dcc 4A7F004Fffd3
+https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/6da17de4-9513-4781-9dcc-4a7f004fffd3/0.m3u8
+#EXTINF:-1 group-title="JSON API",6Da17De4 9513 4781 9Dcc 4A7F004Fffd3
+https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/6da17de4-9513-4781-9dcc-4a7f004fffd3/1.m3u8
+#EXTINF:-1 group-title="JSON API",6Da17De4 9513 4781 9Dcc 4A7F004Fffd3
+https://pb-8ftp3uztlzool.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8ftp3uztlzool/6da17de4-9513-4781-9dcc-4a7f004fffd3/2.m3u8
+#EXTINF:-1 group-title="JSON API",8F18D56E 435A 4Aae Aa8A 2C58039C74F5
+https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/8f18d56e-435a-4aae-aa8a-2c58039c74f5/0.m3u8
+#EXTINF:-1 group-title="JSON API",8F18D56E 435A 4Aae Aa8A 2C58039C74F5
+https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/8f18d56e-435a-4aae-aa8a-2c58039c74f5/1.m3u8
+#EXTINF:-1 group-title="JSON API",8F18D56E 435A 4Aae Aa8A 2C58039C74F5
+https://pb-ktic7f8njkskz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ktic7f8njkskz/8f18d56e-435a-4aae-aa8a-2c58039c74f5/2.m3u8
+#EXTINF:-1 group-title="JSON API",1A0C7Ef0 6106 4Fbb 98F2 24450416615A
+https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/1a0c7ef0-6106-4fbb-98f2-24450416615a/0.m3u8
+#EXTINF:-1 group-title="JSON API",1A0C7Ef0 6106 4Fbb 98F2 24450416615A
+https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/1a0c7ef0-6106-4fbb-98f2-24450416615a/1.m3u8
+#EXTINF:-1 group-title="JSON API",1A0C7Ef0 6106 4Fbb 98F2 24450416615A
+https://pb-s11w9pzw0qfu9.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-s11w9pzw0qfu9/1a0c7ef0-6106-4fbb-98f2-24450416615a/2.m3u8
+#EXTINF:-1 group-title="JSON API",Fc279844 9056 4Ef2 8710 Cc010A41257D
+https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/fc279844-9056-4ef2-8710-cc010a41257d/0.m3u8
+#EXTINF:-1 group-title="JSON API",Fc279844 9056 4Ef2 8710 Cc010A41257D
+https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/fc279844-9056-4ef2-8710-cc010a41257d/1.m3u8
+#EXTINF:-1 group-title="JSON API",Fc279844 9056 4Ef2 8710 Cc010A41257D
+https://pb-pcvv8cuhtjvhz.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-pcvv8cuhtjvhz/fc279844-9056-4ef2-8710-cc010a41257d/2.m3u8
+#EXTINF:-1 group-title="JSON API",40797C0D Ae57 4845 Abd5 F259030B4Fe0
+https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/40797c0d-ae57-4845-abd5-f259030b4fe0/0.m3u8
+#EXTINF:-1 group-title="JSON API",40797C0D Ae57 4845 Abd5 F259030B4Fe0
+https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/40797c0d-ae57-4845-abd5-f259030b4fe0/1.m3u8
+#EXTINF:-1 group-title="JSON API",40797C0D Ae57 4845 Abd5 F259030B4Fe0
+https://d3sp12rkfenklh.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8590bzk53m6cd/40797c0d-ae57-4845-abd5-f259030b4fe0/2.m3u8
 #EXTINF:-1 group-title="JSON API",378 Audio 208000 Eng Iv 2=206000 Video Iv 2=1067600
-https://ec05-pop1-hlc.tv360.vn/bpk-token/2k67eshkwpterrpvkxb5hppsjdjl34si/bpk-tv/378/output/378-audio_208000_eng_iv_2=206000-video_iv_2=1067600.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/wtg5gog3epxdq7mekgn3ltothc2m3uzy/bpk-tv/378/output/378-audio_208000_eng_iv_2=206000-video_iv_2=1067600.m3u8
 #EXTINF:-1 group-title="JSON API",378 Audio 208000 Eng Iv 2=206000 Video Iv 2=1884800
-https://ec05-pop1-hlc.tv360.vn/bpk-token/2k67eshkwpterrpvkxb5hppsjdjl34si/bpk-tv/378/output/378-audio_208000_eng_iv_2=206000-video_iv_2=1884800.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/wtg5gog3epxdq7mekgn3ltothc2m3uzy/bpk-tv/378/output/378-audio_208000_eng_iv_2=206000-video_iv_2=1884800.m3u8
 #EXTINF:-1 group-title="JSON API",378 Audio 208000 Eng Iv 2=206000 Video Iv 2=3417600
-https://ec05-pop1-hlc.tv360.vn/bpk-token/2k67eshkwpterrpvkxb5hppsjdjl34si/bpk-tv/378/output/378-audio_208000_eng_iv_2=206000-video_iv_2=3417600.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/wtg5gog3epxdq7mekgn3ltothc2m3uzy/bpk-tv/378/output/378-audio_208000_eng_iv_2=206000-video_iv_2=3417600.m3u8
 #EXTINF:-1 group-title="JSON API",378 Audio 208000 Eng Iv 2=206000 Video Iv 2=5256400
-https://ec05-pop1-hlc.tv360.vn/bpk-token/2k67eshkwpterrpvkxb5hppsjdjl34si/bpk-tv/378/output/378-audio_208000_eng_iv_2=206000-video_iv_2=5256400.m3u8
-#EXTINF:-1 group-title="JSON API",829A9E7D Cca4 418C A11C Abc600Efb32C
-https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/829a9e7d-cca4-418c-a11c-abc600efb32c/0.m3u8
-#EXTINF:-1 group-title="JSON API",829A9E7D Cca4 418C A11C Abc600Efb32C
-https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/829a9e7d-cca4-418c-a11c-abc600efb32c/1.m3u8
-#EXTINF:-1 group-title="JSON API",829A9E7D Cca4 418C A11C Abc600Efb32C
-https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/829a9e7d-cca4-418c-a11c-abc600efb32c/2.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Njawndgsinrpbwuioje3Otg4Nzm2Ndgsimnoyw5Uzwwiojixmtg3Ndi1Mzksim1Hyyi6Imjyb3Dzzxjfndk2Mdm5Nzeifq
-https://cdn6.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NjAwNDgsInRpbWUiOjE3OTg4NzM2NDgsImNoYW5uZWwiOjIxMTg3NDI1MzksIm1hYyI6ImJyb3dzZXJfNDk2MDM5NzEifQ.SFs12_RvSfU7BYbXaDVwiXjHUMDFoo_yEObknhwcoXQ/index.m3u8
-#EXTINF:-1 group-title="JSON API",371 Audio 214835 Eng Iv 1=214800 Video Iv 1=1064800
-https://ec05-pop1-hlc.tv360.vn/bpk-token/taju24fvdvmxbpky5l5zse2nocmbgtlq/bpk-tv/371/output/371-audio_214835_eng_iv_1=214800-video_iv_1=1064800.m3u8
-#EXTINF:-1 group-title="JSON API",371 Audio 214835 Eng Iv 1=214800 Video Iv 1=1882000
-https://ec05-pop1-hlc.tv360.vn/bpk-token/taju24fvdvmxbpky5l5zse2nocmbgtlq/bpk-tv/371/output/371-audio_214835_eng_iv_1=214800-video_iv_1=1882000.m3u8
-#EXTINF:-1 group-title="JSON API",371 Audio 214835 Eng Iv 1=214800 Video Iv 1=3414800
-https://ec05-pop1-hlc.tv360.vn/bpk-token/taju24fvdvmxbpky5l5zse2nocmbgtlq/bpk-tv/371/output/371-audio_214835_eng_iv_1=214800-video_iv_1=3414800.m3u8
-#EXTINF:-1 group-title="JSON API",371 Audio 214835 Eng Iv 1=214800 Video Iv 1=5254000
-https://ec05-pop1-hlc.tv360.vn/bpk-token/taju24fvdvmxbpky5l5zse2nocmbgtlq/bpk-tv/371/output/371-audio_214835_eng_iv_1=214800-video_iv_1=5254000.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Njawntusinrpbwuioje3Otg4Nzm2Ntusimnoyw5Uzwwiojixmtg3Ndi1Otqsim1Hyyi6Imjyb3Dzzxjfmjk4Ntmzmdqifq
-https://cdn2.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NjAwNTUsInRpbWUiOjE3OTg4NzM2NTUsImNoYW5uZWwiOjIxMTg3NDI1OTQsIm1hYyI6ImJyb3dzZXJfMjk4NTMzMDQifQ.OktNcmWjHzgkmAicn-rdT9EF9T5R314Gi8jP2PSjkdc/index.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/wtg5gog3epxdq7mekgn3ltothc2m3uzy/bpk-tv/378/output/378-audio_208000_eng_iv_2=206000-video_iv_2=5256400.m3u8
+#EXTINF:-1 group-title="JSON API",8A661Fd9 Fb34 4Ddb 8930 B0F90D5E70Ce
+https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/8a661fd9-fb34-4ddb-8930-b0f90d5e70ce/0.m3u8
+#EXTINF:-1 group-title="JSON API",8A661Fd9 Fb34 4Ddb 8930 B0F90D5E70Ce
+https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/8a661fd9-fb34-4ddb-8930-b0f90d5e70ce/1.m3u8
+#EXTINF:-1 group-title="JSON API",8A661Fd9 Fb34 4Ddb 8930 B0F90D5E70Ce
+https://d1b65xiaowu9wd.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j6bygd87h4as4/8a661fd9-fb34-4ddb-8930-b0f90d5e70ce/2.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Nzq4Mdesinrpbwuioje3Otg4Odg0Mdesimnoyw5Uzwwiojixmtg3Ndi1Mzksim1Hyyi6Imjyb3Dzzxjfotc1Ndk3Nzkifq
+https://cdn6.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NzQ4MDEsInRpbWUiOjE3OTg4ODg0MDEsImNoYW5uZWwiOjIxMTg3NDI1MzksIm1hYyI6ImJyb3dzZXJfOTc1NDk3NzkifQ.UgvBy3dZB8imI6g4QRC1zzJIifsB-qaVY9mrPEi-SN8/index.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Nzq4Mtasinrpbwuioje3Otg4Odg0Mtasimnoyw5Uzwwiojixmtg3Ndi1Otqsim1Hyyi6Imjyb3Dzzxjfnjyxntq3Ntcifq
+https://cdn6.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NzQ4MTAsInRpbWUiOjE3OTg4ODg0MTAsImNoYW5uZWwiOjIxMTg3NDI1OTQsIm1hYyI6ImJyb3dzZXJfNjYxNTQ3NTcifQ.TN57k27W66oaYX-NF_QhB6Sd89lWr2lkxofUuWeYMkk/index.m3u8
 #EXTINF:-1 group-title="JSON API",287 Audio 143235 Und Iv 1=143200 Video Iv 1=1064800
-https://ec03-pop1-hlc.tv360.vn/bpk-token/nfmv6ugnkrfva7yw7dnwqwk7kbuvsx2q/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1064800.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/6txv2zoganqgku5337dpl325mx2o6xlf/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1064800.m3u8
 #EXTINF:-1 group-title="JSON API",287 Audio 143235 Und Iv 1=143200 Video Iv 1=1473600
-https://ec03-pop1-hlc.tv360.vn/bpk-token/nfmv6ugnkrfva7yw7dnwqwk7kbuvsx2q/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1473600.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/6txv2zoganqgku5337dpl325mx2o6xlf/bpk-tv/287/output/287-audio_143235_und_iv_1=143200-video_iv_1=1473600.m3u8
 #EXTINF:-1 group-title="JSON API",158 Audio 198800 Eng Iv 4=196800 Video Iv 4=1067600
-https://ec05-pop1-hlc.tv360.vn/bpk-token/44moshgjc36ryf2ij2l6mghjdttrr2i4/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=1067600.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/6smxqnm6o5ctlkoo7klplglygx2js6bv/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=1067600.m3u8
 #EXTINF:-1 group-title="JSON API",158 Audio 198800 Eng Iv 4=196800 Video Iv 4=1884800
-https://ec05-pop1-hlc.tv360.vn/bpk-token/44moshgjc36ryf2ij2l6mghjdttrr2i4/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=1884800.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/6smxqnm6o5ctlkoo7klplglygx2js6bv/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=1884800.m3u8
 #EXTINF:-1 group-title="JSON API",158 Audio 198800 Eng Iv 4=196800 Video Iv 4=3417600
-https://ec05-pop1-hlc.tv360.vn/bpk-token/44moshgjc36ryf2ij2l6mghjdttrr2i4/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=3417600.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/6smxqnm6o5ctlkoo7klplglygx2js6bv/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=3417600.m3u8
 #EXTINF:-1 group-title="JSON API",158 Audio 198800 Eng Iv 4=196800 Video Iv 4=5256400
-https://ec05-pop1-hlc.tv360.vn/bpk-token/44moshgjc36ryf2ij2l6mghjdttrr2i4/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=5256400.m3u8
-#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Njawnjisinrpbwuioje3Otg4Nzm2Njisimnoyw5Uzwwiojeyotmyotyzmdasim1Hyyi6Imjyb3Dzzxjfotawnzq2Mdaifq
-https://cdn4.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NjAwNjIsInRpbWUiOjE3OTg4NzM2NjIsImNoYW5uZWwiOjEyOTMyOTYzMDAsIm1hYyI6ImJyb3dzZXJfOTAwNzQ2MDAifQ.5rLXQ42ZxLLit1XY-mgCypAW7rVPc6uOYpi-5M-71Wk/index.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/6smxqnm6o5ctlkoo7klplglygx2js6bv/bpk-tv/158/output/158-audio_198800_eng_iv_4=196800-video_iv_4=5256400.m3u8
+#EXTINF:-1 group-title="JSON API",Eyj0Exaioijkv1Qilcjhbgcioijiuzi1Nij9.Eyjlehaioje3Otg5Nzq4Mjasinrpbwuioje3Otg4Odg0Mjasimnoyw5Uzwwiojeyotmyotyzmdasim1Hyyi6Imjyb3Dzzxjfmjc5Mdiwmtcifq
+https://cdn6.ipnet.ua/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTg5NzQ4MjAsInRpbWUiOjE3OTg4ODg0MjAsImNoYW5uZWwiOjEyOTMyOTYzMDAsIm1hYyI6ImJyb3dzZXJfMjc5MDIwMTcifQ.d22ZWr2SJfvmQ25hZTGiSHKlp7T9Q30HGuvug8pUHgE/index.m3u8
 #EXTINF:-1 group-title="JSON API",423 Audio 214835 Eng Iv 2=214800 Video Iv 2=1064800
-https://ec03-pop1-hlc.tv360.vn/bpk-token/6kyyqzxxx6ogmmxcf7w7hmmim3zldcdg/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=1064800.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/52xymtw4io5u4xhuatw67l4gj3xk7bso/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=1064800.m3u8
 #EXTINF:-1 group-title="JSON API",423 Audio 214835 Eng Iv 2=214800 Video Iv 2=1882000
-https://ec03-pop1-hlc.tv360.vn/bpk-token/6kyyqzxxx6ogmmxcf7w7hmmim3zldcdg/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=1882000.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/52xymtw4io5u4xhuatw67l4gj3xk7bso/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=1882000.m3u8
 #EXTINF:-1 group-title="JSON API",423 Audio 214835 Eng Iv 2=214800 Video Iv 2=3414800
-https://ec03-pop1-hlc.tv360.vn/bpk-token/6kyyqzxxx6ogmmxcf7w7hmmim3zldcdg/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=3414800.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/52xymtw4io5u4xhuatw67l4gj3xk7bso/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=3414800.m3u8
 #EXTINF:-1 group-title="JSON API",423 Audio 214835 Eng Iv 2=214800 Video Iv 2=5254000
-https://ec03-pop1-hlc.tv360.vn/bpk-token/6kyyqzxxx6ogmmxcf7w7hmmim3zldcdg/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=5254000.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/52xymtw4io5u4xhuatw67l4gj3xk7bso/bpk-tv/423/output/423-audio_214835_eng_iv_2=214800-video_iv_2=5254000.m3u8
 #EXTINF:-1 group-title="JSON API",234 Audio 198800 Eng Iv 1=196800 Video Iv 1=1067600
-https://ec04-pop1-hlc.tv360.vn/bpk-token/yxhfgqprybdudmm36tfmjtstihc44u2b/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1067600.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/3xmg6rfpgzjeju4g5xt5zwdpito5q32e/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1067600.m3u8
 #EXTINF:-1 group-title="JSON API",234 Audio 198800 Eng Iv 1=196800 Video Iv 1=1884800
-https://ec04-pop1-hlc.tv360.vn/bpk-token/yxhfgqprybdudmm36tfmjtstihc44u2b/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1884800.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/3xmg6rfpgzjeju4g5xt5zwdpito5q32e/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=1884800.m3u8
 #EXTINF:-1 group-title="JSON API",234 Audio 198800 Eng Iv 1=196800 Video Iv 1=3417600
-https://ec04-pop1-hlc.tv360.vn/bpk-token/yxhfgqprybdudmm36tfmjtstihc44u2b/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=3417600.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/3xmg6rfpgzjeju4g5xt5zwdpito5q32e/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=3417600.m3u8
 #EXTINF:-1 group-title="JSON API",234 Audio 198800 Eng Iv 1=196800 Video Iv 1=5256400
-https://ec04-pop1-hlc.tv360.vn/bpk-token/yxhfgqprybdudmm36tfmjtstihc44u2b/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=5256400.m3u8
+https://ec04-pop1-hlc.tv360.vn/bpk-token/3xmg6rfpgzjeju4g5xt5zwdpito5q32e/bpk-tv/234/output/234-audio_198800_eng_iv_1=196800-video_iv_1=5256400.m3u8
 #EXTINF:-1 group-title="JSON API",346 Audio 208000 Eng Iv 5=206000 Video Iv 5=1067600
-https://ec02-pop1-hlc.tv360.vn/bpk-token/uyjsu2mtdu7gsw2frxrkoezkngtbgktj/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=1067600.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/kchnoa3cmlvagehokwqfddwxanii5vyd/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=1067600.m3u8
 #EXTINF:-1 group-title="JSON API",346 Audio 208000 Eng Iv 5=206000 Video Iv 5=1884800
-https://ec02-pop1-hlc.tv360.vn/bpk-token/uyjsu2mtdu7gsw2frxrkoezkngtbgktj/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=1884800.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/kchnoa3cmlvagehokwqfddwxanii5vyd/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=1884800.m3u8
 #EXTINF:-1 group-title="JSON API",346 Audio 208000 Eng Iv 5=206000 Video Iv 5=3417600
-https://ec02-pop1-hlc.tv360.vn/bpk-token/uyjsu2mtdu7gsw2frxrkoezkngtbgktj/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=3417600.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/kchnoa3cmlvagehokwqfddwxanii5vyd/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=3417600.m3u8
 #EXTINF:-1 group-title="JSON API",346 Audio 208000 Eng Iv 5=206000 Video Iv 5=5256400
-https://ec02-pop1-hlc.tv360.vn/bpk-token/uyjsu2mtdu7gsw2frxrkoezkngtbgktj/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=5256400.m3u8
+https://ec03-pop1-hlc.tv360.vn/bpk-token/kchnoa3cmlvagehokwqfddwxanii5vyd/bpk-tv/346/output/346-audio_208000_eng_iv_5=206000-video_iv_5=5256400.m3u8
