@@ -8,6 +8,7 @@ adaptive        - a source that gives nothing working runs less often
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -21,6 +22,7 @@ IDLE_RUNS = 5         # runs without one working link before a source is slowed 
 IDLE_EVERY = 4        # ... to one run in this many
 MEMORY_DAYS = 7       # how long a working custom-channel link is remembered
 LINKS_PER_CHANNEL = 3
+KNOWN_DAYS = 14       # a link unseen this long counts as new again
 
 
 def load() -> dict:
@@ -80,15 +82,26 @@ def score(data: dict, name: str) -> float:
     runs = source(data, name)["runs"][-10:]
     active = sum(r.get("active", 0) for r in runs)
     checked = sum(r.get("checked", 0) for r in runs)
-    return (active + 1) / (checked + 2)
+    # A source that keeps bringing links nobody had before gets up to 25% more.
+    new = sum(r.get("new", 0) for r in runs if "new" in r)
+    seen = sum(r.get("active", 0) for r in runs if "new" in r)
+    return (active + 1) / (checked + 2) * (1 + 0.25 * min(1.0, new / seen if seen else 0.0))
 
 
 def record_results(data: dict, links: dict[str, set], good: set, bad: set) -> None:
+    now = int(time.time())
+    known = {k: t for k, t in data.get("known", {}).items() if now - t < KNOWN_DAYS * 86400}
+    ids = {k: hashlib.sha1(k.encode()).hexdigest()[:10] for k in good}
+    first_run = not known
     for name, keys in links.items():
         info = source(data, name)
         if not info["runs"] or "checked" in info["runs"][-1]:
             info["runs"] = (info["runs"] + [{"time": int(time.time()), "links": len(keys)}])[-KEEP_RUNS:]
         info["runs"][-1].update(active=len(keys & good), checked=len(keys & (good | bad)))
+        if not first_run:
+            info["runs"][-1]["new"] = sum(ids[k] not in known for k in keys & good)
+    known.update({i: now for i in ids.values()})
+    data["known"] = known
 
 
 def remember(data: dict, channel: str, block: str) -> None:
@@ -110,7 +123,7 @@ def recall(data: dict, wanted: set) -> list[str]:
 def write_report(data: dict) -> None:
     today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     rows = [f"# Source performance ({today})", "",
-            "| Source | Links | Checked | Working | Success | Last run |", "|---|---|---|---|---|---|"]
+            "| Source | Links | Checked | Working | New | Score | Last run |", "|---|---|---|---|---|---|---|"]
     for name in sorted(data["sources"], key=lambda n: score(data, n), reverse=True):
         runs = data["sources"][name]["runs"]
         if not runs:
@@ -118,5 +131,5 @@ def write_report(data: dict) -> None:
         last = runs[-1]
         state = "failed" if last.get("ok") is False else "ok"
         rows.append(f"| {name} | {last.get('links', 0)} | {last.get('checked', 0)} | "
-                    f"{last.get('active', 0)} | {score(data, name):.0%} | {state} |")
+                    f"{last.get('active', 0)} | {last.get('new', '-')} | {score(data, name):.0%} | {state} |")
     REPORT.write_text("\n".join(rows) + "\n", encoding="utf-8")
