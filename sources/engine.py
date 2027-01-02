@@ -447,8 +447,30 @@ def entry_name(block: str) -> str:
 def custom_names(path: Path = Path("custom_channels.txt")) -> list[str]:
     if not path.exists():
         return []
-    lines = [line.strip() for line in path.read_text(encoding="utf-8", errors="ignore").splitlines()]
-    return [line.split("|", 1)[0].strip() for line in lines if line and not line.startswith("#")]
+    lines = [line.strip() for line in path.read_text(encoding="utf-8-sig", errors="ignore").splitlines()]
+    return [line.split("|", 1)[0].strip() for line in lines
+            if line and not line.startswith("#") and not line.lower().startswith("category:")]
+
+
+def pinned_links(path: Path = Path("custom_channels.txt")) -> dict[str, tuple[str, str]]:
+    """{name key: (name, url)} for lines written as 'Channel Name | http://link'."""
+    if not path.exists():
+        return {}
+    pinned = {}
+    for line in path.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
+        name, _, url = (part.strip() for part in line.partition("|"))
+        if name and not name.startswith("#") and url.lower().startswith(("http://", "https://")):
+            pinned[channel_key(name)] = (name, url)
+    return pinned
+
+
+def selected_categories(path: Path = Path("custom_channels.txt")) -> set[str]:
+    """Categories named on 'category: X' lines; every category if there is no such line."""
+    if not path.exists():
+        return set(CATEGORY_ORDER)
+    lines = [line.strip().lower() for line in path.read_text(encoding="utf-8-sig", errors="ignore").splitlines()]
+    named = {line.partition(":")[2].strip() for line in lines if line.startswith("category:")}
+    return {c for c in CATEGORY_ORDER if c.lower() in named} if named else set(CATEGORY_ORDER)
 
 
 # ---- Categories: edit these lists to move or add channels ------------------------
@@ -782,8 +804,18 @@ def check_and_export(blocks: list[str], args, scores: dict[str, float] | None = 
         k = channel_key(entry_name(block))
         if k in wanted_set and not GEO_BLOCKED.search(block.split("\n")[0]):
             preferred.setdefault(k, block)
-    top = [preferred[k] for k in dict.fromkeys(wanted) if k in preferred]
-    missing = {channel_key(n): n for n in custom_names() if channel_key(n) not in preferred and channel_key(n)}
+    # A pinned link always wins, whether or not it passed the check.
+    pinned = pinned_links()
+    top = []
+    for k in dict.fromkeys(wanted):
+        if k in pinned:
+            name, url = pinned[k]
+            info = preferred[k].split("\n")[0] if k in preferred else f"#EXTINF:-1,{name}"
+            top.append(f"{info}\n{url}")
+        elif k in preferred:
+            top.append(preferred[k])
+    missing = {channel_key(n): n for n in custom_names()
+               if channel_key(n) and channel_key(n) not in preferred and channel_key(n) not in pinned}
     write_atomic(MISSING_REPORT, "".join(f"{n}\n" for n in missing.values()))
     print(f"[CUSTOM] found={len(top)} missing={len(missing)} (see {MISSING_REPORT})")
     open_best: dict[str, str] = {}
@@ -791,7 +823,8 @@ def check_and_export(blocks: list[str], args, scores: dict[str, float] | None = 
         k = channel_key(entry_name(block))
         if k and k not in wanted_set and not GEO_BLOCKED.search(block.split("\n")[0]):
             open_best.setdefault(k, block)
-    rest = sorted(open_best.values(), key=category_sort_key)
+    selected = selected_categories()
+    rest = sorted((b for b in open_best.values() if categorize(b) in selected), key=category_sort_key)
     save("custom_playlist.m3u",
          [set_group(b, CUSTOM_GROUP) for b in top] + [apply_category(b) for b in rest])
     outcome = {
